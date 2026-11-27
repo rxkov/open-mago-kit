@@ -9,6 +9,7 @@ import {
   magoToolIds,
 } from "./interfaces"
 import { PRODUCT_ID } from "./identity"
+import { MAGO_ADAPTER_ID, MAGO_SCHEMA_VERSION, MAGO_STABLE_IDS } from "./contract"
 import type definition from "./index"
 
 function Rows(props: { items: readonly string[]; badge: string }) {
@@ -58,6 +59,13 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
           <section data-component="open-mago-kit-panel">
             <h2 data-component="open-mago-kit-title">{ctx.t("interfaces.title")}</h2>
             <p data-component="open-mago-kit-copy">{ctx.t("interfaces.description")}</p>
+            <p>
+              {ctx.t("interfaces.contract", {
+                adapter: MAGO_ADAPTER_ID,
+                stableId: MAGO_STABLE_IDS.interfaces,
+                version: String(MAGO_SCHEMA_VERSION),
+              })}
+            </p>
             <h3>{ctx.t("interfaces.surfaces")}</h3>
             <Rows items={magoSurfaceSlugs} badge={ctx.t("status.sidecar")} />
             <h3>{ctx.t("interfaces.commands")}</h3>

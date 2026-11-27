@@ -12,6 +12,7 @@ export default {
   "settings.description": "Phosphor workbench for tools, traffic, personas and agent activity.",
   "interfaces.title": "Sidecar interfaces",
   "interfaces.description": "Read-only catalog derived from the Python sidecar.",
+  "interfaces.contract": "Boundary contract: {{adapter}} · {{stableId}} · v{{version}}",
   "interfaces.surfaces": "Cockpit surfaces",
   "interfaces.commands": "CLI commands",
   "interfaces.bindings": "Cockpit keys",

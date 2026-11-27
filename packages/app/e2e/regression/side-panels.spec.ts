@@ -3,6 +3,24 @@ import { fileDiff, fileNode, openSession } from "../utils/workspace"
 import { openFileLauncher, openReviewLauncher, storedStrips } from "../utils/side-panel"
 import { expectSessionTitle } from "../utils/waits"
 import { base64Encode } from "@opencode/util/encode"
+import { MAGO_ADAPTER_ID, MAGO_STABLE_IDS } from "../../../gui-plugins/src/open-mago-kit/contract"
+
+test("Open MAGO interfaces shows the typed boundary contract in the side panel", async ({ page }) => {
+  await openSession(page, { name: "MagoInterfaces" })
+  const mod = await page.evaluate(() => (/Mac|iPhone|iPad/.test(navigator.platform) ? "Meta" : "Control"))
+  await page.keyboard.press(`${mod}+Shift+P`)
+
+  const dialog = page.getByRole("dialog")
+  const input = dialog.getByRole("combobox")
+  await expect(input).toBeFocused()
+  await input.fill("Open MAGO interfaces")
+  await dialog.getByRole("option", { name: /Open MAGO interfaces/ }).click()
+
+  const panel = page.locator('[data-component="open-mago-kit-panel"]')
+  await expect(panel).toBeVisible()
+  await expect(panel).toContainText(MAGO_ADAPTER_ID)
+  await expect(panel).toContainText(MAGO_STABLE_IDS.interfaces)
+})
 
 test("review content stays aligned with the side region in both directions", async ({ page }) => {
   await page.setViewportSize({ width: 1400, height: 900 })

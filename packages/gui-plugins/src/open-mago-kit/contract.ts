@@ -1,0 +1,188 @@
+import { Schema } from "effect"
+
+export const MAGO_SCHEMA_VERSION = 1
+
+export const MAGO_ADAPTER_ID = "ad_open_mago_kit_interfaces"
+
+export const MAGO_STABLE_IDS = {
+  interfaces: "ent_open_mago_kit_interfaces",
+  tools: "ent_open_mago_kit_tools",
+  traffic: "ent_open_mago_kit_traffic",
+  activity: "ent_open_mago_kit_activity",
+} as const
+
+const ZERO_HASH = "0".repeat(64)
+
+const STABLE_ID_PATTERN = /^ent_[a-z0-9_]{1,63}$/
+
+const HASH_PATTERN = /^[0-9a-f]{64}$/
+
+type BoundaryPrimitive = string | number | boolean | null
+
+type BoundaryValue = BoundaryPrimitive | readonly BoundaryValue[] | { readonly [key: string]: BoundaryValue }
+
+type BoundaryRedaction = {
+  payload: BoundaryValue
+  rules: string[]
+}
+
+type BoundaryEnvelopeInput = {
+  stableId: string
+  action: string
+  payload: BoundaryValue
+  prevHash: string
+  recordedAt: string
+}
+
+type BoundaryEnvelope = {
+  schema_version: number
+  adapter_id: string
+  stable_id: string
+  action: string
+  payload: BoundaryValue
+  redactions: string[]
+  audit: {
+    prev_hash: string
+    hash: string
+    hash_algorithm: "sha256"
+    canonical_payload_sha256: string
+    recorded_at: string
+  }
+}
+
+const BoundaryValueSchema = Schema.suspend(
+  (): Schema.Codec<BoundaryValue> =>
+    Schema.Union([
+      Schema.String,
+      Schema.Number,
+      Schema.Boolean,
+      Schema.Null,
+      Schema.Array(BoundaryValueSchema),
+      Schema.Record(Schema.String, BoundaryValueSchema),
+    ]),
+)
+
+const decodeBoundaryValue = Schema.decodeUnknownSync(BoundaryValueSchema)
+
+const isBoundaryRecord = Schema.is(Schema.Record(Schema.String, BoundaryValueSchema))
+
+const REDACTION_RULES = [
+  {
+    name: "private_key",
+    pattern: /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----/g,
+    replacement: "[REDACTED]",
+  },
+  {
+    name: "jwt",
+    pattern: /\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g,
+    replacement: "[REDACTED]",
+  },
+  {
+    name: "bearer",
+    pattern: /\b(bearer\s+)[^\r\n"']+/gi,
+    replacement: "$1[REDACTED]",
+  },
+  {
+    name: "authorization",
+    pattern: /(["']?authorization["']?\s*[:=]\s*["']?)([^\r\n"',;]+)/gi,
+    replacement: "$1[REDACTED]",
+  },
+  {
+    name: "x_auth_token",
+    pattern: /(["']?x-auth-token["']?\s*[:=]\s*["']?)([^\r\n"',;]+)/gi,
+    replacement: "$1[REDACTED]",
+  },
+  {
+    name: "secret_field",
+    pattern:
+      /\b(password|passwd|secret|api[_-]?key|access[_-]?token|refresh[_-]?token|session[_-]?token)(["']?\s*[:=]\s*["']?)([^\s,;&"']+)/gi,
+    replacement: "$1$2[REDACTED]",
+  },
+  {
+    name: "url_token",
+    pattern: /([?&](?:token|api[_-]?key|access[_-]?token|session[_-]?token)=)([^\s&"']+)/gi,
+    replacement: "$1[REDACTED]",
+  },
+  {
+    name: "long_token",
+    pattern: /\b[A-Za-z0-9_-]{32,}\b/g,
+    replacement: "[REDACTED]",
+  },
+] as const
+
+export function redactBoundaryPayload(payload: BoundaryValue): BoundaryRedaction {
+  let value = JSON.stringify(payload)
+
+  const rules: string[] = []
+
+  for (const rule of REDACTION_RULES) {
+    const redacted = value.replace(rule.pattern, rule.replacement)
+
+    if (redacted !== value) rules.push(rule.name)
+
+    value = redacted
+  }
+
+  return { payload: decodeBoundaryValue(JSON.parse(value)), rules }
+}
+
+export function buildBoundaryEnvelope(input: BoundaryEnvelopeInput): BoundaryEnvelope {
+  if (!STABLE_ID_PATTERN.test(input.stableId)) throw new Error("invalid stable_id")
+
+  if (!Object.values(MAGO_STABLE_IDS).some((id) => id === input.stableId)) throw new Error("unknown stable_id")
+
+  if (!HASH_PATTERN.test(input.prevHash) && input.prevHash !== ZERO_HASH) throw new Error("invalid prev_hash")
+
+  if (!input.action) throw new Error("action is required")
+
+  if (!input.recordedAt) throw new Error("recorded_at is required")
+
+  const redacted = redactBoundaryPayload(input.payload)
+
+  const canonical = canonicalJson({
+    action: input.action,
+    adapter_id: MAGO_ADAPTER_ID,
+    payload: redacted.payload,
+    prev_hash: input.prevHash,
+    recorded_at: input.recordedAt,
+    redactions: redacted.rules,
+    schema_version: MAGO_SCHEMA_VERSION,
+    stable_id: input.stableId,
+  })
+
+  const hash = sha256Hex(canonical)
+
+  return {
+    schema_version: MAGO_SCHEMA_VERSION,
+    adapter_id: MAGO_ADAPTER_ID,
+    stable_id: input.stableId,
+    action: input.action,
+    payload: redacted.payload,
+    redactions: redacted.rules,
+    audit: {
+      prev_hash: input.prevHash,
+      hash,
+      hash_algorithm: "sha256",
+      canonical_payload_sha256: hash,
+      recorded_at: input.recordedAt,
+    },
+  }
+}
+
+export function canonicalJson(value: BoundaryValue): string {
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`
+
+  if (isBoundaryRecord(value)) {
+    const entries = Object.entries(value)
+      .sort(([left], [right]) => left.localeCompare(right))
+      .map(([key, item]) => `${JSON.stringify(key)}:${canonicalJson(item)}`)
+
+    return `{${entries.join(",")}}`
+  }
+
+  return JSON.stringify(value) ?? "null"
+}
+
+export function sha256Hex(input: string): string {
+  return new Bun.CryptoHasher("sha256").update(input).digest("hex")
+}
