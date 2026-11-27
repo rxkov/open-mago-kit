@@ -1,3 +1,4 @@
+import MagoKitDashboard from "../feature-plugins/open-mago-kit"
 import HomeFooter from "../feature-plugins/home/footer"
 import PromptBtw from "../feature-plugins/prompt/btw"
 import PromptFooter from "../feature-plugins/prompt/footer"
@@ -15,6 +16,7 @@ import Latex from "@opencode/latex/plugin"
 import Merman from "@opencode/merman/plugin"
 
 export const builtins = [
+  MagoKitDashboard,
   HomeFooter,
   PromptFooter,
   PromptBtw,

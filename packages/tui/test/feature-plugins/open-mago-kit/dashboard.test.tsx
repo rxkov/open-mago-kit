@@ -1,0 +1,85 @@
+/** @jsxImportSource @opentui/solid */
+import { expect, test } from "bun:test"
+import { resolveThemeDocument } from "@opencode/theme/tui"
+import { testRender } from "@opentui/solid"
+import {
+  magoCliCommands as guiCommands,
+  magoCockpitKeys as guiKeys,
+  magoSurfaceSlugs as guiSurfaces,
+  magoToolIds as guiTools,
+} from "../../../../gui-plugins/src/open-mago-kit/interfaces"
+import { MAGO_SCHEMA_VERSION } from "../../../../gui-plugins/src/open-mago-kit/contract"
+import { getOpenCodeTheme, parseTheme } from "../../../src/theme"
+import { createComponentTheme } from "../../../src/theme/component"
+import { MagoKitDashboard, dashboardData } from "../../../src/feature-plugins/open-mago-kit/dashboard"
+import MagoKitDashboardPlugin, { dashboardEnabled } from "../../../src/feature-plugins/open-mago-kit"
+import { builtins } from "../../../src/plugin/builtins"
+
+function theme() {
+  return createComponentTheme(() => resolveThemeDocument(parseTheme(getOpenCodeTheme()), "dark"))
+}
+
+test("dashboard data matches the real GUI catalogs and contract", () => {
+  const data = dashboardData("offline")
+
+  expect([...data.surfaces]).toEqual([...guiSurfaces])
+  expect([...data.commands]).toEqual([...guiCommands])
+  expect([...data.cockpitKeys]).toEqual([...guiKeys])
+  expect([...data.tools]).toEqual([...guiTools])
+  expect(data.schemaVersion).toBe(String(MAGO_SCHEMA_VERSION))
+  expect(data.redactionRules.length).toBeGreaterThan(0)
+})
+
+test("dashboard renders real counts and honest server state", async () => {
+  const data = dashboardData("offline")
+  const app = await testRender(() => <MagoKitDashboard theme={theme()} data={data} />, {
+    width: 100,
+    height: 30,
+  })
+
+  try {
+    await app.renderOnce()
+    const frame = app.captureCharFrame()
+    expect(frame).toContain("OPEN MAGO KIT")
+    expect(frame).toContain("RUNTIME cli-tui")
+    expect(frame).toContain("PRIMARY tui")
+    expect(frame).toContain(`SURFACES ${data.surfaces.length}`)
+    expect(frame).toContain(`CLI ${data.commands.length}`)
+    expect(frame).toContain(`TOOLS ${data.tools.length}`)
+    expect(frame).toContain(`SCHEMA v${data.schemaVersion}`)
+    expect(frame).toContain("server offline")
+    expect(frame).not.toContain("#00ff00")
+  } finally {
+    app.renderer.destroy()
+  }
+})
+
+test("dashboard keeps identity and real counts in a narrow terminal", async () => {
+  const data = dashboardData("connected")
+  const app = await testRender(() => <MagoKitDashboard theme={theme()} data={data} />, {
+    width: 46,
+    height: 12,
+  })
+
+  try {
+    await app.renderOnce()
+    const frame = app.captureCharFrame()
+    expect(frame).toContain("OPEN MAGO KIT")
+    expect(frame).toContain("RUNTIME cli-tui")
+    expect(frame).toContain(`SURFACES ${data.surfaces.length}`)
+    expect(frame).toContain(`CLI ${data.commands.length}`)
+    expect(frame).toContain("server connected")
+  } finally {
+    app.renderer.destroy()
+  }
+})
+
+test("dashboard plugin is a built-in", () => {
+  expect(builtins).toContain(MagoKitDashboardPlugin)
+})
+
+test("dashboard renders only for the omk launcher", () => {
+  expect(dashboardEnabled("1")).toBe(true)
+  expect(dashboardEnabled(undefined)).toBe(false)
+  expect(dashboardEnabled("true")).toBe(false)
+})
