@@ -23,13 +23,13 @@ describe("icon emphasis", () => {
 
 describe("focus ring colour", () => {
   test.each([
-    { mode: "light", expected: "var(--v2-blue-500)" },
-    { mode: "dark", expected: "var(--v2-blue-400)" },
-  ] as const)("$mode uses the same focus token for OpenCode and custom-theme fallbacks", ({ mode, expected }) => {
+    { mode: "light", expected: "var(--v2-green-400)", fallback: "var(--v2-blue-500)" },
+    { mode: "dark", expected: "var(--v2-green-400)", fallback: "var(--v2-blue-400)" },
+  ] as const)("$mode keeps the phosphor focus override and interactive fallback", ({ mode, expected, fallback }) => {
     expect(resolveThemeV2(theme)[mode]["v2-border-border-focus"]).toBe(expected)
     expect(
       resolveThemeVariantV2({ ...theme[mode], v2Overrides: undefined }, mode === "dark")["v2-border-border-focus"],
-    ).toBe(expected)
+    ).toBe(fallback)
   })
 
   test("a custom theme can override the focus ring colour", () => {
@@ -46,9 +46,9 @@ describe("contrast icon-button tokens", () => {
   test("OC-2 dark mode uses a light background and an inverse icon matching the base surface", () => {
     const tokens = resolveThemeV2(theme).dark
     expect(tokens["v2-background-bg-icon-button-contrast"]).toBe("var(--v2-grey-400)")
-    expect(tokens["v2-grey-400"]).toBe("#dbdbdbff")
+    expect(tokens["v2-grey-400"]).toBe("#c4c8c4")
     expect(tokens["v2-icon-icon-inverse"]).toBe(tokens["v2-background-bg-base"])
-    expect(tokens["v2-grey-1100"]).toBe("#161616ff")
+    expect(tokens["v2-grey-1100"]).toBe("#050805")
     expect(tokens["v2-background-bg-contrast"]).toBe("var(--v2-grey-700)")
     expect(tokens["v2-text-text-contrast"]).toBe("var(--v2-grey-50)")
   })

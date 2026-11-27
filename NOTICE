@@ -1,0 +1,7 @@
+open-mago-kit is a fork of OpenCode
+(https://github.com/anomalyco/opencode), pinned at commit
+8ec08f4913531a421a93a1b074ec97e163a2d38b.
+
+OpenCode is licensed under the MIT License. Upstream copyright and license
+terms are preserved in LICENSE. MAGO-specific additions are part of this
+distribution under the same license unless stated otherwise.

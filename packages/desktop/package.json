@@ -4,10 +4,10 @@
   "version": "2.4.1",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://opencode.ai",
+  "homepage": "about:blank",
   "author": {
-    "name": "OpenCode",
-    "email": "hello@opencode.ai"
+    "name": "MAGO",
+    "email": "rxkov@mago.team"
   },
   "scripts": {
     "typecheck": "bun check --no-script -b",

@@ -6,7 +6,7 @@ const run = () => Function(src)()
 
 const setSystemDark = (matches: boolean) =>
   Object.defineProperty(window, "matchMedia", {
-    value: () => ({ matches }) as MediaQueryList,
+    value: () => ({ matches }),
     configurable: true,
   })
 
@@ -21,10 +21,10 @@ beforeEach(() => {
 
 describe("theme preload", () => {
   test.each([
-    { stored: undefined, systemDark: false, scheme: "light", background: "#fafafa" },
-    { stored: "dark", systemDark: false, scheme: "dark", background: "#080808" },
-    { stored: "light", systemDark: true, scheme: "light", background: "#fafafa" },
-    { stored: "system", systemDark: true, scheme: "dark", background: "#080808" },
+    { stored: undefined, systemDark: false, scheme: "light", background: "#050805" },
+    { stored: "dark", systemDark: false, scheme: "dark", background: "#050805" },
+    { stored: "light", systemDark: true, scheme: "light", background: "#050805" },
+    { stored: "system", systemDark: true, scheme: "dark", background: "#050805" },
   ])(
     "paints the default theme in $scheme for stored scheme $stored (system dark: $systemDark)",
     ({ stored, systemDark, scheme, background }) => {

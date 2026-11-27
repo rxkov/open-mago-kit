@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "opencode",
-  "description": "AI-powered development tool",
+  "name": "open-mago-kit",
+  "description": "Open MAGO Kit local fork with phosphor GUI and typed sidecar contracts",
   "version": "2.4.1",
   "private": true,
   "type": "module",

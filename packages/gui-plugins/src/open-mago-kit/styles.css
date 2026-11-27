@@ -1,0 +1,62 @@
+[data-component="open-mago-kit-panel"] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  padding: 16px;
+  background: var(--v2-background-bg-base);
+  color: var(--v2-text-text-base);
+  font-family: var(--font-family-text);
+}
+
+[data-component="open-mago-kit-title"] {
+  color: var(--v2-text-text-accent);
+  font-family: var(--v2-font-family-code);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: var(--line-height-compact);
+  text-transform: uppercase;
+}
+
+[data-component="open-mago-kit-copy"] {
+  color: var(--v2-text-text-muted);
+  font-size: 13px;
+  line-height: var(--line-height-compact);
+}
+
+[data-component="open-mago-kit-list"] {
+  display: grid;
+  gap: 8px;
+}
+
+[data-component="open-mago-kit-row"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--v2-border-border-muted);
+  border-radius: 6px;
+  background: var(--v2-background-bg-layer-01);
+  font-size: 13px;
+  line-height: var(--line-height-compact);
+}
+
+[data-component="open-mago-kit-badge"] {
+  border: 1px solid var(--v2-state-border-success);
+  border-radius: 999px;
+  padding: 2px 8px;
+  background: var(--v2-state-bg-success);
+  color: var(--v2-state-fg-success);
+  font-family: var(--v2-font-family-code);
+  font-size: 11px;
+  line-height: var(--line-height-compact);
+}
+
+[data-component="open-mago-kit-settings"] {
+  display: grid;
+  gap: 12px;
+}

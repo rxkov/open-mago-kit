@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createResource, createSignal, onCleanup, untrack } from "solid-js"
+import { createEffect, createMemo, createSignal, onCleanup, untrack } from "solid-js"
 import { writeClipboard } from "@opencode/session-ui/copy"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { Tooltip } from "@opencode/ui/tooltip"
@@ -9,7 +9,6 @@ import { showToast } from "@/shell/notifications/toast"
 import legal from "./legal.svg"
 import anomalyBrush from "./anomaly-brush.svg"
 import { AnimatedWordmark } from "./animated-wordmark"
-import { FALLBACK_OTHER_CONTRIBUTORS, loadOtherContributorCount } from "./contributors"
 import {
   INITIAL_ABOUT_COPY_STATE,
   selectAboutCopyView,
@@ -48,12 +47,6 @@ export function SettingsAbout(props: { active: boolean }) {
   const version = () => platform.version ?? language.t("settings.about.devVersion")
   const versionLabel = () => language.t("settings.about.version", { version: version() })
   let copyTimer: ReturnType<typeof setTimeout> | undefined
-
-  const [otherContributors] = createResource(
-    () => props.active || undefined,
-    () => loadOtherContributorCount(platform.fetch ?? fetch),
-    { initialValue: FALLBACK_OTHER_CONTRIBUTORS },
-  )
 
   const dispatchCopy = (event: AboutCopyEvent) =>
     untrack(() => {
@@ -98,14 +91,7 @@ export function SettingsAbout(props: { active: boolean }) {
     </bdi>
   )
 
-  const writerCredits = () => [
-    ...writers.map(credit),
-    <ExternalLink href="https://github.com/anomalyco/opencode/graphs/contributors">
-      {language.plural("settings.about.otherContributor", otherContributors.latest, {
-        count: otherContributors.latest,
-      })}
-    </ExternalLink>,
-  ]
+  const writerCredits = () => writers.map(credit)
 
   const showNotices = async () => {
     // The license texts load only when someone reads them.
@@ -162,12 +148,6 @@ export function SettingsAbout(props: { active: boolean }) {
         <p>{language.t("settings.about.firstPublished")}</p>
         <p>{language.t("settings.about.firstIllustrated")}</p>
       </div>
-
-      <p class="settings-about-faint">
-        <ExternalLink href="https://opencode.ai">
-          <bdi dir="ltr">{language.t("settings.about.website")}</bdi>
-        </ExternalLink>
-      </p>
 
       <div class="settings-about-details">
         <p>{language.t("settings.about.description")}</p>
