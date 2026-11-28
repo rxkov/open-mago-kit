@@ -172,7 +172,7 @@ test("dialog surfaces are absolute and can be inherited through the theme contex
     expect(dialog.background.base).toBe(themes.currentTokens().background.raised.base)
     expect(contextual.background.base).toBe(dialog.background.base)
     expect(contextual.text.base).toBe(dialog.text.base)
-    expect(dialog.decrease(dialog.background.raised.base)).toBe(themes.currentTokens().hue.neutral[600])
+    expect(dialog.decrease(dialog.background.raised.base)).toBe(themes.currentTokens().hue.neutral[700])
   } finally {
     app.renderer.destroy()
   }

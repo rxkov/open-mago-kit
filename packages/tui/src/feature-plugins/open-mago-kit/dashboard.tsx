@@ -1,5 +1,5 @@
 import type { ComponentTheme } from "../../theme/component"
-import { TextAttributes } from "@opentui/core"
+import { TextAttributes, type RGBA } from "@opentui/core"
 import { useTerminalDimensions } from "@opentui/solid"
 import { Show } from "solid-js"
 import { MAGO_ADAPTER_ID, MAGO_SCHEMA_VERSION } from "../../../../gui-plugins/src/open-mago-kit/contract"
@@ -35,18 +35,41 @@ export function dashboardData(server: string): MagoKitDashboardData {
   }
 }
 
+function BilingualLabel(props: {
+  readonly en: string
+  readonly ru: string
+  readonly value?: string
+  readonly fg: RGBA
+  readonly muted: RGBA
+}) {
+  return (
+    <>
+      <span style={{ fg: props.fg, attributes: TextAttributes.BOLD }}>{props.en}</span>
+      <span style={{ fg: props.muted }}>{` — ${props.ru}`}</span>
+      <Show when={props.value}>{(value) => <span style={{ fg: props.fg }}>{` ${value()}`}</span>}</Show>
+    </>
+  )
+}
+
 function preview(items: readonly string[], limit: number) {
   const visible = items.slice(0, limit)
   const hidden = items.length - visible.length
-  return hidden > 0 ? `${visible.join(" · ")} +${hidden} more` : visible.join(" · ")
+  return hidden > 0 ? `${visible.join(" · ")} +${hidden} ещё` : visible.join(" · ")
 }
 
 export function MagoKitDashboard(props: { theme: ComponentTheme; data: MagoKitDashboardData }) {
   const dimensions = useTerminalDimensions()
   const width = () => Math.min(60, Math.max(32, dimensions().width - 2))
   const compact = () => dimensions().height < 18
-  const limit = () => (dimensions().width < 60 ? 3 : 5)
+  const narrow = () => dimensions().width < 60
+  const limit = () => (narrow() ? 3 : 5)
   const connected = () => props.data.server === "connected"
+  const label = () => ({ fg: props.theme.text.base, muted: props.theme.text.muted })
+  const count = (en: string, ru: string, value: number) => (
+    <text>
+      <BilingualLabel en={en} ru={ru} value={String(value)} fg={label().fg} muted={label().muted} />
+    </text>
+  )
 
   return (
     <box
@@ -63,32 +86,98 @@ export function MagoKitDashboard(props: { theme: ComponentTheme; data: MagoKitDa
       flexDirection="column"
       flexShrink={0}
     >
-      <text fg={props.theme.text.feedback.success.base} attributes={TextAttributes.BOLD}>
-        OPEN MAGO KIT
+      <text>
+        <BilingualLabel en="MAGO KIT" ru="Маго набор" fg={label().fg} muted={label().muted} />
       </text>
-      <box flexDirection="row" gap={2}>
-        <text fg={props.theme.text.base}>RUNTIME cli-tui</text>
-        <text fg={props.theme.text.base}>PRIMARY tui</text>
-      </box>
-      <box flexDirection="row" gap={2}>
-        <text fg={props.theme.text.muted}>SURFACES {props.data.surfaces.length}</text>
-        <text fg={props.theme.text.muted}>CLI {props.data.commands.length}</text>
-        <text fg={props.theme.text.muted}>TOOLS {props.data.tools.length}</text>
-        <text fg={props.theme.text.muted}>KEYS {props.data.cockpitKeys.length}</text>
-      </box>
-      <box flexDirection="row" gap={2}>
-        <text fg={props.theme.text.muted}>SCHEMA v{props.data.schemaVersion}</text>
-        <text fg={props.theme.text.muted}>STABLE IDS</text>
-      </box>
-      <text fg={props.theme.text.muted}>ADAPTER {props.data.adapterId}</text>
-      <Show when={!compact()}>
-        <text fg={props.theme.text.muted}>SURFACE {preview(props.data.surfaces, limit())}</text>
-        <text fg={props.theme.text.muted}>COMMAND {preview(props.data.commands, limit())}</text>
-        <text fg={props.theme.text.muted}>TOOL {preview(props.data.tools, limit())}</text>
+      <text>
+        <BilingualLabel en="RUNTIME" ru="Среда" value="cli-tui" fg={label().fg} muted={label().muted} />
+      </text>
+      <text>
+        <BilingualLabel en="PRIMARY" ru="Основной" value="tui" fg={label().fg} muted={label().muted} />
+      </text>
+      <Show
+        when={narrow()}
+        fallback={
+          <>
+            <box flexDirection="row" gap={2}>
+              {count("SURFACES", "Поверхности", props.data.surfaces.length)}
+              {count("CLI", "Команды", props.data.commands.length)}
+            </box>
+            <box flexDirection="row" gap={2}>
+              {count("TOOLS", "Инструменты", props.data.tools.length)}
+              {count("KEY CAPS", "Клавиши", props.data.cockpitKeys.length)}
+            </box>
+          </>
+        }
+      >
+        {count("SURFACES", "Поверхности", props.data.surfaces.length)}
+        {count("CLI", "Команды", props.data.commands.length)}
+        {count("TOOLS", "Инструменты", props.data.tools.length)}
+        {count("KEY CAPS", "Клавиши", props.data.cockpitKeys.length)}
       </Show>
-      <text fg={props.theme.text.muted}>REDACTION {props.data.redactionRules.join(" · ")}</text>
-      <text fg={connected() ? props.theme.text.feedback.success.base : props.theme.text.feedback.error.base}>
-        {`server ${props.data.server}`}
+      <Show when={!compact()}>
+        <box flexDirection="row" gap={2}>
+          <text>
+            <BilingualLabel
+              en="SCHEMA"
+              ru="Схема"
+              value={`v${props.data.schemaVersion}`}
+              fg={label().fg}
+              muted={label().muted}
+            />
+          </text>
+          <text>
+            <BilingualLabel en="STABLE IDS" ru="Стабильные идентификаторы" fg={label().fg} muted={label().muted} />
+          </text>
+        </box>
+        <text>
+          <BilingualLabel en="ADAPTER" ru="Адаптер" value={props.data.adapterId} fg={label().fg} muted={label().muted} />
+        </text>
+        <text>
+          <BilingualLabel
+            en="SURFACE"
+            ru="Поверхность"
+            value={preview(props.data.surfaces, limit())}
+            fg={label().fg}
+            muted={label().muted}
+          />
+        </text>
+        <text>
+          <BilingualLabel
+            en="COMMAND"
+            ru="Команда"
+            value={preview(props.data.commands, limit())}
+            fg={label().fg}
+            muted={label().muted}
+          />
+        </text>
+        <text>
+          <BilingualLabel
+            en="TOOL"
+            ru="Инструмент"
+            value={preview(props.data.tools, limit())}
+            fg={label().fg}
+            muted={label().muted}
+          />
+        </text>
+        <text>
+          <BilingualLabel
+            en="REDACTION"
+            ru="Маскирование"
+            value={props.data.redactionRules.join(" · ")}
+            fg={label().fg}
+            muted={label().muted}
+          />
+        </text>
+      </Show>
+      <text>
+        <BilingualLabel
+          en="SERVER"
+          ru="Сервер"
+          value={connected() ? "подключён" : "не подключён"}
+          fg={connected() ? props.theme.text.feedback.success.base : props.theme.text.feedback.error.base}
+          muted={label().muted}
+        />
       </text>
     </box>
   )

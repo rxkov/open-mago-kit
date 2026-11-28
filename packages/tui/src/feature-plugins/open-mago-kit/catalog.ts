@@ -40,6 +40,7 @@ export const magoCliCommands = [
   "scope",
   "surface",
   "audit",
+  "tool-pane",
   "node",
   "ask",
   "report",
