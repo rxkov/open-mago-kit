@@ -1,5 +1,9 @@
 import { Schema } from "effect"
 import { Ipc, Registry } from "@opencode/plugin/gui"
+import {
+  ToolPaneReplayDecision,
+  ToolPaneReplayRequest,
+} from "@open-mago-kit/mago-kit/tool-pane/replay"
 
 export const MAGO_SCHEMA_VERSION = 1
 
@@ -16,6 +20,10 @@ export const ToolPaneIpc = Ipc.define({
   }),
   methods: {
     reload: {},
+    replay: {
+      input: ToolPaneReplayRequest,
+      output: ToolPaneReplayDecision,
+    },
   },
 })
 

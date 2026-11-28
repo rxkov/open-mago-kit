@@ -5,7 +5,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./tool-pane": "./tool-pane/index.ts"
+    "./tool-pane": "./tool-pane/index.ts",
+    "./tool-pane/replay": "./tool-pane/replay.ts",
+    "./tool-pane/sidecar-replay-gate": "./tool-pane/sidecar-replay-gate.ts"
   },
   "scripts": {
     "test": "bun test",
