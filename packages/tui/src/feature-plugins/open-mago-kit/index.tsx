@@ -2,10 +2,6 @@ import { Plugin } from "@opencode/plugin/tui"
 import { createSignal, Show } from "solid-js"
 import { MagoKitDashboard, dashboardData } from "./dashboard"
 
-export function dashboardEnabled(value = Bun.env.OPEN_MAGO_KIT_DASHBOARD) {
-  return value === "1"
-}
-
 export default Plugin.define({
   id: "open-mago-kit.dashboard",
   setup(context) {
@@ -14,7 +10,7 @@ export default Plugin.define({
     context.ui.slot({
       append: "app",
       render: () => (
-        <Show when={dashboardEnabled()}>
+        <Show when={context.app.channel !== "test"}>
           <MagoKitDashboard theme={context.theme} data={dashboardData(server())} />
         </Show>
       ),

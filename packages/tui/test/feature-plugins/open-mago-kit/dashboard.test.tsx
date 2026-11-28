@@ -12,7 +12,7 @@ import { MAGO_SCHEMA_VERSION } from "../../../../gui-plugins/src/open-mago-kit/c
 import { getOpenCodeTheme, parseTheme } from "../../../src/theme"
 import { createComponentTheme } from "../../../src/theme/component"
 import { MagoKitDashboard, dashboardData } from "../../../src/feature-plugins/open-mago-kit/dashboard"
-import MagoKitDashboardPlugin, { dashboardEnabled } from "../../../src/feature-plugins/open-mago-kit"
+import MagoKitDashboardPlugin from "../../../src/feature-plugins/open-mago-kit"
 import { builtins } from "../../../src/plugin/builtins"
 
 function theme() {
@@ -78,8 +78,34 @@ test("dashboard plugin is a built-in", () => {
   expect(builtins).toContain(MagoKitDashboardPlugin)
 })
 
-test("dashboard renders only for the omk launcher", () => {
-  expect(dashboardEnabled("1")).toBe(true)
-  expect(dashboardEnabled(undefined)).toBe(false)
-  expect(dashboardEnabled("true")).toBe(false)
+test("dashboard plugin renders by default without an environment flag", async () => {
+  let render: (() => ReturnType<typeof MagoKitDashboard>) | undefined
+  const app = await testRender(
+    () => {
+      const context = {
+        app: { version: "test", channel: "open-mago-kit" },
+        theme: theme(),
+        data: { on: () => () => {} },
+        ui: {
+          slot(claim: { render: () => ReturnType<typeof MagoKitDashboard> }) {
+            render = claim.render
+            return () => {}
+          },
+        },
+      }
+      void MagoKitDashboardPlugin.setup(context as never)
+      return render?.()
+    },
+    { width: 100, height: 30 },
+  )
+
+  try {
+    await app.renderOnce()
+    const frame = app.captureCharFrame()
+    expect(frame).toContain("OPEN MAGO KIT")
+    expect(frame).toContain("RUNTIME cli-tui")
+    expect(frame).toContain("PRIMARY tui")
+  } finally {
+    app.renderer.destroy()
+  }
 })

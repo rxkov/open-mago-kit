@@ -1,5 +1,5 @@
 <h1 align="center">open-mago-kit</h1>
-<p align="center">Open MAGO Kit — a local Mac GUI shell with phosphor theming, typed sidecar contracts and explicit authorization gates.</p>
+<p align="center">Open MAGO Kit — a local Mac TUI shell with phosphor theming, typed sidecar contracts and explicit authorization gates. The desktop GUI is secondary.</p>
 <p align="center">Provenance, license and compatibility pins live in <code>NOTICE</code>, <code>LICENSE</code>, <code>CHANGELOG.md</code> and the local sidecar configuration.</p>
 
 ## Local checkout
@@ -12,9 +12,10 @@ OPEN_MAGO_KIT_DIR=../open-mago-kit ../mago-kit/scripts/bootstrap-fork.sh
 
 ## Runtime
 
-- Primary surface: desktop GUI.
-- Secondary surface: CLI/TUI compatibility.
+- Primary surface: CLI/TUI.
+- Secondary surface: desktop GUI.
 - Native authority: `mago-kit` sidecar.
+- TUI authority: `packages/tui/src/feature-plugins/open-mago-kit`.
 - GUI authority: `packages/gui-plugins/src/open-mago-kit`.
 - Toolchain: `bun@1.4.4`.
 - Supported host: macOS arm64.
@@ -22,7 +23,7 @@ OPEN_MAGO_KIT_DIR=../open-mago-kit ../mago-kit/scripts/bootstrap-fork.sh
 ## Boundaries
 
 - Surface, command, keybinding and tool catalogs are generated from the sidecar's real interfaces.
-- GUI renders capability metadata only; every target-bearing action stays in the sidecar.
+- TUI and GUI render capability metadata only; every target-bearing action stays in the sidecar.
 - Displayed values are schema-backed, redacted and hashed. No target data is invented.
 
 ## Development
