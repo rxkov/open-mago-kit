@@ -3,6 +3,15 @@
 - This repository does not use Changesets. Do not add `.changeset` files; follow the existing release workflow instead.
 - This checkout is local-only; work on the `open-mago-kit` branch, do not use remotes or remote dev branches, and diff against local history. Local reproducible gates are the delivery authority.
 
+## Scope Priority
+
+- The CLI/TUI is the product. The desktop GUI is a secondary compatibility surface, not a delivery target.
+- Treat unqualified requests to open, run, implement, fix or test as CLI/TUI work backed by the `mago-kit` sidecar.
+- Do not add GUI-first features, GUI-only flows, GUI notifications or desktop validation gates by default.
+- Do not change `packages/gui-plugins`, `packages/desktop` or the Electron app unless the request explicitly names GUI/desktop as the target.
+- Do not launch the desktop app as a smoke test or use GUI readiness as a success gate. GUI diagnostics are opt-in only.
+- GUI parity may follow a completed CLI/TUI capability; it never replaces CLI/TUI acceptance evidence.
+
 ## Live TUI Testing
 
 - Run `bun run dev:live` from a development worktree to test its TUI against the currently elected `opencode` background server and live sessions.

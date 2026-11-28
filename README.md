@@ -20,6 +20,29 @@ OPEN_MAGO_KIT_DIR=../open-mago-kit ../mago-kit/scripts/bootstrap-fork.sh
 - Toolchain: `bun@1.4.4`.
 - Supported host: macOS arm64.
 
+## Product priority
+
+The CLI/TUI is the product. The desktop GUI is a secondary compatibility surface, not a delivery target.
+
+- An unqualified request to open, run, implement, fix or test means CLI/TUI plus sidecar evidence.
+- Do not add GUI-first features, GUI-only flows, GUI notifications or desktop validation gates by default.
+- A task must explicitly name the GUI as its target before changing `packages/gui-plugins`, `packages/desktop` or the Electron app.
+- Acceptance is CLI/TUI behavior backed by the sidecar, even when a matching GUI surface already exists.
+- Do not launch the desktop app as a smoke test or use GUI readiness as a success gate.
+
+## Shell entrypoints
+
+From any directory in zsh:
+
+```bash
+omk                 # TUI in the current directory
+omk /path/to/project # TUI in that directory
+omk mago-kit list    # secondary CLI commands
+omkg                 # secondary desktop GUI only, when explicitly requested
+```
+
+`omk` and `omkg` are defined in `~/.config/mago-kit/mago-kit.zsh`; the launcher lives at `~/.local/bin/open-mago-kit`.
+
 ## Boundaries
 
 - Surface, command, keybinding and tool catalogs are generated from the sidecar's real interfaces.
