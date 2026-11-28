@@ -9,7 +9,7 @@ import {
   magoToolIds,
 } from "./interfaces"
 import { PRODUCT_ID } from "./identity"
-import { MAGO_ADAPTER_ID, MAGO_SCHEMA_VERSION, MAGO_STABLE_IDS } from "./contract"
+import { MAGO_ADAPTER_ID, MAGO_SCHEMA_VERSION, MAGO_STABLE_IDS, ToolPane } from "./contract"
 import type definition from "./index"
 
 function Rows(props: { items: readonly string[]; badge: string }) {
@@ -48,6 +48,12 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
   }
 
   ctx.add(Style, styles)
+
+  ctx.add(ToolPane, {
+    id: "workbench",
+    tool_kind: "generic",
+    read_only: true,
+  })
 
   ctx.add(Panel, {
     id: "workbench",

@@ -1,6 +1,20 @@
 import { Schema } from "effect"
+import { Ipc, Registry } from "@opencode/plugin/gui"
 
 export const MAGO_SCHEMA_VERSION = 1
+
+export const ToolPane = Registry.define<{
+  readonly id: string
+  readonly tool_kind: string
+  readonly read_only: true
+}>("open-mago-kit.tool-pane")
+
+export const ToolPaneIpc = Ipc.define({
+  id: "open-mago-kit.tool-pane",
+  methods: {
+    reload: {},
+  },
+})
 
 export const MAGO_ADAPTER_ID = "ad_open_mago_kit_interfaces"
 

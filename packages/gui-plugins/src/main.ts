@@ -33,5 +33,5 @@ export const builtins = compose({
   "microsoft-office": microsoftOffice,
   sources,
   goal,
-  "open-mago-kit": openMagoKit,
+  "open-mago-kit": { ...openMagoKit, mainEntry: () => import("./open-mago-kit/main") },
 })
