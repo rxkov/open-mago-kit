@@ -20,6 +20,7 @@ const packages = [
   "packages/app/",
   "packages/desktop/",
   "packages/gui-plugins/",
+  "packages/mago-kit/",
   "packages/plugin/src/gui/",
   "packages/ui/",
   "packages/session-ui/",
