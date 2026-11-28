@@ -185,6 +185,29 @@ const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME
         }),
       ],
     }),
+    Spec.make("mago-kit", {
+      description: "Inspect and replay tool pane evidence",
+      commands: [
+        Spec.make("list", {
+          description: "List tool pane event IDs and audit hashes from a JSON file or stdin",
+          params: {
+            file: Argument.String("file").pipe(
+              Argument.withDescription("JSON file with tool pane events (reads stdin when omitted)"),
+              Argument.optional,
+            ),
+          },
+        }),
+        Spec.make("replay", {
+          description: "Replay a typed tool pane request through the sidecar gate",
+          params: {
+            file: Argument.String("file").pipe(
+              Argument.withDescription("JSON replay request (reads stdin when omitted)"),
+              Argument.optional,
+            ),
+          },
+        }),
+      ],
+    }),
     Spec.make("auth", {
       description: "manage integrations and credentials",
       globalFlags: ServerFlags,

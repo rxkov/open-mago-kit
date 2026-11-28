@@ -63,6 +63,10 @@ const Handlers = Runtime.handlers(Commands, {
     switch: () => import("./commands/handlers/auth/switch"),
   },
   login: () => import("./commands/handlers/auth/login"),
+  "mago-kit": {
+    list: () => import("./mago-kit/list"),
+    replay: () => import("./mago-kit/replay"),
+  },
   debug: {
     agents: () => import("./commands/handlers/debug/agents"),
     config: () => import("./commands/handlers/debug/config"),
