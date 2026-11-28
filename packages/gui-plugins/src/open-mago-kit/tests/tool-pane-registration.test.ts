@@ -15,5 +15,6 @@ describe("open-mago-kit tool pane registration", () => {
     expect(ToolPaneIpc.kind).toBe("ipc")
     expect(ToolPaneIpc.id).toBe("open-mago-kit.tool-pane")
     expect(ToolPaneIpc.spec.methods.reload).toBeDefined()
+    expect(ToolPaneIpc.spec.state).toBeDefined()
   })
 })

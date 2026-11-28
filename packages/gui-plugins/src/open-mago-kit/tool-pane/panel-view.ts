@@ -1,8 +1,22 @@
-import type { ToolPaneEvent } from "./contract"
+import { type ToolPaneEvent, type ToolPaneEventInput, validateToolPaneEvent } from "./contract"
+import { redactToolPaneLog, type ToolPaneRedactedLog } from "./stream"
 
 export type ToolPaneReloadStatus = "pending" | "active" | "inactive"
 
 export type ToolPanePanelStatus = "disabled" | "unavailable" | "idle" | "streaming" | "failed"
+
+export type ToolPaneLogLine = {
+  event_id: string
+  level: "debug" | "info" | "warn" | "error"
+  source: string
+} & ToolPaneRedactedLog
+
+export type ToolPaneArtifactRef = {
+  artifact_id: string
+  relative_path: string
+  sha256: string
+  byte_count: number
+}
 
 export type ToolPanePanelView = {
   status: ToolPanePanelStatus
@@ -11,6 +25,20 @@ export type ToolPanePanelView = {
   latestAuditHash: string | undefined
   latestRedactionRules: readonly string[]
   failureReason: string | undefined
+  logs: readonly ToolPaneLogLine[]
+  artifacts: readonly ToolPaneArtifactRef[]
+}
+
+export function toolPaneEventsFromInput<Input>(events: readonly Input[]): readonly ToolPaneEvent[] {
+  return events.flatMap((event) => {
+    if (!isToolPaneEventInput(event)) return []
+
+    try {
+      return [validateToolPaneEvent(event)]
+    } catch {
+      return []
+    }
+  })
 }
 
 export function toolPanePanelView(input: {
@@ -18,7 +46,8 @@ export function toolPanePanelView(input: {
   reloadStatus: ToolPaneReloadStatus
   events: readonly ToolPaneEvent[]
 }): ToolPanePanelView {
-  const latest = input.enabled ? input.events.at(-1) : undefined
+  const visibleEvents = input.enabled ? input.events : []
+  const latest = visibleEvents.at(-1)
 
   const status: ToolPanePanelStatus = !input.enabled
     ? "disabled"
@@ -33,9 +62,44 @@ export function toolPanePanelView(input: {
   return {
     status,
     reloadAvailable: input.enabled && input.reloadStatus === "active",
-    eventCount: input.enabled ? input.events.length : 0,
+    eventCount: visibleEvents.length,
     latestAuditHash: latest?.sidecar_audit.audit_hash,
     latestRedactionRules: latest?.redaction.rules ?? [],
     failureReason: latest?.failure?.reason_code,
+    logs: visibleEvents.flatMap((event) => {
+      if (event.payload.kind !== "log" || event.redaction.secret_scan === "failed") return []
+
+      const redacted = redactToolPaneLog(event.payload.message)
+
+      return [
+        {
+          event_id: event.event_id,
+          level: event.payload.level,
+          source: event.payload.source,
+          message: redacted.message,
+          rules: [...new Set([...event.redaction.rules, ...redacted.rules])],
+          secret_scan:
+            event.redaction.secret_scan === "redacted" || redacted.secret_scan === "redacted"
+              ? "redacted"
+              : "clean",
+        },
+      ]
+    }),
+    artifacts: visibleEvents.flatMap((event) =>
+      event.payload.kind === "artifact"
+        ? [
+            {
+              artifact_id: event.payload.artifact_id,
+              relative_path: event.payload.relative_path,
+              sha256: event.payload.sha256,
+              byte_count: event.payload.byte_count,
+            },
+          ]
+        : [],
+    ),
   }
+}
+
+function isToolPaneEventInput(value: unknown): value is ToolPaneEventInput {
+  return Object(value) === value && !Array.isArray(value)
 }

@@ -11,7 +11,12 @@ import {
 } from "./interfaces"
 import { PRODUCT_ID } from "./identity"
 import { MAGO_ADAPTER_ID, MAGO_SCHEMA_VERSION, MAGO_STABLE_IDS, ToolPane, ToolPaneIpc } from "./contract"
-import { toolPanePanelView } from "./tool-pane"
+import {
+  toolPaneEventsFromInput,
+  toolPanePanelView,
+  type ToolPaneArtifactRef,
+  type ToolPaneLogLine,
+} from "./tool-pane"
 import type definition from "./index"
 
 function Rows(props: { items: readonly string[]; badge: string }) {
@@ -29,18 +34,55 @@ function Rows(props: { items: readonly string[]; badge: string }) {
   )
 }
 
+function ToolPaneLogs(props: { lines: readonly ToolPaneLogLine[]; redacted: string }) {
+  return (
+    <div data-component="open-mago-kit-list">
+      <For each={props.lines}>
+        {(line) => (
+          <div data-component="open-mago-kit-row">
+            <span>
+              {props.redacted} {line.level} {line.source} {line.message}
+            </span>
+            <span data-component="open-mago-kit-badge">{line.secret_scan}</span>
+          </div>
+        )}
+      </For>
+    </div>
+  )
+}
+
+function ToolPaneArtifacts(props: { artifacts: readonly ToolPaneArtifactRef[]; bound: string }) {
+  return (
+    <div data-component="open-mago-kit-list">
+      <For each={props.artifacts}>
+        {(artifact) => (
+          <div data-component="open-mago-kit-row">
+            <span>
+              {artifact.artifact_id} {artifact.relative_path} {artifact.sha256} {artifact.byte_count}
+            </span>
+            <span data-component="open-mago-kit-badge">{props.bound}</span>
+          </div>
+        )}
+      </For>
+    </div>
+  )
+}
+
 const setup: Plugin.Setup<typeof definition> = (ctx) => {
   const ui = ctx.ui
   const preferences = ctx.stores.toolPanePreferences
   const sessions = ctx.stores.toolPaneSessions
   const reload = ctx.use(ToolPaneIpc)
 
-  const paneView = () =>
-    toolPanePanelView({
+  const paneView = () => {
+    const live = reload()
+
+    return toolPanePanelView({
       enabled: preferences.value.enabled,
-      reloadStatus: reload().status,
-      events: [],
+      reloadStatus: live.status,
+      events: live.status === "active" ? toolPaneEventsFromInput(live.value.state()?.events ?? []) : [],
     })
+  }
 
   const requestReload = () => {
     const live = reload()
@@ -132,6 +174,10 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
               ]}
               badge={ctx.t("status.bound")}
             />
+            <h3>{ctx.t("workbench.logs")}</h3>
+            <ToolPaneLogs lines={paneView().logs} redacted={ctx.t("status.redacted")} />
+            <h3>{ctx.t("workbench.artifacts")}</h3>
+            <ToolPaneArtifacts artifacts={paneView().artifacts} bound={ctx.t("status.bound")} />
           </section>
         </Match>
         <Match when={props.tab.id === "traffic"}>

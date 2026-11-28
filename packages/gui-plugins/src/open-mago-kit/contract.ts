@@ -11,6 +11,9 @@ export const ToolPane = Registry.define<{
 
 export const ToolPaneIpc = Ipc.define({
   id: "open-mago-kit.tool-pane",
+  state: Schema.Struct({
+    events: Schema.Array(Schema.Unknown),
+  }),
   methods: {
     reload: {},
   },

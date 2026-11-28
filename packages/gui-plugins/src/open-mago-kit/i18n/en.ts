@@ -27,6 +27,8 @@ export default {
   "workbench.session.count": "Session panes: {{count}}",
   "workbench.reload": "Reload tool pane",
   "workbench.reload.failed": "Tool pane reload failed",
+  "workbench.logs": "Redacted sidecar logs",
+  "workbench.artifacts": "Artifact references",
   "traffic.title": "Traffic console",
   "traffic.description": "Intercept queue, request replay and redacted evidence flow.",
   "traffic.item.queue": "Intercept queue",
