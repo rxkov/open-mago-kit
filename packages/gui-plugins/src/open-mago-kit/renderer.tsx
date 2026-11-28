@@ -1,4 +1,5 @@
 import { For, Match, Switch } from "solid-js"
+import { showToast } from "@opencode/ui/toast"
 import { Command, Panel, SettingsPage, Style, type Command as CommandDefinition, type Plugin } from "@opencode/plugin/gui"
 import styles from "./styles.css?inline"
 import { magoPanelIds, magoTabs, type MagoPanelId } from "./panels"
@@ -9,7 +10,8 @@ import {
   magoToolIds,
 } from "./interfaces"
 import { PRODUCT_ID } from "./identity"
-import { MAGO_ADAPTER_ID, MAGO_SCHEMA_VERSION, MAGO_STABLE_IDS, ToolPane } from "./contract"
+import { MAGO_ADAPTER_ID, MAGO_SCHEMA_VERSION, MAGO_STABLE_IDS, ToolPane, ToolPaneIpc } from "./contract"
+import { toolPanePanelView } from "./tool-pane"
 import type definition from "./index"
 
 function Rows(props: { items: readonly string[]; badge: string }) {
@@ -29,6 +31,30 @@ function Rows(props: { items: readonly string[]; badge: string }) {
 
 const setup: Plugin.Setup<typeof definition> = (ctx) => {
   const ui = ctx.ui
+  const preferences = ctx.stores.toolPanePreferences
+  const sessions = ctx.stores.toolPaneSessions
+  const reload = ctx.use(ToolPaneIpc)
+
+  const paneView = () =>
+    toolPanePanelView({
+      enabled: preferences.value.enabled,
+      reloadStatus: reload().status,
+      events: [],
+    })
+
+  const requestReload = () => {
+    const live = reload()
+
+    if (live.status !== "active") return
+
+    void live.value.reload({ signal: ctx.signal }).catch((cause: unknown) =>
+      showToast({
+        variant: "error",
+        title: ctx.t("workbench.reload.failed"),
+        description: cause instanceof Error ? cause.message : String(cause),
+      }),
+    )
+  }
 
   const titles: Record<MagoPanelId, () => string> = {
     interfaces: () => ctx.t("panel.interfaces"),
@@ -86,6 +112,17 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
           <section data-component="open-mago-kit-panel">
             <h2 data-component="open-mago-kit-title">{ctx.t("workbench.title")}</h2>
             <p data-component="open-mago-kit-copy">{ctx.t("workbench.description")}</p>
+            <p data-component="open-mago-kit-status">
+              {ctx.t("workbench.status", { status: paneView().status })}
+            </p>
+            <p data-component="open-mago-kit-session-count">
+              {ctx.t("workbench.session.count", {
+                count: String(sessions(props.session).value?.paneIds.length ?? 0),
+              })}
+            </p>
+            <ui.Button size="small" disabled={!paneView().reloadAvailable} onClick={requestReload}>
+              {ctx.t("workbench.reload")}
+            </ui.Button>
             <Rows
               items={[
                 ctx.t("workbench.item.recon"),
@@ -119,6 +156,13 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
         </Match>
       </Switch>
     ),
+    focus: (input) => {
+      if (input.restored) return
+
+      void sessions(input.session).update((draft) => {
+        if (!draft.paneIds.includes("workbench")) draft.paneIds.push("workbench")
+      })
+    },
   })
 
   const commands: Record<MagoPanelId, () => string> = {
