@@ -9,8 +9,8 @@
   max-width: 100%;
   padding-inline: 10px;
   /* The elevation draws the hairline; a second border would double it. */
-  border: 0.5px solid transparent;
-  border-radius: 8px;
+  border: 0.5px solid var(--mago-hud-line);
+  border-radius: 0;
   background: var(--v2-background-bg-base);
   box-shadow: var(--v2-elevation-raised);
   font-size: 13px;
@@ -68,8 +68,8 @@
 /* The popover a pill opens, just above it. */
 [data-composer-pill-panel] {
   max-width: calc(100vw - 56px);
-  border: 0.5px solid transparent;
-  border-radius: 10px;
+  border: 0.5px solid var(--mago-hud-line);
+  border-radius: 0;
   background: var(--v2-background-bg-layer-01);
   box-shadow: var(--v2-elevation-floating);
   outline: none;

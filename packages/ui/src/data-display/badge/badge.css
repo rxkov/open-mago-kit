@@ -46,18 +46,18 @@
 [data-component="tag"][data-appearance="standard"] {
   height: 18px;
   padding: 0 6px;
-  border-radius: var(--radius-xs);
-  font-family: var(--font-family-sans);
+  border-radius: 0;
+  font-family: var(--font-family-mono);
   font-size: var(--font-size-small);
   font-style: normal;
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-large);
-  letter-spacing: var(--letter-spacing-normal);
-  font-variant-numeric: normal;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
 }
 
 [data-component="tag"][data-appearance="standard"][data-variant="neutral"] {
-  border: 0.5px solid var(--v2-border-border-base);
-  background: var(--surface-raised-base);
-  color: var(--text-base);
+  border: 0.5px solid var(--mago-hud-line);
+  background: var(--v2-background-bg-layer-03);
+  color: var(--v2-text-text-base);
 }

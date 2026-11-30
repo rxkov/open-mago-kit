@@ -127,10 +127,10 @@
   align-items: center;
   height: 20px;
   padding-inline: 7.5px;
-  border-radius: 5px;
+  border-radius: 0;
   background: var(--tab-group-pill-bg);
   color: var(--tab-group-pill-fg);
-  box-shadow: inset 0 0 0 1px var(--tab-group-pill-border);
+  box-shadow: inset 0 0 0 1px var(--mago-hud-line);
   font-size: 12px;
   font-weight: 500;
   line-height: var(--line-height-compact);

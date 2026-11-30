@@ -6,12 +6,15 @@
   z-index: 50;
   min-width: 200px;
   max-width: 320px;
-  border-radius: var(--radius-md);
-  background-color: var(--surface-raised-stronger-non-alpha);
+  border-radius: 0;
+  background-color: var(--v2-background-bg-deep);
+  font-family: var(--font-family-mono);
 
-  border: 1px solid var(--v2-border-border-muted);
+  border: 1px solid var(--v2-text-text-accent);
   background-clip: padding-box;
-  box-shadow: var(--shadow-md);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--v2-text-text-base) 18%, transparent),
+    0 12px 60px color-mix(in srgb, var(--v2-text-text-base) 20%, transparent);
 
   &:focus-within {
     outline: none;
@@ -19,23 +22,23 @@
 
   [data-slot="popover-header"] {
     display: flex;
-    padding: 12px;
-    padding-bottom: 0;
+    padding: 8px 12px;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
+    border-bottom: 1px solid var(--v2-border-border-base);
 
     [data-slot="popover-title"] {
       flex: 1;
-      color: var(--text-strong);
+      color: var(--v2-text-text-accent);
       margin: 0;
 
-      font-family: var(--font-family-sans);
-      font-size: var(--font-size-base);
+      font-family: var(--font-family-mono);
+      font-size: var(--font-size-small);
       font-style: normal;
-      font-weight: var(--font-weight-medium);
-      line-height: var(--line-height-large);
-      letter-spacing: var(--letter-spacing-normal);
+      font-weight: 700;
+      line-height: var(--line-height-compact, 16px);
+      letter-spacing: 0.06em;
     }
 
     [data-slot="popover-close-button"] {
@@ -44,11 +47,11 @@
   }
 
   [data-slot="popover-description"] {
-    padding: 0 12px;
+    padding: 8px 12px 0;
     margin: 0;
-    color: var(--text-base);
+    color: var(--v2-text-text-base);
 
-    font-family: var(--font-family-sans);
+    font-family: var(--font-family-mono);
     font-size: var(--font-size-small);
     font-style: normal;
     font-weight: var(--font-weight-regular);
@@ -61,6 +64,6 @@
   }
 
   [data-slot="popover-arrow"] {
-    fill: var(--surface-raised-stronger-non-alpha);
+    fill: var(--v2-background-bg-layer-03);
   }
 }

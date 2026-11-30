@@ -9,9 +9,9 @@
   min-width: 0;
   height: 28px;
   padding-inline: 8px;
-  border-radius: 6px;
+  border-radius: 0;
   background-color: var(--v2-background-bg-layer-01);
-  outline: 1px solid transparent;
+  outline: 1px solid var(--mago-hud-line);
   outline-offset: 0;
   transition: outline-color 85ms ease-out;
   color: var(--v2-text-text-base);

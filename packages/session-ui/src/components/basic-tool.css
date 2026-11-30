@@ -259,11 +259,11 @@
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  border-radius: 6px;
-  border: 0.5px solid var(--v2-border-border-base);
+  border-radius: 0;
+  border: 0.5px solid var(--mago-hud-line);
   background: color-mix(in srgb, var(--background-base) 92%, transparent);
   transition:
-    border-color 0.15s ease,
+    border-color var(--mago-hud-duration) ease,
     background-color 0.15s ease,
     color 0.15s ease;
 

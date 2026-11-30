@@ -91,3 +91,129 @@
   line-height: var(--line-height-x-large); /* 120% */
   letter-spacing: var(--letter-spacing-tightest);
 }
+
+[data-mago-frame],
+[data-component="card"],
+[data-dock-surface="shell"],
+[data-dock-surface="tray"],
+[data-slot="dialog-container"],
+[data-component="popover-content"],
+[data-component="hover-card-content"],
+.toast-v2,
+[data-component="context-menu-content"],
+[data-component="context-menu-sub-content"],
+[data-slot="menu-v2-content"],
+[data-component="task-tool-card"],
+[data-component="session-websearch-dock"],
+[data-component="settings-list"],
+.settings-project-empty-card,
+.settings-project-list,
+.provider-model-group,
+[data-composer-pill-panel],
+[data-component="markdown-table"],
+[data-component="markdown-mermaid"],
+[data-slot="session-service-flyout-surface"] {
+  --mago-corner-paint: var(--mago-hud-corner);
+  border-color: var(--mago-hud-line);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.85;
+    background-repeat: no-repeat;
+    background-image:
+      linear-gradient(var(--mago-corner-paint), var(--mago-corner-paint)),
+      linear-gradient(var(--mago-corner-paint), var(--mago-corner-paint)),
+      linear-gradient(var(--mago-corner-paint), var(--mago-corner-paint)),
+      linear-gradient(var(--mago-corner-paint), var(--mago-corner-paint)),
+      linear-gradient(var(--mago-corner-paint), var(--mago-corner-paint)),
+      linear-gradient(var(--mago-corner-paint), var(--mago-corner-paint)),
+      linear-gradient(var(--mago-corner-paint), var(--mago-corner-paint)),
+      linear-gradient(var(--mago-corner-paint), var(--mago-corner-paint));
+    background-size:
+      12px 1px,
+      1px 12px,
+      12px 1px,
+      1px 12px,
+      12px 1px,
+      1px 12px,
+      12px 1px,
+      1px 12px;
+    background-position:
+      top left,
+      top left,
+      top right,
+      top right,
+      bottom left,
+      bottom left,
+      bottom right,
+      bottom right;
+    transition:
+      opacity var(--mago-hud-duration) ease,
+      filter var(--mago-hud-duration) ease;
+  }
+
+  &:is(:hover, :focus-within) {
+    --mago-corner-paint: var(--mago-hud-corner-hot);
+    border-color: var(--mago-hud-line-strong);
+  }
+
+  &:is(:hover, :focus-within)::after {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px var(--mago-hud-glow));
+  }
+}
+
+[data-mago-sweep],
+[data-dock-surface="shell"],
+[data-slot="dialog-container"],
+[data-component="popover-content"],
+[data-component="hover-card-content"],
+.toast-v2,
+[data-component="context-menu-content"],
+[data-slot="menu-v2-content"],
+[data-component="session-websearch-dock"],
+[data-component="settings-list"] {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    background-image: linear-gradient(to right, transparent, var(--mago-hud-corner-hot), transparent);
+    background-size: 100% 1px;
+    background-repeat: no-repeat;
+  }
+
+  &:is(:hover, :focus-within)::before {
+    animation: var(--animate-mago-hud-sweep);
+  }
+}
+
+[data-mago-label] {
+  font-family: var(--font-family-mono);
+  font-size: var(--mago-hud-micro-size);
+  line-height: var(--line-height-tight, 12px);
+  letter-spacing: var(--mago-hud-micro-tracking);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--v2-text-text-muted);
+
+  &::before {
+    content: "[";
+  }
+
+  &::after {
+    content: "]";
+  }
+}
+
+[data-mago-hud-pulse] {
+  animation: var(--animate-mago-hud-pulse);
+}

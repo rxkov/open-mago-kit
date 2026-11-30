@@ -1,0 +1,62 @@
+:root {
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--mago-hud-sweep) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mago-hud-sweep) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.4;
+}
+
+body::after {
+  opacity: 0.75;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--v2-text-text-accent) 16%, transparent) 50%,
+    transparent 100%
+  );
+}
+
+:where(button, input, textarea, select, [role="button"], [data-component], [data-slot]):not(
+    [data-component="progress-circle"],
+    [data-component="activity-ring"],
+    [data-component="avatar"],
+    [data-component="project-avatar"],
+    [data-component="project-icon"],
+    [data-slot="progress-circle-background"],
+    [data-slot="progress-circle-progress"],
+    [data-slot="switch-thumb"]
+  ) {
+  border-radius: 0;
+  font-family: var(--font-family-mono);
+}
+
+:where(button, [role="button"], input, textarea, select, [data-component="button-v2"], [data-component="icon-button-v2"]):is(
+    :hover,
+    :focus-visible
+  ) {
+  outline: 1px solid var(--mago-hud-line-strong);
+  outline-offset: -1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+  }
+}
+
+:root[data-motion="reduce"] body::after {
+  animation: none;
+}

@@ -2,11 +2,11 @@
 [data-component="context-menu-sub-content"] {
   min-width: 8rem;
   overflow: hidden;
-  border: none;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-xs-border);
+  border: 1px solid var(--mago-hud-line);
+  border-radius: 0;
+  box-shadow: var(--v2-elevation-raised);
   background-clip: padding-box;
-  background-color: var(--surface-raised-stronger-non-alpha);
+  background-color: var(--v2-background-bg-layer-03);
   padding: 4px;
   z-index: 100;
   transform-origin: var(--kb-menu-content-transform-origin);
@@ -39,7 +39,7 @@
     align-items: center;
     gap: 8px;
     padding: 4px 8px;
-    border-radius: var(--radius-sm);
+    border-radius: 0;
     cursor: default;
     outline: none;
 
@@ -48,7 +48,7 @@
     font-weight: var(--font-weight-medium);
     line-height: var(--line-height-large);
     letter-spacing: var(--letter-spacing-normal);
-    color: var(--text-strong);
+    color: var(--v2-text-text-base);
 
     transition-property: background-color, color;
     transition-duration: var(--transition-duration);
@@ -56,18 +56,18 @@
     user-select: none;
 
     &:hover {
-      background-color: var(--surface-raised-base-hover);
+      background-color: var(--v2-overlay-simple-overlay-hover);
     }
 
     &[data-disabled] {
-      color: var(--text-weak);
+      color: var(--v2-text-text-muted);
       pointer-events: none;
     }
   }
 
   [data-slot="context-menu-sub-trigger"] {
     &[data-expanded] {
-      background: var(--surface-raised-base-hover);
+      background: var(--v2-overlay-simple-overlay-hover);
       outline: none;
       border: none;
     }
@@ -87,7 +87,7 @@
 
   [data-slot="context-menu-item-description"] {
     font-size: var(--font-size-x-small);
-    color: var(--text-weak);
+    color: var(--v2-text-text-muted);
   }
 
   [data-slot="context-menu-separator"] {
@@ -103,11 +103,11 @@
     font-weight: var(--font-weight-medium);
     line-height: var(--line-height-large);
     letter-spacing: var(--letter-spacing-normal);
-    color: var(--text-weak);
+    color: var(--v2-text-text-muted);
   }
 
   [data-slot="context-menu-arrow"] {
-    fill: var(--surface-raised-stronger-non-alpha);
+    fill: var(--v2-background-bg-layer-03);
   }
 }
 

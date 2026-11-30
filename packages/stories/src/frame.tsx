@@ -1,4 +1,5 @@
 import "../../app/src/index.css"
+import "./lab.css"
 
 import { createResource, Show, type Component, type JSX } from "solid-js"
 import { Dynamic, render } from "solid-js/web"
@@ -48,9 +49,10 @@ function Frame() {
 
         return (
           <Decorators
-            scheme={scheme(override === "light" || override === "dark" ? override : (globals.theme ?? "light"))}
+            scheme={scheme(override === "light" || override === "dark" ? override : (globals.theme ?? "dark"))}
             fullscreen={fullscreen}
             file={loaded().file}
+            id={query.get("id") ?? ""}
           >
             {draw ? draw(args) : component && <Dynamic component={component} {...args} />}
           </Decorators>
@@ -60,19 +62,30 @@ function Frame() {
   )
 }
 
-function Decorators(props: { scheme: ColorScheme; fullscreen: boolean; file: string; children: JSX.Element }) {
+function Decorators(props: { scheme: ColorScheme; fullscreen: boolean; file: string; id: string; children: JSX.Element }) {
   return (
     <StoryProviders scheme={props.scheme} direction={globals.direction} locale={globals.locale}>
       <div
+        data-mago-shell
+        data-mago-panel
         style={{
           // The wrapper fits inside the page's 1rem padding so scrolling a locator into view doesn't shift the story.
+          position: "relative",
           "min-height": props.fullscreen ? "100vh" : "calc(100vh - 2rem)",
-          padding: props.fullscreen ? "0" : "24px",
-          "background-color": "var(--background-base)",
-          color: "var(--text-base)",
+          padding: props.fullscreen ? "0" : "16px",
+          "background-color": "var(--v2-background-bg-deep)",
+          color: "var(--v2-text-text-base)",
+          display: "flex",
+          "flex-direction": "column",
         }}
       >
-        <PluginStory file={props.file}>{props.children}</PluginStory>
+        <div data-mago-story-head>
+          <span data-mago-label>{props.id}</span>
+          <span data-mago-story-file>{props.file}</span>
+        </div>
+        <div data-mago-story-surface data-mago-frame data-mago-sweep>
+          <PluginStory file={props.file}>{props.children}</PluginStory>
+        </div>
       </div>
     </StoryProviders>
   )

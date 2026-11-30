@@ -21,6 +21,9 @@ Pair with \`Button\` or \`Tag\` for quick actions.
 
 ### Theming/tokens
 - Uses \`data-component="card"\` with variant data attributes.
+- Framing uses \`--mago-hud-line\`, \`--mago-hud-line-strong\`, \`--mago-hud-corner\`, and \`--mago-hud-glow\`.
+- \`--mago-hud-duration\` and \`--mago-hud-sweep-duration\` collapse to \`0ms\` under reduced motion.
+- Add \`data-mago-frame\` to opt another surface into the corner-bracket recipe; \`data-mago-label\` wraps copy in bracketed micro labels.
 
 `
 

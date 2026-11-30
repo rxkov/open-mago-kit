@@ -22,8 +22,10 @@
     overflow: clip;
     padding: 8px 12px 12px;
     background-color: var(--v2-background-bg-base);
-    border-radius: 10px;
-    box-shadow: var(--v2-elevation-raised);
+    border-radius: 0;
+    box-shadow:
+      var(--v2-elevation-raised),
+      inset 0 0 0 1px var(--mago-hud-line);
   }
 
   [data-slot="question-header"] {

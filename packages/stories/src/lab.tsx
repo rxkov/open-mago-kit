@@ -1,4 +1,5 @@
 import "../../app/src/index.css"
+import "./lab.css"
 
 import { createSignal, onCleanup } from "solid-js"
 import { render } from "solid-js/web"
@@ -27,7 +28,16 @@ function StandaloneLab() {
 
   return (
     <StoryProviders>
-      <main style={{ display: "flex", height: "100dvh" }}>
+      <main
+        data-mago-shell
+        style={{
+          display: "flex",
+          height: "100dvh",
+          position: "relative",
+          "background-color": "var(--v2-background-bg-deep)",
+          color: "var(--v2-text-text-base)",
+        }}
+      >
         <LabBrowser
           params={params()}
           setParams={(patch) => {
@@ -50,5 +60,5 @@ function StandaloneLab() {
   )
 }
 
-document.title = "OpenCode Components Lab"
+document.title = "MAGO KIT / Components Lab"
 render(StandaloneLab, document.getElementById("story-root")!)
