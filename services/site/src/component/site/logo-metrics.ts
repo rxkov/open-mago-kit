@@ -10,7 +10,6 @@ export const logoMetrics: Record<string, Record<string, { aspect: number; densit
     cisco: { aspect: 1.905, density: 0.239, centerY: 0.081 },
     cloudflare: { aspect: 3.03, density: 0.299, centerY: 0.066 },
     github: { aspect: 3.636, density: 0.516, centerY: 0.058 },
-    hackerone: { aspect: 5.128, density: 0.289, centerY: 0.136 },
     ibm: { aspect: 2.667, density: 0.357, centerY: -0.005 },
     inditex: { aspect: 4.854, density: 0.509, centerY: -0.018 },
     intel: { aspect: 2.564, density: 0.427, centerY: 0.079 },

@@ -24,7 +24,7 @@ export const logoWalls = {
     { name: "Lenovo", logo: "lenovo" },
     { name: "Linear", logo: "linear" },
     // Measured and ready to swap in: Shopee ("shopee"), Shopify ("shopify"), MongoDB ("mongodb"),
-    // Inditex ("inditex"), Zara ("zara"), HackerOne ("hackerone") and Bosch ("bosch").
+    // Inditex ("inditex"), Zara ("zara") and Bosch ("bosch").
   ].map((item) => ({
     name: item.name,
     logo: `/logos/companies/${item.logo}.svg`,
