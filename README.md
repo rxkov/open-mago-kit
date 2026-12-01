@@ -1,5 +1,5 @@
 <h1 align="center">open-mago-kit</h1>
-<p align="center">Open MAGO Kit — a local Mac TUI shell with phosphor theming, typed sidecar contracts and explicit authorization gates. The desktop GUI is secondary.</p>
+<p align="center">Open MAGO Kit — a local Mac GUI shell with phosphor theming, typed sidecar contracts and explicit authorization gates. CLI/TUI is secondary.</p>
 <p align="center">Provenance, license and compatibility pins live in <code>NOTICE</code>, <code>LICENSE</code>, <code>CHANGELOG.md</code> and the local sidecar configuration.</p>
 
 ## Local checkout
@@ -12,8 +12,8 @@ OPEN_MAGO_KIT_DIR=../open-mago-kit ../mago-kit/scripts/bootstrap-fork.sh
 
 ## Runtime
 
-- Primary surface: CLI/TUI.
-- Secondary surface: desktop GUI.
+- Primary surface: desktop GUI.
+- Secondary surface: CLI/TUI.
 - Native authority: `mago-kit` sidecar.
 - TUI authority: `packages/tui/src/feature-plugins/open-mago-kit`.
 - GUI authority: `packages/gui-plugins/src/open-mago-kit`.
@@ -22,13 +22,13 @@ OPEN_MAGO_KIT_DIR=../open-mago-kit ../mago-kit/scripts/bootstrap-fork.sh
 
 ## Product priority
 
-The CLI/TUI is the product. The desktop GUI is a secondary compatibility surface, not a delivery target.
+The desktop GUI is the product. CLI/TUI and sidecar commands are secondary compatibility surfaces.
 
-- An unqualified request to open, run, implement, fix or test means CLI/TUI plus sidecar evidence.
-- Do not add GUI-first features, GUI-only flows, GUI notifications or desktop validation gates by default.
-- A task must explicitly name the GUI as its target before changing `packages/gui-plugins`, `packages/desktop` or the Electron app.
-- Acceptance is CLI/TUI behavior backed by the sidecar, even when a matching GUI surface already exists.
-- Do not launch the desktop app as a smoke test or use GUI readiness as a success gate.
+- An unqualified request to open, run, implement, fix or test means GUI behavior backed by sidecar evidence.
+- Do not add TUI-first features or TUI-only flows by default.
+- A task must explicitly name TUI as its target before changing `packages/tui`.
+- Acceptance is GUI behavior backed by the sidecar, even when a matching CLI/TUI surface already exists.
+- Launching the desktop app and using GUI readiness are valid smoke tests and success gates for GUI work.
 
 ## Shell entrypoints
 

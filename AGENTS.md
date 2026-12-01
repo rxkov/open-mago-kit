@@ -5,12 +5,19 @@
 
 ## Scope Priority
 
-- The CLI/TUI is the product. The desktop GUI is a secondary compatibility surface, not a delivery target.
-- Treat unqualified requests to open, run, implement, fix or test as CLI/TUI work backed by the `mago-kit` sidecar.
-- Do not add GUI-first features, GUI-only flows, GUI notifications or desktop validation gates by default.
-- Do not change `packages/gui-plugins`, `packages/desktop` or the Electron app unless the request explicitly names GUI/desktop as the target.
-- Do not launch the desktop app as a smoke test or use GUI readiness as a success gate. GUI diagnostics are opt-in only.
-- GUI parity may follow a completed CLI/TUI capability; it never replaces CLI/TUI acceptance evidence.
+- The desktop GUI is the product. CLI/TUI and sidecar commands are secondary compatibility surfaces.
+- Treat unqualified requests to open, run, implement, fix or test as GUI work in `packages/app`, `packages/ui`, `packages/gui-plugins` and `packages/desktop`, backed by the `mago-kit` sidecar.
+- GUI features, GUI flows and GUI validation are the default delivery target; do not add TUI-first features or TUI-only flows by default.
+- Do not change `packages/tui` unless the request explicitly names TUI as the target.
+- Launching the desktop app and using GUI readiness are valid smoke tests and success gates for GUI work.
+- CLI/TUI parity may follow a completed GUI capability; it never replaces GUI acceptance evidence.
+
+## Change Safety
+
+- Implement only the requested concern. Do not bundle branding, theme, system-prompt, TUI-logo, CLI-command, or app-shell changes into a WebSec or rotation change.
+- Do not run global `oxlint --fix` or a broad formatter as part of feature work. Classify and repair specific changes instead; restore unrelated hunks only when proven unrelated.
+- Do not equate a source build with an installed build. See [Native WebSec and Rotation](./specs/v2/websec-native.md) for the prod version gate, packaging, stale-service cleanup, and global plugin registration.
+- Fingerprint/key rotation is native OpenCode plugin work: `@dmmop/opencode-key-rotator` in `~/.config/opencode/opencode.json` and `@dmmop/opencode-key-rotator/tui` in `~/.config/opencode/cli.json`. Never route it through a model or an LLM tool.
 
 ## Live TUI Testing
 
