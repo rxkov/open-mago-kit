@@ -70,9 +70,16 @@ async function runSidecar(
 
   if (decodedStdout._tag === "None") throw new ToolPaneContractError("SCHEMA_MISMATCH", "sidecar replay stdout is invalid")
 
-  const value: ToolPaneReplayInput = JSON.parse(decodedStdout.value)
+  let value: unknown
 
-  return validateToolPaneReplayDecision(value)
+  try {
+    value = JSON.parse(decodedStdout.value)
+  } catch {
+    throw new ToolPaneContractError("SCHEMA_MISMATCH", "sidecar replay stdout is not valid JSON")
+  }
+
+  // SAFETY: JSON.parse returns unknown; schema validation below enforces ToolPaneReplayInput contract.
+  return validateToolPaneReplayDecision(value as ToolPaneReplayInput)
 }
 
 function sidecarCommand(): SidecarCommand {

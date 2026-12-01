@@ -16,7 +16,7 @@ import {
 import { constants, homedir, hostname, setPriority, tmpdir } from "node:os"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { prepareDevElectron } from "./dev-electron"
+import { prepareDevElectron, withDevElectronEntry } from "./dev-electron"
 import { downloadCliToResources, windowsify } from "./utils"
 
 type ServerSource = { type: "build" } | { type: "download"; version: string }
@@ -38,10 +38,11 @@ async function main() {
 }
 
 async function prepareDesktop() {
-  await Promise.all([
-    $`bun run install-electron`,
-    $`bun ./script/copy-icons.ts ${process.env.OPENCODE_CHANNEL ?? "dev"}`,
-  ])
+  const electron = join(import.meta.dirname, "../node_modules/electron/dist")
+
+  if (!existsSync(electron)) await $`bun run install-electron`
+
+  await $`bun ./script/copy-icons.ts ${process.env.OPENCODE_CHANNEL ?? "dev"}`
 
   if (process.platform === "darwin") process.env.ELECTRON_EXEC_PATH = await prepareDevElectron()
 }
@@ -91,7 +92,7 @@ async function prepareServer(source: ServerSource) {
 function buildWebUi() {
   const started = performance.now()
 
-  const build = Bun.spawn(["bun", "run", "build"], {
+  const build = Bun.spawn(["bun", "--bun", "run", "build"], {
     cwd: join(import.meta.dirname, "../../app"),
     env: { ...process.env, VITE_OPENCODE_SERVER_MODE: "origin" },
     stdio: ["ignore", "ignore", "ignore"],
@@ -232,8 +233,8 @@ function cloneLockedDevProfile() {
 async function startDesktop(args: string[]) {
   // Bun's implicit spawn environment omits values set during preparation.
   process.exitCode = await Bun.spawn(
-    ["node", fileURLToPath(new URL("../bin/electron-vite.js", import.meta.resolve("electron-vite"))), "dev", ...args],
-    { env: process.env, stdio: ["inherit", "inherit", "inherit"] },
+    ["bun", "--bun", fileURLToPath(new URL("../bin/electron-vite.js", import.meta.resolve("electron-vite"))), "dev", ...args],
+    { env: withDevElectronEntry(process.env), stdio: ["inherit", "inherit", "inherit"] },
   ).exited
 }
 

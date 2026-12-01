@@ -17,27 +17,39 @@ import {
   type Pin,
 } from "./pin-board-machine"
 
-// The wordmark as a 78×14 pin grid: 1 = counter shadow, 2 = "open", 3 = "code".
-const GRID = [
-  "..................................................................33..........",
-  "..................................................................33..........",
-  "22222222..22222222..22222222..222222....33333333..33333333..33333333..33333333",
-  "22222222..22222222..22222222..222222....33333333..33333333..33333333..33333333",
-  "22....22..22....22..22....22..22....22..33........33....33..33....33..33....33",
-  "22....22..22....22..22....22..22....22..33........33....33..33....33..33....33",
-  "22111122..22111122..22222222..22111122..33111111..33111133..33111133..33333333",
-  "22111122..22111122..22222222..22111122..33111111..33111133..33111133..33333333",
-  "22111122..22111122..22111111..22111122..33111111..33111133..33111133..33111111",
-  "22111122..22111122..22111111..22111122..33111111..33111133..33111133..33111111",
-  "22222222..22222222..22222222..22111122..33333333..33333333..33333333..33333333",
-  "22222222..22222222..22222222..22111122..33333333..33333333..33333333..33333333",
-  "..........22..................................................................",
-  "..........22..................................................................",
-]
-
 const COLS = 78
 
 const ROWS = 14
+
+const GRID = (() => {
+  const canvas = document.createElement("canvas")
+  canvas.width = COLS
+  canvas.height = ROWS
+  const ctx = canvas.getContext("2d")
+
+  if (!ctx) return Array.from({ length: ROWS }, () => ".".repeat(COLS))
+
+  const font = getComputedStyle(document.documentElement).getPropertyValue("--font-family-mono").trim()
+  let size = 14
+  ctx.fillStyle = "#ffffff"
+  ctx.textBaseline = "top"
+
+  if (font) ctx.font = `700 ${size}px ${font}`
+
+  while (size > 4 && ctx.measureText("[M] MAGO KIT").width > COLS - 2) {
+    size -= 1
+
+    if (font) ctx.font = `700 ${size}px ${font}`
+  }
+
+  ctx.fillText("[M] MAGO KIT", 1, 1)
+
+  const data = ctx.getImageData(0, 0, COLS, ROWS).data
+
+  return Array.from({ length: ROWS }, (_, y) =>
+    Array.from({ length: COLS }, (_, x) => (data[(y * COLS + x) * 4 + 3] > 80 ? "3" : ".")).join(""),
+  )
+})()
 
 export type PinEntrance = "sweep" | "chain"
 
@@ -1024,18 +1036,12 @@ function readColors(stage: HTMLElement) {
   }
 
   const token = (name: string, fallback: string) => rgb(style.getPropertyValue(name).trim(), fallback)
-  const bg = rgb(style.backgroundColor, "#161616")
-  const faint = token("--v2-icon-icon-faint", "#5c5c5c")
+  const bg = rgb(style.backgroundColor, "#000000")
+  const accent = token("--v2-text-text-accent", "#00ff66")
 
-  const levels = [
-    bg,
-    mix(bg, faint, 0.5),
-    token("--v2-icon-icon-muted", "#808080"),
-    token("--v2-icon-icon-base", "#dbdbdb"),
-    faint,
-  ]
+  const levels = [bg, mix(bg, accent, 0.5), accent, accent, mix(bg, accent, 0.25)]
 
-  const brand = token("--v2-orange-500", "#ffa478")
+  const brand = accent
   const dark = bg[0] * 0.2126 + bg[1] * 0.7152 + bg[2] * 0.0722 < 128
   const black = [0, 0, 0]
 

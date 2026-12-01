@@ -1,7 +1,28 @@
-import { For, Match, Switch } from "solid-js"
+import { For, Match, onCleanup, Switch } from "solid-js"
+import { createStore } from "solid-js/store"
 import { showToast } from "@opencode/ui/toast"
-import { Command, Panel, SettingsPage, Style, type Command as CommandDefinition, type Plugin } from "@opencode/plugin/gui"
+import {
+  createKeyed,
+  Command,
+  MenuItem,
+  Panel,
+  SettingsPage,
+  Style,
+  type Command as CommandDefinition,
+  type MenuItem as MenuItemDefinition,
+  type Plugin,
+} from "@opencode/plugin/gui"
+import { WebSec } from "@opencode/schema/websec"
+import { Osint } from "@opencode/schema/osint"
 import styles from "./styles.css?inline"
+import webSecStyles from "./websec.css?inline"
+import { WebSecWorkbench, type WebSecRequest } from "./websec"
+import { webSecDropRequest, webSecReplayRequest, webSecViewFromRecords } from "./websec-native"
+import { OsintWorkbench } from "./osint/osint"
+import osintStyles from "./osint/osint.css?inline"
+import { osintModules } from "./osint/fixtures"
+import type { OsintContextNote } from "./osint/types"
+import { osintViewFromRecords } from "./osint-native"
 import { magoPanelIds, magoTabs, type MagoPanelId } from "./panels"
 import {
   magoCliCommands,
@@ -10,7 +31,7 @@ import {
   magoToolIds,
 } from "./interfaces"
 import { PRODUCT_ID } from "./identity"
-import { MAGO_ADAPTER_ID, MAGO_SCHEMA_VERSION, MAGO_STABLE_IDS, ToolPane, ToolPaneIpc } from "./contract"
+import { MAGO_ADAPTER_ID, MAGO_SCHEMA_VERSION, MAGO_STABLE_IDS, OsintIpc, ToolPane, ToolPaneIpc, WebSecIpc } from "./contract"
 import {
   toolPaneEventsFromInput,
   toolPanePanelView,
@@ -18,6 +39,12 @@ import {
   type ToolPaneLogLine,
 } from "./tool-pane"
 import type definition from "./index"
+
+type WebSecStore = {
+  captureUrl: string
+  captureDecision?: string
+  decision?: string
+}
 
 function Rows(props: { items: readonly string[]; badge: string }) {
   return (
@@ -73,6 +100,14 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
   const preferences = ctx.stores.toolPanePreferences
   const sessions = ctx.stores.toolPaneSessions
   const reload = ctx.use(ToolPaneIpc)
+  const websec = ctx.use(WebSecIpc)
+  const osint = ctx.use(OsintIpc)
+
+  const [web, setWeb] = createStore<WebSecStore>({
+    captureUrl: "",
+  })
+
+  const [osintNotes, setOsintNotes] = createStore<OsintContextNote[]>([])
 
   const paneView = () => {
     const live = reload()
@@ -98,10 +133,152 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
     )
   }
 
+  const websecView = () => {
+    const live = websec()
+
+    if (live.status !== "active") return { requests: [], findings: [], payloads: [] }
+
+    return webSecViewFromRecords(live.value.state()?.records ?? [])
+  }
+
+  const osintView = () => {
+    const live = osint()
+
+    if (live.status !== "active") return { runs: [], findings: [] }
+
+    return osintViewFromRecords(live.value.state()?.records ?? [])
+  }
+
+  const websecFailed = (title: string) => (cause: unknown) =>
+    showToast({
+      variant: "error",
+      title,
+      description: cause instanceof Error ? cause.message : String(cause),
+    })
+
+  createKeyed(
+    () => ctx.servers.list().map((id) => ({ id, client: ctx.servers.get(id)?.client })),
+    (servers) => {
+      for (const server of servers) {
+        if (!server.client) continue
+
+        const offWeb = server.client
+          .rpc(WebSec.Definition)
+          .events.on("evidence", (event) => {
+            const live = websec()
+
+            if (live.status !== "active") return
+
+            void live.value.record(event.data, { signal: ctx.signal }).catch(websecFailed(ctx.t("websec.action.failed")))
+          })
+
+        const offOsint = server.client
+          .rpc(Osint.Definition)
+          .events.on("evidence", (event) => {
+            const live = osint()
+
+            if (live.status !== "active") return
+
+            void live.value.record(event.data, { signal: ctx.signal }).catch(websecFailed(ctx.t("websec.action.failed")))
+          })
+
+        onCleanup(() => {
+          offWeb()
+          offOsint()
+        })
+      }
+    },
+    {
+      equals: (previous, next) =>
+        previous.length === next.length &&
+        previous.every((server, index) => server.id === next[index]?.id && server.client === next[index]?.client),
+    },
+  )
+
+  const replayWebSec = (request: WebSecRequest) => {
+    const input = webSecReplayRequest(request)
+
+    if (!input) {
+      showToast({ variant: "error", title: ctx.t("websec.replay.unavailable") })
+
+      return
+    }
+
+    const live = websec()
+
+    if (live.status !== "active") {
+      showToast({ variant: "error", title: ctx.t("websec.replay.unavailable") })
+
+      return
+    }
+
+    void live.value.replay(input, { signal: ctx.signal }).then(
+      (decision) => setWeb("decision", decision.reason_code),
+      websecFailed(ctx.t("websec.action.failed")),
+    )
+  }
+
+  const dropWebSec = (request: WebSecRequest) => {
+    const input = webSecDropRequest(request)
+
+    if (!input) {
+      showToast({ variant: "error", title: ctx.t("websec.replay.unavailable") })
+
+      return
+    }
+
+    const live = websec()
+
+    if (live.status !== "active") {
+      showToast({ variant: "error", title: ctx.t("websec.replay.unavailable") })
+
+      return
+    }
+
+    void Promise.resolve(live.value.drop(input, { signal: ctx.signal })).then(
+      (decision) => setWeb("decision", decision.reason_code),
+      websecFailed(ctx.t("websec.action.failed")),
+    )
+  }
+
+  const captureWebSec = (url: string) => {
+    const live = websec()
+
+    if (live.status !== "active") {
+      showToast({ variant: "error", title: ctx.t("websec.capture.failed") })
+
+      return
+    }
+
+    void live.value.capture({ url }, { signal: ctx.signal }).then(
+      (decision) => setWeb("captureDecision", decision.reason_code),
+      websecFailed(ctx.t("websec.capture.failed")),
+    )
+  }
+
+  const captureOsint = (moduleId: string, target: string) => {
+    const live = osint()
+
+    if (live.status !== "active") {
+      showToast({ variant: "error", title: ctx.t("osint.run.start") })
+
+      return
+    }
+
+    void live.value
+      .capture({ target, target_type: "domain", module: moduleId || "osint_module", mode: "passive" }, { signal: ctx.signal })
+      .then(
+        () => undefined,
+        websecFailed(ctx.t("osint.run.start")),
+      )
+  }
+
   const titles: Record<MagoPanelId, () => string> = {
     interfaces: () => ctx.t("panel.interfaces"),
     tools: () => ctx.t("panel.tools"),
     traffic: () => ctx.t("panel.traffic"),
+    websec: () => ctx.t("panel.websec"),
+    osint: () => ctx.t("panel.osint"),
     activity: () => ctx.t("panel.activity"),
   }
 
@@ -116,6 +293,8 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
   }
 
   ctx.add(Style, styles)
+  ctx.add(Style, webSecStyles)
+  ctx.add(Style, osintStyles)
 
   ctx.add(ToolPane, {
     id: "workbench",
@@ -190,6 +369,60 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
             />
           </section>
         </Match>
+        <Match when={props.tab.id === "websec"}>
+          <WebSecWorkbench
+            t={(key, vars) => ctx.t(key, vars)}
+            requests={websecView().requests}
+            findings={websecView().findings}
+            payloads={websecView().payloads}
+            decision={web.decision}
+            captureUrl={web.captureUrl}
+            captureDecision={web.captureDecision}
+            onCaptureUrlChange={(url) => setWeb("captureUrl", url)}
+            onCapture={captureWebSec}
+            onForward={replayWebSec}
+            onDrop={dropWebSec}
+            onReplay={replayWebSec}
+          />
+        </Match>
+        <Match when={props.tab.id === "osint"}>
+          <OsintWorkbench
+            t={(key, vars) => ctx.t(key, vars)}
+            modules={osintModules}
+            findings={osintView().findings}
+            runs={osintView().runs}
+            graph={{ nodes: [], edges: [] }}
+            stats={{ modules: osintModules.length, findings: osintView().findings.length, activeRuns: osintView().runs.filter((r) => r.state === "running" || r.state === "queued").length, critical: osintView().findings.filter((f) => f.severity === "critical").length, coverage: 0 }}
+            onRun={captureOsint}
+            notes={osintNotes}
+            selectedTarget="mago.team"
+            scopeTarget="mago.team"
+            scopeAuthorized={true}
+            onAddContext={(note) => {
+
+              const item = { id: `note-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, ...note, createdAt: new Date().toISOString() }
+
+              setOsintNotes(osintNotes.length, item)
+
+              const current = ctx.screen.current()
+
+              if (current) {
+                current.composer.attach({
+                  type: "note",
+                  origin: ctx.id,
+                  commentID: item.id,
+                  label: item.title,
+                  title: item.title,
+                  subtitle: item.source,
+                  icon: "magnifying-glass",
+                  subject: `[OSINT ${item.source}] ${item.title}\n${item.body}`,
+                  comment: "",
+                })
+                showToast({ variant: "success", title: ctx.t("osint.context.attached") })
+              }
+            }}
+          />
+        </Match>
         <Match when={props.tab.id === "activity"}>
           <section data-component="open-mago-kit-panel">
             <h2 data-component="open-mago-kit-title">{ctx.t("activity.title")}</h2>
@@ -215,7 +448,14 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
     interfaces: () => ctx.t("command.interfaces"),
     tools: () => ctx.t("command.tools"),
     traffic: () => ctx.t("command.traffic"),
+    websec: () => ctx.t("command.websec"),
+    osint: () => ctx.t("command.osint"),
     activity: () => ctx.t("command.activity"),
+  }
+
+  const discovery: Partial<Record<MagoPanelId, Pick<CommandDefinition, "bind" | "featured" | "suggested">>> = {
+    websec: { bind: "mod+shift+w", featured: true, suggested: true },
+    osint: { bind: "mod+shift+o", featured: true, suggested: true },
   }
 
   for (const id of magoPanelIds) {
@@ -229,8 +469,51 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
       },
       section: "navigation",
       run: () => open(id),
+      ...discovery[id],
     }))
   }
+
+  ctx.add(MenuItem, (): MenuItemDefinition | undefined => {
+    const session = ctx.sessions.current()
+
+    if (!session) return undefined
+
+    const key = `${ctx.id}:websec`
+
+    return {
+      menu: "session.panel",
+      id: "websec",
+      get title() {
+        return commands.websec()
+      },
+      opened: ctx.layout.state(key, session) !== "closed",
+      icon: "shield",
+      keybind: "websec",
+      order: 30,
+      run: () => open("websec"),
+    }
+  })
+
+  ctx.add(MenuItem, (): MenuItemDefinition | undefined => {
+    const session = ctx.sessions.current()
+
+    if (!session) return undefined
+
+    const key = `${ctx.id}:osint`
+
+    return {
+      menu: "session.panel",
+      id: "osint",
+      get title() {
+        return commands.osint()
+      },
+      opened: ctx.layout.state(key, session) !== "closed",
+      icon: "magnifying-glass",
+      keybind: "osint",
+      order: 31,
+      run: () => open("osint"),
+    }
+  })
 
   ctx.add(SettingsPage, {
     id: PRODUCT_ID,

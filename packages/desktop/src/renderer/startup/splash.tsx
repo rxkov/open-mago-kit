@@ -12,15 +12,33 @@ export function LoadingSplash(props: {
   onDrawStart: () => void
   onDrawEnd: () => void
 }) {
+  let ended = false
+
+  const finish = () => {
+    if (ended) return
+    ended = true
+    props.onDrawEnd()
+  }
+
   onMount(() => {
-    if (!props.drawingPaused) return
+    const fallback = window.setTimeout(() => {
+      if (props.firstLaunch) finish()
+    }, 1400)
+
+    if (!props.drawingPaused) {
+
+      onCleanup(() => window.clearTimeout(fallback))
+
+      return
+    }
+
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
 
     const start = () => {
       if (document.visibilityState !== "visible" || !document.hasFocus()) return
       props.onDrawStart()
 
-      if (motion.matches) props.onDrawEnd()
+      if (motion.matches) finish()
     }
 
     window.addEventListener("focus", start)
@@ -28,6 +46,7 @@ export function LoadingSplash(props: {
     motion.addEventListener("change", start)
     start()
     onCleanup(() => {
+      window.clearTimeout(fallback)
       window.removeEventListener("focus", start)
       document.removeEventListener("visibilitychange", start)
       motion.removeEventListener("change", start)
@@ -51,6 +70,7 @@ export function LoadingSplash(props: {
       fallback={
         <div
           data-component="startup-splash"
+          data-mago-shell
           class="h-dvh w-screen flex flex-col items-center justify-center"
           classList={{
             "bg-v2-background-bg-deep": props.deep,
@@ -63,6 +83,7 @@ export function LoadingSplash(props: {
     >
       <div
         data-component="first-launch-splash"
+        data-mago-shell
         data-drawing={props.drawingPaused ? "pending" : "running"}
         aria-hidden="true"
         class="h-dvh w-screen bg-v2-background-bg-base"
@@ -73,16 +94,16 @@ export function LoadingSplash(props: {
           "padding-inline": "32px",
         }}
         onAnimationEnd={(event) => {
-          if (event.animationName === "first-launch-wordmark-draw") props.onDrawEnd()
+          if (event.animationName === "first-launch-wordmark-draw") finish()
         }}
       >
         <div class="relative size-full">
           <div class="absolute inset-x-0 top-[25.375%]">
             <div class="mx-auto w-full max-w-[720px]">
               <Wordmark
-                outline
                 fade={false}
                 muted={false}
+                outline
                 class="mx-auto block h-auto w-4/5 text-v2-icon-icon-faint opacity-50"
               />
             </div>

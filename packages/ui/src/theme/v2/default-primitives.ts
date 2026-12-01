@@ -1,7 +1,7 @@
 import type { V2ColorValue } from "../types"
 
 /** Default v2 hue ramps from `v2/styles/colors.css` (OC-2). Alpha ramps live in CSS only. */
-export const V2_PRIMITIVES_DEFAULT: Record<string, V2ColorValue> = {
+export const V2_PRIMITIVES_DEFAULT = {
   "v2-grey-50": "#ffffffff",
   "v2-grey-100": "#fafafaff",
   "v2-grey-200": "#f2f2f2ff",
@@ -51,18 +51,18 @@ export const V2_PRIMITIVES_DEFAULT: Record<string, V2ColorValue> = {
   "v2-yellow-1000": "#8e7231ff",
   "v2-yellow-1100": "#68552bff",
   "v2-yellow-1200": "#4b4025ff",
-  "v2-green-100": "#e7f9eaff",
-  "v2-green-200": "#d0f0d5ff",
-  "v2-green-300": "#b8e9c1ff",
-  "v2-green-400": "#96e3a6ff",
-  "v2-green-500": "#6bd586ff",
-  "v2-green-600": "#49c970ff",
-  "v2-green-700": "#2eaf5aff",
-  "v2-green-800": "#198b43ff",
-  "v2-green-900": "#1d783cff",
-  "v2-green-1000": "#196130ff",
-  "v2-green-1100": "#164c26ff",
-  "v2-green-1200": "#14361dff",
+  "v2-green-100": "#a8ffd8ff",
+  "v2-green-200": "#6fffc4ff",
+  "v2-green-300": "#2dbd7cff",
+  "v2-green-400": "#00ff66ff",
+  "v2-green-500": "#00c050ff",
+  "v2-green-600": "#00874fff",
+  "v2-green-700": "#00802fff",
+  "v2-green-800": "#003d17ff",
+  "v2-green-900": "#00330fff",
+  "v2-green-1000": "#002a0cff",
+  "v2-green-1100": "#002108ff",
+  "v2-green-1200": "#001705ff",
   "v2-cyan-100": "#e2f7fbff",
   "v2-cyan-200": "#c4edf4ff",
   "v2-cyan-300": "#a3e4efff",
@@ -111,4 +111,4 @@ export const V2_PRIMITIVES_DEFAULT: Record<string, V2ColorValue> = {
   "v2-pink-1000": "#8c2d61ff",
   "v2-pink-1100": "#6f284fff",
   "v2-pink-1200": "#5c1d3fff",
-}
+} satisfies Record<string, V2ColorValue>
