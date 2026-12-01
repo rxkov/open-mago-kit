@@ -642,7 +642,8 @@ export function stream(request: LLMRequest, options?: StreamOptions): Stream.Str
 
 export function generate(request: LLMRequest, options?: StreamOptions): Effect.Effect<LLMResponse, AIError, Service> {
   return Effect.gen(function* () {
-    return yield* (yield* Service).generate(request, options)
+    const service = yield* Service
+    return yield* service.generate(request, options)
   })
 }
 
