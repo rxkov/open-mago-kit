@@ -6,8 +6,21 @@
   "type": "module",
   "exports": {
     "./tool-pane": "./tool-pane/index.ts",
+    "./tool-pane/capture": "./tool-pane/capture.ts",
+    "./tool-pane/client": "./tool-pane/client.ts",
+    "./tool-pane/contract": "./tool-pane/contract.ts",
+    "./tool-pane/events-client": "./tool-pane/events-client.ts",
+    "./tool-pane/hash": "./tool-pane/hash.ts",
+    "./tool-pane/publish-client": "./tool-pane/publish-client.ts",
     "./tool-pane/replay": "./tool-pane/replay.ts",
-    "./tool-pane/sidecar-replay-gate": "./tool-pane/sidecar-replay-gate.ts"
+    "./tool-pane/sidecar-capture-gate": "./tool-pane/sidecar-capture-gate.ts",
+    "./tool-pane/sidecar-replay-gate": "./tool-pane/sidecar-replay-gate.ts",
+    "./websec": "./websec/index.ts",
+    "./websec/contract": "./websec/contract.ts",
+    "./websec/service": "./websec/service.ts",
+    "./osint": "./osint/index.ts",
+    "./osint/contract": "./osint/contract.ts",
+    "./osint/service": "./osint/service.ts"
   },
   "scripts": {
     "test": "bun test",
@@ -15,6 +28,7 @@
     "typecheck:tsc": "tsc --noEmit"
   },
   "dependencies": {
+    "@opencode/schema": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

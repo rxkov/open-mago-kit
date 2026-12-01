@@ -14,7 +14,7 @@ export const TOOL_PANE_LIFECYCLE_STATES = [
   "failed",
 ] as const
 
-export const TOOL_PANE_PAYLOAD_KINDS = ["status", "log", "artifact", "finding_ref"] as const
+export const TOOL_PANE_PAYLOAD_KINDS = ["status", "log", "artifact", "finding_ref", "http_request"] as const
 
 export const TOOL_PANE_REDACTION_RULES = [
   "token",
@@ -77,7 +77,23 @@ export type ToolPanePayload =
       sha256: string
       byte_count: number
     }
-  | { kind: "finding_ref"; finding_id: string; severity: string; source_pane_id: string }
+  | {
+      kind: "finding_ref"
+      finding_id: string
+      severity: "info" | "low" | "medium" | "high" | "critical"
+      source_pane_id: string
+    }
+  | {
+      kind: "http_request"
+      request_id: string
+      method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | "HEAD" | "OPTIONS"
+      url: string
+      status: number
+      mime_type: string
+      byte_count: number
+      duration_ms: number
+      source_pane_id: string
+    }
 
 export type ToolPaneEvent = {
   schema_version: "1.0.0"
@@ -212,6 +228,30 @@ const PAYLOAD_FIELDS: Record<PayloadKind, FieldRules> = {
   finding_ref: {
     allowed: new Set(["kind", "finding_id", "severity", "source_pane_id"]),
     required: ["kind", "finding_id", "severity", "source_pane_id"],
+  },
+  http_request: {
+    allowed: new Set([
+      "kind",
+      "request_id",
+      "method",
+      "url",
+      "status",
+      "mime_type",
+      "byte_count",
+      "duration_ms",
+      "source_pane_id",
+    ]),
+    required: [
+      "kind",
+      "request_id",
+      "method",
+      "url",
+      "status",
+      "mime_type",
+      "byte_count",
+      "duration_ms",
+      "source_pane_id",
+    ],
   },
 }
 
@@ -475,31 +515,87 @@ function validatePayload(value: ToolPaneInputValue): ToolPanePayload {
     return { kind: "artifact", artifact_id: artifactId, relative_path: relativePath, sha256, byte_count: byteCount }
   }
 
-  const findingId = requirePatternString(
-    /^fnd_[a-z0-9]{8,64}$/,
+  if (kind === "finding_ref") {
+    const findingId = requirePatternString(
+      /^fnd_[a-z0-9]{8,64}$/,
+      record,
+      "finding_id",
+      "INVALID_PAYLOAD",
+      "finding_ref payload is invalid",
+    )
+
+    const severity = requireEnum(
+      ["info", "low", "medium", "high", "critical"] as const,
+      record,
+      "severity",
+      "INVALID_PAYLOAD",
+      "finding_ref payload is invalid",
+    )
+
+    const sourcePaneId = requirePatternString(
+      ID_PATTERNS.pane_id,
+      record,
+      "source_pane_id",
+      "INVALID_PAYLOAD",
+      "finding_ref payload is invalid",
+    )
+
+    return { kind: "finding_ref", finding_id: findingId, severity, source_pane_id: sourcePaneId }
+  }
+
+  const requestId = requirePatternString(
+    /^req_[a-z0-9]{8,64}$/,
     record,
-    "finding_id",
+    "request_id",
     "INVALID_PAYLOAD",
-    "finding_ref payload is invalid",
+    "http_request payload is invalid",
   )
 
-  const severity = requireEnum(
-    ["info", "low", "medium", "high", "critical"] as const,
+  const method = requireEnum(
+    ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"] as const,
     record,
-    "severity",
+    "method",
     "INVALID_PAYLOAD",
-    "finding_ref payload is invalid",
+    "http_request payload is invalid",
   )
+
+  const url = requireString(record, "url", "INVALID_PAYLOAD", "http_request payload is invalid")
+
+  if (url.length > 2048 || (!url.startsWith("http://") && !url.startsWith("https://"))) {
+    throw new ToolPaneContractError("INVALID_PAYLOAD", "http_request payload is invalid")
+  }
+
+  const status = requireInteger(record, "status", 0, "INVALID_PAYLOAD", "http_request payload is invalid")
+
+  if (status > 599) throw new ToolPaneContractError("INVALID_PAYLOAD", "http_request payload is invalid")
+
+  const mimeType = requireString(record, "mime_type", "INVALID_PAYLOAD", "http_request payload is invalid")
+
+  if (mimeType.length > 128) throw new ToolPaneContractError("INVALID_PAYLOAD", "http_request payload is invalid")
+
+  const byteCount = requireInteger(record, "byte_count", 0, "INVALID_PAYLOAD", "http_request payload is invalid")
+
+  const durationMs = requireInteger(record, "duration_ms", 0, "INVALID_PAYLOAD", "http_request payload is invalid")
 
   const sourcePaneId = requirePatternString(
     ID_PATTERNS.pane_id,
     record,
     "source_pane_id",
     "INVALID_PAYLOAD",
-    "finding_ref payload is invalid",
+    "http_request payload is invalid",
   )
 
-  return { kind: "finding_ref", finding_id: findingId, severity, source_pane_id: sourcePaneId }
+  return {
+    kind: "http_request",
+    request_id: requestId,
+    method,
+    url,
+    status,
+    mime_type: mimeType,
+    byte_count: byteCount,
+    duration_ms: durationMs,
+    source_pane_id: sourcePaneId,
+  }
 }
 
 function validateAudit(value: ToolPaneInputValue): ToolPaneEvent["sidecar_audit"] {
