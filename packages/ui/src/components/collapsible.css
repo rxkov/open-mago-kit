@@ -23,7 +23,7 @@
     align-self: stretch;
     cursor: default;
     user-select: none;
-    color: var(--text-base);
+    color: var(--v2-text-text-base);
 
     [data-slot="collapsible-arrow"] {
       opacity: 0;
@@ -34,7 +34,7 @@
 
     [data-slot="collapsible-arrow-icon"] {
       display: inline-flex;
-      color: var(--icon-weaker);
+      color: var(--v2-icon-icon-faint);
       transform: translateZ(0) rotate(-90deg);
       transition: transform 0.15s ease;
       will-change: transform;
@@ -53,7 +53,7 @@
     letter-spacing: var(--letter-spacing-normal);
 
     /* &:hover { */
-    /*   background-color: var(--surface-base); */
+    /*   background-color: var(--v2-background-bg-layer-01); */
     /* } */
     &:focus-visible {
       outline: 2px solid var(--v2-border-border-focus);
@@ -111,7 +111,7 @@
       padding: 0;
 
       /* &:hover { */
-      /*   color: var(--text-strong); */
+      /*   color: var(--v2-text-text-base); */
       /* } */
       &[data-disabled] {
         cursor: not-allowed;

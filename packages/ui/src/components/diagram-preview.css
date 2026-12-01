@@ -32,8 +32,20 @@
     user-select: none;
     /* A zoomed diagram fades out in the padding instead of being cut at the edge; a fitted one never reaches it. */
     mask-image:
-      linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent),
-      linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+      linear-gradient(
+        to right,
+        transparent,
+        var(--v2-alpha-dark-100) 12px,
+        var(--v2-alpha-dark-100) calc(100% - 12px),
+        transparent
+      ),
+      linear-gradient(
+        to bottom,
+        transparent,
+        var(--v2-alpha-dark-100) 12px,
+        var(--v2-alpha-dark-100) calc(100% - 12px),
+        transparent
+      );
     mask-composite: intersect;
 
     &[data-zoomed] {

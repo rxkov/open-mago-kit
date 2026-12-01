@@ -4,9 +4,7 @@
   z-index: 50;
   /* Only the open preview takes clicks, so nothing left on screen while it closes blocks the page. */
   pointer-events: none;
-  --image-preview-shadow:
-    0 15px 45px 0 rgba(19, 16, 16, 0.35), 0 3.35px 10.051px 0 rgba(19, 16, 16, 0.25),
-    0 0.998px 2.993px 0 rgba(19, 16, 16, 0.2);
+  --image-preview-shadow: var(--v2-elevation-floating);
 
   /* The preview dims the page itself, in step with the image's flight, instead of the dialog stack's overlay. */
   [data-slot="image-preview-scrim"] {
@@ -126,8 +124,20 @@
     user-select: none;
     /* A zoomed image fades out in the padding instead of being cut at the edge; a fitted one never reaches it. */
     mask-image:
-      linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent),
-      linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+      linear-gradient(
+        to right,
+        transparent,
+        var(--v2-alpha-dark-100) 12px,
+        var(--v2-alpha-dark-100) calc(100% - 12px),
+        transparent
+      ),
+      linear-gradient(
+        to bottom,
+        transparent,
+        var(--v2-alpha-dark-100) 12px,
+        var(--v2-alpha-dark-100) calc(100% - 12px),
+        transparent
+      );
     mask-composite: intersect;
 
     &[data-zoomed] {

@@ -9,12 +9,13 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 6px;
+    border-radius: 0;
     color: var(--v2-text-text-base);
     user-select: none;
     outline: none;
     padding: 0;
     cursor: default;
+    --mago-corner-paint: currentColor;
   }
 
   [data-component="icon-button-v2"]:focus {
@@ -24,12 +25,13 @@
   [data-component="icon-button-v2"]:is(:focus-visible, [data-state="focus"]):not(:disabled) {
     outline: 2px solid var(--v2-border-border-focus);
     outline-offset: 2px;
+    box-shadow: 0 0 8px var(--mago-hud-glow);
   }
 
   [data-component="icon-button-v2"][data-size="small"] {
     width: 20px;
     height: 20px;
-    border-radius: 4px;
+    border-radius: 0;
   }
 
   [data-component="icon-button-v2"][data-size="normal"] {
@@ -50,7 +52,7 @@
   [data-component="icon-button-v2"][data-variant="neutral"] {
     background-color: var(--v2-background-bg-button-neutral);
     color: var(--v2-text-text-base);
-    box-shadow: var(--v2-elevation-button-neutral);
+    box-shadow: none;
   }
 
   [data-component="icon-button-v2"][data-variant="neutral"]:is(:hover, [data-state="hover"]):not(:disabled) {

@@ -112,9 +112,18 @@
 [data-composer-pill-panel],
 [data-component="markdown-table"],
 [data-component="markdown-mermaid"],
-[data-slot="session-service-flyout-surface"] {
+[data-slot="session-service-flyout-surface"],
+[data-component="text-input-v2"],
+[data-component="select-v2"],
+[data-component="checkbox"],
+[data-component="switch"],
+[data-component="diff-changes"],
+[data-component="progress"],
+[data-component="loader"] {
   --mago-corner-paint: var(--mago-hud-corner);
-  border-color: var(--mago-hud-line);
+  --mago-corner-size: 12px;
+  position: relative;
+  border-color: transparent;
 
   &::after {
     content: "";
@@ -134,14 +143,14 @@
       linear-gradient(var(--mago-corner-paint), var(--mago-corner-paint)),
       linear-gradient(var(--mago-corner-paint), var(--mago-corner-paint));
     background-size:
-      12px 1px,
-      1px 12px,
-      12px 1px,
-      1px 12px,
-      12px 1px,
-      1px 12px,
-      12px 1px,
-      1px 12px;
+      var(--mago-corner-size) 1px,
+      1px var(--mago-corner-size),
+      var(--mago-corner-size) 1px,
+      1px var(--mago-corner-size),
+      var(--mago-corner-size) 1px,
+      1px var(--mago-corner-size),
+      var(--mago-corner-size) 1px,
+      1px var(--mago-corner-size);
     background-position:
       top left,
       top left,
@@ -158,13 +167,54 @@
 
   &:is(:hover, :focus-within) {
     --mago-corner-paint: var(--mago-hud-corner-hot);
-    border-color: var(--mago-hud-line-strong);
   }
 
   &:is(:hover, :focus-within)::after {
     opacity: 1;
     filter: drop-shadow(0 0 6px var(--mago-hud-glow));
   }
+}
+
+@media (forced-colors: active) {
+  [data-mago-frame],
+  [data-component="card"],
+  [data-dock-surface="shell"],
+  [data-dock-surface="tray"],
+  [data-slot="dialog-container"],
+  [data-component="popover-content"],
+  [data-component="hover-card-content"],
+  .toast-v2,
+  [data-component="context-menu-content"],
+  [data-component="context-menu-sub-content"],
+  [data-slot="menu-v2-content"],
+  [data-component="task-tool-card"],
+  [data-component="session-websearch-dock"],
+  [data-component="settings-list"],
+  .settings-project-empty-card,
+  .settings-project-list,
+  .provider-model-group,
+  [data-composer-pill-panel],
+  [data-component="markdown-table"],
+  [data-component="markdown-mermaid"],
+  [data-slot="session-service-flyout-surface"],
+  [data-component="text-input-v2"],
+  [data-component="select-v2"],
+  [data-component="checkbox"],
+  [data-component="switch"],
+  [data-component="diff-changes"],
+  [data-component="progress"],
+  [data-component="loader"] {
+    border-color: CanvasText;
+  }
+}
+
+[data-component="text-input-v2"],
+[data-component="select-v2"],
+[data-component="checkbox"],
+[data-component="switch"],
+[data-component="loader"],
+[data-component="progress"] {
+  --mago-corner-size: 5px;
 }
 
 [data-mago-sweep],

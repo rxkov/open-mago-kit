@@ -38,7 +38,7 @@ export default {
     </div>
   ),
   parameters: {
-    frameBackground: "#fff",
+    frameBackground: "var(--v2-background-bg-deep)",
     layout: "padded",
     docs: {
       description: {

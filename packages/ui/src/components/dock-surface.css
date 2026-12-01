@@ -1,11 +1,9 @@
 [data-dock-surface="shell"] {
   background-color: var(--v2-background-bg-deep);
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--v2-text-text-base) 18%, transparent),
-    0 12px 60px color-mix(in srgb, var(--v2-text-text-base) 20%, transparent);
+  box-shadow: 0 12px 60px color-mix(in srgb, var(--v2-text-text-base) 20%, transparent);
   position: relative;
   z-index: 10;
-  border: 1px solid var(--v2-border-border-base);
+  border: 1px solid transparent;
   border-radius: 0;
   overflow: clip;
 }
@@ -19,7 +17,7 @@
 
 [data-dock-surface="tray"] {
   background-color: var(--v2-background-bg-deep);
-  border: 1px solid var(--v2-border-border-base);
+  border: 1px solid transparent;
   position: relative;
   z-index: 0;
   border-radius: 0;

@@ -8,7 +8,7 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  background-color: var(--background-stronger);
+  background-color: var(--v2-background-bg-layer-03);
   overflow: clip;
 
   [data-slot="tabs-list"] {
@@ -31,7 +31,7 @@
       flex-grow: 1;
       height: 100%;
       border-bottom: 1px solid var(--v2-border-border-base);
-      background-color: var(--background-base);
+      background-color: var(--v2-background-bg-base);
     }
 
     &:empty::after {
@@ -45,7 +45,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    color: var(--text-base);
+    color: var(--v2-text-text-base);
     font-family: var(--font-family-sans);
     font-size: 14px;
     font-style: normal;
@@ -57,7 +57,7 @@
     max-width: 280px;
     border-bottom: 1px solid var(--v2-border-border-base);
     border-inline-end: 1px solid var(--v2-border-border-base);
-    background-color: var(--background-base);
+    background-color: var(--v2-background-bg-base);
 
     [data-slot="tabs-trigger"] {
       display: flex;
@@ -101,7 +101,7 @@
 
     &:disabled {
       pointer-events: none;
-      color: var(--text-weaker);
+      color: var(--v2-text-text-faint);
     }
 
     &:focus-visible {
@@ -110,7 +110,7 @@
     }
 
     &:has([data-selected]) {
-      color: var(--text-strong);
+      color: var(--v2-text-text-base);
       background-color: transparent;
       border-bottom-color: transparent;
 
@@ -120,7 +120,7 @@
     }
 
     &:hover:not(:disabled):not([data-selected]) {
-      color: var(--text-strong);
+      color: var(--v2-text-text-base);
     }
 
     &:has([data-slot="tabs-trigger-close-button"]) {
@@ -150,7 +150,7 @@
   #review-panel &[data-variant="normal"][data-orientation="horizontal"],
   #bottom-panel &[data-variant="normal"][data-orientation="horizontal"],
   #terminal-panel &[data-variant="normal"][data-orientation="horizontal"] {
-    background-color: var(--background-stronger);
+    background-color: var(--v2-background-bg-layer-03);
 
     [data-slot="tabs-list"] {
       height: var(--tabs-bar-height);
@@ -159,7 +159,7 @@
       --tabs-review-gap: 16px;
       --tabs-review-fade: 16px;
       gap: var(--tabs-review-gap);
-      background-color: var(--background-stronger);
+      background-color: var(--v2-background-bg-layer-03);
       border-bottom: 1px solid var(--v2-border-border-base);
 
       &::after {
@@ -168,7 +168,7 @@
 
       > .sticky {
         border-bottom: none;
-        background-color: var(--background-stronger);
+        background-color: var(--v2-background-bg-layer-03);
 
         &::before {
           content: "";
@@ -178,11 +178,11 @@
           inset-inline-end: 100%;
           width: var(--tabs-review-fade);
           pointer-events: none;
-          background: linear-gradient(90deg, transparent, var(--background-stronger));
+          background: linear-gradient(90deg, transparent, var(--v2-background-bg-layer-03));
         }
 
         &:dir(rtl)::before {
-          background: linear-gradient(270deg, transparent, var(--background-stronger));
+          background: linear-gradient(270deg, transparent, var(--v2-background-bg-layer-03));
         }
       }
     }
@@ -197,7 +197,7 @@
       border-radius: var(--tabs-compact-pill-radius);
       background-color: transparent;
       gap: 8px;
-      color: var(--text-weak);
+      color: var(--v2-text-text-muted);
       transition:
         color 120ms ease,
         background-color 120ms ease,
@@ -210,7 +210,7 @@
         right: 0;
         bottom: calc((var(--tabs-compact-pill-height) - var(--tabs-bar-height)) / 2);
         height: 1px;
-        background-color: var(--text-strong);
+        background-color: var(--v2-text-text-base);
         opacity: 0;
         transform: scaleX(0.75);
         transform-origin: center;
@@ -233,8 +233,8 @@
       }
 
       &:has([data-selected]) {
-        color: var(--text-strong);
-        background-color: var(--surface-base-active);
+        color: var(--v2-text-text-base);
+        background-color: var(--v2-background-bg-layer-02);
         border-color: var(--v2-border-border-base);
 
         &::after {
@@ -244,8 +244,8 @@
       }
 
       &:hover:not(:disabled):not(:has([data-selected])) {
-        color: var(--text-base);
-        background-color: var(--surface-base-hover);
+        color: var(--v2-text-text-base);
+        background-color: var(--v2-overlay-simple-overlay-hover);
       }
 
       [data-slot="tabs-trigger"] {
@@ -337,7 +337,7 @@
 
     [data-slot="tabs-trigger-wrapper"] {
       border: none;
-      color: var(--text-base);
+      color: var(--v2-text-text-base);
       background-color: transparent;
       border-bottom-width: 2px;
       border-bottom-style: solid;
@@ -359,13 +359,13 @@
       }
 
       &:has([data-selected]) {
-        color: var(--text-strong);
+        color: var(--v2-text-text-base);
         background-color: transparent;
-        border-bottom-color: var(--icon-strong-base);
+        border-bottom-color: var(--v2-border-border-strong);
       }
 
       &:hover:not(:disabled):not([data-selected]) {
-        color: var(--text-strong);
+        color: var(--v2-text-text-base);
       }
 
       &:has([data-slot="tabs-trigger-close-button"]) {
@@ -385,7 +385,7 @@
       height: auto;
       padding: 6px 0;
       gap: 4px;
-      background-color: var(--background-base);
+      background-color: var(--v2-background-bg-base);
 
       &::after {
         display: none;
@@ -395,8 +395,9 @@
     [data-slot="tabs-trigger-wrapper"] {
       height: 32px;
       border: none;
-      border-radius: var(--radius-sm);
+      border-radius: 0;
       background-color: transparent;
+      box-shadow: inset 0 0 0 1px var(--mago-hud-line);
       gap: 0;
       font-family: var(--font-family-sans);
       font-size: var(--font-size-small);
@@ -413,17 +414,18 @@
       }
 
       &:hover:not(:disabled) {
-        background-color: var(--surface-base-hover);
-        color: var(--text-strong);
+        background-color: color-mix(in srgb, var(--v2-text-text-accent) 10%, transparent);
+        color: var(--v2-text-text-base);
       }
 
       &:active:not(:disabled),
       &:has([data-selected]) {
-        background-color: var(--surface-base-active);
+        background-color: var(--v2-background-bg-layer-02);
+        box-shadow: inset 0 -2px 0 var(--mago-hud-corner);
       }
 
       &:has([data-selected]) {
-        color: var(--text-strong);
+        color: var(--v2-text-text-base);
       }
     }
   }
@@ -437,7 +439,7 @@
   max-width: 320px;
   padding-inline: var(--tabs-compact-pill-padding-x, 4px);
   overflow: hidden;
-  color: var(--text-strong);
+  color: var(--v2-text-text-base);
   opacity: 0.6;
 }
 
@@ -448,9 +450,9 @@
   right: 0;
   top: calc((var(--tabs-bar-height, 48px) - var(--tabs-compact-pill-height, 24px)) / 2);
   height: var(--tabs-compact-pill-height, 24px);
-  border: 1px solid var(--v2-border-border-base);
-  border-radius: var(--tabs-compact-pill-radius, 6px);
-  background-color: var(--surface-base-active);
+  border: 1px solid var(--mago-hud-line-strong);
+  border-radius: 0;
+  background-color: var(--v2-background-bg-layer-02);
 }
 
 [data-component="tabs-drag-preview"]::after {
@@ -460,7 +462,7 @@
   right: 0;
   bottom: 0;
   height: 1px;
-  background-color: var(--text-strong);
+  background-color: var(--v2-text-text-base);
 }
 
 [data-component="tabs-drag-preview"] > * {
@@ -623,22 +625,22 @@
     linear-gradient(
       to right,
       transparent,
-      #000 var(--tab-strip-fade-start, 0px),
-      #000 calc(100% - var(--tab-strip-add, 0px) - var(--tab-strip-fade-end, 0px)),
+      var(--v2-alpha-dark-100) var(--tab-strip-fade-start, 0px),
+      var(--v2-alpha-dark-100) calc(100% - var(--tab-strip-add, 0px) - var(--tab-strip-fade-end, 0px)),
       transparent calc(100% - var(--tab-strip-add, 0px))
     ),
-    linear-gradient(to left, #000 var(--tab-strip-add, 0px), transparent var(--tab-strip-add, 0px));
+    linear-gradient(to left, var(--v2-alpha-dark-100) var(--tab-strip-add, 0px), transparent var(--tab-strip-add, 0px));
 
   &:dir(rtl) {
     mask-image:
       linear-gradient(
         to left,
         transparent,
-        #000 var(--tab-strip-fade-start, 0px),
-        #000 calc(100% - var(--tab-strip-add, 0px) - var(--tab-strip-fade-end, 0px)),
+        var(--v2-alpha-dark-100) var(--tab-strip-fade-start, 0px),
+        var(--v2-alpha-dark-100) calc(100% - var(--tab-strip-add, 0px) - var(--tab-strip-fade-end, 0px)),
         transparent calc(100% - var(--tab-strip-add, 0px))
       ),
-      linear-gradient(to right, #000 var(--tab-strip-add, 0px), transparent var(--tab-strip-add, 0px));
+      linear-gradient(to right, var(--v2-alpha-dark-100) var(--tab-strip-add, 0px), transparent var(--tab-strip-add, 0px));
   }
 }
 

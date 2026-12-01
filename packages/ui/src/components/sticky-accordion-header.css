@@ -2,7 +2,7 @@
   position: sticky;
   top: calc(var(--sticky-accordion-top, 0px) + var(--sticky-accordion-offset, 0px));
   z-index: 10;
-  background-color: var(--background-stronger);
+  background-color: var(--v2-background-bg-layer-03);
 }
 
 /* Items overlap by a pixel, so the next header would paint over the bottom of this one's inset ring. */

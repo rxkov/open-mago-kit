@@ -52,7 +52,7 @@ file-tree-container.opencode-pierre-file-tree {
   padding-inline-end: 8px;
   overflow: clip;
   border: none;
-  border-radius: 6px;
+  border-radius: 0;
   background-color: transparent;
   color: var(--v2-text-text-muted);
   text-align: start;
@@ -69,9 +69,10 @@ file-tree-container.opencode-pierre-file-tree {
 }
 
 [data-component="file-tree-v2"] [data-slot="file-tree-v2-row"]:is(:hover, [data-item-context-hover="true"]) {
-  --file-tree-v2-row-overlay: var(--v2-overlay-simple-overlay-hover);
+  --file-tree-v2-row-overlay: color-mix(in srgb, var(--v2-text-text-accent) 10%, transparent);
 
-  background-color: var(--v2-overlay-simple-overlay-hover);
+  background-color: var(--file-tree-v2-row-overlay);
+  box-shadow: inset 2px 0 0 var(--mago-hud-corner);
 }
 
 [data-component="file-tree-v2"] [data-slot="file-tree-v2-row"][data-selected] {
@@ -92,19 +93,19 @@ file-tree-container.opencode-pierre-file-tree {
 [data-component="file-tree-v2"]
   [data-slot="file-tree-v2-row"][data-selected]
   > svg:is([data-icon-token="astro"], [data-icon-token="database"], [data-icon-token="vite"]) {
-  color: light-dark(#a631be, #d568ea);
+  color: var(--v2-icon-icon-accent);
 }
 
 [data-component="file-tree-v2"]
   [data-slot="file-tree-v2-row"][data-selected]
   > svg:is([data-icon-token="babel"], [data-icon-token="browserslist"], [data-icon-token="javascript"]) {
-  color: light-dark(#d5a910, #ffd452);
+  color: var(--v2-icon-icon-accent);
 }
 
 [data-component="file-tree-v2"]
   [data-slot="file-tree-v2-row"][data-selected]
   > svg:is([data-icon-token="bash"], [data-icon-token="markdown"], [data-icon-token="svgo"], [data-icon-token="vue"]) {
-  color: light-dark(#199f43, #5ecc71);
+  color: var(--v2-icon-icon-accent);
 }
 
 [data-component="file-tree-v2"]
@@ -119,7 +120,7 @@ file-tree-container.opencode-pierre-file-tree {
     [data-icon-token="vscode"],
     [data-icon-token="webpack"]
   ) {
-  color: light-dark(#1a85d4, #69b1ff);
+  color: var(--v2-icon-icon-accent);
 }
 
 [data-component="file-tree-v2"]
@@ -131,11 +132,11 @@ file-tree-container.opencode-pierre-file-tree {
     [data-icon-token="terraform"],
     [data-icon-token="wasm"]
   ) {
-  color: light-dark(#693acf, #9d6afb);
+  color: var(--v2-icon-icon-accent);
 }
 
 [data-component="file-tree-v2"] [data-slot="file-tree-v2-row"][data-selected] > svg[data-icon-token="bun"] {
-  color: light-dark(#594c5b, #79697b);
+  color: var(--v2-icon-icon-accent);
 }
 
 [data-component="file-tree-v2"]
@@ -150,25 +151,25 @@ file-tree-container.opencode-pierre-file-tree {
     [data-icon-token="zig"],
     [data-icon-token="zip"]
   ) {
-  color: light-dark(#d47628, #ffa359);
+  color: var(--v2-icon-icon-accent);
 }
 
 [data-component="file-tree-v2"]
   [data-slot="file-tree-v2-row"][data-selected]
   > svg:is([data-icon-token="go"], [data-icon-token="react"], [data-icon-token="tailwind"]) {
-  color: light-dark(#1ca1c7, #68cdf2);
+  color: var(--v2-icon-icon-accent);
 }
 
 [data-component="file-tree-v2"]
   [data-slot="file-tree-v2-row"][data-selected]
   > svg:is([data-icon-token="graphql"], [data-icon-token="image"], [data-icon-token="sass"]) {
-  color: light-dark(#d32a61, #ff678d);
+  color: var(--v2-icon-icon-accent);
 }
 
 [data-component="file-tree-v2"]
   [data-slot="file-tree-v2-row"][data-selected]
   > svg:is([data-icon-token="mcp"], [data-icon-token="prettier"], [data-icon-token="table"]) {
-  color: light-dark(#17a5af, #64d1db);
+  color: var(--v2-icon-icon-accent);
 }
 
 [data-component="file-tree-v2"]
@@ -180,7 +181,7 @@ file-tree-container.opencode-pierre-file-tree {
     [data-icon-token="svelte"],
     [data-icon-token="yml"]
   ) {
-  color: light-dark(#d52c36, #ff6762);
+  color: var(--v2-icon-icon-accent);
 }
 
 /* Every row ends in the change letter or a blank end that sticks inside the pane while long rows

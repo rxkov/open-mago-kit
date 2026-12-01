@@ -10,11 +10,9 @@
   background-color: var(--v2-background-bg-deep);
   font-family: var(--font-family-mono);
 
-  border: 1px solid var(--v2-text-text-accent);
+  border: 1px solid transparent;
   background-clip: padding-box;
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--v2-text-text-base) 18%, transparent),
-    0 12px 60px color-mix(in srgb, var(--v2-text-text-base) 20%, transparent);
+  box-shadow: 0 12px 60px color-mix(in srgb, var(--v2-text-text-base) 20%, transparent);
 
   &:focus-within {
     outline: none;

@@ -38,10 +38,10 @@
   }
 
   [data-slot="diff-changes-additions"] {
-    color: var(--text-diff-add-base);
+    color: var(--v2-state-fg-success);
   }
 
   [data-slot="diff-changes-deletions"] {
-    color: var(--text-diff-delete-base);
+    color: var(--v2-state-fg-danger);
   }
 }

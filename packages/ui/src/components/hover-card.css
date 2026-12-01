@@ -13,9 +13,9 @@
   background-color: var(--v2-background-bg-layer-03);
   pointer-events: auto;
 
-  border: 1px solid var(--v2-border-border-muted);
+  border: 1px solid transparent;
   background-clip: padding-box;
-  box-shadow: var(--v2-elevation-floating);
+  box-shadow: 0 8px 32px color-mix(in srgb, var(--v2-text-text-base) 18%, transparent);
 
   transform-origin: var(--kb-hovercard-content-transform-origin);
 

@@ -29,7 +29,7 @@ export default {
   tags: ["autodocs"],
   parameters: {
     frameHeight: "360px",
-    frameBackground: "#fff",
+    frameBackground: "var(--v2-background-bg-deep)",
     docs: {
       description: {
         component: docs,

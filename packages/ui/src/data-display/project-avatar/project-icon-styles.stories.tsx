@@ -61,18 +61,18 @@ const STARS_KEY = "opencode.lab.project-icon-styles.starred"
 
 const SURFACES = {
   dark: {
-    background: "#141414",
-    text: "#ededed",
-    muted: "#8a8a8a",
-    hairline: "rgba(255, 255, 255, 0.08)",
-    ring: "rgba(255, 255, 255, 0.85)",
+    background: "var(--v2-background-bg-deep)",
+    text: "var(--v2-text-text-base)",
+    muted: "var(--v2-text-text-faint)",
+    hairline: "var(--v2-border-border-muted)",
+    ring: "var(--v2-border-border-focus)",
   },
   light: {
-    background: "#fafafa",
-    text: "#171717",
-    muted: "#737373",
-    hairline: "rgba(0, 0, 0, 0.08)",
-    ring: "rgba(0, 0, 0, 0.8)",
+    background: "var(--v2-background-bg-layer-01)",
+    text: "var(--v2-text-text-base)",
+    muted: "var(--v2-text-text-muted)",
+    hairline: "var(--v2-border-border-base)",
+    ring: "var(--v2-border-border-strong)",
   },
 }
 
@@ -553,8 +553,8 @@ function Star(props: { on: boolean; muted: string; onToggle: () => void }) {
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
         <path
           d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"
-          fill={props.on ? "#f5b301" : "none"}
-          stroke={props.on ? "#f5b301" : props.muted}
+          fill={props.on ? "var(--v2-text-text-accent)" : "none"}
+          stroke={props.on ? "var(--v2-text-text-accent)" : props.muted}
           stroke-width="1.2"
           stroke-linejoin="round"
         />

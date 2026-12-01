@@ -43,7 +43,7 @@ export default {
     fallback: "O",
     variant: "orange",
     src: "",
-    generated: "opencode",
+    generated: "mago-kit",
     label: "",
     unread: false,
   } satisfies ProjectAvatarProps,

@@ -23,8 +23,8 @@ describe("icon emphasis", () => {
 
 describe("focus ring colour", () => {
   test.each([
-    { mode: "light", expected: "var(--v2-green-400)", fallback: "var(--v2-blue-500)" },
-    { mode: "dark", expected: "var(--v2-green-400)", fallback: "var(--v2-blue-400)" },
+    { mode: "light", expected: "var(--v2-green-100)", fallback: "var(--v2-blue-500)" },
+    { mode: "dark", expected: "var(--v2-green-100)", fallback: "var(--v2-blue-400)" },
   ] as const)("$mode keeps the phosphor focus override and interactive fallback", ({ mode, expected, fallback }) => {
     expect(resolveThemeV2(theme)[mode]["v2-border-border-focus"]).toBe(expected)
     expect(
@@ -46,9 +46,9 @@ describe("contrast icon-button tokens", () => {
   test("OC-2 dark mode uses a light background and an inverse icon matching the base surface", () => {
     const tokens = resolveThemeV2(theme).dark
     expect(tokens["v2-background-bg-icon-button-contrast"]).toBe("var(--v2-grey-400)")
-    expect(tokens["v2-grey-400"]).toBe("#c4c8c4")
+    expect(tokens["v2-grey-400"]).toBe("#b3b6b3")
     expect(tokens["v2-icon-icon-inverse"]).toBe(tokens["v2-background-bg-base"])
-    expect(tokens["v2-grey-1100"]).toBe("#050805")
+    expect(tokens["v2-grey-1100"]).toBe("#000000")
     expect(tokens["v2-background-bg-contrast"]).toBe("var(--v2-grey-700)")
     expect(tokens["v2-text-text-contrast"]).toBe("var(--v2-grey-50)")
   })

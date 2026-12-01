@@ -5,8 +5,8 @@
   --text-shimmer-index: 0;
   --text-shimmer-spread: 5.2ch;
   --text-shimmer-gutter: calc(var(--text-shimmer-spread) + 1ch);
-  --text-shimmer-base-color: var(--text-weak);
-  --text-shimmer-peak-color: var(--text-strong);
+  --text-shimmer-base-color: var(--v2-text-text-muted);
+  --text-shimmer-peak-color: var(--v2-text-text-base);
 
   display: inline-flex;
   align-items: baseline;
@@ -70,7 +70,7 @@
   mask-image: linear-gradient(
     90deg,
     transparent calc(50% - var(--text-shimmer-spread)),
-    #000 50%,
+    var(--v2-alpha-dark-100) 50%,
     transparent calc(50% + var(--text-shimmer-spread))
   );
 }

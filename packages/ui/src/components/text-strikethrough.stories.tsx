@@ -15,9 +15,9 @@ const btn = (active?: boolean) =>
   ({
     padding: "8px 18px",
     "border-radius": "6px",
-    border: "1px solid var(--color-divider, #444)",
-    background: active ? "var(--color-accent, #58f)" : "var(--color-fill-element, #222)",
-    color: "var(--color-text, #eee)",
+    border: "1px solid var(--v2-border-border-muted)",
+    background: active ? "var(--v2-background-bg-accent)" : "var(--v2-background-bg-layer-02)",
+    color: "var(--v2-text-text-base)",
     cursor: "pointer",
     "font-size": "14px",
     "font-weight": "500",
@@ -28,15 +28,15 @@ const heading = {
   "font-weight": "600",
   "text-transform": "uppercase" as const,
   "letter-spacing": "0.05em",
-  color: "var(--text-weak, #888)",
+  color: "var(--v2-text-text-muted)",
   "margin-bottom": "4px",
 }
 
 const card = {
   padding: "16px 20px",
   "border-radius": "10px",
-  border: "1px solid var(--border-weak-base, #333)",
-  background: "var(--surface-base, #1a1a1a)",
+  border: "1px solid var(--v2-border-border-muted)",
+  background: "var(--v2-background-bg-layer-01)",
 }
 
 /* ─── Variant A: scaleX pseudo-line at 50% ─── */
@@ -51,7 +51,7 @@ function VariantA(props: { active: boolean; text: string }) {
       style={{
         position: "relative",
         display: "block",
-        color: props.active ? "var(--text-weak, #888)" : "var(--text-strong, #eee)",
+        color: props.active ? "var(--v2-text-text-muted)" : "var(--v2-text-text-base)",
         transition: "color 220ms ease",
       }}
     >
@@ -84,7 +84,7 @@ function VariantD(props: { active: boolean; text: string }) {
     <span
       style={{
         display: "block",
-        color: props.active ? "var(--text-weak, #888)" : "var(--text-strong, #eee)",
+        color: props.active ? "var(--v2-text-text-muted)" : "var(--v2-text-text-base)",
         transition: "color 220ms ease",
         "background-image": "linear-gradient(currentColor, currentColor)",
         "background-repeat": "no-repeat",
@@ -108,7 +108,7 @@ function VariantE(props: { active: boolean; text: string }) {
     <span
       style={{
         display: "grid",
-        color: props.active ? "var(--text-weak, #888)" : "var(--text-strong, #eee)",
+        color: props.active ? "var(--v2-text-text-muted)" : "var(--v2-text-text-base)",
         transition: "color 220ms ease",
       }}
     >
@@ -171,7 +171,7 @@ function VariantF(props: { active: boolean; text: string }) {
       ref={containerRef}
       style={{
         display: "grid",
-        color: props.active ? "var(--text-weak, #888)" : "var(--text-strong, #eee)",
+        color: props.active ? "var(--v2-text-text-muted)" : "var(--v2-text-text-base)",
         transition: "color 220ms ease",
       }}
     >
@@ -233,7 +233,7 @@ export const Playground = {
             text={args.text}
             visualDuration={args.visualDuration}
             style={{
-              color: active() ? "var(--text-weak, #888)" : "var(--text-strong, #eee)",
+              color: active() ? "var(--v2-text-text-muted)" : "var(--v2-text-text-base)",
               transition: "color 220ms ease",
             }}
           />
@@ -243,7 +243,7 @@ export const Playground = {
             text={TEXT_MED}
             visualDuration={args.visualDuration}
             style={{
-              color: active() ? "var(--text-weak, #888)" : "var(--text-strong, #eee)",
+              color: active() ? "var(--v2-text-text-muted)" : "var(--v2-text-text-base)",
               transition: "color 220ms ease",
             }}
           />
@@ -253,7 +253,7 @@ export const Playground = {
             text={TEXT_LONG}
             visualDuration={args.visualDuration}
             style={{
-              color: active() ? "var(--text-weak, #888)" : "var(--text-strong, #eee)",
+              color: active() ? "var(--v2-text-text-muted)" : "var(--v2-text-text-base)",
               transition: "color 220ms ease",
             }}
           />

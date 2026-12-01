@@ -2,9 +2,9 @@
 [data-component="context-menu-sub-content"] {
   min-width: 8rem;
   overflow: hidden;
-  border: 1px solid var(--mago-hud-line);
+  border: 1px solid transparent;
   border-radius: 0;
-  box-shadow: var(--v2-elevation-raised);
+  box-shadow: 0 8px 32px color-mix(in srgb, var(--v2-text-text-base) 18%, transparent);
   background-clip: padding-box;
   background-color: var(--v2-background-bg-layer-03);
   padding: 4px;

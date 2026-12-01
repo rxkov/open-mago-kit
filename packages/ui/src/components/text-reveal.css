@@ -7,12 +7,12 @@
  * Direction: top-to-bottom. New text drops in from above, old text exits downward.
  *
  * Entering: gradient reveals top-to-bottom (top of text appears first).
- *   gradient(to bottom, white 33%, transparent 33%+edge)
+ *   gradient(to bottom, var(--v2-alpha-light-100) 33%, transparent 33%+edge)
  *   pos 0 100% = transparent covers element = hidden
  *   pos 0 0%   = white covers element       = visible
  *
  * Leaving: gradient hides top-to-bottom (top of text disappears first).
- *   gradient(to top, white 33%, transparent 33%+edge)
+ *   gradient(to top, var(--v2-alpha-light-100) 33%, transparent 33%+edge)
  *   pos 0 100% = white covers element       = visible
  *   pos 0 0%   = transparent covers element = hidden
  *
@@ -63,8 +63,8 @@
    * Slides from above: translateY(-travel) → translateY(0)
    */
   [data-slot="text-reveal-entering"] {
-    mask-image: linear-gradient(to top, white 33%, transparent calc(33% + var(--_edge)));
-    -webkit-mask-image: linear-gradient(to top, white 33%, transparent calc(33% + var(--_edge)));
+    mask-image: linear-gradient(to top, var(--v2-alpha-light-100) 33%, transparent calc(33% + var(--_edge)));
+    -webkit-mask-image: linear-gradient(to top, var(--v2-alpha-light-100) 33%, transparent calc(33% + var(--_edge)));
     mask-position: 0 100%;
     -webkit-mask-position: 0 100%;
     transition-property:
@@ -81,8 +81,8 @@
    * Slides down: translateY(0) → translateY(travel)
    */
   [data-slot="text-reveal-leaving"] {
-    mask-image: linear-gradient(to bottom, white 33%, transparent calc(33% + var(--_edge)));
-    -webkit-mask-image: linear-gradient(to bottom, white 33%, transparent calc(33% + var(--_edge)));
+    mask-image: linear-gradient(to bottom, var(--v2-alpha-light-100) 33%, transparent calc(33% + var(--_edge)));
+    -webkit-mask-image: linear-gradient(to bottom, var(--v2-alpha-light-100) 33%, transparent calc(33% + var(--_edge)));
     mask-position: 0 100%;
     -webkit-mask-position: 0 100%;
     transition-property:

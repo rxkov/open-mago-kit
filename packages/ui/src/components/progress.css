@@ -20,11 +20,11 @@
   }
 
   [data-slot="progress-label"] {
-    color: var(--text-base);
+    color: var(--v2-text-text-base);
   }
 
   [data-slot="progress-value-label"] {
-    color: var(--text-weak);
+    color: var(--v2-text-text-muted);
     font-variant-numeric: tabular-nums;
   }
 
@@ -35,7 +35,7 @@
     overflow: hidden;
     border-radius: 999px;
     border: 1px solid var(--v2-border-border-base);
-    background-color: var(--surface-base);
+    background-color: var(--v2-background-bg-layer-01);
   }
 
   [data-slot="progress-fill"] {

@@ -749,9 +749,7 @@ body::after {
 }
 
 [data-component="card"] {
-  border-color: var(--v2-border-border-base);
   background-color: var(--v2-background-bg-base);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--v2-text-text-base) 6%, transparent);
 }
 
 @keyframes mago-scan {
