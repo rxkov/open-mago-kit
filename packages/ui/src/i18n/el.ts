@@ -121,6 +121,7 @@ export const dict = {
   "ui.promptInput.attachments": "Εικόνες και αρχεία",
   "ui.promptInput.context": "Πλαίσιο",
   "ui.promptInput.shell": "εντολή Shell",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "Επιλογή πράκτορα",
   "ui.promptInput.chooseModel": "Επιλογή μοντέλου",
   "ui.promptInput.chooseVariant": "Επιλογή παραλλαγής μοντέλου",

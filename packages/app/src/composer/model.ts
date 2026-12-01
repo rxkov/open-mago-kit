@@ -10,6 +10,7 @@ import { selectionFromLines, type SelectedLineRange, useFile } from "@/workspace
 import { useComments } from "@/composer/comments"
 import { useCommand } from "@/shell/commands/command"
 import { useLanguage } from "@/runtime/i18n/language"
+import { useSettings } from "@/settings/model"
 import { orderedSpeeds } from "@/providers/models/speed"
 import { usePluginHost } from "@/runtime/plugin/host"
 import { usePluginAttachment } from "@/runtime/plugin/host-apis"
@@ -63,6 +64,7 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
   const dialog = useDialog()
   const command = useCommand()
   const language = useLanguage()
+  const settings = useSettings()
   const platform = usePlatform()
   const serverSDK = useServerSDK()
   const tabs = useTabs()
@@ -355,6 +357,66 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
   const commentSendable = () =>
     available() && !adapter.controls().model.loading && submitView().canSubmit && !options?.queue?.undoing()
 
+  const shellCopilot = createMemo(() => settings.general.shellCopilot())
+
+  const shellSuggestions = createMemo<ComposerSuggestion[]>(() => {
+    if (!shellCopilot()) return []
+
+    const seen = new Set<string>()
+    const out: ComposerSuggestion[] = []
+
+    const push = (item: ComposerSuggestion) => {
+
+      const key = item.label.trim()
+
+      if (!key || seen.has(key)) return
+      seen.add(key)
+      out.push(item)
+    }
+
+    for (const [index, entry] of history.entries("shell").entries()) {
+
+      const label = entry.prompt
+        .map((part) => ("content" in part ? part.content : ""))
+        .join("")
+        .trim()
+
+      if (!label) continue
+      push({
+        id: `shell-history:${index}:${label}`,
+        kind: "shell",
+        label,
+        description: language.t("ui.promptInput.history"),
+        source: "history",
+        history: entry,
+      })
+    }
+
+    const templates: Array<[string, string]> = [
+      ["nuclei -u https://target -severity critical,high -rl 10 -silent", "Scan rápido com nuclei"],
+      ["nuclei -l urls.txt -tags cve,misconfig,exposure -rl 10 -H 'X-Bug-Bounty: HackerOne-rxkov'", "Nuclei com RoE bounty"],
+      ["httpx -l hosts.txt -status-code -title -tech-detect -silent", "Probe HTTP com httpx"],
+      ["subfinder -d target.com -silent | httpx -silent", "Subdomínios + probe"],
+      ["ffuf -u https://target/FUZZ -w wordlist.txt -mc 200,301,302,403", "Fuzz de paths com ffuf"],
+      ["curl -I -H 'X-Bug-Bounty: HackerOne-rxkov' https://target", "Headers rápidos com curl"],
+      ["nmap -sV -Pn -T3 target.com", "Scan de serviços com nmap"],
+      ["git status --short", "Status do git"],
+      ["ls -la", "Listar arquivos"],
+    ]
+
+    for (const [label, description] of templates) {
+      push({
+        id: `shell-template:${label}`,
+        kind: "shell",
+        label,
+        description,
+        source: "rule",
+      })
+    }
+
+    return out.slice(0, 40)
+  })
+
   const controller = createComposerEditor({
     store: prompt.store,
     history: {
@@ -366,6 +428,8 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
     },
     commands,
     context,
+    shellCopilot,
+    shellSuggestions,
     // The server narrows by the first word; the title match then needs the whole query.
     requestSessionSearch: (word, signal) => sessions.search(word, signal).then(() => undefined),
     searchSessions: (query) => {

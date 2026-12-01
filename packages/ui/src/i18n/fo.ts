@@ -121,6 +121,7 @@ export const dict = {
   "ui.promptInput.attachments": "Myndir og fílur",
   "ui.promptInput.context": "Samanhangur",
   "ui.promptInput.shell": "Shell-skipan",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "Vel agent",
   "ui.promptInput.chooseModel": "Vel modell",
   "ui.promptInput.chooseVariant": "Vel modellvariant",

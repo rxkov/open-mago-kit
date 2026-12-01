@@ -121,6 +121,7 @@ export const dict = {
   "ui.promptInput.attachments": "Imazhet dhe skedarët",
   "ui.promptInput.context": "Konteksti",
   "ui.promptInput.shell": "Komanda e guaskës",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "Zgjidhni agjentin",
   "ui.promptInput.chooseModel": "Zgjidhni modelin",
   "ui.promptInput.chooseVariant": "Zgjidhni variantin e modelit",

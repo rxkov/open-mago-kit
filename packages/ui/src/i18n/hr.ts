@@ -124,6 +124,7 @@ export const dict = {
   "ui.promptInput.attachments": "Slike i datoteke",
   "ui.promptInput.context": "Kontekst",
   "ui.promptInput.shell": "Naredba ljuske",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "Odaberite agenta",
   "ui.promptInput.chooseModel": "Odaberite model",
   "ui.promptInput.chooseVariant": "Odaberite varijantu modela",

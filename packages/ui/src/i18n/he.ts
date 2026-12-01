@@ -119,6 +119,7 @@ export const dict = {
   "ui.promptInput.attachments": "תמונות וקבצים",
   "ui.promptInput.context": "הקשר",
   "ui.promptInput.shell": "פקודת מעטפת",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "בחר סוכן",
   "ui.promptInput.chooseModel": "בחר מודל",
   "ui.promptInput.chooseVariant": "בחר גרסה של מודל",

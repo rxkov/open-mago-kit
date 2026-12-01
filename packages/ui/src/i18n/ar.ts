@@ -140,6 +140,7 @@ export const dict = {
   "ui.promptInput.attachments": "الصور والملفات",
   "ui.promptInput.context": "السياق",
   "ui.promptInput.shell": "أمر shell",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "اختيار وكيل",
   "ui.promptInput.chooseModel": "اختيار نموذج",
   "ui.promptInput.chooseVariant": "اختيار متغير النموذج",

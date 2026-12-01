@@ -47,7 +47,7 @@ export type ComposerOption = {
 
 export type ComposerSuggestion = {
   id: string
-  kind: "agent" | "command" | "file" | "reference" | "resource" | "skill" | "session" | "history"
+  kind: "agent" | "command" | "file" | "reference" | "resource" | "skill" | "session" | "history" | "shell"
   label: string
   title?: string
   trigger?: string
@@ -57,4 +57,5 @@ export type ComposerSuggestion = {
   recent?: boolean
   history?: ComposerHistoryEntry
   mention?: ComposerFilePart | ComposerAgentPart | ComposerSkillPart | ComposerSessionPart
+  source?: "history" | "path" | "ai" | "rule"
 }

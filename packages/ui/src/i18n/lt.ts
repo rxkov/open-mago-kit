@@ -131,6 +131,7 @@ export const dict = {
   "ui.promptInput.attachments": "Vaizdai ir failai",
   "ui.promptInput.context": "Kontekstas",
   "ui.promptInput.shell": "Apvalkalo komanda",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "Pasirinkite agentą",
   "ui.promptInput.chooseModel": "Pasirinkite modelį",
   "ui.promptInput.chooseVariant": "Pasirinkite modelio variantą",

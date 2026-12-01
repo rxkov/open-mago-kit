@@ -123,6 +123,7 @@ export const dict = {
   "ui.promptInput.attachments": "ຮູບພາບແລະໄຟລ໌",
   "ui.promptInput.context": "ບໍລິບົດ",
   "ui.promptInput.shell": "ຄໍາສັ່ງ Shell",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "ເລືອກຕົວແທນ",
   "ui.promptInput.chooseModel": "ເລືອກຕົວແບບ",
   "ui.promptInput.chooseVariant": "ເລືອກຕົວແປຕົວແບບ",

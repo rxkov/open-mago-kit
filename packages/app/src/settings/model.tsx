@@ -135,6 +135,8 @@ const generalSchema = Persistence.struct({
   wrapCodeBlocks: Schema.Boolean,
   // The redesigned keyboard-first question dock, off until it ships.
   newQuestionUI: Schema.Boolean,
+  // Live shell command suggestions in composer `!` mode.
+  shellCopilot: Schema.Boolean,
   // The redesigned session timeline, off until it ships.
   newTimeline: Persistence.optional(Schema.Boolean),
   // Browser-style session tab grouping across vertical and horizontal tabs.
@@ -325,6 +327,7 @@ export const defaultSettings: Settings = {
     foldUserMessages: false,
     wrapCodeBlocks: false,
     newQuestionUI: false,
+    shellCopilot: true,
     sidebarOrganize: "list",
     mobileTitlebarPosition: "top",
     followUpBehavior: "steer",
@@ -486,6 +489,10 @@ export const { use: useSettings, provider: SettingsProvider } = createSimpleCont
           setStore("general", "sharedSidePanel", value)
         },
         newQuestionUI: withFallback(() => store.general?.newQuestionUI, defaultSettings.general.newQuestionUI),
+        shellCopilot: withFallback(() => store.general?.shellCopilot, defaultSettings.general.shellCopilot),
+        setShellCopilot(value: boolean) {
+          setStore("general", "shellCopilot", value)
+        },
         setNewQuestionUI(value: boolean) {
           setStore("general", "newQuestionUI", value)
         },

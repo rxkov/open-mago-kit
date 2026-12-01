@@ -121,6 +121,7 @@ export const dict = {
   "ui.promptInput.attachments": "Myndir og skrár",
   "ui.promptInput.context": "Samhengi",
   "ui.promptInput.shell": "Skeljarskipun",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "Veldu fulltrúa",
   "ui.promptInput.chooseModel": "Veldu líkan",
   "ui.promptInput.chooseVariant": "Veldu gerð afbrigði",

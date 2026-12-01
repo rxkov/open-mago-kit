@@ -100,14 +100,14 @@ const source = {
   "ui.sessionTurn.budgetLimit.modelsUntilReset": "Model budget reached · this model is paused until it resets",
   "ui.sessionTurn.budgetLimit.useFreeModel": "Use a free model",
   "ui.sessionTurn.budgetLimit.switchModel": "Switch model",
-  "ui.sessionTurn.goLimit.title": "You've reached your OpenCode Go usage limit.",
-  "ui.sessionTurn.goLimit.lineReset": "You've reached your OpenCode Go usage limit. It resets at {{time}}.",
+  "ui.sessionTurn.goLimit.title": "You've reached your MAGO KIT Go usage limit.",
+  "ui.sessionTurn.goLimit.lineReset": "You've reached your MAGO KIT Go usage limit. It resets at {{time}}.",
   "ui.sessionTurn.error.freeUsageExceeded": "Free usage exceeded",
   "ui.sessionTurn.error.addCredits": "Add credits",
 
   "dialog.usageExceeded.freeTier.title": "Free limit reached",
   "dialog.usageExceeded.freeTier.description":
-    "Subscribe to OpenCode Go for reliable access to the best open-source models for $10/month.",
+    "Subscribe to MAGO KIT Go for reliable access to the best open-source models for $10/month.",
   "dialog.usageExceeded.freeTier.reset": "Your free messages reset at {{time}}.",
   "dialog.usageExceeded.freeTier.actionLabel": "Subscribe",
 
@@ -244,6 +244,7 @@ const source = {
   "ui.promptInput.attachments": "Images and files",
   "ui.promptInput.context": "Context",
   "ui.promptInput.shell": "Shell command",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "Choose agent",
   "ui.promptInput.chooseModel": "Choose model",
   "ui.promptInput.chooseVariant": "Choose model variant",
@@ -285,6 +286,7 @@ const source = {
   "ui.tool.task": "Task",
   "ui.tool.browser": "Browser",
   "ui.tool.webfetch": "Webfetch",
+  "ui.tool.websec": "WebSec",
   "ui.tool.websearch": "Web Search",
   "ui.tool.websearch.provider": "{{provider}} Web Search",
   "ui.tool.searchWeb": "Search web",

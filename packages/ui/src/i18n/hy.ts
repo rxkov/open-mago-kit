@@ -119,6 +119,7 @@ export const dict = {
   "ui.promptInput.attachments": "Պատկերներ և ֆայլեր",
   "ui.promptInput.context": "Համատեքստ",
   "ui.promptInput.shell": "Shell հրաման",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "Ընտրեք գործակալ",
   "ui.promptInput.chooseModel": "Ընտրեք մոդել",
   "ui.promptInput.chooseVariant": "Ընտրեք մոդելի տարբերակը",

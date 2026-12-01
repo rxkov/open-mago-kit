@@ -126,6 +126,7 @@ export const dict = {
   "ui.promptInput.attachments": "Imatges i fitxers",
   "ui.promptInput.context": "Context",
   "ui.promptInput.shell": "Ordre de l'intèrpret d'ordres",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "Trieu un agent",
   "ui.promptInput.chooseModel": "Tria el model",
   "ui.promptInput.chooseVariant": "Trieu la variant del model",

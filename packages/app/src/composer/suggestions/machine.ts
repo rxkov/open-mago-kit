@@ -16,6 +16,7 @@ export type ComposerPopoverState =
   | { readonly type: "context"; readonly query: string; readonly activeID?: string; readonly chosen?: boolean }
   | { readonly type: "command-inline"; readonly query: string; readonly activeID?: string; readonly chosen?: boolean }
   | { readonly type: "command-menu"; readonly query: string; readonly activeID?: string; readonly chosen?: boolean }
+  | { readonly type: "shell"; readonly query: string; readonly activeID?: string; readonly chosen?: boolean }
   | {
       readonly type: "history"
       readonly query: string
@@ -85,7 +86,7 @@ export type ComposerInteractionCommand =
   | { readonly type: "draft.addText"; readonly value: string }
   | { readonly type: "draft.removeTextBefore"; readonly value: string }
   | { readonly type: "mention.add"; readonly item: ComposerSuggestion; readonly range?: { start: number; end: number } }
-  | { readonly type: "popover.filter"; readonly popover: "command" | "context"; readonly query: string }
+  | { readonly type: "popover.filter"; readonly popover: "command" | "context" | "shell"; readonly query: string }
   | { readonly type: "suggestion.select"; readonly id: string }
   | { readonly type: "focus.editor" }
   | { readonly type: "focus.command-search" }
@@ -130,12 +131,18 @@ export function composerHistoryPreviewHeight(state: ComposerInteractionState) {
   return state.popover.type === "history" ? state.popover.height : undefined
 }
 
+export type ComposerInteractionOptions = {
+  /** When true, shell mode shows live command suggestions as the user types. */
+  readonly shellCopilot?: boolean
+}
+
 export function transitionComposer(
   state: ComposerInteractionState,
   event: ComposerInteractionEvent,
   persisted: ComposerPersistedState,
+  options: ComposerInteractionOptions = {},
 ): ComposerEditorTransition {
-  if (event.type === "input.changed") return inputChanged(state, event.value, event.persist !== false, persisted)
+  if (event.type === "input.changed") return inputChanged(state, event.value, event.persist !== false, persisted, options)
 
   if (event.type === "draft.edited")
     return state.popover.type === "browsing" ? changed({ ...state, popover: CLOSED }) : unchanged(state)
@@ -172,7 +179,7 @@ export function transitionComposer(
 
   if (event.type === "key.down") return keyDown(state, event, selectComposerMode(persisted))
 
-  if (event.type === "mode.shell") return enterShell(state, selectComposerMode(persisted))
+  if (event.type === "mode.shell") return enterShell(state, selectComposerMode(persisted), options)
 
   if (event.type === "mode.normal") return leaveShell(state, selectComposerMode(persisted))
 
@@ -206,9 +213,42 @@ function inputChanged(
   value: string,
   persist: boolean,
   persisted: ComposerPersistedState,
+  options: ComposerInteractionOptions,
 ): ComposerEditorTransition {
-  if (selectComposerMode(persisted) === "normal" && value === "!") {
-    return changed({ ...state, popover: CLOSED, focus: "editor" }, [SHELL, { type: "draft.setText", value: "" }])
+  const mode = selectComposerMode(persisted)
+
+  if (mode === "normal" && value === "!") {
+    return changed(
+      {
+        ...state,
+        popover: options.shellCopilot ? { type: "shell", query: "" } : CLOSED,
+        focus: "editor",
+      },
+      [
+        SHELL,
+        { type: "draft.setText", value: "" },
+        ...(options.shellCopilot ? [{ type: "popover.filter" as const, popover: "shell" as const, query: "" }] : []),
+      ],
+    )
+  }
+
+  if (mode === "shell") {
+    const commands = persist ? [{ type: "draft.setText" as const, value }] : NO_COMMANDS
+
+    if (!options.shellCopilot) {
+
+      if (state.popover.type === "shell") return changed({ ...state, popover: CLOSED, focus: "editor" }, commands)
+
+      if (state.popover.type === "closed" && state.focus === "editor") return unchanged(state, false, commands)
+
+      return changed({ ...state, popover: CLOSED, focus: "editor" }, commands)
+    }
+
+    // Live shell suggestions: update as the user types, including empty input (shows recent/history suggestions).
+    return changed({ ...state, popover: { type: "shell", query: value }, focus: "editor" }, [
+      ...commands,
+      { type: "popover.filter", popover: "shell", query: value },
+    ])
   }
 
   // An open mention keeps single spaces so multi-word session titles stay searchable.
@@ -360,7 +400,11 @@ function queryChanged(state: ComposerInteractionState, query: string): ComposerE
   if (state.popover.type === "history")
     return changed({ ...state, popover: { ...state.popover, query, activeID: undefined, chosen: undefined } })
 
-  const popover = state.popover.type === "context" ? "context" : "command"
+  let popover: "command" | "context" | "shell" = "command"
+
+  if (state.popover.type === "context") popover = "context"
+
+  if (state.popover.type === "shell") popover = "shell"
 
   return changed({ ...state, popover: { ...state.popover, query, activeID: undefined, chosen: undefined } }, [
     { type: "popover.filter", popover, query },
@@ -406,6 +450,17 @@ function suggestionSelected(
     return changed(
       { ...state, popover: CLOSED, focus: "editor" },
       [{ type: "history.apply", entry: item.history }],
+      true,
+    )
+  }
+
+  if (state.popover.type === "shell") {
+    return changed(
+      { ...state, popover: CLOSED, focus: "editor" },
+      [
+        { type: "draft.setText", value: item.label },
+        { type: "focus.editor" },
+      ],
       true,
     )
   }
@@ -510,16 +565,36 @@ function keyDown(
   )
 }
 
-function enterShell(state: ComposerInteractionState, mode: ComposerMode): ComposerEditorTransition {
-  if (mode === "shell" && state.popover.type === "closed") return unchanged(state)
+function enterShell(
+  state: ComposerInteractionState,
+  mode: ComposerMode,
+  options: ComposerInteractionOptions,
+): ComposerEditorTransition {
+  if (mode === "shell" && state.popover.type === "closed") {
+
+    if (!options.shellCopilot) return unchanged(state)
+
+    return changed({ ...state, popover: { type: "shell", query: "" }, focus: "editor" }, [
+      { type: "popover.filter", popover: "shell", query: "" },
+    ])
+  }
 
   // A history preview is cancelled, not kept: its entry belongs to the prompt history.
-  return changed({ ...state, popover: CLOSED }, [
-    ...(state.popover.type === "history"
-      ? [{ type: "history.restore" as const, draft: state.popover.saved, focus: false }]
-      : []),
-    ...(mode === "shell" ? [] : [SHELL]),
-  ])
+  return changed(
+    {
+      ...state,
+      popover:
+        options.shellCopilot ? { type: "shell", query: "" } : CLOSED,
+      focus: "editor",
+    },
+    [
+      ...(state.popover.type === "history"
+        ? [{ type: "history.restore" as const, draft: state.popover.saved, focus: false }]
+        : []),
+      ...(mode === "shell" ? [] : [SHELL]),
+      ...(options.shellCopilot ? [{ type: "popover.filter" as const, popover: "shell" as const, query: "" }] : []),
+    ],
+  )
 }
 
 function leaveShell(state: ComposerInteractionState, mode: ComposerMode): ComposerEditorTransition {

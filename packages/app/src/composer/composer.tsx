@@ -13,6 +13,7 @@ import { DialogSelectModelUnpaid } from "@/providers/models/unpaid"
 import { formatKeybind, useCommand } from "@/shell/commands/command"
 import { useLanguage } from "@/runtime/i18n/language"
 import type { ComposerModel } from "./model"
+import { useSettings } from "@/settings/model"
 import type { ComposerModelLabel } from "./model-label"
 import {
   createModelChipState,
@@ -31,6 +32,7 @@ export function Composer(props: {
   const dialog = useDialog()
   const command = useCommand()
   const language = useLanguage()
+  const settings = useSettings()
 
   const modelName = () => {
     const preview = props.model.model.preview
@@ -72,6 +74,7 @@ export function Composer(props: {
         queueFirstLabel={language.t("session.queue.first")}
         exitShellKeybind={[formatKeybind("esc", language.t)]}
         suggestionBoundary={props.suggestionBoundary}
+        onShellCopilotToggle={() => settings.general.setShellCopilot(!settings.general.shellCopilot())}
         modelControl={
           <ComposerModelControl
             loading={props.model.model.loading}

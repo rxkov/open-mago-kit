@@ -418,3 +418,83 @@ test("the draft's mode is the only mode, and an outside change ends browsing", (
     type: "closed",
   })
 })
+
+const shellPersisted = (value = "", cursor = value.length): ComposerPersistedState => ({
+  ...persisted(value, cursor),
+  mode: "shell",
+})
+
+test("shell copilot opens and updates suggestions while typing in shell mode", () => {
+  const idle: ComposerInteractionState = { ...createComposerInteractionState(), focus: "editor" }
+
+  const typed = transitionComposer(idle, { type: "input.changed", value: "nu" }, shellPersisted("nu"), {
+    shellCopilot: true,
+  })
+
+  expect(typed.state.popover).toEqual({ type: "shell", query: "nu" })
+  expect(typed.commands).toEqual([
+    { type: "draft.setText", value: "nu" },
+    { type: "popover.filter", popover: "shell", query: "nu" },
+  ])
+
+  const next = transitionComposer(
+    typed.state,
+    { type: "input.changed", value: "nuclei -u" },
+    shellPersisted("nuclei -u"),
+    { shellCopilot: true },
+  )
+
+  expect(next.state.popover).toEqual({ type: "shell", query: "nuclei -u" })
+  expect(next.commands).toEqual([
+    { type: "draft.setText", value: "nuclei -u" },
+    { type: "popover.filter", popover: "shell", query: "nuclei -u" },
+  ])
+})
+
+test("shell copilot off keeps shell typing quiet", () => {
+  const idle: ComposerInteractionState = { ...createComposerInteractionState(), focus: "editor" }
+
+  const typed = transitionComposer(idle, { type: "input.changed", value: "ls" }, shellPersisted("ls"), {
+    shellCopilot: false,
+  })
+
+  expect(typed.state).toBe(idle)
+  expect(typed.commands).toEqual([{ type: "draft.setText", value: "ls" }])
+})
+
+test("shell copilot selection replaces draft text", () => {
+  const state: ComposerInteractionState = {
+    ...createComposerInteractionState(),
+    popover: { type: "shell", query: "nu", activeID: "s1" },
+    focus: "editor",
+  }
+
+  const selected = transitionComposer(
+    state,
+    {
+      type: "popover.select",
+      item: { id: "s1", kind: "command", label: "nuclei -u https://example.com -severity critical,high" },
+    },
+    shellPersisted("nu"),
+    { shellCopilot: true },
+  )
+
+  expect(selected.state.popover).toEqual({ type: "closed" })
+  expect(selected.commands).toEqual([
+    { type: "draft.setText", value: "nuclei -u https://example.com -severity critical,high" },
+    { type: "focus.editor" },
+  ])
+})
+
+test("escape closes shell copilot popover before leaving shell mode", () => {
+  const state: ComposerInteractionState = {
+    ...createComposerInteractionState(),
+    popover: { type: "shell", query: "nu", activeID: "s1" },
+    focus: "editor",
+  }
+
+  const closed = transitionComposer(state, key("Escape"), shellPersisted("nu"), { shellCopilot: true })
+
+  expect(closed.state.popover).toEqual({ type: "closed" })
+  expect(closed.commands).toEqual([{ type: "focus.editor" }])
+})

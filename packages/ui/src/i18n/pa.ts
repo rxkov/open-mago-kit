@@ -120,6 +120,7 @@ export const dict = {
   "ui.promptInput.attachments": "تصویراں تے فائلاں",
   "ui.promptInput.context": "تناظر",
   "ui.promptInput.shell": "شیل کمانڈ",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "ایجنٹ چنو",
   "ui.promptInput.chooseModel": "ماڈل چنو",
   "ui.promptInput.chooseVariant": "ماڈل دی قسم چنو",

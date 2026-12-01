@@ -99,6 +99,7 @@ export type ComposerEditorProps = {
   queueFirstLabel?: string
   exitShellKeybind?: string[]
   suggestionBoundary?: () => HTMLElement | undefined
+  onShellCopilotToggle?: () => void
 }
 
 export function ComposerEditor(props: ComposerEditorProps) {
@@ -542,6 +543,21 @@ export function ComposerEditor(props: ComposerEditorProps) {
           </div>
           <Show when={!touch()}>
             <div data-slot="composer-actions" class="flex shrink-0 items-center">
+              <Show when={props.onShellCopilotToggle}>
+                <Tooltip value={i18n.t("ui.promptInput.shellCopilot")}>
+                  <Button
+                    data-action="composer-shell-copilot"
+                    type="button"
+                    variant="ghost-faint"
+                    size="small"
+                    class="me-1 gap-1.5 px-1.5"
+                    aria-pressed={props.controller.shellCopilot()}
+                    onClick={() => props.onShellCopilotToggle?.()}
+                  >
+                    <span class="text-[12px]">{i18n.t("ui.promptInput.shellCopilot")}</span>
+                  </Button>
+                </Tooltip>
+              </Show>
               <Show when={mode() === "normal"}>
                 <ComposerEditorAlternateDelivery
                   controller={props.controller}
@@ -1446,7 +1462,13 @@ function ComposerEditorPopover(props: {
               >
                 <div class="flex min-w-0 flex-1 items-center gap-2">
                   <ComposerSuggestionIcon item={item()} />
-                  <bdi dir="auto" class="shrink-0 text-v2-text-text-base">
+                  <bdi
+                    dir={item().kind === "shell" ? "ltr" : "auto"}
+                    class="shrink-0 text-v2-text-text-base"
+                    style={{
+                      "font-family": item().kind === "shell" ? "var(--font-family-mono)" : undefined,
+                    }}
+                  >
                     {item().label}
                   </bdi>
                   <Show when={item().description}>
@@ -1752,6 +1774,8 @@ function ComposerSuggestionIcon(props: { item: ComposerSuggestion }) {
   if (props.item.kind === "agent") return <Icon name="brain" size="small" class="shrink-0 text-icon-info-active" />
 
   if (props.item.kind === "skill") return <Icon name="post-skill" class="shrink-0" />
+
+  if (props.item.kind === "shell") return <Icon name="terminal" size="small" class="shrink-0 text-icon-base" />
 
   if (props.item.kind === "command") return null
 

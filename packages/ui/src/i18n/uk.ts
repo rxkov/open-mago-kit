@@ -159,6 +159,7 @@ export const dict = {
   "ui.promptInput.attachments": "Зображення та файли",
   "ui.promptInput.context": "Контекст",
   "ui.promptInput.shell": "Команда оболонки",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "Вибрати агента",
   "ui.promptInput.chooseModel": "Вибрати модель",
   "ui.promptInput.chooseVariant": "Вибрати варіант моделі",

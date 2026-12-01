@@ -123,6 +123,7 @@ export const dict = {
   "ui.promptInput.attachments": "གཟུགས་བརྙན་དང་ཡིག་སྣོད།",
   "ui.promptInput.context": "སྐབས་དོན།",
   "ui.promptInput.shell": "Shell བརྡ་བཀོད།",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "ལས་ཚབ་གདམ་ཁ་རྐྱབས།",
   "ui.promptInput.chooseModel": "དཔེ་ཚད་གདམ་ཁ་རྐྱབས།",
   "ui.promptInput.chooseVariant": "དཔེ་ཚད་འགྱུར་ཅན་གདམ་ཁ་རྐྱབས།",

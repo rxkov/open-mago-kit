@@ -119,6 +119,7 @@ export const dict = {
   "ui.promptInput.attachments": "تصاویر و فایل ها",
   "ui.promptInput.context": "زمینه",
   "ui.promptInput.shell": "دستور پوسته",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "عامل را انتخاب کنید",
   "ui.promptInput.chooseModel": "مدل را انتخاب کنید",
   "ui.promptInput.chooseVariant": "نوع مدل را انتخاب کنید",

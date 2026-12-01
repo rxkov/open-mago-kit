@@ -118,6 +118,8 @@ export function createComposerEditor(input: {
   onSuggestionSelect?: (item: ComposerSuggestion) => (() => void) | void
   view: ComposerEditorView
   attachments?: ComposerAttachmentConfig
+  shellCopilot?: Accessor<boolean>
+  shellSuggestions?: Accessor<ComposerSuggestion[]>
 }) {
   let editor: HTMLElement | undefined
   let fileInput: HTMLInputElement | undefined
@@ -345,6 +347,12 @@ export function createComposerEditor(input: {
     filterKeys: ["trigger", "title"],
   })
 
+  const shellList = useFilteredList<ComposerSuggestion>({
+    items: () => input.shellSuggestions?.() ?? [],
+    key: (item) => item.id,
+    filterKeys: ["label", "title", "description"],
+  })
+
   const list = () => (state.popover.type === "context" ? contextList : commandList)
 
   const history = createMemo<ComposerSuggestion[]>(() =>
@@ -367,10 +375,16 @@ export function createComposerEditor(input: {
   const selectable = () => suggestions().flatMap((item) => (stale(item) ? [] : [item.id]))
 
   const suggestions = () => {
-    if (state.popover.type !== "history") return list().flat()
-    const query = state.popover.query.trim().toLowerCase()
+    if (state.popover.type === "history") {
 
-    return history().filter((item) => `${item.label} ${item.description}`.toLowerCase().includes(query))
+      const query = state.popover.query.trim().toLowerCase()
+
+      return history().filter((item) => `${item.label} ${item.description}`.toLowerCase().includes(query))
+    }
+
+    if (state.popover.type === "shell") return shellList.flat()
+
+    return list().flat()
   }
 
   const execute = (command: ComposerInteractionCommand) => {
@@ -429,7 +443,13 @@ export function createComposerEditor(input: {
     }
 
     if (command.type === "popover.filter") {
-      ;(command.popover === "command" ? commandList : contextList).onInput(command.query)
+      let target = contextList
+
+      if (command.popover === "command") target = commandList
+
+      if (command.popover === "shell") target = shellList
+
+      target.onInput(command.query)
 
       return
     }
@@ -451,8 +471,13 @@ export function createComposerEditor(input: {
       if (event.type === "popover.active" && !selectable().includes(event.id)) return false
 
       if (event.type === "popover.close") cancelFocus()
+
       const previous = readState()
-      const result = transitionComposer(previous, event, draft.state)
+
+      const result = transitionComposer(previous, event, draft.state, {
+        shellCopilot: input.shellCopilot?.() ?? false,
+      })
+
       const action = event.type === "popover.select" ? input.onSuggestionSelect?.(event.item) : undefined
 
       if (event.type === "popover.select") {
@@ -619,6 +644,7 @@ export function createComposerEditor(input: {
     mode,
     view: input.view,
     suggestions,
+    shellCopilot: () => input.shellCopilot?.() ?? false,
     dispatch,
     onKeyDown,
     value() {

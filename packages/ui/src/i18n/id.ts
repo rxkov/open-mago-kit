@@ -134,6 +134,7 @@ export const dict = {
   "ui.promptInput.attachments": "Gambar dan berkas",
   "ui.promptInput.context": "Konteks",
   "ui.promptInput.shell": "Perintah shell",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "Pilih agen",
   "ui.promptInput.chooseModel": "Pilih model",
   "ui.promptInput.chooseVariant": "Pilih varian model",

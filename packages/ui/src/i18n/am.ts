@@ -118,6 +118,7 @@ export const dict = {
   "ui.promptInput.attachments": "ምስሎች እና ፋይሎች",
   "ui.promptInput.context": "አውድ",
   "ui.promptInput.shell": "የሼል ትዕዛዝ",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "ወኪሉን ይምረጡ",
   "ui.promptInput.chooseModel": "ሞዴል ምረጥ",
   "ui.promptInput.chooseVariant": "የሞዴል ልዩነትን ምረጥ",

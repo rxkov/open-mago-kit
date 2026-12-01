@@ -128,6 +128,7 @@ export const dict = {
   "ui.promptInput.attachments": "รูปภาพและไฟล์",
   "ui.promptInput.context": "บริบท",
   "ui.promptInput.shell": "คำสั่งเชลล์",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "เลือกเอเจนต์",
   "ui.promptInput.chooseModel": "เลือกโมเดล",
   "ui.promptInput.chooseVariant": "เลือกรูปแบบโมเดล",

@@ -119,6 +119,7 @@ export const dict = {
   "ui.promptInput.attachments": "სურათები და ფაილები",
   "ui.promptInput.context": "კონტექსტი",
   "ui.promptInput.shell": "Shell ბრძანება",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "აირჩიე აგენტი",
   "ui.promptInput.chooseModel": "აირჩიე მოდელი",
   "ui.promptInput.chooseVariant": "აირჩიე მოდელის ვარიანტი",

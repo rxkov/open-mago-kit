@@ -123,6 +123,7 @@ export const dict = {
   "ui.promptInput.attachments": "Hình ảnh và tệp",
   "ui.promptInput.context": "Ngữ cảnh",
   "ui.promptInput.shell": "Lệnh shell",
+  "ui.promptInput.shellCopilot": "Shell Copilot",
   "ui.promptInput.chooseAgent": "Chọn tác nhân",
   "ui.promptInput.chooseModel": "Chọn mô hình",
   "ui.promptInput.chooseVariant": "Chọn biến thể mô hình",
