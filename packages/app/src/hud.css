@@ -43,12 +43,32 @@ body::after {
   font-family: var(--font-family-mono);
 }
 
-:where(button, [role="button"], input, textarea, select, [data-component="button-v2"], [data-component="icon-button-v2"]):is(
-    :hover,
-    :focus-visible
+:where([data-mago-panel], [data-slot="home-panel"], [class*="rounded-"]):not(
+    [data-component="progress-circle"],
+    [data-component="activity-ring"],
+    [data-component="avatar"],
+    [data-component="project-avatar"],
+    [data-component="project-icon"],
+    [data-slot="progress-circle-background"],
+    [data-slot="progress-circle-progress"],
+    [data-slot="switch-thumb"]
   ) {
-  outline: 1px solid var(--mago-hud-line-strong);
-  outline-offset: -1px;
+  border-radius: 0 !important;
+}
+
+[data-mago-panel],
+[data-slot="home-panel"] {
+  border-color: transparent;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--v2-text-text-accent) 6%, transparent);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--v2-text-text-accent) 28%, transparent);
+  color: var(--v2-background-bg-deep);
+}
+
+:where(input, textarea, select, [data-component="text-input-v2"], [data-component="select-v2"]):focus-within {
+  filter: drop-shadow(0 0 6px var(--mago-hud-glow));
 }
 
 @media (prefers-reduced-motion: reduce) {

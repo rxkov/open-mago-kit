@@ -20,7 +20,7 @@ const STORY_UNAUTHORIZED_URL = "http://locked.opencode.local:4096"
 
 const STORY_HOME = "/Users/alex"
 
-export const STORY_DIRECTORY = "/Users/alex/work/opencode"
+export const STORY_DIRECTORY = "/Users/alex/work/mago-kit"
 
 export const STORY_SERVER: ServerConnection.Http = {
   type: "http",
@@ -47,7 +47,7 @@ const directoryTree = {
     { name: "notes", type: "directory" },
   ],
   "/Users/alex/work": [
-    { name: "opencode", type: "directory" },
+    { name: "mago-kit", type: "directory" },
     { name: "docs", type: "directory" },
     { name: "website", type: "directory" },
   ],
@@ -84,12 +84,12 @@ const directoryTree = {
 
 export const STORY_PROJECTS = [
   {
-    id: "prj_opencode",
+    id: "prj_mago_kit",
     worktree: STORY_DIRECTORY,
     canonical: STORY_DIRECTORY,
-    name: "opencode",
+    name: "mago-kit",
     vcs: "git" as const,
-    sandboxes: ["/Users/alex/work/opencode-dialogs"],
+    sandboxes: ["/Users/alex/work/mago-kit-dialogs"],
     time: { created: Date.UTC(2026, 8, 1), updated: Date.UTC(2026, 9, 28), active: Date.UTC(2026, 9, 28) },
   },
   {

@@ -93,7 +93,7 @@ export function labEntry(file: string, module: StoryModule, source: string): Lab
 
   return {
     file,
-    title: meta.title ?? fileName(file),
+    title: (meta.title ?? fileName(file)).replace(/^OpenCode\//, "MAGO KIT/"),
     component: meta.component,
     args: meta.args ?? {},
     argTypes: {

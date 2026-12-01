@@ -30,6 +30,12 @@ describe("labEntry", () => {
     expect(entry.states.map((state) => state.name)).toEqual(["Empty", "Queue 3", "Answered"])
     expect(stateArgs(entry, 1)).toEqual({ queued: 3, question: false, size: "normal", label: "Send" })
   })
+
+  test("shows OpenCode-authored stories under the MAGO KIT brand in the catalog", () => {
+    const entry = labEntry("session.stories.tsx", { default: { title: "OpenCode/Session/Work" } }, "")
+
+    expect(entry.title).toBe("MAGO KIT/Session/Work")
+  })
 })
 
 describe("labFields", () => {

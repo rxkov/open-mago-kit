@@ -990,7 +990,7 @@ const surfaces: Surface[] = [
       {
         name: "Worktrees: Delete ring cut at the top and right by its row",
         failure: "Clipped",
-        target: '[aria-label="Delete “opencode-dialogs”?"]',
+        target: '[aria-label="Delete “mago-kit-dialogs”?"]',
         keys: "Click the path, press Tab.",
         sizing: "Audited at 1280×800. Delete is the row's top-right control.",
         source: "app/src/settings/settings.css:1919–27 (row overflow: hidden), workspaces.tsx:543–553",
@@ -1003,15 +1003,15 @@ const surfaces: Surface[] = [
                   <div class="settings-workspaces-row">
                     <div class="settings-workspaces-row-header">
                       <div class="settings-workspaces-copy">
-                        <div class="settings-workspaces-main">/Users/alex/work/opencode-dialogs</div>
-                        <span class="settings-workspaces-meta">0 sessions in opencode</span>
+                        <div class="settings-workspaces-main">/Users/alex/work/mago-kit-dialogs</div>
+                        <span class="settings-workspaces-meta">0 sessions in mago-kit</span>
                       </div>
                       <div class="settings-workspaces-row-actions">
                         <IconButton
                           type="button"
                           variant="ghost-muted"
                           size="small"
-                          aria-label="Delete “opencode-dialogs”?"
+                          aria-label="Delete “mago-kit-dialogs”?"
                           icon={<Icon name="trash" size="small" />}
                         />
                       </div>
