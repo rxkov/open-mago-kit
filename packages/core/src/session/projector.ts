@@ -21,7 +21,7 @@ import { SessionInboxTable, SessionMessageTable, SessionPartTable, SessionTable,
 import { SessionStored } from "./stored.js"
 import { InstructionEntry } from "./instruction-entry.js"
 import type { SQLiteUpdateSetSource } from "drizzle-orm/sqlite-core/query-builders/update"
-import { Slug } from "../util/slug.js"
+import { Slug } from "@opencode/util/slug"
 import { FSUtil } from "@opencode/util/fs-util"
 import { Money } from "@opencode/schema/money"
 import type { TokenUsage } from "@opencode/schema/token-usage"
