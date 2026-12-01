@@ -1,9 +1,29 @@
 import { Schema } from "effect"
+import { sha256Hex } from "@open-mago-kit/mago-kit/tool-pane/hash"
 import { Ipc, Registry } from "@opencode/plugin/gui"
+import {
+  ToolPaneCaptureDecision,
+  ToolPaneCaptureRequest,
+} from "@open-mago-kit/mago-kit/tool-pane/capture"
 import {
   ToolPaneReplayDecision,
   ToolPaneReplayRequest,
 } from "@open-mago-kit/mago-kit/tool-pane/replay"
+import {
+  WebSecCaptureRequest,
+  WebSecDecision,
+  WebSecDropRequest,
+  WebSecRecordRequest,
+  WebSecReplayRequest,
+  WebSecState,
+} from "@open-mago-kit/mago-kit/websec/contract"
+import {
+  OsintCaptureRequest,
+  OsintDecision,
+  OsintDropRequest,
+  OsintRecordRequest,
+  OsintState,
+} from "@open-mago-kit/mago-kit/osint/contract"
 
 export const MAGO_SCHEMA_VERSION = 1
 
@@ -20,9 +40,57 @@ export const ToolPaneIpc = Ipc.define({
   }),
   methods: {
     reload: {},
+    capture: {
+      input: ToolPaneCaptureRequest,
+      output: ToolPaneCaptureDecision,
+    },
     replay: {
       input: ToolPaneReplayRequest,
       output: ToolPaneReplayDecision,
+    },
+  },
+})
+
+export const WebSecIpc = Ipc.define({
+  id: "open-mago-kit.websec",
+  state: WebSecState,
+  methods: {
+    reload: {},
+    capture: {
+      input: WebSecCaptureRequest,
+      output: WebSecDecision,
+    },
+    replay: {
+      input: WebSecReplayRequest,
+      output: WebSecDecision,
+    },
+    drop: {
+      input: WebSecDropRequest,
+      output: WebSecDecision,
+    },
+    record: {
+      input: WebSecRecordRequest,
+      output: WebSecDecision,
+    },
+  },
+})
+
+export const OsintIpc = Ipc.define({
+  id: "open-mago-kit.osint",
+  state: OsintState,
+  methods: {
+    reload: {},
+    capture: {
+      input: OsintCaptureRequest,
+      output: OsintDecision,
+    },
+    drop: {
+      input: OsintDropRequest,
+      output: OsintDecision,
+    },
+    record: {
+      input: OsintRecordRequest,
+      output: OsintDecision,
     },
   },
 })
@@ -33,6 +101,8 @@ export const MAGO_STABLE_IDS = {
   interfaces: "ent_open_mago_kit_interfaces",
   tools: "ent_open_mago_kit_tools",
   traffic: "ent_open_mago_kit_traffic",
+  websec: "ent_open_mago_kit_websec",
+  osint: "ent_open_mago_kit_osint",
   activity: "ent_open_mago_kit_activity",
 } as const
 
@@ -206,8 +276,4 @@ export function canonicalJson(value: BoundaryValue): string {
   }
 
   return JSON.stringify(value) ?? "null"
-}
-
-export function sha256Hex(input: string): string {
-  return new Bun.CryptoHasher("sha256").update(input).digest("hex")
 }

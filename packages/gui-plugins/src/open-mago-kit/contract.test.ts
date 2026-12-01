@@ -14,6 +14,8 @@ describe("Open MAGO Kit boundary contract", () => {
     expect(MAGO_STABLE_IDS.interfaces).toBe("ent_open_mago_kit_interfaces")
     expect(MAGO_STABLE_IDS.tools).toBe("ent_open_mago_kit_tools")
     expect(MAGO_STABLE_IDS.traffic).toBe("ent_open_mago_kit_traffic")
+    expect(MAGO_STABLE_IDS.websec).toBe("ent_open_mago_kit_websec")
+    expect(MAGO_STABLE_IDS.osint).toBe("ent_open_mago_kit_osint")
     expect(MAGO_STABLE_IDS.activity).toBe("ent_open_mago_kit_activity")
   })
 

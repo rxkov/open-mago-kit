@@ -37,6 +37,25 @@ describe("tool pane contract", () => {
     expect(failureReason(() => validateToolPaneEvent(unknownToolKind))).toBe("UNKNOWN_TOOL_KIND")
   })
 
+  test("accepts a redacted http_request payload", () => {
+    const event = toolPaneEvent({
+      tool_kind: "caido-like",
+      payload: {
+        kind: "http_request",
+        request_id: "req_12345678",
+        method: "GET",
+        url: "https://mago.team/api/session",
+        status: 200,
+        mime_type: "application/json",
+        byte_count: 128,
+        duration_ms: 42,
+        source_pane_id: "pane_abcd",
+      },
+    })
+
+    expect(validateToolPaneEvent(event).payload.kind).toBe("http_request")
+  })
+
   test("rejects raw secrets and other unknown fields", () => {
     const rawBody = toolPaneEvent()
     rawBody.raw_body = "GET / HTTP/1.1"

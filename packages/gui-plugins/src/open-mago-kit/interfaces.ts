@@ -26,6 +26,8 @@ export const magoSurfaceSlugs = [
   "sigils",
   "nvim-viewport",
   "osint-results",
+  "osint-catalog",
+  "osint-graph",
 ] as const
 
 export const magoCliCommands = [

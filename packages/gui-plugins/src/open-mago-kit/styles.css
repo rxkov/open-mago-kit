@@ -38,7 +38,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 10px 12px;
-  border: 1px solid var(--mago-hud-line);
+  border: 1px solid transparent;
   border-radius: 0;
   background: var(--v2-background-bg-layer-01);
   font-size: 13px;
@@ -46,7 +46,7 @@
 }
 
 [data-component="open-mago-kit-badge"] {
-  border: 1px solid var(--mago-hud-line);
+  border: 1px solid transparent;
   border-radius: 0;
   padding: 2px 8px;
   background: var(--v2-state-bg-success);

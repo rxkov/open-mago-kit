@@ -1,21 +1,26 @@
-import { describe, expect, test } from "bun:test"
 import { magoPanelIds, magoTabs } from "./panels"
 
+const { describe, expect, test } = await import("bun:test")
+
 describe("Open MAGO Kit panel inventory", () => {
-  test("lists the interfaces tab, tool workbench, traffic console and activity lanes", () => {
-    expect(magoPanelIds).toEqual(["interfaces", "tools", "traffic", "activity"])
+  test("lists all lanes with WebSec as default and OSINT closable", () => {
+    expect(magoPanelIds).toEqual(["interfaces", "tools", "traffic", "websec", "osint", "activity"])
 
     const titles = {
       interfaces: "Interfaces",
       tools: "Tools",
       traffic: "Traffic",
+      websec: "WebSec",
+      osint: "OSINT",
       activity: "Activity",
     }
 
     const tabs = magoTabs((id) => titles[id])
 
-    expect(tabs.map((tab) => tab.id)).toEqual(["interfaces", "tools", "traffic", "activity"])
-    expect(tabs.map((tab) => tab.title)).toEqual(["Interfaces", "Tools", "Traffic", "Activity"])
-    expect(tabs[0]?.fallback).toBe(true)
+    expect(tabs.map((tab) => tab.id)).toEqual(["interfaces", "tools", "traffic", "websec", "osint", "activity"])
+    expect(tabs.map((tab) => tab.title)).toEqual(["Interfaces", "Tools", "Traffic", "WebSec", "OSINT", "Activity"])
+    expect(tabs.map((tab) => tab.closable)).toEqual([false, false, false, "compact", "compact", false])
+    expect(tabs.map((tab) => tab.pinned)).toEqual([false, false, false, false, false, false])
+    expect(tabs.map((tab) => tab.fallback)).toEqual([false, false, false, true, false, false])
   })
 })

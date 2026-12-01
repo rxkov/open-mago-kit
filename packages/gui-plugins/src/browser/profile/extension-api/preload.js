@@ -48,6 +48,7 @@ if (href.startsWith("chrome-extension://")) {
   // Child frames newly receiving the CSS preload get only the guarded stylesheet calls, not the other shims.
   const api = process.type === "renderer" && process.isMainFrame === false
     ? namespaces.filter(entry => entry.methods.includes("insertCSS")) : namespaces
+
   if (isolated) contextBridge.executeInMainWorld({ func: install, args: [api, bridge] })
   else install(api, bridge)
 }
@@ -123,6 +124,7 @@ function install(namespaces, bridge) {
   const call = (name, sync) => {
     const scripting = name === "scripting.insertCSS" || name === "scripting.removeCSS"
     const native = scripting && chrome.scripting?.[name.slice("scripting.".length)]?.bind(chrome.scripting)
+
     return function (...args) {
       const callback = typeof args.at(-1) === "function" ? args.pop() : undefined
 
@@ -132,8 +134,10 @@ function install(namespaces, bridge) {
 
       const result = bridge.invoke(name, clean(args)).then((reply) => {
         if (!reply.ok) throw new Error(reply.message)
+
         if (scripting) {
           if (!native) throw new Error(`chrome.${name} is unavailable in this runtime.`)
+
           return native({ ...args[0], target: reply.value })
         }
 
@@ -148,10 +152,14 @@ function install(namespaces, bridge) {
           const runtime = chrome.runtime
           const previous = Object.getOwnPropertyDescriptor(runtime, "lastError")
           let read = false
-          Object.defineProperty(runtime, "lastError", { configurable: true, get() { read = true; return last } })
+          Object.defineProperty(runtime, "lastError", { configurable: true, get() { read = true;
+
+ return last } })
+
           try { callback() } finally {
             if (previous) Object.defineProperty(runtime, "lastError", previous)
             else delete runtime.lastError
+
             if (!read) console.error(`Unchecked runtime.lastError: ${last.message}`)
           }
         },

@@ -11,6 +11,8 @@ describe("Open MAGO Kit interface catalog", () => {
   test("exposes sidecar surfaces, commands, bindings and tools as typed metadata", () => {
     expect(magoSurfaceSlugs).toContain("scope")
     expect(magoSurfaceSlugs).toContain("osint-results")
+    expect(magoSurfaceSlugs).toContain("osint-catalog")
+    expect(magoSurfaceSlugs).toContain("osint-graph")
     expect(magoCliCommands).toContain("scope")
     expect(magoCliCommands).toContain("run")
     expect(magoCockpitKeys).toContain("f12")
