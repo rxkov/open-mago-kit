@@ -11,6 +11,10 @@ export function formatToolPaneList(events: readonly ToolPaneEvent[]) {
   return ["EVENT_ID  PANE_ID  SESSION_ID  AUDIT_ID  AUDIT_HASH", ...rows].join(EOL)
 }
 
+export function formatToolPanePublish(events: readonly ToolPaneEvent[]) {
+  return formatToolPaneList(events)
+}
+
 export function formatReplayDecision(decision: ToolPaneReplayDecision) {
   return [
     `request_id: ${decision.request_id}`,

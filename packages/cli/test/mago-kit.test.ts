@@ -25,6 +25,16 @@ process.stdout.write(JSON.stringify({
 }))
 `
 
+const publishScript = `
+const chunks = []
+for await (const chunk of process.stdin) chunks.push(chunk)
+const request = JSON.parse(Buffer.concat(chunks).toString())
+process.stdout.write(JSON.stringify({
+  stored: request.events.length,
+  event_ids: request.events.map((event) => event.event_id),
+}))
+`
+
 describe("mago-kit output formatting", () => {
   test("list prints the stable IDs and audit hashes of validated events", () => {
     const events = [toolPaneEvent("evt_first001", "pane_first", "aud_first001"), toolPaneEvent("evt_second01", "pane_second", "aud_second01")]
@@ -122,6 +132,31 @@ describe("mago-kit CLI", () => {
       expect(second.stdout).toContain("request_id: req_expired02")
       expect(second.stdout).toContain("source_event_id: evt_second01")
       expect(first.stdout).not.toBe(second.stdout)
+    } finally {
+      await rm(home, { recursive: true, force: true })
+    }
+  }, 30_000)
+
+  test("publishes validated audit refs from a tool pane events file", async () => {
+    const home = await mkdtemp(path.join(tmpdir(), "mago-kit-publish-"))
+
+    try {
+      const event = toolPaneEvent("evt_publish01", "pane_publish", "aud_publish01")
+      const eventsFile = path.join(home, "events.json")
+      await writeFile(eventsFile, JSON.stringify({ events: [event] }))
+      const env = isolatedEnv(home, {
+        OPEN_MAGO_KIT_SIDECAR: process.execPath,
+        OPEN_MAGO_KIT_SIDECAR_PUBLISH_ARGS: JSON.stringify(["-e", publishScript]),
+      })
+      const published = await cli(["mago-kit", "publish", eventsFile], env)
+      const refs = toolPaneEnvelopeRefs(event)
+
+      expect(published.stderr).toBe("")
+      expect(published.exitCode).toBe(0)
+      expect(published.stdout).toContain("stored: 1")
+      expect(published.stdout).toContain(
+        [refs.event_id, refs.pane_id, refs.session_id, refs.audit_id, refs.audit_hash].join("  "),
+      )
     } finally {
       await rm(home, { recursive: true, force: true })
     }

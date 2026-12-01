@@ -69,13 +69,13 @@ const LoginParams = {
   ),
 }
 
-const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME : "opencode", {
-  description: "OpenCode command line interface",
+const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME : "open-mago-kit", {
+  description: "Open MAGO Kit command line interface",
   params: {
     ...ServerParams,
     ...PermissionParams,
     directory: Argument.String("directory").pipe(
-      Argument.withDescription("Directory to start OpenCode in"),
+      Argument.withDescription("Directory to start Open MAGO Kit in"),
       Argument.optional,
     ),
     continue: Flag.Boolean("continue").pipe(
@@ -190,6 +190,15 @@ const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME
       commands: [
         Spec.make("list", {
           description: "List tool pane event IDs and audit hashes from a JSON file or stdin",
+          params: {
+            file: Argument.String("file").pipe(
+              Argument.withDescription("JSON file with tool pane events (reads stdin when omitted)"),
+              Argument.optional,
+            ),
+          },
+        }),
+        Spec.make("publish", {
+          description: "Validate tool pane events from a JSON file or stdin and emit audit refs",
           params: {
             file: Argument.String("file").pipe(
               Argument.withDescription("JSON file with tool pane events (reads stdin when omitted)"),
