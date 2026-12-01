@@ -2,6 +2,12 @@ import { $ } from "bun"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
+export const DEV_ELECTRON_ENTRY = "out-dev/main/index.js"
+
+export function withDevElectronEntry(env: NodeJS.ProcessEnv) {
+  return { ...env, ELECTRON_ENTRY: env.ELECTRON_ENTRY ?? DEV_ELECTRON_ENTRY }
+}
+
 export async function prepareDevElectron() {
   const electron = dirname(fileURLToPath(import.meta.resolve("electron/package.json")))
   const icon = Bun.file(join(import.meta.dirname, "../icons/dev/icon.icns"))

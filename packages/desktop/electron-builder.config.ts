@@ -150,8 +150,10 @@ const getBase = (appId: string): Configuration => {
 
       // With an Icon Composer mac.icon, electron-builder bundles the ICNS that actool generates as the pre-macOS 26
       // fallback. That one tops out at 256px and draws a light ring around the squircle, so ship ours instead.
-      if (context.electronPlatformName === "darwin")
-        await copyFile(path.join(packageDir, "resources/icons/icon.icns"), path.join(resources, "icon.icns"))
+      if (context.electronPlatformName === "darwin") {
+        const fallback = path.join(packageDir, "resources/icons/icon.icns")
+        await copyFile(fallback, path.join(resources, "icon.icns"))
+      }
 
       if (context.electronPlatformName !== "win32") return
 
@@ -242,7 +244,7 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "Open MAGO Kit Dev",
+        productName: "Open MAGO kit",
         publish: {
           provider: "generic",
           url: "https://opencode.ai/update/api/dev/desktop/opencode/",
@@ -283,7 +285,7 @@ export function getConfig() {
         protocols: { name: "Open MAGO Kit", schemes: ["opencode"] },
         // An Icon Composer package compiles to Assets.car, which macOS 26 and later draw the app icon from
         // (Dock, Finder, system dialogs and the system icon styles). Older macOS keeps using the ICNS.
-        mac: { ...base.mac, icon: "resources/icons/icon.icon" },
+        mac: { ...base.mac, icon: "resources/icons/icon.icns" },
         // The DMG volume icon would otherwise use the same actool-generated ICNS.
         dmg: { icon: "resources/icons/icon.icns" },
         publish: {

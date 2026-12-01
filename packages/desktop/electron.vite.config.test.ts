@@ -62,6 +62,16 @@ test("minifies only builds, previews onboarding only in development, and ships s
   expect(existsSync(path.resolve(import.meta.dirname, root, publicDir, "oc-theme-preload.js"))).toBe(true)
 })
 
+test("development bundles write outside the production out directory", async () => {
+  const build = await load("build")
+  const serve = await load("serve")
+
+  for (const target of ["main", "preload", "renderer"] as const) {
+    expect(build.config[target]?.build?.outDir).toBe(path.join("out", target))
+    expect(serve.config[target]?.build?.outDir).toBe(path.join("out-dev", target))
+  }
+})
+
 test("bundles one Effect runtime and Drizzle while keeping native dependencies external", async () => {
   for (const name of bundled) {
     expect(Object.keys(pkg.dependencies)).not.toContain(name)

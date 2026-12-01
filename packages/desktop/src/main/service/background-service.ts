@@ -9,6 +9,7 @@ import { BackgroundServiceMachine } from "./background-service-machine"
 import { cleanStages } from "./cli-stages"
 import { keptStages, serviceVersion, shouldRetryEnsure } from "./cli-version"
 import { DesktopCli } from "./desktop-cli"
+import { registrationFile } from "./registration-file"
 import { SidecarCredentials } from "./sidecar-credentials"
 import { takeSidecarProbe } from "./sidecar-probe"
 
@@ -80,7 +81,7 @@ const ensure = Effect.fn("BackgroundService.ensure")(function* (mode: Background
 
       return run(setup.cli.version)
     }),
-  )
+  ).pipe(Effect.timeout("120 seconds"))
 
   const ready = yield* adopt(setup, service, false)
 
@@ -99,7 +100,6 @@ const ensure = Effect.fn("BackgroundService.ensure")(function* (mode: Background
 
 const prepare = Effect.fn("BackgroundService.prepare")(function* (mode: BackgroundServiceMachine.ConnectMode) {
   yield* Effect.logInfo("starting v2 background service")
-  const path = yield* Path.Path
   const desktopCli = yield* DesktopCli.Service
   const reuse = !app.isPackaged && process.env.OPENCODE_DESKTOP_REUSE_SERVER === "1"
   const isolated = !app.isPackaged && !reuse && process.env.OPENCODE_DESKTOP_ISOLATED_SERVER === "1"
@@ -113,13 +113,7 @@ const prepare = Effect.fn("BackgroundService.prepare")(function* (mode: Backgrou
 
   const file = reuse
     ? reuseFile
-    : process.env.OPENCODE_DESKTOP_SERVER_CHANNEL === "local"
-      ? path.join(
-          process.env.XDG_STATE_HOME ?? path.join(app.getPath("home"), ".local", "state"),
-          "opencode",
-          "service-local.json",
-        )
-      : undefined
+    : registrationFile(CHANNEL, app.getPath("home"), process.env.XDG_STATE_HOME)
 
   return { cli, client, file, isolated, version }
 })

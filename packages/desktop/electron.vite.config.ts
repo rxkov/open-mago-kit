@@ -1,3 +1,4 @@
+import path from "node:path"
 import { defineConfig } from "electron-vite"
 import type { Plugin } from "vite"
 import { pickerPlugin } from "./script/picker"
@@ -36,6 +37,7 @@ const initialChunk: Plugin = {
 export default defineConfig(({ command }) => {
   const channel = resolveChannel()
   const nodePtyPkg = nodePtyPackage()
+  const outDir = command === "build" ? "out" : "out-dev"
 
   return {
     main: {
@@ -48,6 +50,7 @@ export default defineConfig(({ command }) => {
       },
       build: {
         minify: command === "build",
+        outDir: path.join(outDir, "main"),
         rolldownOptions: {
           input: { index: "src/main/index.ts" },
           output: {
@@ -89,6 +92,7 @@ export default defineConfig(({ command }) => {
     preload: {
       build: {
         minify: command === "build",
+        outDir: path.join(outDir, "preload"),
         rolldownOptions: {
           input: { index: "src/preload/index.ts" },
           output: {
@@ -117,6 +121,7 @@ export default defineConfig(({ command }) => {
       root: "src/renderer",
       build: {
         minify: command === "build",
+        outDir: path.join(outDir, "renderer"),
         sourcemap: true,
         rolldownOptions: {
           input: {
