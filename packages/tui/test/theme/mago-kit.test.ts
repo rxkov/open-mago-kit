@@ -5,39 +5,40 @@ import { getOpenCodeTheme } from "../../src/theme"
 
 const rgb = (hex: string) => RGBA.fromHex(hex).toInts()
 
-test("default TUI theme follows the Tesseract phosphor ramp", () => {
+test("default TUI theme keeps MAGO phosphor on a black void", () => {
   const theme = resolveThemeDocument(getOpenCodeTheme(), "dark")
 
   expect(theme.background.base.toInts()).toEqual(rgb("#000000"))
-  expect(theme.background.raised.base.toInts()).toEqual(rgb("#003d17"))
-  expect(theme.text.base.toInts()).toEqual(rgb("#00ff66"))
-  expect(theme.text.muted.toInts()).toEqual(rgb("#2dbd7c"))
-  expect(theme.text.faint.toInts()).toEqual(rgb("#00c050"))
-  expect(theme.text.feedback.success.base.toInts()).toEqual(rgb("#a8ffd8"))
-  expect(theme.text.feedback.info.base.toInts()).toEqual(rgb("#00ff66"))
-  expect(theme.text.feedback.warning.base.toInts()).toEqual(rgb("#00802f"))
-  expect(theme.text.feedback.error.base.toInts()).toEqual(rgb("#a8ffd8"))
-  expect(theme.border.base.toInts()).toEqual(rgb("#00874f"))
-  expect(theme.scrollbar.base.toInts()).toEqual(rgb("#00ff66"))
+  expect(theme.background.raised.base.toInts()).toEqual(rgb("#101010"))
+  expect(theme.text.base.toInts()).toEqual(rgb("#e8f2ea"))
+  expect(theme.text.muted.toInts()).toEqual(rgb("#a8b8ac"))
+  expect(theme.text.feedback.success.base.toInts()).toEqual(rgb("#39ff88"))
+  expect(theme.text.feedback.info.base.toInts()).toEqual(rgb("#c792ff"))
+  expect(theme.text.feedback.warning.base.toInts()).toEqual(rgb("#ffd257"))
+  expect(theme.text.feedback.error.base.toInts()).toEqual(rgb("#ff6b6b"))
+  expect(theme.border.base.toInts()).toEqual(rgb("#2a2a2a"))
+  expect(theme.scrollbar.base.toInts()).toEqual(rgb("#39ff88"))
+  expect(theme.syntax.comment.toInts()).toEqual(rgb("#74857a"))
+  expect(theme.markdown.text.toInts()).toEqual(rgb("#c9d6cc"))
 })
 
-test("default TUI theme has no yellow, cyan or red outside the ramp", () => {
+test("feedback roles stay visually distinct", () => {
   const theme = resolveThemeDocument(getOpenCodeTheme(), "dark")
   const colors = [
-    theme.text.action.primary.base,
-    theme.text.action.secondary.focused,
-    theme.text.formfield.selected,
-    theme.diff.text.added,
-    theme.diff.text.removed,
-    theme.syntax.keyword,
-    theme.syntax.variable,
-    theme.syntax.number,
-    theme.markdown.heading,
-    theme.markdown.strong,
-  ].map((color) => color.toInts())
-  const ramp = ["#000000", "#003d17", "#00802f", "#00874f", "#00c050", "#00ff66", "#2dbd7c", "#6fffc4", "#a8ffd8"].map(
-    rgb,
-  )
+    theme.text.feedback.success.base,
+    theme.text.feedback.info.base,
+    theme.text.feedback.warning.base,
+    theme.text.feedback.error.base,
+  ].map((color) => color.toInts().join(","))
 
-  for (const color of colors) expect(ramp).toContainEqual(color)
+  expect(new Set(colors).size).toBe(colors.length)
+})
+
+test("form fields keep a black surface with phosphor text", () => {
+  const theme = resolveThemeDocument(getOpenCodeTheme(), "dark")
+
+  expect(theme.background.formfield.base.toInts()).toEqual(rgb("#000000"))
+  expect(theme.background.formfield.focused.toInts()).toEqual(rgb("#000000"))
+  expect(theme.text.formfield.base.toInts()).toEqual(rgb("#e8f2ea"))
+  expect(theme.text.formfield.focused.toInts()).toEqual(rgb("#39ff88"))
 })

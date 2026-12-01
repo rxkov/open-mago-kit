@@ -86,8 +86,8 @@ export function MagoKitDashboard(props: { theme: ComponentTheme; data: MagoKitDa
       flexDirection="column"
       flexShrink={0}
     >
-      <text>
-        <BilingualLabel en="MAGO KIT" ru="Маго набор" fg={label().fg} muted={label().muted} />
+      <text fg={label().fg} attributes={TextAttributes.BOLD}>
+        [M] MAGO KIT
       </text>
       <text>
         <BilingualLabel en="RUNTIME" ru="Среда" value="cli-tui" fg={label().fg} muted={label().muted} />

@@ -23,9 +23,7 @@
     padding: 8px 12px 12px;
     background-color: var(--v2-background-bg-base);
     border-radius: 0;
-    box-shadow:
-      var(--v2-elevation-raised),
-      inset 0 0 0 1px var(--mago-hud-line);
+    box-shadow: 0 8px 32px color-mix(in srgb, var(--v2-text-text-base) 18%, transparent);
   }
 
   [data-slot="question-header"] {

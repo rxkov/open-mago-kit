@@ -21,6 +21,7 @@ import { Money } from "../src/money.js"
 import { Skill } from "../src/skill.js"
 import { Shell } from "../src/shell.js"
 import { Vcs } from "../src/vcs.js"
+import { WebSec } from "../src/websec.js"
 import { Worktree } from "../src/worktree.js"
 import { PersistedRevert } from "../src/session-revert.js"
 import { AbsolutePath, optional } from "../src/schema.js"
@@ -82,6 +83,20 @@ describe("contract hygiene", () => {
         time: { ...info.time, idle: DateTime.makeUnsafe(2), viewed: DateTime.makeUnsafe(1) },
       }).time,
     ).toEqual({ created: 0, updated: 0, idle: 2, viewed: 1 })
+  })
+
+  test("WebSec evidence accepts HTTP URLs and omits undefined optional fields", () => {
+    const decode = Schema.decodeUnknownSync(WebSec.Evidence)
+    const evidence = {
+      id: "websec_1",
+      method: "POST" as const,
+      url: "https://example.com/api",
+      occurred_at: "2026-11-30T00:00:00.000Z",
+    }
+
+    expect(decode(evidence)).toEqual(evidence)
+    expect(() => decode({ ...evidence, url: "file:///etc/passwd" })).toThrow()
+    expect(Schema.encodeSync(WebSec.Evidence)({ ...evidence, status: undefined })).toEqual(evidence)
   })
 
   test("skill attachments retain legacy references while accepting prepared instructions", () => {
@@ -220,6 +235,9 @@ describe("contract hygiene", () => {
       SessionInbox.Info,
       Vcs.Branch,
       Vcs.Info,
+      WebSec.Method,
+      WebSec.Severity,
+      WebSec.Evidence,
     ].map((schema) => schema.ast.annotations?.identifier)
 
     expect(identifiers.every((identifier) => typeof identifier === "string")).toBe(true)

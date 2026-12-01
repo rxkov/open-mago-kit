@@ -9,10 +9,7 @@
 }
 
 [data-mago-panel] {
-  border: 1px solid var(--mago-hud-line);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--v2-text-text-accent) 6%, transparent),
-    0 0 32px color-mix(in srgb, var(--v2-text-text-accent) 10%, transparent);
+  box-shadow: 0 0 32px color-mix(in srgb, var(--v2-text-text-accent) 10%, transparent);
 }
 
 [data-mago-story-head] {
@@ -50,11 +47,18 @@
   flex: 1;
   min-height: 0;
   flex-direction: column;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0 4px,
-    color-mix(in srgb, var(--v2-text-text-accent) 5%, transparent) 4px 5px
-  );
+  background-image:
+    linear-gradient(to right, var(--mago-hud-sweep) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mago-hud-sweep) 1px, transparent 1px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 4px,
+      color-mix(in srgb, var(--v2-text-text-accent) 5%, transparent) 4px 5px
+    );
+  background-size:
+    64px 64px,
+    64px 64px,
+    100% 5px;
 }
 
 [data-mago-story-surface] > * {

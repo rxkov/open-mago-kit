@@ -40,7 +40,7 @@ test("dashboard renders real counts and honest server state", async () => {
   try {
     await app.renderOnce()
     const frame = app.captureCharFrame()
-    expect(frame).toContain("MAGO KIT — Маго набор")
+    expect(frame).toContain("[M] MAGO KIT")
     expect(frame).toContain("RUNTIME — Среда cli-tui")
     expect(frame).toContain("PRIMARY — Основной tui")
     expect(frame).toContain(`SURFACES — Поверхности ${data.surfaces.length}`)
@@ -66,7 +66,7 @@ test("dashboard keeps identity and real counts in a narrow terminal", async () =
   try {
     await app.renderOnce()
     const frame = app.captureCharFrame()
-    expect(frame).toContain("MAGO KIT — Маго набор")
+    expect(frame).toContain("[M] MAGO KIT")
     expect(frame).toContain("RUNTIME — Среда cli-tui")
     expect(frame).toContain(`SURFACES — Поверхности ${data.surfaces.length}`)
     expect(frame).toContain(`CLI — Команды ${data.commands.length}`)
@@ -104,7 +104,7 @@ test("dashboard plugin renders by default without an environment flag", async ()
   try {
     await app.renderOnce()
     const frame = app.captureCharFrame()
-    expect(frame).toContain("MAGO KIT — Маго набор")
+    expect(frame).toContain("[M] MAGO KIT")
     expect(frame).toContain("RUNTIME — Среда cli-tui")
     expect(frame).toContain("PRIMARY — Основной tui")
   } finally {

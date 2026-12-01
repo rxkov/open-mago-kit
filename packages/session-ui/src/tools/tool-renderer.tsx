@@ -150,6 +150,11 @@ export const toolInput = Schema.decodeUnknownSync(
     offset: optional(Schema.Number),
     limit: optional(Schema.Number),
     url: optional(Schema.String),
+    method: optional(Schema.String),
+    status: optional(Schema.Number),
+    severity: optional(Schema.String),
+    request_id: optional(Schema.String),
+    pane_id: optional(Schema.String),
     query: optional(Schema.String),
     agent: optional(Schema.String),
     description: optional(Schema.String),
@@ -1903,6 +1908,58 @@ ToolRegistry.register({
                   <span data-slot="webfetch-link-text">{url()}</span>
                   <Icon name="outline-square-arrow" class="webfetch-link-icon" />
                 </a>
+              </Show>
+            </div>
+          </div>
+        }
+      />
+    )
+  },
+})
+
+ToolRegistry.register({
+  name: "websec",
+  render(props) {
+    const i18n = useI18n()
+    const pending = createMemo(() => props.status === "streaming" || props.status === "running")
+    const input = createMemo(() => toolInput(props.input))
+    const method = createMemo(() => input().method)
+    const url = createMemo(() => input().url ?? "")
+    const status = createMemo(() => input().status)
+    const severity = createMemo(() => input().severity)
+    const reference = createMemo(() => input().request_id ?? input().pane_id ?? "")
+
+    return (
+      <BasicTool
+        {...props}
+        hideDetails
+        icon="shield"
+        trigger={
+          <div data-slot="basic-tool-tool-info-structured">
+            <div data-slot="basic-tool-tool-info-main">
+              <span data-slot="basic-tool-tool-title">
+                <TextShimmer text={i18n.t("ui.tool.websec")} active={pending()} />
+              </span>
+              <Show when={props.status !== "streaming" && url()}>
+                <a
+                  data-slot="basic-tool-tool-subtitle"
+                  class="webfetch-link"
+                  href={url()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  <span data-slot="webfetch-link-text">
+                    <Show when={method()}>{method()} </Show>
+                    {url()}
+                    <Show when={status() !== undefined}> · {status()}</Show>
+                    <Show when={severity()}> · {severity()}</Show>
+                  </span>
+                  <Icon name="outline-square-arrow" class="webfetch-link-icon" />
+                </a>
+              </Show>
+              <Show when={props.status !== "streaming" && reference()}>
+                <span data-slot="basic-tool-tool-subtitle">{reference()}</span>
               </Show>
             </div>
           </div>

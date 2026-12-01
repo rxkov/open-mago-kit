@@ -260,7 +260,7 @@
   gap: 8px;
   padding: 8px 12px;
   border-radius: 0;
-  border: 0.5px solid var(--mago-hud-line);
+  border: 0.5px solid transparent;
   background: color-mix(in srgb, var(--background-base) 92%, transparent);
   transition:
     border-color var(--mago-hud-duration) ease,

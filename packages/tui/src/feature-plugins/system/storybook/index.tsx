@@ -9,6 +9,7 @@ import { oneCellSpinnerStory } from "./one-cell-spinner"
 import { linkClicksStory } from "./link-clicks"
 import { highlightsStory } from "./highlights"
 import { todoStory } from "./todo"
+import { magoKitDashboardStory } from "./mago-kit-dashboard"
 
 /**
  * A story is a full-screen, fixture-driven simulation of a real production component. Stories own
@@ -20,7 +21,7 @@ export type Story = {
   render: (context: Plugin.Context) => JSX.Element
 }
 
-const stories: Story[] = [
+export const stories: Story[] = [
   mermanLayoutsStory,
   sessionTabsStory,
   sessionLocationMissingStory,
@@ -28,6 +29,7 @@ const stories: Story[] = [
   linkClicksStory,
   highlightsStory,
   todoStory,
+  magoKitDashboardStory,
 ]
 
 function Commands(props: { context: Plugin.Context }) {
