@@ -73,6 +73,7 @@ export function createWebSecService(_options: WebSecServiceOptions = {}) {
     return { running: !!server?.listening, host: listenHost, port, intercept, pending: pending.size, ca_cert_path: ca.certPath }
   }
 
+  /** Starts the local proxy listener (idempotent). */
   async function start(input?: { port?: number; host?: string; intercept?: boolean }) {
     if (server?.listening) {
       if (typeof input?.intercept === "boolean") intercept = input.intercept
@@ -89,6 +90,7 @@ export function createWebSecService(_options: WebSecServiceOptions = {}) {
     return status()
   }
 
+  /** Stops the local proxy listener and releases pending intercepted requests. */
   async function stop() {
     intercept = false
     for (const item of pending.values()) item.allow()
@@ -100,6 +102,7 @@ export function createWebSecService(_options: WebSecServiceOptions = {}) {
     return status()
   }
 
+  /** Enables/disables intercept mode; disabling forwards pending requests. */
   async function setIntercept(value: boolean) {
     intercept = value
     if (!value) {
@@ -109,10 +112,12 @@ export function createWebSecService(_options: WebSecServiceOptions = {}) {
     return status()
   }
 
+  /** Returns captured/replayed records in reverse chronological order. */
   function list() {
     return records.slice()
   }
 
+  /** Stores a model-provided WebSec evidence record. */
   function record(request: WebSecRecordRequest): WebSecDecision {
     const url = redactUrl(new URL(request.url))
     const rec: WebSecRecord = {
@@ -142,6 +147,7 @@ export function createWebSecService(_options: WebSecServiceOptions = {}) {
     return decision(rec, "ALLOWED")
   }
 
+  /** Fetches a URL directly and stores a redacted capture record. */
   async function capture(request: WebSecCaptureRequest, call?: WebSecCallOptions): Promise<WebSecDecision> {
     const url = new URL(request.url)
     const fetched = await fetchDirect(url, "GET", [], "", call?.signal)
@@ -151,6 +157,7 @@ export function createWebSecService(_options: WebSecServiceOptions = {}) {
     return decision(rec, "ALLOWED")
   }
 
+  /** Replays a stored request by id and updates its record with the new response. */
   async function replay(request: WebSecReplayRequest, call?: WebSecCallOptions): Promise<WebSecDecision> {
     const current = records.find((r) => r.id === request.id)
     if (!current) return denied("NOT_FOUND")
@@ -169,6 +176,7 @@ export function createWebSecService(_options: WebSecServiceOptions = {}) {
     return decision(rec, "ALLOWED")
   }
 
+  /** Drops a pending intercepted request, or marks a stored record as dropped. */
   function drop(request: WebSecDropRequest): WebSecDecision {
     const p = pending.get(request.id)
     if (p) {
@@ -185,6 +193,7 @@ export function createWebSecService(_options: WebSecServiceOptions = {}) {
     return decision(rec, "DROPPED")
   }
 
+  /** Forwards a pending intercepted request. */
   function forward(request: WebSecDropRequest): WebSecDecision {
     const p = pending.get(request.id)
     if (!p) return denied("NOT_FOUND")
@@ -195,6 +204,7 @@ export function createWebSecService(_options: WebSecServiceOptions = {}) {
     return decision(rec, "ALLOWED")
   }
 
+  /** Sends a raw/edited HTTP request (repeater) and stores the redacted result. */
   async function send(request: { method: string; url: string; headers?: string[]; body?: string }, call?: WebSecCallOptions): Promise<WebSecDecision> {
     let url: URL
     try { url = new URL(request.url) } catch { return denied("ADAPTER_ERROR") }

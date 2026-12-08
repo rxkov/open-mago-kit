@@ -1,6 +1,7 @@
 import type { OsintDropRequest, OsintRecord } from "@open-mago-kit/mago-kit/osint/contract"
 import type { OsintFinding, OsintRun } from "./osint/types"
 
+/** View model consumed by the OSINT GUI (runs/findings/graph/stats). */
 export type OsintView = {
   runs: readonly OsintRun[]
   findings: readonly OsintFinding[]
@@ -10,6 +11,7 @@ function toOsintSource(value: string): "mago-intel" | "spy" | "native" {
   return value === "mago-intel" || value === "spy" || value === "native" ? value : "native"
 }
 
+/** Converts raw OSINT service records into GUI-ready runs/findings/graph/stats. */
 export function osintViewFromRecords(records: readonly OsintRecord[]): OsintView {
   const runs = records.map((record) => ({
     id: record.id,
@@ -50,6 +52,7 @@ export function osintViewFromRecords(records: readonly OsintRecord[]): OsintView
   return { runs, findings }
 }
 
+/** Builds a drop IPC request for an OSINT record. */
 export function osintDropRequest(id: string): OsintDropRequest {
   return { id }
 }

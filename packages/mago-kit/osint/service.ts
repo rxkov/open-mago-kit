@@ -64,10 +64,12 @@ export function createOsintService(options: OsintServiceOptions = {}) {
     if (records.length > MAX_RECORDS) records.length = MAX_RECORDS
   }
 
+  /** Returns OSINT run/output records in reverse chronological order. */
   function list() {
     return records.slice()
   }
 
+  /** Stores an externally provided OSINT evidence record. */
   function record(request: OsintRecordRequest): OsintDecision {
     const item: OsintRecord = {
       id: request.id,
@@ -92,6 +94,7 @@ export function createOsintService(options: OsintServiceOptions = {}) {
     return { id: item.id, record_id: item.id, reason_code: "ALLOWED", allowed: true, recorded_by: "native" }
   }
 
+  /** Executes a real mago-kit module and stores its output as records. */
   async function capture(request: OsintCaptureRequest): Promise<OsintDecision> {
     const mod = MODULES[request.module]
     const tool = (mod?.module ?? request.module ?? "").trim() || "whois_osint"
@@ -152,6 +155,7 @@ export function createOsintService(options: OsintServiceOptions = {}) {
     return { id: done.id, record_id: done.id, reason_code: "ALLOWED", allowed: true, recorded_by: "native" }
   }
 
+  /** Marks an OSINT record as cancelled. */
   function drop(request: OsintDropRequest): OsintDecision {
     const current = records.find((r) => r.id === request.id)
     if (!current) return { id: "", record_id: "", reason_code: "NOT_FOUND", allowed: false, recorded_by: "native" }
@@ -159,6 +163,7 @@ export function createOsintService(options: OsintServiceOptions = {}) {
     return { id: current.id, record_id: current.id, reason_code: "DROPPED", allowed: true, recorded_by: "native" }
   }
 
+  /** Lists available mago-kit modules from the local Python CLI. */
   async function modules(): Promise<OsintModuleInfo[]> {
     if (modulesCache) return modulesCache
     const result = await runPython(python, ["-m", "mago.cli", "list"], cwd).catch(() => ({ code: 1, out: "", err: "" }))

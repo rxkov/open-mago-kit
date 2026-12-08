@@ -12,8 +12,10 @@ import { toolFailure } from "../runtime.js"
 
 const run = promisify(execFile)
 
+/** Tool name registered in OpenCode. */
 export const name = "mago"
 
+/** Human/tooling description shown to the model. */
 export const description =
   "Native MAGO-KIT integration. Use this tool to discover and run MAGO-KIT security tools (recon, web, osint, net, cloud, defense, intel, forensics, crypto, supplychain). Actions: list (catalog), describe (tool metadata), run (execute a tool). GUI-first integration; returns structured output for agent use."
 

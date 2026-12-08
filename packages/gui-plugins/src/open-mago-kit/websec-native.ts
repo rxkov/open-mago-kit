@@ -5,12 +5,14 @@ import type {
 } from "@open-mago-kit/mago-kit/websec/contract"
 import type { WebSecFinding, WebSecRequest } from "./websec"
 
+/** View model consumed by the WebSec GUI (history/findings/payloads). */
 export type WebSecView = {
   requests: readonly WebSecRequest[]
   findings: readonly WebSecFinding[]
   payloads: readonly string[]
 }
 
+/** Converts raw WebSec service records into GUI-ready requests/findings/payloads. */
 export function webSecViewFromRecords(records: readonly WebSecRecord[]): WebSecView {
   const requests = records.map((record) => {
     const url = parseHttpUrl(record.url)
@@ -59,6 +61,7 @@ export function webSecViewFromRecords(records: readonly WebSecRecord[]): WebSecV
   return { requests, findings, payloads: [] }
 }
 
+/** Builds a replay IPC request from a selected GUI row. */
 export function webSecReplayRequest(request: WebSecRequest): WebSecReplayRequest | undefined {
   const recordId = request.native?.recordId
 
@@ -67,6 +70,7 @@ export function webSecReplayRequest(request: WebSecRequest): WebSecReplayRequest
   return { id: recordId }
 }
 
+/** Builds a drop IPC request from a selected GUI row. */
 export function webSecDropRequest(request: WebSecRequest): WebSecDropRequest | undefined {
   const recordId = request.native?.recordId
 
