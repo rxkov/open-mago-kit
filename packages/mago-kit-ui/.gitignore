@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local config and secrets
+.env
+.env.*
+config.local.toml
+mago-kit.local.toml
+!mago-kit.toml.example
+
+# Runtime state
+*.db
+*.sqlite
+*.sqlite3
+.mago-kit/
+state/
+
+# Evidence / findings raw output (never commit captures)
+findings/**/raw/
+responses/**/raw/
+payloads/**/live/
+*.pcap
+*.har
+*.pem
+*.key
+
+# OS
+.DS_Store
+
+# H1 engagements — raw captures stay local; scope pins are committed
+engagements/**/artifacts/
+engagements/**/raw/
+engagements/**/chain_of_evidence.jsonl
+engagements/**/*.csv
+engagements/**/[0-9][0-9]-*/
+engagements/**/mago-kit.toml
+
+# Local engagement config, evidence and unpublished reports
+mago-kit.toml
+configs/*-scope.toml
+findings/
+runs/
+legacy/
+implants/
+.opencode/node_modules/
+.opencode/agents/h1.env
+
+# Local run artifacts / evidence (never commit)
+.opencode/runs/

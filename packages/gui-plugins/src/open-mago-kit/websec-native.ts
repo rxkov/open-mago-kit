@@ -41,7 +41,7 @@ export function webSecViewFromRecords(records: readonly WebSecRecord[]): WebSecV
   const findings = records.flatMap((record) => {
     const findingID = record.finding_id
 
-    if (!findingID || record.scope_decision === "denied" || record.state === "dropped") return []
+    if (!findingID || record.state === "dropped") return []
 
     const url = parseHttpUrl(record.url)
 

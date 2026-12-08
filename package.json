@@ -31,7 +31,10 @@
     "prepare": "husky",
     "random": "echo 'Random script'",
     "sso": "aws sso login --sso-session=opencode --no-browser",
-    "test": "echo 'do not run tests from root' && exit 1"
+    "test": "echo 'do not run tests from root' && exit 1",
+    "desktop:install": "bun run script/install-desktop.ts",
+    "cli:install": "bun run script/install-cli.ts",
+    "docs:mago-kit": "bun run --cwd packages/mago-kit docs"
   },
   "workspaces": {
     "packages": [
@@ -143,18 +146,6 @@
     "protobufjs",
     "electron"
   ],
-  "overrides": {
-    "@opentui/core": "catalog:",
-    "@opentui/keymap": "catalog:",
-    "@opentui/solid": "catalog:",
-    "@effect/platform-node-shared": "catalog:",
-    "@types/bun": "catalog:",
-    "@types/node": "catalog:",
-    "bun-types": "1.4.4",
-    "effect": "catalog:",
-    "open": "11.0.4",
-    "solid-js": "catalog:"
-  },
   "patchedDependencies": {
     "@ai-sdk/openai-compatible@2.0.41": "patches/@ai-sdk%2Fopenai-compatible@2.0.41.patch",
     "@dnd-kit/dom@0.5.0": "patches/@dnd-kit%2Fdom@0.5.0.patch",
@@ -178,6 +169,6 @@
     "@kobalte/core@0.13.13": "patches/@kobalte%2Fcore@0.13.13.patch"
   },
   "engines": {
-    "node": ">=22.22.0"
+    "node": ">=24"
   }
 }

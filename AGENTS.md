@@ -3,6 +3,14 @@
 - This repository does not use Changesets. Do not add `.changeset` files; follow the existing release workflow instead.
 - This checkout is local-only; work on the `open-mago-kit` branch, do not use remotes or remote dev branches, and diff against local history. Local reproducible gates are the delivery authority.
 
+## MAGO-KIT Monorepo
+
+- `packages/mago-kit/` is the TypeScript native integration layer (WebSec proxy/intercept, OSINT orchestration, tool-pane contracts/services).
+- `packages/mago-kit-ui/` is the absorbed Python `mago-kit` engine/source (CLI modules, research/specs, local run artifacts under `.opencode/runs/`).
+- `packages/gui-plugins/src/open-mago-kit/` is the desktop GUI surface for WebSec/OSINT.
+- MAGO agent/skill sources live at `.opencode/agents/mago-kit/` and `.opencode/skills/mago-kit/`; run artifacts stay under `packages/mago-kit-ui/.opencode/runs/` (gitignored).
+- Product specs for this GUI live under `specs/mago-kit/`.
+
 ## Scope Priority
 
 - The desktop GUI is the product. CLI/TUI and sidecar commands are secondary compatibility surfaces.
@@ -16,7 +24,7 @@
 
 - Implement only the requested concern. Do not bundle branding, theme, system-prompt, TUI-logo, CLI-command, or app-shell changes into a WebSec or rotation change.
 - Do not run global `oxlint --fix` or a broad formatter as part of feature work. Classify and repair specific changes instead; restore unrelated hunks only when proven unrelated.
-- Do not equate a source build with an installed build. See [Native WebSec and Rotation](./specs/v2/websec-native.md) for the prod version gate, packaging, stale-service cleanup, and global plugin registration.
+- Do not equate a source build with an installed build. See [Native WebSec and Rotation](./packages/mago-kit/websec/contract.ts) + `packages/mago-kit/websec/service.ts` (prod gate: built/installed desktop) for the prod version gate, packaging, stale-service cleanup, and global plugin registration.
 - Fingerprint/key rotation is native OpenCode plugin work: `@dmmop/opencode-key-rotator` in `~/.config/opencode/opencode.json` and `@dmmop/opencode-key-rotator/tui` in `~/.config/opencode/cli.json`. Never route it through a model or an LLM tool.
 
 ## Live TUI Testing

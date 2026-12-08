@@ -1,0 +1,2 @@
+- [ ] No embedded exploitation
+- [ ] Wrapper labeling

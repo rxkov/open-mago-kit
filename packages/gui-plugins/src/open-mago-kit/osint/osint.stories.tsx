@@ -21,7 +21,6 @@ const labels = {
   "osint.scope.gated.copy": "Active modules targeting {{target}} require explicit authorized scope before execution.",
   "osint.scope.required": "Scope required",
   "osint.scope.authorized": "Authorized",
-  "osint.scope.denied": "Denied",
   "osint.overview.profile": "Digital footprint profile",
   "osint.overview.recentRuns": "Recent runs",
   "osint.overview.topFindings": "Top findings",
@@ -89,8 +88,7 @@ export default {
         stats={osintStats}
         profile={osintProfile}
         selectedTarget="mago.team"
-        scopeTarget="mago.team"
-        scopeAuthorized={args.screen !== "run"}
+
       />
     </div>
   ),
@@ -112,7 +110,7 @@ export const Empty = {
   render: () => (
     <div style={{ height: "720px" }}>
       <style>{osintStyles}</style>
-      <OsintWorkbench t={t} screen="catalog" modules={[]} findings={[]} runs={[]} graph={{ nodes: [], edges: [] }} stats={{ modules: 0, activeRuns: 0, findings: 0, critical: 0, coverage: 0 }} selectedTarget="unknown" scopeAuthorized={false} />
+      <OsintWorkbench t={t} screen="catalog" modules={[]} findings={[]} runs={[]} graph={{ nodes: [], edges: [] }} stats={{ modules: 0, activeRuns: 0, findings: 0, critical: 0, coverage: 0 }} selectedTarget="unknown" />
     </div>
   ),
 }

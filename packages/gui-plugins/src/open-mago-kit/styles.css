@@ -2,13 +2,12 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  min-height: 0;
-  height: 100%;
-  overflow-y: auto;
+  min-height: 100%;
+  overflow: auto;
   padding: 16px;
   background: var(--v2-background-bg-base);
   color: var(--v2-text-text-base);
-  font-family: var(--font-family-text);
+  font-family: var(--v2-font-family-text);
 }
 
 [data-component="open-mago-kit-title"] {

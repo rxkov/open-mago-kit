@@ -10,7 +10,7 @@ export type OsintRisk = "low" | "medium" | "high"
 
 export type OsintSeverity = "critical" | "high" | "medium" | "low" | "info"
 
-export type OsintRunState = "queued" | "running" | "completed" | "failed" | "denied" | "cancelled"
+export type OsintRunState = "queued" | "running" | "completed" | "failed" | "cancelled"
 
 export type OsintTargetType =
   | "domain"
@@ -50,7 +50,6 @@ export type OsintModule = {
   category: OsintCategory
   inputTypes: readonly OsintTargetType[]
   mode: OsintMode
-  requiresScope: boolean
   risk: OsintRisk
   costCredits?: number
   estimatedDurationSec?: number
@@ -144,8 +143,7 @@ export type OsintWorkbenchProps = {
   graph: OsintGraph
   stats: OsintStats
   profile?: OsintProfile
-  scopeTarget?: string
-  scopeAuthorized?: boolean
   selectedTarget?: string
-  onRun?: (moduleId: string, target: string) => void
+  onTargetChange?: (target: string) => void
+  onRun?: (moduleId: string, target: string, args?: string[]) => void
 }

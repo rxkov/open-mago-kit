@@ -1970,6 +1970,32 @@ ToolRegistry.register({
 })
 
 ToolRegistry.register({
+  name: "mago",
+  render(props) {
+    const input = createMemo(() => toolInput(props.input) as any)
+    const action = createMemo(() => (props.input as any)?.action ?? input().action ?? "")
+    const tool = createMemo(() => (props.input as any)?.tool ?? "")
+    const target = createMemo(() => (props.input as any)?.target ?? input().url ?? "")
+    const subtitle = createMemo(() => [action(), tool(), target()].filter(Boolean).join(" · "))
+
+    return (
+      <BasicTool
+        {...props}
+        icon="shield"
+        trigger={{
+          title: "MAGO-KIT",
+          subtitle: subtitle(),
+        }}
+      >
+        <Show when={props.output}>
+          {(output) => <pre data-slot="mago-tool-output" style={{ "white-space": "pre-wrap", "font-size": "11px", margin: "0", padding: "8px 0" }}>{String(output())}</pre>}
+        </Show>
+      </BasicTool>
+    )
+  },
+})
+
+ToolRegistry.register({
   name: "websearch",
   render(props) {
     const i18n = useI18n()

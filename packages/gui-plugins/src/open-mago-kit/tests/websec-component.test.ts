@@ -116,7 +116,7 @@ function button(container: HTMLElement, name: string): HTMLButtonElement {
 }
 
 describe("WebSec workbench", () => {
-  test("inactive native WebSec shows an unavailable state and disables actions", () => {
+  test("websec actions remain usable without unavailable gate", () => {
 
     const calls: string[] = []
 
@@ -131,14 +131,10 @@ describe("WebSec workbench", () => {
       onReplay: () => calls.push("replay"),
     })
 
-    expect(query(mounted.container, '[data-component="mk-websec-unavailable"]').textContent).toContain(
-      "Native WebSec is inactive.",
-    )
-    expect(query(mounted.container, '[data-component="mk-websec-outcome"]').getAttribute("aria-live")).toBe("polite")
-
-    for (const label of ["Capture evidence", "Forward evidence", "Drop evidence"]) {
-      expect(button(mounted.container, label).disabled).toBe(true)
-    }
+    expect(mounted.container.querySelector('[data-component="mk-websec-unavailable"]')).toBeNull()
+    expect(button(mounted.container, "Capture live").disabled).toBe(false)
+    expect(button(mounted.container, "Forward").disabled).toBe(false)
+    expect(button(mounted.container, "Drop").disabled).toBe(false)
 
     mounted.unmount()
   })

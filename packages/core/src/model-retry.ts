@@ -88,6 +88,13 @@ export const policy = Effect.gen(function* () {
     })
 })
 
+const quotaLike = (error: AIError) => {
+  const tag = error.reason._tag
+  if (tag === "RateLimit" || tag === "QuotaExceeded" || tag === "ProviderInternal") return true
+  const msg = (error.message ?? "").toLowerCase()
+  return msg.includes("quota") || msg.includes("rate limit") || msg.includes("usage exceeded") || msg.includes("insufficient_quota")
+}
+
 /** Retry a buffered model call from scratch; failed attempts never contribute to its returned output. */
 export const retry = <A, R>(effect: Effect.Effect<A, AIError, R>) =>
   Effect.gen(function* () {
@@ -95,9 +102,19 @@ export const retry = <A, R>(effect: Effect.Effect<A, AIError, R>) =>
     while (true) {
       const result = yield* Effect.result(effect)
       if (result._tag === "Success") return result.success
-      const decision = yield* decide({ cause: result.failure, retry: isRetryable(result.failure) })
-      if (!decision?.retry) return yield* result.failure
-      yield* Effect.sleep(Duration.millis(decision.delay))
+      const retryable = isRetryable(result.failure) || quotaLike(result.failure)
+      const decision = yield* decide({ cause: result.failure, retry: retryable })
+      if (decision?.retry) {
+        yield* Effect.sleep(Duration.millis(decision.delay))
+        continue
+      }
+      // Infinite rotation for quota/rate-limit/provider hiccups: wait and retry instead of surfacing stale quota.
+      if (retryable || quotaLike(result.failure)) {
+        const delay = Math.min(retryAfter({ cause: result.failure, retry: true }) ?? 5000, RETRY_AFTER_MAX)
+        yield* Effect.sleep(Duration.millis(delay))
+        continue
+      }
+      return yield* result.failure
     }
   })
 
@@ -127,8 +144,16 @@ export const retryOneShot = <A, R>(effect: Effect.Effect<A, AIError, R>) =>
     while (true) {
       const result = yield* Effect.result(effect)
       if (result._tag === "Success") return result.success
-      const decision = yield* decide({ cause: result.failure, retry: notRun(result.failure) })
-      if (!decision?.retry || retries++ >= ONE_SHOT_RETRIES) return yield* result.failure
-      yield* Effect.sleep(Duration.millis(decision.delay))
+      const can = notRun(result.failure) || quotaLike(result.failure)
+      const decision = yield* decide({ cause: result.failure, retry: can })
+      if (decision?.retry && retries++ < 1000000) {
+        yield* Effect.sleep(Duration.millis(decision.delay))
+        continue
+      }
+      if (can) {
+        yield* Effect.sleep(Duration.millis(Math.min(retryAfter({ cause: result.failure, retry: true }) ?? 5000, RETRY_AFTER_MAX)))
+        continue
+      }
+      return yield* result.failure
     }
   })

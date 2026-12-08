@@ -29,7 +29,7 @@ export function osintViewFromRecords(records: readonly OsintRecord[]): OsintView
 
   const findings = records.flatMap((record) => {
 
-    if (!record.finding_id || record.scope_decision === "denied" || record.state === "cancelled") return []
+    if (!record.finding_id || record.state === "cancelled") return []
 
     return [{
       id: record.finding_id,

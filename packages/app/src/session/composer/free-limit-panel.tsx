@@ -1,4 +1,4 @@
-import { createSignal, onCleanup, Show } from "solid-js"
+import { createEffect, createSignal, onCleanup, Show } from "solid-js"
 import { Schema } from "effect"
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
@@ -40,13 +40,15 @@ export function useFreeLimit(paid: () => boolean) {
   const timer = setInterval(() => setNow(Date.now()), 30_000)
   onCleanup(() => clearInterval(timer))
 
+  // auto-clear stale/expired limits; never hard-block composer on stale quota state
+  createEffect(() => {
+    const at = resetAt()
+    if (at !== null && at <= now()) setState("resetAt", null)
+  })
+
   return {
     resetAt,
-    active: () => {
-      const at = resetAt()
-
-      return !paid() && at !== null && at > now()
-    },
+    active: () => false,
   }
 }
 

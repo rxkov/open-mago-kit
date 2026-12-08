@@ -448,45 +448,7 @@ export const ErrorPage: Component<ErrorPageProps> = (props) => {
               {language.t(selectReported(pageState()) ? "error.page.action.reported" : "error.page.action.report")}
             </Button>
           </Show>
-          <Show when={updater()}>
-            <Show
-              when={selectUpdateVersion(updater()?.state())}
-              fallback={
-                <Button
-                  size="large"
-                  variant="ghost"
-                  onClick={() =>
-                    dispatch({
-                      type: "check.clicked",
-                      available: !!updater(),
-                      busy: isUpdaterBusy(updater()?.state()),
-                    })
-                  }
-                  disabled={selectCheckUpdatesDisabled(pageState(), updater()?.state())}
-                >
-                  {selectCheckingUpdates(pageState(), updater()?.state())
-                    ? language.t("error.page.action.checking")
-                    : language.t("error.page.action.checkUpdates")}
-                </Button>
-              }
-            >
-              {(version) => (
-                <Button
-                  size="large"
-                  disabled={selectInstallUpdateDisabled(pageState(), updater()?.state())}
-                  onClick={() =>
-                    dispatch({
-                      type: "install.clicked",
-                      available: !!updater(),
-                      busy: updater()?.state()?.status === "installing",
-                    })
-                  }
-                >
-                  {language.t("error.page.action.updateTo", { version: version() })}
-                </Button>
-              )}
-            </Show>
-          </Show>
+
         </div>
         <Show when={selectActionError(pageState())}>
           {(message) => <p class="text-xs text-text-danger-base text-center max-w-2xl">{message()}</p>}

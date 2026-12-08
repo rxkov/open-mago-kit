@@ -1,0 +1,2 @@
+- [ ] No GPL copy
+- [ ] Detection only

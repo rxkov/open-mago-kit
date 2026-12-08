@@ -1,0 +1,2 @@
+- [ ] No AGPL copy
+- [ ] Schema tests

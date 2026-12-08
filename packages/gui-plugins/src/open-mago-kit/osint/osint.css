@@ -57,7 +57,7 @@
 [data-component="mk-osint-detail"],
 [data-component="mk-osint-table"] > div,
 [data-component="mk-osint-row"] {
-  border: 1px solid var(--mago-hud-line);
+  border: 1px solid var(--mago-hud-line, var(--border-weak-base, rgba(118,164,118,0.22)));
   background: var(--v2-background-bg-layer-01);
   padding: 10px 12px;
 }
@@ -123,7 +123,7 @@
 [data-component="mk-osint-code"] {
   margin: 0;
   padding: 10px 12px;
-  border: 1px solid var(--mago-hud-line);
+  border: 1px solid var(--mago-hud-line, var(--border-weak-base, rgba(118,164,118,0.22)));
   background: var(--v2-background-bg-layer-01);
   font-family: var(--v2-font-family-code);
   font-size: 12px;
@@ -135,7 +135,7 @@
   width: 100%;
   min-height: 72px;
   padding: 10px 12px;
-  border: 1px solid var(--mago-hud-line);
+  border: 1px solid var(--mago-hud-line, var(--border-weak-base, rgba(118,164,118,0.22)));
   background: var(--v2-background-bg-layer-01);
   color: var(--v2-text-text-base);
   font-family: var(--v2-font-family-code);
@@ -164,7 +164,7 @@
   align-items: center;
   gap: 6px;
   padding: 2px 8px;
-  border: 1px solid var(--mago-hud-line);
+  border: 1px solid var(--mago-hud-line, var(--border-weak-base, rgba(118,164,118,0.22)));
   font-family: var(--v2-font-family-code);
   font-size: 11px;
   color: var(--v2-text-text-muted);
@@ -179,7 +179,7 @@
   grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
   gap: 8px;
   padding: 8px 10px;
-  border: 1px solid var(--mago-hud-line);
+  border: 1px solid var(--mago-hud-line, var(--border-weak-base, rgba(118,164,118,0.22)));
   background: var(--v2-background-bg-layer-01);
   font-family: var(--v2-font-family-code);
   font-size: 12px;

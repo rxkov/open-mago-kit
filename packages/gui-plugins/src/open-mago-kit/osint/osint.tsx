@@ -18,6 +18,7 @@ export function OsintWorkbench(props: OsintWorkbenchProps & { onAddContext?: (no
   const [selectedFindingId, setSelectedFindingId] = createSignal(props.findings[0]?.id ?? "")
   const [noteDraft, setNoteDraft] = createSignal("")
   const [localNotes, setLocalNotes] = createStore<OsintContextNote[]>([])
+  const [args, setArgs] = createSignal("")
 
   const filteredModules = createMemo(() => {
     const q = query().trim().toLowerCase()
@@ -37,7 +38,6 @@ export function OsintWorkbench(props: OsintWorkbenchProps & { onAddContext?: (no
   const selectedModule = createMemo(() => props.modules.find((mod) => mod.id === selectedModuleId()) ?? filteredModules()[0])
   const selectedFinding = createMemo(() => props.findings.find((item) => item.id === selectedFindingId()) ?? props.findings[0])
 
-  const activeDenied = createMemo(() => props.runs.some((run) => run.state === "denied"))
 
   const notes = createMemo(() => props.notes ?? localNotes)
 
@@ -88,12 +88,7 @@ export function OsintWorkbench(props: OsintWorkbenchProps & { onAddContext?: (no
         </For>
       </div>
 
-      <Show when={activeDenied() || props.scopeAuthorized === false}>
-        <div data-component="mk-osint-card">
-          <strong data-risk="high">{props.t("osint.scope.gated")}</strong>
-          <p data-component="mk-osint-muted">{props.t("osint.scope.gated.copy", { target: props.scopeTarget ?? props.selectedTarget ?? "target" })}</p>
-        </div>
-      </Show>
+
 
       <Switch>
         <Match when={screen() === "overview"}>
@@ -197,14 +192,22 @@ export function OsintWorkbench(props: OsintWorkbenchProps & { onAddContext?: (no
             </div>
             <div data-component="mk-osint-detail">
               <p data-component="mk-osint-copy">{props.t("osint.run.target")}</p>
-              <div data-component="mk-osint-kv"><span>{props.t("osint.field.target")}</span><strong>{props.selectedTarget ?? "mago.team"}</strong></div>
-              <div data-component="mk-osint-kv"><span>{props.t("osint.field.scope")}</span><strong data-risk={props.scopeAuthorized === false ? "high" : "low"}>{props.scopeAuthorized === false ? props.t("osint.scope.denied") : props.t("osint.scope.authorized")}</strong></div>
-              <div data-component="mk-osint-kv"><span>{props.t("osint.field.selected")}</span><strong>{String(filteredModules().slice(0, 4).map((m) => m.id).join(", "))}</strong></div>
+              <label style={{ display: "grid", gap: "4px" }}>
+                <span data-component="mk-osint-muted">{props.t("osint.field.target")}</span>
+                <TextInput type="text" appearance="small" surface="base" value={props.selectedTarget ?? ""} placeholder="example.com / 1.2.3.4 / https://..." onInput={(e) => props.onTargetChange?.(e.currentTarget.value)} />
+              </label>
+              <label style={{ display: "grid", gap: "4px" }}>
+                <span data-component="mk-osint-muted">Module</span>
+                <TextInput type="text" appearance="small" surface="base" value={selectedModule()?.id ?? ""} placeholder="whois_osint / dns_deep / nmap_quick ..." onInput={(e) => setSelectedModuleId(e.currentTarget.value)} />
+              </label>
+              <label style={{ display: "grid", gap: "4px" }}>
+                <span data-component="mk-osint-muted">Args (optional)</span>
+                <TextInput type="text" appearance="small" surface="base" value={args()} placeholder="--flag value (passed to mago.cli run)" onInput={(e) => setArgs(e.currentTarget.value)} />
+              </label>
               <div data-component="mk-osint-actions">
-                <Button size="small" variant="submit" disabled={props.scopeAuthorized === false} onClick={() => props.onRun?.(selectedModule()?.id ?? "", props.selectedTarget ?? "mago.team")}>{props.t("osint.run.start")}</Button>
-                <Button size="small" variant="ghost-muted">{props.t("osint.run.mock")}</Button>
+                <Button size="small" variant="submit" disabled={!props.selectedTarget?.trim() || !(selectedModule()?.id || selectedModuleId())} onClick={() => props.onRun?.(selectedModuleId() || selectedModule()?.id || "", props.selectedTarget?.trim() ?? "", args().trim() ? args().trim().split(/\s+/) : [])}>{props.t("osint.run.start")}</Button>
               </div>
-              <pre data-component="mk-osint-code">{`$ osint run --target ${props.selectedTarget ?? "mago.team"} --kit recon\n[queued] dns_deep\n[running] cert_transparency\n[denied] httpx_probe (scope required)\n[ok] osint_leak_scanner -> 1 finding (redacted)`}</pre>
+              <pre data-component="mk-osint-code">{`$ python3 -m mago.cli run ${selectedModuleId() || "<module>"} ${props.selectedTarget ?? "<target>"} ${args()}\n[real] local mago-kit-ui execution (PYTHONPATH=src)\n[ok] output captured in Run/Findings`}</pre>
             </div>
           </div>
         </Match>
@@ -299,7 +302,6 @@ function ModuleDetail(props: { t: OsintWorkbenchProps["t"]; mod: OsintModule }) 
       <div data-component="mk-osint-kv"><span>{props.t("osint.field.source")}</span><strong>{props.mod.source} / {props.mod.status}</strong></div>
       <div data-component="mk-osint-kv"><span>{props.t("osint.field.cost")}</span><strong>{props.mod.costCredits ?? "-"} cr · {props.mod.estimatedDurationSec ?? "-"}s</strong></div>
       <pre data-component="mk-osint-code">{props.mod.description}\n\ntags: {props.mod.tags.join(", ")}</pre>
-      <Show when={props.mod.requiresScope}><Badge appearance="compact">{props.t("osint.scope.required")}</Badge></Show>
     </div>
   )
 }

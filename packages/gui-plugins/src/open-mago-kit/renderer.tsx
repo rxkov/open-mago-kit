@@ -1,5 +1,6 @@
 import { For, Match, onCleanup, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
+import { Button } from "@opencode/ui/button"
 import { showToast } from "@opencode/ui/toast"
 import {
   createKeyed,
@@ -20,7 +21,7 @@ import { WebSecWorkbench, type WebSecRequest } from "./websec"
 import { webSecDropRequest, webSecReplayRequest, webSecViewFromRecords } from "./websec-native"
 import { OsintWorkbench } from "./osint/osint"
 import osintStyles from "./osint/osint.css?inline"
-import { osintModules } from "./osint/fixtures"
+import { osintModules as osintFixtureModules } from "./osint/fixtures"
 import type { OsintContextNote } from "./osint/types"
 import { osintViewFromRecords } from "./osint-native"
 import { magoPanelIds, magoTabs, type MagoPanelId } from "./panels"
@@ -44,6 +45,12 @@ type WebSecStore = {
   captureUrl: string
   captureDecision?: string
   decision?: string
+  requests: WebSecRequest[]
+  running: boolean
+  host: string
+  port: number
+  intercept: boolean
+  pending: number
 }
 
 function Rows(props: { items: readonly string[]; badge: string }) {
@@ -96,7 +103,6 @@ function ToolPaneArtifacts(props: { artifacts: readonly ToolPaneArtifactRef[]; b
 }
 
 const setup: Plugin.Setup<typeof definition> = (ctx) => {
-  const ui = ctx.ui
   const preferences = ctx.stores.toolPanePreferences
   const sessions = ctx.stores.toolPaneSessions
   const reload = ctx.use(ToolPaneIpc)
@@ -104,10 +110,34 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
   const osint = ctx.use(OsintIpc)
 
   const [web, setWeb] = createStore<WebSecStore>({
-    captureUrl: "",
+    captureUrl: "https://example.com",
+    requests: [],
+    running: false,
+    host: "127.0.0.1",
+    port: 8877,
+    intercept: false,
+    pending: 0,
   })
 
   const [osintNotes, setOsintNotes] = createStore<OsintContextNote[]>([])
+  const [osintTarget, setOsintTarget] = createStore({ value: "example.com" })
+  const [tick, setTick] = createStore({ n: 0 })
+  const [osintMods, setOsintMods] = createStore<{ items: any[] }>({ items: osintFixtureModules as any[] })
+  const timer = setInterval(() => {
+    setTick("n", (n) => n + 1)
+    const live = websec()
+    if (live.status === "active") {
+      const st = (live.value as any).state?.()
+      if (st?.status) {
+        setWeb("running", !!st.status.running)
+        setWeb("host", st.status.host ?? web.host)
+        setWeb("port", st.status.port ?? web.port)
+        setWeb("intercept", !!st.status.intercept)
+        setWeb("pending", st.status.pending ?? 0)
+      }
+    }
+  }, 1500)
+  onCleanup(() => clearInterval(timer))
 
   const paneView = () => {
     const live = reload()
@@ -134,20 +164,47 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
   }
 
   const websecView = () => {
+    tick.n
     const live = websec()
-
     if (live.status !== "active") return { requests: [], findings: [], payloads: [] }
-
-    return webSecViewFromRecords(live.value.state()?.records ?? [])
+    const st = live.value.state?.()
+    if (st?.status) {
+      setWeb("running", !!st.status.running)
+      setWeb("host", st.status.host ?? web.host)
+      setWeb("port", st.status.port ?? web.port)
+      setWeb("intercept", !!st.status.intercept)
+      setWeb("pending", st.status.pending ?? 0)
+    }
+    return webSecViewFromRecords(st?.records ?? [])
   }
 
   const osintView = () => {
+    tick.n
     const live = osint()
-
     if (live.status !== "active") return { runs: [], findings: [] }
-
     return osintViewFromRecords(live.value.state()?.records ?? [])
   }
+
+  const loadOsintModules = () => {
+    const live = osint()
+    if (live.status !== "active") return
+    void (live.value as any).modules(undefined, { signal: ctx.signal }).then((res: any) => {
+      const mods = (res?.modules ?? []).map((m: any) => ({
+        id: m.id,
+        name: m.name || m.id,
+        description: m.description || m.id,
+        category: "domain",
+        inputTypes: ["domain"],
+        mode: "passive",
+        risk: "low",
+        tags: [],
+        source: "mago-kit-ui",
+        status: "ready",
+      }))
+      if (mods.length) setOsintMods("items", mods)
+    }).catch(() => undefined)
+  }
+  loadOsintModules()
 
   const websecFailed = (title: string) => (cause: unknown) =>
     showToast({
@@ -197,44 +254,31 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
 
   const replayWebSec = (request: WebSecRequest) => {
     const input = webSecReplayRequest(request)
-
-    if (!input) {
-      showToast({ variant: "error", title: ctx.t("websec.replay.unavailable") })
-
-      return
-    }
-
     const live = websec()
-
-    if (live.status !== "active") {
-      showToast({ variant: "error", title: ctx.t("websec.replay.unavailable") })
-
-      return
-    }
-
+    if (!input) return
+    if (live.status !== "active") { showToast({ variant: "error", title: ctx.t("websec.action.failed"), description: "WebSec IPC unavailable" }); return }
     void live.value.replay(input, { signal: ctx.signal }).then(
       (decision) => setWeb("decision", decision.reason_code),
       websecFailed(ctx.t("websec.action.failed")),
     )
   }
 
+  const forwardWebSec = (request: WebSecRequest) => {
+    const input = webSecDropRequest(request)
+    const live = websec()
+    if (!input) return
+    if (live.status !== "active") { showToast({ variant: "error", title: ctx.t("websec.action.failed"), description: "WebSec IPC unavailable" }); return }
+    void (live.value as any).forward(input, { signal: ctx.signal }).then(
+      (decision: any) => setWeb("decision", decision.reason_code),
+      websecFailed(ctx.t("websec.action.failed")),
+    )
+  }
+
   const dropWebSec = (request: WebSecRequest) => {
     const input = webSecDropRequest(request)
-
-    if (!input) {
-      showToast({ variant: "error", title: ctx.t("websec.replay.unavailable") })
-
-      return
-    }
-
     const live = websec()
-
-    if (live.status !== "active") {
-      showToast({ variant: "error", title: ctx.t("websec.replay.unavailable") })
-
-      return
-    }
-
+    if (!input) return
+    if (live.status !== "active") { showToast({ variant: "error", title: ctx.t("websec.action.failed"), description: "WebSec IPC unavailable" }); return }
     void Promise.resolve(live.value.drop(input, { signal: ctx.signal })).then(
       (decision) => setWeb("decision", decision.reason_code),
       websecFailed(ctx.t("websec.action.failed")),
@@ -242,35 +286,57 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
   }
 
   const captureWebSec = (url: string) => {
+    const value = url.trim()
+    if (!value) return
     const live = websec()
-
-    if (live.status !== "active") {
-      showToast({ variant: "error", title: ctx.t("websec.capture.failed") })
-
-      return
-    }
-
-    void live.value.capture({ url }, { signal: ctx.signal }).then(
-      (decision) => setWeb("captureDecision", decision.reason_code),
+    if (live.status !== "active") { showToast({ variant: "error", title: ctx.t("websec.capture.failed"), description: "WebSec IPC unavailable" }); return }
+    void live.value.capture({ url: value }, { signal: ctx.signal }).then(
+      (decision) => {
+        setWeb("captureDecision", decision.reason_code)
+        if (decision.allowed) setWeb("captureUrl", "")
+      },
       websecFailed(ctx.t("websec.capture.failed")),
     )
   }
 
-  const captureOsint = (moduleId: string, target: string) => {
+  const sendWebSec = (input: { method: string; url: string; headers: string[]; body: string }) => {
+    const live = websec()
+    if (live.status !== "active") { showToast({ variant: "error", title: "WebSec unavailable" }); return }
+    void (live.value as any).send(input, { signal: ctx.signal }).then(
+      (decision: any) => setWeb("decision", `${decision.reason_code}:${decision.status}`),
+      websecFailed("WebSec send failed"),
+    )
+  }
+
+  const startWebSec = () => {
+    const live = websec()
+    if (live.status !== "active") { showToast({ variant: "error", title: "WebSec unavailable" }); return }
+    void (live.value as any).start({ port: web.port, host: web.host, intercept: web.intercept }, { signal: ctx.signal }).then((s: any) => {
+      setWeb("running", !!s.running); setWeb("host", s.host ?? web.host); setWeb("port", s.port ?? web.port); setWeb("intercept", !!s.intercept); setWeb("pending", s.pending ?? 0)
+    }, websecFailed("WebSec start failed"))
+  }
+  const stopWebSec = () => {
+    const live = websec()
+    if (live.status !== "active") { showToast({ variant: "error", title: "WebSec unavailable" }); return }
+    void (live.value as any).stop(undefined, { signal: ctx.signal }).then((s: any) => {
+      setWeb("running", !!s.running); setWeb("pending", s.pending ?? 0)
+    }, websecFailed("WebSec stop failed"))
+  }
+  const toggleIntercept = () => {
+    const live = websec()
+    if (live.status !== "active") { showToast({ variant: "error", title: "WebSec unavailable" }); return }
+    const next = !web.intercept
+    void (live.value as any).setIntercept({ intercept: next }, { signal: ctx.signal }).then((s: any) => {
+      setWeb("intercept", !!s.intercept); setWeb("pending", s.pending ?? 0)
+    }, websecFailed("WebSec intercept failed"))
+  }
+
+  const captureOsint = (moduleId: string, target: string, args: string[] = []) => {
     const live = osint()
-
-    if (live.status !== "active") {
-      showToast({ variant: "error", title: ctx.t("osint.run.start") })
-
-      return
-    }
-
+    if (live.status !== "active") { showToast({ variant: "error", title: "OSINT unavailable" }); return }
     void live.value
-      .capture({ target, target_type: "domain", module: moduleId || "osint_module", mode: "passive" }, { signal: ctx.signal })
-      .then(
-        () => undefined,
-        websecFailed(ctx.t("osint.run.start")),
-      )
+      .capture({ target, target_type: "domain", module: moduleId || "whois_osint", mode: "passive", args }, { signal: ctx.signal })
+      .then(() => showToast({ variant: "success", title: `OSINT started: ${moduleId}` }), websecFailed("OSINT run failed"))
   }
 
   const titles: Record<MagoPanelId, () => string> = {
@@ -289,7 +355,8 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
 
     if (!session) return ctx.layout.settings(PRODUCT_ID)
 
-    return ctx.layout.open(`${ctx.id}:${id}`, session, { tab: "select" })
+    ctx.layout.open(`${ctx.id}:${id}`, session, ctx.layout.narrow() ? undefined : { tab: "select" })
+    if (!ctx.layout.side.opened(session)) ctx.layout.side.toggle(session)
   }
 
   ctx.add(Style, styles)
@@ -305,9 +372,27 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
   ctx.add(Panel, {
     id: "workbench",
     region: "side",
+    mobile: {
+      get title() {
+        return ctx.t("panel.tools")
+      },
+      order: 25,
+      kind: "drawer",
+      icon: "console",
+    },
     list: () => tabs,
     render: (props) => (
-      <Switch>
+      <Switch fallback={
+        <section data-component="open-mago-kit-panel">
+          <h2 data-component="open-mago-kit-title">{ctx.t("workbench.title")}</h2>
+          <p data-component="open-mago-kit-copy">{ctx.t("workbench.description")}</p>
+          <p data-component="open-mago-kit-status">{ctx.t("workbench.status", { status: paneView().status })}</p>
+          <Rows
+            items={[ctx.t("workbench.item.recon"), ctx.t("workbench.item.protocol"), ctx.t("workbench.item.binary"), ctx.t("workbench.item.report")]}
+            badge={ctx.t("status.bound")}
+          />
+        </section>
+      }>
         <Match when={props.tab.id === "interfaces"}>
           <section data-component="open-mago-kit-panel">
             <h2 data-component="open-mago-kit-title">{ctx.t("interfaces.title")}</h2>
@@ -341,9 +426,9 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
                 count: String(sessions(props.session).value?.paneIds.length ?? 0),
               })}
             </p>
-            <ui.Button size="small" disabled={!paneView().reloadAvailable} onClick={requestReload}>
+            <Button size="small" disabled={!paneView().reloadAvailable} onClick={requestReload}>
               {ctx.t("workbench.reload")}
-            </ui.Button>
+            </Button>
             <Rows
               items={[
                 ctx.t("workbench.item.recon"),
@@ -378,26 +463,36 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
             decision={web.decision}
             captureUrl={web.captureUrl}
             captureDecision={web.captureDecision}
+            proxyRunning={web.running}
+            proxyHost={web.host}
+            proxyPort={web.port}
+            intercept={web.intercept}
+            pending={web.pending}
             onCaptureUrlChange={(url) => setWeb("captureUrl", url)}
             onCapture={captureWebSec}
-            onForward={replayWebSec}
+            onForward={forwardWebSec}
             onDrop={dropWebSec}
             onReplay={replayWebSec}
+            onSend={sendWebSec}
+            onRunTool={(module, target) => captureOsint(module, target, [])}
+            onStartProxy={startWebSec}
+            onStopProxy={stopWebSec}
+            onToggleIntercept={toggleIntercept}
           />
         </Match>
         <Match when={props.tab.id === "osint"}>
           <OsintWorkbench
             t={(key, vars) => ctx.t(key, vars)}
-            modules={osintModules}
+            modules={osintMods.items as any}
             findings={osintView().findings}
             runs={osintView().runs}
             graph={{ nodes: [], edges: [] }}
-            stats={{ modules: osintModules.length, findings: osintView().findings.length, activeRuns: osintView().runs.filter((r) => r.state === "running" || r.state === "queued").length, critical: osintView().findings.filter((f) => f.severity === "critical").length, coverage: 0 }}
-            onRun={captureOsint}
+            stats={{ modules: osintMods.items.length, findings: osintView().findings.length, activeRuns: osintView().runs.filter((r) => r.state === "running" || r.state === "queued").length, critical: osintView().findings.filter((f) => f.severity === "critical").length, coverage: 0 }}
+            profile={{ target: osintTarget.value, targetType: "domain", summary: "Real runs only. Runs execute local mago-kit-ui modules.", signals: [] }}
+            onRun={(moduleId, target, args) => captureOsint(moduleId, target || osintTarget.value, args ?? [])}
             notes={osintNotes}
-            selectedTarget="mago.team"
-            scopeTarget="mago.team"
-            scopeAuthorized={true}
+            selectedTarget={osintTarget.value}
+            onTargetChange={(v: string) => setOsintTarget("value", v)}
             onAddContext={(note) => {
 
               const item = { id: `note-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, ...note, createdAt: new Date().toISOString() }
@@ -482,9 +577,9 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
 
     return {
       menu: "session.panel",
-      id: "websec",
+      id: "mago-websec",
       get title() {
-        return commands.websec()
+        return ctx.t("panel.websec")
       },
       opened: ctx.layout.state(key, session) !== "closed",
       icon: "shield",
@@ -503,9 +598,9 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
 
     return {
       menu: "session.panel",
-      id: "osint",
+      id: "mago-osint",
       get title() {
-        return commands.osint()
+        return ctx.t("panel.osint")
       },
       opened: ctx.layout.state(key, session) !== "closed",
       icon: "magnifying-glass",
@@ -531,11 +626,11 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
       ]
     },
     render: () => (
-      <ui.SettingsLayout
+      <ctx.ui.SettingsLayout
         title={ctx.t("settings.title")}
         description={ctx.t("settings.description")}
       >
-        <ui.SettingsSection title={ctx.t("workbench.title")}>
+        <ctx.ui.SettingsSection title={ctx.t("workbench.title")}>
           <div data-component="open-mago-kit-settings">
             <Rows
               items={[
@@ -547,8 +642,8 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
               badge={ctx.t("status.bound")}
             />
           </div>
-        </ui.SettingsSection>
-      </ui.SettingsLayout>
+        </ctx.ui.SettingsSection>
+      </ctx.ui.SettingsLayout>
     ),
   })
 }

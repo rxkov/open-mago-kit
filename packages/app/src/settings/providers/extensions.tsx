@@ -345,20 +345,7 @@ export const SettingsExtensions: Component<{
                   <span class="text-13-regular text-v2-text-text-muted">
                     {language.t("settings.extensions.manageConfig")}
                   </span>
-                  <Show when={hasPackages()}>
-                    <Button
-                      size="small"
-                      variant="ghost-muted"
-                      class="shrink-0 whitespace-nowrap"
-                      disabled={pluginUpdateChecking(updateState())}
-                      aria-busy={pluginUpdateChecking(updateState())}
-                      onClick={() => dispatchUpdate({ type: "check.requested" })}
-                    >
-                      {language.t(
-                        pluginUpdateChecking(updateState()) ? "settings.plugins.checking" : "settings.plugins.check",
-                      )}
-                    </Button>
-                  </Show>
+
                 </div>
               </div>
               {/* The desktop's own server also lists the plugins main runs, so its rows stay while the list loads. */}

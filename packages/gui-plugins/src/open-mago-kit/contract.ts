@@ -13,18 +13,25 @@ import {
   WebSecCaptureRequest,
   WebSecDecision,
   WebSecDropRequest,
+  WebSecForwardRequest,
+  WebSecInterceptRequest,
+  WebSecListenRequest,
   WebSecRecordRequest,
   WebSecReplayRequest,
+  WebSecSendRequest,
   WebSecState,
+  WebSecStatus,
 } from "@open-mago-kit/mago-kit/websec/contract"
 import {
   OsintCaptureRequest,
   OsintDecision,
   OsintDropRequest,
+  OsintModules,
   OsintRecordRequest,
   OsintState,
 } from "@open-mago-kit/mago-kit/osint/contract"
 
+/** Schema version for the Open MAGO Kit GUI IPC payloads. */
 export const MAGO_SCHEMA_VERSION = 1
 
 export const ToolPane = Registry.define<{
@@ -56,22 +63,15 @@ export const WebSecIpc = Ipc.define({
   state: WebSecState,
   methods: {
     reload: {},
-    capture: {
-      input: WebSecCaptureRequest,
-      output: WebSecDecision,
-    },
-    replay: {
-      input: WebSecReplayRequest,
-      output: WebSecDecision,
-    },
-    drop: {
-      input: WebSecDropRequest,
-      output: WebSecDecision,
-    },
-    record: {
-      input: WebSecRecordRequest,
-      output: WebSecDecision,
-    },
+    capture: { input: WebSecCaptureRequest, output: WebSecDecision },
+    replay: { input: WebSecReplayRequest, output: WebSecDecision },
+    drop: { input: WebSecDropRequest, output: WebSecDecision },
+    forward: { input: WebSecForwardRequest, output: WebSecDecision },
+    send: { input: WebSecSendRequest, output: WebSecDecision },
+    record: { input: WebSecRecordRequest, output: WebSecDecision },
+    start: { input: WebSecListenRequest, output: WebSecStatus },
+    stop: { output: WebSecStatus },
+    setIntercept: { input: WebSecInterceptRequest, output: WebSecStatus },
   },
 })
 
@@ -80,6 +80,7 @@ export const OsintIpc = Ipc.define({
   state: OsintState,
   methods: {
     reload: {},
+    modules: { output: OsintModules },
     capture: {
       input: OsintCaptureRequest,
       output: OsintDecision,

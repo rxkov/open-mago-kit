@@ -1,84 +1,67 @@
-import { Osint } from "@opencode/schema/osint"
-import type {
-  OsintCaptureRequest,
-  OsintDecision,
-  OsintDropRequest,
-  OsintRecord,
-  OsintRecordRequest,
-} from "./contract"
+import { spawn } from "node:child_process"
+import { existsSync } from "node:fs"
+import path from "node:path"
+import type { OsintCaptureRequest, OsintDecision, OsintDropRequest, OsintRecord, OsintRecordRequest } from "./contract"
 
-const MAX_RECORDS = 300
+const MAX_RECORDS = 500
 
-export type OsintServiceOptions = {
-  readonly allowedTargets?: readonly string[]
+const MODULES: Record<string, { module: string; category: string; mode: "passive" | "active" }> = {
+  dns_deep: { module: "dns_deep", category: "domain", mode: "passive" },
+  whois_osint: { module: "whois_osint", category: "domain", mode: "passive" },
+  ip_osint: { module: "ip_osint", category: "network", mode: "passive" },
+  subdomain_enum: { module: "subdomain_enum", category: "domain", mode: "passive" },
+  cert_transparency: { module: "cert_transparency", category: "domain", mode: "passive" },
+  header_audit: { module: "header_audit", category: "web", mode: "passive" },
+  tls_probe: { module: "tls_probe", category: "web", mode: "passive" },
+  httpx_probe: { module: "httpx_probe", category: "web", mode: "active" },
+  nmap_quick: { module: "nmap_quick", category: "network", mode: "active" },
+  threat_intel: { module: "threat_intel", category: "threat", mode: "passive" },
+  osint_leak_scanner: { module: "osint_leak_scanner", category: "breach", mode: "passive" },
+  email_osint: { module: "email_osint", category: "identity", mode: "passive" },
+  dork_builder: { module: "dork_builder", category: "footprint", mode: "passive" },
+  cloud_misconfig: { module: "cloud_misconfig", category: "cloud", mode: "active" },
 }
 
-function normalize(value: string) {
-  return value.trim().toLowerCase()
+/** Options for running local mago-kit OSINT modules. */
+export type OsintServiceOptions = { readonly cwd?: string; readonly python?: string }
+
+function id() {
+  return `osint_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`
 }
 
-function hostAllowed(target: string, entries: readonly string[]) {
-  if (!entries.length) return true
-
-  const value = normalize(target)
-
-  return entries.some((entry) => {
-    const rule = normalize(entry)
-
-    if (rule.startsWith("*.")) {
-      const base = rule.slice(2)
-
-      return value === base || value.endsWith(`.${base}`)
-    }
-
-    return value === rule
-  })
+function findPyRoot() {
+  const env = process.env.OPEN_MAGO_KIT_PY_ROOT
+  if (env && existsSync(env)) return env
+  const candidates = [
+    path.resolve(process.cwd(), "packages/mago-kit-ui"),
+    path.resolve(process.cwd(), "../mago-kit-ui"),
+    path.resolve(__dirname, "../../mago-kit-ui"),
+    path.resolve(__dirname, "../../../mago-kit-ui"),
+  ]
+  for (const c of candidates) if (existsSync(path.join(c, "src"))) return c
+  return env ?? candidates[0]
 }
 
-function redactedUrl(url: string | undefined) {
-  if (!url) {
-    // SAFETY: empty redaction list for absent/invalid URL; no query keys redacted.
-    return { url, rules: [] as string[] }
-  }
+/** Module metadata exposed to the GUI module picker. */
+export type OsintModuleInfo = { id: string; name: string; description: string }
 
-  try {
-    const parsed = new URL(url)
-    const rules: string[] = []
-
-    for (const key of [...parsed.searchParams.keys()]) {
-      if (Osint.SENSITIVE_QUERY_KEYS.has(key.toLowerCase())) {
-        parsed.searchParams.set(key, "[REDACTED]")
-        rules.push("query_string")
-      }
-    }
-
-    return { url: parsed.toString(), rules }
-  } catch {
-    // SAFETY: invalid URL cannot be parsed for query redaction; preserve original.
-    return { url, rules: [] as string[] }
-  }
-}
-
-function decision(record: OsintRecord | undefined, reason: OsintDecision["reason_code"]): OsintDecision {
-  if (!record) return { id: "", record_id: "", reason_code: reason, allowed: false, recorded_by: "native" }
-
-  return {
-    id: record.id,
-    record_id: record.id,
-    reason_code: reason,
-    allowed: reason === "ALLOWED" || reason === "DROPPED",
-    recorded_by: "native",
-  }
-}
-
+/**
+ * Creates the in-memory OSINT service backed by the local `mago-kit-ui` Python CLI.
+ *
+ * Runs modules via `python3 -m mago.cli run ...`, captures output as records, and lists
+ * available modules via `python3 -m mago.cli list`.
+ */
 export function createOsintService(options: OsintServiceOptions = {}) {
   const records: OsintRecord[] = []
-  const allowed = options.allowedTargets ?? []
+  const cwd = options.cwd ?? findPyRoot()
+  const python = options.python ?? process.env.OPEN_MAGO_KIT_PYTHON ?? "python3"
+  let modulesCache: OsintModuleInfo[] | undefined
 
   function push(record: OsintRecord) {
-    records.unshift(record)
-
-    if (records.length > MAX_RECORDS) records.pop()
+    const idx = records.findIndex((r) => r.id === record.id)
+    if (idx >= 0) records[idx] = record
+    else records.unshift(record)
+    if (records.length > MAX_RECORDS) records.length = MAX_RECORDS
   }
 
   function list() {
@@ -86,9 +69,6 @@ export function createOsintService(options: OsintServiceOptions = {}) {
   }
 
   function record(request: OsintRecordRequest): OsintDecision {
-    const redacted = redactedUrl(request.url)
-    const scopeOk = hostAllowed(request.target, allowed)
-
     const item: OsintRecord = {
       id: request.id,
       module: request.module,
@@ -96,62 +76,123 @@ export function createOsintService(options: OsintServiceOptions = {}) {
       target_type: request.target_type,
       mode: request.mode,
       source: request.source,
-      state: scopeOk ? request.status : "denied",
+      state: request.status,
       severity: request.severity,
       finding_id: request.finding_id,
       title: request.title,
       summary: request.summary,
-      url: redacted.url,
+      url: request.url,
       request_id: request.request_id,
       pane_id: request.pane_id,
-      redactions: redacted.rules,
+      redactions: [],
       occurred_at: request.occurred_at,
-      scope_decision: scopeOk ? "in_scope" : "denied",
-      policy_decision: scopeOk ? "allowed" : "denied",
       recorded_by: "native",
     }
-
     push(item)
-
-    return decision(item, scopeOk ? "ALLOWED" : "SCOPE_DENIED")
+    return { id: item.id, record_id: item.id, reason_code: "ALLOWED", allowed: true, recorded_by: "native" }
   }
 
-  function capture(request: OsintCaptureRequest): OsintDecision {
-    const scopeOk = hostAllowed(request.target, allowed)
-    const id = `osint_${crypto.randomUUID().replaceAll("-", "").slice(0, 12)}`
-
-    const item: OsintRecord = {
-      id,
-      module: request.module,
+  async function capture(request: OsintCaptureRequest): Promise<OsintDecision> {
+    const mod = MODULES[request.module]
+    const tool = (mod?.module ?? request.module ?? "").trim() || "whois_osint"
+    const runId = id()
+    const base: OsintRecord = {
+      id: runId,
+      module: tool,
       target: request.target,
       target_type: request.target_type,
-      mode: request.mode,
-      source: request.source ?? "native",
-      state: scopeOk ? "queued" : "denied",
+      mode: mod?.mode ?? request.mode,
+      source: request.source ?? "mago-kit-ui",
+      state: "running",
       redactions: [],
       occurred_at: new Date().toISOString(),
-      scope_decision: scopeOk ? "in_scope" : "denied",
-      policy_decision: scopeOk ? "allowed" : "denied",
       recorded_by: "native",
-      summary: scopeOk ? "Queued by OSINT workbench" : "Scope denied",
+      summary: `Running ${tool}...`,
     }
+    push(base)
 
-    push(item)
+    const args = ["-m", "mago.cli", "run", tool, request.target, ...((request.args ?? []).filter(Boolean))]
+    const result = await runPython(python, args, cwd).catch((err: unknown) => ({
+      code: 1,
+      out: "",
+      err: err instanceof Error ? err.message : String(err),
+    }))
 
-    return decision(item, scopeOk ? "ALLOWED" : "SCOPE_DENIED")
+    const text = (result.out || result.err || "").trim().slice(0, 20000)
+    const ok = result.code === 0
+    let summary = (ok ? text.split("\n").find((l) => l.trim()) || "Completed" : `Failed: ${(result.err || result.out || "error").split("\n")[0]}`).slice(0, 300)
+    let severity: OsintRecord["severity"] = ok ? "info" : "low"
+    const jsonLine = text.split("\n").find((l) => l.startsWith("RESULT_JSON:"))
+    if (jsonLine) {
+      try {
+        const parsed = JSON.parse(jsonLine.slice("RESULT_JSON:".length).trim())
+        if (parsed?.status === "ok") summary = `${tool}: ok${parsed?.tier ? ` (${parsed.tier})` : ""}`
+        if (parsed?.status && parsed.status !== "ok") { summary = `${tool}: ${parsed.status}`; severity = "medium" }
+      } catch {}
+    }
+    const done: OsintRecord = {
+      ...base,
+      state: ok ? "completed" : "failed",
+      summary,
+      title: tool,
+      severity,
+      url: undefined,
+    }
+    push(done)
+    if (text) {
+      push({
+        ...done,
+        id: `${runId}_out`,
+        finding_id: `${runId}_finding`,
+        title: `${tool} output`,
+        summary: text.slice(0, 800),
+        occurred_at: new Date().toISOString(),
+      })
+    }
+    return { id: done.id, record_id: done.id, reason_code: "ALLOWED", allowed: true, recorded_by: "native" }
   }
 
   function drop(request: OsintDropRequest): OsintDecision {
-    const index = records.findIndex((record) => record.id === request.id)
-    const current = records[index]
-
-    if (!current) return decision(undefined, "NOT_FOUND")
-
-    const dropped: OsintRecord = { ...current, state: "cancelled" }
-    records.splice(index, 1, dropped)
-
-    return decision(dropped, "DROPPED")
+    const current = records.find((r) => r.id === request.id)
+    if (!current) return { id: "", record_id: "", reason_code: "NOT_FOUND", allowed: false, recorded_by: "native" }
+    push({ ...current, state: "cancelled" })
+    return { id: current.id, record_id: current.id, reason_code: "DROPPED", allowed: true, recorded_by: "native" }
   }
 
-  return { list, record, capture, drop }
+  async function modules(): Promise<OsintModuleInfo[]> {
+    if (modulesCache) return modulesCache
+    const result = await runPython(python, ["-m", "mago.cli", "list"], cwd).catch(() => ({ code: 1, out: "", err: "" }))
+    const items = (result.out || "")
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => {
+        const [id, ...rest] = line.split(/\t+/)
+        const name = (id || "").trim()
+        const description = rest.join(" ").trim() || name
+        return name ? { id: name, name, description } : undefined
+      })
+      .filter((x): x is OsintModuleInfo => !!x)
+    modulesCache = items.length ? items : Object.keys(MODULES).map((id) => ({ id, name: id, description: MODULES[id].module }))
+    return modulesCache
+  }
+
+  return { list, record, capture, drop, modules }
+}
+
+function runPython(cmd: string, args: string[], cwd: string) {
+  return new Promise<{ code: number; out: string; err: string }>((resolve) => {
+    const pyPath = [cwd, path.join(cwd, "src"), process.env.PYTHONPATH].filter(Boolean).join(":")
+    const child = spawn(cmd, args, { cwd, env: { ...process.env, PYTHONPATH: pyPath } })
+    let out = ""
+    let err = ""
+    const timer = setTimeout(() => {
+      try { child.kill("SIGKILL") } catch {}
+      resolve({ code: 124, out, err: (err + "\nTIMEOUT").trim() })
+    }, 120000)
+    child.stdout.on("data", (d) => { out += String(d); if (out.length > 40000) out = out.slice(0, 40000) + "\n...[truncated]" })
+    child.stderr.on("data", (d) => { err += String(d); if (err.length > 20000) err = err.slice(0, 20000) + "\n...[truncated]" })
+    child.on("error", (e) => { clearTimeout(timer); resolve({ code: 1, out, err: e.message }) })
+    child.on("close", (code) => { clearTimeout(timer); resolve({ code: code ?? 1, out, err }) })
+  })
 }

@@ -14,11 +14,11 @@ OPEN_MAGO_KIT_DIR=../open-mago-kit ../mago-kit/scripts/bootstrap-fork.sh
 
 - Primary surface: desktop GUI.
 - Secondary surface: CLI/TUI.
-- Native authority: `mago-kit` sidecar.
+- Native authority: `packages/mago-kit` (TS contracts/services) + absorbed `packages/mago-kit-ui` (Python engine/CLI).
 - TUI authority: `packages/tui/src/feature-plugins/open-mago-kit`.
 - GUI authority: `packages/gui-plugins/src/open-mago-kit`.
-- Toolchain: `bun@1.4.4`.
-- Supported host: macOS arm64.
+- Toolchain: `bun@1.4.4`, Node `24.22.3` for desktop packaging.
+- Supported host: macOS arm64 (Windows zip build supported via `OPENCODE_TARGET=windows-x64`).
 
 ## Product priority
 
@@ -43,11 +43,17 @@ omkg                 # secondary desktop GUI only, when explicitly requested
 
 `omk` and `omkg` are defined in `~/.config/mago-kit/mago-kit.zsh`; the launcher lives at `~/.local/bin/open-mago-kit`.
 
+## MAGO Kit Features (GUI)
+
+- **WebSec**: local HTTP proxy (`127.0.0.1:<port>`), CONNECT MITM with local CA (`~/.open-mago-kit/websec-ca/ca.crt`), intercept queue (forward/drop), capture by URL, replay, raw repeater send (method/url/headers/body), and scanner/fuzzer actions wired to real mago-kit modules.
+- **OSINT**: dynamic module list from `python3 -m mago.cli list` (mago-kit-ui) and real execution via `python3 -m mago.cli run <module> <target> [args]`; output captured as run/finding records.
+- **No mock runtime behavior**: GUI actions call real local services; fixtures are test/story only.
+
 ## Boundaries
 
 - Surface, command, keybinding and tool catalogs are generated from the sidecar's real interfaces.
-- TUI and GUI render capability metadata only; every target-bearing action stays in the sidecar.
-- Displayed values are schema-backed, redacted and hashed. No target data is invented.
+- WebSec/OSINT GUI actions execute locally (proxy/CLI) and store redacted evidence.
+- Displayed values are schema-backed and redacted where applicable.
 
 ## Development
 
@@ -58,3 +64,17 @@ bun script/lint-changed.ts HEAD
 ```
 
 Run package tests from their package directories; the repository root intentionally disables `bun run test`.
+
+## Desktop Build (Mac)
+
+```bash
+export PATH="/Users/rx/.nvm/versions/node/v24.22.3/bin:$PATH"
+OPENCODE_CHANNEL=dev OPENCODE_VERSION=1.18.0 bun run script/install-desktop.ts
+```
+
+## API Docs (TypeDoc)
+
+```bash
+bun run docs:mago-kit
+# output: packages/mago-kit/docs/api
+```

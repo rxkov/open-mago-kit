@@ -1,8 +1,10 @@
 import { Osint } from "@opencode/schema/osint"
 import { Schema } from "effect"
 
-export const OSINT_REASON_CODES = ["ALLOWED", "SCOPE_DENIED", "ADAPTER_ERROR", "NOT_FOUND", "DROPPED"] as const
+/** Result codes returned by OSINT service operations. */
+export const OSINT_REASON_CODES = ["ALLOWED", "ADAPTER_ERROR", "NOT_FOUND", "DROPPED", "TIMEOUT"] as const
 
+/** Lifecycle state for an OSINT run/output record. */
 export const OSINT_RECORD_STATES = ["queued", "running", "completed", "failed", "denied", "cancelled"] as const
 
 export const OsintRecordRequest = Osint.Evidence
@@ -18,6 +20,7 @@ export const OsintCaptureRequest = Schema.Struct({
   target_type: Osint.TargetType,
   module: Schema.String,
   mode: Osint.Mode,
+  args: Schema.optionalKey(Schema.Array(Schema.String)),
   source: Schema.optionalKey(Schema.String),
 })
 
@@ -40,8 +43,6 @@ export const OsintRecord = Schema.Struct({
   pane_id: Schema.optionalKey(Schema.String),
   redactions: Schema.Array(Schema.String),
   occurred_at: Schema.String,
-  scope_decision: Schema.Literals(["in_scope", "denied"]),
-  policy_decision: Schema.Literals(["allowed", "denied"]),
   recorded_by: Schema.Literal("native"),
 })
 
@@ -62,3 +63,15 @@ export const OsintDecision = Schema.Struct({
 })
 
 export type OsintDecision = typeof OsintDecision.Type
+
+export const OsintModule = Schema.Struct({
+  id: Schema.String,
+  name: Schema.String,
+  description: Schema.String,
+})
+export type OsintModule = typeof OsintModule.Type
+
+export const OsintModules = Schema.Struct({
+  modules: Schema.Array(OsintModule),
+})
+export type OsintModules = typeof OsintModules.Type

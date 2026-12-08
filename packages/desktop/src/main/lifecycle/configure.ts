@@ -13,6 +13,8 @@ const testOnboarding = process.env.OPENCODE_TEST_ONBOARDING === "1"
 
 const jsCallStackFeature = "DocumentPolicyIncludeJSCallStacksInCrashReports"
 
+const DEFAULT_V8_MAX_OLD_SPACE_MB = 2048
+
 // Runs synchronously from the entry module, before Chromium is ready: command-line switches only
 // take effect before ready, the single-instance lock is scoped to userData, and the early window
 // needs userData to find the persisted window list and state.
@@ -47,6 +49,15 @@ export function configureApplication() {
   // Precise heap sizes need a launch switch. The debug bar's toggle starts the log without one.
   if (debugBuild(build) && memoryLogInterval(process.env.OPENCODE_DESKTOP_MEMORY_LOG) !== undefined)
     app.commandLine.appendSwitch("enable-precise-memory-info")
+
+  // The main process holds the SQLite-backed state and the RPC payloads that carry it, so its V8 heap can
+  // grow without a ceiling while a window hydrates. When the engine gives out inside that growth it takes its
+  // unrecoverable breakpoint path, which macOS reports as EXC_BREAKPOINT (SIGTRAP); a bounded old space turns
+  // the same growth into the engine's own out-of-memory failure.
+  const maxOldSpaceMb = Number(process.env.OPENCODE_DESKTOP_V8_MAX_OLD_SPACE ?? DEFAULT_V8_MAX_OLD_SPACE_MB)
+  if (Number.isFinite(maxOldSpaceMb) && maxOldSpaceMb > 0) {
+    app.commandLine.appendSwitch("js-flags", `--max-old-space-size=${Math.floor(maxOldSpaceMb)}`)
+  }
 
   const testRoot = createTestRoot()
   const customUserData = debugBuild(build) && !testRoot ? process.env.OPENCODE_DESKTOP_USER_DATA : undefined

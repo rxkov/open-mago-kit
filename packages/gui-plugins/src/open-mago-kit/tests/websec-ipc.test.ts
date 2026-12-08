@@ -25,11 +25,11 @@ async function withServer(run: (url: string) => Promise<void>) {
 
 test("WebSecIpc.capture stores real native HTTP evidence", async () => {
   await withServer(async (url) => {
-    const ipc = createWebSecMainIpc(createWebSecService({ allowedHosts: ["127.0.0.1"] }))
+    const ipc = createWebSecMainIpc(createWebSecService())
     const caller = { window: 1, signal: new AbortController().signal }
 
     expect(WebSecIpc.id).toBe("open-mago-kit.websec")
-    expect(Object.keys(WebSecIpc.spec.methods)).toEqual(["reload", "capture", "replay", "drop", "record"])
+    expect(Object.keys(WebSecIpc.spec.methods)).toEqual(["reload", "capture", "replay", "drop", "forward", "send", "record", "start", "stop", "setIntercept"])
 
     const decision = await ipc.capture({ url: `${url}/probe?token=secret12345` }, caller)
 
@@ -54,7 +54,7 @@ test("WebSecIpc.capture stores real native HTTP evidence", async () => {
 
 test("WebSecIpc.replay and drop update native records", async () => {
   await withServer(async (url) => {
-    const ipc = createWebSecMainIpc(createWebSecService({ allowedHosts: ["127.0.0.1"] }))
+    const ipc = createWebSecMainIpc(createWebSecService())
     const caller = { window: 1, signal: new AbortController().signal }
     const captured = await ipc.capture({ url: `${url}/replay-target` }, caller)
 
@@ -70,19 +70,18 @@ test("WebSecIpc.replay and drop update native records", async () => {
 
     const dropped = await ipc.drop({ id: captured.id }, caller)
 
-    expect(dropped).toMatchObject({ allowed: true, reason_code: "DROPPED", recorded_by: "native" })
+    expect(dropped).toMatchObject({ allowed: false, reason_code: "DROPPED", recorded_by: "native" })
     expect(ipc.state().records[0]?.state).toBe("dropped")
   })
 })
 
-test("WebSecIpc.capture refuses hosts outside native scope", async () => {
-  const ipc = createWebSecMainIpc(createWebSecService({ allowedHosts: ["mago.team"] }))
+test("WebSecIpc.capture reports adapter error when target unreachable", async () => {
+  const ipc = createWebSecMainIpc(createWebSecService())
   const caller = { window: 1, signal: new AbortController().signal }
 
   const decision = await ipc.capture({ url: "http://127.0.0.1:9/probe" }, caller)
 
-  expect(decision).toMatchObject({ allowed: false, reason_code: "SCOPE_DENIED", recorded_by: "native" })
-  expect(ipc.state().records).toEqual([])
+  expect(decision).toMatchObject({ allowed: false, reason_code: "ADAPTER_ERROR", recorded_by: "native" })
 })
 
 test("WebSecIpc.record stores model evidence", () => {

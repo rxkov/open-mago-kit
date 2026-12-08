@@ -1,0 +1,4 @@
+- [x] Spec
+- [x] Tests
+- [x] Impl
+- [x] Verify/docs

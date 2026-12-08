@@ -1,0 +1,232 @@
+[
+  {
+    "repo": "projectdiscovery/httpx",
+    "url": "https://github.com/projectdiscovery/httpx",
+    "lang": "Go",
+    "license": "MIT",
+    "stars": 10693,
+    "pushed": "2026-12-03",
+    "archived": false,
+    "desc": "HTTP toolkit/probing"
+  },
+  {
+    "repo": "projectdiscovery/katana",
+    "url": "https://github.com/projectdiscovery/katana",
+    "lang": "Go",
+    "license": "MIT",
+    "stars": 17931,
+    "pushed": "2026-12-03",
+    "archived": false,
+    "desc": "Crawling/spidering framework"
+  },
+  {
+    "repo": "projectdiscovery/nuclei",
+    "url": "https://github.com/projectdiscovery/nuclei",
+    "lang": "Go",
+    "license": "MIT",
+    "stars": 33531,
+    "pushed": "2026-12-03",
+    "archived": false,
+    "desc": "Template-based vuln scanner"
+  },
+  {
+    "repo": "OWASP/CheatSheetSeries",
+    "url": "https://github.com/OWASP/CheatSheetSeries",
+    "lang": "Markdown/JS",
+    "license": "CC-BY-SA-4.0",
+    "stars": 34303,
+    "pushed": "2026-12-02",
+    "archived": false,
+    "desc": "AppSec cheat sheets"
+  },
+  {
+    "repo": "sqlmapproject/sqlmap",
+    "url": "https://github.com/sqlmapproject/sqlmap",
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "stars": 39126,
+    "pushed": "2026-12-02",
+    "archived": false,
+    "desc": "SQL injection tool"
+  },
+  {
+    "repo": "swisskyrepo/PayloadsAllTheThings",
+    "url": "https://github.com/swisskyrepo/PayloadsAllTheThings",
+    "lang": "Markdown",
+    "license": "MIT",
+    "stars": 83177,
+    "pushed": "2026-10-30",
+    "archived": false,
+    "desc": "Payload/reference dataset"
+  },
+  {
+    "repo": "danielmiessler/SecLists",
+    "url": "https://github.com/danielmiessler/SecLists",
+    "lang": "Wordlists",
+    "license": "MIT",
+    "stars": 75117,
+    "pushed": "2026-12-03",
+    "archived": false,
+    "desc": "Security wordlists dataset"
+  },
+  {
+    "repo": "laramies/theHarvester",
+    "url": "https://github.com/laramies/theHarvester",
+    "lang": "Python",
+    "license": "GPL-2.0",
+    "stars": 18533,
+    "pushed": "2026-12-02",
+    "archived": false,
+    "desc": "OSINT harvester"
+  },
+  {
+    "repo": "s0md3v/XSStrike",
+    "url": "https://github.com/s0md3v/XSStrike",
+    "lang": "Python",
+    "license": "GPL-3.0",
+    "stars": 15295,
+    "pushed": "2025-04-26",
+    "archived": false,
+    "desc": "XSS scanner"
+  },
+  {
+    "repo": "ffuf/ffuf",
+    "url": "https://github.com/ffuf/ffuf",
+    "lang": "Go",
+    "license": "MIT",
+    "stars": 17156,
+    "pushed": "2026-09-26",
+    "archived": false,
+    "desc": "Web fuzzer"
+  },
+  {
+    "repo": "OJ/gobuster",
+    "url": "https://github.com/OJ/gobuster",
+    "lang": "Go",
+    "license": "Apache-2.0",
+    "stars": 14375,
+    "pushed": "2026-11-24",
+    "archived": false,
+    "desc": "Directory/DNS/VHost busting"
+  },
+  {
+    "repo": "maurosoria/dirsearch",
+    "url": "https://github.com/maurosoria/dirsearch",
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "stars": 15144,
+    "pushed": "2026-12-02",
+    "archived": false,
+    "desc": "Web path scanner"
+  },
+  {
+    "repo": "tomnomnom/waybackurls",
+    "url": "https://github.com/tomnomnom/waybackurls",
+    "lang": "Go",
+    "license": "NOASSERTION",
+    "stars": 4618,
+    "pushed": "2024-05-01",
+    "archived": false,
+    "desc": "Wayback URL fetcher"
+  },
+  {
+    "repo": "jaeles-project/gospider",
+    "url": "https://github.com/jaeles-project/gospider",
+    "lang": "Go",
+    "license": "MIT",
+    "stars": 3023,
+    "pushed": "2024-04-21",
+    "archived": false,
+    "desc": "Fast web spider"
+  },
+  {
+    "repo": "devanshbatham/ParamSpider",
+    "url": "https://github.com/devanshbatham/ParamSpider",
+    "lang": "Python",
+    "license": "MIT",
+    "stars": 3217,
+    "pushed": "2026-03-07",
+    "archived": false,
+    "desc": "Wayback parameter mining"
+  },
+  {
+    "repo": "hakluke/hakrawler",
+    "url": "https://github.com/hakluke/hakrawler",
+    "lang": "Go",
+    "license": "GPL-3.0",
+    "stars": 5175,
+    "pushed": "2026-08-05",
+    "archived": false,
+    "desc": "Web crawler"
+  },
+  {
+    "repo": "EnableSecurity/wafw00f",
+    "url": "https://github.com/EnableSecurity/wafw00f",
+    "lang": "Python",
+    "license": "BSD-3-Clause",
+    "stars": 6613,
+    "pushed": "2026-04-19",
+    "archived": false,
+    "desc": "WAF fingerprinting"
+  },
+  {
+    "repo": "Tuhinshubhra/CMSeeK",
+    "url": "https://github.com/Tuhinshubhra/CMSeeK",
+    "lang": "Python",
+    "license": "GPL-3.0",
+    "stars": 2596,
+    "pushed": "2026-11-16",
+    "archived": false,
+    "desc": "CMS detection"
+  },
+  {
+    "repo": "sullo/nikto",
+    "url": "https://github.com/sullo/nikto",
+    "lang": "Perl",
+    "license": "NOASSERTION",
+    "stars": 10901,
+    "pushed": "2026-11-15",
+    "archived": false,
+    "desc": "Web server scanner"
+  },
+  {
+    "repo": "PyCQA/bandit",
+    "url": "https://github.com/PyCQA/bandit",
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "stars": 8415,
+    "pushed": "2026-11-30",
+    "archived": false,
+    "desc": "Python SAST"
+  },
+  {
+    "repo": "Yelp/detect-secrets",
+    "url": "https://github.com/Yelp/detect-secrets",
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "stars": 4687,
+    "pushed": "2026-04-02",
+    "archived": false,
+    "desc": "Secret detection"
+  },
+  {
+    "repo": "gitleaks/gitleaks",
+    "url": "https://github.com/gitleaks/gitleaks",
+    "lang": "Go",
+    "license": "MIT",
+    "stars": 31518,
+    "pushed": "2026-11-25",
+    "archived": false,
+    "desc": "Secret scanning"
+  },
+  {
+    "repo": "trufflesecurity/trufflehog",
+    "url": "https://github.com/trufflesecurity/trufflehog",
+    "lang": "Go",
+    "license": "AGPL-3.0",
+    "stars": 29854,
+    "pushed": "2026-12-03",
+    "archived": false,
+    "desc": "Credential leak scanning"
+  }
+]

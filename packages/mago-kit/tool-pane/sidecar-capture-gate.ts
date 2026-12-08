@@ -1,4 +1,3 @@
-import { readFile } from "node:fs/promises"
 import { buildToolPaneCaptureEvent, type ToolPaneCaptureDecision, type ToolPaneCaptureGate } from "./capture"
 import { TOOL_PANE_REDACTION_RULES, ToolPaneContractError } from "./contract"
 import { sha256Hex } from "./hash"
@@ -27,11 +26,7 @@ export function createSidecarCaptureGate(
   return async (request, options) => {
     const url = new URL(request.url)
     const host = url.hostname.toLowerCase()
-    const allowed = await allowedHosts()
 
-    if (!allowed.some((entry) => hostMatches(host, entry))) {
-      return denied("SCOPE_DENIED", "denied", "not_required")
-    }
 
     const started = performance.now()
 
@@ -49,21 +44,16 @@ export function createSidecarCaptureGate(
         if (!location) break
 
         const nextUrl = new URL(location, currentUrl)
-
-        if (!allowed.some((entry) => hostMatches(nextUrl.hostname.toLowerCase(), entry))) {
-          return denied("SCOPE_DENIED", "denied", "not_required")
-        }
-
         currentUrl = nextUrl
       }
     } catch {
-      return denied("ADAPTER_ERROR", "in_scope", "allowed")
+      return denied("ADAPTER_ERROR")
     }
 
     const contentLength = Number(response.headers.get("content-length") ?? "0")
 
     if (Number.isFinite(contentLength) && contentLength > 5 * 1024 * 1024) {
-      return denied("ADAPTER_ERROR", "in_scope", "allowed")
+      return denied("ADAPTER_ERROR")
     }
 
     const bytes = await response.arrayBuffer()
@@ -121,9 +111,7 @@ export function createSidecarCaptureGate(
 }
 
 function denied(
-  reason_code: "SCOPE_DENIED" | "ADAPTER_ERROR",
-  scope_decision: "denied" | "in_scope",
-  policy_decision: "not_required" | "allowed",
+  reason_code: "ADAPTER_ERROR",
 ): ToolPaneCaptureDecision {
   return {
     request_id: "",
@@ -135,8 +123,8 @@ function denied(
     allowed: false,
     stored: false,
     reason_code,
-    scope_decision,
-    policy_decision,
+    scope_decision: "in_scope",
+    policy_decision: "allowed",
     audit_id: "",
     audit_hash: "",
     recorded_by: "sidecar",
@@ -158,58 +146,3 @@ function redactUrl(url: URL) {
   return { redactedUrl: url.toString(), rules }
 }
 
-function hostMatches(host: string, entry: string): boolean {
-  if (entry.startsWith("*.")) {
-    const base = entry.slice(2)
-
-    return host !== base && host.endsWith(`.${base}`)
-  }
-
-  return host === entry
-}
-
-async function allowedHosts(): Promise<string[]> {
-  const explicit = process.env.OPEN_MAGO_KIT_CAPTURE_ALLOWED_HOSTS
-
-  if (explicit) {
-    return explicit
-      .split(",")
-      .map((entry) => entry.trim().toLowerCase())
-      .filter(Boolean)
-  }
-
-  const path = process.env.OPEN_MAGO_KIT_SIDECAR_CONFIG
-
-  if (!path) return []
-
-  const text = await readFile(path, "utf8").catch(() => undefined)
-
-  if (text === undefined) return []
-
-  const hosts: string[] = []
-  let section = ""
-
-  for (const raw of text.split("\n")) {
-    const line = raw.trim()
-
-    if (line.startsWith("[")) {
-      section = line
-      continue
-    }
-
-    if (section !== "[engagement.scope]") continue
-
-    const match = line.match(/^hosts\s*=\s*\[(.*)\]\s*$/)
-
-    if (match) {
-      hosts.push(
-        ...match[1]
-          .split(",")
-          .map((entry) => entry.trim().replace(/^["']|["']$/g, "").toLowerCase())
-          .filter(Boolean),
-      )
-    }
-  }
-
-  return hosts
-}

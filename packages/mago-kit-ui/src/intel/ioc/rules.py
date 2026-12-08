@@ -1,0 +1,41 @@
+"""Curated IOC regex rules (pyWhat-inspired, reimplemented)."""
+from __future__ import annotations
+
+import re
+
+RULES: list[dict] = [
+    {"type": "email", "rule": "ioc_email", "rarity": 0.5, "confidence": 0.9,
+     "pattern": re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")},
+    {"type": "url", "rule": "ioc_url", "rarity": 0.4, "confidence": 0.95,
+     "pattern": re.compile(r"\bhttps?://[^\s\"'<>]+", re.I)},
+    {"type": "ipv4", "rule": "ioc_ipv4", "rarity": 0.6, "confidence": 0.9,
+     "pattern": re.compile(r"\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b")},
+    {"type": "ipv6", "rule": "ioc_ipv6", "rarity": 0.7, "confidence": 0.85,
+     "pattern": re.compile(r"\b(?:[0-9a-fA-F]{0,4}:){2,7}[0-9a-fA-F]{0,4}\b")},
+    {"type": "cve", "rule": "ioc_cve", "rarity": 0.8, "confidence": 0.99,
+     "pattern": re.compile(r"\bCVE-\d{4}-\d{4,7}\b", re.I)},
+    {"type": "md5", "rule": "ioc_md5", "rarity": 0.6, "confidence": 0.75,
+     "pattern": re.compile(r"\b[a-fA-F0-9]{32}\b")},
+    {"type": "sha1", "rule": "ioc_sha1", "rarity": 0.7, "confidence": 0.8,
+     "pattern": re.compile(r"\b[a-fA-F0-9]{40}\b")},
+    {"type": "sha256", "rule": "ioc_sha256", "rarity": 0.8, "confidence": 0.85,
+     "pattern": re.compile(r"\b[a-fA-F0-9]{64}\b")},
+    {"type": "jwt", "rule": "ioc_jwt", "rarity": 0.9, "confidence": 0.95,
+     "pattern": re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b")},
+    {"type": "aws_access_key", "rule": "ioc_aws_akid", "rarity": 0.95, "confidence": 0.95,
+     "pattern": re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b")},
+    {"type": "private_key", "rule": "ioc_private_key", "rarity": 0.99, "confidence": 0.99,
+     "pattern": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")},
+    {"type": "domain", "rule": "ioc_domain", "rarity": 0.4, "confidence": 0.75,
+     "pattern": re.compile(r"\b(?!(?:\d+\.){3}\d+\b)(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+(?:[A-Za-z]{2,24})\b")},
+    {"type": "uuid", "rule": "ioc_uuid", "rarity": 0.5, "confidence": 0.9,
+     "pattern": re.compile(r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}\b")},
+    {"type": "mac_address", "rule": "ioc_mac", "rarity": 0.6, "confidence": 0.85,
+     "pattern": re.compile(r"\b(?:[0-9A-Fa-f]{2}[:\-]){5}[0-9A-Fa-f]{2}\b")},
+    {"type": "btc_address", "rule": "ioc_btc", "rarity": 0.9, "confidence": 0.85,
+     "pattern": re.compile(r"\b(?:[13][a-km-zA-HJ-NP-Z1-9]{25,34}|bc1[ac-hj-np-z02-9]{11,71})\b")},
+    {"type": "eth_address", "rule": "ioc_eth", "rarity": 0.9, "confidence": 0.95,
+     "pattern": re.compile(r"\b0x[a-fA-F0-9]{40}\b")},
+    {"type": "sha512", "rule": "ioc_sha512", "rarity": 0.85, "confidence": 0.85,
+     "pattern": re.compile(r"\b[a-fA-F0-9]{128}\b")},
+]

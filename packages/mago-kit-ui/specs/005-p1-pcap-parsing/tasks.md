@@ -1,0 +1,4 @@
+- [x] T001 Spec
+- [x] T010 Tests
+- [x] T020 Impl
+- [x] T030 Verify/docs

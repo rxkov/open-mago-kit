@@ -102,7 +102,7 @@
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  border: 1px solid var(--mago-hud-line);
+  border: 1px solid var(--mago-hud-line, var(--border-weak-base, rgba(118,164,118,0.22)));
   border-radius: 0;
   background: var(--v2-background-bg-layer-01);
   color: var(--v2-text-text-base);
@@ -302,6 +302,12 @@
   color: var(--v2-text-text-muted);
   font-size: 13px;
   line-height: var(--line-height-compact);
+}
+
+@media (max-width: 900px) {
+  [data-component="mk-websec-body"] {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 560px) {

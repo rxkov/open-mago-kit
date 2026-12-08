@@ -19,8 +19,6 @@ function nativeRecord(): WebSecRecord {
     response_body: '{"session":"active"}',
     redactions: ["query_string", "authorization", "credential"],
     occurred_at: "2026-11-30T02:00:00Z",
-    scope_decision: "in_scope",
-    policy_decision: "allowed",
     recorded_by: "native",
   }
 }
@@ -129,6 +127,6 @@ describe("websec native view", () => {
 
   test("keeps findings only while their record is in scope and not dropped", () => {
     expect(webSecViewFromRecords([modelFindingRecord("dropped")]).findings).toEqual([])
-    expect(webSecViewFromRecords([{ ...modelFindingRecord(), scope_decision: "denied" }]).findings).toEqual([])
+    expect(webSecViewFromRecords([{ ...modelFindingRecord(), state: "dropped" as const }]).findings).toEqual([])
   })
 })

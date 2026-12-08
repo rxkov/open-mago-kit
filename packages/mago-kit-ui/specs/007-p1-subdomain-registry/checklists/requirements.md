@@ -1,0 +1,2 @@
+- [ ] No copyleft code
+- [ ] Mocked API tests

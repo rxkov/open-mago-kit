@@ -1,0 +1,18 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": [
+    "./websec/index.ts",
+    "./websec/contract.ts",
+    "./websec/service.ts",
+    "./osint/index.ts",
+    "./osint/contract.ts",
+    "./osint/service.ts",
+    "./tool-pane/index.ts"
+  ],
+  "out": "docs/api",
+  "tsconfig": "./tsconfig.json",
+  "skipErrorChecking": true,
+  "excludePrivate": true,
+  "excludeInternal": true,
+  "readme": "none"
+}

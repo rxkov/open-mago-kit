@@ -25,7 +25,8 @@
   "scripts": {
     "test": "bun test",
     "typecheck": "bun check --no-script",
-    "typecheck:tsc": "tsc --noEmit"
+    "typecheck:tsc": "tsc --noEmit",
+    "docs": "bunx typedoc --options typedoc.json"
   },
   "dependencies": {
     "@opencode/schema": "workspace:*",

@@ -130,29 +130,14 @@ export function useUsageExceededDialogs(input?: {
     ))
   }
 
-  const whenGoUpsellReady = (show: (evt: SessionStepFailed) => void, evt: SessionStepFailed) => {
-    if (goUpsellReady()) show(evt)
-    else if (goUpsellInit instanceof Promise) void goUpsellInit.then(() => show(evt))
-  }
+  // Quota dialogs disabled: stale/expired limits were blocking the app.
+  // Keep rotation/fallback behavior in core; do not show blocking upsell dialogs.
+  void showFreeLimitDialog
+  void goUpsellReady
+  void goUpsellInit
+  void whenGoUpsellReady
+  void chatgptUsageLimit
+  void CHATGPT_USAGE_LIMIT_WINDOW
+  void setChatGPTUsageLimit
 
-  onCleanup(
-    sdk().event.on("session.step.failed", (evt) => {
-      if (evt.data.sessionID !== params.id || dialog.active) return
-      const error = evt.data.error
-
-      if (error.type === "provider.free-limit") return whenGoUpsellReady(showFreeLimitDialog, evt)
-
-      if (error.type !== "provider.chatgpt-limit" && error.type !== "provider.chatgpt-workspace-limit") return
-
-      if (chatgptUsageLimit.lastSeenAt && Date.now() - chatgptUsageLimit.lastSeenAt < CHATGPT_USAGE_LIMIT_WINDOW) return
-
-      void import("@/providers/connect/chatgpt-usage-limit").then((usage) => {
-        if (dialog.active) return
-        setChatGPTUsageLimit("lastSeenAt", Date.now())
-        dialog.show(() => (
-          <usage.DialogChatGPTUsageLimit workspace={error.type === "provider.chatgpt-workspace-limit"} />
-        ))
-      })
-    }),
-  )
 }

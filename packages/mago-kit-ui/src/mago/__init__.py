@@ -1,0 +1,1 @@
+"""MAGO-KIT CLI package."""

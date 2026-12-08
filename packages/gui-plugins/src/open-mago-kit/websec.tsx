@@ -53,11 +53,21 @@ export type WebSecProps = {
   decision?: string
   captureUrl?: string
   captureDecision?: string
+  proxyRunning?: boolean
+  proxyHost?: string
+  proxyPort?: number
+  intercept?: boolean
+  pending?: number
   onCaptureUrlChange?: (url: string) => void
   onCapture?: (url: string) => void
   onForward?: (request: WebSecRequest) => void
   onDrop?: (request: WebSecRequest) => void
   onReplay?: (request: WebSecRequest) => void
+  onSend?: (input: { method: string; url: string; headers: string[]; body: string }) => void
+  onRunTool?: (module: string, target: string, args?: string[]) => void
+  onStartProxy?: () => void
+  onStopProxy?: () => void
+  onToggleIntercept?: () => void
 }
 
 const screens: readonly WebSecScreen[] = ["intercept", "history", "repeater", "sitemap", "scanner", "fuzzer"]
@@ -67,9 +77,21 @@ export function WebSecWorkbench(props: WebSecProps) {
   const [selectedId, setSelectedId] = createSignal(props.requests[0]?.id ?? "")
   const [detailTab, setDetailTab] = createSignal<"request" | "response" | "raw">("request")
   const [filter, setFilter] = createSignal("")
+  const [repeatMethod, setRepeatMethod] = createSignal("GET")
+  const [repeatUrl, setRepeatUrl] = createSignal("")
+  const [repeatHeaders, setRepeatHeaders] = createSignal("")
+  const [repeatBody, setRepeatBody] = createSignal("")
+  const [toolTarget, setToolTarget] = createSignal("")
+  const [toolModule, setToolModule] = createSignal("web_fuzzer")
 
-  const inactive = () => props.availability?.status === "inactive"
   const selected = () => props.requests.find((request) => request.id === selectedId()) ?? props.requests[0]
+  const select = (request: WebSecRequest) => {
+    setSelectedId(request.id)
+    setRepeatMethod(request.method)
+    setRepeatUrl(request.native?.url ?? `https://${request.host}${request.path}`)
+    setRepeatHeaders(request.requestHeaders.join("\n"))
+    setRepeatBody(request.requestBody)
+  }
 
   const visible = () => {
     const query = filter().trim().toLowerCase()
@@ -133,12 +155,20 @@ export function WebSecWorkbench(props: WebSecProps) {
         </nav>
       </header>
 
-      <Show when={inactive()}>
-        <p data-component="mk-websec-unavailable">{props.t("websec.unavailable")}</p>
+      <Show when={props.decision || props.captureDecision}>
+        <p data-component="mk-websec-outcome" aria-live="polite">{props.decision ?? props.captureDecision}</p>
       </Show>
-      <p data-component="mk-websec-outcome" aria-live="polite">{props.decision ?? props.captureDecision ?? ""}</p>
 
       <div data-component="mk-websec-toolbar">
+        <span data-component="mk-websec-count">Proxy: {props.proxyRunning ? `on ${props.proxyHost ?? "127.0.0.1"}:${String(props.proxyPort ?? "")}` : "off (configure browser proxy to this host:port)"}</span>
+        <span data-component="mk-websec-count" title="For HTTPS interception trust this CA in browser/system">CA: ~/.open-mago-kit/websec-ca/ca.crt</span>
+        <Button size="small" variant="outline" onClick={() => (props.proxyRunning ? props.onStopProxy?.() : props.onStartProxy?.())}>
+          {props.proxyRunning ? "Stop proxy" : "Start proxy"}
+        </Button>
+        <Button size="small" variant={props.intercept ? "outline" : "ghost-muted"} aria-pressed={!!props.intercept} onClick={() => props.onToggleIntercept?.()}>
+          {props.intercept ? "Intercept: on" : "Intercept: off"}
+        </Button>
+        <span data-component="mk-websec-count">Pending: {String(props.pending ?? 0)}</span>
         <label data-component="mk-websec-capture">
           <span>{props.t("websec.capture.url")}</span>
           <TextInput
@@ -154,7 +184,7 @@ export function WebSecWorkbench(props: WebSecProps) {
         <Button
           size="small"
           variant="outline"
-          disabled={inactive() || !props.captureUrl?.trim()}
+          disabled={!props.captureUrl?.trim()}
           onClick={() => props.onCapture?.(props.captureUrl?.trim() ?? "")}
         >
           {props.t("websec.capture")}
@@ -199,14 +229,14 @@ export function WebSecWorkbench(props: WebSecProps) {
                       data-selected={selected()?.id === request.id}
                       data-state={rowState(request)}
                       data-source={request.native ? "native" : request.source}
-                      onClick={() => setSelectedId(request.id)}
+                      onClick={() => select(request)}
                       onKeyDown={(event) => {
                         const rows = Array.from(event.currentTarget.parentElement?.querySelectorAll<HTMLElement>('[data-component="mk-websec-row"]') ?? [])
                         const idx = rows.indexOf(event.currentTarget)
 
                         if (event.key === "Enter" || event.key === " ") {
                           event.preventDefault()
-                          setSelectedId(request.id)
+                          select(request)
                         }
 
                         if (event.key === "ArrowDown" && idx >= 0) {
@@ -215,7 +245,7 @@ export function WebSecWorkbench(props: WebSecProps) {
 
                           const next = visible()[idx + 1]
 
-                          if (next) setSelectedId(next.id)
+                          if (next) select(next)
                         }
 
                         if (event.key === "ArrowUp" && idx >= 0) {
@@ -224,7 +254,7 @@ export function WebSecWorkbench(props: WebSecProps) {
 
                           const prev = visible()[idx - 1]
 
-                          if (prev) setSelectedId(prev.id)
+                          if (prev) select(prev)
                         }
                       }}
                     >
@@ -283,7 +313,6 @@ export function WebSecWorkbench(props: WebSecProps) {
                         <Button
                           size="small"
                           variant="submit"
-                          disabled={inactive()}
                           onClick={() => props.onForward?.(request())}
                         >
                           {props.t("websec.forward")}
@@ -291,7 +320,6 @@ export function WebSecWorkbench(props: WebSecProps) {
                         <Button
                           size="small"
                           variant="danger"
-                          disabled={inactive()}
                           onClick={() => props.onDrop?.(request())}
                         >
                           {props.t("websec.drop")}
@@ -306,27 +334,26 @@ export function WebSecWorkbench(props: WebSecProps) {
         </Match>
 
         <Match when={screen() === "repeater"}>
-          <Show when={selected()} fallback={<p data-component="mk-websec-empty">{props.t("websec.detail.empty")}</p>}>
-            {(request) => (
-              <div data-component="mk-websec-body">
-                <div data-component="mk-websec-editor">
-                  <p data-component="mk-websec-copy">{props.t("websec.repeater")}</p>
-                  <textarea readonly value={requestLines(request()).join("\n")} />
-                  <Button
-                    size="small"
-                    variant="submit"
-                    disabled={inactive()}
-                    onClick={() => props.onReplay?.(request())}
-                  >
-                    {props.t("websec.send")}
-                  </Button>
-                </div>
-                <pre data-component="mk-websec-code">
-                  <For each={responseLines(request())}>{(line) => <span>{line || " "}</span>}</For>
-                </pre>
+          <div data-component="mk-websec-body">
+            <div data-component="mk-websec-editor">
+              <p data-component="mk-websec-copy">{props.t("websec.repeater")}</p>
+              <div style={{ display: "grid", gap: "8px" }}>
+                <TextInput type="text" appearance="small" surface="base" value={repeatMethod()} placeholder="GET" onInput={(e) => setRepeatMethod(e.currentTarget.value)} />
+                <TextInput type="url" appearance="small" surface="base" value={repeatUrl()} placeholder="https://target/path" onInput={(e) => setRepeatUrl(e.currentTarget.value)} />
+                <textarea value={repeatHeaders()} placeholder={"Header: value\nHeader2: value"} onInput={(e) => setRepeatHeaders(e.currentTarget.value)} />
+                <textarea value={repeatBody()} placeholder="request body" onInput={(e) => setRepeatBody(e.currentTarget.value)} />
               </div>
-            )}
-          </Show>
+              <div data-component="mk-websec-actions">
+                <Button size="small" variant="submit" disabled={!repeatUrl().trim()} onClick={() => props.onSend?.({ method: repeatMethod() || "GET", url: repeatUrl().trim(), headers: repeatHeaders().split(/\n/).map((s) => s.trim()).filter(Boolean), body: repeatBody() })}>
+                  {props.t("websec.send")}
+                </Button>
+                <Show when={selected()}>{(request) => <Button size="small" variant="outline" onClick={() => props.onReplay?.(request())}>Replay original</Button>}</Show>
+              </div>
+            </div>
+            <Show when={selected()} fallback={<p data-component="mk-websec-empty">{props.t("websec.detail.empty")}</p>}>
+              {(request) => <pre data-component="mk-websec-code"><For each={responseLines(request())}>{(line) => <span>{line || " "}</span>}</For></pre>}
+            </Show>
+          </div>
         </Match>
 
         <Match when={screen() === "sitemap"}>
@@ -353,45 +380,32 @@ export function WebSecWorkbench(props: WebSecProps) {
         </Match>
 
         <Match when={screen() === "scanner"}>
-          <div data-component="mk-websec-body" role="table" aria-label={props.t("websec.findings.empty")}>
-            <div data-component="mk-websec-table-head" role="row">
-              <span role="columnheader">{props.t("websec.col.severity")}</span>
-              <span role="columnheader">{props.t("websec.col.title")}</span>
+          <div data-component="mk-websec-body">
+            <div data-component="mk-websec-editor">
+              <p data-component="mk-websec-copy">Run real mago-kit web scan module</p>
+              <TextInput type="text" appearance="small" surface="base" value={toolTarget() || repeatUrl() || props.captureUrl || ""} placeholder="https://target" onInput={(e) => setToolTarget(e.currentTarget.value)} />
+              <TextInput type="text" appearance="small" surface="base" value={toolModule()} placeholder="web_vuln_scan / header_audit / tls_probe / sqli_probe ..." onInput={(e) => setToolModule(e.currentTarget.value)} />
+              <Button size="small" variant="submit" onClick={() => props.onRunTool?.(toolModule() || "web_vuln_scan", toolTarget() || repeatUrl() || props.captureUrl || "")}>Run scan</Button>
             </div>
-            <For
-              each={props.findings ?? []}
-              fallback={<p data-component="mk-websec-empty">{props.t("websec.findings.empty")}</p>}
-            >
-              {(finding) => (
-                <div role="row" data-component="mk-websec-finding">
-                  <span role="cell" data-severity={finding.severity}>
-                    {finding.severity}
-                  </span>
-                  <span role="cell" data-component="mk-websec-path">
-                    <span>{finding.title}</span>
-                    <span>
-                      {finding.id} · {finding.path} · {finding.tool}
-                    </span>
-                  </span>
-                </div>
-              )}
-            </For>
+            <div data-component="mk-websec-table" role="table" aria-label={props.t("websec.findings.empty")}>
+              <div data-component="mk-websec-table-head" role="row"><span role="columnheader">{props.t("websec.col.severity")}</span><span role="columnheader">{props.t("websec.col.title")}</span></div>
+              <For each={props.findings ?? []} fallback={<p data-component="mk-websec-empty">{props.t("websec.findings.empty")}</p>}>
+                {(finding) => (<div role="row" data-component="mk-websec-finding"><span role="cell" data-severity={finding.severity}>{finding.severity}</span><span role="cell" data-component="mk-websec-path"><span>{finding.title}</span><span>{finding.id} · {finding.path} · {finding.tool}</span></span></div>)}
+              </For>
+            </div>
           </div>
         </Match>
 
         <Match when={screen() === "fuzzer"}>
           <div data-component="mk-websec-body">
-            <div data-component="mk-websec-payloads">
-              <p data-component="mk-websec-copy">{props.t("websec.payloads")}</p>
-              <For
-                each={props.payloads ?? []}
-                fallback={<p data-component="mk-websec-empty">{props.t("websec.payloads.empty")}</p>}
-              >
-                {(payload) => <code>{payload}</code>}
-              </For>
+            <div data-component="mk-websec-editor">
+              <p data-component="mk-websec-copy">Run real mago-kit fuzzer/discovery module</p>
+              <TextInput type="text" appearance="small" surface="base" value={toolTarget() || repeatUrl() || props.captureUrl || ""} placeholder="https://target" onInput={(e) => setToolTarget(e.currentTarget.value)} />
+              <TextInput type="text" appearance="small" surface="base" value={toolModule() === "web_vuln_scan" ? "web_fuzzer" : toolModule()} placeholder="web_fuzzer / dir_bruteforce / param_discover ..." onInput={(e) => setToolModule(e.currentTarget.value)} />
+              <Button size="small" variant="submit" onClick={() => props.onRunTool?.(toolModule() || "web_fuzzer", toolTarget() || repeatUrl() || props.captureUrl || "")}>Run fuzzer</Button>
             </div>
             <div data-component="mk-websec-matrix" role="table" aria-label={props.t("websec.payloads")}>
-              <p data-component="mk-websec-empty">{props.t("websec.fuzzer.no-results")}</p>
+              <p data-component="mk-websec-empty">Fuzzer runs as real mago-kit module; output appears in OSINT Run/Findings.</p>
             </div>
           </div>
         </Match>
@@ -399,8 +413,8 @@ export function WebSecWorkbench(props: WebSecProps) {
 
       <section data-component="mk-websec-summary">
         <div data-component="mk-websec-summary-row">
-          <span>{props.t("websec.scope.target")}</span>
-          <strong>{hosts()[0] ?? props.t("websec.scope.unset")}</strong>
+          <span>{props.t("websec.target.label")}</span>
+          <strong>{hosts()[0] ?? props.t("websec.target.unset")}</strong>
         </div>
         <For
           each={props.requests.filter((request) => request.state === "pending").slice(0, 5)}
