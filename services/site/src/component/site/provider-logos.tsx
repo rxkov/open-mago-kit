@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/provider-logos.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./provider-logos.css"
 import { For } from "solid-js"
 import { useI18n } from "~/context/i18n"

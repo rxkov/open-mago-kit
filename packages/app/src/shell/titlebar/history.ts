@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/history.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, onCleanup, untrack } from "solid-js"
 import { useLocation, useNavigate } from "@solidjs/router"
 import { useSettingsSurface } from "@/settings/surface"

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/language-sheet.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show, onCleanup } from "solid-js"
 import { useLocation, useNavigate } from "@solidjs/router"
 import { Sheet, type SheetControl } from "~/component/site/sheet"
@@ -21,6 +27,7 @@ export function openLanguageSheet(trigger: HTMLElement) {
   return true
 }
 
+/** LanguageSheet — documented for Open MAGO Kit API/type reference. */
 export function LanguageSheet() {
   const language = useLanguage()
   const i18n = useI18n()

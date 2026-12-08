@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.3/days.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `stats --days 7`: the label, and a range from local midnight six days ago to now. Both ends move with
 // the clock, so they are masked; the Rust unit test `ranges_follow_stats_range` checks the values.
 import { defineCli } from "../../cli/run"

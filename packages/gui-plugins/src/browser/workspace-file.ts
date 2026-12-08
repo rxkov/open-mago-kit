@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/workspace-file.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { realpath } from "node:fs/promises"
 import { relative } from "node:path"
 import { FileVerificationError } from "./file-verification"
@@ -8,6 +14,7 @@ import { previewResource } from "./preview"
 import { remotePath } from "./remote-address"
 import { artifactResource } from "./artifact-link"
 
+/** WorkspaceSource — documented for Open MAGO Kit API/type reference. */
 export type WorkspaceSource =
   | { type: "local"; roots(): readonly string[] }
   | {
@@ -22,6 +29,7 @@ export type WorkspaceSource =
 /** What a grant lets its document load: the document's folder, entered once through the document itself. */
 type PreviewScope = { document: string; takeEntry(): boolean; denied(): void }
 
+/** PreviewSource — documented for Open MAGO Kit API/type reference. */
 export type PreviewSource =
   // `identity` names this machine's workspace folder as it was when the grant was made.
   | (Extract<WorkspaceSource, { type: "local" }> & PreviewScope & { identity: string })

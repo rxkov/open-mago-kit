@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.2/import-failed.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A failed import: the error escapes the TS handler (C40-handler-errors), so only its first stderr line,
 // which carries the message, is compared; the rest is a JavaScript stack trace.
 import { defineCli } from "../../cli/run"

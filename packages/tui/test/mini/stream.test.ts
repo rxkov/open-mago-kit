@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/mini/stream.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { writeSessionOutput } from "../../src/mini/stream"
 import { createFooterApiFixture } from "./fixture/footer-api"

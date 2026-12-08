@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/routes/video-editor/api/[...path].ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { APIEvent } from "@solidjs/start/server"
 
 // Development only: the video editor's API (src/component/video-editor/server.ts). Production builds drop the
@@ -8,6 +14,9 @@ async function handle(event: APIEvent) {
   return handle(event).catch((error: unknown) => new Response(String(error), { status: 400 }))
 }
 
+/** GET — documented for Open MAGO Kit API/type reference. */
 export const GET = handle
+/** POST — documented for Open MAGO Kit API/type reference. */
 export const POST = handle
+/** PUT — documented for Open MAGO Kit API/type reference. */
 export const PUT = handle

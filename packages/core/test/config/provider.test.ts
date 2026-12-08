@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/config/provider.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Money } from "@opencode/schema/money"
 import { Document, Info, type Entry } from "@opencode/schema/config"

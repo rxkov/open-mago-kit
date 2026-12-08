@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/google-decisions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { DecisionResponse, DecisionUsage, type DecisionPart, type DecisionRequest } from "../decision.js"
 import type { Media } from "../media.js"
@@ -18,6 +24,7 @@ import { MediaInput } from "./utils/media-input.js"
 
 const ID = "google-decisions"
 const NAME = "Google Decisions"
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 
 const Options = Schema.Struct({
@@ -136,6 +143,7 @@ const mediaPart = (request: DecisionRequest, asset: Media.Asset, resolution: str
 
 const decodeDocument = MediaProtocol.identity({ id: ID, name: NAME, provider: "google" }).decodeJson(Response)
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = DecisionRoute.protocol({
   id: ID,
   name: NAME,
@@ -169,6 +177,7 @@ export const protocol = DecisionRoute.protocol({
   },
 })
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export const route = DecisionRoute.make({
   id: ID,
   provider: "google",

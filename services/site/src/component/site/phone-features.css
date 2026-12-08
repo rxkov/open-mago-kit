@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/phone-features.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* Settings › Phone feature list (phone-features.tsx). Wider screens keep the feature grid and never
    show these parts; on phones the section's data-phone-features picks one. */
 [data-page="home"][data-site] [data-section="what"] {

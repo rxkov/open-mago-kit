@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/src/service-probe.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { homedir } from "node:os"
 import { join } from "node:path"
 import type { DiscoverOptions, Endpoint, Info } from "./service.js"
@@ -7,6 +13,7 @@ import { matchesVersion } from "./service-version.js"
 // Shared by the Effect and Promise clients. Keep this module free of Effect so the
 // Promise client never loads the Effect runtime.
 
+/** LocalService — documented for Open MAGO Kit API/type reference. */
 export type LocalService = {
   readonly info: Info
   readonly endpoint: Endpoint

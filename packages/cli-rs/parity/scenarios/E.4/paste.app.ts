@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.4/paste.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Pastes (P06): a three-line paste collapses into a `[Pasted ~3 lines]` part in the `extmark.paste` style, the
 // same text pasted again right after it expands in place, and a short paste goes in as it is, ANSI stripped.
 import { defineApp, session, user } from "../../lib/app"

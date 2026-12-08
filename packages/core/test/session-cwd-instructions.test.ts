@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/session-cwd-instructions.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import os from "os"
 import { posix } from "node:path"

@@ -1,7 +1,14 @@
+/**
+ * @file packages/core/test/lib/environment-conformance.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Effect } from "effect"
 import { Failed, NotFound, WrongKind, type Files } from "@opencode/core/environment/index"
 
+/** EnvironmentHarness — documented for Open MAGO Kit API/type reference. */
 export interface EnvironmentHarness {
   readonly files: Files
   readonly root: string
@@ -9,6 +16,7 @@ export interface EnvironmentHarness {
   readonly dispose?: Effect.Effect<void>
 }
 
+/** environmentConformance — documented for Open MAGO Kit API/type reference. */
 export const environmentConformance = <E>(
   name: string,
   makeHarness: () => Effect.Effect<EnvironmentHarness, E>,

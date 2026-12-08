@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/openai-decisions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import {
   DecisionResponse,
@@ -16,7 +22,9 @@ import { ProviderShared } from "./shared.js"
 
 const ID = "openai-decisions"
 const NAME = "OpenAI Decisions"
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.openai.com/v1"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/decisions"
 
 const Options = Schema.Struct({
@@ -118,6 +126,7 @@ const isObject = (value: unknown) => typeof value === "object" && value !== null
 
 const decodeDocument = MediaProtocol.identity({ id: ID, name: NAME, provider: "openai" }).decodeJson(Response)
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = DecisionRoute.protocol({
   id: ID,
   name: NAME,
@@ -161,6 +170,7 @@ export const protocol = DecisionRoute.protocol({
   },
 })
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export const route = DecisionRoute.make({
   id: ID,
   provider: "openai",
@@ -168,6 +178,7 @@ export const route = DecisionRoute.make({
   endpoint: Endpoint.path(PATH, { baseURL: DEFAULT_BASE_URL }),
 })
 
+/** OpenAIDecisions — documented for Open MAGO Kit API/type reference. */
 export const OpenAIDecisions = {
   protocol,
   route,

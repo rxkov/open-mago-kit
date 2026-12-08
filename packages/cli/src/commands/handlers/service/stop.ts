@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/service/stop.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { Service } from "@opencode/client/effect/service"
 import { Commands } from "../../commands"

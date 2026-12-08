@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/instruction-state.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as InstructionState from "./instruction-state.js"
 
 import { and, eq, gte, inArray, sql } from "drizzle-orm"
@@ -11,6 +17,7 @@ import { InstructionBlobTable, InstructionStateTable } from "./sql.js"
 
 type DatabaseService = Database.Interface["db"]
 
+/** Observation — documented for Open MAGO Kit API/type reference. */
 export interface Observation extends Instructions.Admission {
   readonly sessionID: SessionSchema.ID
   readonly initial: boolean
@@ -18,6 +25,7 @@ export interface Observation extends Instructions.Admission {
   readonly current: Instructions.Values
 }
 
+/** observe — documented for Open MAGO Kit API/type reference. */
 export const observe = Effect.fn("InstructionState.observe")(function* (
   db: DatabaseService,
   instructions: Instructions.List,
@@ -35,6 +43,7 @@ export const observe = Effect.fn("InstructionState.observe")(function* (
   }
 })
 
+/** commit — documented for Open MAGO Kit API/type reference. */
 export const commit = Effect.fn("InstructionState.commit")(function* (
   db: DatabaseService,
   bus: Bus.Interface,
@@ -77,6 +86,7 @@ const renderUpdateText = Effect.fnUntraced(function* (
   return Instructions.renderUpdate(instructions, previous, dereferenceDelta(observation.delta, admitted))
 })
 
+/** prepare — documented for Open MAGO Kit API/type reference. */
 export const prepare = Effect.fn("InstructionState.prepare")(function* (
   db: DatabaseService,
   bus: Bus.Interface,
@@ -86,6 +96,7 @@ export const prepare = Effect.fn("InstructionState.prepare")(function* (
   yield* commit(db, bus, instructions, yield* observe(db, instructions, sessionID))
 })
 
+/** apply — documented for Open MAGO Kit API/type reference. */
 export const apply = Effect.fn("InstructionState.apply")(function* (
   db: DatabaseService,
   sessionID: SessionSchema.ID,
@@ -103,6 +114,7 @@ export const apply = Effect.fn("InstructionState.apply")(function* (
     .pipe(Effect.orDie)
 })
 
+/** initialize — documented for Open MAGO Kit API/type reference. */
 export const initialize = Effect.fn("InstructionState.initialize")(function* (
   db: DatabaseService,
   sessionID: SessionSchema.ID,
@@ -123,6 +135,7 @@ export const initialize = Effect.fn("InstructionState.initialize")(function* (
     .pipe(Effect.orDie)
 })
 
+/** advanceEpoch — documented for Open MAGO Kit API/type reference. */
 export const advanceEpoch = Effect.fn("InstructionState.advanceEpoch")(function* (
   db: DatabaseService,
   sessionID: SessionSchema.ID,
@@ -184,6 +197,7 @@ export const epochStart = Effect.fn("InstructionState.epochStart")(function* (
   return (yield* find(db, sessionID))?.epoch_start
 })
 
+/** preview — documented for Open MAGO Kit API/type reference. */
 export const preview = Effect.fn("InstructionState.preview")(function* (
   db: DatabaseService,
   sessionID: SessionSchema.ID,

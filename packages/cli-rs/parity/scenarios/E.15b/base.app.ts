@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.15b/base.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The base branch dialog (F15, DLG46 and DLG47) on the full-screen route: `d` opens the diff source dialog, whose
 // "Base" row names the reported base; it opens the branch picker over the repository's branches, with the reported
 // base marked. Choosing a branch loads the diff against it, and the source dialog then names the chosen base.

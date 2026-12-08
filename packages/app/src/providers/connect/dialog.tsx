@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/connect/dialog.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { Badge } from "@opencode/ui/badge"
 import { useDialog } from "@opencode/ui/context/dialog"
@@ -43,6 +49,7 @@ import { showToast } from "@/shell/notifications/toast"
 import "@/shell/search-list.css"
 import "./models.css"
 
+/** useProviderConnectController — documented for Open MAGO Kit API/type reference. */
 export function useProviderConnectController() {
   const [store, setStore] = createStore<{ selected?: string }>({})
   const reset = () => setStore("selected", undefined)
@@ -59,6 +66,7 @@ type ProviderDialogController = ReturnType<typeof createProviderDialogController
 // What a step without a sign-in reads, so the sign-in views never branch on a missing one.
 const NO_CONNECT = selectProviderConnectView({ status: "disposed" })
 
+/** DialogConnectProvider — documented for Open MAGO Kit API/type reference. */
 export const DialogConnectProvider: Component<{
   directory?: string
   /** Connects at the server's default Location instead of the current route's directory. */

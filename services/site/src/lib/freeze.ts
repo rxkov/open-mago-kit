@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/lib/freeze.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Freeze (development only, from the device preview): holds Vite's hot updates and full reloads
  * while several people save files, so the page and the preview's frames stay still for recording
  * and review.
@@ -22,6 +28,7 @@ declare global {
   }
 }
 
+/** freezeScript — documented for Open MAGO Kit API/type reference. */
 export const freezeScript = `(()=>{
 const key=${JSON.stringify(freezeKey)},event=${JSON.stringify(freezeEvent)},Native=window.WebSocket;
 const state=window.__siteFreeze={pending:0};
@@ -42,14 +49,17 @@ return add(type,listener,options)};
 return socket}});
 })()`
 
+/** isFrozen — documented for Open MAGO Kit API/type reference. */
 export function isFrozen() {
   return sessionStorage.getItem(freezeKey) === "1"
 }
 
+/** pendingUpdates — documented for Open MAGO Kit API/type reference. */
 export function pendingUpdates() {
   return window.__siteFreeze?.pending ?? 0
 }
 
+/** setFrozen — documented for Open MAGO Kit API/type reference. */
 export function setFrozen(on: boolean) {
   if (on) return sessionStorage.setItem(freezeKey, "1")
   sessionStorage.removeItem(freezeKey)

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/font-film/film.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./film.css"
 import { createMemo, For, Index, Show, type JSX } from "solid-js"
 import { GlyphShape, layout, type GlyphMode } from "~/component/font/glyph"
@@ -22,6 +28,7 @@ import {
 import { explodeFactor } from "./motion"
 import { cue, fps, shots, shotAt, type CueID } from "./timeline"
 
+/** FilmFormat — documented for Open MAGO Kit API/type reference. */
 export type FilmFormat = "wide" | "tall"
 /** How the compromise shot marks a letter the font does not draw. */
 export type BoxStyle = "registration" | "brackets" | "modules"

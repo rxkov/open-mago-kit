@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/sidebar/context.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/plugin/tui"
 import { createMemo, Show } from "solid-js"
 import { contextUsage } from "../../util/session"
@@ -7,6 +13,7 @@ const money = new Intl.NumberFormat("en-US", {
   currency: "USD",
 })
 
+/** SidebarContext — documented for Open MAGO Kit API/type reference. */
 export function SidebarContext(props: { context: Plugin.Context; sessionID: string }) {
   const theme = props.context.theme
   const msg = createMemo(() => props.context.data.session.message.list(props.sessionID))

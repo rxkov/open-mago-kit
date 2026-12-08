@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/timeline-detail.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show, createMemo, createUniqueId } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Collapsible } from "@opencode/ui/collapsible"
@@ -18,6 +24,7 @@ import "./timeline-detail.css"
 
 const presets = timelinePresets.toReversed()
 
+/** TimelineDetailControl — documented for Open MAGO Kit API/type reference. */
 export function TimelineDetailControl(props: { value: TimelineDetail; onChange: (value: TimelineDetail) => void }) {
   const language = useLanguage()
   const id = createUniqueId()

@@ -1,11 +1,19 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/storybook/footer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Plugin } from "@opencode/plugin/tui"
 import { For, Show } from "solid-js"
 
+/** StoryFooterControl — documented for Open MAGO Kit API/type reference. */
 export type StoryFooterControl = {
   shortcut: string
   label: string
 }
 
+/** StoryFooter — documented for Open MAGO Kit API/type reference. */
 export function StoryFooter(props: {
   context: Plugin.Context
   title: string

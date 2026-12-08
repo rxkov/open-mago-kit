@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/i18n/language.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { batch, createEffect, createMemo, createSignal, on, onCleanup, untrack, type JSX } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Option, Schema, SchemaGetter } from "effect"
@@ -35,8 +41,10 @@ import {
   type LanguageEvent,
 } from "@/runtime/i18n/machine"
 
+/** Locale — documented for Open MAGO Kit API/type reference. */
 export type Locale = DesktopNativeLocale
 
+/** Direction — documented for Open MAGO Kit API/type reference. */
 export type Direction = "ltr" | "rtl"
 
 const RTL_LOCALES: ReadonlySet<Locale> = new Set(["ar", "he", "ur", "pa", "fa", "dv"])
@@ -67,6 +75,7 @@ type TranslationKey<Key extends Extract<keyof Dictionary, string>> = Key extends
 
 type Source = { dict: Record<string, string> }
 
+/** richTemplateParts — documented for Open MAGO Kit API/type reference. */
 export function richTemplateParts<Value>(template: string, params: Record<string, Value>) {
   return template
     .split(/({{\s*[^}]+?\s*}})/g)
@@ -80,6 +89,7 @@ export function richTemplateParts<Value>(template: string, params: Record<string
     })
 }
 
+/** localizedListParts — documented for Open MAGO Kit API/type reference. */
 export function localizedListParts<Value>(locale: string, items: readonly Value[]) {
   return new Intl.ListFormat(locale, { style: "long", type: "conjunction" })
     .formatToParts(items.map((_, index) => String(index)))
@@ -193,6 +203,7 @@ function loadDict(locale: Locale) {
   })
 }
 
+/** loadLocaleDict — documented for Open MAGO Kit API/type reference. */
 export function loadLocaleDict(locale: Locale) {
   return loadDict(locale).then(() => undefined)
 }
@@ -204,10 +215,12 @@ function detectLocale(): Locale {
   return detectDesktopNativeLocale(navigator.languages?.length ? navigator.languages : [navigator.language])
 }
 
+/** normalizeLocale — documented for Open MAGO Kit API/type reference. */
 export function normalizeLocale(value: string): Locale {
   return Option.getOrElse(Schema.decodeUnknownOption(LocaleSchema)(value), () => "en")
 }
 
+/** languageSchema — documented for Open MAGO Kit API/type reference. */
 export const languageSchema = Persistence.struct({
   locale: StoredLocaleSchema.fields.locale,
 })
@@ -240,10 +253,12 @@ const initialLocale =
         () => "en" as const,
       )
 
+/** loadInitialLocale — documented for Open MAGO Kit API/type reference. */
 export function loadInitialLocale() {
   return initialLocale
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useLanguage, provider: LanguageProvider } = createSimpleContext({
   name: "Language",
   gate: false,
@@ -448,6 +463,7 @@ export const { use: useLanguage, provider: LanguageProvider } = createSimpleCont
   },
 })
 
+/** UiI18nBridge — documented for Open MAGO Kit API/type reference. */
 export function UiI18nBridge(props: { children?: JSX.Element }) {
   const language = useLanguage()
 

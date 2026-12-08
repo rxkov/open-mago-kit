@@ -1,6 +1,13 @@
+/**
+ * @file services/data/og.config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineConfig } from "cf/config"
 import { stage, stageAccount } from "./stage"
 
+/** ogWorkerName — documented for Open MAGO Kit API/type reference. */
 export const ogWorkerName = (mode: string | undefined) => `opencode-data-og-${stage(mode)}`
 
 // The private Worker that renders the data pages' Open Graph images (packages/data/app/src/og/worker.ts). It has no

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/machine/iroh-binding.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Endpoint, EndpointAddr, EndpointId } from "@number0/iroh"
 import { createRequire } from "node:module"
 
@@ -6,6 +12,7 @@ import { createRequire } from "node:module"
 // (`irohBindingPlugin` in packages/cli/script/build.ts). Elsewhere it is a `require` of a name held in a variable, as
 // the file watcher's binding is, so other bundlers, such as the SDK's workerd build, leave the native module out.
 
+/** Binding — documented for Open MAGO Kit API/type reference. */
 export interface Binding {
   readonly Endpoint: typeof Endpoint
   readonly EndpointAddr: typeof EndpointAddr

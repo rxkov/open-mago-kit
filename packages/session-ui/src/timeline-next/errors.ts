@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/errors.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant } from "@opencode/client/promise"
 import { Effect, Option, Schema } from "effect"
 import type { TurnErrorInfo } from "../timeline/turn-phase-machine"
@@ -67,6 +73,7 @@ function budgetLimit(message: Pick<SessionMessageAssistant, "error">) {
   return { kind, resetAt: at }
 }
 
+/** unwrapErrorMessage — documented for Open MAGO Kit API/type reference. */
 export function unwrapErrorMessage(message: string) {
   const text = message.replace(/^Error:\s*/, "").trim()
   const parse = (value: string) => Option.getOrUndefined(decodeJson(value))

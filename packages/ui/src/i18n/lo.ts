@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/i18n/lo.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const dict = {
   "ui.sessionReview.title": "ການປ່ຽນແປງເຊດຊັນ",
   "ui.sessionReview.title.git": "ການປ່ຽນແປງ Git",

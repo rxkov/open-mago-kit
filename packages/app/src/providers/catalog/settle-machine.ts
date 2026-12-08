@@ -1,17 +1,28 @@
+/**
+ * @file packages/app/src/providers/catalog/settle-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The server loads a Console workspace's providers after a credential change, so the first catalog
 // refresh can still show only the free catalog. This machine polls briefly for the workspace.
+/** CONSOLE_SETTLE_POLL_MS — documented for Open MAGO Kit API/type reference. */
 export const CONSOLE_SETTLE_POLL_MS = 250
 
+/** CONSOLE_SETTLE_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const CONSOLE_SETTLE_TIMEOUT_MS = 10_000
 
+/** ConsoleSettleOutcome — documented for Open MAGO Kit API/type reference. */
 export type ConsoleSettleOutcome = "loaded" | "timed-out" | "cancelled"
 
+/** ConsoleSettleState — documented for Open MAGO Kit API/type reference. */
 export type ConsoleSettleState =
   | { readonly status: "idle"; readonly attempt: number }
   /** `syncing` is true while a catalog read is in flight; the next poll waits for it. */
   | { readonly status: "waiting"; readonly attempt: number; readonly syncing: boolean }
   | { readonly status: "disposed"; readonly attempt: number }
 
+/** ConsoleSettleEvent — documented for Open MAGO Kit API/type reference. */
 export type ConsoleSettleEvent =
   | { readonly type: "started"; readonly loaded: boolean }
   | { readonly type: "catalog.loaded" }
@@ -21,6 +32,7 @@ export type ConsoleSettleEvent =
   | { readonly type: "cancelled" }
   | { readonly type: "disposed" }
 
+/** ConsoleSettleEffect — documented for Open MAGO Kit API/type reference. */
 export type ConsoleSettleEffect =
   | { readonly type: "poll.schedule"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "deadline.start"; readonly attempt: number; readonly timeoutMs: number }
@@ -28,15 +40,18 @@ export type ConsoleSettleEffect =
   | { readonly type: "sync"; readonly attempt: number }
   | { readonly type: "settled"; readonly attempt: number; readonly outcome: ConsoleSettleOutcome }
 
+/** ConsoleSettleTransition — documented for Open MAGO Kit API/type reference. */
 export type ConsoleSettleTransition = {
   readonly state: ConsoleSettleState
   readonly effects: readonly ConsoleSettleEffect[]
 }
 
+/** createConsoleSettleState — documented for Open MAGO Kit API/type reference. */
 export function createConsoleSettleState(): ConsoleSettleState {
   return { status: "idle", attempt: 0 }
 }
 
+/** transitionConsoleSettle — documented for Open MAGO Kit API/type reference. */
 export function transitionConsoleSettle(state: ConsoleSettleState, event: ConsoleSettleEvent): ConsoleSettleTransition {
   if (state.status === "disposed") {
     // A caller that asks after its owner is gone still gets an answer, so nothing awaits forever.

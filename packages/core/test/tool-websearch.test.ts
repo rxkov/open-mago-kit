@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/tool-websearch.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Context, Effect, Layer } from "effect"
 import type { HttpClientError } from "effect/http"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/service/desktop-cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as DesktopCli from "./desktop-cli"
 
 import { execFile, spawn } from "node:child_process"
@@ -17,19 +23,23 @@ const execFileAsync = promisify(execFile)
 // The first `--version` after an update can take several seconds while antivirus scans the executable.
 const RUN_TIMEOUT_MS = 30_000
 
+/** Resolved — documented for Open MAGO Kit API/type reference. */
 export interface Resolved {
   readonly version: string
   readonly command: readonly string[]
   readonly binary?: string
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly resolve: Effect.Effect<Resolved>
   readonly install: Effect.Effect<string, Error>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("opencode/desktop/DesktopCli") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {

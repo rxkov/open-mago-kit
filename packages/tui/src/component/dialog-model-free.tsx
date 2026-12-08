@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-model-free.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import * as fuzzysort from "fuzzysort"
 import { createMemo, createSignal } from "solid-js"
 import { useData } from "../context/data"

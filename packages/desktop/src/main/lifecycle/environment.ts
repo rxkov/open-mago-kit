@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/lifecycle/environment.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { access, unlink } from "node:fs/promises"
 import http from "node:http"
 import { getCACertificates, setDefaultCACertificates } from "node:tls"
@@ -14,6 +20,7 @@ import { nativeT } from "../native/translations"
 
 // electron-context-menu attaches to every existing and future window, so it can load once the first
 // window is up instead of holding up startup with its dependency tree.
+/** installContextMenu — documented for Open MAGO Kit API/type reference. */
 export const installContextMenu = Effect.gen(function* () {
   const { default: contextMenu } = yield* Effect.promise(() => import("electron-context-menu"))
   contextMenu({
@@ -39,11 +46,13 @@ export const installContextMenu = Effect.gen(function* () {
   })
 })
 
+/** prepareApplicationEnvironment — documented for Open MAGO Kit API/type reference. */
 export const prepareApplicationEnvironment = Effect.gen(function* () {
   yield* loadSystemCertificates
   yield* loadProxyEnvironment
 })
 
+/** preferApplicationEnvironment — documented for Open MAGO Kit API/type reference. */
 export const preferApplicationEnvironment = Effect.gen(function* () {
   const shell = process.platform === "win32" ? null : getUserShell()
   const shellEnv = shell ? yield* loadShellEnv(shell) : null
@@ -58,6 +67,7 @@ export const preferApplicationEnvironment = Effect.gen(function* () {
   })
 })
 
+/** prepareDesktop — documented for Open MAGO Kit API/type reference. */
 export const prepareDesktop = Effect.gen(function* () {
   const path = yield* Path.Path
   const paths = yield* DesktopPaths.resolve
@@ -116,6 +126,7 @@ const removeCollidingDevShortcut = Effect.gen(function* () {
   )
 })
 
+/** loadProxyEnvironment — documented for Open MAGO Kit API/type reference. */
 export const loadProxyEnvironment = Effect.gen(function* () {
   yield* Effect.try(() => {
     ensureLoopbackNoProxy()

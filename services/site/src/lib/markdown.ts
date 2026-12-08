@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/markdown.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { config } from "~/config"
 import type { Translate } from "~/i18n"
 import type { ChangelogRelease } from "~/lib/changelog"
@@ -5,6 +11,7 @@ import type { ChangelogView } from "~/lib/changelog-notes"
 
 /** A run of page copy: plain text, inline code or a link. Pages render it as HTML, the Markdown versions as Markdown. */
 export type Inline = string | { code: string } | { text: string; href: string; external?: boolean }
+/** RichText — documented for Open MAGO Kit API/type reference. */
 export type RichText = Inline[]
 
 /** What a page's Markdown version reads: the page copy's translations, its localized links and, on pages that list releases, the changelog view the page shows. */
@@ -22,10 +29,12 @@ export function absoluteUrl(href: string) {
   return `${config.baseUrl}${href}`
 }
 
+/** link — documented for Open MAGO Kit API/type reference. */
 export function link(text: string, href: string) {
   return `[${text}](${absoluteUrl(href)})`
 }
 
+/** richToMarkdown — documented for Open MAGO Kit API/type reference. */
 export function richToMarkdown(rich: RichText) {
   return rich
     .map((item) => {
@@ -46,6 +55,7 @@ export function blocks(...items: (string | false | undefined)[]) {
   return `${items.filter((item) => item).join("\n\n")}\n`
 }
 
+/** codeFence — documented for Open MAGO Kit API/type reference. */
 export function codeFence(lang: string, code: string) {
   return `\`\`\`${lang}\n${code}\n\`\`\``
 }
@@ -78,6 +88,7 @@ export function markdownPath(path: string) {
   return path === "/" ? "/index.md" : `${path}.md`
 }
 
+/** markdownHeaders — documented for Open MAGO Kit API/type reference. */
 export const markdownHeaders = {
   "Content-Type": "text/markdown; charset=utf-8",
   "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",

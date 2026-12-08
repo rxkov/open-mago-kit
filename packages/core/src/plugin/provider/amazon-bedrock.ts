@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/amazon-bedrock.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import path from "node:path"
 import { define } from "@opencode/plugin/effect/plugin"
@@ -20,6 +26,7 @@ const CHAIN_ENV = [
 const isBedrock = (item: { readonly package: string }) =>
   item.package.startsWith("@opencode/ai/providers/amazon-bedrock")
 
+/** AmazonBedrockPlugin — documented for Open MAGO Kit API/type reference. */
 export const AmazonBedrockPlugin = define({
   id: "opencode.provider.amazon.bedrock",
   effect: Effect.fn(function* (ctx) {

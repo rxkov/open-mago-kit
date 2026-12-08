@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/service/cli-version.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function parseCliVersion(output: string) {
   const marker = output.lastIndexOf(" v")
   const version = marker === -1 ? output : output.slice(marker + 2)
@@ -7,6 +13,7 @@ export function parseCliVersion(output: string) {
   return version
 }
 
+/** serviceVersion — documented for Open MAGO Kit API/type reference. */
 export function serviceVersion(input: {
   readonly channel: "local" | "dev" | "beta" | "prod"
   readonly isolated?: boolean
@@ -21,6 +28,7 @@ export function serviceVersion(input: {
 }
 
 // Retrying on timeout can also replace a server stuck in a migration longer than 120 s, which is accepted.
+/** shouldRetryEnsure — documented for Open MAGO Kit API/type reference. */
 export function shouldRetryEnsure(version: string | undefined, message: string) {
   if (version !== undefined) return false
 
@@ -30,10 +38,12 @@ export function shouldRetryEnsure(version: string | undefined, message: string) 
   )
 }
 
+/** stageName — documented for Open MAGO Kit API/type reference. */
 export function stageName(version: string, arch = process.arch) {
   return `${version}-${arch}`.replace(/[^a-zA-Z0-9._-]/g, "-")
 }
 
+/** keptStages — documented for Open MAGO Kit API/type reference. */
 export function keptStages(bundledVersion: string, runningVersion?: string, arch = process.arch) {
   const stages = [stageName(bundledVersion, arch)]
 

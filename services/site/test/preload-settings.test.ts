@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/preload-settings.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { runInNewContext } from "node:vm"
 import { announcementCopy, announcements } from "~/component/site/announcement"

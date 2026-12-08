@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/data/app/src/routes/index.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* OpenMono, Anomaly's font (SIL OFL 1.1, ../asset/fonts/OpenMono-OFL.txt), copied from services/site/src/asset/fonts,
    with its faces as in services/site style/fonts.css. "latin" covers Latin, punctuation, arrows and box drawing;
    "cyrillic" and "rest" load only when a page uses one of their characters. Regular serves weights up to 599 and bold

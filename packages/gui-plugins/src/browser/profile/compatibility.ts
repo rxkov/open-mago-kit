@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/compatibility.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import type { ExtensionFiles, Manifest } from "./extensions"
 import type { ExtensionAccess, ExtensionCompatibility, ExtensionFeature } from "./ipc"
@@ -141,6 +147,7 @@ export function reviewHosts(manifest: Manifest) {
   return sites.sort((a, b) => breadth(a) - breadth(b) || a.localeCompare(b))
 }
 
+/** extensionAccess — documented for Open MAGO Kit API/type reference. */
 export function extensionAccess(manifest: Manifest): ExtensionAccess[] {
   const permissions = (manifest.permissions ?? []).filter(Schema.is(Schema.String))
   const sites = reviewHosts(manifest)

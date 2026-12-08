@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/component/dialog-model.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { DialogModel } from "../../src/component/dialog-model"
 import { model, renderLocal } from "../fixture/local"

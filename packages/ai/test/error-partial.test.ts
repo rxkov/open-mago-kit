@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/error-partial.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Effect, Layer, Schema, Stream } from "effect"
 import { ai, LanguageModel, LLMEvent, ProviderInternalError, tool } from "../src/effect.js"

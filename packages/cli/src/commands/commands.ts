@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/commands.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Argument, Flag, GlobalFlag } from "effect/cli"
 import { Schema } from "effect"
 import { CliFlag } from "../framework/flag"
@@ -5,6 +11,7 @@ import { Spec } from "../framework/spec"
 import { parseServerURL } from "../services/service-urls"
 import { Updater } from "../services/updater"
 
+/** PrintLogs — documented for Open MAGO Kit API/type reference. */
 export const PrintLogs = GlobalFlag.Setting("print-logs")({
   flag: Flag.Boolean("print-logs").pipe(
     Flag.withDescription("Print logs to stderr (server logs require --standalone)"),
@@ -12,6 +19,7 @@ export const PrintLogs = GlobalFlag.Setting("print-logs")({
   ),
 })
 
+/** Standalone — documented for Open MAGO Kit API/type reference. */
 export const Standalone = GlobalFlag.Setting("standalone")({
   flag: Flag.Boolean("standalone").pipe(
     Flag.withDescription("Run with a private server instead of the background service"),
@@ -19,6 +27,7 @@ export const Standalone = GlobalFlag.Setting("standalone")({
   ),
 })
 
+/** Server — documented for Open MAGO Kit API/type reference. */
 export const Server = GlobalFlag.Setting("server")({
   flag: Flag.String("server").pipe(
     Flag.withDescription("Connect to a server URL instead of the background service"),
@@ -658,4 +667,5 @@ const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME
   ],
 })
 
+/** Commands — documented for Open MAGO Kit API/type reference. */
 export const Commands = Root

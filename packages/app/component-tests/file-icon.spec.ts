@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/file-icon.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story("shows the fallback glyph when an icon chunk fails to load", async ({ mount, page }) => {

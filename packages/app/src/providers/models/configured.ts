@@ -1,8 +1,15 @@
+/**
+ * @file packages/app/src/providers/models/configured.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, on } from "solid-js"
 import { useData } from "@/runtime/server/current"
 import { useWorkspaceLocation } from "@/workspaces/location"
 import { useServerSDK } from "@/runtime/server/client"
 
+/** useConfiguredModel — documented for Open MAGO Kit API/type reference. */
 export function useConfiguredModel() {
   const data = useData()
   const location = useWorkspaceLocation()

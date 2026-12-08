@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/requests/session-question-dock-classic.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show, createEffect, createMemo, onCleanup, onMount, type Component } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Button } from "@opencode/ui/button"
@@ -122,6 +128,7 @@ function Option(props: {
   )
 }
 
+/** SessionQuestionDockClassic — documented for Open MAGO Kit API/type reference. */
 export const SessionQuestionDockClassic: Component<{ request: FormInfo; onSubmit: () => void }> = (props) => {
   const language = useLanguage()
   const command = useCommand()

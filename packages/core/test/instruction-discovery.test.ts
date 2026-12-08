@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/instruction-discovery.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Deferred, Effect, Fiber, Layer, PlatformError, PubSub, Stream } from "effect"
 import { HttpClient, HttpClientResponse } from "effect/http"

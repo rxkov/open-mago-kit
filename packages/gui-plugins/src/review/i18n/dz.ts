@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/dz.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "བསྐྱར་ཞིབ",
   "tab.count.one": "{{count}} ཡིག་སྣོད་བསྒྱུར་བཅོས་འབད་ཡོདཔ།",

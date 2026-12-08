@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/state/layout.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createStore, produce, reconcile } from "solid-js/store"
 import { Predicate, Schema, SchemaGetter } from "effect"
 import { batch, createEffect, createMemo, createSignal, onCleanup, onMount, untrack, type Accessor } from "solid-js"
@@ -53,10 +59,13 @@ const DEFAULT_SESSION_WIDTH = 600
 
 const DEFAULT_DOCK_HEIGHT = 280
 
+/** LocalProject — documented for Open MAGO Kit API/type reference. */
 export type LocalProject = Partial<Project> & { worktree: string }
 
+/** HomeProjectSelection — documented for Open MAGO Kit API/type reference. */
 export type HomeProjectSelection = typeof layoutSchema.Type.home.selection
 
+/** TabRegions — documented for Open MAGO Kit API/type reference. */
 export type TabRegions = {
   sideOpened: Accessor<boolean>
   setSideOpened(opened: boolean): void
@@ -70,6 +79,7 @@ export type TabRegions = {
   setSplitRatio(ratio: number): void
 }
 
+/** LayoutRoute — documented for Open MAGO Kit API/type reference. */
 export type LayoutRoute =
   | { type: "home" }
   | { type: "automations" }
@@ -79,6 +89,7 @@ export type LayoutRoute =
   | { type: "draft"; draftID: string }
   | { type: "session"; sessionId: string; server: ServerConnection.Key }
 
+/** currentRoute — documented for Open MAGO Kit API/type reference. */
 export const currentRoute = (pathname: string, search: string): LayoutRoute => {
   const parts = pathname.split("/").filter(Boolean)
 
@@ -111,6 +122,7 @@ export const currentRoute = (pathname: string, search: string): LayoutRoute => {
   throw new Error("Unrecognised route!")
 }
 
+/** useCurrentRoute — documented for Open MAGO Kit API/type reference. */
 export const useCurrentRoute = () => {
   const location = useLocation()
 
@@ -153,6 +165,7 @@ const sessionViewSchema = Persistence.struct({
   reviewFile: Schema.optional(Schema.String),
 })
 
+/** layoutSchema — documented for Open MAGO Kit API/type reference. */
 export const layoutSchema = Persistence.struct({
   sidebar: Persistence.struct({
     opened: Schema.Boolean,
@@ -188,6 +201,7 @@ export const layoutSchema = Persistence.struct({
   }),
 })
 
+/** layoutPersistence — documented for Open MAGO Kit API/type reference. */
 export const layoutPersistence = Persistence.migrate(
   layoutSchema,
   Persistence.legacy({
@@ -239,6 +253,7 @@ export const layoutPersistence = Persistence.migrate(
   ),
 )
 
+/** initialLayout — documented for Open MAGO Kit API/type reference. */
 export function initialLayout(server?: ServerConnection.Key): typeof layoutSchema.Type {
   return {
     sidebar: { opened: false, width: DEFAULT_SIDEBAR_WIDTH, workspaces: {}, workspacesDefault: false },
@@ -253,6 +268,7 @@ export function initialLayout(server?: ServerConnection.Key): typeof layoutSchem
   }
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useLayout, provider: LayoutProvider } = createSimpleContext({
   name: "Layout",
   gate: false,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/mago-run-card.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { MagoRunCard } from "./mago-run-card"
 
 const docs = `### Overview
@@ -32,8 +38,10 @@ export default {
   },
 }
 
+/** Completed — documented for Open MAGO Kit API/type reference. */
 export const Completed = {}
 
+/** Running — documented for Open MAGO Kit API/type reference. */
 export const Running = {
   args: {
     state: "running",
@@ -42,6 +50,7 @@ export const Running = {
   },
 }
 
+/** Denied — documented for Open MAGO Kit API/type reference. */
 export const Denied = {
   args: {
     tool: "nmap_top_ports",
@@ -53,6 +62,7 @@ export const Denied = {
   },
 }
 
+/** Failed — documented for Open MAGO Kit API/type reference. */
 export const Failed = {
   args: {
     tool: "subdomain_enum",
@@ -64,6 +74,7 @@ export const Failed = {
   },
 }
 
+/** NoFindings — documented for Open MAGO Kit API/type reference. */
 export const NoFindings = {
   args: {
     tool: "dns_records",

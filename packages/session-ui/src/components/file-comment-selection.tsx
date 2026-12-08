@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/file-comment-selection.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SelectedLineRange } from "@pierre/diffs"
 import { createMemo, createSignal, onCleanup, Show, untrack } from "solid-js"
 import { Portal } from "solid-js/web"

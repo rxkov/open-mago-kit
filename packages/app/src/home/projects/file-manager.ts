@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/src/home/projects/file-manager.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type FileManagerOS = "macos" | "windows" | "linux" | "unknown"
 
+/** fileManagerApp — documented for Open MAGO Kit API/type reference. */
 export function fileManagerApp(os: FileManagerOS): {
   label: "session.header.open.finder" | "session.header.open.fileExplorer" | "session.header.open.fileManager"
   actionLabel:

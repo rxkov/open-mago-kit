@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/files/picker-start.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "node:path"
 
 /**

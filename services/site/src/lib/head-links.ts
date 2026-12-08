@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/head-links.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { createMiddleware } from "@solidjs/start/middleware"
 import { getRequestEvent } from "solid-js/web"
 
@@ -7,6 +13,7 @@ import { getRequestEvent } from "solid-js/web"
 
 type Middleware = ReturnType<typeof createMiddleware>[number]
 
+/** headLinks — documented for Open MAGO Kit API/type reference. */
 export const headLinks: Middleware = async (_event, next) => {
   const value = await next()
   if (import.meta.env.DEV || typeof value !== "string") return value

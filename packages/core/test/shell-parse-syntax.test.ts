@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/shell-parse-syntax.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Effect } from "effect"
 import { ShellParse } from "../src/shell/parse.js"

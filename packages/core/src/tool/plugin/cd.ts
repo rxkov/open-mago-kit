@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/cd.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as CdTool from "./cd.js"
 
 import { ToolFailure } from "@opencode/ai/effect"
@@ -10,6 +16,7 @@ import { Flag } from "../../flag.js"
 import { Session } from "../../session.js"
 import { SessionCwd } from "../../session/cwd.js"
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = Schema.Struct({
   path: Schema.NullOr(Schema.String).annotate({
     description:
@@ -22,6 +29,7 @@ const Output = Schema.Struct({
   environment: Schema.NullOr(Environment.ID),
 })
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.cd",
   effect: Effect.fn("CdTool.Plugin")(function* (ctx: Context) {

@@ -1,14 +1,22 @@
+/**
+ * @file packages/tui/src/model-preference.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { readJson, writeJsonAtomic } from "./util/persistence"
 import { isRecord } from "./util/record"
 import { safeWatch } from "./util/watch"
 import { Flock } from "@opencode/util/flock"
 import path from "node:path"
 
+/** ModelPreferenceModel — documented for Open MAGO Kit API/type reference. */
 export type ModelPreferenceModel = {
   providerID: string
   modelID: string
 }
 
+/** ModelPreference — documented for Open MAGO Kit API/type reference. */
 export type ModelPreference = {
   recent: ModelPreferenceModel[]
   favorite: ModelPreferenceModel[]
@@ -17,6 +25,7 @@ export type ModelPreference = {
   speed: Record<string, string | undefined>
 }
 
+/** ModelPreferenceDocument — documented for Open MAGO Kit API/type reference. */
 export type ModelPreferenceDocument = Record<string, unknown> & ModelPreference
 
 function models(value: unknown) {
@@ -40,14 +49,17 @@ function variants(value: unknown) {
   )
 }
 
+/** normalizeModelVariant — documented for Open MAGO Kit API/type reference. */
 export function normalizeModelVariant(value: string | undefined) {
   return value === "default" ? undefined : value
 }
 
+/** modelPreferenceKey — documented for Open MAGO Kit API/type reference. */
 export function modelPreferenceKey(model: ModelPreferenceModel) {
   return `${model.providerID}/${model.modelID}`
 }
 
+/** recentModels — documented for Open MAGO Kit API/type reference. */
 export function recentModels(model: ModelPreferenceModel, recent: ModelPreferenceModel[]) {
   const seen = new Set<string>()
   return [model, ...recent]
@@ -61,6 +73,7 @@ export function recentModels(model: ModelPreferenceModel, recent: ModelPreferenc
     .map((item) => ({ providerID: item.providerID, modelID: item.modelID }))
 }
 
+/** favoriteModels — documented for Open MAGO Kit API/type reference. */
 export function favoriteModels(
   model: ModelPreferenceModel,
   favorite: ModelPreferenceModel[],
@@ -81,6 +94,7 @@ export function cycleModelSpeed(current: string | undefined, speeds: readonly { 
   return order[(order.indexOf(current) + 1) % order.length]
 }
 
+/** cycleModelVariant — documented for Open MAGO Kit API/type reference. */
 export function cycleModelVariant(current: string | undefined, variants: string[]) {
   const named = variants.filter((variant) => variant !== "default")
   if (named.length === 0) return undefined
@@ -91,6 +105,7 @@ export function cycleModelVariant(current: string | undefined, variants: string[
   return named[index + 1]
 }
 
+/** decodeModelPreference — documented for Open MAGO Kit API/type reference. */
 export function decodeModelPreference(value: unknown): ModelPreferenceDocument {
   const root = isRecord(value) ? value : {}
   return {
@@ -120,6 +135,7 @@ function patch(value: Partial<ModelPreference>) {
   }
 }
 
+/** createModelPreferenceRepository — documented for Open MAGO Kit API/type reference. */
 export function createModelPreferenceRepository(filePath: string) {
   let pending = Promise.resolve()
   let revision = 0

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/client-slash-command.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 type ClientSlashCommand = {
   id: string
   trigger: string
@@ -5,6 +11,7 @@ type ClientSlashCommand = {
   type: "builtin" | "custom"
 }
 
+/** parseSlashCommand — documented for Open MAGO Kit API/type reference. */
 export function parseSlashCommand(text: string) {
   if (!text.startsWith("/")) return
   const separator = text.search(/\s/)
@@ -13,6 +20,7 @@ export function parseSlashCommand(text: string) {
   return { name, input: separator === -1 ? "" : text.slice(separator).trim() }
 }
 
+/** parseClientSlashCommand — documented for Open MAGO Kit API/type reference. */
 export function parseClientSlashCommand(options: readonly ClientSlashCommand[], text: string) {
   const command = parseSlashCommand(text)
 

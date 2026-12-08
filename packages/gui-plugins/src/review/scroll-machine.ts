@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/scroll-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How many animation frames a focused file may take to render before the narrow review stops scrolling to it. */
 export const REVIEW_SCROLL_MAX_FRAMES = 60
 
@@ -17,6 +23,7 @@ export type ReviewScrollContext = {
   readonly commentFocused: boolean
 }
 
+/** ReviewScrollState — documented for Open MAGO Kit API/type reference. */
 export type ReviewScrollState =
   /**
    * The list returns to the stored scroll as its diffs render, until the user scrolls, a file is focused or a comment
@@ -48,6 +55,7 @@ export type ReviewScrollState =
   | { readonly status: "settled"; readonly context: ReviewScrollContext; readonly attempt: number }
   | { readonly status: "disposed"; readonly attempt: number }
 
+/** ReviewScrollEvent — documented for Open MAGO Kit API/type reference. */
 export type ReviewScrollEvent =
   | { readonly type: "context.synced"; readonly context: ReviewScrollContext }
   /** The list mounted, or its diffs or wrapping changed: restore the stored scroll again. */
@@ -61,12 +69,14 @@ export type ReviewScrollEvent =
   | { readonly type: "interacted" }
   | { readonly type: "disposed" }
 
+/** ReviewScrollEffect — documented for Open MAGO Kit API/type reference. */
 export type ReviewScrollEffect =
   /** Restores the stored scroll on the next frame. */
   | { readonly type: "frame.restore"; readonly attempt: number }
   | { readonly type: "frame.schedule"; readonly attempt: number; readonly path: string }
   | { readonly type: "frame.cancel" }
 
+/** ReviewScrollTransition — documented for Open MAGO Kit API/type reference. */
 export type ReviewScrollTransition = {
   readonly state: ReviewScrollState
   readonly effects: readonly ReviewScrollEffect[]
@@ -74,6 +84,7 @@ export type ReviewScrollTransition = {
 
 type Active = Exclude<ReviewScrollState, { status: "disposed" }>
 
+/** INITIAL_REVIEW_SCROLL_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_REVIEW_SCROLL_STATE: ReviewScrollState = {
   status: "restoring",
   context: { visitID: 0, narrow: false, scroller: false, ready: false, layoutReady: false, commentFocused: false },
@@ -84,12 +95,14 @@ export const INITIAL_REVIEW_SCROLL_STATE: ReviewScrollState = {
 /** Reused on every input event, so the hot path allocates nothing. */
 export const REVIEW_SCROLL_INTERACTED: ReviewScrollEvent = { type: "interacted" }
 
+/** REVIEW_SCROLL_RESTORE_REQUESTED — documented for Open MAGO Kit API/type reference. */
 export const REVIEW_SCROLL_RESTORE_REQUESTED: ReviewScrollEvent = { type: "restore.requested" }
 
 const NONE: readonly ReviewScrollEffect[] = []
 
 const CANCEL: readonly ReviewScrollEffect[] = [{ type: "frame.cancel" }]
 
+/** transitionReviewScroll — documented for Open MAGO Kit API/type reference. */
 export function transitionReviewScroll(state: ReviewScrollState, event: ReviewScrollEvent): ReviewScrollTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -143,6 +156,7 @@ export function canSaveReviewScroll(state: ReviewScrollState) {
   return state.status === "settled" && restorable(state.context)
 }
 
+/** sameReviewScrollContext — documented for Open MAGO Kit API/type reference. */
 export function sameReviewScrollContext(a: ReviewScrollContext, b: ReviewScrollContext) {
   return (
     a.visitID === b.visitID &&

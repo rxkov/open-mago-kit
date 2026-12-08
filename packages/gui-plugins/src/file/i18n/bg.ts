@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/bg.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "Всички файлове",
   "tab.notFound": "Файлът не е намерен: {{name}}",

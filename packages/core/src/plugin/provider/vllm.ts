@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/vllm.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { createLocalProviderPlugin } from "./local.js"
 
@@ -11,6 +17,7 @@ const RemoteModel = Schema.Struct({
 
 const Response = Schema.Struct({ data: Schema.Array(RemoteModel) })
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = createLocalProviderPlugin({
   id: "opencode.provider.vllm",
   providerID,
@@ -31,4 +38,5 @@ export const make = createLocalProviderPlugin({
   }),
 })
 
+/** VLLMPlugin — documented for Open MAGO Kit API/type reference. */
 export const VLLMPlugin = make()

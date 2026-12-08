@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/auto-tab-groups.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { ServerConnection } from "@/runtime/server/registry"
 import { tabKey, type Tab } from "@/shell/tabs/tabs"

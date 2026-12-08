@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/zai-chat.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { Protocol } from "../route/protocol.js"
 import type { LanguageModelCompatibility, LLMRequest, Capabilities } from "../schema/index.js"
@@ -5,6 +11,7 @@ import { OpenAIChat } from "./openai-chat.js"
 import { ProviderShared } from "./shared.js"
 import { OpenResponsesOptions } from "./utils/open-responses-options.js"
 
+/** ReasoningEffort — documented for Open MAGO Kit API/type reference. */
 export type ReasoningEffort = OpenResponsesOptions.ReasoningEffort
 
 const Options = Schema.Struct({
@@ -22,6 +29,7 @@ const Options = Schema.Struct({
   requestID: Schema.optional(Schema.String),
   userID: Schema.optional(Schema.String),
 })
+/** OptionsInput — documented for Open MAGO Kit API/type reference. */
 export type OptionsInput = typeof Options.Type
 
 const Body = Schema.Struct({
@@ -54,14 +62,17 @@ const fromRequest = Effect.fn("ZAIChat.fromRequest")(function* (request: LLMRequ
   }
 })
 
+/** compatibility — documented for Open MAGO Kit API/type reference. */
 export const compatibility = {
   maxTokensField: "max_tokens",
   reasoningField: "reasoning_content",
   zaiToolStream: false,
 } satisfies LanguageModelCompatibility
 
+/** capabilities — documented for Open MAGO Kit API/type reference. */
 export const capabilities = { tools: { strict: false } } satisfies Capabilities
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = Protocol.make({
   id: "zai-chat",
   body: { schema: Body, from: fromRequest },

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/U.6-motion.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-ORACLE on frame sequences for U.6: renders the TUI's motion renderables under OpenTUI's manual clock and
 // captures row 0 at fixed instants. Each fixture in parity/fixtures/U.6/ is a filmstrip: row N is the frame at

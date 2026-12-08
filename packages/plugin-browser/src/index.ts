@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin-browser/src/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/plugin/effect"
 import { Effect } from "effect"
 import { BrowserConnection } from "./connection.js"

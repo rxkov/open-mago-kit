@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider-dynamic.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Npm } from "@opencode/util/npm"
 import { describe, expect } from "bun:test"
 import { Cause, Effect, Layer } from "effect"

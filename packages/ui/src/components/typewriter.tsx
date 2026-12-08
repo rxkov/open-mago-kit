@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/typewriter.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, onCleanup, Show, untrack, type ValidComponent } from "solid-js"
 import { Dynamic } from "solid-js/web"
 import { observeReducedMotion, prefersReducedMotion } from "../motion/reduced"
@@ -13,6 +19,7 @@ import {
   type TypewriterEvent,
 } from "./typewriter-machine"
 
+/** Typewriter — documented for Open MAGO Kit API/type reference. */
 export const Typewriter = <T extends ValidComponent = "p">(props: { text?: string; class?: string; as?: T }) => {
   const [state, setState] = createSignal(INITIAL_EMPTY_TYPEWRITER_STATE)
   let timer: ReturnType<typeof setTimeout> | undefined

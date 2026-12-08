@@ -1,9 +1,16 @@
+/**
+ * @file packages/gui-plugins/src/file/search-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long one file search may take before the browser shows it failed, so a wedged server never loads forever. */
 export const FILE_SEARCH_TIMEOUT_MS = 10_000
 
 /** The workspace a search reads. Results never carry over to another. */
 export type FileSearchScope = { readonly serverID: string; readonly root: string }
 
+/** FileSearchContext — documented for Open MAGO Kit API/type reference. */
 export type FileSearchContext = {
   readonly scope: FileSearchScope
   readonly connected: boolean
@@ -11,11 +18,13 @@ export type FileSearchContext = {
   readonly query: string
 }
 
+/** FileSearchFailure — documented for Open MAGO Kit API/type reference. */
 export type FileSearchFailure = { readonly type: "rejected"; readonly message: string } | { readonly type: "timeout" }
 
 /** The last results of the same workspace, shown dimmed and inert while the next query loads. */
 export type FileSearchPrevious = { readonly query: string; readonly files: readonly string[] }
 
+/** FileSearchState — documented for Open MAGO Kit API/type reference. */
 export type FileSearchState =
   | { readonly status: "idle"; readonly attempt: number }
   /** The server is unreachable; the search runs once it reconnects. */
@@ -44,6 +53,7 @@ export type FileSearchState =
     }
   | { readonly status: "disposed"; readonly attempt: number }
 
+/** FileSearchEvent — documented for Open MAGO Kit API/type reference. */
 export type FileSearchEvent =
   | { readonly type: "context.changed"; readonly context: FileSearchContext }
   | { readonly type: "retry" }
@@ -52,6 +62,7 @@ export type FileSearchEvent =
   | { readonly type: "search.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** FileSearchEffect — documented for Open MAGO Kit API/type reference. */
 export type FileSearchEffect =
   | {
       readonly type: "search"
@@ -62,6 +73,7 @@ export type FileSearchEffect =
     }
   | { readonly type: "abort"; readonly attempt: number }
 
+/** FileSearchTransition — documented for Open MAGO Kit API/type reference. */
 export type FileSearchTransition = { readonly state: FileSearchState; readonly effects: readonly FileSearchEffect[] }
 
 /** What the browser's sidebar shows. Only `results` that are not `stale` take a pick. */
@@ -72,6 +84,7 @@ export type FileSearchView =
   | { readonly status: "error"; readonly failure: FileSearchFailure }
   | { readonly status: "results"; readonly files: readonly string[]; readonly stale: boolean }
 
+/** INITIAL_FILE_SEARCH_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_FILE_SEARCH_STATE: FileSearchState = { status: "idle", attempt: 0 }
 
 const TREE: FileSearchView = { status: "tree" }
@@ -82,6 +95,7 @@ const OFFLINE: FileSearchView = { status: "offline" }
 
 const NONE: readonly FileSearchEffect[] = []
 
+/** transitionFileSearch — documented for Open MAGO Kit API/type reference. */
 export function transitionFileSearch(state: FileSearchState, event: FileSearchEvent): FileSearchTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -117,6 +131,7 @@ export function transitionFileSearch(state: FileSearchState, event: FileSearchEv
     : changed(failed)
 }
 
+/** fileSearchView — documented for Open MAGO Kit API/type reference. */
 export function fileSearchView(state: FileSearchState): FileSearchView {
   if (state.status === "idle" || state.status === "disposed") return TREE
 
@@ -129,6 +144,7 @@ export function fileSearchView(state: FileSearchState): FileSearchView {
   return state.previous ? { status: "results", files: state.previous.files, stale: true } : LOADING
 }
 
+/** sameFileSearchContext — documented for Open MAGO Kit API/type reference. */
 export function sameFileSearchContext(a: FileSearchContext, b: FileSearchContext) {
   return a.query === b.query && a.connected === b.connected && sameScope(a.scope, b.scope)
 }

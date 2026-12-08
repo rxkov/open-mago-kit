@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/wsl/i18n/fa.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "server.add": "سرور WSL را اضافه کنید",
   "server.label": "WSL",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/pierre/render-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Virtualizer } from "@pierre/diffs"
 import type { WorkerPoolManager } from "@pierre/diffs/worker"

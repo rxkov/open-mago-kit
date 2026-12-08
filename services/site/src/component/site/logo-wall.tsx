@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/logo-wall.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./logo-wall.css"
 import { createEffect, createSignal, createUniqueId, For, on, onCleanup, onMount, Show, untrack } from "solid-js"
 import { balance, type Logo, logoCount, logoWall, logoWidth } from "./logo-wall-motion"
@@ -15,6 +21,7 @@ const layouts = {
 } as const
 
 const [replays, setReplays] = createSignal(0)
+/** replayLogos — documented for Open MAGO Kit API/type reference. */
 export const replayLogos = () => setReplays((count) => count + 1)
 
 /**

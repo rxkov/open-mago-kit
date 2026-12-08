@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/client-mcp.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { NodeHttpServer } from "@effect/platform-node"
 import { Location } from "@opencode/core/location"

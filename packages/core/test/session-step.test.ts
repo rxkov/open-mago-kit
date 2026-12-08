@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/session-step.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { ai, LanguageModel, LLMEvent } from "@opencode/ai/effect"
 import { OpenAIChat } from "@opencode/ai/protocols/openai-chat"

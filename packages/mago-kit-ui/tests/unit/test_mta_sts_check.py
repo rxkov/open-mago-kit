@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_mta_sts_check.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from types import SimpleNamespace
 
 from recon.mta_sts_check import check_mta_sts

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/fan-motion.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The logo fan's motion (logo-fan.tsx), shared with the section menus' fan style (docs-lockup.tsx)
 // and the press gallery, in its own module so they don't load the fan.
 
@@ -22,4 +28,5 @@ const spring = `linear(${Array.from({ length: 48 }, (_, index) => {
   return index === 47 ? "1" : value.toFixed(4)
 }).join(", ")})`
 
+/** fanMotion — documented for Open MAGO Kit API/type reference. */
 export const fanMotion = { start, rest, stagger, spring }

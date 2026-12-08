@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/host.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Host from "./host.js"
 
 import { existsSync, readFileSync } from "node:fs"
@@ -5,11 +11,13 @@ import path from "node:path"
 import { Option, Schema } from "effect"
 import { importModule, resolveModule } from "@opencode/util/runtime-import"
 
+/** Target — documented for Open MAGO Kit API/type reference. */
 export interface Target {
   readonly directory: string
   readonly name?: string
 }
 
+/** Entrypoints — documented for Open MAGO Kit API/type reference. */
 export interface Entrypoints {
   readonly server?: string
   readonly tui?: string
@@ -22,6 +30,7 @@ export interface Entrypoints {
   readonly gui?: string
 }
 
+/** resolve — documented for Open MAGO Kit API/type reference. */
 export function resolve(input: Target): Entrypoints {
   // A local directory whose package.json names the package and maps `exports` resolves through them, like the
   // published package; without them it uses the conventional file names at its root.
@@ -64,6 +73,7 @@ export function resolve(input: Target): Entrypoints {
   }
 }
 
+/** load — documented for Open MAGO Kit API/type reference. */
 export function load(entrypoint: string): Promise<unknown> {
   return importModule(entrypoint)
 }

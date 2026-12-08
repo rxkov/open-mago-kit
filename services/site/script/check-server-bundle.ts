@@ -1,3 +1,9 @@
+/**
+ * @file services/site/script/check-server-bundle.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Fails the build when the Worker's server bundle can't start:
 //
 // - three.js (or any WebGL module) in it. Its module start-up creates an AbortController, which

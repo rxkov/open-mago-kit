@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.2/export-cancel.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Escape in the export picker: "Cancelled", exit 130, and no export request.
 import { definePty } from "../../pty/run"
 import { exportRoute, list, location, sessions } from "./fixture"

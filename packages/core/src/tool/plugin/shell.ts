@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/shell.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ShellTool from "./shell.js"
 
 import { ToolFailure } from "@opencode/ai/effect"
@@ -26,7 +32,9 @@ import { ShellSelect } from "../../shell/select.js"
 import { ShellResult } from "../../shell/result.js"
 import { toolFailure } from "../runtime.js"
 
+/** name — documented for Open MAGO Kit API/type reference. */
 export const name = "shell"
+/** DEFAULT_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_TIMEOUT_MS = 2 * 60 * 1_000
 const CODE_MODE_TIMEOUT_MS = 10 * 60 * 1_000
 // How long a call the user interrupted waits for its stopped command to exit before settling with the output so far.
@@ -61,6 +69,7 @@ const timeoutInput = (foreground: number) =>
     description: `Optional timeout in milliseconds (default ${foreground}). When it expires, a foreground command moves to the background and a background command is stopped.`,
   })
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = Schema.Struct({
   command: Schema.String.annotate({ description: "Shell command string to execute" }),
   workdir: Schema.optionalKey(Schema.String).annotate({
@@ -304,6 +313,7 @@ export const reattach = Effect.fnUntraced(function* (input: {
   yield* input.shell.watch(notifying)
 })
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.shell",
   effect: Effect.fn("ShellTool.Plugin")(function* (ctx: Context) {

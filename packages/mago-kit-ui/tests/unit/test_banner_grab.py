@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_banner_grab.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from __future__ import annotations
 
 from net.banner_grab import grab_banner

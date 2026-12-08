@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/provider-icon.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For } from "solid-js"
 import { iconNames } from "./provider-icons/types"
 import { ProviderIcon } from "./provider-icon"
@@ -46,8 +52,10 @@ export default {
   },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {}
 
+/** AllIcons — documented for Open MAGO Kit API/type reference. */
 export const AllIcons = {
   render: (args: { id: string }) => (
     <div
@@ -72,4 +80,5 @@ export const AllIcons = {
   ),
 }
 
+/** Fallback — documented for Open MAGO Kit API/type reference. */
 export const Fallback = { args: { id: "unknown-provider" } }

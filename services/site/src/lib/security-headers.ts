@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/security-headers.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Headers that protect visitors without changing how a page renders, on every response the site's
 // Worker makes after the fixed-URL machine files (lib/meta.ts, whose headers are a contract). The
 // static assets don't need them: a page's own response sets its referrer policy and framing, and
@@ -7,6 +13,7 @@
 // - Framing: only the site itself, for the device preview (/devices) and the video editor.
 // - Permissions: off for powerful features the site never uses. The microphone stays allowed for
 //   voice mode; test/security-headers.test.ts fails if code starts using a blocked feature.
+/** securityHeaders — documented for Open MAGO Kit API/type reference. */
 export const securityHeaders = {
   "Strict-Transport-Security": "max-age=31536000",
   "X-Content-Type-Options": "nosniff",

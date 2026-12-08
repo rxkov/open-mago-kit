@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_robots_sitemap_parse.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from __future__ import annotations
 
 from web.robots_sitemap_parse import parse_robots_or_sitemap

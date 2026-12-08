@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/commentary.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant } from "@opencode/client/promise"
 import type { SessionDocument } from "../document"
 import { CURRENT_SESSION_ID, STORY_MODEL, STORY_TIME } from "../storybook/current-session-fixtures"
@@ -56,6 +62,7 @@ const document = {
   ],
 } satisfies SessionDocument
 
+/** Placement — documented for Open MAGO Kit API/type reference. */
 export const Placement = {
   render: (args: { commentary: TimelinePlacement }) => (
     <section class="mx-auto min-h-screen w-full max-w-[720px] bg-v2-background-bg-base p-6">

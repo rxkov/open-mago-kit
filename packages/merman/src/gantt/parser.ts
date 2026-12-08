@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/gantt/parser.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { firstMeaningfulMermaidLine, meaningfulNumberedMermaidLines, stripMermaidQuotes } from "../core/mermaid.js"
 import { MermaidSyntaxError } from "../diagnostics.js"
 import type { GanttDiagram, GanttEntry, GanttSection, GanttTask, GanttTaskState } from "./types.js"
@@ -8,10 +14,12 @@ const SECTION_RE = /^section(?:\s+(.+))?$/i
 const ACCESSIBILITY_RE = /^acc(?:Title|Descr)(?::|\s|$)/i
 const TASK_STATES = new Set(["active", "done", "crit", "milestone", "vert"])
 
+/** isMermaidGanttDiagram — documented for Open MAGO Kit API/type reference. */
 export function isMermaidGanttDiagram(content: string): boolean {
   return HEADER_RE.test(firstMeaningfulMermaidLine(content) ?? "")
 }
 
+/** parseMermaidGanttDiagram — documented for Open MAGO Kit API/type reference. */
 export function parseMermaidGanttDiagram(content: string): GanttDiagram {
   const tasks: GanttTask[] = []
   const entries: GanttEntry[] = []

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/subagent-bar.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story("a subagent session shows its model where the composer would be", async ({ mount, page }) => {

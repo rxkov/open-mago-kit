@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/state.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { State } from "@opencode/core/state"
 import { Cause, Deferred, Effect, Exit, Fiber, Scope } from "effect"

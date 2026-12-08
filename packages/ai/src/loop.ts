@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/loop.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Stream } from "effect"
 import {
   AIError,
@@ -134,6 +140,7 @@ export type CollectResult<Event> = "object" extends keyof FinishOf<Event>
 export function collect<Event extends LLMEvent, E, R>(
   events: Stream.Stream<Event, E, R>,
 ): Effect.Effect<CollectResult<Event>, E | AIError, R>
+/** collect — documented for Open MAGO Kit API/type reference. */
 export function collect<E, R>(
   events: Stream.Stream<LLMEvent, E, R>,
 ): Effect.Effect<Collected & { readonly object?: unknown }, E | AIError, R> {

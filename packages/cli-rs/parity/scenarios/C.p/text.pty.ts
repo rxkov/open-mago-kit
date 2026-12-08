@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.p/text.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Typing, line editing (Backspace, Left, Ctrl+A, Ctrl+K), and submit, between intro and outro.
 import { definePty } from "../../pty/run"
 import { demo, press } from "./demo"

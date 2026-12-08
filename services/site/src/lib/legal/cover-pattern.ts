@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/legal/cover-pattern.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { architectPatterns } from "~/component/site/settings"
 import { coverFieldMarkup, emitterPresets, fieldBottomMax, normalize, presets, type PatternParams } from "./pattern"
 
@@ -39,6 +45,7 @@ export const coverPatterns = new Map<string, { name: string; params: Partial<Pat
   ),
 ])
 
+/** patternName — documented for Open MAGO Kit API/type reference. */
 export const patternName = (id: ArchitectPattern) =>
   id === "grid" ? "Grid (current c3)" : (coverPatterns.get(id)?.name ?? id)
 

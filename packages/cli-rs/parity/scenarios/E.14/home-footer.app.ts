@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.14/home-footer.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The home footer (F01): the connected MCP servers of the default location with `/mcps`, then the version.
 import { defineApp, HOME_PLACEHOLDER, location } from "../../lib/app"
 

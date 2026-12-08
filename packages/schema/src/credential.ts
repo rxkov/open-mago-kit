@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/credential.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Credential from "./credential.js"
 
 import { Schema } from "effect"
@@ -7,11 +13,13 @@ import { IntegrationID, IntegrationMethodID } from "./integration-id.js"
 import { ascending } from "./identifier.js"
 import { NonNegativeInt, statics } from "./schema.js"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Schema.String.pipe(
   Schema.brand("Credential.ID"),
   Schema.annotate({ identifier: "Credential.ID" }),
   statics((schema) => ({ create: () => schema.make("cred_" + ascending()) })),
 )
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = typeof ID.Type
 
 // A login was added, renamed or removed. Every change is to exactly one credential.
@@ -23,13 +31,16 @@ const Switched = ephemeral({
   type: "credential.switched",
   schema: { integrationID: IntegrationID, credentialID: Schema.NullOr(ID) },
 })
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = {
   Updated,
   Switched,
   Definitions: inventory(Updated, Switched),
 }
 
+/** OAuth — documented for Open MAGO Kit API/type reference. */
 export interface OAuth extends Schema.Schema.Type<typeof OAuth> {}
+/** OAuth — documented for Open MAGO Kit API/type reference. */
 export const OAuth = Schema.Struct({
   type: Schema.Literal("oauth"),
   methodID: IntegrationMethodID,
@@ -39,7 +50,9 @@ export const OAuth = Schema.Struct({
   metadata: optional(Schema.Record(Schema.String, Schema.Unknown)),
 }).annotate({ identifier: "Credential.OAuth" })
 
+/** Key — documented for Open MAGO Kit API/type reference. */
 export interface Key extends Schema.Schema.Type<typeof Key> {}
+/** Key — documented for Open MAGO Kit API/type reference. */
 export const Key = Schema.Struct({
   type: Schema.Literal("key"),
   key: Schema.String,
@@ -48,18 +61,23 @@ export const Key = Schema.Struct({
 
 /** References a credential source whose secrets and renewal are managed outside the credential store. */
 export interface External extends Schema.Schema.Type<typeof External> {}
+/** External — documented for Open MAGO Kit API/type reference. */
 export const External = Schema.Struct({
   type: Schema.Literal("external"),
   methodID: IntegrationMethodID,
   metadata: optional(Schema.Record(Schema.String, Schema.Unknown)),
 }).annotate({ identifier: "Credential.External" })
 
+/** Value — documented for Open MAGO Kit API/type reference. */
 export const Value = Schema.Union([OAuth, Key, External])
   .pipe(Schema.toTaggedUnion("type"))
   .annotate({ identifier: "Credential.Value" })
+/** Value — documented for Open MAGO Kit API/type reference. */
 export type Value = Schema.Schema.Type<typeof Value>
 
+/** Entry — documented for Open MAGO Kit API/type reference. */
 export interface Entry extends Schema.Schema.Type<typeof Entry> {}
+/** Entry — documented for Open MAGO Kit API/type reference. */
 export const Entry = Schema.Struct({
   id: ID,
   integrationID: IntegrationID,
@@ -68,7 +86,9 @@ export const Entry = Schema.Struct({
   value: Value,
 }).annotate({ identifier: "Credential.Entry" })
 
+/** CreateInput — documented for Open MAGO Kit API/type reference. */
 export interface CreateInput extends Schema.Schema.Type<typeof CreateInput> {}
+/** CreateInput — documented for Open MAGO Kit API/type reference. */
 export const CreateInput = Schema.Struct({
   id: optional(ID),
   integrationID: IntegrationID,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/codemode/fetch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as CodeModeFetch from "./fetch.js"
 
 import { Extension } from "@opencode/codemode"
@@ -98,6 +104,7 @@ const fetch = (input: string | URL, given: Init = {}) =>
     }
   })
 
+/** MAX_REDIRECTS — documented for Open MAGO Kit API/type reference. */
 export const MAX_REDIRECTS = 20
 const redirectStatuses = new Set([301, 302, 303, 307, 308])
 
@@ -162,6 +169,7 @@ const redirected = (request: Init, status: number, from: string, to: URL): Init 
   }
 }
 
+/** extension — documented for Open MAGO Kit API/type reference. */
 export const extension = Extension.make({ name: "fetch", globals: { fetch: Extension.async(fetch) } })
 
 /** What to show for a fetch call: its method and URL. */

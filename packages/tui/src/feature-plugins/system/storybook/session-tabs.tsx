@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/storybook/session-tabs.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/plugin/tui"
 import { useTerminalDimensions } from "@opentui/solid"
 import { batch, createSignal, For, Show } from "solid-js"
@@ -564,6 +570,7 @@ function SessionTabsStory(props: { context: Plugin.Context }) {
   )
 }
 
+/** sessionTabsStory — documented for Open MAGO Kit API/type reference. */
 export const sessionTabsStory: Story = {
   id: "session-tabs",
   title: "Tabs",

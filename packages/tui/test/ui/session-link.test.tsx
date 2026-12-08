@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/ui/session-link.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { expect, test } from "bun:test"
 import { SyntaxStyle, TextAttributes, type MarkdownRenderable } from "@opentui/core"

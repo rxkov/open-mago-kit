@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/plugin/host.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { app, BrowserWindow } from "electron"
 import { sameLoopbackServer } from "@opencode/app/loopback"
 import { builtins } from "@opencode/gui-plugins/main"
@@ -78,6 +84,7 @@ import { getStore } from "../storage/store"
 import { createStorage } from "./storage"
 import { createEmbeds } from "./embeds"
 
+/** PluginHost — documented for Open MAGO Kit API/type reference. */
 export type PluginHost = ReturnType<typeof createHost>
 
 type Loaded = {

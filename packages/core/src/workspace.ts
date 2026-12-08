@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/workspace.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Workspace from "./workspace.js"
 
 import { Workspace } from "@opencode/schema/workspace"
@@ -27,7 +33,9 @@ import { Identity } from "./machine/identity.js"
 import { WorkspaceDriver } from "./workspace/driver.js"
 import { WorkspaceTable } from "./workspace/sql.js"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Workspace.ID
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = Workspace.ID
 
 /** Disjoint from Machines.Name (which disallows underscores) and from "local". */
@@ -38,6 +46,7 @@ const idleKey = (workspaceID: ID) => `${IDLE_PREFIX}${workspaceID}`
 const parseDeadline = (value: KV.Value | undefined) =>
   typeof value === "number" && Number.isFinite(value) ? value : undefined
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export class Info extends Schema.Class<Info>("Workspace.Info")({
   id: ID,
   provider: Schema.String,
@@ -46,18 +55,21 @@ export class Info extends Schema.Class<Info>("Workspace.Info")({
   lastUsedAt: Schema.Number,
 }) {}
 
+/** NotFound — documented for Open MAGO Kit API/type reference. */
 export class NotFound extends Schema.TaggedError<NotFound>()("Workspace.NotFound", { workspaceID: ID }) {
   override get message() {
     return `No workspace named ${JSON.stringify(this.workspaceID)}.`
   }
 }
 
+/** CreateConflict — documented for Open MAGO Kit API/type reference. */
 export class CreateConflict extends Schema.TaggedError<CreateConflict>()("Workspace.CreateConflict", {
   workspaceID: ID,
   provider: Schema.String,
   existingProvider: Schema.String,
 }) {}
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /** Instantly commits a logical workspace ID. No provider work happens here. */
   readonly create: (input: {
@@ -97,6 +109,7 @@ export interface Interface {
   ) => Effect.Effect<Workspace.DestroyResult, WorkspaceDriver.Error | WorkspaceDriver.ProviderNotFound>
 }
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export interface Options {
   readonly idleThreshold?: Duration.Input
   /**
@@ -116,6 +129,7 @@ export interface Options {
   readonly onIdleScheduled?: (atMs: number) => Effect.Effect<void, unknown>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Workspace") {}
 
 interface Connection {
@@ -128,6 +142,7 @@ interface Connection {
 
 type ReadinessError = NotFound | WorkspaceDriver.Error | WorkspaceDriver.ProviderNotFound
 
+/** configured — documented for Open MAGO Kit API/type reference. */
 export const configured = (options: Options = {}) =>
   makeGlobalNode({
     service: Service,
@@ -555,6 +570,7 @@ const layer = (options: Options) =>
     }),
   )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = configured()
 
 /** Connects workspace placements through the host's workspace registry. */

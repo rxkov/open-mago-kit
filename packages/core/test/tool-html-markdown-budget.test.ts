@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/tool-html-markdown-budget.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { fileURLToPath } from "node:url"
 import { MAX_MARKDOWN_BYTES } from "../src/tool/html-markdown"

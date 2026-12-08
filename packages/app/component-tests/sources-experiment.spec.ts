@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/sources-experiment.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageInfo } from "@opencode/client/promise"
 import type { MotionKnob } from "@opencode/ui/motion-tuning"
 import { expect, sourceURL, story } from "../../stories/playwright/story"

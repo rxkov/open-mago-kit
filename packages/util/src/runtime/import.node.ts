@@ -1,9 +1,16 @@
+/**
+ * @file packages/util/src/runtime/import.node.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Script, constants } from "node:vm"
 import { registerHooks } from "node:module"
 import { statSync } from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 
+/** importModule — documented for Open MAGO Kit API/type reference. */
 export async function importModule(specifier: string) {
   const imported = (await new Script(`import(${JSON.stringify(specifier)})`, {
     importModuleDynamically: constants.USE_MAIN_CONTEXT_DEFAULT_LOADER,
@@ -17,6 +24,7 @@ export async function importModule(specifier: string) {
   return Object.assign({}, module, exports)
 }
 
+/** resolveModule — documented for Open MAGO Kit API/type reference. */
 export function resolveModule(specifier: string, directory: string) {
   // Node only accepts import.meta.resolve's parent URL behind an experimental
   // flag. Scope this synchronous resolution to the caller's package directory

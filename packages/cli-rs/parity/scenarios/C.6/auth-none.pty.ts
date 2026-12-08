@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.6/auth-none.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `mcp auth` without OAuth-capable servers explains how to add one.
 import { definePty } from "../../pty/run"
 import { integrationRoutes, sink } from "../C.5/fixture"

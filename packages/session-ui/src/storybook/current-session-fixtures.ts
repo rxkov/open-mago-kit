@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/storybook/current-session-fixtures.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   FileDiffInfo,
   FormInfo,
@@ -13,10 +19,13 @@ import type {
 import type { SessionDocument } from "../document"
 import type { SessionUserPresentation } from "../timeline/session-timeline"
 
+/** CURRENT_SESSION_ID — documented for Open MAGO Kit API/type reference. */
 export const CURRENT_SESSION_ID = "session_current_story"
 
+/** STORY_TIME — documented for Open MAGO Kit API/type reference. */
 export const STORY_TIME = 1_735_689_600_000
 
+/** STORY_MODEL — documented for Open MAGO Kit API/type reference. */
 export const STORY_MODEL = {
   id: "claude-sonnet-4",
   providerID: "anthropic",
@@ -156,6 +165,7 @@ function document(messages: SessionMessageInfo[], status: SessionStatus = { type
   }
 }
 
+/** emptySessionDocument — documented for Open MAGO Kit API/type reference. */
 export const emptySessionDocument = {
   sessionID: CURRENT_SESSION_ID,
   messages: [],
@@ -163,6 +173,7 @@ export const emptySessionDocument = {
   diffs: [],
 } satisfies SessionDocument
 
+/** pendingAndQueuedDocument — documented for Open MAGO Kit API/type reference. */
 export const pendingAndQueuedDocument = document(
   [
     user("msg_user_done", "Summarize the current timeline implementation.", 1_000),
@@ -177,11 +188,13 @@ export const pendingAndQueuedDocument = document(
   { type: "busy" },
 )
 
+/** queuedPrompts — documented for Open MAGO Kit API/type reference. */
 export const queuedPrompts = [
   { id: "inbox_queue_1", text: "Cover the compact terminal width." },
   { id: "inbox_queue_2", text: "Then verify the full Storybook build." },
 ] satisfies { id: string; text: string }[]
 
+/** streamingDocument — documented for Open MAGO Kit API/type reference. */
 export const streamingDocument = document(
   [
     user("msg_user_stream", "Explain the projection while you implement it.", 10_000),
@@ -206,6 +219,7 @@ export const streamingDocument = document(
   { type: "busy" },
 )
 
+/** reviewDiffs — documented for Open MAGO Kit API/type reference. */
 export const reviewDiffs = [
   {
     file: "packages/app/src/components/session-status.tsx",
@@ -225,6 +239,7 @@ export const reviewDiffs = [
   },
 ] satisfies FileDiffInfo[]
 
+/** editThenTestDocument — documented for Open MAGO Kit API/type reference. */
 export const editThenTestDocument = {
   ...document([
     user("msg_user_edit", "Change the active status label and run the focused component test.", 20_000),
@@ -315,6 +330,7 @@ export const editThenTestDocument = {
   diffs: reviewDiffs,
 } satisfies SessionDocument
 
+/** standaloneShellRunningDocument — documented for Open MAGO Kit API/type reference. */
 export const standaloneShellRunningDocument = document(
   [
     {
@@ -335,6 +351,7 @@ export const standaloneShellRunningDocument = document(
   { type: "busy" },
 )
 
+/** standaloneShellCompletedDocument — documented for Open MAGO Kit API/type reference. */
 export const standaloneShellCompletedDocument = document([
   {
     id: "msg_shell_completed",
@@ -353,11 +370,13 @@ export const standaloneShellCompletedDocument = document([
   },
 ] satisfies SessionMessageInfo[])
 
+/** thinkingDocument — documented for Open MAGO Kit API/type reference. */
 export const thinkingDocument = document(
   [user("msg_user_thinking", "Find why the Session header shifts after the first streamed response.", 32_000)],
   { type: "busy" },
 )
 
+/** fileChangeLoadingDocument — documented for Open MAGO Kit API/type reference. */
 export const fileChangeLoadingDocument = document(
   [
     user("msg_user_edit_loading", "Update the empty-state copy to explain the next action.", 33_000),
@@ -381,6 +400,7 @@ export const fileChangeLoadingDocument = document(
   { type: "busy" },
 )
 
+/** fileChangeRunningDocument — documented for Open MAGO Kit API/type reference. */
 export const fileChangeRunningDocument = document(
   [
     user("msg_user_edit_running", "Update the empty-state copy to explain the next action.", 35_000),
@@ -404,6 +424,7 @@ export const fileChangeRunningDocument = document(
   { type: "busy" },
 )
 
+/** multiFilePatchDocument — documented for Open MAGO Kit API/type reference. */
 export const multiFilePatchDocument = document([
   user("msg_user_patch", "Add a keyboard shortcut hint and cover it with a focused test.", 37_000),
   assistant({
@@ -448,6 +469,7 @@ export const multiFilePatchDocument = document([
   }),
 ] satisfies SessionMessageInfo[])
 
+/** writeFileDocument — documented for Open MAGO Kit API/type reference. */
 export const writeFileDocument = document([
   user("msg_user_write", "Add a short contributor note for running the component stories.", 43_000),
   assistant({
@@ -470,6 +492,7 @@ export const writeFileDocument = document([
   }),
 ] satisfies SessionMessageInfo[])
 
+/** terminalRunningDocument — documented for Open MAGO Kit API/type reference. */
 export const terminalRunningDocument = document(
   [
     user("msg_user_terminal_running", "Run the focused Session UI tests.", 47_000),
@@ -490,6 +513,7 @@ export const terminalRunningDocument = document(
   { type: "busy" },
 )
 
+/** terminalPassedDocument — documented for Open MAGO Kit API/type reference. */
 export const terminalPassedDocument = document([
   user("msg_user_terminal_passed", "Run the focused Session UI tests.", 49_000),
   assistant({
@@ -509,6 +533,7 @@ export const terminalPassedDocument = document([
   }),
 ] satisfies SessionMessageInfo[])
 
+/** expandedShellDocument — documented for Open MAGO Kit API/type reference. */
 export const expandedShellDocument = document([
   user("msg_user_shell_expanded", "Inspect the active service and its available feature surface.", 52_100),
   assistant({
@@ -532,6 +557,7 @@ export const expandedShellDocument = document([
   }),
 ] satisfies SessionMessageInfo[])
 
+/** executeCodeDocument — documented for Open MAGO Kit API/type reference. */
 export const executeCodeDocument = document([
   user("msg_user_execute", "Verify the Code Mode runtime responds.", 52_100),
   assistant({
@@ -590,6 +616,7 @@ export const executeCodeDocument = document([
 ] satisfies SessionMessageInfo[])
 
 // A script that read a source tree file by file: its rows start at the latest calls.
+/** executeManyCallsDocument — documented for Open MAGO Kit API/type reference. */
 export const executeManyCallsDocument = document([
   user("msg_user_execute_many", "Find every state machine in the app.", 52_100),
   assistant({
@@ -625,6 +652,7 @@ const executeWorktreeNames = [
   "sampled-checksum-tail",
 ]
 
+/** executeLongDetailsDocument — documented for Open MAGO Kit API/type reference. */
 export const executeLongDetailsDocument = document([
   user("msg_user_execute_long", "Create a worktree for each issue.", 52_100),
   assistant({
@@ -670,6 +698,7 @@ export const executeLongDetailsDocument = document([
   }),
 ] satisfies SessionMessageInfo[])
 
+/** terminalFailedDocument — documented for Open MAGO Kit API/type reference. */
 export const terminalFailedDocument = document([
   user("msg_user_terminal_failed", "Run the focused Session UI tests.", 53_000),
   assistant({
@@ -689,6 +718,7 @@ export const terminalFailedDocument = document([
   }),
 ] satisfies SessionMessageInfo[])
 
+/** recoveryDocument — documented for Open MAGO Kit API/type reference. */
 export const recoveryDocument = document([
   user("msg_user_recovery", "Fix the failing active-tool disclosure test and verify the timeline package.", 57_000),
   assistant({
@@ -761,6 +791,7 @@ export const recoveryDocument = document([
   }),
 ] satisfies SessionMessageInfo[])
 
+/** requestHistoryDocument — documented for Open MAGO Kit API/type reference. */
 export const requestHistoryDocument = document([
   user("msg_user_requests", "Ask before changing the release target.", 40_000),
   assistant({
@@ -798,6 +829,7 @@ export const requestHistoryDocument = document([
   }),
 ] satisfies SessionMessageInfo[])
 
+/** inspectAndExplainDocument — documented for Open MAGO Kit API/type reference. */
 export const inspectAndExplainDocument = document([
   user(
     "msg_user_research",
@@ -856,6 +888,7 @@ export const inspectAndExplainDocument = document([
   }),
 ] satisfies SessionMessageInfo[])
 
+/** webResearchDocument — documented for Open MAGO Kit API/type reference. */
 export const webResearchDocument = document([
   user("msg_user_web_research", "Check the current accessibility guidance for status updates in live regions.", 72_000),
   assistant({
@@ -910,6 +943,7 @@ export const webResearchDocument = document([
   }),
 ] satisfies SessionMessageInfo[])
 
+/** loadedResourcesDocument — documented for Open MAGO Kit API/type reference. */
 export const loadedResourcesDocument = document([
   user("msg_user_skill", "Read the project instructions, load the RTL-aware skill, and review the file row.", 79_000),
   assistant({
@@ -941,6 +975,7 @@ export const loadedResourcesDocument = document([
   }),
 ] satisfies SessionMessageInfo[])
 
+/** instructionsUpdatedSingleDocument — documented for Open MAGO Kit API/type reference. */
 export const instructionsUpdatedSingleDocument = document([
   user("msg_user_instructions_single", "Check if beta service reports the shared session as running.", 85_000),
   assistant({
@@ -963,6 +998,7 @@ export const instructionsUpdatedSingleDocument = document([
   },
 ] satisfies SessionMessageInfo[])
 
+/** instructionsUpdatedMultipleDocument — documented for Open MAGO Kit API/type reference. */
 export const instructionsUpdatedMultipleDocument = document([
   user("msg_user_instructions_multi", "Check if beta service reports the shared session as running.", 85_000),
   assistant({
@@ -985,6 +1021,7 @@ export const instructionsUpdatedMultipleDocument = document([
   },
 ] satisfies SessionMessageInfo[])
 
+/** permissionPendingDocument — documented for Open MAGO Kit API/type reference. */
 export const permissionPendingDocument = document(
   [
     user("msg_user_permission_pending", "Publish the verified preview build to the canary channel.", 83_000),
@@ -1004,6 +1041,7 @@ export const permissionPendingDocument = document(
   { type: "busy" },
 )
 
+/** questionPendingDocument — documented for Open MAGO Kit API/type reference. */
 export const questionPendingDocument = document(
   [
     user("msg_user_question_pending", "Add the Session panel, but ask which layout to use first.", 85_000),
@@ -1034,6 +1072,7 @@ export const questionPendingDocument = document(
   { type: "busy" },
 )
 
+/** activeQuestionRequest — documented for Open MAGO Kit API/type reference. */
 export const activeQuestionRequest = {
   id: "form_session_layout",
   sessionID: CURRENT_SESSION_ID,
@@ -1065,6 +1104,7 @@ export const activeQuestionRequest = {
   ],
 } satisfies FormInfo
 
+/** retryDocument — documented for Open MAGO Kit API/type reference. */
 export const retryDocument = document(
   [
     user("msg_user_retry", "Generate the migration notes.", 50_000),
@@ -1093,6 +1133,7 @@ const compactionPrelude = [
   }),
 ] satisfies SessionMessageInfo[]
 
+/** compactionRunningDocument — documented for Open MAGO Kit API/type reference. */
 export const compactionRunningDocument = document(
   [
     ...compactionPrelude,
@@ -1108,6 +1149,7 @@ export const compactionRunningDocument = document(
   { type: "busy" },
 )
 
+/** compactionDocument — documented for Open MAGO Kit API/type reference. */
 export const compactionDocument = document([
   ...compactionPrelude,
   {
@@ -1128,6 +1170,7 @@ export const compactionDocument = document([
   }),
 ] satisfies SessionMessageInfo[])
 
+/** compactionManualDocument — documented for Open MAGO Kit API/type reference. */
 export const compactionManualDocument = document([
   ...compactionPrelude,
   {
@@ -1142,6 +1185,7 @@ export const compactionManualDocument = document([
   },
 ] satisfies SessionMessageInfo[])
 
+/** compactionFailedDocument — documented for Open MAGO Kit API/type reference. */
 export const compactionFailedDocument = document([
   ...compactionPrelude,
   {
@@ -1154,6 +1198,7 @@ export const compactionFailedDocument = document([
   },
 ] satisfies SessionMessageInfo[])
 
+/** compactionCancelledDocument — documented for Open MAGO Kit API/type reference. */
 export const compactionCancelledDocument = document([
   ...compactionPrelude,
   {
@@ -1166,6 +1211,7 @@ export const compactionCancelledDocument = document([
   },
 ] satisfies SessionMessageInfo[])
 
+/** SubagentReport — documented for Open MAGO Kit API/type reference. */
 export type SubagentReport = {
   childID: string
   agent: string
@@ -1174,6 +1220,7 @@ export type SubagentReport = {
   body: string
 }
 
+/** subagentReport — documented for Open MAGO Kit API/type reference. */
 export function subagentReport(id: string, created: number, report: SubagentReport): SessionMessageInfo {
   return {
     id,
@@ -1185,6 +1232,7 @@ export function subagentReport(id: string, created: number, report: SubagentRepo
   }
 }
 
+/** subagentDocument — documented for Open MAGO Kit API/type reference. */
 export const subagentDocument = document(
   [
     user("msg_user_subagent", "Delegate the fixture review and report the result.", 70_000),
@@ -1231,6 +1279,7 @@ export const subagentDocument = document(
   { type: "busy" },
 )
 
+/** attachmentsAndCommentsDocument — documented for Open MAGO Kit API/type reference. */
 export const attachmentsAndCommentsDocument = document([
   {
     ...user("msg_user_attachments", "Use @review to check the attached layout and the selected lines.", 80_000),
@@ -1264,6 +1313,7 @@ export const attachmentsAndCommentsDocument = document([
   }),
 ] satisfies SessionMessageInfo[])
 
+/** attachmentsAndCommentsPresentation — documented for Open MAGO Kit API/type reference. */
 export const attachmentsAndCommentsPresentation = {
   msg_user_attachments: {
     comments: [
@@ -1283,6 +1333,7 @@ const voiceHeader =
 const voiceInstruction =
   "okay so the upload test keeps failing on CI but only sometimes, can you look at the last few runs, figure out whether it's the retry timing or the fixture cleanup, and if it's the fixture just fix it and open a PR"
 
+/** voiceDocument — documented for Open MAGO Kit API/type reference. */
 export const voiceDocument = document([
   user(
     "msg_user_voice",
@@ -1309,11 +1360,13 @@ export const voiceDocument = document([
   user("msg_user_typed", "Thanks, merge it once CI is green.", 120_000),
 ] satisfies SessionMessageInfo[])
 
+/** voicePresentation — documented for Open MAGO Kit API/type reference. */
 export const voicePresentation = {
   msg_user_voice: { displayText: "Checking the upload test.", voice: true },
   msg_user_voice_continued: { displayText: voiceInstruction, voice: true },
 } satisfies Record<string, SessionUserPresentation>
 
+/** revertDocument — documented for Open MAGO Kit API/type reference. */
 export const revertDocument = document([
   user("msg_user_revert_base", "Add a compact Session summary.", 90_000),
   assistant({
@@ -1367,6 +1420,7 @@ const largeMessages = Array.from({ length: 16 }, (_, index) => {
   ] satisfies SessionMessageInfo[]
 }).flat()
 
+/** largeCompletedDocument — documented for Open MAGO Kit API/type reference. */
 export const largeCompletedDocument = {
   sessionID: CURRENT_SESSION_ID,
   messages: largeMessages,
@@ -1382,6 +1436,7 @@ export const largeCompletedDocument = {
   ],
 } satisfies SessionDocument
 
+/** activePermissionRequest — documented for Open MAGO Kit API/type reference. */
 export const activePermissionRequest = {
   id: "permission_publish_canary",
   sessionID: CURRENT_SESSION_ID,
@@ -1391,6 +1446,7 @@ export const activePermissionRequest = {
   source: { type: "tool", messageID: "msg_assistant_permission_pending", id: "tool_permission_pending" },
 } satisfies PermissionRequest
 
+/** commentaryRuns — documented for Open MAGO Kit API/type reference. */
 export function commentaryRuns() {
   const prompt = user("user", "Check the job", 0)
 

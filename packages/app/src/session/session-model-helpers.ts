@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/session-model-helpers.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 type ModelSelection = {
   model: {
     current(): { id: string; provider: { id: string } } | undefined
@@ -14,6 +20,7 @@ type PromptState = {
   }
 }
 
+/** syncPromptModel — documented for Open MAGO Kit API/type reference. */
 export const syncPromptModel = (local: ModelSelection, prompt: PromptState) => {
   const model = local.model.current()
 

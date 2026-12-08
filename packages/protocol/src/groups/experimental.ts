@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/experimental.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ArtifactEndpoints } from "./artifact.js"
 import { BlobGetEndpoint } from "./blob.js"
 import { BrowserTunnelEndpoint } from "./experimental/browser-tunnel.js"

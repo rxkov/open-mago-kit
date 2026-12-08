@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/general/controllers.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test, vi } from "bun:test"
 import { createRoot } from "solid-js"
 import { createShellOptions, createSoundPreviewController } from "./behavior"

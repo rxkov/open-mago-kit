@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/D131/title-renamed.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // D131: a session the home prompt creates takes the title the server generates. The tab, the sidebar and the
 // terminal title follow `session.renamed`, and the exit summary names the session by it.
 import { definePty } from "../../pty/run"

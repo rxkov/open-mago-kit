@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/image-zoom-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** The element a pan captures the pointer on: the preview's body for an image, the borrowed video for a video. */
 export type PanTarget = "viewport" | "video"
 
@@ -49,6 +55,7 @@ export type PreviewZoomEvent =
   | { readonly type: "glide.settled"; readonly zoomed: boolean }
   | { readonly type: "disposed" }
 
+/** PreviewZoomEffect — documented for Open MAGO Kit API/type reference. */
 export type PreviewZoomEffect =
   | { readonly type: "pointer.capture"; readonly target: PanTarget; readonly pointerId: number }
   | { readonly type: "pointer.release"; readonly target: PanTarget; readonly pointerId: number }
@@ -58,6 +65,7 @@ export type PreviewZoomEffect =
   | { readonly type: "video.suppress-click" }
   | { readonly type: "dialog.close" }
 
+/** PreviewZoomTransition — documented for Open MAGO Kit API/type reference. */
 export type PreviewZoomTransition = {
   readonly state: PreviewZoomState
   readonly effects: readonly PreviewZoomEffect[]
@@ -69,10 +77,12 @@ const BACKDROP_PRESS: PreviewZoomGesture = Object.freeze({ type: "backdrop-press
 
 const NONE: readonly PreviewZoomEffect[] = Object.freeze([])
 
+/** INITIAL_PREVIEW_ZOOM_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_PREVIEW_ZOOM_STATE: PreviewZoomState = Object.freeze({ status: "still", gesture: IDLE })
 
 const DISPOSED: PreviewZoomState = Object.freeze({ status: "disposed" })
 
+/** transitionPreviewZoom — documented for Open MAGO Kit API/type reference. */
 export function transitionPreviewZoom(state: PreviewZoomState, event: PreviewZoomEvent): PreviewZoomTransition {
   if (state.status === "disposed") return unchanged(state)
   const gliding = state.status === "gliding"

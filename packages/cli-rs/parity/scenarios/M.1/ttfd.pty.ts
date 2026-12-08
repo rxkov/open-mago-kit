@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.1/ttfd.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `OPENCODE_SHOW_TTFD=1` on a new session: the time to the first frame is the first row of the transcript.
 import { definePty } from "../../pty/run"
 import { config, server, statusMask } from "./fixture"

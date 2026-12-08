@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/markdown.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   TextRenderable,
   RenderableEvents,
@@ -49,6 +55,7 @@ interface PreparedDiagram {
   readonly height: number
 }
 
+/** MermaidMarkdownRendererOptions — documented for Open MAGO Kit API/type reference. */
 export interface MermaidMarkdownRendererOptions {
   /** Use terminal-optimized diagram spacing. Defaults to true. */
   compact?: boolean
@@ -265,6 +272,7 @@ export function createMermaidMarkdownRenderer(
   return createMarkdownCodeBlockRenderer({ mermaid: createMermaidCodeBlockRenderer(ctx, input) })!
 }
 
+/** createMermaidCodeBlockRenderer — documented for Open MAGO Kit API/type reference. */
 export function createMermaidCodeBlockRenderer(
   ctx: RenderContext,
   input: MermaidMarkdownRendererOptions | (() => MermaidMarkdownRendererOptions) = {},

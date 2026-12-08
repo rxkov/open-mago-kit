@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/form.shared.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FormAnswer, FormField, FormInfo, FormValue } from "@opencode/client/promise"
 import {
   formCustom,
@@ -14,8 +20,10 @@ import {
 import type { FormAnswerField } from "../util/form"
 import type { FormReply, MiniFormRequest } from "./types"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { formCustom, formLabel, formRows, formTextual, formValidateValue }
 
+/** FormBodyState — documented for Open MAGO Kit API/type reference. */
 export type FormBodyState = {
   formID: string
   field: number
@@ -28,6 +36,7 @@ export type FormBodyState = {
   error: string
 }
 
+/** createFormBodyState — documented for Open MAGO Kit API/type reference. */
 export function createFormBodyState(form: FormInfo): FormBodyState {
   const initial = formInitialValues(form.fields)
   return {
@@ -43,10 +52,12 @@ export function createFormBodyState(form: FormInfo): FormBodyState {
   }
 }
 
+/** formSync — documented for Open MAGO Kit API/type reference. */
 export function formSync(state: FormBodyState, form: FormInfo): FormBodyState {
   return state.formID === form.id ? state : createFormBodyState(form)
 }
 
+/** formUnsupported — documented for Open MAGO Kit API/type reference. */
 export function formUnsupported(form: FormInfo): string | undefined {
   if (!Array.isArray(form.fields) || form.fields.length === 0) return "This form has no supported fields."
   for (const field of form.fields as ReadonlyArray<FormField | Record<string, unknown>>) {
@@ -61,14 +72,17 @@ export function formUnsupported(form: FormInfo): string | undefined {
   }
 }
 
+/** formCurrent — documented for Open MAGO Kit API/type reference. */
 export function formCurrent(form: FormInfo, state: FormBodyState) {
   return form.fields[state.field]
 }
 
+/** formConfirm — documented for Open MAGO Kit API/type reference. */
 export function formConfirm(form: FormInfo, state: FormBodyState) {
   return state.field >= form.fields.length
 }
 
+/** formSingle — documented for Open MAGO Kit API/type reference. */
 export function formSingle(form: FormInfo) {
   if (form.fields.length !== 1) return false
   const field = form.fields[0]
@@ -81,11 +95,13 @@ export function formSingle(form: FormInfo) {
   )
 }
 
+/** formPlaceholder — documented for Open MAGO Kit API/type reference. */
 export function formPlaceholder(field: FormField | undefined) {
   if (field?.type === "string") return field.placeholder ?? "Type your answer"
   return "Enter a number"
 }
 
+/** formMove — documented for Open MAGO Kit API/type reference. */
 export function formMove(state: FormBodyState, form: FormInfo, direction: -1 | 1): FormBodyState {
   const field = formCurrent(form, state)
   const total = formRows(field).length + (formCustom(field) ? 1 : 0)
@@ -93,6 +109,7 @@ export function formMove(state: FormBodyState, form: FormInfo, direction: -1 | 1
   return { ...state, selected: (state.selected + direction + total) % total, error: "" }
 }
 
+/** formSetSelected — documented for Open MAGO Kit API/type reference. */
 export function formSetSelected(state: FormBodyState, selected: number): FormBodyState {
   return { ...state, selected, error: "" }
 }
@@ -101,28 +118,34 @@ function formSetEditing(state: FormBodyState, editing: boolean): FormBodyState {
   return { ...state, editing, error: "" }
 }
 
+/** formSetSubmitting — documented for Open MAGO Kit API/type reference. */
 export function formSetSubmitting(state: FormBodyState, submitting: boolean, error = ""): FormBodyState {
   return { ...state, submitting, error }
 }
 
+/** formSetError — documented for Open MAGO Kit API/type reference. */
 export function formSetError(state: FormBodyState, error: string): FormBodyState {
   return { ...state, error, submitting: false }
 }
 
+/** formSetExternalReady — documented for Open MAGO Kit API/type reference. */
 export function formSetExternalReady(state: FormBodyState, key: string): FormBodyState {
   return { ...state, externalReady: { ...state.externalReady, [key]: true }, error: "" }
 }
 
+/** formInput — documented for Open MAGO Kit API/type reference. */
 export function formInput(state: FormBodyState, field: FormField | undefined) {
   if (!field || field.type === "external") return ""
   return state.custom[field.key] ?? formDisplay(field, state.answers[field.key])
 }
 
+/** formSetDraft — documented for Open MAGO Kit API/type reference. */
 export function formSetDraft(state: FormBodyState, field: FormField | undefined, value: string): FormBodyState {
   if (!field || field.type === "external") return state
   return { ...state, custom: { ...state.custom, [field.key]: value } }
 }
 
+/** formValidate — documented for Open MAGO Kit API/type reference. */
 export function formValidate(form: FormInfo, state: FormBodyState): string | undefined {
   const unsupported = formUnsupported(form)
   if (unsupported) return unsupported
@@ -136,6 +159,7 @@ export function formValidate(form: FormInfo, state: FormBodyState): string | und
   }
 }
 
+/** formAnswer — documented for Open MAGO Kit API/type reference. */
 export function formAnswer(form: FormInfo, state: FormBodyState): FormAnswer | undefined {
   if (formValidate(form, state)) return
   return Object.fromEntries(
@@ -146,12 +170,14 @@ export function formAnswer(form: FormInfo, state: FormBodyState): FormAnswer | u
   )
 }
 
+/** formReply — documented for Open MAGO Kit API/type reference. */
 export function formReply(form: MiniFormRequest, state: FormBodyState): FormReply | undefined {
   const answer = formAnswer(form, state)
   if (!answer) return
   return { sessionID: form.sessionID, formID: form.id, answer, location: form.location }
 }
 
+/** formSetField — documented for Open MAGO Kit API/type reference. */
 export function formSetField(state: FormBodyState, form: FormInfo, index: number): FormBodyState {
   const bounded = Math.max(0, Math.min(form.fields.length, index))
   const field = form.fields[bounded]
@@ -164,6 +190,7 @@ export function formSetField(state: FormBodyState, form: FormInfo, index: number
   }
 }
 
+/** formPick — documented for Open MAGO Kit API/type reference. */
 export function formPick(state: FormBodyState, form: FormInfo): FormBodyState {
   const field = formCurrent(form, state)
   if (!field || field.type === "external" || formTextual(field)) return state
@@ -186,6 +213,7 @@ export function formPick(state: FormBodyState, form: FormInfo): FormBodyState {
   return formSetField(next, form, formSingle(form) ? state.field : state.field + 1)
 }
 
+/** formCommitInput — documented for Open MAGO Kit API/type reference. */
 export function formCommitInput(state: FormBodyState, form: FormInfo, text: string): FormBodyState {
   const field = formCurrent(form, state)
   if (!field || field.type === "external" || field.type === "boolean") return state
@@ -214,6 +242,7 @@ export function formCommitInput(state: FormBodyState, form: FormInfo, text: stri
   }
 }
 
+/** formAcknowledge — documented for Open MAGO Kit API/type reference. */
 export function formAcknowledge(state: FormBodyState, form: FormInfo): FormBodyState {
   const field = formCurrent(form, state)
   if (field?.type !== "external" || !state.externalReady[field.key]) return state
@@ -225,10 +254,12 @@ export function formAcknowledge(state: FormBodyState, form: FormInfo): FormBodyS
   return formSetField(next, form, formSingle(form) ? state.field : state.field + 1)
 }
 
+/** formDisplay — documented for Open MAGO Kit API/type reference. */
 export function formDisplay(field: FormAnswerField, value: FormValue | undefined) {
   return formDisplayValue(field, value, "")
 }
 
+/** formErrorMessage — documented for Open MAGO Kit API/type reference. */
 export function formErrorMessage(error: unknown) {
   if (typeof error === "string" && error.trim()) return error
   if (error && typeof error === "object") {

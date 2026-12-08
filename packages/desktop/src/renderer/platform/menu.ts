@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/platform/menu.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Platform } from "@opencode/app/desktop"
 import type { ElectronAPI } from "../api-types"
 import { resetZoom, zoomIn, zoomOut } from "../window/zoom"
@@ -43,6 +49,7 @@ export function bindDesktopMenu(handler: MenuCommandHandler) {
   return () => dispatch({ type: "unbound", handler })
 }
 
+/** createDesktopMenuAction — documented for Open MAGO Kit API/type reference. */
 export function createDesktopMenuAction(api: ElectronAPI): NonNullable<Platform["runDesktopMenuAction"]> {
   return (action) => {
     switch (action) {

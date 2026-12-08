@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/sitemap.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { config } from "~/config"
 import type { ChangelogRelease } from "~/lib/changelog"
 import { changelogTimeline } from "~/lib/changelog-notes"
@@ -47,6 +53,7 @@ const dynamicRoutes: Record<string, (data: SitemapData) => SitemapPage[]> = {
     })),
 }
 
+/** SitemapData — documented for Open MAGO Kit API/type reference. */
 export type SitemapData = { releases: ChangelogRelease[] }
 
 /** A page to list, by its path without the locale. English-only pages are listed once, at their English URL. */

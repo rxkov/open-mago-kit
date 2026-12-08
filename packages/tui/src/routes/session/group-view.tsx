@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/group-view.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, For, Match, Show, Switch } from "solid-js"
 import { RGBA, type Renderable } from "@opentui/core"
 import { useRenderer, type JSX } from "@opentui/solid"
@@ -29,6 +35,7 @@ type GroupProps = Renderers & {
   imagesOutside?: boolean
 }
 
+/** SessionGroupView — documented for Open MAGO Kit API/type reference. */
 export function SessionGroupView(props: Renderers & { row: SessionGroup }) {
   return (
     <Group

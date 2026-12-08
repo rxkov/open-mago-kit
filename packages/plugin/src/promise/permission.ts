@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/promise/permission.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PermissionApi } from "@opencode/client/promise/api"
 import type { Agent } from "@opencode/schema/agent"
 import type { Permission } from "@opencode/schema/permission"
@@ -5,6 +11,7 @@ import type { Session } from "@opencode/schema/session"
 import type { AssertInput } from "../permission.js"
 import type { Hooks } from "./registration.js"
 
+/** PermissionEvaluation — documented for Open MAGO Kit API/type reference. */
 export interface PermissionEvaluation {
   readonly sessionID: Session.ID
   readonly agent?: Agent.ID
@@ -16,10 +23,12 @@ export interface PermissionEvaluation {
   message?: string
 }
 
+/** PermissionHooks — documented for Open MAGO Kit API/type reference. */
 export interface PermissionHooks {
   readonly evaluate: PermissionEvaluation
 }
 
+/** PermissionDomain — documented for Open MAGO Kit API/type reference. */
 export type PermissionDomain = Pick<PermissionApi, "list" | "get" | "reply"> & {
   readonly hook: Hooks<PermissionHooks>
   /**

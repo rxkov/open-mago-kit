@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.6b/messages.sim.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-TUI version of `E.6b/messages.app.ts`: message kinds built by real turns (V08, V10, V11). A session opens with
 // one finished turn; `/compact` runs a real compaction (its summary must use the template's headings); a prompt
 // whose step fails with a provider error; another prompt, then `/undo` shows the revert banner. The step waiting to

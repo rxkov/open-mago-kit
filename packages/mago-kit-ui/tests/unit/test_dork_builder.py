@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_dork_builder.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from osint.dork_builder import build_dorks
 
 

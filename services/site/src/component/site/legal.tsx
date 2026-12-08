@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/legal.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Link, Meta, Title } from "@solidjs/meta"
 import { useSearchParams } from "@solidjs/router"
 import { createEffect, createSignal, For, on, onCleanup, onMount, Show } from "solid-js"

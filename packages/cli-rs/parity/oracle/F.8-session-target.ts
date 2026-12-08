@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/oracle/F.8-session-target.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-ORACLE for crates/store/src/target.rs: runs TypeScript's resolveSessionTarget, createWorktreeLocation, and
 // parseSessionTargetModel over the cases of packages/cli/test/session-target.test.ts and a few more, against a
 // scripted server. Each case records the requests the client sent, what `prepare` saw, and the result or error.

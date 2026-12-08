@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/session-tabs-rail.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal } from "solid-js"
 import type { RGBA } from "@opentui/core"
 import { Keymap } from "../context/keymap"
@@ -5,6 +11,7 @@ import { useTheme } from "../context/theme"
 import { tint } from "../theme/color"
 import type { SessionTabsController } from "./session-tabs"
 
+/** SessionTabsRailControls — documented for Open MAGO Kit API/type reference. */
 export function SessionTabsRailControls(props: {
   width: number
   tabs: SessionTabsController
@@ -68,6 +75,7 @@ export function SessionTabsRailControls(props: {
   )
 }
 
+/** SessionTabHalfRow — documented for Open MAGO Kit API/type reference. */
 export function SessionTabHalfRow(props: {
   top: number
   edge: "top" | "bottom"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/picker-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** The most sessions whose filter the window remembers; the least recently changed go first. */
 export const PICKER_MAX_SESSIONS = 40
 
@@ -34,6 +40,7 @@ export type PickerState =
     }
   | { readonly status: "disposed" }
 
+/** PickerEvent — documented for Open MAGO Kit API/type reference. */
 export type PickerEvent =
   /** "Open file" ran. A background open leaves keyboard focus where it is. */
   | {
@@ -52,10 +59,12 @@ export type PickerEvent =
   | { readonly type: "focus.ended"; readonly request: number }
   | { readonly type: "disposed" }
 
+/** PickerEffect — documented for Open MAGO Kit API/type reference. */
 export type PickerEffect =
   | { readonly type: "start-focus-timer"; readonly request: number; readonly timeoutMs: number }
   | { readonly type: "cancel-focus-timer" }
 
+/** PickerTransition — documented for Open MAGO Kit API/type reference. */
 export type PickerTransition = { readonly state: PickerState; readonly effects: readonly PickerEffect[] }
 
 /** Where a filter input shows. */
@@ -71,6 +80,7 @@ const CANCEL: readonly PickerEffect[] = [{ type: "cancel-focus-timer" }]
 
 // Fresh objects, never shared constants: the renderer keeps this state in a Solid store, which writes into the
 // objects it holds.
+/** createPickerState — documented for Open MAGO Kit API/type reference. */
 export function createPickerState(): PickerState {
   return { status: "active", issued: 0, filters: {}, focus: noFocus() }
 }
@@ -79,6 +89,7 @@ function noFocus(): PickerFocus {
   return { status: "none" }
 }
 
+/** transitionPicker — documented for Open MAGO Kit API/type reference. */
 export function transitionPicker(state: PickerState, event: PickerEvent): PickerTransition {
   if (state.status === "disposed") return { state, effects: NONE }
 
@@ -138,10 +149,12 @@ export function transitionPicker(state: PickerState, event: PickerEvent): Picker
   return update(state, state.filters, ended ? noFocus() : state.focus)
 }
 
+/** pickerFilterText — documented for Open MAGO Kit API/type reference. */
 export function pickerFilterText(state: PickerState, sessionKey: string) {
   return state.status === "active" ? (state.filters[sessionKey]?.text ?? "") : ""
 }
 
+/** pickerBrowsing — documented for Open MAGO Kit API/type reference. */
 export function pickerBrowsing(state: PickerState, sessionKey: string) {
   return state.status === "active" ? (state.filters[sessionKey]?.browsing ?? false) : false
 }

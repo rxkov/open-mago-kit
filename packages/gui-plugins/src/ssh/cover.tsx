@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/ssh/cover.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { Icon } from "@opencode/ui/icon"
 import { Loader } from "@opencode/ui/loader"
@@ -6,6 +12,7 @@ import { createKeyed, usePlugin } from "@opencode/plugin/gui"
 import { sshName } from "./name"
 import type { SshController } from "./state"
 
+/** SshCover — documented for Open MAGO Kit API/type reference. */
 export function SshCover(props: { id: string; ssh: SshController }) {
   const plugin = usePlugin()
   const item = () => props.ssh.item(props.id)

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/message-timeline.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, onCleanup, Show, type Accessor, type JSX } from "solid-js"
 import { Predicate } from "effect"
 import { abort } from "@opencode/util/abort"
@@ -51,6 +57,7 @@ type SessionBackground = {
   move: () => Promise<void>
 }
 
+/** BackgroundMoveHint — documented for Open MAGO Kit API/type reference. */
 export function BackgroundMoveHint(props: { keybind?: string[]; onMove?: () => void }) {
   const language = useLanguage()
   const command = useCommand()
@@ -105,6 +112,7 @@ type MessageTimelineProps = {
   search?: JSX.Element
 }
 
+/** MessageTimeline — documented for Open MAGO Kit API/type reference. */
 export function MessageTimeline(props: MessageTimelineProps) {
   const settings = useSettings()
 

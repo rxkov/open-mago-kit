@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/compaction.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageCompaction } from "@opencode/client/promise"
 import { Card } from "@opencode/ui/card"
 import { useI18n } from "@opencode/ui/context/i18n"

@@ -1,32 +1,46 @@
+/**
+ * @file packages/schema/src/space.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Space from "./space.js"
 
 import { Schema } from "effect"
 import { ephemeral, inventory } from "./event.js"
 import { NonNegativeInt, optional } from "./schema.js"
 
+/** Name — documented for Open MAGO Kit API/type reference. */
 export const Name = Schema.String.check(Schema.isPattern(/^[A-Za-z0-9._-]{1,128}$/u)).annotate({
   identifier: "Space.Name",
   description: "Client-chosen namespace: 1-128 letters, digits, '.', '_' or '-'.",
 })
+/** Name — documented for Open MAGO Kit API/type reference. */
 export type Name = typeof Name.Type
 
+/** Key — documented for Open MAGO Kit API/type reference. */
 export const Key = Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(1024)).annotate({
   identifier: "Space.Key",
 })
+/** Key — documented for Open MAGO Kit API/type reference. */
 export type Key = typeof Key.Type
 
 /** An opaque string the server stores and sends back unchanged; its format, such as JSON text, is up to the client. */
 export const Value = Schema.String.annotate({ identifier: "Space.Value" })
+/** Value — documented for Open MAGO Kit API/type reference. */
 export type Value = typeof Value.Type
 
 /** A value always goes out as one event, so a write is capped at 1 MiB of UTF-8. */
 export const MaxValueBytes = 1024 * 1024
 
+/** Entry — documented for Open MAGO Kit API/type reference. */
 export interface Entry extends Schema.Schema.Type<typeof Entry> {}
+/** Entry — documented for Open MAGO Kit API/type reference. */
 export const Entry = Schema.Struct({ key: Key, value: Value }).annotate({ identifier: "Space.Entry" })
 
 /** Server-issued, per space: every write in a space gets the next revision, and revisions are never reused. */
 export const Revision = NonNegativeInt.annotate({ identifier: "Space.Revision" })
+/** Revision — documented for Open MAGO Kit API/type reference. */
 export type Revision = typeof Revision.Type
 
 /** Identifies the database that issued a space's revisions; a revision is only usable with the same epoch. */
@@ -46,20 +60,24 @@ const page = {
 
 /** A sync page that replaces everything the client held for the space. */
 export interface Snapshot extends Schema.Schema.Type<typeof Snapshot> {}
+/** Snapshot — documented for Open MAGO Kit API/type reference. */
 export const Snapshot = Schema.Struct({ type: Schema.tag("snapshot"), ...page }).annotate({
   identifier: "Space.Snapshot",
 })
 
 /** A sync page with the final values of the keys changed after the previous page, and the keys deleted since. */
 export interface Delta extends Schema.Schema.Type<typeof Delta> {}
+/** Delta — documented for Open MAGO Kit API/type reference. */
 export const Delta = Schema.Struct({ type: Schema.tag("delta"), ...page, deleted: Schema.Array(Key) }).annotate({
   identifier: "Space.Delta",
 })
 
+/** Page — documented for Open MAGO Kit API/type reference. */
 export const Page = Schema.Union([Snapshot, Delta]).pipe(
   Schema.toTaggedUnion("type"),
   Schema.annotate({ identifier: "Space.Page" }),
 )
+/** Page — documented for Open MAGO Kit API/type reference. */
 export type Page = typeof Page.Type
 
 /** Sent instead of the changes when they no longer fit one batch or the cursor is unusable: sync and subscribe again. */
@@ -72,6 +90,7 @@ const Deleted = ephemeral({
   type: "experimental.space.deleted",
   schema: { space: Name, key: Key, revision: Revision },
 })
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = {
   Resync,
   Updated,

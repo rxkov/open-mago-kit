@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/src/settings/workspaces/project-folder-missing.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Icon } from "@opencode/ui/icon"
 import { Show } from "solid-js"
 import { useLanguage } from "@/runtime/i18n/language"
 import { useWorkspaceLocation } from "@/workspaces/location"
 import "./project.css"
 
+/** ProjectFolderMissing — documented for Open MAGO Kit API/type reference. */
 export function ProjectFolderMissing() {
   const language = useLanguage()
   const location = useWorkspaceLocation()

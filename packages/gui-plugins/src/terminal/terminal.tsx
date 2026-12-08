@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/terminal.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { withAlpha } from "@opencode/ui/theme/color"
 import { useTheme } from "@opencode/ui/theme/context"
 import { resolveThemeVariant } from "@opencode/ui/theme/resolve"
@@ -152,6 +158,7 @@ const useTerminalUiBindings = (input: {
   input.cleanups.push(() => input.term.textarea?.removeEventListener("blur", handleTextareaBlur))
 }
 
+/** Terminal — documented for Open MAGO Kit API/type reference. */
 export const Terminal = (props: TerminalProps) => {
   const plugin = usePlugin()
   const appearance = plugin.appearance

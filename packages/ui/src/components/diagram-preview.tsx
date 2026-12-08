@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/diagram-preview.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Dialog as Kobalte, useDialogContext } from "@kobalte/core/dialog"
 import { makeEventListener } from "@solid-primitives/event-listener"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
@@ -20,6 +26,7 @@ import {
   type ZoomView,
 } from "./image-zoom"
 
+/** DiagramPreviewProps — documented for Open MAGO Kit API/type reference. */
 export interface DiagramPreviewProps {
   /** The diagram to show, which the preview takes over: pass a copy of one still on the page. */
   svg: SVGSVGElement

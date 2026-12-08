@@ -1,5 +1,12 @@
+/**
+ * @file packages/desktop/src/main/native/menu-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { MenubarEntry } from "./menu"
 
+/** MenubarProvider — documented for Open MAGO Kit API/type reference. */
 export type MenubarProvider = () => readonly MenubarEntry[]
 
 /**
@@ -10,6 +17,7 @@ export type MenuState<Deps> =
   | { readonly status: "uninstalled"; readonly provider: MenubarProvider }
   | { readonly status: "installed"; readonly deps: Deps; readonly provider: MenubarProvider }
 
+/** MenuEvent — documented for Open MAGO Kit API/type reference. */
 export type MenuEvent<Deps> =
   | { readonly type: "installed"; readonly deps: Deps }
   | { readonly type: "provider.changed"; readonly provider: MenubarProvider }
@@ -17,17 +25,21 @@ export type MenuEvent<Deps> =
   | { readonly type: "refreshed" }
   | { readonly type: "disposed" }
 
+/** MenuCommand — documented for Open MAGO Kit API/type reference. */
 export type MenuCommand<Deps> = { readonly type: "build"; readonly deps: Deps; readonly provider: MenubarProvider }
 
+/** MenuTransition — documented for Open MAGO Kit API/type reference. */
 export type MenuTransition<Deps> = {
   readonly state: MenuState<Deps>
   readonly commands: readonly MenuCommand<Deps>[]
 }
 
+/** createMenuState — documented for Open MAGO Kit API/type reference. */
 export function createMenuState<Deps>(): MenuState<Deps> {
   return { status: "uninstalled", provider: () => [] }
 }
 
+/** transitionMenu — documented for Open MAGO Kit API/type reference. */
 export function transitionMenu<Deps>(state: MenuState<Deps>, event: MenuEvent<Deps>): MenuTransition<Deps> {
   if (event.type === "installed") return build({ status: "installed", deps: event.deps, provider: state.provider })
 

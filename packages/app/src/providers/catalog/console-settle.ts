@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/catalog/console-settle.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, onCleanup, untrack } from "solid-js"
 import {
   createConsoleSettleState,
@@ -8,6 +14,7 @@ import {
 } from "./settle-machine"
 
 // Polls the catalog until the Console workspace's providers load, the deadline passes, or the owner goes away.
+/** createConsoleCatalogSettler — documented for Open MAGO Kit API/type reference. */
 export function createConsoleCatalogSettler(input: { isLoaded: () => boolean; sync: () => Promise<void> }) {
   const [settle, setSettle] = createSignal(createConsoleSettleState())
   const pending = new Map<number, (outcome: ConsoleSettleOutcome) => void>()

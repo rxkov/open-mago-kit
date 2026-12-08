@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Model from "./model.js"
 
 import { Schema, Struct } from "effect"
@@ -8,15 +14,21 @@ import { Money } from "./money.js"
 import { FreeformFormat } from "./tool.js"
 import { ephemeral, inventory } from "./event.js"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Schema.String.pipe(Schema.brand("Model.ID"))
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = typeof ID.Type
 
 const Updated = ephemeral({ type: "model.updated", schema: {} })
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = { Updated, Definitions: inventory(Updated) }
 
+/** VariantID — documented for Open MAGO Kit API/type reference. */
 export const VariantID = Schema.String.pipe(Schema.brand("Model.VariantID"))
+/** VariantID — documented for Open MAGO Kit API/type reference. */
 export type VariantID = typeof VariantID.Type
 
+/** Ref — documented for Open MAGO Kit API/type reference. */
 export const Ref = Schema.Struct({
   id: ID,
   providerID: Provider.ID,
@@ -42,11 +54,15 @@ export const Ref = Schema.Struct({
       },
     })),
   )
+/** Ref — documented for Open MAGO Kit API/type reference. */
 export interface Ref extends Schema.Schema.Type<typeof Ref> {}
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Compatibility, MaxTokensField, MediaInput, ReasoningField }
 
+/** Family — documented for Open MAGO Kit API/type reference. */
 export const Family = Schema.String.pipe(Schema.brand("Model.Family"))
+/** Family — documented for Open MAGO Kit API/type reference. */
 export type Family = typeof Family.Type
 
 /**
@@ -54,16 +70,19 @@ export type Family = typeof Family.Type
  * sessions; an unset type means chat. Realtime models that answer in speech are offered as voice models.
  */
 export type Type = "chat" | "decision" | "image" | "video" | "realtime" | "embedding" | "transcription" | (string & {})
+/** Type — documented for Open MAGO Kit API/type reference. */
 export const Type: Schema.Codec<Type> = Schema.Union([
   Schema.Literals(["chat", "decision", "image", "video", "realtime", "embedding", "transcription"]),
   Schema.String,
 ]).annotate({ identifier: "Model.Type" })
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export const Settings = Schema.StructWithRest(
   Schema.Struct(Struct.pick(Provider.Settings.schema.fields, ["compaction", "cache", "encoding"])),
   // Provider packages may define arbitrary model-level options beyond OpenCode's shared compaction policy.
   [Schema.Record(Schema.String, Schema.Any)],
 ).annotate({ identifier: "Model.Settings" })
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = typeof Settings.Type
 
 // Variants switch request settings. The prompt cache belongs to the model, so a variant can't change it.
@@ -72,13 +91,16 @@ const VariantSettings = Schema.StructWithRest(
   Settings.records,
 ).annotate({ identifier: "Model.VariantSettings" })
 
+/** Overlays — documented for Open MAGO Kit API/type reference. */
 export const Overlays = {
   settings: Settings.pipe(optional),
   headers: Schema.Record(Schema.String, Schema.String).pipe(optional),
   body: Schema.Record(Schema.String, Schema.Any).pipe(optional),
 }
 
+/** Capabilities — documented for Open MAGO Kit API/type reference. */
 export interface Capabilities extends Schema.Schema.Type<typeof Capabilities> {}
+/** Capabilities — documented for Open MAGO Kit API/type reference. */
 export const Capabilities = Schema.Struct({
   tools: Schema.Boolean,
   /** Freeform tool input formats advertised by the selected API. Absent or empty means JSON tools only. */
@@ -95,7 +117,9 @@ export const Capabilities = Schema.Struct({
     })),
   )
 
+/** Cost — documented for Open MAGO Kit API/type reference. */
 export interface Cost extends Schema.Schema.Type<typeof Cost> {}
+/** Cost — documented for Open MAGO Kit API/type reference. */
 export const Cost = Schema.Struct({
   tier: Schema.Struct({
     type: Schema.tag("context"),
@@ -109,7 +133,9 @@ export const Cost = Schema.Struct({
   }),
 }).annotate({ identifier: "Model.Cost" })
 
+/** Variant — documented for Open MAGO Kit API/type reference. */
 export interface Variant extends Schema.Schema.Type<typeof Variant> {}
+/** Variant — documented for Open MAGO Kit API/type reference. */
 export const Variant = Schema.Struct({
   id: VariantID,
   ...Overlays,
@@ -121,6 +147,7 @@ export const Variant = Schema.Struct({
  * it as a speed of that model instead of listing it.
  */
 export interface Speed extends Schema.Schema.Type<typeof Speed> {}
+/** Speed — documented for Open MAGO Kit API/type reference. */
 export const Speed = Schema.Struct({
   /** The same provider's model at its standard speed. */
   base: ID,
@@ -130,7 +157,9 @@ export const Speed = Schema.Struct({
   faster: Schema.Boolean,
 }).annotate({ identifier: "Model.Speed" })
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export interface Info extends Schema.Schema.Type<typeof Info> {}
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Schema.Struct({
   id: ID,
   modelID: ID,

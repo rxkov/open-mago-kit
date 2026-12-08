@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/ui/src/forms/select/select.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 @import "../../navigation/menu/menu.css";
 
 /* Above modal dialogs (z-index 50); matches legacy select-content. */

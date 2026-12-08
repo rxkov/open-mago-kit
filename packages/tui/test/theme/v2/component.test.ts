@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/theme/v2/component.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { createSignal } from "solid-js"
 import { RGBA } from "@opentui/core"

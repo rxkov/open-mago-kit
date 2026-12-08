@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/mcp/instructions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as McpInstructions from "./instructions.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -54,13 +60,16 @@ function catalogPaths(
   })
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /** Lists instructions for MCP servers that have at least one tool in the Session's tool snapshot. */
   readonly load: (tools: Pick<Tool.Snapshot, "definitions" | "codeModeCatalog">) => Effect.Effect<Instructions.List>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/McpInstructions") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -105,4 +114,5 @@ export const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({ service: Service, layer, deps: [Mcp.node] })

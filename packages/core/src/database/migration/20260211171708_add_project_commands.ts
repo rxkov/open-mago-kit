@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/migration/20260211171708_add_project_commands.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import type { DatabaseMigration } from "../migration.js"
 

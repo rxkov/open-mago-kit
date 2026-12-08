@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/auth/login.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { intro, log, outro, select, spinner, text } from "@clack/prompts"
 import { Effect, Option } from "effect"
 import type { FormAnswer, IntegrationInfo, OpenCodeClient } from "@opencode/client"
@@ -77,6 +83,7 @@ const findIntegration = Effect.fn("cli.auth.login.integration")(function* (clien
 })
 
 // OpenCode Go connects through OpenCode, so it's only offered to people who already saved a Go key.
+/** loginChoices — documented for Open MAGO Kit API/type reference. */
 export function loginChoices(integrations: IntegrationInfo[]): IntegrationChoice[] {
   return integrations
     .filter((integration) => connectMethods(integration).length > 0)
@@ -170,6 +177,7 @@ const keyLogin = Effect.fn("cli.auth.login.key")(function* (
   )
 })
 
+/** oauthLogin — documented for Open MAGO Kit API/type reference. */
 export const oauthLogin = Effect.fn("cli.auth.login.oauth")(function* (
   client: OpenCodeClient,
   integration: IntegrationInfo,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/sequence/parser.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   firstMeaningfulMermaidLine,
   meaningfulNumberedMermaidLines,
@@ -117,10 +123,12 @@ function ensureParticipant(
   participants.push({ id, label })
 }
 
+/** isMermaidSequenceDiagram — documented for Open MAGO Kit API/type reference. */
 export function isMermaidSequenceDiagram(content: string): boolean {
   return firstMeaningfulMermaidLine(content)?.toLowerCase() === "sequencediagram"
 }
 
+/** parseMermaidSequenceDiagram — documented for Open MAGO Kit API/type reference. */
 export function parseMermaidSequenceDiagram(content: string): SequenceDiagram {
   const participants: SequenceParticipant[] = []
   const messages: SequenceMessage[] = []

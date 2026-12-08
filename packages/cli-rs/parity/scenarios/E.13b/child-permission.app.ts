@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.13b/child-permission.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A child session prompts for its own permission request, and the prompt hides the composer the child shows in place
 // of a prompt (`composerVisible`, #64343). Enter allows it once; the composer comes back.
 import { assistant, defineApp, session, user } from "../../lib/app"

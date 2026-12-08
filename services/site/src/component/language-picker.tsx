@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/language-picker.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show, createSignal, createUniqueId, onCleanup, onMount } from "solid-js"
 import { useLocation, useNavigate } from "@solidjs/router"
 import { IconChevron } from "~/component/icon"

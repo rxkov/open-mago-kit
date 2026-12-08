@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/spinner.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, Show } from "solid-js"
 import { useTheme } from "../context/theme"
 import { useConfig } from "../config"
@@ -7,8 +13,10 @@ import "./spinner-renderable"
 import { SPINNER_FRAMES } from "./spinner-frames"
 import { ShimmerText } from "./shimmer-text"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { SPINNER_FRAMES } from "./spinner-frames"
 
+/** Spinner — documented for Open MAGO Kit API/type reference. */
 export function Spinner(props: { children?: JSX.Element; color?: RGBA; shimmer?: RGBA }) {
   const theme = useTheme()
   const config = useConfig().data

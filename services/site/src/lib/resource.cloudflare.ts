@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/resource.cloudflare.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The Worker's bindings, in the shape SST's Resource had: `Resource.App.stage` and
 // `Resource.NAME.value`. STAGE is a text binding in cloudflare.config.ts; the other names are
 // Worker secrets set on the site Worker. Reading a name that isn't bound throws, as SST's Resource
@@ -5,10 +11,12 @@
 import { env } from "cloudflare:workers"
 import type { AssetsBinding, Resources } from "./resource.node"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { waitUntil } from "cloudflare:workers"
 
 const bindings = env
 
+/** Resource — documented for Open MAGO Kit API/type reference. */
 export const Resource = new Proxy({} as Resources, {
   get(_target, name: string) {
     if (name === "App") return { stage: bindings.STAGE === "production" ? "production" : "dev" }

@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/src/session/timeline/search-bar.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Icon } from "@opencode/ui/icon"
 import "@opencode/ui/text-input.css"
 import { For, Show } from "solid-js"
 import type { TimelineSearchController } from "./search-controller"
 import "./search-bar.css"
 
+/** TimelineSearchBar — documented for Open MAGO Kit API/type reference. */
 export function TimelineSearchBar(props: { controller: TimelineSearchController }) {
   const c = props.controller
 

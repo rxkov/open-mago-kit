@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/U.4b-grammars.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixtures of highlighted code, one per grammar of the default build but TypeScript (U.4a has it): each snippet
 // of the corpus below (written to parity/fixtures/U.4b/corpus.json for Rust) in <code conceal={false} fg={text.base}>,

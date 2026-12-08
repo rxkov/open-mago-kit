@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/host.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PluginHost from "./host.js"
 
 import { Plugin } from "@opencode/plugin/effect"
@@ -52,6 +58,7 @@ const isRpcType = (type: string): type is RpcEvent["type"] => type.startsWith("r
 const isRpcEvent = (event: Event.Payload): event is RpcEvent => isRpcType(event.type)
 const isPublicEvent = (event: Event.Payload): event is EventManifest.ServerEvent | RpcEvent =>
   EventManifest.isServer(event) || isRpcEvent(event)
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = Effect.fn("PluginHost.make")(function* (plugin: Pick<Interface, "list">, pluginID: string) {
   const app = yield* App.Service
   const agents = yield* Agent.Service
@@ -648,6 +655,7 @@ export const make = Effect.fn("PluginHost.make")(function* (plugin: Pick<Interfa
   return context
 })
 
+/** requirements — documented for Open MAGO Kit API/type reference. */
 export const requirements = LayerNode.group([
   App.node,
   Agent.node,
@@ -680,6 +688,7 @@ export const requirements = LayerNode.group([
   LocationServiceMap.node,
 ])
 
+/** storage — documented for Open MAGO Kit API/type reference. */
 export function storage(kv: KV.Interface, pluginID: string): Plugin.Context["storage"] {
   const namespace = `plugin:${pluginID
     .split("")

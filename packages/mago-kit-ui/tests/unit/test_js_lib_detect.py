@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_js_lib_detect.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.js_lib_detect import detect_js_libs
 
 

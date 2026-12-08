@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/comments.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, jest, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { COMMENT_FOCUS_TIMEOUT_MS } from "./comment-focus-machine"

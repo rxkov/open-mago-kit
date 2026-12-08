@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/search-catalog.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { useLanguage } from "@/runtime/i18n/language"
 import type { SettingsProjectTab, SettingsRootTab, SettingsServerTab } from "./surface"
 
@@ -15,6 +21,7 @@ type Entry<Tab> = {
   available?: "desktop" | "linux" | "browser" | "mobile"
 }
 
+/** clientSettings — documented for Open MAGO Kit API/type reference. */
 export const clientSettings: Entry<SettingsRootTab>[] = [
   { tab: "general", label: "settings.tab.preferences" },
   {
@@ -287,6 +294,7 @@ export const clientSettings: Entry<SettingsRootTab>[] = [
 ]
 
 // Pages showing the selected server, and rows of its card on the Servers page.
+/** serverSettings — documented for Open MAGO Kit API/type reference. */
 export const serverSettings: Entry<SettingsServerTab | "servers">[] = [
   { tab: "projects", label: "settings.tab.projects" },
   { tab: "workspaces", label: "settings.tab.workspaces", keywords: "workspaces disk usage cleanup delete" },
@@ -315,6 +323,7 @@ export const serverSettings: Entry<SettingsServerTab | "servers">[] = [
   },
 ]
 
+/** projectSettings — documented for Open MAGO Kit API/type reference. */
 export const projectSettings: Entry<SettingsProjectTab>[] = [
   { tab: "general", label: "project.settings.name.title", target: "settings-project-name", keywords: "rename" },
   { tab: "general", label: "dialog.project.edit.icon", target: "settings-project-icon" },

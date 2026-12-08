@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/project-session-row.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, onCleanup, Show, untrack, type JSX } from "solid-js"
 import { useQueryClient } from "@tanstack/solid-query"
 import type { SessionInfo } from "@opencode/client/promise"
@@ -33,6 +39,7 @@ import { ProjectIcon } from "@/shell/layout/project-icon"
 import { MutedIcon } from "./tab-nav"
 import "./tab-nav.css"
 
+/** ProjectSessionRow — documented for Open MAGO Kit API/type reference. */
 export function ProjectSessionRow(props: {
   server: ServerConnection.Key
   session: SessionInfo
@@ -233,6 +240,7 @@ export function ProjectSessionRow(props: {
   )
 }
 
+/** RenameDialog — documented for Open MAGO Kit API/type reference. */
 export function RenameDialog(props: { title: string; onRename: (title: string) => Promise<void> }) {
   const language = useLanguage()
 

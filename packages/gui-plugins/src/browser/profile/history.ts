@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/history.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { DatabaseSync } from "node:sqlite"
 import { MAX_PAGES, MAX_URL_LENGTH, webPage, type PageVisit } from "../history"
 import { snapshotDatabase, type SnapshotScratch } from "./database"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/auth-login-choices.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { IntegrationInfo } from "@opencode/client"
 import { loginChoices } from "../src/commands/handlers/auth/login"

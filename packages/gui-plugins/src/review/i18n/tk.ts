@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/tk.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "Syn",
   "tab.count.one": "{{count}} faýl üýtgedi",

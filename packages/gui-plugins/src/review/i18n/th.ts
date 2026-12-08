@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/th.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "ตรวจสอบ",
   "tab.count.one": "มีการเปลี่ยนแปลงไฟล์ {{count}} ไฟล์",

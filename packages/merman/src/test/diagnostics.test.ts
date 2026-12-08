@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/test/diagnostics.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { MermaidSyntaxError } from "../diagnostics.js"
 import { renderGitGraphDiagram } from "../gitgraph/diagram.js"

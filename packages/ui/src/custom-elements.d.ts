@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/custom-elements.d.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DIFFS_TAG_NAME } from "@pierre/diffs"
 
 /**
@@ -14,4 +20,5 @@ declare module "solid-js" {
   }
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export {}

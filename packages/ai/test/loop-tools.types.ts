@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/loop-tools.types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { ai, tool } from "../src/effect.js"
 import * as OpenAIChat from "../src/protocols/openai-chat.js"

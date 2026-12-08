@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/storage-sync.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Option, Schema } from "effect"
 import type { Persisted, Storage } from "@opencode/plugin/gui/main"
 import { method, none, optional, type ApiModule, type Emit, type Wire } from "./api"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.1/model-invalid.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `--model` without a provider (T27): a warning toast on the home.
 import { defineApp, HOME_PLACEHOLDER } from "../../lib/app"
 

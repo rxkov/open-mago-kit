@@ -1,11 +1,19 @@
+/**
+ * @file packages/core/test/fixture/v1-config/lsp.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigLSPV1 from "./lsp"
 
 import { Schema } from "effect"
 
+/** Disabled — documented for Open MAGO Kit API/type reference. */
 export const Disabled = Schema.Struct({
   disabled: Schema.Literal(true),
 })
 
+/** Entry — documented for Open MAGO Kit API/type reference. */
 export const Entry = Schema.Union([
   Disabled,
   Schema.Struct({
@@ -19,6 +27,7 @@ export const Entry = Schema.Union([
 
 // Keep this list aligned with the builtin servers in opencode's LSP runtime.
 // Custom servers must declare extensions because the runtime cannot infer them.
+/** builtinServerIds — documented for Open MAGO Kit API/type reference. */
 export const builtinServerIds = [
   "deno",
   "typescript",
@@ -60,6 +69,7 @@ export const builtinServerIds = [
   "julials",
 ]
 
+/** requiresExtensionsForCustomServers — documented for Open MAGO Kit API/type reference. */
 export const requiresExtensionsForCustomServers = Schema.makeFilter<
   boolean | Record<string, Schema.Schema.Type<typeof Entry>>
 >((data) => {
@@ -73,8 +83,10 @@ export const requiresExtensionsForCustomServers = Schema.makeFilter<
   return ok ? undefined : "For custom LSP servers, 'extensions' array is required."
 })
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Schema.Union([Schema.Boolean, Schema.Record(Schema.String, Entry)]).check(
   requiresExtensionsForCustomServers,
 )
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = Schema.Schema.Type<typeof Info>

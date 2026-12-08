@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/anthropic-messages.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Buffer } from "node:buffer"
 import { Effect, Option, Schema, SchemaGetter } from "effect"
 import { Tool } from "@opencode/schema/tool"
@@ -36,8 +42,11 @@ import { Lifecycle } from "./utils/lifecycle.js"
 import { ToolStream } from "./utils/tool-stream.js"
 
 const ADAPTER = "anthropic-messages"
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.anthropic.com/v1"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/messages"
+/** DEFAULT_MAX_TOKENS — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_MAX_TOKENS = 32_000
 const MIN_THINKING_BUDGET = 1_024
 const DEFAULT_EFFORT = "high"
@@ -53,13 +62,17 @@ const SSE_EVENTS = new Set([
   "ping",
   "error",
 ])
+/** framing — documented for Open MAGO Kit API/type reference. */
 export const framing = Framing.sseEvents(SSE_EVENTS)
 
+/** ThinkingInput — documented for Open MAGO Kit API/type reference. */
 export type ThinkingInput = typeof Thinking.Encoded
 /** Caller-facing provider options; unknown keys are accepted and ignored. `Options.Type` is the wire-ready form. */
 export type OptionsInput = ProviderOptions & typeof Options.Encoded
+/** ProviderOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type ProviderOptionsInput = OptionsInput
 
+/** ContextManagement — documented for Open MAGO Kit API/type reference. */
 export const ContextManagement = Schema.Struct({
   edits: Schema.Array(
     Schema.Struct({
@@ -75,6 +88,7 @@ export const ContextManagement = Schema.Struct({
     }),
   ),
 })
+/** ContextManagement — documented for Open MAGO Kit API/type reference. */
 export type ContextManagement = typeof ContextManagement.Type
 
 // =============================================================================
@@ -417,7 +431,9 @@ const AnthropicBodyFields = {
   service_tier: Schema.optional(AnthropicServiceTier),
   speed: Schema.optional(AnthropicSpeed),
 }
+/** AnthropicMessagesBody — documented for Open MAGO Kit API/type reference. */
 export const AnthropicMessagesBody = Schema.Struct(AnthropicBodyFields)
+/** AnthropicMessagesBody — documented for Open MAGO Kit API/type reference. */
 export type AnthropicMessagesBody = Schema.Schema.Type<typeof AnthropicMessagesBody>
 
 const AnthropicIterationUsage = Schema.StructWithRest(
@@ -1593,6 +1609,7 @@ export const protocol = Protocol.make({
   toolUpdates,
 })
 
+/** transport — documented for Open MAGO Kit API/type reference. */
 export const transport = <
   Body extends Pick<AnthropicMessagesBody, "messages" | "context_management" | "thinking" | "speed">,
 >() => {
@@ -1648,6 +1665,7 @@ function requiredBetaHeaders(
   return betas
 }
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export const route = Route.make({
   id: ADAPTER,
   provider: "anthropic",

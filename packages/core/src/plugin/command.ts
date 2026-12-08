@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/command.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as CommandPlugin from "./command.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -8,6 +14,7 @@ import { Mcp } from "../mcp/index.js"
 import PROMPT_INITIALIZE from "./command/initialize.txt"
 import PROMPT_REVIEW from "./command/review.txt"
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.command",
   effect: Effect.fn(function* (ctx) {

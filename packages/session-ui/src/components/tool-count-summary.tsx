@@ -1,12 +1,20 @@
+/**
+ * @file packages/session-ui/src/components/tool-count-summary.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Index, createMemo } from "solid-js"
 import { useI18n, type UiI18nPluralKey } from "@opencode/ui/context"
 import { AnimatedCountLabel } from "./tool-count-label"
 
+/** CountItem — documented for Open MAGO Kit API/type reference. */
 export type CountItem = {
   key: UiI18nPluralKey
   count: number
 }
 
+/** AnimatedCountList — documented for Open MAGO Kit API/type reference. */
 export function AnimatedCountList(props: { items: CountItem[]; fallback?: string; class?: string }) {
   const i18n = useI18n()
   const firstPositive = createMemo(() => props.items.findIndex((item) => item.count > 0))

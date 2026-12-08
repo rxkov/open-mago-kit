@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/tab-pulse.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { OptimizedBuffer, Renderable, RGBA, type RenderableOptions, type RenderContext } from "@opentui/core"
 import { extend } from "@opentui/solid"
 
@@ -29,7 +35,9 @@ type TabPulseOptions = RenderableOptions<TabPulseRenderable> & {
   onLevel?: (level: number) => void
 }
 
+/** clamp — documented for Open MAGO Kit API/type reference. */
 export const clamp = (value: number) => Math.max(0, Math.min(1, value))
+/** smootherstep — documented for Open MAGO Kit API/type reference. */
 export const smootherstep = (value: number) => value * value * value * (value * (value * 6 - 15) + 10)
 const RUN_DURATION = 2_800
 const RUN_ATTACK = 450
@@ -55,10 +63,12 @@ const GLOW_OPACITY = 0.16
 const DEFAULT_FOREGROUND = RGBA.defaultForeground()
 // The sweep front crosses a 32-cell tab at up to about 24 cells per second, so 20 fps steps it about a cell at a time.
 const PULSE_FPS = 20
+/** intensityAt — documented for Open MAGO Kit API/type reference. */
 export const intensityAt = (index: number, front: number, head: number, tail: number) => {
   const distance = front - index
   return distance < 0 ? smootherstep(clamp(1 + distance / head)) : smootherstep(clamp(1 - distance / tail))
 }
+/** coast — documented for Open MAGO Kit API/type reference. */
 export const coast = (value: number) => {
   const ramp = 0.2
   if (value < ramp) return (value * value) / (2 * ramp * (1 - ramp))
@@ -71,11 +81,15 @@ const attackDecay = (progress: number, attack: number, peak: number, rest: numbe
   progress < attack
     ? peak * smootherstep(clamp(progress / attack))
     : peak - (peak - rest) * smootherstep(clamp((progress - attack) / (1 - attack)))
+/** completionPulseOpacity — documented for Open MAGO Kit API/type reference. */
 export const completionPulseOpacity = (progress: number) => attackDecay(progress, COMPLETION_ATTACK, 1, 0)
+/** glowIgnitionLevel — documented for Open MAGO Kit API/type reference. */
 export const glowIgnitionLevel = (progress: number) =>
   attackDecay(progress, GLOW_IGNITION_ATTACK, GLOW_IGNITION_PEAK, 1)
 const glowIntensityAt = (index: number, tail: number) => smootherstep(clamp(1 - Math.max(0, index - 1) / tail))
+/** tabFlashIntensity — documented for Open MAGO Kit API/type reference. */
 export const tabFlashIntensity = (index: number, tail: number) => glowIntensityAt(index, tail)
+/** unreadGlowIntensity — documented for Open MAGO Kit API/type reference. */
 export const unreadGlowIntensity = (index: number, width: number, maximumTail = GLOW_TAIL) => {
   const tail = Math.min(maximumTail, Math.max(1, width - 2))
   return glowIntensityAt(index, tail)
@@ -87,6 +101,7 @@ const GLOW_RELEASE_DRAIN_FRACTION = GLOW_FADE_OUT / GLOW_RELEASE_DURATION
 const glowReleaseDrain = (progress: number) => fadeOut(clamp(progress / GLOW_RELEASE_DRAIN_FRACTION))
 /** The diffusing glow swells gently above its resting level, then decays to nothing. */
 const glowReleaseSwell = (progress: number) => attackDecay(progress, GLOW_RELEASE_ATTACK, GLOW_RELEASE_PEAK, 0)
+/** blendTabPulseColor — documented for Open MAGO Kit API/type reference. */
 export function blendTabPulseColor(
   output: RGBA,
   background: RGBA,
@@ -757,6 +772,7 @@ declare module "@opentui/solid" {
 
 extend({ tab_pulse: TabPulseRenderable })
 
+/** TabPulse — documented for Open MAGO Kit API/type reference. */
 export function TabPulse(props: {
   top?: number
   width?: number

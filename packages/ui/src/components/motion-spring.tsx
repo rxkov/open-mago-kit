@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/motion-spring.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { attachSpring, motionValue, type SpringOptions } from "@kitlangton/solid-motion"
 import { createComputed, createEffect, createSignal, onCleanup } from "solid-js"
 
@@ -11,6 +17,7 @@ const eq = (a: Opt | undefined, b: Opt | undefined) =>
   a?.mass === b?.mass &&
   a?.velocity === b?.velocity
 
+/** useSpring — documented for Open MAGO Kit API/type reference. */
 export function useSpring<K>(target: () => number, options?: Opt | (() => Opt), snapKey?: () => K) {
   const read = () => (options instanceof Function ? options() : options)
   const [value, setValue] = createSignal(target())

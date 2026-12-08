@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/site-menu.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show, createSignal, createUniqueId, onCleanup, onMount, type JSX } from "solid-js"
 import { ExternalArrow, NewTab } from "./icons"
 import { onCloseMenus } from "./menu-open"

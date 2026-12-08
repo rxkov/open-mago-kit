@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/util/added-patch.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { splitAddedPatch } from "../../src/util/diff"
 

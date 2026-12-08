@@ -1,7 +1,14 @@
+/**
+ * @file packages/app/src/shell/project-navigation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMediaQuery } from "@solid-primitives/media"
 import { usePlatform } from "@/runtime/platform/platform"
 import { useSettings } from "@/settings/model"
 
+/** useProjectNavigation — documented for Open MAGO Kit API/type reference. */
 export function useProjectNavigation() {
   const platform = usePlatform()
 

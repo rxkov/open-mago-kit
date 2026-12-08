@@ -1,3 +1,9 @@
+/**
+ * @file packages/codemode/src/codemode/tool-schema.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { JsonPointer, Schema } from "effect"
 import type { Tool, JsonSchema, SchemaType } from "./tool.js"
 
@@ -5,6 +11,7 @@ const isEffectSchema = (schema: SchemaType): schema is Schema.Decoder<unknown> &
 
 const renderLiteral = (value: unknown): string => JSON.stringify(value) ?? "unknown"
 
+/** identifierSegment — documented for Open MAGO Kit API/type reference. */
 export const identifierSegment = /^[A-Za-z_$][A-Za-z0-9_$]*$/
 
 const renderKey = (name: string): string => (identifierSegment.test(name) ? name : JSON.stringify(name))
@@ -230,6 +237,7 @@ const renderSchema = (
   return "unknown"
 }
 
+/** toTypeScript — documented for Open MAGO Kit API/type reference. */
 export const toTypeScript = (schema: Schema.Top, decoded = false, pretty = false): string => {
   try {
     const document = Schema.toJsonSchemaDocument(decoded ? Schema.toType(schema) : schema, {
@@ -244,6 +252,7 @@ export const toTypeScript = (schema: Schema.Top, decoded = false, pretty = false
   }
 }
 
+/** jsonSchemaToTypeScript — documented for Open MAGO Kit API/type reference. */
 export const jsonSchemaToTypeScript = (schema: JsonSchema, pretty = false): string => {
   try {
     return renderSchema(schema, { definitions: {}, pretty })
@@ -252,12 +261,14 @@ export const jsonSchemaToTypeScript = (schema: JsonSchema, pretty = false): stri
   }
 }
 
+/** InputProperty — documented for Open MAGO Kit API/type reference. */
 export type InputProperty = {
   readonly name: string
   readonly description: string | undefined
   readonly required: boolean
 }
 
+/** inputProperties — documented for Open MAGO Kit API/type reference. */
 export const inputProperties = <R>(tool: Tool<R>): Array<InputProperty> => {
   try {
     const schema = inputDocument(tool)?.schema
@@ -305,11 +316,13 @@ const inputDocument = <R>(tool: Tool<R>) => {
   return schema && { schema, definitions: document.definitions }
 }
 
+/** inputTypeScript — documented for Open MAGO Kit API/type reference. */
 export const inputTypeScript = <R>(tool: Tool<R>, pretty = false): string =>
   isEffectSchema(tool.input) ? toTypeScript(tool.input, false, pretty) : jsonSchemaToTypeScript(tool.input, pretty)
 
 // Effect inputs are empty only when their encoded root is Effect's empty-struct marker, which records and checked
 // structs never are. Raw JSON Schema inputs keep the `{}` rendering check, which treats `{ type: "object" }` as empty.
+/** isEmptyInput — documented for Open MAGO Kit API/type reference. */
 export const isEmptyInput = <R>(tool: Tool<R>): boolean =>
   isEffectSchema(tool.input)
     ? isEffectEmptyStruct(
@@ -317,6 +330,7 @@ export const isEmptyInput = <R>(tool: Tool<R>): boolean =>
       )
     : inputTypeScript(tool) === "{}"
 
+/** outputTypeScript — documented for Open MAGO Kit API/type reference. */
 export const outputTypeScript = <R>(tool: Tool<R>, pretty = false): string =>
   tool.output === undefined
     ? "void"
@@ -324,9 +338,11 @@ export const outputTypeScript = <R>(tool: Tool<R>, pretty = false): string =>
       ? toTypeScript(tool.output, true, pretty)
       : jsonSchemaToTypeScript(tool.output, pretty)
 
+/** decodeInput — documented for Open MAGO Kit API/type reference. */
 export const decodeInput = <R>(tool: Tool<R>, value: unknown): unknown =>
   isEffectSchema(tool.input) ? Schema.decodeUnknownSync(tool.input)(value) : value
 
+/** decodeOutput — documented for Open MAGO Kit API/type reference. */
 export const decodeOutput = <R>(tool: Tool<R>, value: unknown): unknown =>
   tool.output === undefined
     ? undefined

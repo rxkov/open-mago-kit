@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/prompt-paste.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { saveDraft, takeDraft } from "../src/component/prompt/draft-stash"
 import { emptyPrompt, type PromptFile, type PromptInfo } from "../src/prompt/history"

@@ -1,15 +1,24 @@
+/**
+ * @file packages/app/src/shell/tabs/hydration-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ClosedTab } from "./closed"
 import type { SessionTab } from "./tabs"
 
+/** ClosedTabOp — documented for Open MAGO Kit API/type reference. */
 export type ClosedTabOp =
   | { readonly kind: "update"; readonly update: (stack: ClosedTab[]) => ClosedTab[] }
   | { readonly kind: "reopen"; readonly target?: SessionTab; readonly options?: { readonly append?: boolean } }
 
+/** RecentHydration — documented for Open MAGO Kit API/type reference. */
 export type RecentHydration =
   | { readonly status: "hydrating"; readonly written: false }
   | { readonly status: "hydrating"; readonly written: true; readonly key: string | undefined }
   | { readonly status: "ready" }
 
+/** ClosedHydration — documented for Open MAGO Kit API/type reference. */
 export type ClosedHydration =
   | { readonly status: "hydrating"; readonly queue: readonly ClosedTabOp[] }
   | { readonly status: "ready" }
@@ -25,6 +34,7 @@ export type TabsHydrationState =
 
 const READY = { status: "ready" } as const
 
+/** TabsHydrationEvent — documented for Open MAGO Kit API/type reference. */
 export type TabsHydrationEvent =
   | { readonly type: "recent.set"; readonly key: string | undefined; readonly persistedKey: string | undefined }
   | { readonly type: "recent.hydrated"; readonly persistedKey: string | undefined }
@@ -32,10 +42,12 @@ export type TabsHydrationEvent =
   | { readonly type: "closed.hydrated" }
   | { readonly type: "disposed" }
 
+/** TabsHydrationEffect — documented for Open MAGO Kit API/type reference. */
 export type TabsHydrationEffect =
   | { readonly type: "recent.commit"; readonly key: string | undefined }
   | { readonly type: "closed.apply"; readonly ops: readonly ClosedTabOp[] }
 
+/** TabsHydrationTransition — documented for Open MAGO Kit API/type reference. */
 export type TabsHydrationTransition = {
   readonly state: TabsHydrationState
   readonly effects: readonly TabsHydrationEffect[]
@@ -50,6 +62,7 @@ export const createTabsHydrationState = (ready: { recent: boolean; closed: boole
 
 const NO_EFFECTS: readonly TabsHydrationEffect[] = []
 
+/** transitionTabsHydration — documented for Open MAGO Kit API/type reference. */
 export function transitionTabsHydration(state: TabsHydrationState, event: TabsHydrationEvent): TabsHydrationTransition {
   if (state.status === "disposed") return { state, effects: NO_EFFECTS }
 

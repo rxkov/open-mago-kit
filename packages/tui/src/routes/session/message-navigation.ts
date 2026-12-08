@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/message-navigation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageInfo } from "@opencode/client"
 
 type MessageChild = {
@@ -5,6 +11,7 @@ type MessageChild = {
   readonly y: number
 }
 
+/** messageNavigationSlack — documented for Open MAGO Kit API/type reference. */
 export function messageNavigationSlack(input: {
   top: number
   viewportHeight: number
@@ -15,6 +22,7 @@ export function messageNavigationSlack(input: {
   return Math.max(0, Math.ceil(input.top + input.viewportHeight - contentHeight))
 }
 
+/** findMessageBoundary — documented for Open MAGO Kit API/type reference. */
 export function findMessageBoundary(input: {
   direction: "next" | "prev"
   children: readonly MessageChild[]

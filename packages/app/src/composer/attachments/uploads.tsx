@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/attachments/uploads.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createRoot, createSignal, For, on, onCleanup, untrack } from "solid-js"
 import { createStore, reconcile } from "solid-js/store"
 import { Icon } from "@opencode/ui/icon"
@@ -15,6 +21,7 @@ import {
   type UploadMachineEvent,
 } from "./upload-machine"
 
+/** Upload — documented for Open MAGO Kit API/type reference. */
 export type Upload = {
   id: string
   filename: string
@@ -106,6 +113,7 @@ function run(effect: UploadMachineEffect) {
   current.result.reject(effect.error)
 }
 
+/** uploads — documented for Open MAGO Kit API/type reference. */
 export const uploads = {
   items: () => view.items,
   /** Uploads in flight for one draft; they survive the composer view remounting. */
@@ -135,6 +143,7 @@ export const uploads = {
 // Sonner builds toast content outside the app's Solid tree: no context and no owner. This host
 // lives inside the providers, lends the toast its language instance, and gives the content a
 // root of its own so progress stays reactive.
+/** UploadToastHost — documented for Open MAGO Kit API/type reference. */
 export function UploadToastHost() {
   const language = useLanguage()
   let toast: { id: number; dispose: () => void } | undefined

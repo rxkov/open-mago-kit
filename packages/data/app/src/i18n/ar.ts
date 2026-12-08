@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/i18n/ar.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const dict = {
   "app.title": "ترتيب استخدام نماذج الذكاء الاصطناعي | OpenCode Data",
   "app.description":

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/animated-presence-state.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, expect, jest, setSystemTime, test } from "bun:test"
 import { createAnimatedPresence } from "../src/runtime/animated-presence"
 import { batch, createRoot, createSignal } from "solid-js"

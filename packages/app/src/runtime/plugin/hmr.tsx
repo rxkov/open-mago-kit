@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/hmr.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { makeEventListener } from "@solid-primitives/event-listener"
 import type { Entry } from "@opencode/plugin/gui/host"
 import { BUILTINS_UPDATED } from "./builtins"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/stories/mocks/app/context/file.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type FileSelection = {
   startLine: number
   startChar: number
@@ -5,11 +11,13 @@ export type FileSelection = {
   endChar: number
 }
 
+/** SelectedLineRange — documented for Open MAGO Kit API/type reference. */
 export type SelectedLineRange = {
   start: number
   end: number
 }
 
+/** selectionFromLines — documented for Open MAGO Kit API/type reference. */
 export function selectionFromLines(selection?: SelectedLineRange): FileSelection | undefined {
   if (!selection) return undefined
   return {
@@ -22,6 +30,7 @@ export function selectionFromLines(selection?: SelectedLineRange): FileSelection
 
 const pool = ["src/session/timeline.tsx", "src/session/composer.tsx", "src/composer/composer.tsx", "README.md"]
 
+/** useFile — documented for Open MAGO Kit API/type reference. */
 export function useFile() {
   return {
     tab(path: string) {

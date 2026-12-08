@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/tool-runtime.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import {
   LLMEvent,
@@ -10,11 +16,13 @@ import {
 } from "./schema/index.js"
 import { type Tool } from "./tool.js"
 
+/** ToolSettlement — documented for Open MAGO Kit API/type reference. */
 export interface ToolSettlement {
   readonly result: ToolResultValueType
   readonly output?: ToolOutputType
 }
 
+/** DispatchResult — documented for Open MAGO Kit API/type reference. */
 export interface DispatchResult extends ToolSettlement {
   readonly events: ReadonlyArray<LLMEvent>
 }
@@ -104,4 +112,5 @@ const result = (call: ToolCallPart, value: ToolResultValueType | ToolSettlement)
   }
 }
 
+/** ToolRuntime — documented for Open MAGO Kit API/type reference. */
 export const ToolRuntime = { dispatch } as const

@@ -1,12 +1,20 @@
+/**
+ * @file packages/util/src/observability/otlp.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Layer, Scope } from "effect"
 import { OtlpLogger } from "effect/observability"
 import { runID } from "./shared.js"
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export interface Options {
   readonly endpoint?: string
   readonly headers?: string
 }
 
+/** App — documented for Open MAGO Kit API/type reference. */
 export interface App {
   readonly client: string
   readonly version: string
@@ -42,6 +50,7 @@ function resourceAttributes() {
   }
 }
 
+/** resource — documented for Open MAGO Kit API/type reference. */
 export function resource(app: App = { client: "opencode", version: "unknown", channel: "local" }): {
   serviceName: string
   serviceVersion: string
@@ -60,6 +69,7 @@ export function resource(app: App = { client: "opencode", version: "unknown", ch
   }
 }
 
+/** loggers — documented for Open MAGO Kit API/type reference. */
 export function loggers(options: Options | undefined, app: App) {
   if (!options?.endpoint) return []
   return [
@@ -71,6 +81,7 @@ export function loggers(options: Options | undefined, app: App) {
   ]
 }
 
+/** tracingLayer — documented for Open MAGO Kit API/type reference. */
 export const tracingLayer = Effect.fnUntraced(function* (options: Options | undefined, app: App) {
   if (!options?.endpoint) return Layer.empty
   const [{ layer }, { OTLPTraceExporter }, { BatchSpanProcessor }, { AsyncLocalStorageContextManager }, { context }] =

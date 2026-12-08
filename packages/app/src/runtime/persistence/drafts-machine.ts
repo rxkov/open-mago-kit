@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/src/runtime/persistence/drafts-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Decoded image bytes the renderer pins through object URLs. Every consumer of a `blob.url` is a
 // persisted draft document (composer prompt, prompt history), so an image is pinned exactly while a
 // stored document, or a save writing one, references it. Once the last reference disappears (removed
 // from a draft, sent, or a discarded duplicate paste) the URL is revoked after this grace, which
 // covers the persist delay between a paste and the save that references it, and the submit → history
 // handoff.
+/** RETAINED_BLOB_GRACE_MS — documented for Open MAGO Kit API/type reference. */
 export const RETAINED_BLOB_GRACE_MS = 30_000
 
 /**
@@ -33,6 +40,7 @@ export type DraftDocumentSlot = {
   readonly saves: ReadonlyMap<number, ReadonlySet<string>>
 }
 
+/** DraftRetentionState — documented for Open MAGO Kit API/type reference. */
 export type DraftRetentionState = {
   readonly nextAttempt: number
   readonly nextStoreId: number
@@ -49,6 +57,7 @@ export type DraftRetentionState = {
 
 type DocumentRef = { readonly storeId: number; readonly key: string }
 
+/** DraftRetentionEvent — documented for Open MAGO Kit API/type reference. */
 export type DraftRetentionEvent =
   | { readonly type: "store.registered" }
   | {
@@ -86,11 +95,13 @@ export type DraftRetentionEvent =
   | (DocumentRef & { readonly type: "remove.committed"; readonly attempt: number; readonly graceMs: number })
   | { readonly type: "grace.expired"; readonly id: string; readonly attempt: number }
 
+/** DraftRetentionEffect — documented for Open MAGO Kit API/type reference. */
 export type DraftRetentionEffect =
   | { readonly type: "timer.arm"; readonly id: string; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "timer.cancel"; readonly id: string }
   | { readonly type: "url.revoke"; readonly url: string }
 
+/** DraftRetentionTransition — documented for Open MAGO Kit API/type reference. */
 export type DraftRetentionTransition = {
   readonly state: DraftRetentionState
   readonly effects: readonly DraftRetentionEffect[]
@@ -102,6 +113,7 @@ const empty: ReadonlySet<string> = new Set()
 
 const noSaves: ReadonlyMap<number, ReadonlySet<string>> = new Map()
 
+/** createDraftRetentionState — documented for Open MAGO Kit API/type reference. */
 export function createDraftRetentionState(): DraftRetentionState {
   return {
     nextAttempt: 1,
@@ -113,6 +125,7 @@ export function createDraftRetentionState(): DraftRetentionState {
   }
 }
 
+/** transitionDraftRetention — documented for Open MAGO Kit API/type reference. */
 export function transitionDraftRetention(
   state: DraftRetentionState,
   event: DraftRetentionEvent,
@@ -209,6 +222,7 @@ export function selectRetainedBlob(state: DraftRetentionState, id: string) {
   return slot && { blob: slot.blob, url: slot.url }
 }
 
+/** resolveBlobAlias — documented for Open MAGO Kit API/type reference. */
 export function resolveBlobAlias(state: DraftRetentionState, id: string) {
   return state.aliases.get(id) ?? id
 }

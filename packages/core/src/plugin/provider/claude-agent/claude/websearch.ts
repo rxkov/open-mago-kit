@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/claude/websearch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ClaudeWebSearch from "./websearch.js"
 
 import type { SDKMessage } from "@anthropic-ai/claude-agent-sdk"
@@ -25,6 +31,7 @@ const Output = Schema.Struct({
   ),
 })
 
+/** search — documented for Open MAGO Kit API/type reference. */
 export const search = Effect.fn("ClaudeWebSearch.search")(function* (input: {
   readonly executable: string
   readonly io: ClaudeIO.Interface
@@ -73,6 +80,7 @@ export const search = Effect.fn("ClaudeWebSearch.search")(function* (input: {
   )
 })
 
+/** results — documented for Open MAGO Kit API/type reference. */
 export function results(message: SDKMessage): WebSearch.Result[] | undefined {
   if (message.type !== "user") return
   const output = Schema.decodeUnknownOption(Output)(message.tool_use_result)

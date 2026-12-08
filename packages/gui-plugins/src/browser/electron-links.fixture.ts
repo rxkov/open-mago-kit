@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/electron-links.fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createServer, type ServerResponse } from "node:http"
 import path from "node:path"
 import electron from "electron"

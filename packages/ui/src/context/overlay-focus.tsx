@@ -1,5 +1,12 @@
+/**
+ * @file packages/ui/src/context/overlay-focus.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { onCleanup } from "solid-js"
 
+/** OpenGesture — documented for Open MAGO Kit API/type reference. */
 export type OpenGesture = "pointer" | "keyboard" | "none"
 
 // One set of window listeners serves every mounted overlay. Capture runs before the trigger's own handlers, so while an
@@ -31,6 +38,7 @@ const GESTURE_EVENTS = ["pointerdown", "click", "keydown"] as const
 
 const GESTURE_LISTENER_OPTIONS = { capture: true, passive: true }
 
+/** retainOpenGesture — documented for Open MAGO Kit API/type reference. */
 export function retainOpenGesture() {
   trackers += 1
 
@@ -38,6 +46,7 @@ export function retainOpenGesture() {
     GESTURE_EVENTS.forEach((type) => window.addEventListener(type, trackGesture, GESTURE_LISTENER_OPTIONS))
 }
 
+/** releaseOpenGesture — documented for Open MAGO Kit API/type reference. */
 export function releaseOpenGesture() {
   trackers -= 1
 
@@ -48,6 +57,7 @@ export function releaseOpenGesture() {
   gesture = "none"
 }
 
+/** openGesture — documented for Open MAGO Kit API/type reference. */
 export function openGesture() {
   return gesture
 }

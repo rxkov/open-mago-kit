@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/pairing/i18n/en.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.title": "Pair device",
   title: "Pairing",

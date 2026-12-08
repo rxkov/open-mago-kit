@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/environment.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import fs from "node:fs/promises"
 import { describe, expect } from "bun:test"
 import { Effect, Layer, Sink, Stream } from "effect"

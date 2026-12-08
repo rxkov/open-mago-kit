@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/analysis.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 
 const number = Schema.Finite
@@ -42,6 +48,7 @@ const Heap = Schema.Struct({
   strings: Schema.Array(Schema.String),
 })
 
+/** analyzeTrace — documented for Open MAGO Kit API/type reference. */
 export function analyzeTrace(value: unknown, limit = 100) {
   const decoded = Schema.decodeUnknownOption(Trace)(value)
 
@@ -84,6 +91,7 @@ export function analyzeTrace(value: unknown, limit = 100) {
   }
 }
 
+/** analyzeCpu — documented for Open MAGO Kit API/type reference. */
 export function analyzeCpu(value: unknown, limit = 100) {
   const decoded = Schema.decodeUnknownOption(Cpu)(value)
 
@@ -117,6 +125,7 @@ const malformedHeap = () =>
     "Heap snapshot layout is unsupported or incomplete. Use a complete capture from browser.heap.snapshot; if this tool produced it, report a parser/Chromium compatibility issue instead of repeatedly capturing the same heap.",
   )
 
+/** parseHeap — documented for Open MAGO Kit API/type reference. */
 export function parseHeap(value: unknown) {
   const decoded = Schema.decodeUnknownOption(Heap)(value)
 

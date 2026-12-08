@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/i18n/da.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const dict = {
   "app.title": "Ranglister for brug af AI-modeller | OpenCode Data",
   "app.description":

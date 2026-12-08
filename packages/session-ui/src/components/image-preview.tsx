@@ -1,7 +1,14 @@
+/**
+ * @file packages/session-ui/src/components/image-preview.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useDialog } from "@opencode/ui/context/dialog"
 import { useI18n } from "@opencode/ui/context/i18n"
 import { ImagePreview } from "@opencode/ui/image-preview"
 
+/** createImagePreview — documented for Open MAGO Kit API/type reference. */
 export function createImagePreview() {
   const dialog = useDialog()
   const i18n = useI18n()

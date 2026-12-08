@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/mcp-modern-stdio.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { appendFileSync } from "node:fs"
 import { Server } from "@modelcontextprotocol/server"
 import { serveStdio } from "@modelcontextprotocol/server/stdio"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.p/text-validate.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // An initial value, a validation error that clears on the next key, the default value for an empty
 // answer, and a required field, cancelled with a lone Escape.
 import { definePty } from "../../pty/run"

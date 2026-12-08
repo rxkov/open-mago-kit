@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/selection/tree-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { pickerMode } from "./domain"
 import {

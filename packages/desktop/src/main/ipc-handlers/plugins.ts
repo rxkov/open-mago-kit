@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/ipc-handlers/plugins.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { BrowserWindow } from "electron"
 import { Effect } from "effect"
 import { PluginRpcs } from "../../shared/ipc-rpc"
@@ -8,6 +14,7 @@ import { IpcPortHandoff } from "../ipc-transport"
 import { isRendererUrl } from "../windows/scheme"
 import { sender, type RpcContext } from "./context"
 
+/** pluginHandlers — documented for Open MAGO Kit API/type reference. */
 export const pluginHandlers = PluginRpcs.toLayer(
   Effect.gen(function* () {
     const handoff = yield* IpcPortHandoff

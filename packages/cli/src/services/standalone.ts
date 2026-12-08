@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/services/standalone.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
 import { LayerNode } from "@opencode/util/effect/layer-node"
 import { Deferred, Effect, Schema, Stream } from "effect"
@@ -58,6 +64,7 @@ const makeEndpoint = Effect.fn("cli.standalone.endpoint")(
   Effect.provide(LayerNode.compile(CrossSpawnSpawner.node)),
 )
 
+/** start — documented for Open MAGO Kit API/type reference. */
 export function start(options: Options = {}) {
   return makeEndpoint(options)
 }

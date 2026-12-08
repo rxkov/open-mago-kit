@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/de.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "Debug-Leiste ein-/ausblenden",
   providerAriaLabel: "Leistungsdiagnose des Anbieters",

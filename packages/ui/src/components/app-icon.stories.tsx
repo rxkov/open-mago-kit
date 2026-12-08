@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/app-icon.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For } from "solid-js"
 import { iconNames, type IconName } from "./app-icons/types"
 import { AppIcon } from "./app-icon"
@@ -46,8 +52,10 @@ export default {
   },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {}
 
+/** AllIcons — documented for Open MAGO Kit API/type reference. */
 export const AllIcons = {
   render: (args: { id: IconName }) => (
     <div

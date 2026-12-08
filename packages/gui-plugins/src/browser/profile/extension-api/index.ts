@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { mkdir } from "node:fs/promises"
 import type { BrowserWindow, Session } from "electron"
 import type { Log, Storage } from "@opencode/plugin/gui/main"
@@ -17,6 +23,7 @@ import { createStubs } from "./stubs"
 import { createExtensionTabs } from "./tabs"
 import { createWebNavigation } from "./web-navigation"
 
+/** ExtensionApis — documented for Open MAGO Kit API/type reference. */
 export type ExtensionApis = Awaited<ReturnType<typeof createExtensionApis>>
 
 /** Where modules send events: the host, once it runs. Modules exist before it, since it serves them. */

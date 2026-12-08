@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.1/continue.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `--continue` (T02): the newest root session of the default location opens.
 import { assistant, defineApp, session, user } from "../../lib/app"
 

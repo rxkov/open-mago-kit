@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/servers/registry/row.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For } from "solid-js"
 import { ServerHealthIndicator } from "./row"
 import type { ServerHealth } from "@/runtime/server/health-machine"
@@ -36,16 +42,23 @@ export default {
   ),
 }
 
+/** States — documented for Open MAGO Kit API/type reference. */
 export const States = {}
 
+/** Authentication — documented for Open MAGO Kit API/type reference. */
 export const Authentication = { args: { health: "Waiting for sign-in" } }
 
+/** Connecting — documented for Open MAGO Kit API/type reference. */
 export const Connecting = { args: { health: "Connecting" } }
 
+/** Connected — documented for Open MAGO Kit API/type reference. */
 export const Connected = { args: { health: "Connected" } }
 
+/** Unreachable — documented for Open MAGO Kit API/type reference. */
 export const Unreachable = { args: { health: "Failed" } }
 
+/** Incompatible — documented for Open MAGO Kit API/type reference. */
 export const Incompatible = { args: { health: "Incompatible" } }
 
+/** Unknown — documented for Open MAGO Kit API/type reference. */
 export const Unknown = { args: { health: "Not checked" } }

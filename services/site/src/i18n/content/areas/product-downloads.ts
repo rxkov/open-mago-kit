@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/i18n/content/areas/product-downloads.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { allProductPages, type PageSlug } from "~/component/site/product-data"
 import { productDownloads } from "~/lib/download-content"
 

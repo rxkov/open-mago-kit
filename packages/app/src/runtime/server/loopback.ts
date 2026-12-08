@@ -1,4 +1,10 @@
 /**
+ * @file packages/app/src/runtime/server/loopback.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * A loopback http(s) URL's origin with `localhost`, `127.0.0.1` and `[::1]` read as one host, so two names for the
  * same port compare equal; undefined for any other URL.
  */

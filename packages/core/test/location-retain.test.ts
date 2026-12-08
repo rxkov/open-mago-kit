@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/location-retain.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Clock, Context, Duration, Effect, Exit, Layer, RcMap, Schedule, Scope } from "effect"
 import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"

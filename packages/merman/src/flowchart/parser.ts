@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/flowchart/parser.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   FlowchartDiagram,
   FlowchartDirection,
@@ -329,10 +335,12 @@ function resolveSubgraphEndpoints(
   }
 }
 
+/** isMermaidFlowchartDiagram — documented for Open MAGO Kit API/type reference. */
 export function isMermaidFlowchartDiagram(content: string): boolean {
   return FLOWCHART_HEADER_RE.test(firstMeaningfulMermaidLine(content) ?? "")
 }
 
+/** parseMermaidFlowchartDiagram — documented for Open MAGO Kit API/type reference. */
 export function parseMermaidFlowchartDiagram(content: string): FlowchartDiagram {
   const nodes = new Map<string, FlowchartNode>()
   const edges: FlowchartEdge[] = []

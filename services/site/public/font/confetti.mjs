@@ -1,6 +1,14 @@
+/**
+ * @file services/site/public/font/confetti.mjs
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const CONFETTI_DURATION = 6200;
+/** LETTER_PERSPECTIVE — documented for Open MAGO Kit API/type reference. */
 export const LETTER_PERSPECTIVE = 3.2;
 
+/** letterCelebrationAt — documented for Open MAGO Kit API/type reference. */
 export function letterCelebrationAt(index, elapsed) {
   const idle = { rotation: 0, lift: 0, scale: 1 };
   if (index < 0 || index >= 8 || elapsed < 0) return idle;
@@ -19,6 +27,7 @@ export function letterCelebrationAt(index, elapsed) {
   return idle;
 }
 
+/** projectLetterSlice — documented for Open MAGO Kit API/type reference. */
 export function projectLetterSlice(y, height, motion) {
   const scaledY = y * motion.scale;
   const perspective = height * LETTER_PERSPECTIVE;
@@ -30,16 +39,19 @@ export function projectLetterSlice(y, height, motion) {
   };
 }
 
+/** isPerfectAnagram — documented for Open MAGO Kit API/type reference. */
 export function isPerfectAnagram(text) {
   const letters = text.toLowerCase().replace(/\s/gu, '');
   return letters !== 'opencode' && letters.length === 8 && [...letters].sort().join('') === 'cdeenoop';
 }
 
+/** confettiColors — documented for Open MAGO Kit API/type reference. */
 export function confettiColors() {
   // The site's palette: its link blues, ink and greys.
   return ['#3b5cf6', '#4f8bff', '#141414', '#8a8a8a', '#cecece'];
 }
 
+/** createConfetti — documented for Open MAGO Kit API/type reference. */
 export function createConfetti(seed) {
   // A seeded particle field lets the GIF replay the same burst as the screen.
   let state = seed >>> 0;
@@ -71,6 +83,7 @@ export function createConfetti(seed) {
   });
 }
 
+/** drawConfetti — documented for Open MAGO Kit API/type reference. */
 export function drawConfetti(context, particles, elapsed, width, height) {
   if (elapsed < 0 || elapsed >= CONFETTI_DURATION) return;
   const colors = confettiColors();

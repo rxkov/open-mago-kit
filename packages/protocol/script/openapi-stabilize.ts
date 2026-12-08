@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/script/openapi-stabilize.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 type Document = { components: { schemas: Record<string, unknown> } }
 
 const prefix = "#/components/schemas/"
@@ -40,6 +46,7 @@ const shape = (node: unknown, inline?: ReadonlyMap<string, unknown>) => JSON.str
 // Effect gives shared anonymous schemas encounter-order names (`Union_3`), and does the same for the encoded side of a
 // named schema when it differs between uses (`Event.VersionEncoded_37`). Replace those names with a hash of their
 // canonical shape and sort components so unrelated additions stay local.
+/** stabilizeOpenApi — documented for Open MAGO Kit API/type reference. */
 export function stabilizeOpenApi(source: object) {
   const schemas = (source as Document).components.schemas
   const families = ["Union_", "Objects_", "Arrays_"].filter((name) => name in schemas)

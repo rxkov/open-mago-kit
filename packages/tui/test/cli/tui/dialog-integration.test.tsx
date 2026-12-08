@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/tui/dialog-integration.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { InputRenderable, TextareaRenderable } from "@opentui/core"
 import type { FormFields, LocationRef } from "@opencode/client"

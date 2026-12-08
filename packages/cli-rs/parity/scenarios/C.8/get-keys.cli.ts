@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.8/get-keys.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `service get <key> [name]` for every key, an unknown key, a name after a key that takes none, and the
 // password.
 import { defineCli } from "../../cli/run"

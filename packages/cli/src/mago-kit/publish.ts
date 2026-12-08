@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/mago-kit/publish.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { EOL } from "node:os"
 import { Effect, Schema } from "effect"
 import {

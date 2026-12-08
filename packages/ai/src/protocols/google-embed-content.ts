@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/google-embed-content.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { EmbeddingResponse, EmbeddingUsage, type EmbeddingRequest } from "../embedding.js"
 import { EmbeddingRoute } from "../route/embedding.js"
@@ -8,10 +14,12 @@ import { GeminiGenerateContent } from "./utils/gemini-generate-content.js"
 
 const ID = "google-embed-content"
 const NAME = "Google embedContent"
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 /** `batchEmbedContents` takes at most 100 requests. */
 export const MAX_BATCH = 100
 
+/** TaskType — documented for Open MAGO Kit API/type reference. */
 export type TaskType = OpenString<
   | "RETRIEVAL_QUERY"
   | "RETRIEVAL_DOCUMENT"
@@ -148,6 +156,7 @@ export const vertexProtocol = EmbeddingRoute.protocol({
   },
 })
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export const route = EmbeddingRoute.make({
   id: ID,
   provider: "google",
@@ -158,6 +167,7 @@ export const route = EmbeddingRoute.make({
   maxValues: MAX_BATCH,
 })
 
+/** GoogleEmbedContent — documented for Open MAGO Kit API/type reference. */
 export const GoogleEmbedContent = {
   protocol,
   vertexProtocol,

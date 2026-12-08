@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/video-editor/editor.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   createEffect,
   createMemo,
@@ -65,6 +71,7 @@ const post = <T,>(url: string, body: unknown) =>
   json<T>(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
 const fixed = (value: number, digits = 2) => (Number.isFinite(value) ? value.toFixed(digits) : "–")
 
+/** VideoEditor — documented for Open MAGO Kit API/type reference. */
 export default function VideoEditor() {
   const params = new URLSearchParams(location.search)
   const [engine] = createResource(loadEngine)

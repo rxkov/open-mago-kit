@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/en.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.activity": "Agent activity",
   "tree.all": "All files",

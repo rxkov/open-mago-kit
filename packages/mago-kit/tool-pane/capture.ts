@@ -1,3 +1,9 @@
+/**
+ * @file packages/mago-kit/tool-pane/capture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { sha256Hex } from "./hash"
 import {
@@ -11,10 +17,13 @@ import {
 
 const HttpUrl = Schema.String.check(Schema.isPattern(/^https?:\/\//))
 
+/** ToolPaneCaptureRequest — documented for Open MAGO Kit API/type reference. */
 export const ToolPaneCaptureRequest = Schema.Struct({ url: HttpUrl })
 
+/** ToolPaneCaptureRequest — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneCaptureRequest = typeof ToolPaneCaptureRequest.Type
 
+/** TOOL_PANE_CAPTURE_REASON_CODES — documented for Open MAGO Kit API/type reference. */
 export const TOOL_PANE_CAPTURE_REASON_CODES = [
   "ALLOWED",
   "MISSING_AUTHORIZATION",
@@ -25,6 +34,7 @@ export const TOOL_PANE_CAPTURE_REASON_CODES = [
   "REPLAY_GATE_UNAVAILABLE",
 ] as const
 
+/** ToolPaneCaptureDecision — documented for Open MAGO Kit API/type reference. */
 export const ToolPaneCaptureDecision = Schema.Struct({
   request_id: Schema.String,
   event_id: Schema.String,
@@ -42,12 +52,15 @@ export const ToolPaneCaptureDecision = Schema.Struct({
   recorded_by: Schema.Literal("sidecar"),
 })
 
+/** ToolPaneCaptureDecision — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneCaptureDecision = typeof ToolPaneCaptureDecision.Type
 
+/** ToolPaneCaptureCallOptions — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneCaptureCallOptions = {
   readonly signal?: AbortSignal
 }
 
+/** ToolPaneCaptureInput — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneCaptureInput =
   | string
   | number
@@ -57,6 +70,7 @@ export type ToolPaneCaptureInput =
   | readonly ToolPaneCaptureInput[]
   | { readonly [key: string]: ToolPaneCaptureInput }
 
+/** ToolPaneCaptureGate — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneCaptureGate = (
   request: ToolPaneCaptureRequest,
   options?: ToolPaneCaptureCallOptions,
@@ -64,6 +78,7 @@ export type ToolPaneCaptureGate = (
 
 type ToolPaneCaptureRecord = { readonly [key: string]: ToolPaneCaptureInput }
 
+/** ToolPaneCaptureEventInput — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneCaptureEventInput = {
   readonly priorHash?: string
   readonly sequence?: number
@@ -98,6 +113,7 @@ function decode<T>(schema: Schema.Codec<T, unknown>, value: ToolPaneCaptureInput
   return decoded.value
 }
 
+/** validateToolPaneCaptureRequest — documented for Open MAGO Kit API/type reference. */
 export function validateToolPaneCaptureRequest(value: ToolPaneCaptureInput): ToolPaneCaptureRequest {
   const request = requireCaptureRecord(value, "capture request")
   const decoded = Schema.decodeUnknownOption(ToolPaneCaptureRequest)(request)
@@ -109,6 +125,7 @@ export function validateToolPaneCaptureRequest(value: ToolPaneCaptureInput): Too
   return decoded.value
 }
 
+/** validateToolPaneCaptureDecision — documented for Open MAGO Kit API/type reference. */
 export function validateToolPaneCaptureDecision(value: ToolPaneCaptureInput): ToolPaneCaptureDecision {
   const decision = requireCaptureRecord(value, "capture decision")
 
@@ -138,6 +155,7 @@ export function validateToolPaneCaptureDecision(value: ToolPaneCaptureInput): To
   return decode(ToolPaneCaptureDecision, decision, "capture decision")
 }
 
+/** createToolPaneCaptureClient — documented for Open MAGO Kit API/type reference. */
 export function createToolPaneCaptureClient(gate: ToolPaneCaptureGate) {
   return {
     async capture(
@@ -151,6 +169,7 @@ export function createToolPaneCaptureClient(gate: ToolPaneCaptureGate) {
   }
 }
 
+/** buildToolPaneCaptureEvent — documented for Open MAGO Kit API/type reference. */
 export function buildToolPaneCaptureEvent(input: ToolPaneCaptureEventInput): ToolPaneEvent {
   const priorHash = input.priorHash ?? `sha256:${"0".repeat(64)}`
   const sequence = input.sequence ?? 1

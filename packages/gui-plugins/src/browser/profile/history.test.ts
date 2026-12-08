@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/history.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, expect, setSystemTime, test } from "bun:test"
 import { mkdtemp, readdir, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"

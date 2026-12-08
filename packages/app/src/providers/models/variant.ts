@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/models/variant.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 type AgentModel = {
   providerID: string
   modelID: string
@@ -20,8 +26,10 @@ export type VariantSelection =
   | { readonly type: "default" }
   | { readonly type: "named"; readonly value: string }
 
+/** INHERIT_VARIANT — documented for Open MAGO Kit API/type reference. */
 export const INHERIT_VARIANT: VariantSelection = Object.freeze({ type: "inherit" })
 
+/** DEFAULT_VARIANT — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_VARIANT: VariantSelection = Object.freeze({ type: "default" })
 
 type VariantInput = {
@@ -45,6 +53,7 @@ export function durableVariantSelection(value: string | undefined): VariantSelec
   return value === undefined ? DEFAULT_VARIANT : { type: "named", value }
 }
 
+/** getConfiguredAgentVariant — documented for Open MAGO Kit API/type reference. */
 export function getConfiguredAgentVariant(input: { agent: Agent | undefined; model: Model | undefined }) {
   if (!input.agent?.variant) return undefined
 
@@ -60,6 +69,7 @@ export function getConfiguredAgentVariant(input: { agent: Agent | undefined; mod
   return input.agent.variant
 }
 
+/** resolveModelVariant — documented for Open MAGO Kit API/type reference. */
 export function resolveModelVariant(input: VariantInput) {
   if (input.selected.type === "default") return undefined
   const value = input.selected.type === "named" ? input.selected.value : (input.preferred ?? input.configured)
@@ -67,6 +77,7 @@ export function resolveModelVariant(input: VariantInput) {
   return value && value !== "default" && input.variants.includes(value) ? value : undefined
 }
 
+/** cycleModelVariant — documented for Open MAGO Kit API/type reference. */
 export function cycleModelVariant(input: VariantInput) {
   const current = resolveModelVariant(input)
 

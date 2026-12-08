@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/google-images.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import type { HttpClientResponse } from "effect/http"
 import { ImageModel, ImageResponse, type ImageRequest } from "../image.js"
@@ -9,6 +15,7 @@ import { GeminiGenerateContent } from "./utils/gemini-generate-content.js"
 import { MediaInput } from "./utils/media-input.js"
 
 const route = MediaProtocol.identity({ id: "google-images", name: "Google Images", provider: "google" })
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 
 // ---------------------------------------------------------------------------
@@ -22,6 +29,7 @@ export type GoogleImageOptions = {
   readonly includeThoughts?: boolean
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = ImageRequest<ImageModel<GoogleImageOptions>>
 
 // ---------------------------------------------------------------------------
@@ -234,11 +242,13 @@ const decodeResponse = Effect.fn("GoogleImages.decodeResponse")(function* (
 // 7. Protocol and route
 // ---------------------------------------------------------------------------
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = MediaProtocol.inline<Request, ImageResponse>(route, {
   body: { from: fromRequest },
   response: { decode: decodeResponse },
 })
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = (input: MediaRoute.ModelInput) =>
   ImageModel.fromRoute<GoogleImageOptions>(
     {
@@ -249,6 +259,7 @@ export const model = (input: MediaRoute.ModelInput) =>
     input,
   )
 
+/** GoogleImages — documented for Open MAGO Kit API/type reference. */
 export const GoogleImages = {
   protocol,
   model,

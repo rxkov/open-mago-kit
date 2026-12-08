@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_dns_permute.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from __future__ import annotations
 
 from recon.dns_permute import _labels_from_hosts, generate_permutations

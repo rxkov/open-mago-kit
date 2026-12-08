@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/crates/plugin/examples/pipe/reloader/tui.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Toasts an imported helper's value so changing just that helper tests the module cache on reload.
 
 import { label } from "./label"

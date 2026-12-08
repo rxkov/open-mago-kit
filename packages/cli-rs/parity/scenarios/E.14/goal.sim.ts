@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.14/goal.sim.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The goal under the prompt (F02, DLG45) from the server's goal plugin. `/goal`
 // arms the goal and starts its first round, which waits; `◎ goal` shows under the prompt; a click opens the goal
 // dialog with the objective, and `p` pauses it through `/goal pause`. The plugin's `changed` event shows the paused

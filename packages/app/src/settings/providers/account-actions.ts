@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/providers/account-actions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { showToast } from "@/shell/notifications/toast"
 import { consoleCatalogLoaded } from "@/providers/catalog/console"
 import { createConsoleCatalogSettler } from "@/providers/catalog/console-settle"
@@ -11,6 +17,7 @@ import { formatServerError } from "@/runtime/server/errors"
 import { activeProviderAccount, type ProviderAccount } from "./accounts"
 
 // Shared by the connect dialog and Settings so both switch, rename and remove accounts the same way.
+/** useProviderAccountActions — documented for Open MAGO Kit API/type reference. */
 export function useProviderAccountActions(directory: () => string | undefined) {
   const language = useLanguage()
   const sdk = useServerSDK()

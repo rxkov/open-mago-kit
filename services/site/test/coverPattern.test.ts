@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/coverPattern.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { architectPatterns } from "../src/component/site/settings"
 import { coverPatternMarkup, resolvePattern } from "../src/lib/legal/cover-pattern"

@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/shared/dictionary-types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ESTree } from "@oxlint/plugins";
 
 import {
@@ -26,11 +32,13 @@ type ResolvedType = {
 	readonly substitutions: TypeAliasEnvironment;
 };
 
+/** UnsafeDictionary — documented for Open MAGO Kit API/type reference. */
 export type UnsafeDictionary = {
 	readonly kind: "unsafe-dictionary";
 	readonly unsafeValue: "any" | "empty-object" | "object" | "union" | "unknown";
 };
 
+/** WideningTargetKind — documented for Open MAGO Kit API/type reference. */
 export type WideningTargetKind =
 	| "anonymous object"
 	| "generic container"
@@ -38,10 +46,12 @@ export type WideningTargetKind =
 	| "open dictionary"
 	| "unknown";
 
+/** WideningTarget — documented for Open MAGO Kit API/type reference. */
 export type WideningTarget = {
 	readonly kind: WideningTargetKind;
 };
 
+/** TypeEnvironment — documented for Open MAGO Kit API/type reference. */
 export type TypeEnvironment = {
 	readonly interfaces: ReadonlyMap<string, readonly ESTree.TSInterfaceDeclaration[]>;
 	readonly typeAliases: LexicalTypeAliasEnvironment;
@@ -54,6 +64,7 @@ function declaredStatement(statement: ESTree.Statement): ESTree.Node | null {
 		: statement;
 }
 
+/** createTypeEnvironment — documented for Open MAGO Kit API/type reference. */
 export function createTypeEnvironment(
 	program: ESTree.Program,
 	visitorKeys: Readonly<Record<string, readonly string[]>>,
@@ -293,6 +304,7 @@ function dictionaryValueTypes(
 	return dictionaryValueTypes(alias.typeAnnotation, environment, nextSubstitutions, nextResolving);
 }
 
+/** classifyUnsafeDictionaryValue — documented for Open MAGO Kit API/type reference. */
 export function classifyUnsafeDictionaryValue(
 	valueType: ESTree.TSType,
 	environment: TypeEnvironment,
@@ -301,6 +313,7 @@ export function classifyUnsafeDictionaryValue(
 	return unsafeValue === null ? null : { kind: "unsafe-dictionary", unsafeValue };
 }
 
+/** classifyUnsafeDictionary — documented for Open MAGO Kit API/type reference. */
 export function classifyUnsafeDictionary(
 	type: ESTree.TSType,
 	environment: TypeEnvironment,
@@ -317,6 +330,7 @@ export function classifyUnsafeDictionary(
 	return null;
 }
 
+/** classifyWideningTarget — documented for Open MAGO Kit API/type reference. */
 export function classifyWideningTarget(
 	type: ESTree.TSType,
 	environment: TypeEnvironment,
@@ -477,6 +491,7 @@ function classifyAliasBroadTarget(
 	);
 }
 
+/** isPopulatedObjectExpression — documented for Open MAGO Kit API/type reference. */
 export function isPopulatedObjectExpression(expression: ESTree.Expression): boolean {
 	let current = expression;
 	while (
@@ -490,6 +505,7 @@ export function isPopulatedObjectExpression(expression: ESTree.Expression): bool
 	return current.type === "ObjectExpression" && current.properties.length > 0;
 }
 
+/** isKnownEvidenceExpression — documented for Open MAGO Kit API/type reference. */
 export function isKnownEvidenceExpression(expression: ESTree.Expression): boolean {
 	let current = expression;
 	while (

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/phone-menu.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./phone-menu.css"
 import type { JSX } from "solid-js"
 import { useI18n } from "~/context/i18n"
@@ -26,6 +32,7 @@ export function MenuToggle(props: { open: boolean; onToggle: () => void; ref?: (
   )
 }
 
+/** MenuSheet — documented for Open MAGO Kit API/type reference. */
 export function MenuSheet(props: {
   open: boolean
   onClose: () => void

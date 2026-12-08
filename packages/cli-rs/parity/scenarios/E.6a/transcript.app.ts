@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.6a/transcript.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A finished turn: a user message with chips, collapsed reasoning, Markdown text, the footer with tokens per
 // second counted from the first token and no time to it (#63759), and the turn's token usage (V01 to V04, V12).
 import { defineApp, session } from "../../lib/app"

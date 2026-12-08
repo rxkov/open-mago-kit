@@ -1,5 +1,12 @@
+/**
+ * @file packages/tui/src/theme/color.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA } from "@opentui/core"
 
+/** ansiToRgba — documented for Open MAGO Kit API/type reference. */
 export function ansiToRgba(code: number): RGBA {
   if (code < 16) {
     const ansiColors = [
@@ -40,6 +47,7 @@ export function ansiToRgba(code: number): RGBA {
   return RGBA.fromInts(0, 0, 0)
 }
 
+/** tint — documented for Open MAGO Kit API/type reference. */
 export function tint(base: RGBA, overlay: RGBA, alpha: number): RGBA {
   const r = base.r + (overlay.r - base.r) * alpha
   const g = base.g + (overlay.g - base.g) * alpha

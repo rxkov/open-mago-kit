@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/app-badge.js
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Runs in every frame and service worker of the profile's partition, before the page's own script. Chromium gives
 // each of them `navigator.setAppBadge` and `clearAppBadge`, and Electron draws what they ask for on the app's
 // taskbar button, Dock icon or launcher entry without telling main, over the count the app shows there. A site is not

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/sq.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "Rishikimi",
   "tab.count.one": "{{count}} skedar u ndryshua",

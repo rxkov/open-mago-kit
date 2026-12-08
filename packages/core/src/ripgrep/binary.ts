@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/ripgrep/binary.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createHash } from "node:crypto"
 import path from "path"
 import { Context, Effect, Layer, Stream } from "effect"
@@ -57,6 +63,7 @@ export namespace RipgrepBinary {
     readonly filepath: Effect.Effect<string, Error>
   }
 
+  /** Service — documented for Open MAGO Kit API/type reference. */
   export class Service extends Context.Service<Service, Interface>()("@opencode/RipgrepBinary") {}
 
   const layer = Layer.effect(
@@ -152,12 +159,14 @@ export namespace RipgrepBinary {
     }),
   )
 
+  /** verify — documented for Open MAGO Kit API/type reference. */
   export function verify(bytes: Uint8Array, filename: string, expected: string) {
     const actual = createHash("sha256").update(bytes).digest("hex")
     if (actual !== expected)
       throw new Error(`ripgrep download ${filename} failed SHA-256 verification: expected ${expected}, got ${actual}`)
   }
 
+  /** node — documented for Open MAGO Kit API/type reference. */
   export const node = makeGlobalNode({
     service: Service,
     layer: layer,

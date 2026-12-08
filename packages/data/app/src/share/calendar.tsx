@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/share/calendar.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, For, onCleanup, onMount } from "solid-js"
 import { useI18n } from "../context/i18n"
 import { useLanguage } from "../context/language"

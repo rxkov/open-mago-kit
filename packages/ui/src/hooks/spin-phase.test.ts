@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/hooks/spin-phase.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { pinSpinPhase } from "./spin-phase"
 

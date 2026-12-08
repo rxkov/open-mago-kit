@@ -1,6 +1,13 @@
+/**
+ * @file packages/core/src/plugin/provider/kilo.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { define } from "@opencode/plugin/effect/plugin"
 
+/** KiloPlugin — documented for Open MAGO Kit API/type reference. */
 export const KiloPlugin = define({
   id: "opencode.provider.kilo",
   effect: Effect.fn(function* (ctx) {

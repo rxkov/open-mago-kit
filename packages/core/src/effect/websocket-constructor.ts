@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/effect/websocket-constructor.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The platform barrel also exposes Redis and its optional native hash loader, which workerd cannot resolve.
 import { WebSocket } from "@effect/platform-node/NodeWS"
 import { HttpProxyAgent } from "http-proxy-agent"
@@ -78,4 +84,5 @@ const layer = Layer.succeed(Socket.WebSocketConstructor, (url, input) => {
   return config.protocols ? new WebSocket(url, config.protocols, native) : new WebSocket(url, native)
 })
 
+/** WebSocketConstructor — documented for Open MAGO Kit API/type reference. */
 export const WebSocketConstructor = { layer, proxy } as const

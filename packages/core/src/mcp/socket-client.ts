@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/mcp/socket-client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as McpSocketClient from "./socket-client.js"
 
 import { deserializeMessage, type JSONRPCMessage, type Transport } from "@modelcontextprotocol/client"
@@ -9,6 +15,7 @@ export interface Socket {
   readonly close: (code?: number, reason?: string) => void
 }
 
+/** SocketTransport — documented for Open MAGO Kit API/type reference. */
 export interface SocketTransport extends Transport {
   /** Feeds one inbound text frame. */
   readonly deliver: (text: string) => void

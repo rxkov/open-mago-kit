@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/general/controllers.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, onMount, untrack, type Accessor } from "solid-js"
 import type { ConfigShellOption } from "@opencode/client/promise"
 import type { ColorScheme } from "@opencode/ui/theme/context"
@@ -98,6 +104,7 @@ export function createOptimisticSetting<T, M, S>(options: {
   }
 }
 
+/** createServerShellController — documented for Open MAGO Kit API/type reference. */
 export function createServerShellController(server: Accessor<ServerConnection.Any>) {
   const language = useLanguage()
 
@@ -144,6 +151,7 @@ export function createServerShellController(server: Accessor<ServerConnection.An
   }
 }
 
+/** createAppearanceSettingsController — documented for Open MAGO Kit API/type reference. */
 export function createAppearanceSettingsController() {
   const settings = useSettings()
   const platform = usePlatform()
@@ -199,10 +207,13 @@ export function createAppearanceSettingsController() {
 
 const noneSound = { id: "none", label: "sound.option.none" } as const
 
+/** soundOptions — documented for Open MAGO Kit API/type reference. */
 export const soundOptions = [noneSound, ...SOUND_OPTIONS]
 
+/** SoundSelectOption — documented for Open MAGO Kit API/type reference. */
 export type SoundSelectOption = (typeof soundOptions)[number]
 
+/** createSoundSettingsController — documented for Open MAGO Kit API/type reference. */
 export function createSoundSettingsController() {
   const settings = useSettings()
   const preview = createSoundPreviewController(playSoundById)
@@ -264,8 +275,11 @@ export function createSoundSettingsController() {
   }
 }
 
+/** ShellSettingsController — documented for Open MAGO Kit API/type reference. */
 export type ShellSettingsController = ReturnType<typeof createServerShellController>
 
+/** AppearanceSettingsController — documented for Open MAGO Kit API/type reference. */
 export type AppearanceSettingsController = ReturnType<typeof createAppearanceSettingsController>
 
+/** SoundSettingsController — documented for Open MAGO Kit API/type reference. */
 export type SoundSettingsController = ReturnType<typeof createSoundSettingsController>

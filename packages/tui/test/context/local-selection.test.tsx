@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/context/local-selection.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { agent, model, renderLocal, session } from "../fixture/local"
 import { json } from "../fixture/tui-client"

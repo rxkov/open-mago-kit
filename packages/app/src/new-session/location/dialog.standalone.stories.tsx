@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/location/dialog.standalone.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { onMount } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -115,8 +121,11 @@ const story = (scenario: LocationScenario = {}) => ({
   ),
 })
 
+/** Default — documented for Open MAGO Kit API/type reference. */
 export const Default = story()
 
+/** MultipleServers — documented for Open MAGO Kit API/type reference. */
 export const MultipleServers = story({ multipleServers: true })
 
+/** Worktrees — documented for Open MAGO Kit API/type reference. */
 export const Worktrees = story({ worktrees: true })

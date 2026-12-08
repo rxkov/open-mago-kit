@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/session-instructions.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Bus } from "@opencode/core/bus"
 import { Database } from "@opencode/core/database/database"

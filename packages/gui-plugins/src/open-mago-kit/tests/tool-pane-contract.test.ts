@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/tests/tool-pane-contract.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { type ToolPaneEvent, ToolPaneContractError, validateToolPaneEvent } from "../tool-pane/contract"
 import { toolPaneEvent } from "./fixtures/tool-pane"

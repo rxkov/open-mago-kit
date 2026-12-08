@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/app.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "@/index.css"
 import { VoiceProvider } from "@/voice/context"
 import { VoiceOverlay } from "@/voice/composer"
@@ -33,6 +39,7 @@ import { AppRoutes, File, preloadRoute } from "@/shell/routes/routes"
 import { PluginRoot } from "@/runtime/plugin/root"
 import { baseRouter } from "@/runtime/platform/base-path-router"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { preloadRoute }
 
 function QueryProvider(props: ParentProps) {
@@ -63,6 +70,7 @@ function BodyTypography() {
 // Builds that set no channel, such as the web app's, count as prod.
 const CAPTURES_CRASHES = ["local", "dev", "beta"].includes(import.meta.env.VITE_OPENCODE_CHANNEL ?? "")
 
+/** AppBaseProviders — documented for Open MAGO Kit API/type reference. */
 export function AppBaseProviders(
   props: ParentProps<{
     locale?: Locale
@@ -102,6 +110,7 @@ export function AppBaseProviders(
   )
 }
 
+/** AppInterface — documented for Open MAGO Kit API/type reference. */
 export function AppInterface(props: {
   children?: JSX.Element
   canonicalLocalServer?: ServerConnection.Key

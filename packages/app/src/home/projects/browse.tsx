@@ -1,11 +1,19 @@
+/**
+ * @file packages/app/src/home/projects/browse.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useDialog } from "@opencode/ui/context/dialog"
 import { lazy, Suspense } from "solid-js"
 import type { ServerConnection } from "@/runtime/server/registry"
 
+/** ProjectBrowserTarget — documented for Open MAGO Kit API/type reference. */
 export type ProjectBrowserTarget = { server: ServerConnection.Key; directory: string }
 
 const ProjectBrowser = lazy(() => import("./browse-view"))
 
+/** useProjectBrowser — documented for Open MAGO Kit API/type reference. */
 export function useProjectBrowser() {
   const dialog = useDialog()
 

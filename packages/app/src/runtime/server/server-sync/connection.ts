@@ -1,7 +1,14 @@
+/**
+ * @file packages/app/src/runtime/server/server-sync/connection.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, onCleanup, untrack, type Accessor } from "solid-js"
 import type { ServerConnectionStatus } from "../client"
 import { transitionConnectionSync, type ConnectionSyncEvent, type ConnectionSyncState } from "./machine"
 
+/** createConnectionSync — documented for Open MAGO Kit API/type reference. */
 export function createConnectionSync(input: {
   status: Accessor<ServerConnectionStatus>
   invalidate: () => void

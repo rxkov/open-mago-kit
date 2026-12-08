@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/et.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "Kõik failid",
   "tab.notFound": "Faili ei leitud: {{name}}",

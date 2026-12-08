@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/opencode.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as OpenCodeTools from "./opencode.js"
 
 import { SystemPart, ToolFailure } from "@opencode/ai/effect"
@@ -14,6 +20,7 @@ import { Git } from "../../git.js"
 import { Permission } from "../../permission.js"
 import { Worktree } from "../../worktree.js"
 
+/** RenameInput — documented for Open MAGO Kit API/type reference. */
 export const RenameInput = Schema.Struct({
   sessionID: Schema.optionalKey(Session.ID).annotate({ description: "Omit to rename the current session." }),
   title: Schema.String.check(Schema.isMinLength(1)).annotate({ description: "New session title." }),
@@ -21,6 +28,7 @@ export const RenameInput = Schema.Struct({
 
 const RenameOutput = Schema.Struct({ sessionID: Session.ID, title: Schema.String })
 
+/** MoveInput — documented for Open MAGO Kit API/type reference. */
 export const MoveInput = Schema.Struct({
   sessionID: Schema.optionalKey(Session.ID).annotate({ description: "Omit to move the current session." }),
   directory: AbsolutePath.check(Schema.isMinLength(1)).annotate({
@@ -30,10 +38,12 @@ export const MoveInput = Schema.Struct({
 
 const MoveOutput = Schema.Struct({ sessionID: Session.ID, directory: AbsolutePath })
 
+/** WorktreeCreateInput — documented for Open MAGO Kit API/type reference. */
 export const WorktreeCreateInput = Schema.Struct({
   name: Schema.Trim.check(Schema.isNonEmpty()).annotate({ description: "Worktree name." }),
 })
 
+/** WorktreeRemoveInput — documented for Open MAGO Kit API/type reference. */
 export const WorktreeRemoveInput = Schema.Struct({
   directory: AbsolutePath.check(Schema.isMinLength(1)).annotate({
     description: "Absolute path of the worktree to remove.",
@@ -45,6 +55,7 @@ export const WorktreeRemoveInput = Schema.Struct({
 
 const WorktreeRemoveOutput = Schema.Struct({ directory: AbsolutePath, removed: Schema.Boolean })
 
+/** ModelsInput — documented for Open MAGO Kit API/type reference. */
 export const ModelsInput = Schema.Struct({
   query: Schema.optionalKey(Schema.String).annotate({
     description: "Text to search for in model names and IDs.",
@@ -94,6 +105,7 @@ const ModelsOutput = Schema.Struct({
   ).annotate({ description: "Matching models grouped by provider. Your own provider comes first." }),
 })
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tools",
   effect: Effect.fn("OpenCodeTools.Plugin")(function* (ctx: Context) {

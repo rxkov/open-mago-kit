@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/perf/fixtures/review.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** The review pane's selectors. Diff lines live in the diff viewer's shadow root, which `>>>` crosses. */
 export const review = {
   /** Opens or closes the side panel, which shows its tab launcher until a tab is open. */

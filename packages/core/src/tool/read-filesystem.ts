@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/read-filesystem.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ReadToolFileSystem from "./read-filesystem.js"
 
 import path from "path"
@@ -9,8 +15,11 @@ import type { Files } from "../environment/index.js"
 import { Mime } from "../mime.js"
 import { AbsolutePath, NonNegativeInt, PositiveInt } from "../schema.js"
 
+/** MAX_READ_LINES — documented for Open MAGO Kit API/type reference. */
 export const MAX_READ_LINES = 2_000
+/** MAX_READ_BYTES — documented for Open MAGO Kit API/type reference. */
 export const MAX_READ_BYTES = 50 * 1024
+/** MAX_MEDIA_INGEST_BYTES — documented for Open MAGO Kit API/type reference. */
 export const MAX_MEDIA_INGEST_BYTES = 20 * 1024 * 1024
 const FIRST_CHUNK = 256 * 1024
 const MAX_SCAN_CHUNK = 4 * 1024 * 1024
@@ -19,8 +28,10 @@ const MAX_LINE_LENGTH = 2_000
 // Enough UTF-8 bytes for the clamped prefix, including a BOM and a partial code point at the end.
 const LINE_BYTES = 4 * (MAX_LINE_LENGTH + 1)
 const MAX_LINE_SUFFIX = `... (line truncated to ${MAX_LINE_LENGTH} chars)`
+/** MEDIA_MIMES — documented for Open MAGO Kit API/type reference. */
 export const MEDIA_MIMES = new Set(["image/png", "image/jpeg", "image/gif", "image/webp", "application/pdf"])
 
+/** BinaryFileError — documented for Open MAGO Kit API/type reference. */
 export class BinaryFileError extends Schema.TaggedError<BinaryFileError>()("ReadTool.BinaryFileError", {
   resource: Schema.String,
 }) {
@@ -29,6 +40,7 @@ export class BinaryFileError extends Schema.TaggedError<BinaryFileError>()("Read
   }
 }
 
+/** MediaIngestLimitError — documented for Open MAGO Kit API/type reference. */
 export class MediaIngestLimitError extends Schema.TaggedError<MediaIngestLimitError>()(
   "ReadTool.MediaIngestLimitError",
   {
@@ -41,6 +53,7 @@ export class MediaIngestLimitError extends Schema.TaggedError<MediaIngestLimitEr
   }
 }
 
+/** PathKindError — documented for Open MAGO Kit API/type reference. */
 export class PathKindError extends Schema.TaggedError<PathKindError>()("ReadTool.PathKindError", {
   resource: Schema.String,
   expected: Schema.Literals(["a file", "a file or directory"]),
@@ -50,6 +63,7 @@ export class PathKindError extends Schema.TaggedError<PathKindError>()("ReadTool
   }
 }
 
+/** DirectoryOffsetError — documented for Open MAGO Kit API/type reference. */
 export class DirectoryOffsetError extends Schema.TaggedError<DirectoryOffsetError>()("ReadTool.DirectoryOffsetError", {
   resource: Schema.String,
 }) {
@@ -58,6 +72,7 @@ export class DirectoryOffsetError extends Schema.TaggedError<DirectoryOffsetErro
   }
 }
 
+/** ReadError — documented for Open MAGO Kit API/type reference. */
 export type ReadError =
   | Environment.NotFound
   | Environment.Failed
@@ -66,12 +81,15 @@ export type ReadError =
   | PathKindError
   | DirectoryOffsetError
 
+/** PageInput — documented for Open MAGO Kit API/type reference. */
 export const PageInput = Schema.Struct({
   offset: Schema.optionalKey(Schema.Int),
   limit: Schema.optionalKey(NonNegativeInt),
 })
+/** PageInput — documented for Open MAGO Kit API/type reference. */
 export type PageInput = typeof PageInput.Type
 
+/** TextContent — documented for Open MAGO Kit API/type reference. */
 export const TextContent = Schema.Struct({
   type: Schema.Literal("text"),
   offset: PositiveInt,
@@ -80,10 +98,13 @@ export const TextContent = Schema.Struct({
   }),
   content: Schema.String,
 }).annotate({ identifier: "ReadTool.TextContent" })
+/** TextContent — documented for Open MAGO Kit API/type reference. */
 export type TextContent = typeof TextContent.Type
 // The line count stays out of the tool output, which reads like a file length; formatting needs it to place a trailing newline.
+/** TextPage — documented for Open MAGO Kit API/type reference. */
 export type TextPage = TextContent & { readonly lineCount: number }
 
+/** DirectoryContent — documented for Open MAGO Kit API/type reference. */
 export const DirectoryContent = Schema.Struct({
   type: Schema.Literal("directory"),
   next: Schema.optionalKey(PositiveInt).annotate({
@@ -91,22 +112,29 @@ export const DirectoryContent = Schema.Struct({
   }),
   entries: Schema.Array(Schema.String),
 }).annotate({ identifier: "ReadTool.DirectoryContent" })
+/** DirectoryContent — documented for Open MAGO Kit API/type reference. */
 export type DirectoryContent = typeof DirectoryContent.Type
 
+/** MediaContent — documented for Open MAGO Kit API/type reference. */
 export const MediaContent = Schema.Struct({
   type: Schema.Literal("media"),
   mime: Schema.String,
   name: Schema.optionalKey(Schema.String),
   uri: Schema.String,
 }).annotate({ identifier: "ReadTool.MediaContent" })
+/** MediaContent — documented for Open MAGO Kit API/type reference. */
 export type MediaContent = typeof MediaContent.Type
 
+/** Output — documented for Open MAGO Kit API/type reference. */
 export const Output = Schema.Union([TextContent, DirectoryContent, MediaContent])
+/** Output — documented for Open MAGO Kit API/type reference. */
 export type Output = typeof Output.Type
 
 // Media bytes travel beside the reference so the tool can attach them without storing them in its output.
+/** Media — documented for Open MAGO Kit API/type reference. */
 export type Media = MediaContent & { readonly name: string; readonly bytes: Uint8Array }
 
+/** read — documented for Open MAGO Kit API/type reference. */
 export const read = Effect.fn("ReadTool.read")(function* (
   files: Files,
   input: AbsolutePath,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeServices } from "@effect/platform-node"
 import type { MachineInfo, MachineInvite } from "@opencode/client/promise"
 import { describe, expect, test } from "bun:test"

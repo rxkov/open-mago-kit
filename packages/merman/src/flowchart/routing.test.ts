@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/flowchart/routing.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { diagramTextWidth } from "../core/text.js"
 import { flowchartEdgeLabelLayout } from "./labels.js"

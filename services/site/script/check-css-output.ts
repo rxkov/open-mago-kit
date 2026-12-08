@@ -1,3 +1,9 @@
+/**
+ * @file services/site/script/check-css-output.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Fails the build when the production CSS lowers light-dark(). The site's colour tokens are
 // light-dark() pairs defined once on the site root, and a card or band that forces the dark scheme
 // (color-scheme: dark) relies on them resolving there. The minifier's fallback for older browsers

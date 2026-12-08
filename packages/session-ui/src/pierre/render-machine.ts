@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/pierre/render-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   areFilesEqual,
   type FileContents,
@@ -13,8 +19,10 @@ export const POOL_INIT_TIMEOUT_MS = 10_000
 /** A draw whose rows never appear (an empty diff Pierre renders without rows) settles after this long. */
 export const ROWS_READY_TIMEOUT_MS = 2_000
 
+/** PoolReadiness — documented for Open MAGO Kit API/type reference. */
 export type PoolReadiness = "none" | "ready" | "initializing" | "broken"
 
+/** ViewerTarget — documented for Open MAGO Kit API/type reference. */
 export type ViewerTarget =
   | { readonly kind: "text"; readonly file: FileContents }
   | { readonly kind: "diff-patch"; readonly fileDiff: FileDiffMetadata }
@@ -29,6 +37,7 @@ export type ViewerInstanceSpec = {
   readonly target: ViewerTarget
 }
 
+/** ViewerRenderRequest — documented for Open MAGO Kit API/type reference. */
 export type ViewerRenderRequest = {
   readonly spec: ViewerInstanceSpec
   readonly pool: PoolReadiness
@@ -40,12 +49,14 @@ export type ViewerRenderRequest = {
   readonly expectsRows: boolean
 }
 
+/** MountedViewer — documented for Open MAGO Kit API/type reference. */
 export type MountedViewer = {
   readonly spec: ViewerInstanceSpec
   /** Whether the instance currently holds line annotations; each draw renders without them. */
   readonly annotated: boolean
 }
 
+/** ViewerDrawAction — documented for Open MAGO Kit API/type reference. */
 export type ViewerDrawAction = "create" | "reset" | "update"
 
 type Shared = {
@@ -77,6 +88,7 @@ export type ViewerRenderState =
   | (Shared & { readonly status: "ready"; readonly mounted: MountedViewer; readonly outcome: "ready" | "timeout" })
   | { readonly status: "disposed" }
 
+/** ViewerRenderEvent — documented for Open MAGO Kit API/type reference. */
 export type ViewerRenderEvent =
   | { readonly type: "render.requested"; readonly request: ViewerRenderRequest }
   | { readonly type: "pool.settled"; readonly attempt: number; readonly ok: boolean }
@@ -89,6 +101,7 @@ export type ViewerRenderEvent =
   | { readonly type: "reveal.completed" }
   | { readonly type: "disposed" }
 
+/** ViewerRenderEffect — documented for Open MAGO Kit API/type reference. */
 export type ViewerRenderEffect =
   | { readonly type: "cancel-async" }
   | { readonly type: "await-pool"; readonly attempt: number; readonly pool: WorkerPoolManager }
@@ -105,6 +118,7 @@ export type ViewerRenderEffect =
   | { readonly type: "notify-rendered" }
   | { readonly type: "cleanup-instance" }
 
+/** ViewerRenderTransition — documented for Open MAGO Kit API/type reference. */
 export type ViewerRenderTransition = {
   readonly state: ViewerRenderState
   readonly effects: readonly ViewerRenderEffect[]
@@ -112,8 +126,10 @@ export type ViewerRenderTransition = {
 
 type Active = Exclude<ViewerRenderState, { status: "disposed" }>
 
+/** NO_RENDER_EFFECTS — documented for Open MAGO Kit API/type reference. */
 export const NO_RENDER_EFFECTS: readonly ViewerRenderEffect[] = Object.freeze([])
 
+/** INITIAL_VIEWER_RENDER_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_VIEWER_RENDER_STATE: ViewerRenderState = Object.freeze({
   status: "idle",
   attempt: 0,
@@ -123,10 +139,12 @@ export const INITIAL_VIEWER_RENDER_STATE: ViewerRenderState = Object.freeze({
   timedOutPool: undefined,
 })
 
+/** DISPOSED_VIEWER_RENDER_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_VIEWER_RENDER_STATE: ViewerRenderState = Object.freeze({ status: "disposed" })
 
 const CANCEL_ASYNC = { type: "cancel-async" } as const
 
+/** transitionViewerRender — documented for Open MAGO Kit API/type reference. */
 export function transitionViewerRender(state: ViewerRenderState, event: ViewerRenderEvent): ViewerRenderTransition {
   if (state.status === "disposed") return { state, effects: NO_RENDER_EFFECTS }
 
@@ -324,6 +342,7 @@ function selectMounted(state: ViewerRenderState) {
   return state.status === "idle" || state.status === "disposed" ? undefined : state.mounted
 }
 
+/** readPoolState — documented for Open MAGO Kit API/type reference. */
 export function readPoolState(pool: WorkerPoolManager | undefined): PoolReadiness {
   if (!pool) return "none"
 
@@ -372,10 +391,12 @@ export function diffExpectsRows(target: ViewerTarget, expandUnchanged: boolean |
   return true
 }
 
+/** selectRevision — documented for Open MAGO Kit API/type reference. */
 export function selectRevision(state: ViewerRenderState) {
   return state.status === "disposed" ? 0 : state.revision
 }
 
+/** selectMountedSpec — documented for Open MAGO Kit API/type reference. */
 export function selectMountedSpec(state: ViewerRenderState) {
   return selectMounted(state)?.spec
 }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.1/resize.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A resize replays the transcript at the new width: the terminal is cleared, the messages are listed again, and the
 // header and the wrapped rows follow the new width. The history is plain text (prompts and errors).
 import { definePty } from "../../pty/run"

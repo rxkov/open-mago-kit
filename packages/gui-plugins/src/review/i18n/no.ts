@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/no.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "Gjennomgang",
   "tab.count.one": "{{count}} fil endret",

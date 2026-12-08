@@ -1,9 +1,16 @@
+/**
+ * @file packages/tui/src/util/diff.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export interface PatchHunk {
   readonly patch: string
   readonly header?: string
   readonly rows?: number
 }
 
+/** AddedPatchChunk — documented for Open MAGO Kit API/type reference. */
 export interface AddedPatchChunk {
   readonly patch: string
   readonly lines: readonly string[]
@@ -37,6 +44,7 @@ export function splitAddedPatch(patch: string, size: number): AddedPatchChunk[] 
   })
 }
 
+/** splitPatchHunks — documented for Open MAGO Kit API/type reference. */
 export function splitPatchHunks(patch: string): PatchHunk[] {
   const starts = [...patch.matchAll(/^@@ -\d+(?:,\d+)? \+\d+(?:,\d+)? @@.*$/gm)].map((match) => match.index)
   if (starts.length <= 1) return [{ patch }]

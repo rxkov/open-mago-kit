@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/controller.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, on, onMount, untrack, type Accessor } from "solid-js"
 import { useDialog } from "@opencode/ui/context/dialog"
 import type { ComposerControls } from "@/composer/adapter"
@@ -11,6 +17,7 @@ import { needsRealComposerFocus } from "./focus-machine"
 import { createSessionQueue } from "./queue"
 import { createSessionComposerRegionController } from "./session-composer-region-controller"
 
+/** createSessionComposerController — documented for Open MAGO Kit API/type reference. */
 export function createSessionComposerController(input: {
   sessionID: string
   sessionKey: Accessor<string>
@@ -83,4 +90,5 @@ export function createSessionComposerController(input: {
   }
 }
 
+/** SessionComposerController — documented for Open MAGO Kit API/type reference. */
 export type SessionComposerController = ReturnType<typeof createSessionComposerController>

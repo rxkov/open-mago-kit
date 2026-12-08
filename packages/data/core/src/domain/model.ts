@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/domain/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { and, asc, eq, inArray, or } from "drizzle-orm"
 import { Effect, Layer } from "effect"
 import * as Context from "effect/Context"
@@ -21,9 +27,12 @@ import {
   type StatPeriodScope,
 } from "./stat"
 
+/** ModelStatRow — documented for Open MAGO Kit API/type reference. */
 export type ModelStatRow = typeof modelStat.$inferInsert
+/** ModelStatAggregate — documented for Open MAGO Kit API/type reference. */
 export type ModelStatAggregate = StatBaseAggregate & { provider: string; model: string; provider_model: string }
 
+/** ModelStatMetric — documented for Open MAGO Kit API/type reference. */
 export type ModelStatMetric = {
   periodKey: string
   updatedAt: Date
@@ -43,6 +52,7 @@ export type ModelStatMetric = {
 }
 
 export declare namespace ModelStatRepo {
+  /** Service — documented for Open MAGO Kit API/type reference. */
   export interface Service {
     readonly listDaily: () => Effect.Effect<ModelStatMetric[], DatabaseError>
     readonly upsert: (rows: ModelStatRow[]) => Effect.Effect<void, DatabaseError>
@@ -55,6 +65,7 @@ export declare namespace ModelStatRepo {
   }
 }
 
+/** ModelStatRepo — documented for Open MAGO Kit API/type reference. */
 export class ModelStatRepo extends Context.Service<ModelStatRepo, ModelStatRepo.Service>()(
   "@opencode/data/ModelStatRepo",
 ) {
@@ -273,6 +284,7 @@ function modelDailyScope() {
   )
 }
 
+/** rowsFromAggregates — documented for Open MAGO Kit API/type reference. */
 export function rowsFromAggregates(aggregates: ModelStatAggregate[]) {
   return rankRows([
     ...synthesizeAllTierRows(

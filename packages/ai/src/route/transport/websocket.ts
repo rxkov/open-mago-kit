@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/route/transport/websocket.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Cause, Effect, Queue, Stream } from "effect"
 import { Headers } from "effect/http"
 import { Socket } from "effect/socket"
@@ -10,11 +16,13 @@ import {
 } from "../../schema/index.js"
 import type { ChannelObservation, WebSocketChannelExecutor } from "./websocket-channel.js"
 
+/** WebSocketRequest — documented for Open MAGO Kit API/type reference. */
 export interface WebSocketRequest {
   readonly url: string
   readonly headers: Headers.Headers
 }
 
+/** WebSocketConnection — documented for Open MAGO Kit API/type reference. */
 export interface WebSocketConnection {
   readonly http?: HttpContext
   readonly sendText: (message: string) => Effect.Effect<void, AIError>
@@ -22,6 +30,7 @@ export interface WebSocketConnection {
   readonly close: Effect.Effect<void, never>
 }
 
+/** WebSocketConnector — documented for Open MAGO Kit API/type reference. */
 export interface WebSocketConnector {
   readonly open: (input: WebSocketRequest) => Effect.Effect<WebSocketConnection, AIError>
 }
@@ -158,6 +167,7 @@ const waitOpen = (ws: Socket.WebSocketLike, input: WebSocketRequest) => {
   })
 }
 
+/** toWebSocketUrl — documented for Open MAGO Kit API/type reference. */
 export const toWebSocketUrl = (value: string) =>
   Effect.try({
     try: () => {
@@ -183,6 +193,7 @@ export const toWebSocketUrl = (value: string) =>
       }),
   })
 
+/** open — documented for Open MAGO Kit API/type reference. */
 export const open = (input: WebSocketRequest) =>
   Effect.gen(function* () {
     const constructor = yield* Socket.WebSocketConstructor
@@ -200,6 +211,7 @@ export const open = (input: WebSocketRequest) =>
     return yield* fromWebSocket(ws, input)
   })
 
+/** fromWebSocket — documented for Open MAGO Kit API/type reference. */
 export const fromWebSocket = (
   ws: Socket.WebSocketLike,
   input: WebSocketRequest,
@@ -326,6 +338,7 @@ export const fromWebSocket = (
     }
   })
 
+/** messageText — documented for Open MAGO Kit API/type reference. */
 export const messageText = (message: string | Uint8Array, decoder: TextDecoder) =>
   typeof message === "string" ? message : decoder.decode(message)
 
@@ -337,6 +350,7 @@ const observationFrame = (observation: ChannelObservation) => {
 
 const observationTerminal = (observation: ChannelObservation) => observation.type !== "frame"
 
+/** makeDirect — documented for Open MAGO Kit API/type reference. */
 export const makeDirect = (connector: WebSocketConnector): WebSocketChannelExecutor => ({
   execute: (exchange) =>
     Effect.gen(function* () {
@@ -424,6 +438,7 @@ export const makeDirect = (connector: WebSocketConnector): WebSocketChannelExecu
     }),
 })
 
+/** direct — documented for Open MAGO Kit API/type reference. */
 export const direct: Effect.Effect<WebSocketChannelExecutor, never, Socket.WebSocketConstructor> = Effect.gen(
   function* () {
     const constructor = yield* Socket.WebSocketConstructor
@@ -433,6 +448,7 @@ export const direct: Effect.Effect<WebSocketChannelExecutor, never, Socket.WebSo
   },
 )
 
+/** WebSocketTransport — documented for Open MAGO Kit API/type reference. */
 export const WebSocketTransport = {
   direct,
   makeDirect,

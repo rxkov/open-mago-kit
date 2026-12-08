@@ -1,6 +1,13 @@
+/**
+ * @file packages/session-ui/src/pierre/commented-lines.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type SelectedLineRange } from "@pierre/diffs"
 import { diffLineIndex, diffRowIndex } from "./diff-selection"
 
+/** CommentSide — documented for Open MAGO Kit API/type reference. */
 export type CommentSide = "additions" | "deletions"
 
 function annotationIndex(node: HTMLElement) {
@@ -23,6 +30,7 @@ function clear(root: ShadowRoot) {
   }
 }
 
+/** markCommentedDiffLines — documented for Open MAGO Kit API/type reference. */
 export function markCommentedDiffLines(root: ShadowRoot, ranges: SelectedLineRange[]) {
   clear(root)
 
@@ -76,6 +84,7 @@ export function markCommentedDiffLines(root: ShadowRoot, ranges: SelectedLineRan
   }
 }
 
+/** markCommentedFileLines — documented for Open MAGO Kit API/type reference. */
 export function markCommentedFileLines(root: ShadowRoot, ranges: SelectedLineRange[]) {
   clear(root)
 

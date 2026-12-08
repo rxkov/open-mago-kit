@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/webauthn-gate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Option, Schema } from "effect"
 import type { Cdp } from "./cdp"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/ssh-askpass.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { createServer } from "node:net"
 import path from "node:path"

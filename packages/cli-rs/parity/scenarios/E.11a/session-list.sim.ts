@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.11a/session-list.sim.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Two sessions created on the server, then listed over the home
 // (DLG16): opened with <leader>l, the first delete press marks the row, the second deletes the session on the
 // server. The whole screen is compared except the home's placeholder row.

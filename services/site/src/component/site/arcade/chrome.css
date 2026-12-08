@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/arcade/chrome.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The page around an arcade 404 scene (chrome.tsx). site.css is not loaded on this route, so the
    site's variables the shared search and tooltips need are set here, in their dark values, and the
    logo and nav repeat the sidebar's measurements (site.css: [data-component="sidebar"], the logo,

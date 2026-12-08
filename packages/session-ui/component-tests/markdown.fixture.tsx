@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/component-tests/markdown.fixture.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, Show } from "solid-js"
 import { render } from "solid-js/web"
 import { DialogProvider } from "@opencode/ui/context/dialog"
@@ -8,6 +14,7 @@ import { MarkdownProvider, type MarkdownLocalFileExists } from "../src/context/m
 import { OpenCode } from "@opencode/client/promise"
 import { readLocalImage } from "../../app/src/runtime/server/image"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export {
   getCachedMarkdown,
   getReadyMarkdown,
@@ -16,15 +23,19 @@ export {
   touchCachedMarkdown,
 } from "../src/components/markdown-cache"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { renderMermaidSvg } from "../src/components/markdown-mermaid"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { MarkdownWorkerDisposedError } from "../src/components/markdown-worker"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { preloadMarkdown }
 
 // Inline code naming one of these is a file link; any other path stays plain code.
 const existingFiles = new Set(["src/file.ts", "new/file.ts"])
 
+/** mountMarkdown — documented for Open MAGO Kit API/type reference. */
 export async function mountMarkdown(options: {
   text: string
   streaming?: boolean

@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/test/fixture/service.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { appendFile, rename, rm, writeFile } from "node:fs/promises"
 
 const [registration, mode, delay] = process.argv.slice(2)

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/machine-link.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { randomBytes } from "node:crypto"
 import { mkdir, writeFile } from "node:fs/promises"

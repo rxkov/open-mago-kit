@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/platform/platform.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSimpleContext } from "@opencode/ui/context"
 import type { AsyncStorage, SyncStorage } from "@solid-primitives/storage"
 import type { Accessor } from "solid-js"
@@ -25,6 +31,7 @@ type PlatformName = "web" | "desktop"
 
 type DesktopOS = "macos" | "windows" | "linux"
 
+/** FatalRendererErrorLog — documented for Open MAGO Kit API/type reference. */
 export type FatalRendererErrorLog = {
   error: string
   url: string
@@ -171,6 +178,7 @@ type PlatformBase = {
   plugins?: Bridge
 }
 
+/** Platform — documented for Open MAGO Kit API/type reference. */
 export type Platform = PlatformBase &
   (
     | { platform: "web"; os?: never; windowID?: never }
@@ -183,6 +191,7 @@ export type Platform = PlatformBase &
       }
   )
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: usePlatform, provider: PlatformProvider } = createSimpleContext({
   name: "Platform",
   init: (props: { value: Platform }) => {

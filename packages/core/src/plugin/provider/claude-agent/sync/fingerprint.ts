@@ -1,8 +1,15 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/sync/fingerprint.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Fingerprint from "./fingerprint.js"
 
 import { createHash } from "node:crypto"
 import type { LanguageModelV3Message, LanguageModelV3Prompt } from "@ai-sdk/provider"
 
+/** Group — documented for Open MAGO Kit API/type reference. */
 export interface Group {
   readonly hash: string
   readonly role: "user" | "assistant" | "tool"
@@ -81,6 +88,7 @@ function isToolMedia(message: LanguageModelV3Message) {
   )
 }
 
+/** groups — documented for Open MAGO Kit API/type reference. */
 export function groups(prompt: LanguageModelV3Prompt, prefix: readonly { readonly hash: string }[] = []): Group[] {
   const groups: Group[] = []
   let i = 0

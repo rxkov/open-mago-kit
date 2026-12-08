@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/routes/changelog.json.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ChangelogData } from "~/lib/changelog"
 import { feedWait, loadChangelog } from "~/lib/changelog-releases"
 
@@ -13,6 +19,7 @@ const empty = "public, max-age=1, s-maxage=60, stale-while-revalidate=600, stale
 // A contract: the desktop app's "What's new" and the site search read this URL. It never answers
 // 503. When GitHub fails, the build-time snapshot answers (lib/changelog.ts), and only with neither
 // is the list empty, cached briefly so the next answer replaces it soon.
+/** GET — documented for Open MAGO Kit API/type reference. */
 export async function GET() {
   const result = await loadChangelog(feedWait).catch((): ChangelogData => ({ ok: false, releases: [] }))
 
@@ -28,6 +35,7 @@ export async function GET() {
   })
 }
 
+/** OPTIONS — documented for Open MAGO Kit API/type reference. */
 export async function OPTIONS() {
   return new Response(null, {
     status: 200,

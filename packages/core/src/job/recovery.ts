@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/job/recovery.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { VideoID } from "@opencode/schema/generate"
 import { Schema } from "effect"
 import { SessionSchema } from "../session/schema.js"
@@ -27,6 +33,7 @@ const subagent = {
 }
 
 const CodeMode = Schema.Struct({ kind: Schema.Literal("codemode"), sessionID: SessionSchema.ID, jobID: Schema.String })
+/** OutstandingItem — documented for Open MAGO Kit API/type reference. */
 export const OutstandingItem = Schema.Union([
   Shell,
   Image,
@@ -34,8 +41,10 @@ export const OutstandingItem = Schema.Union([
   CodeMode,
   Schema.Struct({ ...subagent, sessionID: SessionSchema.ID }),
 ])
+/** OutstandingItem — documented for Open MAGO Kit API/type reference. */
 export type OutstandingItem = typeof OutstandingItem.Type
 
+/** RecoverySchema — documented for Open MAGO Kit API/type reference. */
 export const RecoverySchema = Schema.Union([
   CodeMode,
   Shell,
@@ -48,4 +57,5 @@ export const RecoverySchema = Schema.Union([
   }),
 ])
 
+/** Recovery — documented for Open MAGO Kit API/type reference. */
 export type Recovery = typeof RecoverySchema.Type

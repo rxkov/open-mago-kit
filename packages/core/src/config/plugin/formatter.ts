@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/plugin/formatter.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigFormatterPlugin from "./formatter.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -14,6 +20,7 @@ import { make, type Info } from "../../formatter/builtins.js"
 import { Location } from "../../location.js"
 import { ConfigEntryObserver } from "./entry-observer.js"
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.config.formatter",
   effect: Effect.fn(function* (ctx) {

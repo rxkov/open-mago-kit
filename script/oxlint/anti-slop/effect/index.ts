@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/effect/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { eslintCompatPlugin } from "@oxlint/plugins";
 
 import { noManualEffectErrorTagRule } from "./rules/no-manual-effect-error-tag.ts";

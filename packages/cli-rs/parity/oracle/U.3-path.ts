@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/oracle/U.3-path.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-ORACLE for crates/ui/src/path.rs: the TUI's formatPath and abbreviateHome (packages/tui/src/util/path-format.ts)
 // over POSIX and Windows paths. Writes parity/fixtures/U.3/path.json; crates/ui/tests/all/dialogs.rs expects the same
 // strings.

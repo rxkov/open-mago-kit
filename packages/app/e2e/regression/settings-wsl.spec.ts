@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/regression/settings-wsl.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { base64Encode } from "@opencode/util/encode"
 import { expect, test, type Locator } from "@playwright/test"
 import { NO_PROVIDER, REMOTE_SERVER, SERVER, holdRoute, project, provider, session } from "../utils/app"

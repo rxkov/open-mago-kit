@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/P.3-markdown.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP for P.3: `TextPart`'s <markdown> (routes/session/message-parts.tsx) with the `opencode.merman` plugin's
 // code-block renderer, as the TUI registers it, over a message with a flowchart and a sequence diagram fence.

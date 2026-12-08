@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/speech.types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Stream } from "effect"
 import { Speech, SpeechModel, type SpeechEvent, type SpeechOptions } from "../src/experimental.js"
 import { ElevenLabs, OpenAI, XAI } from "../src/providers.js"

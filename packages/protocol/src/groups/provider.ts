@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/provider.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Provider } from "@opencode/schema/provider"
 import { Location } from "@opencode/schema/location"
 import { Schema } from "effect"
@@ -5,6 +11,7 @@ import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api"
 import { ProviderNotFoundError, ServiceUnavailableError } from "../errors.js"
 import { LocationQuery, locationQueryOpenApi } from "./location.js"
 
+/** ProviderGroup — documented for Open MAGO Kit API/type reference. */
 export const ProviderGroup = HttpApiGroup.make("server.provider")
   .add(
     HttpApiEndpoint.get("provider.list", "/api/provider", {

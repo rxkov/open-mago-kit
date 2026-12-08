@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/storybook/index.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/plugin/tui"
 import { useTerminalDimensions } from "@opentui/solid"
 import { createSignal, For, type JSX } from "solid-js"
@@ -21,6 +27,7 @@ export type Story = {
   render: (context: Plugin.Context) => JSX.Element
 }
 
+/** stories — documented for Open MAGO Kit API/type reference. */
 export const stories: Story[] = [
   mermanLayoutsStory,
   sessionTabsStory,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/v2/components/session-file-panel-v2.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useI18n } from "@opencode/ui/context/i18n"
 import { Menu } from "@opencode/ui/menu"
 import { useLocale } from "@kobalte/core/i18n"
@@ -7,6 +13,7 @@ import "./session-review-v2.css"
 /** The edge of the panel the sidebar sits on: the inline start or end. */
 export type SessionFilePanelV2SidebarSide = "start" | "end"
 
+/** SessionFilePanelV2 — documented for Open MAGO Kit API/type reference. */
 export function SessionFilePanelV2(props: {
   sidebar?: JSX.Element
   sidebarToggle?: JSX.Element
@@ -144,6 +151,7 @@ function SessionFilePanelV2SideMenu(
   )
 }
 
+/** SessionFilePanelV2Empty — documented for Open MAGO Kit API/type reference. */
 export function SessionFilePanelV2Empty(props: ParentProps) {
   return <div data-slot="session-review-v2-empty">{props.children}</div>
 }

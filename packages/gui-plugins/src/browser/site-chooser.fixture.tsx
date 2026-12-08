@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/site-chooser.fixture.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DialogProvider, useDialog } from "@opencode/ui/context/dialog"
 import { createStore } from "solid-js/store"
 import { For, onMount, type JSX } from "solid-js"
@@ -67,6 +73,7 @@ function siteList(count: number): SiteList {
 // Component-test fixture: the real import dialog, with jobs of its own, in the real dialog host, and main's browser
 // profile faked at its Ipc. It records each import main receives and each list it reads in an element beside the
 // dialog, so the test reads what would be imported, and whether the dialog closed.
+/** mountSiteChooser — documented for Open MAGO Kit API/type reference. */
 export function mountSiteChooser(input: { ui: Ui; scenario: SiteScenario; direction?: "ltr" | "rtl"; offer?: boolean; card?: boolean }) {
   const host = document.createElement("main")
   host.dataset.testid = "site-chooser-fixture"

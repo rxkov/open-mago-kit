@@ -1,10 +1,18 @@
+/**
+ * @file packages/patchmark/src/inline.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // CommonMark 0.31.2 inline parser (a port of commonmark.js's delimiter-stack and bracket-stack algorithm),
 // extended with GFM strikethrough and extended autolinks, and OpenCode's `$…$`, `$$…$$`, and `\(…\)` math.
 import { decodeEntity, ENTITY_PATTERN, ESCAPABLE, normalizeURI, unescapeString } from "./entities"
 import type { InlineNode, MathDelimiter } from "./types"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { healStreamingInline } from "./heal"
 
+/** ReferenceDef — documented for Open MAGO Kit API/type reference. */
 export interface ReferenceDef {
   href: string
   title?: string
@@ -14,8 +22,10 @@ export interface ReferenceDef {
   line?: number
 }
 
+/** RefMap — documented for Open MAGO Kit API/type reference. */
 export type RefMap = Map<string, ReferenceDef>
 
+/** InlineParseOptions — documented for Open MAGO Kit API/type reference. */
 export interface InlineParseOptions {
   gfm?: boolean
   math?: boolean
@@ -49,7 +59,9 @@ const DOUBLEQUOTEDVALUE = '"[^"]*"'
 const ATTRIBUTEVALUE = "(?:" + UNQUOTEDVALUE + "|" + SINGLEQUOTEDVALUE + "|" + DOUBLEQUOTEDVALUE + ")"
 const ATTRIBUTEVALUESPEC = "(?:\\s*=\\s*" + ATTRIBUTEVALUE + ")"
 const ATTRIBUTE = "(?:\\s+" + ATTRIBUTENAME + ATTRIBUTEVALUESPEC + "?)"
+/** OPENTAG — documented for Open MAGO Kit API/type reference. */
 export const OPENTAG = "<" + TAGNAME + ATTRIBUTE + "*\\s*/?>"
+/** CLOSETAG — documented for Open MAGO Kit API/type reference. */
 export const CLOSETAG = "</" + TAGNAME + "\\s*[>]"
 const HTMLCOMMENT = "<!-->|<!--->|<!--[\\s\\S]*?-->"
 const PROCESSINGINSTRUCTION = "[<][?][\\s\\S]*?[?][>]"
@@ -892,6 +904,7 @@ export function parseReference(s: string, refmap: RefMap): number {
   return sharedParser.parseReference(s, refmap)
 }
 
+/** parseInlines — documented for Open MAGO Kit API/type reference. */
 export function parseInlines(raw: string, options: InlineParseOptions = {}): InlineNode[] {
   const gfm = options.gfm !== false
   const math = options.math !== false

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/photon-crash-worker.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { parentPort } from "node:worker_threads"
 
 // Stands in for a photon worker whose wasm panics on its first request.

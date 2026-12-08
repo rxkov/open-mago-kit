@@ -1,10 +1,19 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A fake server for `run`: one session `ses_run`, an event stream, and a prompt route that pushes the events a
 // scenario scripts. The prompt ID is random on both sides, so events and the message list read it from the
 // logged prompt request.
 import type { Logged, Options, Route } from "../../lib/fake-server"
 
+/** directory — documented for Open MAGO Kit API/type reference. */
 export const directory = "/tmp/run"
+/** location — documented for Open MAGO Kit API/type reference. */
 export const location = { directory, project: { id: "proj_test", directory, canonical: directory } }
+/** session — documented for Open MAGO Kit API/type reference. */
 export const session = (id = "ses_run", extra: Record<string, unknown> = {}) => ({
   id,
   title: "",
@@ -17,6 +26,7 @@ export const session = (id = "ses_run", extra: Record<string, unknown> = {}) => 
 })
 
 let counter = 0
+/** event — documented for Open MAGO Kit API/type reference. */
 export const event = (type: string, data: Record<string, unknown>, created = 10) => ({
   id: `evt_${type.replace(/\W/g, "")}${String(++counter).padStart(8, "0")}`,
   created,
@@ -25,15 +35,19 @@ export const event = (type: string, data: Record<string, unknown>, created = 10)
   data: { sessionID: "ses_run", ...data },
 })
 
+/** promptID — documented for Open MAGO Kit API/type reference. */
 export function promptID(requests: Logged[]) {
   const prompt = requests.findLast((entry) => entry.method === "POST" && entry.path.endsWith("/prompt"))
   return (prompt?.body as { id?: string } | undefined)?.id ?? "msg_missing"
 }
 
+/** delivered — documented for Open MAGO Kit API/type reference. */
 export const delivered = (id: string) => event("session.inbox.delivered", { inboxID: id }, 5)
+/** succeeded — documented for Open MAGO Kit API/type reference. */
 export const succeeded = () => event("session.execution.succeeded", {}, 90)
 
 // A text step of assistant message `msg_a`.
+/** textStep — documented for Open MAGO Kit API/type reference. */
 export function textStep(text: string, extra: unknown[] = []) {
   return [
     event(
@@ -64,6 +78,7 @@ export function textStep(text: string, extra: unknown[] = []) {
   ]
 }
 
+/** assistant — documented for Open MAGO Kit API/type reference. */
 export function assistant(content: unknown[], extra: Record<string, unknown> = {}) {
   return {
     id: "msg_a",
@@ -106,6 +121,7 @@ function retarget(events: unknown[], id: string) {
 
 // The routes of a run that creates `ses_run` and prompts it. The wait answers late, so the live events are
 // read before the run reconciles with the message list.
+/** server — documented for Open MAGO Kit API/type reference. */
 export function server(script: Script = {}): Options {
   const id = script.sessionID ?? "ses_run"
   return {
@@ -168,4 +184,5 @@ export function server(script: Script = {}): Options {
 }
 
 // `reportRunError` and the "not promoted" error stamp `Date.now()`.
+/** nowMask — documented for Open MAGO Kit API/type reference. */
 export const nowMask = { pattern: /"timestamp":\d{13}/g, replacement: '"timestamp":<now>' }

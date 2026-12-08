@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.2/queue.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // While a turn runs, Enter steers the next prompt into the inbox and `prompt.queue` (Ctrl+X Enter) queues one;
 // an empty Enter steers the queued one; a shell command cannot be queued; Ctrl+L clears the screen.
 import { definePty } from "../../pty/run"

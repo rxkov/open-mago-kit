@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/composer/prompt-parts.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ContentPart, ImageAttachmentPart, PathAttachmentPart, Prompt } from "./state"
 import { parseSessionMention, serializeSessionMention } from "@opencode/util/session-mention"
 
+/** serializePrompt — documented for Open MAGO Kit API/type reference. */
 export function serializePrompt(prompt: Prompt): Prompt {
   // Editor offsets measure titles; wire offsets measure stable session tokens.
   let offset = 0
@@ -28,16 +35,19 @@ export function isAttachment(part: ContentPart): part is ImageAttachmentPart | P
   return part.type === "image" || part.type === "path"
 }
 
+/** clonePrompt — documented for Open MAGO Kit API/type reference. */
 export function clonePrompt(prompt: Prompt): Prompt {
   return prompt.map((part) =>
     part.type === "file" ? { ...part, selection: part.selection ? { ...part.selection } : undefined } : { ...part },
   )
 }
 
+/** promptLength — documented for Open MAGO Kit API/type reference. */
 export function promptLength(prompt: Prompt) {
   return prompt.reduce((length, part) => length + ("content" in part ? part.content.length : 0), 0)
 }
 
+/** appendPrompt — documented for Open MAGO Kit API/type reference. */
 export function appendPrompt(prompt: Prompt, following: Prompt): Prompt {
   const start = promptLength(prompt)
   const offset = start + 2

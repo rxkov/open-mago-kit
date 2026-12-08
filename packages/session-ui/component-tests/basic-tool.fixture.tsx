@@ -1,9 +1,17 @@
+/**
+ * @file packages/session-ui/component-tests/basic-tool.fixture.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { render } from "solid-js/web"
 import { createStore } from "solid-js/store"
 import { BasicTool } from "../src/components/basic-tool"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { getCachedMarkdown } from "../src/components/markdown-cache"
 
+/** mountBasicTool — documented for Open MAGO Kit API/type reference. */
 export function mountBasicTool() {
   const host = document.createElement("div")
   host.dataset.testid = "basic-tool-fixture"

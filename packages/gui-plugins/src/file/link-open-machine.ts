@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/link-open-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { LineRange } from "@opencode/plugin/gui"
 
 /** How long one link click may resolve and load before it gives up with an error. */
@@ -45,6 +51,7 @@ export type LinkRoute = {
   readonly sameScreen: boolean
 }
 
+/** LinkOpenEvent — documented for Open MAGO Kit API/type reference. */
 export type LinkOpenEvent =
   /** A known workspace file (the palette, a file comment) opens at once. `path` is empty when it resolves to none. */
   | {
@@ -85,6 +92,7 @@ export type LinkOpenEvent =
   | { readonly type: "link.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** LinkOpenEffect — documented for Open MAGO Kit API/type reference. */
 export type LinkOpenEffect =
   /** Starts the attempt's controller and timeout, then resolves the link. */
   | {
@@ -112,10 +120,12 @@ export type LinkOpenEffect =
   | { readonly type: "toast-failed"; readonly path: string; readonly error?: string }
   | { readonly type: "toast-timeout"; readonly path: string }
 
+/** LinkOpenTransition — documented for Open MAGO Kit API/type reference. */
 export type LinkOpenTransition = { readonly state: LinkOpenState; readonly effects: readonly LinkOpenEffect[] }
 
 // A fresh object, never a shared constant: the renderer keeps this state in a Solid store, which writes into the
 // objects it holds.
+/** createLinkOpenState — documented for Open MAGO Kit API/type reference. */
 export function createLinkOpenState(): LinkOpenState {
   return { status: "idle", issued: 0 }
 }
@@ -124,6 +134,7 @@ const NONE: readonly LinkOpenEffect[] = []
 
 type Active = Extract<LinkOpenState, { status: "resolving" | "loading" }>
 
+/** transitionLinkOpen — documented for Open MAGO Kit API/type reference. */
 export function transitionLinkOpen(state: LinkOpenState, event: LinkOpenEvent): LinkOpenTransition {
   if (state.status === "disposed") return { state, effects: NONE }
 

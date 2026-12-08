@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/stories/playground.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show, createEffect, createMemo, on, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
 import { TextShimmer } from "@opencode/ui/text-shimmer"
@@ -46,6 +52,7 @@ type PlaygroundMessage = {
   turnDiffs?: boolean
 }
 
+/** Playground — documented for Open MAGO Kit API/type reference. */
 export const Playground = {
   args: {
     embedded: false,

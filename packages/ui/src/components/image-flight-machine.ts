@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/image-flight-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FlightFrame } from "./image-flight"
 
 /**
@@ -38,6 +44,7 @@ export type PreviewFlightEvent =
   | { readonly type: "motion.settled" }
   | { readonly type: "disposed" }
 
+/** PreviewFlightEffect — documented for Open MAGO Kit API/type reference. */
 export type PreviewFlightEffect =
   | { readonly type: "decode.start"; readonly attempt: number }
   | { readonly type: "decode.cancel" }
@@ -58,11 +65,13 @@ export type PreviewFlightEffect =
   | { readonly type: "body.closing.release" }
   | { readonly type: "loop.stop" }
 
+/** PreviewFlightTransition — documented for Open MAGO Kit API/type reference. */
 export type PreviewFlightTransition = {
   readonly state: PreviewFlightState
   readonly effects: readonly PreviewFlightEffect[]
 }
 
+/** INITIAL_PREVIEW_FLIGHT_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_PREVIEW_FLIGHT_STATE: PreviewFlightState = Object.freeze({ status: "pending", attempt: 0 })
 
 const CLOSED: PreviewFlightState = Object.freeze({ status: "closed" })
@@ -71,6 +80,7 @@ const DISPOSED: PreviewFlightState = Object.freeze({ status: "disposed" })
 
 const NONE: readonly PreviewFlightEffect[] = Object.freeze([])
 
+/** transitionPreviewFlight — documented for Open MAGO Kit API/type reference. */
 export function transitionPreviewFlight(state: PreviewFlightState, event: PreviewFlightEvent): PreviewFlightTransition {
   if (state.status === "disposed") return { state, effects: NONE }
 
@@ -85,6 +95,7 @@ export function transitionPreviewFlight(state: PreviewFlightState, event: Previe
   return settle(state)
 }
 
+/** selectFlightStage — documented for Open MAGO Kit API/type reference. */
 export function selectFlightStage(state: PreviewFlightState): PreviewFlightStage {
   if (state.status === "pending" || state.status === "decoding") return "pending"
 

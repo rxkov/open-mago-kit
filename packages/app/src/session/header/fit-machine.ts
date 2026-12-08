@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/session/header/fit-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // How far the session header gave way so the title fits: the worktree name hides first, then the project name, then the
 // actions drop their details (`compact`). Runs on every header resize, so it returns the same object when nothing
 // changes and the steady states are frozen singletons. Keep it in a signal, never a Solid store.
+/** HeaderFitState — documented for Open MAGO Kit API/type reference. */
 export type HeaderFitState =
   | { readonly status: "full" }
   | { readonly status: "worktree-hidden" }
@@ -13,6 +20,7 @@ export type HeaderFitState =
       readonly saved: number
     }
 
+/** HeaderFitMeasuredEvent — documented for Open MAGO Kit API/type reference. */
 export type HeaderFitMeasuredEvent = {
   readonly type: "measured"
   readonly locationWidth: number
@@ -34,14 +42,17 @@ export type HeaderFitCompactSettledEvent = {
   readonly actionsWidth: number
 }
 
+/** HeaderFitEvent — documented for Open MAGO Kit API/type reference. */
 export type HeaderFitEvent = HeaderFitMeasuredEvent | HeaderFitCompactSettledEvent
 
+/** INITIAL_HEADER_FIT_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_HEADER_FIT_STATE: HeaderFitState = Object.freeze({ status: "full" })
 
 const WORKTREE_HIDDEN: HeaderFitState = Object.freeze({ status: "worktree-hidden" })
 
 const PROJECT_HIDDEN: HeaderFitState = Object.freeze({ status: "project-hidden" })
 
+/** transitionHeaderFit — documented for Open MAGO Kit API/type reference. */
 export function transitionHeaderFit(state: HeaderFitState, event: HeaderFitEvent): HeaderFitState {
   if (event.type === "compact.settled") {
     if (state.status !== "compact" || state.expandedWidth === undefined) return state

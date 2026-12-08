@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/claude/accounts.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ClaudeAccounts from "./accounts.js"
 
 import type { SDKMessage } from "@anthropic-ai/claude-agent-sdk"
@@ -5,18 +11,23 @@ import { Effect, Option, Schema } from "effect"
 import { ClaudeAgentError } from "../language-model/claude-agent-error.js"
 import type { ClaudeSessions } from "./sessions.js"
 
+/** Storage — documented for Open MAGO Kit API/type reference. */
 export interface Storage {
   readonly get: (key: string) => Effect.Effect<unknown>
   readonly set: (key: string, value: string) => Effect.Effect<void>
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly run: (request: ClaudeSessions.Request, configDirs: readonly string[]) => Effect.Effect<void, Error>
 }
 
+/** LAST — documented for Open MAGO Kit API/type reference. */
 export const LAST = "last-account"
+/** key — documented for Open MAGO Kit API/type reference. */
 export const key = (sessionID: string) => `accounts/${sessionID}`
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make(input: { readonly sessions: ClaudeSessions.Interface; readonly storage: Storage }) {
   const read = Effect.fn("ClaudeAccounts.read")(function* (key: string) {
     return Option.getOrUndefined(Schema.decodeUnknownOption(Schema.String)(yield* input.storage.get(key)))

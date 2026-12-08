@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.10b/queue.sim.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Queued and steered prompts against the real inbox (V14, DLG38, DLG40,
 // DLG41). While the first step waits, one prompt steers and two queue (`<leader>enter`); the dock above the prompt
 // shows them, `<leader>q` opens its dialog, and Enter steers the second queued prompt. A click on the dock opens the

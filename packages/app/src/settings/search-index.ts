@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/search-index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SettingsPage } from "@opencode/plugin/gui"
 import type { useLanguage } from "@/runtime/i18n/language"
 import type { LocalProject } from "@/shell/state/layout"
@@ -7,6 +13,7 @@ import { pageIcons, pageLabels } from "./pages"
 import type { SettingsSearchResult } from "./search-results"
 import type { SettingsPluginTab, SettingsHostView, SettingsServerTab, SettingsView } from "./surface"
 
+/** SettingsSearchServer — documented for Open MAGO Kit API/type reference. */
 export type SettingsSearchServer = {
   key: string
   name: string
@@ -17,6 +24,7 @@ export type SettingsSearchServer = {
 /** A plugin setting that applies to this platform. */
 export type SettingsSearchPlugin = { plugin: string; value: SettingsPage }
 
+/** settingsSearchIndex — documented for Open MAGO Kit API/type reference. */
 export function settingsSearchIndex(input: {
   servers: readonly SettingsSearchServer[]
   /** The server per-server pages show; only its settings and projects are indexed. */

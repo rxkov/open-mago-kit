@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/ui/subcell.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Masks use row-major bits in a 2x4 grid. Unicode reuses these older glyphs
 // instead of duplicating them in the otherwise mask-ordered octant block.
 const OCTANTS = new Map<number, string>([
@@ -29,6 +35,7 @@ const OCTANTS = new Map<number, string>([
   [0xff, "\u2588"],
 ])
 
+/** octantGlyph — documented for Open MAGO Kit API/type reference. */
 export function octantGlyph(mask: number) {
   return (
     OCTANTS.get(mask) ??

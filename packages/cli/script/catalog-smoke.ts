@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file packages/cli/script/catalog-smoke.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import fs from "node:fs/promises"
 import os from "node:os"

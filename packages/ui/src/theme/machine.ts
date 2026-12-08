@@ -1,14 +1,24 @@
+/**
+ * @file packages/ui/src/theme/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { DesktopTheme } from "./types"
 
+/** ColorScheme — documented for Open MAGO Kit API/type reference. */
 export type ColorScheme = "light" | "dark" | "system"
 
+/** ResolvedMode — documented for Open MAGO Kit API/type reference. */
 export type ResolvedMode = "light" | "dark"
 
+/** DEFAULT_THEME_ID — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_THEME_ID = "oc-2"
 
 /** A bundled theme import that has not settled by then shows the default theme until it arrives. */
 export const THEME_LOAD_TIMEOUT_MS = 5_000
 
+/** ThemeSelection — documented for Open MAGO Kit API/type reference. */
 export type ThemeSelection = { readonly themeId: string; readonly scheme: ColorScheme }
 
 /** Overrides one or both axes of the committed selection; a preview with neither is `committed`. */
@@ -50,6 +60,7 @@ type ThemeData = {
   readonly cached: CachedTheme
 }
 
+/** ThemeMachineState — documented for Open MAGO Kit API/type reference. */
 export type ThemeMachineState =
   | ({ readonly status: "committed" } & ThemeData)
   | ({ readonly status: "previewing"; readonly preview: ThemePreview } & ThemeData)
@@ -57,6 +68,7 @@ export type ThemeMachineState =
 
 type ActiveState = Exclude<ThemeMachineState, { status: "disposed" }>
 
+/** ThemeEvent — documented for Open MAGO Kit API/type reference. */
 export type ThemeEvent =
   | { readonly type: "theme.selected"; readonly id: string }
   | { readonly type: "scheme.selected"; readonly scheme: ColorScheme }
@@ -76,6 +88,7 @@ export type ThemeEvent =
   | { readonly type: "storage.scheme.changed"; readonly scheme: ColorScheme }
   | { readonly type: "disposed" }
 
+/** ThemeEffect — documented for Open MAGO Kit API/type reference. */
 export type ThemeEffect =
   | { readonly type: "load-theme"; readonly id: string; readonly attempt: number; readonly timeoutMs: number }
   | { readonly type: "cancel-load-timer"; readonly attempt: number }
@@ -94,16 +107,19 @@ export type ThemeEffect =
   | { readonly type: "notify-applied"; readonly mode: ResolvedMode; readonly scheme: ColorScheme }
   | { readonly type: "warn-missing-theme"; readonly id: string }
 
+/** ThemeTransition — documented for Open MAGO Kit API/type reference. */
 export type ThemeTransition = { readonly state: ThemeMachineState; readonly effects: readonly ThemeEffect[] }
 
 type Step = { readonly state: ActiveState; readonly effects: readonly ThemeEffect[] }
 
 const NO_EFFECTS: readonly ThemeEffect[] = []
 
+/** parseColorScheme — documented for Open MAGO Kit API/type reference. */
 export function parseColorScheme(value: string | null | undefined): ColorScheme {
   return value === "light" || value === "dark" ? value : "system"
 }
 
+/** createThemeState — documented for Open MAGO Kit API/type reference. */
 export function createThemeState(input: {
   readonly themeId: string
   readonly scheme: ColorScheme
@@ -129,6 +145,7 @@ export function createThemeState(input: {
   )
 }
 
+/** transitionTheme — documented for Open MAGO Kit API/type reference. */
 export function transitionTheme(
   state: ThemeMachineState,
   event: ThemeEvent,
@@ -336,6 +353,7 @@ export function selectCommittedThemeId(state: ThemeMachineState, bundled: Readon
   return state.registration === "pending" ? id : DEFAULT_THEME_ID
 }
 
+/** selectThemeId — documented for Open MAGO Kit API/type reference. */
 export function selectThemeId(state: ThemeMachineState, bundled: ReadonlySet<string>) {
   return (state.status === "previewing" ? state.preview.themeId : undefined) ?? selectCommittedThemeId(state, bundled)
 }

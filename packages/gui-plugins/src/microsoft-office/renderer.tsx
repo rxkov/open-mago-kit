@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/renderer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { lazy, Suspense, type Component } from "solid-js"
 import { Loader } from "@opencode/ui/loader"
 import type { ArtifactKind } from "@opencode/util/artifact"

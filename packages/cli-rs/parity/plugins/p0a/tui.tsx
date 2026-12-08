@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/plugins/p0a/tui.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The P0a test plugin, TypeScript side (rich plugins, ABI 1.5): F6 asks `dialog.confirm` and toasts the answer, F7
 // shows `dialog.alert` and toasts once it closes, F8 inserts text into the focused composer and F9 sets it, as npm
 // plugins do through `renderer.currentFocusedEditor`, and a styled box is appended to home.footer. parity/scenarios/P.1/p0a-*.app.ts load

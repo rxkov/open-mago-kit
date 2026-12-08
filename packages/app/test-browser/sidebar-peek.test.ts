@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/sidebar-peek.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, expect, it, jest } from "bun:test"
 import { createRoot, createSignal } from "solid-js"
 import { createSidebarPeek } from "../src/shell/sidebar-peek"

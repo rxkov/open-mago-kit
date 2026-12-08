@@ -1,7 +1,14 @@
+/**
+ * @file packages/core/src/console-access.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConsoleAccess from "./console-access.js"
 
 import type { Credential } from "./credential.js"
 
+/** defaultServer — documented for Open MAGO Kit API/type reference. */
 export const defaultServer = "https://opencode.ai/console"
 
 /** The OpenCode Console a credential signed in to. */

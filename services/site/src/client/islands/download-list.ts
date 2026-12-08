@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/islands/download-list.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { marks } from "~/i18n/rich"
 import { desktopBuild, desktopOS } from "~/lib/desktop-build"
 import { browserPlatform } from "~/lib/user-agent"

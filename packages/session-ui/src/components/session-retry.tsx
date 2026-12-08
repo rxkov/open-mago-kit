@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/session-retry.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, on, onCleanup, Show } from "solid-js"
 import type { SessionStatus } from "@opencode/client/promise"
 import { useI18n } from "@opencode/ui/context/i18n"
@@ -7,6 +13,7 @@ import { TextShimmer } from "@opencode/ui/text-shimmer"
 import { Tooltip } from "@opencode/ui/tooltip"
 import { SessionErrorMessage } from "./session-error"
 
+/** SessionRetry — documented for Open MAGO Kit API/type reference. */
 export function SessionRetry(props: { status: SessionStatus; show?: boolean }) {
   const i18n = useI18n()
 

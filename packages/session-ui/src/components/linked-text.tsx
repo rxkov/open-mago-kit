@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/linked-text.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Index, Show, createMemo } from "solid-js"
 import { linkSegments } from "./link-segments"
 

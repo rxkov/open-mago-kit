@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/minimax-images.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Duration, Effect, Schema } from "effect"
 import type { HttpClientResponse } from "effect/http"
 import { ImageModel, ImageResponse, type ImageRequest } from "../image.js"
@@ -10,7 +16,9 @@ import { ImageSizing } from "./utils/image-sizing.js"
 import { MediaInput } from "./utils/media-input.js"
 
 const route = MediaProtocol.identity({ id: "minimax-images", name: "MiniMax Images", provider: "minimax" })
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.minimax.io/v1"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/image_generation"
 const OUTPUT_RETENTION = Duration.hours(24)
 
@@ -31,6 +39,7 @@ export type MiniMaxImageOptions = {
   readonly height?: number
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = ImageRequest<ImageModel<MiniMaxImageOptions>>
 
 // ---------------------------------------------------------------------------
@@ -201,14 +210,17 @@ const decodeResponse = Effect.fn("MiniMaxImages.decodeResponse")(function* (
 // 7. Protocol and route
 // ---------------------------------------------------------------------------
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = MediaProtocol.inline<Request, ImageResponse>(route, {
   body: { from: fromRequest },
   response: { decode: decodeResponse },
 })
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = (input: MediaRoute.ModelInput) =>
   ImageModel.fromRoute<MiniMaxImageOptions>({ protocol, baseURL: DEFAULT_BASE_URL, path: PATH }, input)
 
+/** MiniMaxImages — documented for Open MAGO Kit API/type reference. */
 export const MiniMaxImages = {
   protocol,
   model,

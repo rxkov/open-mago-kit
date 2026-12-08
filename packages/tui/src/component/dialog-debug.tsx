@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-debug.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, For } from "solid-js"
 import { Keymap } from "../context/keymap"
 import { useTheme } from "../context/theme"
@@ -10,6 +16,7 @@ import { describeOS, describeTerminal } from "../util/system"
 import { useTuiApp } from "../context/runtime"
 import { useNewDesigns } from "../config"
 
+/** DialogDebug — documented for Open MAGO Kit API/type reference. */
 export function DialogDebug() {
   const theme = useTheme()
   const dialog = useDialog()

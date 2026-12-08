@@ -1,3 +1,9 @@
+/**
+ * @file packages/theme/test/theme.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { migrateV1, resolveThemeDocument } from "../src/tui/index.js"
 import type { ThemeV1Json } from "../src/tui/v1.js"

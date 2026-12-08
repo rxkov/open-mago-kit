@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/config/provider.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigProvider from "./provider.js"
 
 import { Schema, Struct } from "effect"
@@ -7,18 +13,23 @@ import { ProviderCompatibility } from "../model-compatibility.js"
 import { Provider } from "../provider.js"
 import { optional } from "../schema.js"
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export const Settings = Schema.StructWithRest(Schema.Struct(Provider.Settings.schema.fields), [
   Schema.Record(Schema.String, Schema.UndefinedOr(Schema.Json)),
 ]).annotate({ identifier: "Config.Provider.Settings" })
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = typeof Settings.Type
 
+/** ModelSettings — documented for Open MAGO Kit API/type reference. */
 export const ModelSettings = Schema.StructWithRest(Schema.Struct(Model.Settings.schema.fields), [
   Schema.Record(Schema.String, Schema.UndefinedOr(Schema.Json)),
 ]).annotate({ identifier: "Config.Model.Settings" })
+/** ModelSettings — documented for Open MAGO Kit API/type reference. */
 export type ModelSettings = typeof ModelSettings.Type
 
 const JsonRecord = Schema.Record(Schema.String, Schema.Json)
 
+/** Overlays — documented for Open MAGO Kit API/type reference. */
 export const Overlays = {
   settings: Settings.pipe(optional),
   headers: Schema.Record(Schema.String, Schema.String).pipe(optional),
@@ -31,6 +42,7 @@ const ModelOverlays = {
   body: JsonRecord.pipe(optional),
 }
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export class Request extends Schema.Class<Request>("Config.Provider.Request")({
   headers: Overlays.headers,
   body: Overlays.body,
@@ -58,6 +70,7 @@ class Limit extends Schema.Class<Limit>("Config.Model.Limit")({
 }) {}
 
 // models.dev v2's `capabilities.reasoning`. OpenCode builds the model's variants from it; no control means none.
+/** Reasoning — documented for Open MAGO Kit API/type reference. */
 export const Reasoning = Schema.Union([
   Schema.Struct({ supported: Schema.Literal(false) }),
   Schema.Struct({
@@ -70,6 +83,7 @@ export const Reasoning = Schema.Union([
     }).pipe(optional),
   }),
 ]).annotate({ identifier: "Config.Model.Reasoning" })
+/** Reasoning — documented for Open MAGO Kit API/type reference. */
 export type Reasoning = typeof Reasoning.Type
 
 class ModelConfig extends Schema.Class<ModelConfig>("Config.Model")({
@@ -110,6 +124,7 @@ class ModelConfig extends Schema.Class<ModelConfig>("Config.Model")({
   limit: Limit.pipe(optional),
 }) {}
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export class Info extends Schema.Class<Info>("Config.Provider")({
   canonical: Provider.ID.pipe(optional),
   name: Schema.String.pipe(optional),

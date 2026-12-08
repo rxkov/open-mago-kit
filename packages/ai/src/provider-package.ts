@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/provider-package.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { LanguageModel, ProviderOptions } from "./schema/index.js"
 import type { CompactionOperations } from "./route/client.js"
 
@@ -11,6 +17,7 @@ export interface Settings extends Readonly<Record<string, unknown>> {
   readonly body?: Readonly<Record<string, unknown>>
 }
 
+/** Definition — documented for Open MAGO Kit API/type reference. */
 export interface Definition<
   ProviderSettings extends Settings = Settings,
   Options extends ProviderOptions = ProviderOptions,

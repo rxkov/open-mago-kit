@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/ipc-transport.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { EventEmitter } from "node:events"
 import { MessageChannel } from "node:worker_threads"

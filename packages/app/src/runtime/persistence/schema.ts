@@ -1,12 +1,20 @@
+/**
+ * @file packages/app/src/runtime/persistence/schema.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Persistence from "./schema"
 
 import { Effect, Option, Predicate, Result, Schema, SchemaAST, SchemaGetter, SchemaParser, Struct } from "effect"
 
+/** Migrated — documented for Open MAGO Kit API/type reference. */
 export type Migrated<S extends Schema.ConstraintCodec<object, unknown>> = {
   current: S
   read: Schema.ConstraintDecoder<unknown>
 }
 
+/** migrate — documented for Open MAGO Kit API/type reference. */
 export function migrate<S extends Schema.ConstraintCodec<object, unknown>>(
   current: S,
   read: Schema.ConstraintDecoder<unknown>,
@@ -18,6 +26,7 @@ function isMigrated<S extends Schema.ConstraintCodec<object, unknown>>(schema: S
   return "current" in schema
 }
 
+/** withInitial — documented for Open MAGO Kit API/type reference. */
 export function withInitial<S extends Schema.ConstraintCodec<object, unknown>>(
   definition: S | Migrated<S>,
   initial: NoInfer<S["Type"]>,
@@ -39,6 +48,7 @@ export function withInitial<S extends Schema.ConstraintCodec<object, unknown>>(
 
 // A legacy read shape declares only the fields it migrates. Decoding strips unknown keys, so every
 // struct level in a `migrate` read schema must stay open for the current fields it does not name.
+/** legacy — documented for Open MAGO Kit API/type reference. */
 export function legacy<const Fields extends Schema.Struct.Fields>(fields: Fields) {
   return Schema.StructWithRest(Schema.Struct(fields), [Schema.Record(Schema.String, Schema.Unknown)])
 }
@@ -81,24 +91,28 @@ function merge(initial: unknown, value: unknown): unknown {
 }
 
 // Unlike a decoding default, a fallback also replaces invalid persisted values.
+/** fallback — documented for Open MAGO Kit API/type reference. */
 export function fallback<S extends Schema.ConstraintCodec<unknown, unknown>>(schema: S, value: () => S["Type"]) {
   const defaulted = Schema.withDecodingDefaultType<S>(Effect.sync(value))(schema)
 
   return Schema.catchDecoding<typeof defaulted>(() => Effect.sync(() => Option.some(value())))(defaulted)
 }
 
+/** optional — documented for Open MAGO Kit API/type reference. */
 export function optional<S extends Schema.ConstraintCodec<unknown, unknown>>(schema: S) {
   const field = Schema.optional(schema)
 
   return Schema.catchDecoding<typeof field>(() => Effect.succeed(Option.none()))(field)
 }
 
+/** struct — documented for Open MAGO Kit API/type reference. */
 export function struct<const Fields extends Schema.Struct.Fields>(fields: Fields) {
   return Schema.Struct(fields).mapFields(Struct.map(Schema.mutableKey))
 }
 
 // Record values can't have an optional encoded side (as `fallback` does), so each entry decodes from
 // `Unknown` and keeps its own recovery.
+/** entry — documented for Open MAGO Kit API/type reference. */
 export function entry<S extends Schema.ConstraintCodec<unknown, unknown>>(schema: S) {
   return Schema.mutableKey(
     Schema.Unknown.pipe(
@@ -107,6 +121,7 @@ export function entry<S extends Schema.ConstraintCodec<unknown, unknown>>(schema
   )
 }
 
+/** record — documented for Open MAGO Kit API/type reference. */
 export function record<S extends Schema.ConstraintCodec<unknown, unknown>>(schema: S) {
   const entries = Schema.Record(Schema.String, entry(schema))
 
@@ -114,6 +129,7 @@ export function record<S extends Schema.ConstraintCodec<unknown, unknown>>(schem
 }
 
 // Recover individual entries rather than discarding a whole history or collection.
+/** array — documented for Open MAGO Kit API/type reference. */
 export function array<S extends Schema.ConstraintCodec<unknown, unknown>>(schema: S) {
   const decode = Schema.decodeUnknownOption(schema)
   const encode = Schema.encodeSync(schema)

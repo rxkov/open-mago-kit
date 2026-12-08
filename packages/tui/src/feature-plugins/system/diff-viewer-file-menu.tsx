@@ -1,9 +1,16 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/diff-viewer-file-menu.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import type { Plugin } from "@opencode/plugin/tui"
 import { BoxRenderable, MouseButton } from "@opentui/core"
 import { Portal, useTerminalDimensions } from "@opentui/solid"
 import { createSignal, onCleanup } from "solid-js"
 
+/** DiffFileMenu — documented for Open MAGO Kit API/type reference. */
 export function DiffFileMenu(props: {
   context: Plugin.Context
   state: { fileIndex: number; x: number; y: number }

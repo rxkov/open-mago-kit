@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/test/og.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, mock, test } from "bun:test"
 import { readdir, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"

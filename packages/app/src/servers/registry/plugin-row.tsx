@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/servers/registry/plugin-row.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { untrack } from "solid-js"
 import type { ServerRow } from "@opencode/plugin/gui"
 import { Contribution } from "@/runtime/plugin/render"

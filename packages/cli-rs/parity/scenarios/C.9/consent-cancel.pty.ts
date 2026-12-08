@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.9/consent-cancel.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Escape at the consent prompt: the red cancel line, exit 130, nothing written.
 import { definePty } from "../../pty/run"
 import { command } from "../../cli/client"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/image-preview.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // @ts-nocheck
 import { onCleanup, onMount } from "solid-js"
 import * as mod from "./image-preview"
@@ -49,6 +55,7 @@ export default {
   },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {
   render: () => {
     const dialog = useDialog()
@@ -67,6 +74,7 @@ export const Basic = {
 }
 
 // A large, offline, screenshot-style bitmap with small text that is only legible once zoomed in.
+/** Screenshot — documented for Open MAGO Kit API/type reference. */
 export const Screenshot = {
   render: () => {
     const dialog = useDialog()
@@ -85,6 +93,7 @@ export const Screenshot = {
 }
 
 // Images in a message open from where they sit and close back into place: a full-width image and a cropped thumbnail.
+/** FromMessage — documented for Open MAGO Kit API/type reference. */
 export const FromMessage = {
   render: () => {
     const dialog = useDialog()
@@ -121,6 +130,7 @@ export const FromMessage = {
 }
 
 // A video in a pane opens into the preview still playing, and goes back when it closes.
+/** FromVideo — documented for Open MAGO Kit API/type reference. */
 export const FromVideo = {
   render: () => {
     const dialog = useDialog()

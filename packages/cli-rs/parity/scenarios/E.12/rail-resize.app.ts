@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.12/rail-resize.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The vertical tab rail and its resize handle (W01, W04): two tabs in the rail at 120 columns, a drag of the
 // handle from column 41 to 30 narrows the rail to 31, and a drag to column 8 makes it compact.
 import { assistant, defineApp, session, user } from "../../lib/app"

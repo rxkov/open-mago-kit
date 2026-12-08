@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/v2/components/session-review-v2.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useI18n } from "@opencode/ui/context/i18n"
 import { SegmentedControlItem, SegmentedControl } from "@opencode/ui/segmented-control"
 import { TextInput } from "@opencode/ui/text-input"
@@ -25,14 +31,19 @@ import {
   type SessionFilePanelV2SidebarSide,
 } from "./session-file-panel-v2"
 
+/** SESSION_REVIEW_V2_SIDEBAR_WIDTH_DEFAULT — documented for Open MAGO Kit API/type reference. */
 export const SESSION_REVIEW_V2_SIDEBAR_WIDTH_DEFAULT = 240
 
+/** SESSION_REVIEW_V2_SIDEBAR_WIDTH_MIN — documented for Open MAGO Kit API/type reference. */
 export const SESSION_REVIEW_V2_SIDEBAR_WIDTH_MIN = 200
 
+/** SESSION_REVIEW_V2_SIDEBAR_WIDTH_MAX — documented for Open MAGO Kit API/type reference. */
 export const SESSION_REVIEW_V2_SIDEBAR_WIDTH_MAX = 480
 
+/** SessionReviewExpandMode — documented for Open MAGO Kit API/type reference. */
 export type SessionReviewExpandMode = "expand" | "collapse"
 
+/** SessionReviewV2Props — documented for Open MAGO Kit API/type reference. */
 export type SessionReviewV2Props = {
   title?: JSX.Element
   stats?: JSX.Element
@@ -55,6 +66,7 @@ export type SessionReviewV2Props = {
   hasDiffs: boolean
 }
 
+/** SessionReviewV2SidebarProps — documented for Open MAGO Kit API/type reference. */
 export type SessionReviewV2SidebarProps = {
   open: boolean
   transition: boolean
@@ -80,6 +92,7 @@ export type SessionReviewV2SidebarProps = {
   children?: JSX.Element
 }
 
+/** SessionReviewV2Sidebar — documented for Open MAGO Kit API/type reference. */
 export function SessionReviewV2Sidebar(props: SessionReviewV2SidebarProps) {
   const i18n = useI18n()
   const [resizing, setResizing] = createSignal(false)
@@ -199,6 +212,7 @@ export function SessionReviewV2Sidebar(props: SessionReviewV2SidebarProps) {
   )
 }
 
+/** SessionReviewV2 — documented for Open MAGO Kit API/type reference. */
 export function SessionReviewV2(props: SessionReviewV2Props) {
   const i18n = useI18n()
   const locale = useLocale()
@@ -401,6 +415,7 @@ export function SessionReviewV2(props: SessionReviewV2Props) {
   )
 }
 
+/** SessionReviewV2SidebarToggle — documented for Open MAGO Kit API/type reference. */
 export function SessionReviewV2SidebarToggle(props: { opened: boolean; disabled?: boolean; onToggle: () => void }) {
   const i18n = useI18n()
 

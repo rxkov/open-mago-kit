@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-theme-list.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DialogSelect, type DialogSelectRef } from "../ui/dialog-select"
 import { useThemes } from "../context/theme"
 import { useDialog } from "../ui/dialog"

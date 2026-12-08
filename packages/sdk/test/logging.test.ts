@@ -1,3 +1,9 @@
+/**
+ * @file packages/sdk/test/logging.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Effect } from "effect"
 import type { LogEntry } from "../src/logging"

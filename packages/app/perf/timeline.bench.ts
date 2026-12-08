@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/perf/timeline.bench.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // One long session (120 turns of markdown, code fences, tool calls and diffs) at normal speed.
 import { bench, web } from "@hona/strobe"
 import { Match } from "effect"

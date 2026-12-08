@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/component/tab-pulse.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 /** @jsxImportSource @opentui/solid */
 import { RGBA } from "@opentui/core"

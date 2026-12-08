@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/he.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "הצגה או הסתרה של סרגל ניפוי הבאגים",
   providerAriaLabel: "אבחון ביצועי הספק",

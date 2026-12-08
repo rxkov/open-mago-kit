@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/tui/session-grouping.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { append, groupRefs, partitionPending, type SessionRow } from "../../../src/routes/session/grouping/session"
 

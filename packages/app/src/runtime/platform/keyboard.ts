@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/src/runtime/platform/keyboard.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { onCleanup, onMount } from "solid-js"
 
+/** KeyboardInsets — documented for Open MAGO Kit API/type reference. */
 export function KeyboardInsets() {
   onMount(() => {
     const viewport = window.visualViewport

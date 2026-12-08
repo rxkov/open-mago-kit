@@ -1,13 +1,22 @@
+/**
+ * @file packages/desktop/script/dev-electron.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { $ } from "bun"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
+/** DEV_ELECTRON_ENTRY — documented for Open MAGO Kit API/type reference. */
 export const DEV_ELECTRON_ENTRY = "out-dev/main/index.js"
 
+/** withDevElectronEntry — documented for Open MAGO Kit API/type reference. */
 export function withDevElectronEntry(env: NodeJS.ProcessEnv) {
   return { ...env, ELECTRON_ENTRY: env.ELECTRON_ENTRY ?? DEV_ELECTRON_ENTRY }
 }
 
+/** prepareDevElectron — documented for Open MAGO Kit API/type reference. */
 export async function prepareDevElectron() {
   const electron = dirname(fileURLToPath(import.meta.resolve("electron/package.json")))
   const icon = Bun.file(join(import.meta.dirname, "../icons/dev/icon.icns"))

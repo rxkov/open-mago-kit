@@ -1,8 +1,15 @@
+/**
+ * @file packages/tui/src/component/use-connected.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo } from "solid-js"
 import { useData } from "../context/data"
 import { useLocation } from "../context/location"
 import { hasConnectedProvider } from "../util/connected-provider"
 
+/** useConnected — documented for Open MAGO Kit API/type reference. */
 export function useConnected() {
   const data = useData()
   const location = useLocation()

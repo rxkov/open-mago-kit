@@ -1,5 +1,12 @@
+/**
+ * @file packages/tui/src/util/media.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { mediaHashFromUri, type OpenCodeClient } from "@opencode/client"
 
+/** MediaCache — documented for Open MAGO Kit API/type reference. */
 export type MediaCache = ReturnType<typeof createMediaCache>
 
 /**

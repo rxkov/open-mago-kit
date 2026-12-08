@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/chromium.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { createCipheriv, createHash, randomBytes } from "node:crypto"
 import { mkdtemp, readdir, rm } from "node:fs/promises"

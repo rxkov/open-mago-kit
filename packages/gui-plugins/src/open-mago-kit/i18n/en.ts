@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/i18n/en.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.group": "Open MAGO Kit",
   "command.interfaces": "Open MAGO interfaces",

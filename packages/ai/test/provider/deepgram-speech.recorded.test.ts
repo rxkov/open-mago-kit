@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/deepgram-speech.recorded.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
 import { Speech } from "../../src/experimental.js"

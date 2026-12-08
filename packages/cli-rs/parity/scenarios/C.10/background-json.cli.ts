@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/background-json.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `background` with `--format json`: a `background_wait` event lists the jobs.
 import { defineCli } from "../../cli/run"
 import { nowMask, server, textStep } from "./fixture"

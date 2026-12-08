@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { pluginEnabled, type EnableState, type Installed } from "@opencode/plugin/gui/host"
 
 /** Main's reply to the one installed-list request, while it has not answered or after it failed. */
@@ -19,6 +25,7 @@ export type PendingPreferences =
 /** The contributed servers' stored inventory before the servers phase: not awaited, still loading, or settled. */
 export type Inventory = "none" | "loading" | "settled"
 
+/** StartupGateState — documented for Open MAGO Kit API/type reference. */
 export type StartupGateState =
   | {
       readonly status: "preferences"
@@ -40,8 +47,10 @@ export type StartupGateState =
     }
   | { readonly status: "ready"; readonly preferences: Preferences }
 
+/** StartupGateTimer — documented for Open MAGO Kit API/type reference. */
 export type StartupGateTimer = "preferences" | "activation" | "servers"
 
+/** StartupGateEvent — documented for Open MAGO Kit API/type reference. */
 export type StartupGateEvent =
   | { readonly type: "preload.resolved"; readonly rows: readonly EnableState[] }
   | { readonly type: "preload.unavailable" }
@@ -53,6 +62,7 @@ export type StartupGateEvent =
   | { readonly type: "sources.settled" }
   | { readonly type: "timeout"; readonly timer: StartupGateTimer }
 
+/** StartupGateEffect — documented for Open MAGO Kit API/type reference. */
 export type StartupGateEffect =
   | { readonly type: "preload.read" }
   | { readonly type: "list.fetch" }
@@ -60,6 +70,7 @@ export type StartupGateEffect =
   | { readonly type: "timer.start"; readonly timer: StartupGateTimer }
   | { readonly type: "timer.stop" }
 
+/** StartupGateTransition — documented for Open MAGO Kit API/type reference. */
 export type StartupGateTransition = {
   readonly state: StartupGateState
   readonly effects: readonly StartupGateEffect[]
@@ -98,6 +109,7 @@ export function createStartupGateState(input: {
   ])
 }
 
+/** transitionStartupGate — documented for Open MAGO Kit API/type reference. */
 export function transitionStartupGate(state: StartupGateState, event: StartupGateEvent): StartupGateTransition {
   if (state.status === "preferences") return preferences(state, event)
 

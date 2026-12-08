@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/pane-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Browser } from "@opencode/plugin-browser/rpc"
 import { createDocumentState, documentTab, transitionDocument } from "./page-machine"

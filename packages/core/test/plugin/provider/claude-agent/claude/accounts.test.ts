@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider/claude-agent/claude/accounts.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { SDKMessage } from "@anthropic-ai/claude-agent-sdk"
 import os from "node:os"

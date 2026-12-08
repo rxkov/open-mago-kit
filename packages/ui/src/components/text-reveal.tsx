@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/text-reveal.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, onCleanup, onMount, untrack } from "solid-js"
 import {
   createTextRevealState,
@@ -26,6 +32,7 @@ const pct = (value: number | undefined, fallback: number) => {
   return `${v}%`
 }
 
+/** TextReveal — documented for Open MAGO Kit API/type reference. */
 export function TextReveal(props: {
   text?: string
   class?: string

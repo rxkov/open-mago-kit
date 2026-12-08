@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/editor/dom.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { isAttachment } from "../prompt-parts"
 import type { ComposerPrompt } from "../types"
 
@@ -199,6 +205,7 @@ function countText(text: string, end: number) {
   return count
 }
 
+/** setCursorPosition — documented for Open MAGO Kit API/type reference. */
 export function setCursorPosition(parent: HTMLElement, position: number) {
   let remaining = position
   let node = parent.firstChild

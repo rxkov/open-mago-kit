@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/window/zoom-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { DesktopZoomLevel } from "@opencode/app/desktop-menu"
 
 const MAX_ZOOM_LEVEL = 10
@@ -8,18 +14,21 @@ const WHEEL_PINCH_THRESHOLD = 20
 
 const WHEEL_PINCH_STEP = 0.2
 
+/** WHEEL_PINCH_END_DELAY — documented for Open MAGO Kit API/type reference. */
 export const WHEEL_PINCH_END_DELAY = 160
 
 /** Settles the caller's promise once main answers. */
 export type ZoomReply = PromiseWithResolvers<void>
 
 // Whether a Ctrl+wheel gesture zooms the page. `updating` keeps the previous value to restore if main refuses it.
+/** PinchSetting — documented for Open MAGO Kit API/type reference. */
 export type PinchSetting =
   | { readonly status: "unseeded" }
   | { readonly status: "settled"; readonly enabled: boolean }
   | { readonly status: "updating"; readonly attempt: number; readonly enabled: boolean; readonly previous: boolean }
 
 // The zoom this renderer asked main for and has not seen land yet.
+/** ZoomRequest — documented for Open MAGO Kit API/type reference. */
 export type ZoomRequest =
   | { readonly kind: "factor"; readonly attempt: number; readonly target: number }
   | { readonly kind: "level"; readonly attempt: number; readonly target: DesktopZoomLevel }
@@ -37,11 +46,13 @@ type ZoomBase = {
 }
 
 // The wheel gesture: `accumulating` until the deltas cross the threshold, then `pinching` from the zoom at that point.
+/** ZoomState — documented for Open MAGO Kit API/type reference. */
 export type ZoomState =
   | (ZoomBase & { readonly status: "idle" })
   | (ZoomBase & { readonly status: "accumulating"; readonly totalDelta: number })
   | (ZoomBase & { readonly status: "pinching"; readonly startZoom: number; readonly totalDelta: number })
 
+/** ZoomEvent — documented for Open MAGO Kit API/type reference. */
 export type ZoomEvent =
   | { readonly type: "factor.seeded"; readonly factor: number }
   | { readonly type: "factor.seed-failed" }
@@ -62,6 +73,7 @@ export type ZoomEvent =
   | { readonly type: "wheel.pinched"; delta: number }
   | { readonly type: "pinch.ended" }
 
+/** ZoomEffect — documented for Open MAGO Kit API/type reference. */
 export type ZoomEffect =
   | { readonly type: "sync-wheel-listener"; readonly enabled: boolean }
   | { readonly type: "arm-pinch-timer" }
@@ -75,6 +87,7 @@ export type ZoomEffect =
     }
   | { readonly type: "set-pinch-zoom"; readonly attempt: number; readonly enabled: boolean; readonly reply: ZoomReply }
 
+/** ZoomTransition — documented for Open MAGO Kit API/type reference. */
 export type ZoomTransition = {
   readonly state: ZoomState
   readonly effects: readonly ZoomEffect[]
@@ -82,6 +95,7 @@ export type ZoomTransition = {
 
 type IdleZoom = Extract<ZoomState, { status: "idle" }>
 
+/** createZoomState — documented for Open MAGO Kit API/type reference. */
 export function createZoomState(): ZoomState {
   return {
     status: "idle",
@@ -95,6 +109,7 @@ export function createZoomState(): ZoomState {
   }
 }
 
+/** transitionZoom — documented for Open MAGO Kit API/type reference. */
 export function transitionZoom(state: ZoomState, event: ZoomEvent): ZoomTransition {
   switch (event.type) {
     case "wheel.pinched":
@@ -217,6 +232,7 @@ export function selectWebviewZoom(state: ZoomState) {
   return state.factor
 }
 
+/** selectZoomLevel — documented for Open MAGO Kit API/type reference. */
 export function selectZoomLevel(state: ZoomState) {
   return state.level
 }
@@ -226,6 +242,7 @@ export function selectRequestedZoom(state: ZoomState) {
   return state.request?.target ?? state.factor
 }
 
+/** selectPinchEnabled — documented for Open MAGO Kit API/type reference. */
 export function selectPinchEnabled(state: ZoomState) {
   return state.pinch.status !== "unseeded" && state.pinch.enabled
 }

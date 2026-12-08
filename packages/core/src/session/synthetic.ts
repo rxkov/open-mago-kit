@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/synthetic.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionSynthetic from "./synthetic.js"
 
 import { Effect } from "effect"
@@ -7,6 +13,7 @@ import { SessionMessage } from "./message.js"
 import type { SessionSchema } from "./schema.js"
 import type { SessionStore } from "./store.js"
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = (
   store: SessionStore.Interface,
   inbox: SessionInbox.Interface,

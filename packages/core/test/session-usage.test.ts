@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/session-usage.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Usage } from "@opencode/ai/effect"
 import { Money } from "@opencode/schema/money"

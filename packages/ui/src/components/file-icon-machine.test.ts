@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/file-icon-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import {
   FILE_ICON_REQUESTED,

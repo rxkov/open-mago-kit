@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/source.node.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { registerHooks } from "node:module"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -7,6 +13,7 @@ import { Host } from "./host.js"
 
 let generation = Date.now()
 
+/** prepareSource — documented for Open MAGO Kit API/type reference. */
 export async function prepareSource(entrypoint: string, track: (file: string, directory?: boolean) => void) {
   const version = String(++generation)
   const fresh = (specifier: string) => {

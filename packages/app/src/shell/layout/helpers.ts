@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/src/shell/layout/helpers.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 import { pathKey } from "@/workspaces/path-key"
 import { isProjectDirectory } from "@/workspaces/paths"
 import type { ServerConnection } from "@/runtime/server/registry"
 import type { HomeProjectSelection } from "@/shell/state/layout"
 
+/** compareSessionTime — documented for Open MAGO Kit API/type reference. */
 export function compareSessionTime(a: SessionInfo, b: SessionInfo) {
   const updated = (b.time.updated ?? b.time.created) - (a.time.updated ?? a.time.created)
 
@@ -12,6 +19,7 @@ export function compareSessionTime(a: SessionInfo, b: SessionInfo) {
   return a.id < b.id ? -1 : a.id > b.id ? 1 : 0
 }
 
+/** toggleHomeProjectSelection — documented for Open MAGO Kit API/type reference. */
 export function toggleHomeProjectSelection(
   current: HomeProjectSelection | undefined,
   server: ServerConnection.Key,
@@ -22,12 +30,14 @@ export function toggleHomeProjectSelection(
   return { server, directory }
 }
 
+/** homeProjectDirectories — documented for Open MAGO Kit API/type reference. */
 export function homeProjectDirectories(result: string | string[] | null) {
   if (!result) return []
 
   return Array.isArray(result) ? result : [result]
 }
 
+/** projectForSession — documented for Open MAGO Kit API/type reference. */
 export function projectForSession<T extends { id?: string; worktree: string; sandboxes?: string[] }>(
   session: SessionInfo,
   projects: T[],
@@ -65,6 +75,7 @@ export function projectForSession<T extends { id?: string; worktree: string; san
     .sort((a, b) => b.worktree.length - a.worktree.length)[0]
 }
 
+/** errorMessage — documented for Open MAGO Kit API/type reference. */
 export const errorMessage = (err: unknown, fallback: string) => {
   if (err && typeof err === "object" && "data" in err) {
     const data = (err as { data?: { message?: string } }).data

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/typography/text-shimmer/text-shimmer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, on, onCleanup, untrack, type ValidComponent } from "solid-js"
 import { Dynamic } from "solid-js/web"
 import { prefersReducedMotion } from "../../motion/reduced"
@@ -13,6 +19,7 @@ import {
 } from "./machine"
 import "./text-shimmer.css"
 
+/** TextShimmer — documented for Open MAGO Kit API/type reference. */
 export const TextShimmer = <T extends ValidComponent = "span">(props: {
   text: string
   class?: string

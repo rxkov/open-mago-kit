@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.14/overlay.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The sidebar below 120 columns (V19): hidden by default, `<leader>b` shows it over the dimmed session on the
 // right, and Escape closes it.
 import { assistant, defineApp, session, user } from "../../lib/app"

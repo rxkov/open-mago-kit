@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/image-generate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ImageGenerateTool from "./image-generate.js"
 
 import path from "path"
@@ -24,7 +30,9 @@ import { SessionMessage } from "../../session/message.js"
 import { SessionSchema } from "../../session/schema.js"
 import { collectBoundedResponseBody } from "../http-body.js"
 
+/** name — documented for Open MAGO Kit API/type reference. */
 export const name = "generate_image"
+/** MAX_INPUT_BYTES — documented for Open MAGO Kit API/type reference. */
 export const MAX_INPUT_BYTES = 20 * 1024 * 1024
 const DOWNLOAD_TIMEOUT = Duration.seconds(30)
 const GENERATE_TIMEOUT = Duration.minutes(30)
@@ -36,6 +44,7 @@ const EXTENSIONS: Record<string, string> = {
   "image/gif": ".gif",
 }
 
+/** description — documented for Open MAGO Kit API/type reference. */
 export const description = [
   "Generates a new image, or edits existing ones.",
   "Only call this when the user asks you to create or edit an image. If you think an image would help but the user didn't ask for one, ask them first instead of generating it.",
@@ -45,6 +54,7 @@ export const description = [
   "Don't repeat a request unless the user asks.",
 ].join("\n")
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = Schema.Struct({
   prompt: Schema.String.check(Schema.isMinLength(1)).annotate({
     description:
@@ -66,8 +76,10 @@ export const Input = Schema.Struct({
   }),
 })
 
+/** Output — documented for Open MAGO Kit API/type reference. */
 export const Output = Schema.String
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.image-generate",
   effect: Effect.fn("ImageGenerateTool.Plugin")(function* (ctx: Context) {

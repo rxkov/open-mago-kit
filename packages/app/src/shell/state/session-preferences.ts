@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/state/session-preferences.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { createMemo } from "solid-js"
 import { Persistence } from "@/runtime/persistence/schema"
@@ -15,6 +21,7 @@ const Preferences = Persistence.struct({
   muted: Persistence.array(Schema.String),
 })
 
+/** createSessionPreferences — documented for Open MAGO Kit API/type reference. */
 export function createSessionPreferences() {
   const servers = useServers()
   const endpoints = createMemo(() => recentSessionEndpoints(servers.list, servers.ownUrl()))

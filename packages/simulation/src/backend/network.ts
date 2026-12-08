@@ -1,3 +1,9 @@
+/**
+ * @file packages/simulation/src/backend/network.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Clock, Effect, Layer, Ref } from "effect"
 import { HttpClient, HttpClientResponse, type HttpMethod } from "effect/http"
 import { HttpClientError, TransportError } from "effect/http/HttpClientError"
@@ -24,6 +30,7 @@ export interface Route {
   ) => Effect.Effect<HttpClientResponse.HttpClientResponse, HttpClientError> | undefined
 }
 
+/** LogEntry — documented for Open MAGO Kit API/type reference. */
 export type LogEntry = SimulationProtocol.Backend.NetworkLogEntry
 
 const LOG_LIMIT = 1000
@@ -44,11 +51,13 @@ export function json(method: HttpMethod.HttpMethod, url: string, body: unknown):
   }
 }
 
+/** Run — documented for Open MAGO Kit API/type reference. */
 export interface Run {
   readonly client: HttpClient.HttpClient
   readonly log: () => Effect.Effect<readonly LogEntry[]>
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = Effect.fn("SimulationNetwork.make")(function* (routes: readonly Route[] = []) {
   const log = yield* Ref.make<readonly LogEntry[]>([])
   const client = HttpClient.make((request, url) =>
@@ -79,6 +88,7 @@ export const make = Effect.fn("SimulationNetwork.make")(function* (routes: reado
   return { client, log: () => Ref.get(log) } satisfies Run
 })
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = (routes: readonly Route[] = []) =>
   Layer.effect(HttpClient.HttpClient, make(routes).pipe(Effect.map((run) => run.client)))
 

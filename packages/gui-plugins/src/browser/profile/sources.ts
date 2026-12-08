@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/sources.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { spawn } from "node:child_process"
 import { access, readdir, readFile, stat } from "node:fs/promises"
 import { homedir } from "node:os"

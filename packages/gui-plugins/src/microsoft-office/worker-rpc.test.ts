@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/worker-rpc.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, test } from "bun:test"
 import type { FixtureMethods } from "./worker-rpc.fixture"
 import { AbortedError, createWorkerClient, SupersededError, WorkerClosedError } from "./worker-rpc"

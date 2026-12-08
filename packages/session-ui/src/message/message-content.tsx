@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/message/message-content.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   createEffect,
   createMemo,
@@ -207,6 +213,7 @@ function createPacedValue(getValue: () => string, live?: () => boolean) {
   return value
 }
 
+/** PacedMarkdown — documented for Open MAGO Kit API/type reference. */
 export function PacedMarkdown(props: { text: string; cacheKey: string; streaming: boolean }) {
   const value = createPacedValue(
     () => props.text,
@@ -247,6 +254,7 @@ function UserMessageComments(props: { comments: SessionUserComment[]; bounded: b
   )
 }
 
+/** CurrentUserMessageDisplay — documented for Open MAGO Kit API/type reference. */
 export function CurrentUserMessageDisplay(props: {
   sessionID: string
   message: SessionMessageUser
@@ -902,6 +910,7 @@ function CompactionDivider(props: { label: string }) {
   )
 }
 
+/** SessionCompactionMessage — documented for Open MAGO Kit API/type reference. */
 export function SessionCompactionMessage(props: { message: SessionMessageCompaction; error: string }) {
   const i18n = useI18n()
   const summary = () => (props.message.status === "failed" ? "" : props.message.summary)
@@ -1105,6 +1114,7 @@ function splitEnding(running: string, done: string) {
   return { running, done, stem, ending: { running: running.slice(stem.length), done: done.slice(stem.length) } }
 }
 
+/** AssistantTextContent — documented for Open MAGO Kit API/type reference. */
 export function AssistantTextContent(props: {
   id: string
   text: string
@@ -1236,6 +1246,7 @@ export function AssistantTextContent(props: {
   }
 }
 
+/** AssistantReasoningContent — documented for Open MAGO Kit API/type reference. */
 export function AssistantReasoningContent(props: {
   id: string
   content: SessionMessageAssistantReasoning

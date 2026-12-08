@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/plugin/agent.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigAgentPlugin from "./agent.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -33,6 +39,7 @@ const agentKeys = new Set(["variant", ...Object.keys(ConfigAgent.Info.fields)])
 // Fields only V2 understands. A file that uses any of them is read as V2, whatever else it contains.
 const nativeKeys = ["permissions", "request", "system", "disabled"]
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.config.agent",
   effect: Effect.fn(function* (ctx) {

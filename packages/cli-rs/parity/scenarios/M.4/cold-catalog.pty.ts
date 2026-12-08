@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.4/cold-catalog.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A cold Location (AGENTS.md "Plugin Loading"): the catalogs answer empty until the plugins load, here once a
 // prompt was sent. The `*.updated` events that follow fill in the status row's model and provider names and the
 // server's `/` commands, without a restart.

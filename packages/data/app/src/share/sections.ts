@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/share/sections.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The share cards for the home page's sections, built from their data alone, so the page's share buttons and the
 // embeds (routes/embed) draw the same card. With the formatters and colours the page's charts use too.
 import countryCodesSource from "i18n-iso-countries/codes.json?raw"
@@ -39,6 +45,7 @@ export function homeShareCard(locale: Locale, section: ShareSection, data: HomeP
 type LeaderboardEntry = HomePageData["leaderboard"]["weekly"][number]
 
 // The leaderboard's top three, as its featured cards show them.
+/** leaderboardCard — documented for Open MAGO Kit API/type reference. */
 export function leaderboardCard(
   locale: Locale,
   entries: LeaderboardEntry[],
@@ -82,6 +89,7 @@ export function leaderboardCard(
 }
 
 // The top two models of the past week, head to head on every measure the page has for both.
+/** comparisonCard — documented for Open MAGO Kit API/type reference. */
 export function comparisonCard(
   locale: Locale,
   data: HomePageData,
@@ -170,6 +178,7 @@ export function comparisonCard(
 // `focus.day` is one column of the chart to share instead of the whole range: its headline, number and legend, the
 // day broken down. `focus.lead` leads the card with the top model or with all tokens. A card's `variant` makes it
 // again for another focus, for the editor's Date and Lead with rows.
+/** topModelsCard — documented for Open MAGO Kit API/type reference. */
 export function topModelsCard(
   locale: Locale,
   usage: UsagePoint[],
@@ -263,6 +272,7 @@ export function topModelsCard(
   }
 }
 
+/** uniqueUsersCard — documented for Open MAGO Kit API/type reference. */
 export function uniqueUsersCard(
   locale: Locale,
   users: UsagePoint[],
@@ -291,6 +301,7 @@ export function uniqueUsersCard(
   }
 }
 
+/** retentionCard — documented for Open MAGO Kit API/type reference. */
 export function retentionCard(locale: Locale, retention: HomePageData["retention"]): ShareDraft | undefined {
   const top = retention[0]
   if (!top) return undefined
@@ -309,6 +320,7 @@ export function retentionCard(locale: Locale, retention: HomePageData["retention
   }
 }
 
+/** sessionCostCard — documented for Open MAGO Kit API/type reference. */
 export function sessionCostCard(
   locale: Locale,
   items: SessionCostEntry[],
@@ -333,6 +345,7 @@ export function sessionCostCard(
   }
 }
 
+/** tokenCostCard — documented for Open MAGO Kit API/type reference. */
 export function tokenCostCard(
   locale: Locale,
   items: TokenCostEntry[],
@@ -357,6 +370,7 @@ export function tokenCostCard(
   }
 }
 
+/** cacheRatioCard — documented for Open MAGO Kit API/type reference. */
 export function cacheRatioCard(
   locale: Locale,
   items: CacheRatioEntry[],
@@ -380,6 +394,7 @@ export function cacheRatioCard(
   }
 }
 
+/** marketShareCard — documented for Open MAGO Kit API/type reference. */
 export function marketShareCard(
   locale: Locale,
   days: MarketDay[],
@@ -405,6 +420,7 @@ export function marketShareCard(
   }
 }
 
+/** geoCard — documented for Open MAGO Kit API/type reference. */
 export function geoCard(locale: Locale, countries: CountryEntry[]): ShareDraft | undefined {
   const top = countries[0]
   if (!top) return undefined
@@ -429,6 +445,7 @@ export function geoCard(locale: Locale, countries: CountryEntry[]): ShareDraft |
   }
 }
 
+/** usageColors — documented for Open MAGO Kit API/type reference. */
 export const usageColors = [
   "#ed6aff",
   "#a684ff",
@@ -442,8 +459,10 @@ export const usageColors = [
   "#ff6467",
   "#fb64b6",
 ]
+/** otherUsageColor — documented for Open MAGO Kit API/type reference. */
 export const otherUsageColor = "#ff8904"
 
+/** marketColors — documented for Open MAGO Kit API/type reference. */
 export const marketColors = [
   "#ed6aff",
   "#a684ff",
@@ -456,55 +475,67 @@ export const marketColors = [
   "#ffb900",
 ]
 
+/** IsoCountryCode — documented for Open MAGO Kit API/type reference. */
 export type IsoCountryCode = readonly [string, string, string]
 
+/** countryNumericIds — documented for Open MAGO Kit API/type reference. */
 export const countryNumericIds = new Map(
   (JSON.parse(countryCodesSource) as IsoCountryCode[]).map((country) => [country[0], country[2]] as const),
 )
 
+/** usageTotal — documented for Open MAGO Kit API/type reference. */
 export function usageTotal(point: UsagePoint) {
   return point.segments.reduce((sum, item) => sum + item.value, 0)
 }
 
+/** formatTokens — documented for Open MAGO Kit API/type reference. */
 export function formatTokens(value: number) {
   if (value >= 1) return `${value.toFixed(value >= 10 ? 0 : 1)}T`
   return `${Math.round(value * 1000)}B`
 }
 
+/** formatUsers — documented for Open MAGO Kit API/type reference. */
 export function formatUsers(value: number) {
   if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(value >= 10_000_000 ? 0 : 1)}M`
   if (value >= 1_000) return `${(value / 1_000).toFixed(value >= 10_000 ? 0 : 1)}K`
   return new Intl.NumberFormat("en").format(Math.round(value))
 }
 
+/** formatRetentionRate — documented for Open MAGO Kit API/type reference. */
 export function formatRetentionRate(value: number) {
   return `${value.toFixed(1)}%`
 }
 
 // Tokens over a whole range, in trillions: past a thousand with separators rather than a rarely seen Q.
+/** formatTotalTokens — documented for Open MAGO Kit API/type reference. */
 export function formatTotalTokens(value: number) {
   return value >= 1000 ? `${new Intl.NumberFormat("en").format(Math.round(value))}T` : formatTokens(value)
 }
 
+/** formatBillions — documented for Open MAGO Kit API/type reference. */
 export function formatBillions(value: number) {
   if (value >= 1000) return `${(value / 1000).toFixed(value >= 10000 ? 0 : 1)}T`
   return `${value}B`
 }
 
+/** getTopModelsSegmentOrder — documented for Open MAGO Kit API/type reference. */
 export function getTopModelsSegmentOrder(data: UsagePoint[]) {
   return new Map(
     data.find((point) => point.segments.length > 0)?.segments.map((segment, index) => [segment.model, index]) ?? [],
   )
 }
 
+/** formatTopModelsMobileDate — documented for Open MAGO Kit API/type reference. */
 export function formatTopModelsMobileDate(label: string) {
   return label.split(" - ")[0] ?? label
 }
 
+/** countryNumericId — documented for Open MAGO Kit API/type reference. */
 export function countryNumericId(country: string) {
   return countryNumericIds.get(country.toUpperCase())?.padStart(3, "0")
 }
 
+/** formatCountryName — documented for Open MAGO Kit API/type reference. */
 export function formatCountryName(country: string, locale: string, unknown: string) {
   const code = country.toUpperCase()
   if (code === "ZZ") return unknown
@@ -512,20 +543,24 @@ export function formatCountryName(country: string, locale: string, unknown: stri
   return new Intl.DisplayNames([locale], { type: "region" }).of(code) ?? code
 }
 
+/** formatGeoTokens — documented for Open MAGO Kit API/type reference. */
 export function formatGeoTokens(value: number) {
   return formatTrillions(value)
 }
 
+/** formatGeoShare — documented for Open MAGO Kit API/type reference. */
 export function formatGeoShare(value: number) {
   return `${value.toFixed(value > 0 && value < 1 ? 1 : 0)}%`
 }
 
+/** getMarketAuthorOrder — documented for Open MAGO Kit API/type reference. */
 export function getMarketAuthorOrder(data: MarketDay[]) {
   return getRankOrder(
     data.flatMap((day) => day.authors.map((author, index) => ({ key: author.author, value: author.tokens, index }))),
   )
 }
 
+/** getRankOrder — documented for Open MAGO Kit API/type reference. */
 export function getRankOrder(items: { key: string; value: number; index: number }[]) {
   return new Map<string, number>(
     Object.values(
@@ -543,6 +578,7 @@ export function getRankOrder(items: { key: string; value: number; index: number 
   )
 }
 
+/** formatTrillions — documented for Open MAGO Kit API/type reference. */
 export function formatTrillions(value: number) {
   if (value === 0) return "0"
   if (value < 0.001) return `${Number((value * 1_000_000).toFixed(value >= 0.00001 ? 0 : 1))}M`
@@ -550,11 +586,13 @@ export function formatTrillions(value: number) {
   return `${value.toFixed(value >= 10 ? 0 : 1)}T`
 }
 
+/** marketDateParts — documented for Open MAGO Kit API/type reference. */
 export function marketDateParts(label: string) {
   const [start, end] = label.split(" - ")
   return { start: start ?? label, end: end ?? start ?? label }
 }
 
+/** getRankColor — documented for Open MAGO Kit API/type reference. */
 export function getRankColor(
   key: string,
   fallbackIndex: number,
@@ -564,24 +602,30 @@ export function getRankColor(
   return colors[order.get(key) ?? fallbackIndex] ?? "var(--stats-text)"
 }
 
+/** formatRatio — documented for Open MAGO Kit API/type reference. */
 export function formatRatio(value: number) {
   return `${value.toFixed(value > 0 && value < 10 ? 1 : 0)}%`
 }
 
+/** formatDollars — documented for Open MAGO Kit API/type reference. */
 export function formatDollars(value: number) {
   return `$${value.toFixed(value > 0 && value < 0.01 ? 4 : 2)}`
 }
 
+/** formatSessionCost — documented for Open MAGO Kit API/type reference. */
 export function formatSessionCost(value: number) {
   return `$${value.toFixed(4)}`
 }
 
 // Share cards (share/card.ts) leave out the last bucket, which is still filling in, show the six leading series and
 // fold the rest into Other, as the site's colours rank them.
+/** shareSeriesLimit — documented for Open MAGO Kit API/type reference. */
 export const shareSeriesLimit = 6
 
+/** shareOtherColor — documented for Open MAGO Kit API/type reference. */
 export const shareOtherColor = "#6b6b6b"
 
+/** usageShareChart — documented for Open MAGO Kit API/type reference. */
 export function usageShareChart(
   locale: Locale,
   data: UsagePoint[],
@@ -607,6 +651,7 @@ export function usageShareChart(
   )
 }
 
+/** marketShareChart — documented for Open MAGO Kit API/type reference. */
 export function marketShareChart(locale: Locale, data: MarketDay[], order: Map<string, number>, day?: number) {
   const days = data.length > 1 ? data.slice(0, -1) : data
   const keys = [...order.keys()].filter((key) => key !== "Other").slice(0, shareSeriesLimit)
@@ -629,6 +674,7 @@ export function marketShareChart(locale: Locale, data: MarketDay[], order: Map<s
   )
 }
 
+/** stackedShareChart — documented for Open MAGO Kit API/type reference. */
 export function stackedShareChart(
   locale: Locale,
   columns: { label: string; start?: string; values: Map<string, number> }[],
@@ -665,6 +711,7 @@ export function stackedShareChart(
   }
 }
 
+/** rankedShareChart — documented for Open MAGO Kit API/type reference. */
 export function rankedShareChart(rows: { label: string; value: string; fill: number }[]): ShareChart {
   return {
     kind: "ranked",
@@ -673,6 +720,7 @@ export function rankedShareChart(rows: { label: string; value: string; fill: num
 }
 
 // Model display names by ID, for share card headlines; charts and lists elsewhere show IDs.
+/** modelNames — documented for Open MAGO Kit API/type reference. */
 export function modelNames(data: HomePageData) {
   return new Map(
     [...data.leaderboard.weekly, ...data.leaderboard.daily, ...data.retention].map((entry) => [
@@ -683,6 +731,7 @@ export function modelNames(data: HomePageData) {
 }
 
 // The named series with the most in the card's column: the chosen day, or the latest.
+/** leadingSeries — documented for Open MAGO Kit API/type reference. */
 export function leadingSeries(chart: Extract<ShareChart, { kind: "stacked" }>) {
   const last = chart.columns.at(chart.day ?? -1)?.values ?? []
   return chart.series
@@ -691,18 +740,21 @@ export function leadingSeries(chart: Extract<ShareChart, { kind: "stacked" }>) {
     .toSorted((a, b) => b.value - a.value)[0]?.item
 }
 
+/** shareRange — documented for Open MAGO Kit API/type reference. */
 export function shareRange(locale: Locale, chart: Extract<ShareChart, { kind: "stacked" }>, period: Period) {
   return translate(locale, period === "weekly" ? "share.range.pastWeeks" : "share.range.pastDays", {
     count: chart.columns.length,
   })
 }
 
+/** shareWhen — documented for Open MAGO Kit API/type reference. */
 export function shareWhen(locale: Locale, chart: Extract<ShareChart, { kind: "stacked" }>, period: Period) {
   const date = chart.columns.at(chart.day ?? -1)?.label ?? ""
   return translate(locale, period === "weekly" ? "share.when.week" : "share.when.day", { date })
 }
 
 // The eyebrow of a card about one column: its date.
+/** shareDate — documented for Open MAGO Kit API/type reference. */
 export function shareDate(locale: Locale, chart: Extract<ShareChart, { kind: "stacked" }>, period: Period) {
   const date = chart.columns.at(chart.day ?? -1)?.label ?? ""
   return period === "weekly" ? translate(locale, "share.range.weekOf", { date }) : date

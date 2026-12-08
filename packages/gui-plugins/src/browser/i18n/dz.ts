@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/i18n/dz.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.open": "བརའུ་ཟར་ཁ་ཕྱེ།",
   "command.reload": "བརའུ་ཟར་ཤོག་ལེབ་ལོག་བཙུགས་",

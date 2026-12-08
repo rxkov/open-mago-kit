@@ -1,3 +1,9 @@
+/**
+ * @file packages/sdk/test/instances-effect.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import path from "path"
 import { LanguageModel, LLMClient } from "@opencode/ai/effect"

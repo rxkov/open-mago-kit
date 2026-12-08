@@ -1,3 +1,9 @@
+/**
+ * @file packages/sdk/src/internal/host.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as EmbeddedHost from "./host"
 
 import { SdkPlugins } from "@opencode/core/plugin/sdk"
@@ -15,6 +21,7 @@ import { context, layer, type LogOptions } from "../logging"
 import { OwnedFetch } from "./fetch"
 import { SdkInstances } from "./instances"
 
+/** CreateOptions — documented for Open MAGO Kit API/type reference. */
 export interface CreateOptions<R = never> extends Omit<ServerOptions, "hostname" | "port" | "password"> {
   readonly log?: LogOptions
   readonly plugins?: ReadonlyArray<Plugin>
@@ -27,6 +34,7 @@ export interface EmbedOptions {
   readonly overrides?: LayerNode.Replacements
 }
 
+/** create — documented for Open MAGO Kit API/type reference. */
 export const create = Effect.fn("EmbeddedHost.create")(function* <R = never>(
   options: CreateOptions<R> = {},
   embed: EmbedOptions = {},
@@ -70,4 +78,5 @@ export const create = Effect.fn("EmbeddedHost.create")(function* <R = never>(
   }).pipe(Effect.onError(() => runtime.disposeEffect))
 })
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export type Interface = Effect.Success<ReturnType<typeof create>>

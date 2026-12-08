@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/opencode-logo.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function OpenCodeLogo(props: { class?: string }) {
   return (
     <svg

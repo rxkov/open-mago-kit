@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/session-history-interactions.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { ScrollBoxRenderable, type Renderable } from "@opentui/core"
 import { TestRecorder } from "@opentui/core/testing"

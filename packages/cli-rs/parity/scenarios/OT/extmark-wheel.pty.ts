@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/OT/extmark-wheel.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Wheel steps up a prompt of short lines that do not wrap, with the cursor at column 8 of each line, until the cursor
 // reaches the line whose `[Image 1]` label spans that column. Both clients move it to the label's start, TS since
 // #63989 (Core with #2064, parity/deviations/OT2064-extmark-mouse.md).

@@ -1,13 +1,21 @@
+/**
+ * @file packages/desktop/src/main/native/menu-actions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { BrowserWindow } from "electron"
 import { nextDesktopZoomLevel, type DesktopMenuAction } from "@opencode/app/desktop-menu"
 import { setZoomLevel } from "../windows"
 
+/** DesktopMenuActionHandlers — documented for Open MAGO Kit API/type reference. */
 export type DesktopMenuActionHandlers = Partial<{
   installCli: () => void
   createWindow: () => void
   relaunch: () => void
 }>
 
+/** runDesktopMenuAction — documented for Open MAGO Kit API/type reference. */
 export function runDesktopMenuAction(
   win: BrowserWindow | null,
   action: DesktopMenuAction,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.5/login-code.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // OAuth that needs a pasted code: the URL goes to the opener sink, then the code completes the attempt.
 import { definePty } from "../../pty/run"
 import { integrationRoutes, oauthRoutes, sink } from "./fixture"

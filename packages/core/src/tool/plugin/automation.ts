@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/automation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as AutomationTools from "./automation.js"
 
 import { ToolFailure } from "@opencode/ai/effect"
@@ -28,6 +34,7 @@ export const View = Schema.Struct({
   lastOutput: Schema.String.pipe(optional),
   state: Schema.Json.pipe(optional),
 })
+/** View — documented for Open MAGO Kit API/type reference. */
 export type View = typeof View.Type
 
 const ListOutput = Schema.Struct({
@@ -35,12 +42,14 @@ const ListOutput = Schema.Struct({
   automations: Schema.Array(View),
 })
 
+/** IDInput — documented for Open MAGO Kit API/type reference. */
 export const IDInput = Schema.Struct({
   id: Automation.ID.annotate({ description: "Automation id from automation.list." }),
 })
 
 const RemoveOutput = Schema.Struct({ id: Automation.ID, removed: Schema.Boolean })
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.automation",
   effect: Effect.fn("AutomationTools.Plugin")(function* (ctx: Context) {

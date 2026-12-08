@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/memory-record.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, expect, setSystemTime, test } from "bun:test"
 import { memoryRecord } from "./memory-record"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/notice-actions.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, expect, jest, test } from "bun:test"
 import { noticeActions } from "./notice-actions"
 import { navigationNotice } from "./refusal-notice"

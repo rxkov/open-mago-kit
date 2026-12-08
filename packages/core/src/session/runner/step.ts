@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/runner/step.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionStep from "./step.js"
 
 import {
@@ -27,6 +33,7 @@ import { SessionRunnerModel } from "./model.js"
 import { createLLMEventPublisher } from "./publish-llm-event.js"
 import { SessionRunnerRetry } from "./retry.js"
 
+/** Outcome — documented for Open MAGO Kit API/type reference. */
 export type Outcome = Data.TaggedEnum<{
   Completed: { readonly needsContinuation: boolean }
   Retry: {
@@ -38,6 +45,7 @@ export type Outcome = Data.TaggedEnum<{
   Compacted: {}
   OutputLimit: { readonly needsContinuation: boolean }
 }>
+/** Outcome — documented for Open MAGO Kit API/type reference. */
 export const Outcome = Data.taggedEnum<Outcome>()
 
 interface Input {

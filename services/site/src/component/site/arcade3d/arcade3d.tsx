@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade3d/arcade3d.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "../arcade/arcade.css"
 import "./arcade3d.css"
 import { createEffect, createSignal, lazy, onCleanup, onMount, Show } from "solid-js"

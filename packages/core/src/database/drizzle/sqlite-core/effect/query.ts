@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/drizzle/sqlite-core/effect/query.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /* oxlint-disable */
 import type * as Effect from "effect/Effect"
 import { applyEffectWrapper, type QueryEffectHKTBase } from "drizzle-orm/effect-core/query-effect"
@@ -18,6 +24,7 @@ import type { PreparedQueryConfig } from "drizzle-orm/sqlite-core/session"
 import type { SQLiteTable } from "drizzle-orm/sqlite-core/table"
 import type { SQLiteEffectPreparedQuery, SQLiteEffectSession } from "./session.js"
 
+/** SQLiteEffectRelationalQueryBuilder — documented for Open MAGO Kit API/type reference. */
 export class SQLiteEffectRelationalQueryBuilder<
   out TSchema extends TablesRelationalConfig,
   TFields extends TableRelationalConfig,
@@ -68,11 +75,13 @@ export class SQLiteEffectRelationalQueryBuilder<
   }
 }
 
+/** SQLiteEffectRelationalQuery — documented for Open MAGO Kit API/type reference. */
 export interface SQLiteEffectRelationalQuery<TResult, TEffectHKT extends QueryEffectHKTBase = QueryEffectHKTBase>
   extends Effect.Effect<TResult, TEffectHKT["error"], TEffectHKT["context"]>,
     RunnableQuery<TResult, "sqlite">,
     SQLWrapper {}
 
+/** SQLiteEffectRelationalQuery — documented for Open MAGO Kit API/type reference. */
 export class SQLiteEffectRelationalQuery<TResult, TEffectHKT extends QueryEffectHKTBase = QueryEffectHKTBase>
   implements RunnableQuery<TResult, "sqlite">, SQLWrapper
 {

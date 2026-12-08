@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/nav-intent.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { NavMenusOptions } from "@opencode/nav-menus"
 
 const events = "contextmenu keydown pointerdown pointerup pointercancel".split(" ")

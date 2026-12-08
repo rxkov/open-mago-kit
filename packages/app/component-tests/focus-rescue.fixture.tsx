@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/focus-rescue.fixture.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { installFocusRescue } from "@opencode/ui/context/focus-rescue"
 
 /** Scopes whose buttons remove themselves when pressed, all but the opener. */

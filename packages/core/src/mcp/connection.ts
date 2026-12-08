@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/mcp/connection.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as McpConnection from "./connection.js"
 
 import type { AuthProvider } from "@modelcontextprotocol/client"
@@ -8,6 +14,7 @@ import { Environment } from "../environment/index.js"
 import { KeyedMutex } from "../effect/keyed-mutex.js"
 import type { McpClient } from "./client.js"
 
+/** Failure — documented for Open MAGO Kit API/type reference. */
 export type Failure = Extract<Mcp.Status, { readonly status: "failed" | "needs_auth" }>
 
 /** A catalog the server can change: its tools, prompts, resources or skills. */
@@ -37,6 +44,7 @@ export interface Events {
   readonly legacy?: (version: string | undefined) => Effect.Effect<void>
 }
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export interface Input {
   readonly name: string
   readonly config: Mcp.ServerConfig
@@ -72,6 +80,7 @@ export interface Input {
   readonly events: Events
 }
 
+/** Catalog — documented for Open MAGO Kit API/type reference. */
 export interface Catalog {
   readonly resources: ReadonlyArray<McpClient.Resource>
   readonly templates: ReadonlyArray<McpClient.ResourceTemplate>
@@ -99,6 +108,7 @@ export interface Connection {
   readonly catalog: (client: McpClient.Connection) => Effect.Effect<Catalog, Error>
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make(input: Input): Connection {
   const state: {
     scope?: Scope.Closeable

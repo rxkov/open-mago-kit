@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/global-sync/bootstrap.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { QueryClient } from "@tanstack/solid-query"
 import { OpenCode, type LocationGetInput } from "@opencode/client/promise"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/plugin/storage.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { BuiltinMainStorage, MainStoreFrom } from "@opencode/plugin/gui/builtin"
 import type { Mutable } from "@opencode/plugin/gui/main"
 import { Option, Schema } from "effect"

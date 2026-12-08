@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/voice/wisp-orb.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The voice orb from OpenCode Mobile's Living Orb call (opencode-ios `OpenCode/Voice/WispOrb.metal`
 // and `WispOrbSim.swift`, themselves a port of Wisp's `wisp-orb` crate): a dark glass lens over a
 // lattice of LED dots, lit by the wave traces of both voices with a fast and a slow phosphor per dot.
@@ -5,6 +11,7 @@
 // refractive gaze, tool choreography and the blinking personalities are left out. Dots are drawn
 // with Canvas 2D, one halo and one dot each, as the Metal fragment does.
 
+/** OrbState — documented for Open MAGO Kit API/type reference. */
 export type OrbState = "sleeping" | "connecting" | "listening" | "thinking" | "speaking" | "error"
 
 const STEP = 1 / 240

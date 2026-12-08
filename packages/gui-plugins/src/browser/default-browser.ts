@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/default-browser.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { execFile, spawn } from "node:child_process"
 import { stat } from "node:fs/promises"
 import { homedir } from "node:os"
@@ -33,6 +39,7 @@ export async function defaultBrowser() {
   }
 }
 
+/** browserCommand — documented for Open MAGO Kit API/type reference. */
 export function browserCommand(platform: NodeJS.Platform, app: string, url: string) {
   if (platform === "win32" && /^[a-z]:[\\/]/i.test(app) && /\.exe$/i.test(app)) return { file: app, args: [url] }
 

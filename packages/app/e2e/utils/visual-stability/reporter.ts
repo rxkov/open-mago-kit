@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/e2e/utils/visual-stability/reporter.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, type TestInfo } from "@playwright/test"
 import { writeFile } from "node:fs/promises"
 import { analyzeVisualObservations, analyzeVisualTraceByMarker } from "./analyzer"
 import type { VisualPlan } from "./invariant"
 import type { VisualProbeResult } from "./model"
 
+/** reportVisualStability — documented for Open MAGO Kit API/type reference. */
 export async function reportVisualStability<RegionName extends string>(
   testInfo: TestInfo,
   name: string,

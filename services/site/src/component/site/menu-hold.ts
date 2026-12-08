@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/component/site/menu-hold.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * The phone dropdowns under the sticky bars (the Contents bar, and the docs section row): while one
  * is open, the page holds still (data-menu-hold, on-this-page.css) and the open list is its own scroll
  * area, from under its row to the bottom of the visual viewport, so the row stays put and only the

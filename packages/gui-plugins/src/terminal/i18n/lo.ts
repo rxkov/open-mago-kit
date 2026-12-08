@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/i18n/lo.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.category": "ສະຖານີ",
   "command.toggle": "ປິດ/ເປີດ terminal",

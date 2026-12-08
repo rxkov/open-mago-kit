@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/mono.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   BoxRenderable,
   CodeRenderable,
@@ -63,12 +69,14 @@ const asciiBorder: BorderCharacters = {
 
 const hooked = new WeakSet<Renderable>()
 
+/** monoMarkdownTableOptions — documented for Open MAGO Kit API/type reference. */
 export const monoMarkdownTableOptions = {
   style: "columns" as const,
   widthMode: "content" as const,
   borders: false,
 }
 
+/** monoMarkdownRenderable — documented for Open MAGO Kit API/type reference. */
 export function monoMarkdownRenderable(renderable: MarkdownRenderable): void {
   // Native code writes unhooked prose itself, so a hook keeps every paragraph and heading on the JavaScript path.
   renderable.inlineHook = (spans) => spans.map((span) => ({ ...span, text: monoText(span.text) }))
@@ -213,6 +221,7 @@ function monoText(value: string): string {
   return value.replace(/[^\t\n\x20-\x7e]/gu, (char) => markdown[char.codePointAt(0)!] ?? "?")
 }
 
+/** monoSnapshot — documented for Open MAGO Kit API/type reference. */
 export function monoSnapshot(event: CliRendererExternalOutputEvent): void {
   event.snapshot.withBuffers((buffers) => {
     const chars = buffers.char
@@ -241,6 +250,7 @@ function monoCell(point: number): string {
   return markdown[point]?.[0] ?? "?"
 }
 
+/** monoPrefix — documented for Open MAGO Kit API/type reference. */
 export function monoPrefix(value: string, mono: boolean): string {
   if (!mono) return value
   const point = value.codePointAt(0)
@@ -250,6 +260,7 @@ export function monoPrefix(value: string, mono: boolean): string {
   return prefix + value.slice(point > 0xffff ? 2 : 1)
 }
 
+/** monoToolText — documented for Open MAGO Kit API/type reference. */
 export function monoToolText(value: string, mono: boolean): string {
   const result = monoPrefix(value, mono)
   if (!mono) return result
@@ -261,6 +272,7 @@ export function monoToolText(value: string, mono: boolean): string {
   return result.slice(0, index) + " - " + result.slice(index + separator.length)
 }
 
+/** monoShortcut — documented for Open MAGO Kit API/type reference. */
 export function monoShortcut(value: string, mono: boolean): string {
   if (!mono) return value
   return value
@@ -270,6 +282,7 @@ export function monoShortcut(value: string, mono: boolean): string {
     .replaceAll(String.fromCodePoint(0x2193), "down")
 }
 
+/** monoTruncate — documented for Open MAGO Kit API/type reference. */
 export function monoTruncate(value: string, width: number, mono: boolean): string {
   if (!mono || value.length <= width) return value
   if (width <= 3) return ".".repeat(Math.max(0, width))

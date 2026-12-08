@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.15a/repo.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Repository fixtures for the diff viewer (E.15a): a temporary git repository with a base commit and working-tree
 // changes, read back as the server's `FileDiffInfo` list. The patches are real `git diff` output, one chunk per file,
 // as `/api/vcs/diff` returns them.
@@ -5,15 +11,18 @@ import { mkdtemp, rm, mkdir } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 
+/** RepoFiles — documented for Open MAGO Kit API/type reference. */
 export type RepoFiles = Record<string, string | null>
 
 // `base` is committed; `changes` writes, or with `null` deletes, files on top of it.
+/** repoDiff — documented for Open MAGO Kit API/type reference. */
 export async function repoDiff(base: RepoFiles, changes: RepoFiles, context = 12) {
   return (await repoFixture(base, changes, { context })).files
 }
 
 // The diff and the repository's branches as `/api/vcs/branch` lists them (E.15b): `main` and each of `branches`,
 // created at the base commit, sorted by name.
+/** repoFixture — documented for Open MAGO Kit API/type reference. */
 export async function repoFixture(
   base: RepoFiles,
   changes: RepoFiles,

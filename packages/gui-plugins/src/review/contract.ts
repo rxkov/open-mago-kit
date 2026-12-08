@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/contract.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileDiffInfo } from "@opencode/client/promise"
 import { Contract, type SessionRef } from "@opencode/plugin/gui"
 

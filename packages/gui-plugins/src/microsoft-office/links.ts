@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/links.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { WordLink } from "./word-protocol"
 
 /** The schemes the host opens outside the app; it refuses any other, such as `javascript:`, `file:` or `tel:`. */

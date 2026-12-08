@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/viewed-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { INITIAL_SESSION_VIEWED_STATE, transitionSessionViewed } from "./viewed-machine"
 

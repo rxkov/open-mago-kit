@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/component/site/arcade/boot.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * The cabinet's boot log, shared by the DOM screen (screen.tsx) and the canvas renderer
  * (screen-canvas.ts): a straight BIOS-style boot with OpenCode references. It always plays through.
  */
@@ -25,6 +31,7 @@ const lines: [number, string, string?][] = [
 const memory = { start: 640, end: 1400, size: 65536 }
 const progress = { start: 3300, end: 4300 }
 
+/** BootLine — documented for Open MAGO Kit API/type reference. */
 export type BootLine = { text: string; status?: string; caret: boolean }
 
 /**

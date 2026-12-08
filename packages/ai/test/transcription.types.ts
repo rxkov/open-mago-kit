@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/transcription.types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Stream } from "effect"
 import { Media } from "../src/effect.js"
 import {

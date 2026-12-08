@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/request-site.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as RequestSite from "./request-site"
 
 import { Effect } from "effect"
@@ -23,6 +29,7 @@ export function rejected(request: HttpServerRequest.HttpServerRequest, options?:
   return origin !== undefined && !isAllowedRequestOrigin(origin, request.headers.host, options)
 }
 
+/** middleware — documented for Open MAGO Kit API/type reference. */
 export const middleware = (options?: CorsOptions) =>
   HttpMiddleware.make((app) =>
     Effect.gen(function* () {

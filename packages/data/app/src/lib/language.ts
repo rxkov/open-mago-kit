@@ -1,6 +1,13 @@
+/**
+ * @file packages/data/app/src/lib/language.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { route as localeRoute, strip as localeStrip } from "./locale"
 import type { Locale } from "./locale"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export {
   LOCALES,
   LOCALE_COOKIE,
@@ -15,8 +22,10 @@ export {
   tag,
 } from "./locale"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { Locale } from "./locale"
 
+/** prefersMarkdown — documented for Open MAGO Kit API/type reference. */
 export function prefersMarkdown(accept: string | null | undefined) {
   if (!accept) return false
   const weights = new Map(
@@ -30,7 +39,9 @@ export function prefersMarkdown(accept: string | null | undefined) {
   return markdown > 0 && markdown >= (weights.get("text/html") ?? 0)
 }
 
+/** basePath — documented for Open MAGO Kit API/type reference. */
 export const basePath = "/data"
+/** baseUrl — documented for Open MAGO Kit API/type reference. */
 export const baseUrl = "https://opencode.ai"
 
 function normalizeDataPathname(pathname: string) {
@@ -45,26 +56,32 @@ function normalizeDataPathname(pathname: string) {
   return normalized
 }
 
+/** strip — documented for Open MAGO Kit API/type reference. */
 export function strip(pathname: string) {
   return normalizeDataPathname(pathname)
 }
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export function route(locale: Locale, pathname: string) {
   return localeRoute(locale, normalizeDataPathname(pathname))
 }
 
+/** localizedUrl — documented for Open MAGO Kit API/type reference. */
 export function localizedUrl(locale: Locale, pathname: string) {
   return `${baseUrl}${route(locale, pathname)}`
 }
 
+/** pageUrl — documented for Open MAGO Kit API/type reference. */
 export function pageUrl(pathname: string) {
   return `${baseUrl}${pathname}`
 }
 
+/** markdownUrl — documented for Open MAGO Kit API/type reference. */
 export function markdownUrl(pathname: string) {
   return `${baseUrl}${formatPathname(pathname, "md")}`
 }
 
+/** jsonUrl — documented for Open MAGO Kit API/type reference. */
 export function jsonUrl(pathname: string) {
   return `${baseUrl}${formatPathname(pathname, "json")}`
 }

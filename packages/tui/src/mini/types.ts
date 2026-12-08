@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Shared type vocabulary for the direct interactive mode (`opencode mini`).
 //
 // Direct mode uses a split-footer terminal layout: immutable scrollback for the
@@ -26,6 +32,7 @@ import type { Todo } from "../util/todo"
 import type { CliRenderer } from "@opentui/core"
 import type { SessionInbox } from "@opencode/schema/session-inbox"
 
+/** RunFilePart — documented for Open MAGO Kit API/type reference. */
 export type RunFilePart = {
   type: "file"
   url: string
@@ -35,6 +42,7 @@ export type RunFilePart = {
 
 type PromptModel = { providerID: string; modelID: string }
 
+/** RunPromptPart — documented for Open MAGO Kit API/type reference. */
 export type RunPromptPart =
   | {
       type: "file"
@@ -51,6 +59,7 @@ export type RunPromptPart =
   | { type: "agent"; name: string; source?: { start: number; end: number; value: string } }
   | { type: "skill"; id: string; source?: { start: number; end: number; value: string } }
 
+/** RunCommand — documented for Open MAGO Kit API/type reference. */
 export type RunCommand = {
   name: string
   description?: string
@@ -69,14 +78,17 @@ type RunProviderModel = {
   variants?: Record<string, unknown>
 }
 
+/** RunProvider — documented for Open MAGO Kit API/type reference. */
 export type RunProvider = {
   id: string
   name: string
   models: Record<string, RunProviderModel>
 }
 
+/** RunDelivery — documented for Open MAGO Kit API/type reference. */
 export type RunDelivery = SessionInbox.Delivery
 
+/** RunPrompt — documented for Open MAGO Kit API/type reference. */
 export type RunPrompt = {
   messageID?: string
   text: string
@@ -90,6 +102,7 @@ export type RunPrompt = {
   }
 }
 
+/** FooterQueuedPrompt — documented for Open MAGO Kit API/type reference. */
 export type FooterQueuedPrompt = {
   messageID: string
   prompt: RunPrompt
@@ -97,8 +110,10 @@ export type FooterQueuedPrompt = {
   skills?: ReadonlyArray<{ id: string; name: string }>
 }
 
+/** QueuedPromptAction — documented for Open MAGO Kit API/type reference. */
 export type QueuedPromptAction = "steer" | "queue" | "cancel"
 
+/** RunAgent — documented for Open MAGO Kit API/type reference. */
 export type RunAgent = {
   id: string
   name: string
@@ -108,8 +123,10 @@ export type RunAgent = {
   hidden: boolean
 }
 
+/** RunReference — documented for Open MAGO Kit API/type reference. */
 export type RunReference = ReferenceListOutput["data"][number]
 
+/** RunInput — documented for Open MAGO Kit API/type reference. */
 export type RunInput = {
   sdk: OpenCodeClient
   location: LocationGetOutput
@@ -120,6 +137,7 @@ export type RunInput = {
   demo?: boolean
 }
 
+/** MiniHost — documented for Open MAGO Kit API/type reference. */
 export type MiniHost = {
   version: string
   terminal: {
@@ -167,6 +185,7 @@ export type MiniHost = {
 }
 
 // The semantic role of a scrollback entry. Maps 1:1 to theme colors.
+/** EntryKind — documented for Open MAGO Kit API/type reference. */
 export type EntryKind = "system" | "user" | "assistant" | "reasoning" | "tool" | "error"
 
 // Whether the assistant is actively processing a turn.
@@ -174,6 +193,7 @@ type FooterPhase = "idle" | "running"
 
 // Full snapshot of footer status bar state. Every update replaces the whole
 // object in the SolidJS signal so the view re-renders atomically.
+/** FooterState — documented for Open MAGO Kit API/type reference. */
 export type FooterState = {
   phase: FooterPhase
   status: string
@@ -186,14 +206,17 @@ export type FooterState = {
 }
 
 // A partial update to FooterState. The footer merges this onto the current state.
+/** FooterPatch — documented for Open MAGO Kit API/type reference. */
 export type FooterPatch = Partial<FooterState>
 
+/** TurnSummary — documented for Open MAGO Kit API/type reference. */
 export type TurnSummary = {
   agent: string
   model: string
   duration: string
 }
 
+/** ScrollbackOptions — documented for Open MAGO Kit API/type reference. */
 export type ScrollbackOptions = {
   suppressBackgrounds?: boolean
   shellOutput?: boolean
@@ -240,6 +263,7 @@ type ToolQuestionSnapshot = {
   tail: string
 }
 
+/** ToolSnapshot — documented for Open MAGO Kit API/type reference. */
 export type ToolSnapshot =
   | ToolCodeSnapshot
   | ToolDiffSnapshot
@@ -266,6 +290,7 @@ type MiniToolState =
 
 // Retained only for the noninteractive run JSON/V1 compatibility boundary.
 // Interactive Mini commits carry SessionMessageAssistantTool directly.
+/** MiniToolPart — documented for Open MAGO Kit API/type reference. */
 export type MiniToolPart = {
   partID: string
   sessionID: string
@@ -276,16 +301,20 @@ export type MiniToolPart = {
   state: MiniToolState
 }
 
+/** MiniPermissionRequest — documented for Open MAGO Kit API/type reference. */
 export type MiniPermissionRequest = PermissionRequest & {
   tool?: SessionMessageAssistantTool
 }
 
+/** MiniFormRequest — documented for Open MAGO Kit API/type reference. */
 export type MiniFormRequest = FormInfo & {
   location?: LocationRef
 }
 
+/** EntryLayout — documented for Open MAGO Kit API/type reference. */
 export type EntryLayout = "inline" | "block"
 
+/** RunEntryBody — documented for Open MAGO Kit API/type reference. */
 export type RunEntryBody =
   | { type: "none" }
   | { type: "text"; content: string }
@@ -297,11 +326,13 @@ export type RunEntryBody =
 // a time. The transport drives transitions: when a permission arrives the view
 // switches to "permission", and when the permission resolves it falls back to
 // "prompt".
+/** FooterView — documented for Open MAGO Kit API/type reference. */
 export type FooterView =
   | { type: "prompt" }
   | { type: "permission"; request: MiniPermissionRequest }
   | { type: "form"; request: MiniFormRequest }
 
+/** FooterPromptRoute — documented for Open MAGO Kit API/type reference. */
 export type FooterPromptRoute =
   | { type: "composer" }
   | { type: "queued-menu" }
@@ -313,6 +344,7 @@ export type FooterPromptRoute =
   | { type: "variant" }
   | { type: "settings" }
 
+/** FooterSubagentTab — documented for Open MAGO Kit API/type reference. */
 export type FooterSubagentTab = {
   sessionID: string
   label: string
@@ -321,10 +353,12 @@ export type FooterSubagentTab = {
   title?: string
 }
 
+/** FooterSubagentDetail — documented for Open MAGO Kit API/type reference. */
 export type FooterSubagentDetail = {
   commits: StreamCommit[]
 }
 
+/** FooterSubagentState — documented for Open MAGO Kit API/type reference. */
 export type FooterSubagentState = {
   tabs: FooterSubagentTab[]
   details: Record<string, FooterSubagentDetail>
@@ -335,6 +369,7 @@ export type FooterSubagentState = {
 // Typed messages sent to RunFooter.event(). The prompt queue and stream
 // transport both emit these to update footer state without reaching into
 // internal signals directly.
+/** FooterEvent — documented for Open MAGO Kit API/type reference. */
 export type FooterEvent =
   | {
       type: "history"
@@ -391,8 +426,10 @@ export type FooterEvent =
       state: FooterSubagentState
     }
 
+/** PermissionReply — documented for Open MAGO Kit API/type reference. */
 export type PermissionReply = Parameters<OpenCodeClient["permission"]["reply"]>[0]
 
+/** FormReply — documented for Open MAGO Kit API/type reference. */
 export type FormReply = {
   sessionID: string
   formID: string
@@ -400,17 +437,20 @@ export type FormReply = {
   location?: LocationRef
 }
 
+/** FormCancel — documented for Open MAGO Kit API/type reference. */
 export type FormCancel = {
   sessionID: string
   formID: string
   location?: LocationRef
 }
 
+/** RunTuiConfig — documented for Open MAGO Kit API/type reference. */
 export type RunTuiConfig = Pick<
   Config.Resolved,
   "keybinds" | "leader" | "theme" | "mini" | "prompt" | "session" | "cursor" | "animations"
 >
 
+/** MiniSettings — documented for Open MAGO Kit API/type reference. */
 export type MiniSettings = {
   thinking: "show" | "hide"
   tools: "show" | "hide"
@@ -422,8 +462,10 @@ export type MiniSettings = {
   mono: boolean
 }
 
+/** MiniVerbosity — documented for Open MAGO Kit API/type reference. */
 export type MiniVerbosity = "quiet" | "default" | "everything"
 
+/** MiniSettingChange — documented for Open MAGO Kit API/type reference. */
 export type MiniSettingChange =
   | {
       [Key in keyof MiniSettings]: { key: Key; value: MiniSettings[Key] }
@@ -442,6 +484,7 @@ type StreamToolState = "running" | "completed" | "error"
 // V2 events, and RunFooter.append() queues them for the next
 // microtask flush. Once flushed, they become immutable terminal scrollback
 // rows -- they cannot be rewritten.
+/** StreamCommit — documented for Open MAGO Kit API/type reference. */
 export type StreamCommit = {
   kind: EntryKind
   text: string
@@ -463,6 +506,7 @@ export type StreamCommit = {
   }
 }
 
+/** LocalReplayRow — documented for Open MAGO Kit API/type reference. */
 export type LocalReplayRow = {
   commit: StreamCommit
 }
@@ -470,6 +514,7 @@ export type LocalReplayRow = {
 // The public contract between the stream transport / prompt queue and
 // the footer. RunFooter implements this. The transport and queue never
 // touch the renderer directly -- they go through this interface.
+/** FooterApi — documented for Open MAGO Kit API/type reference. */
 export type FooterApi = {
   readonly isClosed: boolean
   onPrompt(fn: (input: RunPrompt) => void): () => void

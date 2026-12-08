@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/P.0b/title-off-exit.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // With `terminal.title` off and no plugin title, the TUI sets no title, and exiting still clears it, as TS's
 // `destroyRenderer` clears the title whatever the setting. The counterpart of a plugin title with the setting off.
 // Only the title OSC log is compared.

@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/ui/src/data-display/diff-changes/diff-changes.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-component="diff-changes"] {
   display: flex;
   direction: ltr;

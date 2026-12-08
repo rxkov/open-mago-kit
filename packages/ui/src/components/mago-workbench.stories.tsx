@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/mago-workbench.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { MagoWorkbench, type MagoFinding, type MagoRun, type MagoToolMeta } from "./mago-workbench"
 
 const tools: MagoToolMeta[] = [
@@ -188,8 +194,10 @@ export default {
   },
 }
 
+/** Default — documented for Open MAGO Kit API/type reference. */
 export const Default = {}
 
+/** Running — documented for Open MAGO Kit API/type reference. */
 export const Running = {
   args: {
     state: "running",
@@ -199,6 +207,7 @@ export const Running = {
   },
 }
 
+/** ActiveToolGated — documented for Open MAGO Kit API/type reference. */
 export const ActiveToolGated = {
   args: {
     selectedTool: "nmap_top_ports",
@@ -210,6 +219,7 @@ export const ActiveToolGated = {
   },
 }
 
+/** Denied — documented for Open MAGO Kit API/type reference. */
 export const Denied = {
   args: {
     selectedTool: "cors_audit",
@@ -221,6 +231,7 @@ export const Denied = {
   },
 }
 
+/** Failed — documented for Open MAGO Kit API/type reference. */
 export const Failed = {
   args: {
     selectedTool: "subdomain_enum",
@@ -232,6 +243,7 @@ export const Failed = {
   },
 }
 
+/** Empty — documented for Open MAGO Kit API/type reference. */
 export const Empty = {
   args: {
     tools,
@@ -244,6 +256,7 @@ export const Empty = {
   },
 }
 
+/** NoFindings — documented for Open MAGO Kit API/type reference. */
 export const NoFindings = {
   args: {
     selectedTool: "dns_records",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/filesystem/watcher.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Watcher from "./watcher.js"
 
 // @ts-ignore
@@ -28,9 +34,12 @@ function getBackend() {
   if (process.platform === "linux") return "inotify"
 }
 
+/** hasNativeBinding — documented for Open MAGO Kit API/type reference. */
 export const hasNativeBinding = () => !!watcher()
+/** Update — documented for Open MAGO Kit API/type reference. */
 export type Update = ParcelWatcher.Event
 
+/** WatchInput — documented for Open MAGO Kit API/type reference. */
 export type WatchInput =
   | { readonly path: string; readonly type: "file" }
   | { readonly path: string; readonly type: "entries"; readonly names: readonly string[] }
@@ -50,6 +59,7 @@ type Target = {
   | { readonly type: "file" | "directory"; readonly names?: readonly string[] }
 )
 
+/** NativeInterface — documented for Open MAGO Kit API/type reference. */
 export interface NativeInterface {
   readonly subscribe: (
     input: Target & { readonly publish: (update: Update) => void },
@@ -59,15 +69,18 @@ export interface NativeInterface {
 /** Uses fs.watch for immediate entries and Parcel for recursive directories. */
 export class Native extends Context.Service<Native, NativeInterface>()("@opencode/Watcher/Native") {}
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /** onReady runs after native acquisition and listener registration, when the stream is consumed. */
   readonly subscribe: (input: WatchInput, onReady?: Effect.Effect<void>) => Effect.Effect<Stream.Stream<Update>>
 }
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export interface Options {
   readonly enabled?: boolean
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Watcher") {}
 
 interface TestInterface extends Interface {
@@ -77,8 +90,10 @@ interface TestInterface extends Interface {
   readonly subscriptions: () => Effect.Effect<readonly WatchInput[]>
 }
 
+/** Test — documented for Open MAGO Kit API/type reference. */
 export class Test extends Context.Service<Test, TestInterface>()("@opencode/Watcher/Test") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = (options?: Options) =>
   Layer.effect(
     Service,
@@ -199,6 +214,7 @@ export const testLayer = Layer.effectContext(
   }),
 )
 
+/** nativeLayer — documented for Open MAGO Kit API/type reference. */
 export const nativeLayer = Layer.succeed(
   Native,
   Native.of({
@@ -237,10 +253,12 @@ export const nativeLayer = Layer.succeed(
 
 const nativeNode = makeGlobalNode({ service: Native, layer: nativeLayer, deps: [] })
 
+/** configured — documented for Open MAGO Kit API/type reference. */
 export function configured(options?: Options) {
   return makeGlobalNode({ service: Service, layer: layer(options), deps: [nativeNode] })
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = configured()
 
 function subscribeDirectory(

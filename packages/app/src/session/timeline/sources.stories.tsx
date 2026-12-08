@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/sources.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant, SessionMessageAssistantTool, SessionMessageInfo } from "@opencode/client/promise"
 import { SourcesProvider } from "@opencode/session-ui/context/sources"
 import type { SessionDocument } from "@opencode/session-ui/document"
@@ -333,20 +339,29 @@ export default {
   },
 }
 
+/** ThreeSources — documented for Open MAGO Kit API/type reference. */
 export const ThreeSources = { args: { turn: "three", panel: false } }
 
+/** LongResearch — documented for Open MAGO Kit API/type reference. */
 export const LongResearch = { args: { turn: "research", panel: false } }
 
+/** LongResearchPanel — documented for Open MAGO Kit API/type reference. */
 export const LongResearchPanel = { args: { turn: "research", panel: true, expand: true } }
 
+/** FetchOnly — documented for Open MAGO Kit API/type reference. */
 export const FetchOnly = { args: { turn: "fetch", panel: true } }
 
+/** NoResults — documented for Open MAGO Kit API/type reference. */
 export const NoResults = { args: { turn: "empty", panel: true } }
 
+/** FailedSearch — documented for Open MAGO Kit API/type reference. */
 export const FailedSearch = { args: { turn: "failed", panel: true } }
 
+/** Streaming — documented for Open MAGO Kit API/type reference. */
 export const Streaming = { args: { turn: "streaming", panel: false } }
 
+/** LetterIcons — documented for Open MAGO Kit API/type reference. */
 export const LetterIcons = { args: { turn: "research", panel: true, icons: "letters" } }
 
+/** SiteIcons — documented for Open MAGO Kit API/type reference. */
 export const SiteIcons = { args: { turn: "research", panel: true, icons: "site" } }

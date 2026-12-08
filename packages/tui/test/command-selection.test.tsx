@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/command-selection.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { InputRenderable, TextareaRenderable } from "@opentui/core"
 import { directory, json } from "./fixture/tui-client"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/util/presentation.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { epilogue } from "../../src/util/presentation"
 

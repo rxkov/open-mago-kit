@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_dnssec_check.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from types import SimpleNamespace
 
 from recon.dnssec_check import check_dnssec

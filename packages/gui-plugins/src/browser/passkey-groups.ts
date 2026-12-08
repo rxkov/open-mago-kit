@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/passkey-groups.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Browser } from "@opencode/plugin-browser/rpc"
 
 /**

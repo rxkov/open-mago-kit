@@ -1,9 +1,16 @@
 #!/usr/bin/env bun
+/**
+ * @file packages/http-recorder/script/pack.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { $ } from "bun"
 import { fileURLToPath } from "node:url"
 
 const dir = fileURLToPath(new URL("..", import.meta.url))
 
+/** pack — documented for Open MAGO Kit API/type reference. */
 export const pack = async () => {
   process.chdir(dir)
   await $`bun run build`
@@ -28,6 +35,7 @@ export const pack = async () => {
   }
 }
 
+/** withPackedArchive — documented for Open MAGO Kit API/type reference. */
 export const withPackedArchive = async <A>(use: (archive: string) => Promise<A>) => {
   const archive = await pack()
   try {

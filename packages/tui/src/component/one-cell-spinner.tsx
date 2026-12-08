@@ -1,9 +1,16 @@
+/**
+ * @file packages/tui/src/component/one-cell-spinner.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { parseColor, RGBA, type ColorInput } from "@opentui/core"
 import { onAnimationTick, useRenderer } from "@opentui/solid"
 import { createEffect, createMemo, createSignal, onCleanup, Show } from "solid-js"
 import { oneCellFrame, type OneCellMotion } from "../ui/one-cell-motion"
 import "./spinner-renderable"
 
+/** OneCellSpinner — documented for Open MAGO Kit API/type reference. */
 export function OneCellSpinner(props: {
   animation: OneCellMotion
   color: ColorInput

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/oracle/F.7-folds.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-ORACLE for the event fold of crates/store: runs every V2Event variant
 // through TypeScript's createData, once on an empty store and once on a loaded one, and records what the store holds
 // afterwards and which reads the event started. Writes parity/fixtures/F.7/folds.json; crates/store/tests/

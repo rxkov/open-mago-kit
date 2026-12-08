@@ -1,3 +1,9 @@
+/**
+ * @file packages/simulation/src/backend/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { LayerNode } from "@opencode/util/effect/layer-node"
 import { makeGlobalNode } from "@opencode/util/effect/app-node"
 import { httpClient } from "@opencode/util/effect/app-node-platform"

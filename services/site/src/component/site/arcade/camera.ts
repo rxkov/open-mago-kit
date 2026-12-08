@@ -1,7 +1,14 @@
+/**
+ * @file services/site/src/component/site/arcade/camera.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Point, Rect } from "./geometry"
 
 /** A camera over world space: the world point at the viewport's centre, and screen px per world unit. */
 export type View = { x: number; y: number; scale: number }
+/** Viewport — documented for Open MAGO Kit API/type reference. */
 export type Viewport = { width: number; height: number }
 
 /** Fit a world rectangle into the viewport (or a part of it: `area` is in viewport px). */
@@ -16,11 +23,13 @@ export function fit(rect: Rect, viewport: Viewport, mode: "contain" | "cover" = 
   return { x: rect.x + rect.w / 2 - offsetX / scale, y: rect.y + rect.h / 2 - offsetY / scale, scale }
 }
 
+/** toScreen — documented for Open MAGO Kit API/type reference. */
 export const toScreen = (view: View, viewport: Viewport, point: Point): Point => ({
   x: (point.x - view.x) * view.scale + viewport.width / 2,
   y: (point.y - view.y) * view.scale + viewport.height / 2,
 })
 
+/** toWorld — documented for Open MAGO Kit API/type reference. */
 export const toWorld = (view: View, viewport: Viewport, point: Point): Point => ({
   x: (point.x - viewport.width / 2) / view.scale + view.x,
   y: (point.y - viewport.height / 2) / view.scale + view.y,

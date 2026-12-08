@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/vite.config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineConfig } from "vite"
 import solidPlugin from "vite-plugin-solid"
 import { iconsSpritesheet } from "vite-plugin-icons-spritesheet"

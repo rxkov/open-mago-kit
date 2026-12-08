@@ -1,8 +1,15 @@
+/**
+ * @file packages/app/src/composer/history/entry.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Prompt } from "@/composer/state"
 import type { SelectedLineRange } from "@/workspaces/files/model"
 import { clonePrompt, isAttachment } from "../prompt-parts"
 import type { PromptHistoryComment, PromptHistoryEntry } from "../schema"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { PromptHistoryComment, PromptHistoryEntry } from "../schema"
 
 // Attachments keep their bytes pinned for as long as history references them, so only the most
@@ -11,6 +18,7 @@ const MAX_RECENT_HISTORY = 100
 
 const MAX_HISTORY = 200
 
+/** PromptHistoryStoredEntry — documented for Open MAGO Kit API/type reference. */
 export type PromptHistoryStoredEntry = PromptHistoryEntry
 
 function cloneSelection(selection: SelectedLineRange): SelectedLineRange {
@@ -26,6 +34,7 @@ function cloneSelection(selection: SelectedLineRange): SelectedLineRange {
   return result
 }
 
+/** clonePromptHistoryComments — documented for Open MAGO Kit API/type reference. */
 export function clonePromptHistoryComments(comments: PromptHistoryComment[]) {
   return comments.map((comment) => ({
     ...comment,
@@ -33,6 +42,7 @@ export function clonePromptHistoryComments(comments: PromptHistoryComment[]) {
   }))
 }
 
+/** prependHistoryEntry — documented for Open MAGO Kit API/type reference. */
 export function prependHistoryEntry(
   entries: PromptHistoryStoredEntry[],
   prompt: Prompt,
@@ -64,6 +74,7 @@ export function prependHistoryEntry(
 
 // A send that failed puts its prompt back in the composer, so the entry recorded for it would
 // only duplicate the draft and keep its attachments referenced for as long as history holds it.
+/** removeHistoryEntry — documented for Open MAGO Kit API/type reference. */
 export function removeHistoryEntry(
   entries: PromptHistoryStoredEntry[],
   prompt: Prompt,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/projects/import-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 import type { ServerConnection } from "@/runtime/server/registry"
 
@@ -18,6 +24,7 @@ export type ProjectImportState =
   | { readonly status: "importing"; readonly attempt: number; readonly target: ProjectImportTarget }
   | { readonly status: "disposed" }
 
+/** ProjectImportEvent — documented for Open MAGO Kit API/type reference. */
 export type ProjectImportEvent =
   | { readonly type: "import.requested"; readonly target: ProjectImportTarget }
   /** `file`: undefined when the picker was cancelled. */
@@ -33,6 +40,7 @@ export type ProjectImportEvent =
   | { readonly type: "import.failed"; readonly attempt: number; readonly cause: unknown }
   | { readonly type: "disposed" }
 
+/** ProjectImportEffect — documented for Open MAGO Kit API/type reference. */
 export type ProjectImportEffect =
   | { readonly type: "picker.open"; readonly attempt: number }
   | {
@@ -48,6 +56,7 @@ export type ProjectImportEffect =
   /** The imported session joins the lists without switching tabs. */
   | { readonly type: "session.remember"; readonly target: ProjectImportTarget; readonly session: SessionInfo }
 
+/** ProjectImportTransition — documented for Open MAGO Kit API/type reference. */
 export type ProjectImportTransition = {
   readonly state: ProjectImportState
   readonly effects: readonly ProjectImportEffect[]
@@ -57,10 +66,12 @@ const NO_EFFECTS: readonly never[] = Object.freeze([])
 
 const PENDING_DISMISS: ProjectImportEffect = Object.freeze({ type: "toast.pending.dismiss" })
 
+/** INITIAL_PROJECT_IMPORT_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_PROJECT_IMPORT_STATE: ProjectImportState = Object.freeze({ status: "idle", attempt: 0 })
 
 const DISPOSED: ProjectImportState = Object.freeze({ status: "disposed" })
 
+/** transitionProjectImport — documented for Open MAGO Kit API/type reference. */
 export function transitionProjectImport(state: ProjectImportState, event: ProjectImportEvent): ProjectImportTransition {
   if (state.status === "disposed") {
     // Only an upload can outlive its owner, and only one runs at a time.
@@ -128,6 +139,7 @@ export function transitionProjectImport(state: ProjectImportState, event: Projec
   }
 }
 
+/** selectProjectImporting — documented for Open MAGO Kit API/type reference. */
 export function selectProjectImporting(state: ProjectImportState) {
   return state.status === "picking" || state.status === "importing"
 }

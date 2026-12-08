@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/plugin/remove.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { EOL } from "node:os"
 import { readFile, rename, writeFile } from "node:fs/promises"
 import { Effect } from "effect"
@@ -33,6 +39,7 @@ export default Runtime.handler(
   }),
 )
 
+/** removePluginConfig — documented for Open MAGO Kit API/type reference. */
 export async function removePluginConfig(configPath: string, spec: string) {
   const text = await readFile(configPath, "utf8").catch((error) => {
     if (typeof error === "object" && error !== null && "code" in error && error.code === "ENOENT") return undefined

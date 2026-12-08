@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/image/photon.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Photon from "./photon.js"
 
 import { Effect, Exit, Schema, Semaphore } from "effect"
@@ -11,6 +17,7 @@ import type { Reply, Request } from "./photon-worker.js"
 // terminating it when idle returns that memory to the OS.
 const WORKER_IDLE_MILLIS = 10_000
 
+/** WorkerUnavailableError — documented for Open MAGO Kit API/type reference. */
 export class WorkerUnavailableError extends Schema.TaggedError<WorkerUnavailableError>()(
   "Image.Photon.WorkerUnavailableError",
   { cause: Schema.Defect() },
@@ -19,6 +26,7 @@ export class WorkerUnavailableError extends Schema.TaggedError<WorkerUnavailable
 // Resolves once the worker has loaded photon. Anything else (no worker_threads,
 // a bundle without the worker entry, photon failing to load) means the worker
 // is unavailable, and a worker that never got ready is terminated.
+/** spawnWorker — documented for Open MAGO Kit API/type reference. */
 export const spawnWorker = (url?: URL) =>
   Effect.tryPromise({
     try: async (signal) => {
@@ -66,6 +74,7 @@ const request = (worker: Worker, content: PhotonNormalize.Content, limits: Reado
     return Effect.sync(cleanup)
   })
 
+/** makeWith — documented for Open MAGO Kit API/type reference. */
 export function makeWith(spawn: Effect.Effect<Worker, WorkerUnavailableError>, idleMillis = WORKER_IDLE_MILLIS) {
   // One request at a time, so a worker never holds a queue that a panic could
   // take down with it, and a stale reply can never answer the next request.
@@ -153,4 +162,5 @@ export function makeWith(spawn: Effect.Effect<Worker, WorkerUnavailableError>, i
 }
 
 // One worker per process, shared by every Location.
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = Effect.succeed(makeWith(spawnWorker()))

@@ -1,43 +1,59 @@
+/**
+ * @file packages/app/e2e/utils/app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, type Page, type Request } from "@playwright/test"
 import type { SessionMessageInfo } from "@opencode/client/promise"
 import { base64Encode, checksum } from "@opencode/util/encode"
 
 // The mocked default server. Production builds connect to their own origin, so CI points this at the app.
+/** SERVER — documented for Open MAGO Kit API/type reference. */
 export const SERVER = `http://${process.env.PLAYWRIGHT_SERVER_HOST ?? "127.0.0.1"}:${process.env.PLAYWRIGHT_SERVER_PORT ?? "4096"}`
 
+/** REMOTE_SERVER — documented for Open MAGO Kit API/type reference. */
 export const REMOTE_SERVER = "http://127.0.0.1:4097"
 
+/** T0 — documented for Open MAGO Kit API/type reference. */
 export const T0 = 1700000000000
 
+/** sessionHref — documented for Open MAGO Kit API/type reference. */
 export function sessionHref(sessionID: string, server = SERVER) {
   return `/server/${base64Encode(server)}/session/${sessionID}`
 }
 
+/** draftHref — documented for Open MAGO Kit API/type reference. */
 export function draftHref(draftID: string) {
   return `/new-session?draftId=${encodeURIComponent(draftID)}`
 }
 
 // Key of `opencode.window.browser.dat:tabs.panes` entries.
+/** tabKey — documented for Open MAGO Kit API/type reference. */
 export function tabKey(sessionID: string, server = SERVER) {
   return `${server}\n${sessionHref(sessionID, server)}`
 }
 
 // A default-server workspace storage key, as the app writes it for a forward-slash directory without a trailing slash.
+/** workspaceKey — documented for Open MAGO Kit API/type reference. */
 export function workspaceKey(directory: string, key: string) {
   const head = directory.slice(0, 12).replace(/[^a-zA-Z0-9._-]/g, "-")
 
   return `opencode.workspace.${head}.${checksum(directory) ?? "0"}.dat:workspace:${key}`
 }
 
+/** expectPath — documented for Open MAGO Kit API/type reference. */
 export async function expectPath(page: Page, href: string) {
   await expect(page).toHaveURL(new RegExp(`${href.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`))
 }
 
+/** TabSeed — documented for Open MAGO Kit API/type reference. */
 export type TabSeed =
   | string
   | { session: string; server?: string }
   | { draft: string; directory: string; server?: string }
 
+/** SeedInput — documented for Open MAGO Kit API/type reference. */
 export type SeedInput = {
   servers?: (string | { url: string; name?: string })[]
   // Project IDs this client has used, which Home lists. Key `local` is the default server; other keys are origins.
@@ -59,6 +75,7 @@ const seeds = { next: 0 }
 
 // Writes browser storage before the app boots, once per tab: reloads and later navigations keep what the app stored.
 // Object values merge one level deep into what an earlier seed wrote, so several helpers can seed one key.
+/** seed — documented for Open MAGO Kit API/type reference. */
 export async function seed(page: Page, input: SeedInput) {
   await page.addInitScript(
     ({ marker, entries }) => {
@@ -134,6 +151,7 @@ function tabEntry(tab: TabSeed) {
   return { type: "draft", draftID: tab.draft, server: tab.server ?? SERVER, directory: tab.directory }
 }
 
+/** project — documented for Open MAGO Kit API/type reference. */
 export function project(input: { id: string; directory: string; name?: string } & Record<string, unknown>) {
   const { directory, ...rest } = input
 
@@ -148,6 +166,7 @@ export function project(input: { id: string; directory: string; name?: string } 
   }
 }
 
+/** session — documented for Open MAGO Kit API/type reference. */
 export function session(
   input: { id: string; directory: string; title?: string; projectID?: string; created?: number } & Record<
     string,
@@ -165,9 +184,11 @@ export function session(
   }
 }
 
+/** ModelSeed — documented for Open MAGO Kit API/type reference. */
 export type ModelSeed = { id: string; name: string } & Record<string, unknown>
 
 // A connected `opencode` provider whose first model is the default.
+/** provider — documented for Open MAGO Kit API/type reference. */
 export function provider(...models: ModelSeed[]) {
   const all = models.length ? models : [{ id: "test", name: "Test" }]
 
@@ -184,9 +205,11 @@ export function provider(...models: ModelSeed[]) {
   }
 }
 
+/** NO_PROVIDER — documented for Open MAGO Kit API/type reference. */
 export const NO_PROVIDER = { all: [], connected: [], default: {} }
 
 // Pages oldest-first history the way the server does: newest `limit` items before the cursor.
+/** pageMessagesFrom — documented for Open MAGO Kit API/type reference. */
 export function pageMessagesFrom(messages: Record<string, SessionMessageInfo[]>) {
   return (sessionID: string, limit: number, before?: string) => {
     const items = messages[sessionID] ?? []
@@ -205,6 +228,7 @@ export function pageMessagesFrom(messages: Record<string, SessionMessageInfo[]>)
 }
 
 // Holds matching requests (never CORS preflights) until `release()`, then passes them to earlier routes such as the mock server.
+/** holdRoute — documented for Open MAGO Kit API/type reference. */
 export async function holdRoute(
   page: Page,
   url: string | RegExp | ((url: URL) => boolean),

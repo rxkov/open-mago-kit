@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/generate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Generate } from "@opencode/schema/generate"
 import { Model } from "@opencode/schema/model"
 import { Schema } from "effect"
@@ -34,6 +40,7 @@ const textContract = {
   error: errors,
 }
 
+/** GenerateGroup — documented for Open MAGO Kit API/type reference. */
 export const GenerateGroup = HttpApiGroup.make("server.generate")
   .add(
     HttpApiEndpoint.post("generate.text", "/api/experimental/generate/text", textContract).annotateMerge(

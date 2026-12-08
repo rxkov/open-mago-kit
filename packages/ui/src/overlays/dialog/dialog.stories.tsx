@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/overlays/dialog/dialog.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Overlay, Portal, Root, Trigger } from "@kobalte/core/dialog"
 import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle, DialogTitleGroup } from "./dialog"
 import { Button } from "@opencode/ui/button"
@@ -69,6 +75,7 @@ function OpenStoryDialog(props: { render: () => JSX.Element }) {
   )
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {
   render: () => (
     <OpenStoryDialog
@@ -82,6 +89,7 @@ export const Basic = {
   ),
 }
 
+/** Sizes — documented for Open MAGO Kit API/type reference. */
 export const Sizes = {
   render: () => (
     <div style={{ display: "flex", gap: "12px" }}>
@@ -127,6 +135,7 @@ export const Sizes = {
   ),
 }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export const Settings = {
   render: () => (
     <OpenStoryDialog
@@ -142,6 +151,7 @@ export const Settings = {
   ),
 }
 
+/** TitleOnly — documented for Open MAGO Kit API/type reference. */
 export const TitleOnly = {
   render: () => (
     <OpenStoryDialog
@@ -157,6 +167,7 @@ export const TitleOnly = {
   ),
 }
 
+/** HeaderControls — documented for Open MAGO Kit API/type reference. */
 export const HeaderControls = {
   render: () => (
     <Root>
@@ -179,6 +190,7 @@ export const HeaderControls = {
   ),
 }
 
+/** WithFooter — documented for Open MAGO Kit API/type reference. */
 export const WithFooter = {
   render: () => (
     <OpenStoryDialog
@@ -195,6 +207,7 @@ export const WithFooter = {
   ),
 }
 
+/** WithFooterThreeButtons — documented for Open MAGO Kit API/type reference. */
 export const WithFooterThreeButtons = {
   render: () => (
     <OpenStoryDialog
@@ -214,6 +227,7 @@ export const WithFooterThreeButtons = {
   ),
 }
 
+/** Fit — documented for Open MAGO Kit API/type reference. */
 export const Fit = {
   render: () => (
     <Root>
@@ -251,6 +265,7 @@ function OpenFromButton() {
   )
 }
 
+/** OpenedFromButton — documented for Open MAGO Kit API/type reference. */
 export const OpenedFromButton = {
   render: () => <OpenFromButton />,
 }
@@ -305,6 +320,7 @@ function StackedDialogs() {
   )
 }
 
+/** Stacked — documented for Open MAGO Kit API/type reference. */
 export const Stacked = {
   render: () => <StackedDialogs />,
 }
@@ -355,6 +371,7 @@ function PopupsDialog() {
   )
 }
 
+/** WithPopups — documented for Open MAGO Kit API/type reference. */
 export const WithPopups = {
   render: () => (
     <>

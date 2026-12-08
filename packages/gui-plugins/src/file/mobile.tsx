@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/mobile.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, For } from "solid-js"
 import { Button } from "@opencode/ui/button"
 import { Tabs } from "@opencode/ui/tabs"
@@ -10,6 +16,7 @@ import { fileTabPath, isFileTab } from "./path"
 
 const OPEN_FILE_TAB = "open-file"
 
+/** SessionMobileFiles — documented for Open MAGO Kit API/type reference. */
 export default function SessionMobileFiles(props: { session: MountedSession; screen: SessionScreen }) {
   const ctx = usePlugin()
   const layout = ctx.layout

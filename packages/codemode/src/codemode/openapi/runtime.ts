@@ -1,3 +1,9 @@
+/**
+ * @file packages/codemode/src/codemode/openapi/runtime.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Option, Schema, Stream } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse, type HttpMethod } from "effect/http"
 import { ToolError, toolError } from "../tool-error.js"
@@ -8,6 +14,7 @@ const decodeJson = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Unkno
 const maxErrorBodyChars = 1_024
 const maxResponseBodyBytes = 50 * 1024 * 1024
 
+/** invoke — documented for Open MAGO Kit API/type reference. */
 export const invoke = (plan: Plan, input: unknown): Effect.Effect<unknown, unknown, HttpClient.HttpClient> =>
   Effect.gen(function* () {
     const value = isRecord(input) ? input : {}

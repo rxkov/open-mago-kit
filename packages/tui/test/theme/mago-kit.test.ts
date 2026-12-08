@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/theme/mago-kit.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA } from "@opentui/core"
 import { expect, test } from "bun:test"
 import { resolveThemeDocument } from "@opencode/theme/tui"

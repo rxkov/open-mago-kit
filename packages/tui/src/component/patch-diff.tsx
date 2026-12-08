@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/patch-diff.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import {
   BoxRenderable,
@@ -16,6 +22,7 @@ import { useRenderer } from "@opentui/solid"
 import { batch, createMemo, createSignal, For, onCleanup, Show, splitProps } from "solid-js"
 import { splitAddedPatch, splitPatchHunks, type AddedPatchChunk } from "../util/diff"
 
+/** PatchDiffRef — documented for Open MAGO Kit API/type reference. */
 export interface PatchDiffRef {
   readonly hunks: () => readonly (DiffRenderable | BoxRenderable)[]
 }
@@ -34,6 +41,7 @@ type Props = Omit<JSX.IntrinsicElements["diff"], "diff" | "lineNumberBg" | "ref"
   gutterPadding?: number
 }
 
+/** PatchDiff — documented for Open MAGO Kit API/type reference. */
 export function PatchDiff(props: Props) {
   const [local, diffProps] = splitProps(props, ["diff", "hunkFg", "lineNumberBg", "ref", "scroll", "gutterPadding"])
   const hunks = createMemo(() => splitPatchHunks(local.diff))

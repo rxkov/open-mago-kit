@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/storage/legacy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, FileSystem, Option, Path, Schema } from "effect"
 import type { Database } from "./database"
 import { state } from "./schema"
@@ -15,6 +21,7 @@ type Candidate = { name: string; path: string; modified: number; entries: Record
 // Before the state table existed, every namespace the renderer persisted was an electron-store
 // JSON file in userData. Copy them into SQLite once and remove them; this is the only place the
 // storage layer touches the filesystem, and it runs before the first renderer request.
+/** importLegacyStores — documented for Open MAGO Kit API/type reference. */
 export const importLegacyStores = Effect.fn("DesktopStorage.importLegacyStores")(function* (
   db: Database,
   userData: string,

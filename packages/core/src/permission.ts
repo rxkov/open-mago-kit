@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/permission.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Permission from "./permission.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -17,22 +23,33 @@ import { PluginHooks } from "./plugin/hooks.js"
 
 export * as Policy from "./permission/policy.js"
 const PermissionEffect = Permission.Effect
+/** export — documented for Open MAGO Kit API/type reference. */
 export { PermissionEffect as Effect }
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Rule, Ruleset } from "@opencode/schema/permission"
 const missingAgentPermissions: Permission.Ruleset = [{ action: "*", resource: "*", effect: "deny" }]
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Permission.ID
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = typeof ID.Type
 
+/** Source — documented for Open MAGO Kit API/type reference. */
 export const Source = Permission.Source
+/** Source — documented for Open MAGO Kit API/type reference. */
 export type Source = typeof Source.Type
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export const Request = Permission.Request
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = typeof Request.Type
 
+/** Reply — documented for Open MAGO Kit API/type reference. */
 export const Reply = Permission.Reply
+/** Reply — documented for Open MAGO Kit API/type reference. */
 export type Reply = typeof Reply.Type
 
+/** AssertInput — documented for Open MAGO Kit API/type reference. */
 export interface AssertInput extends Omit<Request, "id" | "message"> {
   readonly id?: ID
   readonly agent?: Agent.ID
@@ -45,17 +62,20 @@ export const invocation = (context: Pick<Tool.Context, "sessionID" | "agent" | "
   source: { type: "tool" as const, messageID: context.messageID, id: context.id },
 })
 
+/** ReplyInput — documented for Open MAGO Kit API/type reference. */
 export interface ReplyInput {
   readonly requestID: ID
   readonly reply: Reply
   readonly message?: string
 }
 
+/** AskResult — documented for Open MAGO Kit API/type reference. */
 export interface AskResult {
   readonly id: ID
   readonly effect: Permission.Effect
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Event } from "@opencode/schema/permission"
 
 /**
@@ -66,8 +86,10 @@ export const Unattended = Context.Reference<Permission.Ruleset | undefined>("@op
   defaultValue: () => undefined,
 })
 
+/** DeclinedError — documented for Open MAGO Kit API/type reference. */
 export class DeclinedError extends Schema.TaggedError<DeclinedError>()("Permission.DeclinedError", {}) {}
 
+/** CorrectedError — documented for Open MAGO Kit API/type reference. */
 export class CorrectedError extends Schema.TaggedError<CorrectedError>()("Permission.CorrectedError", {
   feedback: Schema.String,
 }) {
@@ -76,6 +98,7 @@ export class CorrectedError extends Schema.TaggedError<CorrectedError>()("Permis
   }
 }
 
+/** BlockedError — documented for Open MAGO Kit API/type reference. */
 export class BlockedError extends Schema.TaggedError<BlockedError>()("Permission.BlockedError", {
   rules: Permission.Ruleset,
   permission: Schema.String,
@@ -87,12 +110,15 @@ export class BlockedError extends Schema.TaggedError<BlockedError>()("Permission
   }
 }
 
+/** NotFoundError — documented for Open MAGO Kit API/type reference. */
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()("Permission.NotFoundError", {
   requestID: ID,
 }) {}
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export type Error = BlockedError | CorrectedError
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { ignoresCase, pathActions } from "./permission/policy.js"
 
 /**
@@ -108,6 +134,7 @@ export function site(url: string) {
   return /[*?]/.test(url) ? [] : [url]
 }
 
+/** evaluate — documented for Open MAGO Kit API/type reference. */
 export function evaluate(action: string, resource: string, ...rulesets: Permission.Ruleset[]): Permission.Rule {
   return PermissionPolicy.evaluate(PermissionPolicy.fromRules(...rulesets), action, resource)
 }
@@ -117,10 +144,12 @@ export function isActionDenied(action: string, ...rulesets: Permission.Ruleset[]
   return PermissionPolicy.isActionDenied(PermissionPolicy.fromRules(...rulesets), action)
 }
 
+/** merge — documented for Open MAGO Kit API/type reference. */
 export function merge(...rulesets: Permission.Ruleset[]): Permission.Ruleset {
   return rulesets.flat()
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly close: Effect.Effect<void>
   readonly ask: (input: AssertInput) => Effect.Effect<AskResult, SessionErrors.NotFoundError>
@@ -140,6 +169,7 @@ export interface Interface {
   readonly nested: (call: Tool.CallID, parent: Tool.CallID) => Effect.Effect<void, never, Scope.Scope>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Permission") {}
 
 interface Pending {
@@ -419,6 +449,7 @@ function withoutUndefined(record: Record<string, unknown>): Record<string, unkno
   )
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

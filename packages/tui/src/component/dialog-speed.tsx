@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-speed.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo } from "solid-js"
 import { useNewDesigns } from "../config"
 import { useLocal } from "../context/local"
@@ -5,6 +11,7 @@ import { useDialog } from "../ui/dialog"
 import { DialogSelect } from "../ui/dialog-select"
 import { Locale } from "../util/locale"
 
+/** DialogSpeed — documented for Open MAGO Kit API/type reference. */
 export function DialogSpeed() {
   const local = useLocal()
   const dialog = useDialog()

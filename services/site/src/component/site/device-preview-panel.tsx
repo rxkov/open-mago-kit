@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/device-preview-panel.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./device-preview.css"
 import {
   createEffect,
@@ -75,6 +81,7 @@ const labelHeight = 22
 const snapDistance = 8
 const snapWidths = [...new Set(presets.flatMap((preset) => [preset.w, preset.h]))]
 
+/** DevicePreviewPanel — documented for Open MAGO Kit API/type reference. */
 export default function DevicePreviewPanel(props: { onClose: () => void }) {
   const saved = { ...defaults, ...readSaved() }
   const [width, setWidth] = createSignal(saved.w)

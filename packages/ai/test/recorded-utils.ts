@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/recorded-utils.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const kebab = (value: string) =>
   value
     .trim()
@@ -6,16 +12,20 @@ export const kebab = (value: string) =>
     .replace(/^-|-$/g, "")
     .toLowerCase()
 
+/** missingEnv — documented for Open MAGO Kit API/type reference. */
 export const missingEnv = (names: ReadonlyArray<string>) => names.filter((name) => !process.env[name])
 
+/** envList — documented for Open MAGO Kit API/type reference. */
 export const envList = (name: string) =>
   (process.env[name] ?? "")
     .split(",")
     .map((item) => item.trim().toLowerCase())
     .filter((item) => item !== "")
 
+/** unique — documented for Open MAGO Kit API/type reference. */
 export const unique = (items: ReadonlyArray<string>) => Array.from(new Set(items))
 
+/** classifiedTags — documented for Open MAGO Kit API/type reference. */
 export const classifiedTags = (input: {
   readonly prefix?: string
   readonly provider?: string
@@ -29,6 +39,7 @@ export const classifiedTags = (input: {
     ...(input.tags ?? []),
   ])
 
+/** matchesSelected — documented for Open MAGO Kit API/type reference. */
 export const matchesSelected = (input: {
   readonly prefix: string
   readonly name: string
@@ -49,6 +60,7 @@ export const matchesSelected = (input: {
   return true
 }
 
+/** cassetteName — documented for Open MAGO Kit API/type reference. */
 export const cassetteName = (
   prefix: string,
   name: string,

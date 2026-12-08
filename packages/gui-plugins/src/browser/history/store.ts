@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/history/store.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { mkdirSync } from "node:fs"
 import { rm } from "node:fs/promises"
 import path from "node:path"
@@ -5,6 +11,7 @@ import { DatabaseSync } from "node:sqlite"
 import { MAX_PAGES, pageKey, pageTitle, type PageVisit } from "./page"
 import { createPageIndex, findPages, type PageIndex } from "./search"
 
+/** HistoryStore — documented for Open MAGO Kit API/type reference. */
 export type HistoryStore = ReturnType<typeof createHistoryStore>
 
 type Row = { id: number; url: string; title: string; visits: number; typed: number; visited: number }

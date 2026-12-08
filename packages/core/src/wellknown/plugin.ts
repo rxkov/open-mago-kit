@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/wellknown/plugin.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as WellKnownPlugin from "./plugin.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -5,6 +11,7 @@ import { Effect, Stream } from "effect"
 import { Bus } from "../bus.js"
 import { WellKnown } from "../wellknown.js"
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.wellknown",
   effect: Effect.fn(function* (ctx) {

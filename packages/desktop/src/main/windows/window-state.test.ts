@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/windows/window-state.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, test } from "bun:test"
 import { EventEmitter } from "node:events"
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/route/executor-service.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Cause, Context, Effect, Option, Schema, Stream } from "effect"
 import { HttpClientError, type Headers, type HttpClientRequest, type HttpClientResponse } from "effect/http"
 import { AIError, HttpContext, TransportError } from "../schema/errors.js"
@@ -5,6 +11,7 @@ import type { ClientTls, RequestTimeout } from "../schema/options.js"
 
 // The service tag lives in its own leaf module so `Media.Asset` (imported by the schema layer) can require the
 // executor without pulling the full executor implementation, and therefore the schema barrel, into a cycle.
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly execute: (
     request: HttpClientRequest.HttpClientRequest,
@@ -12,17 +19,21 @@ export interface Interface {
   ) => Effect.Effect<HttpClientResponse.HttpClientResponse, AIError>
 }
 
+/** HttpHandler — documented for Open MAGO Kit API/type reference. */
 export type HttpHandler = (
   request: HttpClientRequest.HttpClientRequest,
 ) => Effect.Effect<HttpClientResponse.HttpClientResponse, Error>
+/** HttpMiddleware — documented for Open MAGO Kit API/type reference. */
 export type HttpMiddleware = (
   request: HttpClientRequest.HttpClientRequest,
   handler: HttpHandler,
 ) => Effect.Effect<HttpClientResponse.HttpClientResponse, Error>
 
+/** RequestExecutorService — documented for Open MAGO Kit API/type reference. */
 export class RequestExecutorService extends Context.Service<RequestExecutorService, Interface>()(
   "@opencode/AI/RequestExecutor",
 ) {}
+/** Service — documented for Open MAGO Kit API/type reference. */
 export const Service = RequestExecutorService
 
 /**
@@ -42,6 +53,7 @@ export const CurrentTimeout = Context.Reference<RequestTimeout | undefined>(
   "@opencode/AI/RequestExecutor/CurrentTimeout",
   { defaultValue: () => undefined },
 )
+/** Service — documented for Open MAGO Kit API/type reference. */
 export type Service = RequestExecutorService
 
 /**
@@ -84,9 +96,11 @@ export const withMiddleware =
     ) as Self
   }
 
+/** headerDetails — documented for Open MAGO Kit API/type reference. */
 export const headerDetails = (headers: Headers.Headers) =>
   Object.fromEntries(Object.entries(headers).map(([name, value]) => [name, value]))
 
+/** responseHttp — documented for Open MAGO Kit API/type reference. */
 export const responseHttp = (response: HttpClientResponse.HttpClientResponse) =>
   new HttpContext({
     url: response.request.url,
@@ -94,6 +108,7 @@ export const responseHttp = (response: HttpClientResponse.HttpClientResponse) =>
     headers: headerDetails(response.headers),
   })
 
+/** HttpOperation — documented for Open MAGO Kit API/type reference. */
 export type HttpOperation = "request" | "read"
 
 const NativeTransportFailure = Schema.Struct({
@@ -114,6 +129,7 @@ const nativeTransportFailure = (error: unknown) => {
 
 // HTTP hooks re-wrap response bodies, so a read failure can arrive as an HttpClientError caused by
 // another HttpClientError. The innermost cause carries the native failure.
+/** rootCause — documented for Open MAGO Kit API/type reference. */
 export const rootCause = (error: unknown): unknown =>
   HttpClientError.isHttpClientError(error) && "cause" in error.reason && error.reason.cause !== undefined
     ? rootCause(error.reason.cause)
@@ -121,6 +137,7 @@ export const rootCause = (error: unknown): unknown =>
 
 const CONNECTION_LOST = "Connection lost while reading the response"
 
+/** httpError — documented for Open MAGO Kit API/type reference. */
 export const httpError = (input: {
   readonly error: unknown
   readonly request: HttpClientRequest.HttpClientRequest
@@ -168,6 +185,7 @@ export const httpError = (input: {
   })
 }
 
+/** responseStream — documented for Open MAGO Kit API/type reference. */
 export const responseStream = (response: HttpClientResponse.HttpClientResponse): Stream.Stream<Uint8Array, AIError> =>
   response.stream.pipe(
     Stream.mapError((error) =>
@@ -175,6 +193,7 @@ export const responseStream = (response: HttpClientResponse.HttpClientResponse):
     ),
   )
 
+/** responseBytes — documented for Open MAGO Kit API/type reference. */
 export const responseBytes = (response: HttpClientResponse.HttpClientResponse): Effect.Effect<Uint8Array, AIError> =>
   response.arrayBuffer.pipe(
     Effect.map((buffer) => new Uint8Array(buffer)),
@@ -183,6 +202,7 @@ export const responseBytes = (response: HttpClientResponse.HttpClientResponse): 
     ),
   )
 
+/** responseText — documented for Open MAGO Kit API/type reference. */
 export const responseText = (response: HttpClientResponse.HttpClientResponse): Effect.Effect<string, AIError> =>
   response.text.pipe(
     Effect.mapError((error) =>

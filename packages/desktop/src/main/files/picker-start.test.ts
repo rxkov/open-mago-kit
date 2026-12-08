@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/files/picker-start.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import path from "node:path"
 import { pickerStarts } from "./picker-start"

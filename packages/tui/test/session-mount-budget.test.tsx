@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/session-mount-budget.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { createTestRenderer } from "@opentui/core/testing"
 import { ScrollBoxRenderable, type Renderable } from "@opentui/core"

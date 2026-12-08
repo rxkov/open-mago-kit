@@ -1,17 +1,27 @@
+/**
+ * @file packages/app/src/new-session/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Session } from "@opencode/schema/session"
 
 type McpStates = Readonly<Record<string, boolean>>
 
 // Outlasts the request queue's 10 minute budget for `POST /api/worktree`, which runs the project's setup script, so the
 // phase only ends a create whose response stalled after that budget, never a slow setup script.
+/** NEW_SESSION_WORKTREE_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const NEW_SESSION_WORKTREE_TIMEOUT_MS = 11 * 60_000
 
 // Preparing waits for running MCP toggles (60 s each), then lists the servers, toggles them and lists them again.
+/** NEW_SESSION_MCP_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const NEW_SESSION_MCP_TIMEOUT_MS = 2 * 60_000
 
 // Creating a Session is one small request. The prompt is sent only after it, so a create that lands later is empty.
+/** NEW_SESSION_CREATE_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const NEW_SESSION_CREATE_TIMEOUT_MS = 30_000
 
+/** NewSessionWorkspace — documented for Open MAGO Kit API/type reference. */
 export type NewSessionWorkspace =
   // The main checkout or a worktree that already exists.
   | { readonly type: "existing"; readonly directory: string }
@@ -19,6 +29,7 @@ export type NewSessionWorkspace =
 
 // While an attempt is active its draft is shown as a pending session tab. `created` marks a directory that is a
 // worktree this attempt created, which a rollback keeps as the draft's workspace.
+/** NewSessionStartState — documented for Open MAGO Kit API/type reference. */
 export type NewSessionStartState =
   | { readonly type: "idle"; readonly attempt: number }
   | {
@@ -50,6 +61,7 @@ export type NewSessionStartState =
 
 type ActiveState = Extract<NewSessionStartState, { type: "worktree" | "mcp" | "session" }>
 
+/** NewSessionStartEvent — documented for Open MAGO Kit API/type reference. */
 export type NewSessionStartEvent =
   | {
       readonly type: "start"
@@ -74,6 +86,7 @@ type ToastTitle =
   | "session.summary.mcp.prepareFailed"
   | "prompt.toast.sessionCreateFailed.title"
 
+/** NewSessionStartEffect — documented for Open MAGO Kit API/type reference. */
 export type NewSessionStartEffect =
   // Each phase's request carries the phase's time limit.
   | {
@@ -115,6 +128,7 @@ export type NewSessionStartEffect =
   // Ends the attempt without touching the tabs, which are being removed.
   | { readonly type: "attempt.abort"; readonly attempt: number }
 
+/** NewSessionStartTransition — documented for Open MAGO Kit API/type reference. */
 export type NewSessionStartTransition = {
   readonly state: NewSessionStartState
   readonly effects: readonly NewSessionStartEffect[]
@@ -126,10 +140,12 @@ const TITLES = {
   session: "prompt.toast.sessionCreateFailed.title",
 } satisfies Record<ActiveState["type"], ToastTitle>
 
+/** createNewSessionStartState — documented for Open MAGO Kit API/type reference. */
 export function createNewSessionStartState(): NewSessionStartState {
   return { type: "idle", attempt: 0 }
 }
 
+/** transitionNewSessionStart — documented for Open MAGO Kit API/type reference. */
 export function transitionNewSessionStart(
   state: NewSessionStartState,
   event: NewSessionStartEvent,
@@ -178,6 +194,7 @@ export function transitionNewSessionStart(
   return unchanged(state)
 }
 
+/** NewSessionStartView — documented for Open MAGO Kit API/type reference. */
 export type NewSessionStartView = {
   // The pending session screen's status line.
   readonly status: "session.new.worktree.creating" | "session.new.starting"
@@ -186,6 +203,7 @@ export type NewSessionStartView = {
   readonly directory: string | undefined
 }
 
+/** viewNewSessionStart — documented for Open MAGO Kit API/type reference. */
 export function viewNewSessionStart(state: NewSessionStartState): NewSessionStartView {
   return {
     status: state.type === "worktree" ? "session.new.worktree.creating" : "session.new.starting",

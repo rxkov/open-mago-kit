@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/web-navigation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import electron, { type WebFrameMain } from "electron"
 import { method, type ApiModule, type Emit } from "./api"

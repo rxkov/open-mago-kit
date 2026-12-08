@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/service/desktop-cli-state.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Deferred, Effect, Exit, Fiber, Scope } from "effect"
 import { DesktopCliState } from "./desktop-cli-state"

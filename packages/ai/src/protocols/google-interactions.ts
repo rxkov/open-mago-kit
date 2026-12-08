@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/google-interactions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Option, Schema, SchemaGetter, Stream } from "effect"
 import { Route } from "../route/client.js"
 import { Auth } from "../route/auth.js"
@@ -34,6 +40,7 @@ const CONTINUATION = "requires_continuation"
 // Matches Google's GenAI SDKs (Python, JS, and Go).
 const MAX_STREAM_RECONNECTS_WITHOUT_PROGRESS = 3
 const SKIP_THOUGHT_SIGNATURE_VALIDATOR = "skip_thought_signature_validator"
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 
 // =============================================================================
@@ -48,7 +55,9 @@ const Options = Schema.Struct({
   serviceTier: lenient(knownString<"standard" | "flex" | "priority" | "deferred">()),
   safetySettings: lenient(Schema.Array(GeminiGenerateContent.SafetySetting)),
 })
+/** OptionsInput — documented for Open MAGO Kit API/type reference. */
 export type OptionsInput = typeof Options.Encoded
+/** ProviderOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type ProviderOptionsInput = OptionsInput
 const decodeOptions = ProviderShared.validateWith(Schema.decodeUnknownEffect(Options))
 
@@ -256,6 +265,7 @@ const OFFICE_DOCUMENT_MIME_TYPES = new Set([
   "application/vnd.oasis.opendocument.spreadsheet",
 ])
 
+/** mediaContent — documented for Open MAGO Kit API/type reference. */
 export const mediaContent = Effect.fnUntraced(function* (asset: Media.Asset) {
   if (
     asset.kind !== "image" &&
@@ -697,6 +707,7 @@ const step = Effect.fnUntraced(function* (state: ParserState, event: Event | Nex
 // Transport
 // =============================================================================
 type Body = typeof Body.Type
+/** Prepared — documented for Open MAGO Kit API/type reference. */
 export interface Prepared {
   readonly http: HttpTransport.HttpPrepared<string>
   readonly input: TransportPrepareInput<Body>
@@ -713,6 +724,7 @@ const sse = HttpTransport.sseJson.with<Body>()
 const WireEvent = Protocol.jsonEvent(Event)
 const decodeEvent = Schema.decodeUnknownEffect(WireEvent)
 
+/** transport — documented for Open MAGO Kit API/type reference. */
 export const transport: Transport<Body, Prepared, Event | NextRequest> = {
   id: sse.id,
   prepare: (input) => sse.prepare(input).pipe(Effect.map((http) => ({ http, input }))),
@@ -867,6 +879,7 @@ export const transport: Transport<Body, Prepared, Event | NextRequest> = {
 // =============================================================================
 // Protocol And Route
 // =============================================================================
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = Protocol.make({
   id: ADAPTER,
   sanitizer: "gemini",
@@ -891,6 +904,7 @@ export const protocol = Protocol.make({
   },
 })
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export const route = Route.make({
   id: ADAPTER,
   provider: "google",

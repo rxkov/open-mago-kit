@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/integration.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ClaudeIntegration from "./integration.js"
 
 import type { Context } from "@opencode/plugin/effect/plugin"
@@ -8,10 +14,12 @@ import { ClaudeProbe } from "./claude/probe.js"
 import type { ClaudeStatus } from "./claude/status.js"
 import { ClaudeProvider } from "./provider.js"
 
+/** METHOD_ID — documented for Open MAGO Kit API/type reference. */
 export const METHOD_ID = "claude-login"
 
 // The login method only records that the user chose Claude Code. The login itself belongs to `claude`, and the plugin
 // never sees a token (specs/v2/claude-agent-provider.md, "Login").
+/** register — documented for Open MAGO Kit API/type reference. */
 export const register = Effect.fn("ClaudeIntegration.register")(function* (
   ctx: Context,
   status: ClaudeStatus.Interface,

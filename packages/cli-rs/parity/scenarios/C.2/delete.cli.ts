@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.2/delete.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `session delete <id>`: one DELETE, then the confirmation.
 import { defineCli } from "../../cli/run"
 

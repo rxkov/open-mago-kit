@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/resolution-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { isFallbackTitle } from "@opencode/util/session-title-fallback"
 import { isSessionNotFoundError } from "@/runtime/server/errors"
 import type { ServerHealth } from "@/runtime/server/health-machine"
@@ -6,6 +12,7 @@ import type { ServerHealth } from "@/runtime/server/health-machine"
 export const SESSION_RESOLUTION_TIMEOUT_MS = 30_000
 
 // One routed session: its ID within the session store that resolves it. A replaced store is a new target.
+/** SessionTarget — documented for Open MAGO Kit API/type reference. */
 export type SessionTarget<Scope> = {
   readonly scope: Scope
   readonly sessionID: string
@@ -15,6 +22,7 @@ export type SessionTarget<Scope> = {
 // whenever the target changes, a pending session starts or settles, a reconnect retries an unresolved target, or the
 // route unmounts, so a late result is ignored. A timeout keeps the attempt: the request it gave up on may still answer.
 // `preparing` is a new session whose tab promotion still owns its creation (`pending`); nothing loads until it settles.
+/** SessionResolutionState — documented for Open MAGO Kit API/type reference. */
 export type SessionResolutionState<T, Scope, P = never> =
   | { readonly status: "idle"; readonly attempt: number }
   | {
@@ -34,6 +42,7 @@ export type SessionResolutionState<T, Scope, P = never> =
       readonly attempt: number
     }
 
+/** SessionResolutionEvent — documented for Open MAGO Kit API/type reference. */
 export type SessionResolutionEvent<T, Scope, P = never> =
   | {
       readonly type: "target.changed"
@@ -68,17 +77,20 @@ export type SessionResolutionEvent<T, Scope, P = never> =
   | { readonly type: "resolve.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** SessionResolutionEffect — documented for Open MAGO Kit API/type reference. */
 export type SessionResolutionEffect<Scope> =
   | { readonly type: "sync.transcript"; readonly target: SessionTarget<Scope> }
   | { readonly type: "sync.metadata"; readonly target: SessionTarget<Scope>; readonly attempt: number }
   | { readonly type: "timer.start"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "timer.clear" }
 
+/** SessionResolutionTransition — documented for Open MAGO Kit API/type reference. */
 export type SessionResolutionTransition<T, Scope, P = never> = {
   readonly state: SessionResolutionState<T, Scope, P>
   readonly effects: readonly SessionResolutionEffect<Scope>[]
 }
 
+/** SessionRouteView — documented for Open MAGO Kit API/type reference. */
 export type SessionRouteView<T, P = never> =
   | { readonly type: "idle" }
   | { readonly type: "incompatible"; readonly sessionID: string }
@@ -96,10 +108,12 @@ const NO_EFFECTS: readonly SessionResolutionEffect<never>[] = []
 
 const IDLE_VIEW: SessionRouteView<never, never> = { type: "idle" }
 
+/** createSessionResolutionState — documented for Open MAGO Kit API/type reference. */
 export function createSessionResolutionState<T, Scope, P = never>(): SessionResolutionState<T, Scope, P> {
   return { status: "idle", attempt: 0 }
 }
 
+/** transitionSessionResolution — documented for Open MAGO Kit API/type reference. */
 export function transitionSessionResolution<T, Scope, P = never>(
   state: SessionResolutionState<T, Scope, P>,
   event: SessionResolutionEvent<T, Scope, P>,
@@ -148,6 +162,7 @@ export function transitionSessionResolution<T, Scope, P = never>(
   return changed(state, { status: "error", target: state.target, error: event.error, attempt: state.attempt })
 }
 
+/** sessionRouteView — documented for Open MAGO Kit API/type reference. */
 export function sessionRouteView<T, Scope, P = never>(
   state: SessionResolutionState<T, Scope, P>,
   health: ServerHealth | undefined,
@@ -196,6 +211,7 @@ export function viewedSessionID<T, P>(view: SessionRouteView<T, P>) {
   return view.type === "ready" ? view.sessionID : undefined
 }
 
+/** sessionDocumentTitle — documented for Open MAGO Kit API/type reference. */
 export function sessionDocumentTitle<T extends { readonly title?: string }, P>(view: SessionRouteView<T, P>) {
   if (view.type !== "ready") return undefined
 

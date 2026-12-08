@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/i18n/dz.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.category": "ཊར་མི་ནཱལ།",
   "command.toggle": "ཊར་མི་ནཱལ་སོར་བསྒྱུར་འབད།",

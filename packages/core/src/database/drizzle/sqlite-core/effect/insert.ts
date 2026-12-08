@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/drizzle/sqlite-core/effect/insert.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /* oxlint-disable */
 import type * as Effect from "effect/Effect"
 import { applyEffectWrapper, type QueryEffectHKTBase } from "drizzle-orm/effect-core/query-effect"
@@ -26,6 +32,7 @@ import type { SQLiteUpdateSetSource } from "drizzle-orm/sqlite-core/query-builde
 import { getTableColumnsRuntime, mapUpdateSet, orderSelectedFields } from "../../internal/drizzle-utils.js"
 import type { SQLiteEffectPreparedQuery, SQLiteEffectSession } from "./session.js"
 
+/** SQLiteEffectInsertWithout — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectInsertWithout<
   T extends AnySQLiteEffectInsert,
   TDynamic extends boolean,
@@ -44,6 +51,7 @@ export type SQLiteEffectInsertWithout<
       T["_"]["excludedMethods"] | K
     >
 
+/** SQLiteEffectInsertReturning — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectInsertReturning<
   T extends AnySQLiteEffectInsert,
   TDynamic extends boolean,
@@ -61,6 +69,7 @@ export type SQLiteEffectInsertReturning<
   "returning"
 >
 
+/** SQLiteEffectInsertReturningAll — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectInsertReturningAll<
   T extends AnySQLiteEffectInsert,
   TDynamic extends boolean,
@@ -77,6 +86,7 @@ export type SQLiteEffectInsertReturningAll<
   "returning"
 >
 
+/** SQLiteEffectInsertDynamic — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectInsertDynamic<T extends AnySQLiteEffectInsert> = SQLiteEffectInsert<
   T["_"]["table"],
   T["_"]["runResult"],
@@ -84,6 +94,7 @@ export type SQLiteEffectInsertDynamic<T extends AnySQLiteEffectInsert> = SQLiteE
   T["_"]["effectHKT"]
 >
 
+/** SQLiteEffectInsertOnConflictDoUpdateConfig — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectInsertOnConflictDoUpdateConfig<T extends AnySQLiteEffectInsert> = {
   target: IndexColumn | IndexColumn[]
   /** @deprecated - use either `targetWhere` or `setWhere` */
@@ -93,10 +104,12 @@ export type SQLiteEffectInsertOnConflictDoUpdateConfig<T extends AnySQLiteEffect
   set: SQLiteUpdateSetSource<T["_"]["table"]>
 }
 
+/** SQLiteEffectInsertExecute — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectInsertExecute<T extends AnySQLiteEffectInsert> = T["_"]["returning"] extends undefined
   ? T["_"]["runResult"]
   : T["_"]["returning"][]
 
+/** SQLiteEffectInsertPrepare — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectInsertPrepare<
   T extends AnySQLiteEffectInsert,
   TEffectHKT extends QueryEffectHKTBase = T["_"]["effectHKT"],
@@ -117,6 +130,7 @@ export type SQLiteEffectInsertPrepare<
   TEffectHKT
 >
 
+/** SQLiteEffectInsert — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectInsert<
   TTable extends SQLiteTable = SQLiteTable,
   TRunResult = unknown,
@@ -124,8 +138,10 @@ export type SQLiteEffectInsert<
   TEffectHKT extends QueryEffectHKTBase = QueryEffectHKTBase,
 > = SQLiteEffectInsertBase<TTable, TRunResult, TReturning, true, never, TEffectHKT>
 
+/** AnySQLiteEffectInsert — documented for Open MAGO Kit API/type reference. */
 export type AnySQLiteEffectInsert = SQLiteEffectInsertBase<any, any, any, any, any, any>
 
+/** SQLiteEffectInsertBuilder — documented for Open MAGO Kit API/type reference. */
 export class SQLiteEffectInsertBuilder<
   in out TTable extends SQLiteTable,
   out TRunResult,
@@ -184,6 +200,7 @@ export class SQLiteEffectInsertBuilder<
   }
 }
 
+/** SQLiteEffectInsertBase — documented for Open MAGO Kit API/type reference. */
 export interface SQLiteEffectInsertBase<
   in out TTable extends SQLiteTable,
   out TRunResult,
@@ -211,6 +228,7 @@ export interface SQLiteEffectInsertBase<
   }
 }
 
+/** SQLiteEffectInsertBase — documented for Open MAGO Kit API/type reference. */
 export class SQLiteEffectInsertBase<
     in out TTable extends SQLiteTable,
     out TRunResult,

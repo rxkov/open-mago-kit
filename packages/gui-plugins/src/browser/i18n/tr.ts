@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/i18n/tr.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.open": "Tarayıcıyı aç",
   "command.reload": "Tarayıcı sayfasını yeniden yükle",

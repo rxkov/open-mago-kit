@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""
+Module: packages/mago-kit-ui/src/recon/person/person_checks.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 import asyncio
 import os
 

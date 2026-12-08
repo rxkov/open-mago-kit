@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/context/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionExportData } from "./export"
 
 // --- Export session ---
@@ -14,6 +20,7 @@ export type SessionExportState =
     }
   | { readonly status: "disposed" }
 
+/** SessionExportEvent — documented for Open MAGO Kit API/type reference. */
 export type SessionExportEvent =
   | { readonly type: "export.requested"; readonly sessionKey: string; readonly sessionID: string }
   | {
@@ -32,6 +39,7 @@ export type SessionExportEvent =
   | { readonly type: "export.failed"; readonly attempt: number; readonly sessionKey: string; readonly message?: string }
   | { readonly type: "disposed" }
 
+/** SessionExportEffect — documented for Open MAGO Kit API/type reference. */
 export type SessionExportEffect =
   | { readonly type: "export.fetch"; readonly attempt: number; readonly sessionKey: string; readonly sessionID: string }
   | {
@@ -44,15 +52,18 @@ export type SessionExportEffect =
   | { readonly type: "toast.exported"; readonly filename: string }
   | { readonly type: "toast.export-failed"; readonly message?: string }
 
+/** SessionExportTransition — documented for Open MAGO Kit API/type reference. */
 export type SessionExportTransition = {
   readonly state: SessionExportState
   readonly effects: readonly SessionExportEffect[]
 }
 
+/** createSessionExportState — documented for Open MAGO Kit API/type reference. */
 export function createSessionExportState(): SessionExportState {
   return { status: "active", issued: 0, exporting: {} }
 }
 
+/** transitionSessionExport — documented for Open MAGO Kit API/type reference. */
 export function transitionSessionExport(state: SessionExportState, event: SessionExportEvent): SessionExportTransition {
   if (state.status === "disposed") return { state, effects: [] }
 
@@ -100,6 +111,7 @@ export function selectSessionExporting(state: SessionExportState, sessionKey: st
 
 // --- Scroll offset of the tab ---
 
+/** ScrollPosition — documented for Open MAGO Kit API/type reference. */
 export type ScrollPosition = {
   readonly x: number
   readonly y: number
@@ -129,6 +141,7 @@ export type ContextScrollState =
     }
   | { readonly status: "disposed" }
 
+/** ContextScrollEvent — documented for Open MAGO Kit API/type reference. */
 export type ContextScrollEvent =
   /** The routed session, or whether its layout can be read (`active`), changed. */
   | { readonly type: "target.synced"; readonly sessionKey: string; readonly active: boolean }
@@ -140,22 +153,26 @@ export type ContextScrollEvent =
   | { readonly type: "save.flushed"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** ContextScrollEffect — documented for Open MAGO Kit API/type reference. */
 export type ContextScrollEffect =
   | { readonly type: "frame.schedule"; readonly kind: "restore" | "save"; readonly attempt: number }
   | { readonly type: "frame.cancel" }
   | { readonly type: "save.write"; readonly sessionKey: string; readonly position: ScrollPosition }
 
+/** ContextScrollTransition — documented for Open MAGO Kit API/type reference. */
 export type ContextScrollTransition = {
   readonly state: ContextScrollState
   readonly effects: readonly ContextScrollEffect[]
 }
 
+/** createContextScrollState — documented for Open MAGO Kit API/type reference. */
 export function createContextScrollState(): ContextScrollState {
   return { status: "inactive", attempt: 0 }
 }
 
 const NO_SCROLL_EFFECTS: readonly ContextScrollEffect[] = []
 
+/** transitionContextScroll — documented for Open MAGO Kit API/type reference. */
 export function transitionContextScroll(state: ContextScrollState, event: ContextScrollEvent): ContextScrollTransition {
   if (state.status === "disposed") return { state, effects: NO_SCROLL_EFFECTS }
 

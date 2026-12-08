@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/commands/dialog.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { getDirectory, getFilename } from "@opencode/util/path"
 import { FileIcon } from "@opencode/ui/file-icon"
 import { Button } from "@opencode/ui/button"
@@ -21,12 +27,14 @@ import { createCommandPaletteSearch, matchesCommandPaletteEntry } from "./search
 import "./dialog.css"
 import "../palette-menu.css"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { matchesCommandPaletteEntry }
 
 function groupKey(entry: CommandPaletteEntry) {
   return entry.type === "session" ? "session" : `${entry.type}:${entry.category}`
 }
 
+/** DialogCommandPalette — documented for Open MAGO Kit API/type reference. */
 export function DialogCommandPalette(props: { onOpenFile?: (path: string) => void }) {
   const palette = createCommandPaletteModel(props)
 
@@ -61,6 +69,7 @@ export function DialogCommandPalette(props: { onOpenFile?: (path: string) => voi
   )
 }
 
+/** CommandPaletteView — documented for Open MAGO Kit API/type reference. */
 export function CommandPaletteView(props: {
   placeholder: string
   items: (query: string) => CommandPaletteEntry[]

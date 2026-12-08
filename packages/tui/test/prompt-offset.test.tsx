@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/prompt-offset.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { beforeEach, expect, test } from "bun:test"
 import path from "node:path"
 import { takeDraft } from "../src/component/prompt/draft-stash"

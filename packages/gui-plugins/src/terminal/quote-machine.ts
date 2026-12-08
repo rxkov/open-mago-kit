@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/quote-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createDispatch } from "./dispatch"
 
 /** How long the selection must stay unchanged before the toolbar reads it. */
@@ -9,10 +15,13 @@ export const TERMINAL_QUOTE_GAP = 8
 /** Matches the timeline's limit, so a quote never carries more than one from the conversation could. */
 export const TERMINAL_QUOTE_MAX_LENGTH = 20_000
 
+/** QuotePlace — documented for Open MAGO Kit API/type reference. */
 export type QuotePlace = { readonly top: number; readonly left: number }
 
+/** QuoteSize — documented for Open MAGO Kit API/type reference. */
 export type QuoteSize = { readonly width: number; readonly height: number }
 
+/** QuoteRect — documented for Open MAGO Kit API/type reference. */
 export type QuoteRect = {
   readonly top: number
   readonly bottom: number
@@ -37,6 +46,7 @@ export type QuoteAnchor = {
   readonly single: boolean
 }
 
+/** QuotePlacement — documented for Open MAGO Kit API/type reference. */
 export type QuotePlacement = { readonly bounds: QuoteRect; readonly anchor: QuoteAnchor }
 
 /**
@@ -93,6 +103,7 @@ export type QuoteState =
     })
   | { readonly status: "disposed" }
 
+/** QuoteEvent — documented for Open MAGO Kit API/type reference. */
 export type QuoteEvent =
   /** A press outside the toolbar; only the primary button (`0`) starts a selection gesture. */
   | { readonly type: "pointer.down"; readonly button: number }
@@ -117,6 +128,7 @@ export type QuoteEvent =
   | { readonly type: "quote.added"; readonly skipComment: boolean }
   | { readonly type: "disposed" }
 
+/** QuoteEffect — documented for Open MAGO Kit API/type reference. */
 export type QuoteEffect =
   | { readonly type: "schedule-settle"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "cancel-settle" }
@@ -126,6 +138,7 @@ export type QuoteEffect =
   /** Adds the quote to the composer; `source` is undefined when it carries no comment anchor. */
   | { readonly type: "commit-quote"; readonly text: string; readonly source: QuoteSource | undefined }
 
+/** QuoteTransition — documented for Open MAGO Kit API/type reference. */
 export type QuoteTransition = { readonly state: QuoteState; readonly effects: readonly QuoteEffect[] }
 
 const NONE: readonly never[] = []

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/goal/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Goal } from "@opencode/schema/goal"
 
 /** How long `get` may take before the snapshot counts as failed. */
@@ -9,6 +15,7 @@ export const GOAL_COMMAND_TIMEOUT_MS = 15_000
 // Waits before the 1st, 2nd and 3rd refetch of a snapshot that failed; then the session shows no goal.
 const RETRY_DELAYS = [1_000, 2_000, 4_000]
 
+/** GoalAction — documented for Open MAGO Kit API/type reference. */
 export type GoalAction = "pause" | "resume" | "clear"
 
 /**
@@ -44,6 +51,7 @@ export type GoalTarget = {
   readonly directory: string
 }
 
+/** GoalState — documented for Open MAGO Kit API/type reference. */
 export type GoalState =
   | {
       readonly status: "active"
@@ -55,6 +63,7 @@ export type GoalState =
     }
   | { readonly status: "disposed" }
 
+/** GoalEvent — documented for Open MAGO Kit API/type reference. */
 export type GoalEvent =
   | {
       readonly type: "target.attached"
@@ -84,6 +93,7 @@ export type GoalEvent =
   | { readonly type: "sessions.pruned"; readonly keep: ReadonlySet<string> }
   | { readonly type: "disposed" }
 
+/** GoalEffect — documented for Open MAGO Kit API/type reference. */
 export type GoalEffect =
   | { readonly type: "subscribe"; readonly subscription: number; readonly serverID: string }
   | { readonly type: "unsubscribe"; readonly subscription: number }
@@ -107,16 +117,19 @@ export type GoalEffect =
   | { readonly type: "cancel"; readonly attempt: number }
   | { readonly type: "toast-error"; readonly message?: string }
 
+/** GoalTransition — documented for Open MAGO Kit API/type reference. */
 export type GoalTransition = { readonly state: GoalState; readonly effects: readonly GoalEffect[] }
 
 type Active = Extract<GoalState, { status: "active" }>
 
 type ActiveTransition = { readonly state: Active; readonly effects: readonly GoalEffect[] }
 
+/** createGoalState — documented for Open MAGO Kit API/type reference. */
 export function createGoalState(): GoalState {
   return { status: "active", issued: 0, target: undefined, sessions: new Map(), commands: new Map() }
 }
 
+/** transitionGoal — documented for Open MAGO Kit API/type reference. */
 export function transitionGoal(state: GoalState, event: GoalEvent): GoalTransition {
   if (state.status === "disposed") return { state, effects: [] }
 

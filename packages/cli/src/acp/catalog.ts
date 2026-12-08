@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/acp/catalog.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { OpenCodeClient, OpenCodeEvent } from "@opencode/client/effect"
 import type { Agent } from "@opencode/schema/agent"
 import type { Command } from "@opencode/schema/command"
@@ -8,10 +14,12 @@ import { FSUtil } from "@opencode/util/fs-util"
 import { Cause, Deferred, Effect, Exit, Schedule, Semaphore, Stream, SubscriptionRef } from "effect"
 import { ACPError } from "./error"
 
+/** builtinCommands — documented for Open MAGO Kit API/type reference. */
 export const builtinCommands = new Map([
   ["compact", { description: "Compact the session", start: "compaction" as const }],
 ])
 
+/** Catalog — documented for Open MAGO Kit API/type reference. */
 export type Catalog = {
   readonly models: ReadonlyArray<Model.Info>
   readonly defaultModel: Model.Ref
@@ -23,10 +31,12 @@ export type Catalog = {
   readonly providerNames: ReadonlyMap<Provider.ID, string>
 }
 
+/** findModel — documented for Open MAGO Kit API/type reference. */
 export function findModel(models: ReadonlyArray<Model.Info>, ref: Model.Ref) {
   return models.find((model) => model.providerID === ref.providerID && model.id === ref.id)
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly get: (cwd: string) => Effect.Effect<Catalog, ACPError.CatalogError>
   readonly reload: (cwd: string) => Effect.Effect<void, ACPError.CatalogError>
@@ -49,6 +59,7 @@ const reloadOn = new Set<OpenCodeEvent["type"]>([
   "provider.updated",
 ])
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = Effect.fnUntraced(function* (client: OpenCodeClient) {
   const scope = yield* Effect.scope
   const entries = new Map<string, Deferred.Deferred<Entry, ACPError.CatalogError>>()

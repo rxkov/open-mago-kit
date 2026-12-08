@@ -1,3 +1,9 @@
+/**
+ * @file packages/sdk/test/contract-identity.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { EnvironmentDriver } from "@opencode/core/environment/driver"
 import { EnvironmentFiles } from "@opencode/core/environment/files"

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/font/mapping.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import { isLetter, letters, type Letter } from "~/lib/font-content"
 
@@ -22,6 +28,7 @@ export function mapCharacter(character: string) {
   return mapping[key]
 }
 
+/** shuffleMapping — documented for Open MAGO Kit API/type reference. */
 export function shuffleMapping() {
   for (const key of Object.keys(mapping)) delete mapping[key]
   setVersion((value) => value + 1)

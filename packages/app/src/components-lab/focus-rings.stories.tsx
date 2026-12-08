@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/components-lab/focus-rings.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "@/composer/editor/editor.css"
 import "@/new-session/location/dialog.css"
 import "@/session/composer/composer-lane.css"
@@ -703,8 +709,11 @@ export default {
   parameters: { layout: "fullscreen" },
 }
 
+/** AllFocusRings — documented for Open MAGO Kit API/type reference. */
 export const AllFocusRings = { render: (args: FocusArgs) => <FocusRings {...args} /> }
 
+/** Light — documented for Open MAGO Kit API/type reference. */
 export const Light = { args: { scheme: "light" }, render: (args: FocusArgs) => <FocusRings {...args} /> }
 
+/** Dark — documented for Open MAGO Kit API/type reference. */
 export const Dark = { args: { scheme: "dark" }, render: (args: FocusArgs) => <FocusRings {...args} /> }

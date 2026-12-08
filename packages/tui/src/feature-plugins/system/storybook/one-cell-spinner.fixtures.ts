@@ -1,6 +1,13 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/storybook/one-cell-spinner.fixtures.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { SEED_LAUNCH, SEED_WORK, WORK_SPINNERS, type OneCellMotion } from "../../../ui/one-cell-motion"
 import { SUBCELL_SPINNERS } from "./subcell-spinner.fixtures"
 
+/** SpinnerFixture — documented for Open MAGO Kit API/type reference. */
 export type SpinnerFixture = OneCellMotion & {
   name: string
   description: string
@@ -51,6 +58,7 @@ const seedToggle = pulse(
   1600,
   breathe,
 )
+/** ONE_CELL_SPINNERS — documented for Open MAGO Kit API/type reference. */
 export const ONE_CELL_SPINNERS: SpinnerFixture[] = [
   {
     ...WORK_SPINNERS["small-toggle"],

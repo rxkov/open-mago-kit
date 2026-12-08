@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/tab-strip.standalone.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NavigationStory } from "./navigation-story"
 
 type Args = { width: number }
@@ -9,10 +15,13 @@ export default {
   argTypes: { width: { control: { type: "range", min: 240, max: 1440, step: 8 } } },
 }
 
+/** SessionsAndDraft — documented for Open MAGO Kit API/type reference. */
 export const SessionsAndDraft = { render: (args: Args) => <NavigationStory preset="sessions" width={args.width} /> }
 
+/** ActiveDraft — documented for Open MAGO Kit API/type reference. */
 export const ActiveDraft = { render: (args: Args) => <NavigationStory preset="draft" width={args.width} /> }
 
+/** Crowded — documented for Open MAGO Kit API/type reference. */
 export const Crowded = {
   args: { width: 600 },
   render: (args: Args) => <NavigationStory preset="crowded" width={args.width} />,

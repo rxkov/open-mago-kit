@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/dialog-timeline.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, onMount } from "solid-js"
 import { useData } from "../../context/data"
 import { DialogSelect, type DialogSelectOption } from "../../ui/dialog-select"
@@ -5,6 +11,7 @@ import { Locale } from "../../util/locale"
 import { DialogMessage } from "./dialog-message"
 import { useDialog } from "../../ui/dialog"
 
+/** DialogTimeline — documented for Open MAGO Kit API/type reference. */
 export function DialogTimeline(props: { sessionID: string; onMove: (messageID: string) => void }) {
   const data = useData()
   const dialog = useDialog()

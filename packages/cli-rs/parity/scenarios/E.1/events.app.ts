@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.1/events.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Server-driven events (T10, T11): `tui.toast.show` and `tui.command.execute` for the current location, one
 // for another location that is ignored, `tui.session.select` opens a session, and `session.deleted` of the open
 // session goes home with a toast.

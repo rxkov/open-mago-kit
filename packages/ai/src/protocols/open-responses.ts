@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/open-responses.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Option, Schema } from "effect"
 import type { Content } from "@opencode/schema/tool"
 import { HttpTransport } from "../route/transport/index.js"
@@ -39,20 +45,24 @@ import { OpenAIFreeform } from "./openai-freeform.js"
 
 const ADAPTER = "open-responses"
 const NAME = "Open Responses"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/responses"
 
 // =============================================================================
 // Request Body Schema
 // =============================================================================
+/** OpenResponsesInputText — documented for Open MAGO Kit API/type reference. */
 export const OpenResponsesInputText = Schema.Struct({
   type: Schema.tag("input_text"),
   text: Schema.String,
 })
+/** OpenResponsesInputImage — documented for Open MAGO Kit API/type reference. */
 export const OpenResponsesInputImage = Schema.Struct({
   type: Schema.tag("input_image"),
   image_url: Schema.String,
   detail: Schema.optional(Schema.String),
 })
+/** OpenResponsesInputFile — documented for Open MAGO Kit API/type reference. */
 export const OpenResponsesInputFile = Schema.Struct({
   type: Schema.tag("input_file"),
   filename: Schema.optional(Schema.String),
@@ -65,17 +75,21 @@ const OpenResponsesInputVideo = Schema.Struct({
   video_url: Schema.String,
 })
 const MediaInput = Schema.Union([OpenResponsesInputImage, OpenResponsesInputFile, OpenResponsesInputVideo])
+/** MediaInput — documented for Open MAGO Kit API/type reference. */
 export type MediaInput = Schema.Schema.Type<typeof MediaInput>
 const OpenResponsesInputContent = Schema.Union([OpenResponsesInputText, MediaInput])
 
+/** OpenResponsesOutputText — documented for Open MAGO Kit API/type reference. */
 export const OpenResponsesOutputText = Schema.Struct({
   type: Schema.tag("output_text"),
   text: Schema.String,
 })
 
+/** MessagePhase — documented for Open MAGO Kit API/type reference. */
 export const MessagePhase = Schema.NullOr(Schema.Literals(["commentary", "final_answer"]))
 type MessagePhase = Schema.Schema.Type<typeof MessagePhase>
 
+/** MessageMetadata — documented for Open MAGO Kit API/type reference. */
 export const MessageMetadata = Schema.Struct({
   itemId: Schema.optional(Schema.String),
   status: Schema.optional(Schema.String),
@@ -92,6 +106,7 @@ const OpenResponsesReasoningSummaryText = Schema.Struct({
   text: Schema.String,
 })
 
+/** OpenResponsesReasoningItem — documented for Open MAGO Kit API/type reference. */
 export const OpenResponsesReasoningItem = Schema.Struct({
   type: Schema.tag("reasoning"),
   id: Schema.optionalKey(Schema.String),
@@ -146,12 +161,14 @@ const OpenResponsesMCPCall = Schema.StructWithRest(
   [JsonObject],
 )
 
+/** HostedToolItem — documented for Open MAGO Kit API/type reference. */
 export const HostedToolItem = Schema.Union([
   OpenResponsesWebSearchCall,
   OpenResponsesFileSearchCall,
   OpenResponsesCodeInterpreterCall,
   OpenResponsesMCPCall,
 ])
+/** HostedToolItem — documented for Open MAGO Kit API/type reference. */
 export type HostedToolItem = Schema.Schema.Type<typeof HostedToolItem>
 
 // `function_call_output.output` accepts either a plain string or an ordered
@@ -169,6 +186,7 @@ const OpenResponsesFunctionCallOutput = Schema.Union([
   Schema.Array(OpenResponsesFunctionCallOutputContent),
 ])
 
+/** CompactionItem — documented for Open MAGO Kit API/type reference. */
 export const CompactionItem = Schema.Struct({
   type: Schema.Literal("compaction"),
   id: optionalNull(Schema.String),
@@ -176,12 +194,15 @@ export const CompactionItem = Schema.Struct({
 })
 
 // Kept out of the baseline `InputItem` union: only the OpenAI extension accepts it.
+/** ConfigurationUpdate — documented for Open MAGO Kit API/type reference. */
 export const ConfigurationUpdate = Schema.Struct({
   type: Schema.Literal("configuration_update"),
   reasoning: Schema.Struct({ effort: OpenResponsesOptions.ReasoningEffort }),
 })
+/** ConfigurationUpdate — documented for Open MAGO Kit API/type reference. */
 export type ConfigurationUpdate = Schema.Schema.Type<typeof ConfigurationUpdate>
 
+/** HostedToolReplay — documented for Open MAGO Kit API/type reference. */
 export const HostedToolReplay = Schema.StructWithRest(
   Schema.Struct({
     type: Schema.String,
@@ -189,8 +210,10 @@ export const HostedToolReplay = Schema.StructWithRest(
   }),
   [JsonObject],
 )
+/** HostedToolReplayItem — documented for Open MAGO Kit API/type reference. */
 export type HostedToolReplayItem = Schema.Schema.Type<typeof HostedToolReplay>
 
+/** Tool — documented for Open MAGO Kit API/type reference. */
 export const Tool = Schema.Struct({
   type: Schema.tag("function"),
   name: Schema.String,
@@ -199,6 +222,7 @@ export const Tool = Schema.Struct({
   strict: Schema.optional(Schema.Boolean),
 })
 
+/** CustomTool — documented for Open MAGO Kit API/type reference. */
 export const CustomTool = Schema.Struct({
   type: Schema.tag("custom"),
   name: Schema.String,
@@ -213,23 +237,27 @@ export const CustomTool = Schema.Struct({
   ]),
 })
 
+/** HostedTool — documented for Open MAGO Kit API/type reference. */
 export const HostedTool = Schema.StructWithRest(
   Schema.Struct({
     type: Schema.String,
   }),
   [JsonObject],
 )
+/** HostedTool — documented for Open MAGO Kit API/type reference. */
 export type HostedTool = Schema.Schema.Type<typeof HostedTool>
 
 const NamedTool = Schema.Struct({ type: Schema.Literals(["function", "custom"]), name: Schema.String })
 
 // Tools added mid-conversation. Only the OpenAI extension lowers it; other hosts fold tool updates.
+/** AdditionalTools — documented for Open MAGO Kit API/type reference. */
 export const AdditionalTools = Schema.Struct({
   type: Schema.Literal("additional_tools"),
   role: Schema.Literal("developer"),
   tools: Schema.Array(Schema.Union([Tool, CustomTool, HostedTool])),
 })
 
+/** InputItem — documented for Open MAGO Kit API/type reference. */
 export const InputItem = Schema.Union([
   CompactionItem,
   ConfigurationUpdate,
@@ -285,6 +313,7 @@ type OpenResponsesReasoningInput = {
   summary: Array<{ type: "summary_text"; text: string }>
   encrypted_content?: string | null
 }
+/** ToolChoice — documented for Open MAGO Kit API/type reference. */
 export const ToolChoice = Schema.Union([
   Schema.Literals(["auto", "none", "required"]),
   NamedTool,
@@ -299,6 +328,7 @@ export const ToolChoice = Schema.Union([
 // message. The HTTP body adds `stream: true`; the WebSocket message adds
 // `type: "response.create"`. Defining the shared shape once keeps the two
 // transports in sync without a destructure-and-strip dance.
+/** coreFields — documented for Open MAGO Kit API/type reference. */
 export const coreFields = {
   model: Schema.String,
   input: Schema.Array(InputItem),
@@ -338,12 +368,15 @@ export const coreFields = {
   frequency_penalty: Schema.optional(Schema.Number),
 }
 
+/** OpenResponsesBody — documented for Open MAGO Kit API/type reference. */
 export const OpenResponsesBody = Schema.Struct({
   ...coreFields,
   stream: Schema.Literal(true),
 })
+/** OpenResponsesBody — documented for Open MAGO Kit API/type reference. */
 export type OpenResponsesBody = Schema.Schema.Type<typeof OpenResponsesBody>
 
+/** OpenResponsesUsage — documented for Open MAGO Kit API/type reference. */
 export const OpenResponsesUsage = Schema.StructWithRest(
   Schema.Struct({
     input_tokens: lenient(Schema.Number),
@@ -371,6 +404,7 @@ type OpenResponsesUsage = Schema.Schema.Type<typeof OpenResponsesUsage>
 // `output_item.done` and `response.completed.output`). Decode it as optional
 // and let `normalize` recover or mint it once before the parser runs.
 // https://www.openresponses.org/specification#extending-items
+/** StreamItem — documented for Open MAGO Kit API/type reference. */
 export const StreamItem = Schema.StructWithRest(
   Schema.Struct({
     type: Schema.String,
@@ -383,7 +417,9 @@ export const StreamItem = Schema.StructWithRest(
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
+/** StreamItem — documented for Open MAGO Kit API/type reference. */
 export type StreamItem = Schema.Schema.Type<typeof StreamItem>
+/** OutputItem — documented for Open MAGO Kit API/type reference. */
 export type OutputItem = StreamItem & { readonly id: string }
 
 // Responses-compatible providers put error details at the top level, under `error`, or under
@@ -427,13 +463,17 @@ const TypedEvent = Schema.StructWithRest(
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = withUntypedFrames(TypedEvent)
+/** Event — documented for Open MAGO Kit API/type reference. */
 export type Event = Schema.Schema.Type<typeof Event>
+/** NormalizedEvent — documented for Open MAGO Kit API/type reference. */
 export type NormalizedEvent = Event & { readonly item?: OutputItem | null }
 
 /** Decodes one WebSocket frame. */
 export const decodeChannelEvent = Schema.decodeUnknownEffect(Protocol.jsonEvent(Event))
 
+/** ProviderAdapter — documented for Open MAGO Kit API/type reference. */
 export interface ProviderAdapter {
   readonly id: string
   readonly name: string
@@ -450,6 +490,7 @@ export interface ProviderAdapter {
 
 const BASE_ADAPTER: ProviderAdapter = { id: ADAPTER, name: NAME }
 
+/** ParserState — documented for Open MAGO Kit API/type reference. */
 export interface ParserState {
   readonly provider: LLMRequest["model"]["provider"]
   readonly completedCompactions: ReadonlySet<string>
@@ -482,6 +523,7 @@ interface ReasoningStreamItem {
 // =============================================================================
 // Request Lowering
 // =============================================================================
+/** lowerTool — documented for Open MAGO Kit API/type reference. */
 export const lowerTool = Effect.fnUntraced(function* (protocolName: string, tool: ToolDefinition) {
   if (tool.native !== undefined)
     return yield* ProviderShared.invalidRequest(`${protocolName} does not support provider-native tool ${tool.name}`)
@@ -495,6 +537,7 @@ export const lowerTool = Effect.fnUntraced(function* (protocolName: string, tool
   }
 })
 
+/** lowerCustomTool — documented for Open MAGO Kit API/type reference. */
 export const lowerCustomTool = (tool: ToolDefinition, custom: OpenAIFreeform.Custom) => {
   const grammar = OpenAIFreeform.grammar(custom)
   return {
@@ -505,6 +548,7 @@ export const lowerCustomTool = (tool: ToolDefinition, custom: OpenAIFreeform.Cus
   }
 }
 
+/** lowerTools — documented for Open MAGO Kit API/type reference. */
 export const lowerTools = (
   tools: ReadonlyArray<ToolDefinition>,
   adapter: ProviderAdapter,
@@ -519,11 +563,13 @@ export const lowerTools = (
     },
   )
 
+/** namedTool — documented for Open MAGO Kit API/type reference. */
 export const namedTool = (name: string, custom: ReadonlyMap<string, OpenAIFreeform.Custom>) => ({
   type: custom.has(name) ? ("custom" as const) : ("function" as const),
   name,
 })
 
+/** lowerToolChoice — documented for Open MAGO Kit API/type reference. */
 export const lowerToolChoice = (
   protocolName: string,
   toolChoice: NonNullable<LLMRequest["toolChoice"]>,
@@ -653,6 +699,7 @@ const lowerToolResultOutput = Effect.fnUntraced(function* (
 
 const DEFAULT_EFFORT = "medium"
 
+/** lowerMessages — documented for Open MAGO Kit API/type reference. */
 export const lowerMessages = Effect.fnUntraced(function* (request: LLMRequest, adapter: ProviderAdapter) {
   const input: OpenResponsesInputItem[] = []
   const providerMetadataKey = metadataKey(request.model)
@@ -825,6 +872,7 @@ export const lowerMessages = Effect.fnUntraced(function* (request: LLMRequest, a
 })
 
 // The system prompt leads `input` as a developer message: GPT-6.2 models never cache top-level `instructions`.
+/** lowerConversation — documented for Open MAGO Kit API/type reference. */
 export const lowerConversation = Effect.fnUntraced(function* (request: LLMRequest, adapter: ProviderAdapter) {
   const system = ProviderShared.joinText(request.system)
   return {
@@ -836,6 +884,7 @@ export const lowerConversation = Effect.fnUntraced(function* (request: LLMReques
   }
 })
 
+/** lowerGeneration — documented for Open MAGO Kit API/type reference. */
 export const lowerGeneration = (request: LLMRequest, options = OpenResponsesOptions.resolve(request)) => {
   const cacheKey = ProviderShared.promptCacheKey(request)
   const parallelToolCalls = resolveParallelToolCalls(request, options)
@@ -866,6 +915,7 @@ export const lowerGeneration = (request: LLMRequest, options = OpenResponsesOpti
   }
 }
 
+/** resolveParallelToolCalls — documented for Open MAGO Kit API/type reference. */
 export const resolveParallelToolCalls = (request: LLMRequest, options = OpenResponsesOptions.resolve(request)) => {
   const configured = options.parallelToolCalls
   if (configured !== undefined) return configured
@@ -873,6 +923,7 @@ export const resolveParallelToolCalls = (request: LLMRequest, options = OpenResp
   return disabled === undefined ? undefined : !disabled
 }
 
+/** allowedToolChoice — documented for Open MAGO Kit API/type reference. */
 export const allowedToolChoice = (
   options: OpenResponsesOptions.Resolved,
   custom: ReadonlyMap<string, OpenAIFreeform.Custom>,
@@ -914,6 +965,7 @@ export const fromRequest = (request: LLMRequest) => fromRequestWithAdapter(reque
 // cached-read and cache-write subsets, and `output_tokens` (inclusive total)
 // with a `reasoning_tokens` subset. Pass the totals through and derive the
 // non-cached breakdown.
+/** mapUsage — documented for Open MAGO Kit API/type reference. */
 export const mapUsage = (
   usage: OpenResponsesUsage | null | undefined,
   providerMetadataKey: string,
@@ -979,12 +1031,15 @@ const mapFinishReason = (event: Event, hasFunctionCall: boolean): FinishReason =
   return hasFunctionCall ? "tool-calls" : "unknown"
 }
 
+/** metadataKey — documented for Open MAGO Kit API/type reference. */
 export const metadataKey = (model: LLMRequest["model"]) => model.route.providerMetadataKey ?? "openresponses"
 
+/** providerMetadata — documented for Open MAGO Kit API/type reference. */
 export const providerMetadata = (state: ParserState, metadata: Record<string, unknown>): ProviderMetadata => ({
   [state.providerMetadataKey]: metadata,
 })
 
+/** StepResult — documented for Open MAGO Kit API/type reference. */
 export type StepResult = readonly [ParserState, ReadonlyArray<LLMEvent>]
 
 const NO_EVENTS: StepResult["1"] = []
@@ -993,6 +1048,7 @@ const NO_EVENTS: StepResult["1"] = []
 // `finish` event; `response.failed` and `error` are hard failures. All four end
 // the stream, so keep this set aligned with `step` and the protocol's terminal predicate.
 const TERMINAL_TYPES = new Set(["error", "response.completed", "response.incomplete", "response.failed"])
+/** terminal — documented for Open MAGO Kit API/type reference. */
 export const terminal = (event: Event) => TERMINAL_TYPES.has(event.type)
 
 const onOutputTextDelta = (state: ParserState, event: Event, id: string): StepResult => {
@@ -1056,6 +1112,7 @@ const resolveItem = (
 
 // Registered output slots are authoritative for `item_id` routing, and items
 // are resolved here so everything downstream can rely on `item.id`.
+/** normalize — documented for Open MAGO Kit API/type reference. */
 export const normalize = (state: Pick<ParserState, "outputItems">, input: Event): NormalizedEvent => ({
   ...input,
   item_id: input.item_id === undefined ? undefined : outputItemID(state, input),
@@ -1102,6 +1159,7 @@ const startReasoningSummaryPart = (state: ParserState, itemID: string, index: nu
   ]
 }
 
+/** onReasoningDelta — documented for Open MAGO Kit API/type reference. */
 export const onReasoningDelta = (state: ParserState, event: Event, itemID: string): StepResult => {
   const item = state.reasoningItems[itemID]
   if (!event.delta || !item) return [state, NO_EVENTS]
@@ -1127,6 +1185,7 @@ export const onReasoningDelta = (state: ParserState, event: Event, itemID: strin
 // Some compatible gateways emit a reasoning final without streaming any
 // deltas, mirroring `response.output_text.done`. Reconcile the complete text
 // as a single delta unless that summary index already streamed one.
+/** onReasoningDone — documented for Open MAGO Kit API/type reference. */
 export const onReasoningDone = (state: ParserState, event: Event, itemID: string): StepResult => {
   const item = state.reasoningItems[itemID]
   if (!item || event.text === undefined) return [state, NO_EVENTS]
@@ -1498,6 +1557,7 @@ export const errorDetail = (event: Event) => {
 
 // Prefix the code when both are present (`rate_limit_exceeded: Slow down`) so the failure mode is
 // visible; fall back to the raw frame rather than a generic message when neither decodes.
+/** providerFailure — documented for Open MAGO Kit API/type reference. */
 export const providerFailure = (event: Event, fallback: string, body = ProviderShared.encodeJson(event)) => {
   const detail = errorDetail(event)
   const summary = detail.message && detail.code ? `${detail.code}: ${detail.message}` : (detail.message ?? detail.code)
@@ -1521,6 +1581,7 @@ export const providerFailure = (event: Event, fallback: string, body = ProviderS
 
 // Callers must pass events through `normalize` first. The OpenAPI requires
 // string IDs but imposes no minLength; empty is not missing.
+/** step — documented for Open MAGO Kit API/type reference. */
 export const step = (state: ParserState, event: NormalizedEvent) => {
   if (event.type === "response.output_text.delta" || event.type === "response.output_text.done") {
     if (event.item_id === undefined) return ProviderShared.eventError(state.id, `${event.type} is missing item_id`)
@@ -1617,6 +1678,7 @@ export const initial = (request: LLMRequest, adapter: ProviderAdapter = BASE_ADA
   reasoningItems: {},
 })
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = Protocol.make({
   id: ADAPTER,
   body: {
@@ -1631,6 +1693,7 @@ export const protocol = Protocol.make({
   },
 })
 
+/** httpTransport — documented for Open MAGO Kit API/type reference. */
 export const httpTransport = HttpTransport.sseJson.with<OpenResponsesBody>()
 
 export * as OpenResponses from "./open-responses.js"

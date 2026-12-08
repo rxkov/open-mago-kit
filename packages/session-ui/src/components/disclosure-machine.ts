@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/disclosure-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Where an open disclosure's body is: shown at once, waiting for a frame, or mounted after one. */
 export type DisclosureMount =
   | { readonly phase: "immediate" }
@@ -7,6 +13,7 @@ export type DisclosureMount =
 /** `deferred` shares one frame-spaced queue across the timeline; `frame` waits a single frame. */
 export type DisclosureQueue = "deferred" | "frame"
 
+/** DisclosureProps — documented for Open MAGO Kit API/type reference. */
 export type DisclosureProps = {
   readonly open: boolean | undefined
   readonly defaultOpen: boolean
@@ -14,6 +21,7 @@ export type DisclosureProps = {
   readonly defer: boolean
 }
 
+/** DisclosureCapabilities — documented for Open MAGO Kit API/type reference. */
 export type DisclosureCapabilities = {
   readonly locked: boolean
   readonly pending: boolean
@@ -31,10 +39,12 @@ type Shared = {
   readonly attempts: number
 }
 
+/** DisclosureState — documented for Open MAGO Kit API/type reference. */
 export type DisclosureState =
   | (Shared & { readonly status: "closed" })
   | (Shared & { readonly status: "open"; readonly mount: DisclosureMount })
 
+/** DisclosureEvent — documented for Open MAGO Kit API/type reference. */
 export type DisclosureEvent =
   | { readonly type: "props.sync"; readonly props: DisclosureProps }
   | {
@@ -46,11 +56,13 @@ export type DisclosureEvent =
   | { readonly type: "mount.ready"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** DisclosureEffect — documented for Open MAGO Kit API/type reference. */
 export type DisclosureEffect =
   | { readonly type: "notify"; readonly open: boolean }
   | { readonly type: "schedule-mount"; readonly attempt: number; readonly queue: DisclosureQueue }
   | { readonly type: "cancel-mount"; readonly attempt: number }
 
+/** DisclosureTransition — documented for Open MAGO Kit API/type reference. */
 export type DisclosureTransition = {
   readonly state: DisclosureState
   readonly effects: readonly DisclosureEffect[]
@@ -76,6 +88,7 @@ export function createDisclosureState(props: DisclosureProps, queue: DisclosureQ
   }
 }
 
+/** transitionDisclosure — documented for Open MAGO Kit API/type reference. */
 export function transitionDisclosure(state: DisclosureState, event: DisclosureEvent): DisclosureTransition {
   if (event.type === "props.sync") return sync(state, event.props)
 
@@ -117,6 +130,7 @@ export function transitionDisclosure(state: DisclosureState, event: DisclosureEv
   return { state: { ...next.state, touched: true }, effects: [...next.effects, { type: "notify", open: event.open }] }
 }
 
+/** viewDisclosure — documented for Open MAGO Kit API/type reference. */
 export function viewDisclosure(state: DisclosureState, capabilities: DisclosureCapabilities) {
   const open = state.status === "open"
 

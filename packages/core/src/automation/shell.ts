@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/automation/shell.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as AutomationShell from "./shell.js"
 
 import type { Automation } from "@opencode/schema/automation"
@@ -13,6 +19,7 @@ import { ShellPermissions } from "../shell/permissions.js"
 import { ShellSelect } from "../shell/select.js"
 import { type Invocation, matchesAuthor } from "./author.js"
 
+/** authorize — documented for Open MAGO Kit API/type reference. */
 export const authorize = Effect.fnUntraced(function* (
   owner: SessionSchema.Info,
   name: string,
@@ -58,6 +65,7 @@ export const authorize = Effect.fnUntraced(function* (
 })
 
 // Approved once at creation (see authorize); runs intentionally don't recheck permissions. Pause or delete to stop future runs.
+/** start — documented for Open MAGO Kit API/type reference. */
 export const start = Effect.fnUntraced(function* (
   owner: SessionSchema.Info,
   action: Automation.ShellAction,

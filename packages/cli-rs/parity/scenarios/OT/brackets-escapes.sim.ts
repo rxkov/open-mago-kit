@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/OT/brackets-escapes.sim.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A reply with a bracketed label that is not a link and a backslash escape: the brackets show and the backslash
 // goes, as CommonMark says (OpenTUI #2049, on both sides since 0.9.4).
 import { defineSim } from "../../sim/scenario"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/platform/base-path.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { normalizeBasePath, stripBasePath, withBasePath } from "./base-path"
 

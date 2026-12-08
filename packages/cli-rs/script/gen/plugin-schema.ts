@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/gen/plugin-schema.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Generates the plugin contract schema from its Rust types.
 import { format, resolveConfig } from "prettier"
 

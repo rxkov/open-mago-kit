@@ -1,3 +1,9 @@
+/**
+ * @file packages/simulation/src/frontend/server.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { SimulationControlServer } from "../control-server"
 import { SimulationProtocol } from "../protocol"
@@ -58,6 +64,7 @@ function handle(harness: Harness, request: SimulationProtocol.Frontend.Request, 
   }
 }
 
+/** start — documented for Open MAGO Kit API/type reference. */
 export const start = Effect.fn("SimulationServer.start")(function* (
   harness: Harness,
   endpoint: string,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/gui/vite.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { isBuiltin } from "node:module"
 import path from "node:path"
 import type { Plugin } from "vite"

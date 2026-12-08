@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/i18n/check.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Checks a locale's translations against the English: the UI dictionary (src/i18n/<locale>.ts) and
 // the page copy (src/i18n/content/<locale>.ts). Run it from services/site:
 //

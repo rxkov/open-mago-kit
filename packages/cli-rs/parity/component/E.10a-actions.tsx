@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/E.10a-actions.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixtures for the session action dialogs: the timeline (packages/tui/src/routes/session/dialog-timeline.tsx),
 // fork (dialog-fork.tsx), rename (component/dialog-session-rename.tsx), and export options

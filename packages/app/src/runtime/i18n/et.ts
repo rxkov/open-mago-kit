@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/i18n/et.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const dict = {
   "desktop.menu.app": "OpenCode",
   "desktop.menu.file": "Fail",

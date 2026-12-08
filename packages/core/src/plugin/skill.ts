@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/skill.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /// <reference path="../markdown.d.ts" />
 
 export * as SkillPlugin from "./skill.js"
@@ -16,14 +22,18 @@ import reportContent from "./skill/report.md" with { type: "text" }
 import apiContent from "./skill/opencode-api.md" with { type: "text" }
 import { files } from "./skill/opencode/api.js"
 
+/** OpencodeContent — documented for Open MAGO Kit API/type reference. */
 export const OpencodeContent = opencodeContent
+/** ReportContent — documented for Open MAGO Kit API/type reference. */
 export const ReportContent = reportContent
 
+/** OpencodeDescription — documented for Open MAGO Kit API/type reference. */
 export const OpencodeDescription =
   "Use this skill for any question about OpenCode itself, including how OpenCode works, using or configuring it, migrating from V1 to V2, troubleshooting it, developing plugins or integrations, using the OpenCode SDK, clients, server, or API, and contributing to the OpenCode codebase. Also use it for OpenCode agents, commands, skills, tools, permissions, MCP servers, providers, models, themes, keybinds, formatters, the CLI, TUI, desktop app, and web app."
 const REPORT_DESCRIPTION =
   "Use when the user wants to report an opencode issue or bug. Collect standard diagnostics, add user-specific reproduction context, and publish the issue with GitHub CLI."
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.skill",
   effect: Effect.fn(function* (ctx) {

@@ -1,5 +1,12 @@
+/**
+ * @file services/site/src/lib/legal/privacy-policy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { LegalDocumentContent } from "~/lib/legal"
 
+/** privacyPolicy — documented for Open MAGO Kit API/type reference. */
 export const privacyPolicy: LegalDocumentContent = {
   path: "/legal/privacy-policy",
   title: "Privacy Policy",

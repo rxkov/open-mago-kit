@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/command.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Command from "./command.js"
 
 import { Command } from "@opencode/schema/command"
@@ -9,36 +15,45 @@ import { Context, Effect, Layer, Schema } from "effect"
 import { Bus } from "./bus.js"
 import { State } from "./state.js"
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Command.Info
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = Command.Info
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Event } from "@opencode/schema/command"
 
+/** Invocation — documented for Open MAGO Kit API/type reference. */
 export interface Invocation {
   readonly sessionID: Session.ID
   readonly prompt: PromptInput.Prompt
   readonly delivery: SessionInbox.Delivery
 }
 
+/** Definition — documented for Open MAGO Kit API/type reference. */
 export interface Definition {
   readonly name: string
   readonly description?: string
   readonly execute: (input: Invocation) => Effect.Effect<void, unknown>
 }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export type Editor = {
   add: (definition: Definition) => void
 }
 
+/** NotFoundError — documented for Open MAGO Kit API/type reference. */
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()("Command.NotFoundError", {
   command: Schema.String,
   message: Schema.String,
 }) {}
 
+/** ExecutionError — documented for Open MAGO Kit API/type reference. */
 export class ExecutionError extends Schema.TaggedError<ExecutionError>()("Command.ExecutionError", {
   command: Schema.String,
   message: Schema.String,
 }) {}
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   readonly get: (name: string) => Effect.Effect<Info | undefined>
   readonly list: () => Effect.Effect<Info[]>
@@ -48,8 +63,10 @@ export interface Interface extends State.Transformable<Editor> {
   }) => Effect.Effect<void, NotFoundError | ExecutionError>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Command") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -94,6 +111,7 @@ export const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

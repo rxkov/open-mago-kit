@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/projects/controller.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useDirectoryPicker } from "@/workspaces/selection/picker"
 import { useServerActionsController } from "@/servers/registry/controller"
 import { useSettingsCommand } from "@/settings/command"
@@ -14,13 +20,16 @@ import type { HomeController } from "../model"
 import { createProjectActions } from "./actions"
 import type { HomeAutomationsEntry } from "./view"
 
+/** HomeProjectsUtility — documented for Open MAGO Kit API/type reference. */
 export type HomeProjectsUtility = { settings: () => void; help: () => void; automations?: HomeAutomationsEntry }
 
+/** HomeServersSchema — documented for Open MAGO Kit API/type reference. */
 export const HomeServersSchema = Schema.Struct({
   collapsed: Persistence.record(Persistence.fallback(Schema.Boolean, () => false)),
 })
 
 // Automations come from the shell's AutomationSource; surfaces mounted without it (stories) leave the entry out.
+/** createHomeProjectsController — documented for Open MAGO Kit API/type reference. */
 export function createHomeProjectsController(home: HomeController, options?: { automations?: HomeAutomationsEntry }) {
   const platform = usePlatform()
 
@@ -114,4 +123,5 @@ export function createHomeProjectsController(home: HomeController, options?: { a
   }
 }
 
+/** HomeProjectsController — documented for Open MAGO Kit API/type reference. */
 export type HomeProjectsController = ReturnType<typeof createHomeProjectsController>

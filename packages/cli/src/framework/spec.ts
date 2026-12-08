@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/framework/spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Command, type GlobalFlag } from "effect/cli"
 
 type Options<Config extends Command.Command.Config, Commands extends ReadonlyArray<Any>> = {
@@ -10,6 +16,7 @@ type Options<Config extends Command.Command.Config, Commands extends ReadonlyArr
   readonly commands?: Commands
 }
 
+/** Node — documented for Open MAGO Kit API/type reference. */
 export interface Node<
   Name extends string,
   Spec extends Command.Command<Name, any, any, any, any>,
@@ -21,9 +28,12 @@ export interface Node<
   readonly aliases: ReadonlyArray<Any>
 }
 
+/** Any — documented for Open MAGO Kit API/type reference. */
 export type Any = Node<string, Command.Command<any, any, any, any, any>, Children>
+/** Children — documented for Open MAGO Kit API/type reference. */
 export type Children = Readonly<Record<string, Any>>
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make<
   const Name extends string,
   const Config extends Command.Command.Config = {},

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/sources.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, expect, test } from "bun:test"
 import { lutimes, mkdir, mkdtemp, readdir, rm, symlink, utimes, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"

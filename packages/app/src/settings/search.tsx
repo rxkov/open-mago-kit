@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/search.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, on, onMount, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { createMediaQuery } from "@solid-primitives/media"
@@ -18,6 +24,7 @@ import { rankSettings, type SettingsSearchResult } from "./search-results"
 import { settingsSearchIndex } from "./search-index"
 import { SettingsSearchEmpty } from "./search-empty"
 
+/** SettingsSearch — documented for Open MAGO Kit API/type reference. */
 export function SettingsSearch() {
   const language = useLanguage()
   const command = useCommand()

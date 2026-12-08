@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/component/site/slot-stat.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Spins one digit of a slot stat (SlotStat in routes/index.tsx) at `start` (a performance.now()
  * time): a reel of random digits that begins and ends on the digit itself, so starting never jumps
  * or shows a zero, easing out in 1.1s, left to right and stat by stat (`place`, `stat`). The random

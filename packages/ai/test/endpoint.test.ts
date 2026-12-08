@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/endpoint.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { ai } from "../src/effect.js"
 import * as OpenAIChat from "../src/protocols/openai-chat.js"

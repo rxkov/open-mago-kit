@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.3/shell-mode.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Prompt shell mode (#63605): `!` turns the prompt into shell mode, whose border and "Shell" label take the second
 // categorical color under the new designs instead of the interactive color the first agent shares.
 import { defineApp, session, user } from "../../lib/app"

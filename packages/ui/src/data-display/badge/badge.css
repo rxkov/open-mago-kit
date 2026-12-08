@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/ui/src/data-display/badge/badge.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-component="tag"] {
   box-sizing: border-box;
   display: inline-flex;

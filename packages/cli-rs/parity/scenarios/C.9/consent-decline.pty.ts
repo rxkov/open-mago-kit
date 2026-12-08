@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.9/consent-decline.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `pair --remote` for the first time on a terminal: the warning and the consent prompt; N declines, says how to
 // pair locally, and exits 0 without enabling remote access or recording consent.
 import { definePty } from "../../pty/run"

@@ -1,9 +1,16 @@
+/**
+ * @file packages/core/src/shell/result.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ShellResult from "./result.js"
 
 import os from "os"
 import type { Shell } from "@opencode/schema/shell"
 import { BackgroundResult } from "../session/background-result.js"
 
+/** Result — documented for Open MAGO Kit API/type reference. */
 export type Result = {
   info: Shell.Info
   // `killed` says why a command was killed when no exit code or signal of its own tells, e.g. the process daemon stopped.
@@ -13,6 +20,7 @@ export type Result = {
 type Output = { output: string; truncated: boolean; exit?: number; signal?: string; timeout?: boolean; killed?: string }
 
 const missing = "Shell command output is no longer available."
+/** unavailable — documented for Open MAGO Kit API/type reference. */
 export const unavailable: Shell.Output = {
   output: missing,
   cursor: Buffer.byteLength(missing),
@@ -20,6 +28,7 @@ export const unavailable: Shell.Output = {
   truncated: false,
 }
 
+/** output — documented for Open MAGO Kit API/type reference. */
 export function output(result: Result): Output {
   return {
     output: result.capture?.output ?? unavailable.output,
@@ -34,6 +43,7 @@ export function output(result: Result): Output {
 // What the model gets for a command stopped because the user interrupted its call (`message`): the output so far,
 // where the full output is, and the shell ID, even when the output fits (which `output` leaves unsaid). `output` and
 // `notice` are its two parts, so a renderer can show the output like a finished call's, then the notice.
+/** interrupted — documented for Open MAGO Kit API/type reference. */
 export function interrupted(result: Result) {
   const capture = result.capture
   const stopping = result.info.status === "running" ? "; it is still being stopped" : ""
@@ -48,6 +58,7 @@ export function interrupted(result: Result) {
   return { output, notice, message: output ? `${output}\n\n${notice}` : notice }
 }
 
+/** notice — documented for Open MAGO Kit API/type reference. */
 export function notice(output: Pick<Output, "exit" | "signal" | "timeout" | "killed">, timeout?: number) {
   if (output.killed !== undefined) return output.killed
   if (output.timeout)
@@ -63,6 +74,7 @@ function exitCode(output: Pick<Output, "exit" | "signal">) {
   return signal === undefined ? "unknown" : `${128 + signal} (${output.signal})`
 }
 
+/** metadata — documented for Open MAGO Kit API/type reference. */
 export function metadata(output: Output) {
   return {
     truncated: output.truncated,
@@ -73,6 +85,7 @@ export function metadata(output: Output) {
   }
 }
 
+/** notification — documented for Open MAGO Kit API/type reference. */
 export function notification(input: {
   shellID: string
   jobID?: string
@@ -96,6 +109,7 @@ export function notification(input: {
   }
 }
 
+/** userNotification — documented for Open MAGO Kit API/type reference. */
 export function userNotification(result: Result) {
   const captured = output(result)
   const status =

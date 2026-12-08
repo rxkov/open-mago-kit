@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/solid-router-cleanup.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { MetaProvider, Title } from "@solidjs/meta"
 import { MemoryRouter, Route, createMemoryHistory, useParams } from "@solidjs/router"

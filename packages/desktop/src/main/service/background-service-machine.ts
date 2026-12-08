@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/service/background-service-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as BackgroundServiceMachine from "./background-service-machine"
 
 import { Cause, Effect, Exit, FiberSet } from "effect"
@@ -42,6 +48,7 @@ export type State =
   | { readonly status: "failed"; readonly attempt: number; readonly error: Error; readonly last: Data | undefined }
   | { readonly status: "disposed" }
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export type Event =
   | { readonly type: "connection.requested"; readonly reply: Reply }
   | { readonly type: "reconnect.requested"; readonly reply: Reply }
@@ -53,6 +60,7 @@ export type Event =
   | { readonly type: "verify.failed"; readonly attempt: number; readonly error: Error }
   | { readonly type: "disposed" }
 
+/** Command — documented for Open MAGO Kit API/type reference. */
 export type Command =
   | { readonly type: "connect"; readonly attempt: number; readonly mode: ConnectMode }
   | { readonly type: "verify"; readonly attempt: number }
@@ -60,6 +68,7 @@ export type Command =
   | { readonly type: "resolve"; readonly replies: readonly Reply[]; readonly data: Data }
   | { readonly type: "reject"; readonly replies: readonly Reply[]; readonly error: Error }
 
+/** Transition — documented for Open MAGO Kit API/type reference. */
 export type Transition = {
   readonly state: State
   readonly commands: readonly Command[]
@@ -67,6 +76,7 @@ export type Transition = {
 
 const DISPOSED_ERROR = new Error("Background service is disposed")
 
+/** initialTransition — documented for Open MAGO Kit API/type reference. */
 export function initialTransition(): Transition {
   return {
     state: { status: "connecting", attempt: 1, waiters: [] },
@@ -74,6 +84,7 @@ export function initialTransition(): Transition {
   }
 }
 
+/** transition — documented for Open MAGO Kit API/type reference. */
 export function transition(state: State, event: Event): Transition {
   if (state.status === "disposed") {
     if (event.type === "connection.requested" || event.type === "reconnect.requested")

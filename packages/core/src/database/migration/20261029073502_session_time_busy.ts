@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/migration/20261029073502_session_time_busy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import type { DatabaseMigration } from "../migration.js"
 

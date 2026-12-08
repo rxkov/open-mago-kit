@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/timeline/diagram.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { renderTimelineDiagram } from "./diagram.js"
 import { drawTimelineDiagramGrid } from "./drawing.js"

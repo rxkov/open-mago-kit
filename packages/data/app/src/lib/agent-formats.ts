@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/lib/agent-formats.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { MarketDay, ModelUsagePoint, UsagePoint } from "@opencode/data-core/domain/home"
 import { translate } from "../i18n"
 import {
@@ -25,6 +31,7 @@ type CompareModel = ComparePageData["models"][number]
 
 const regions = new Intl.DisplayNames(["en"], { type: "region" })
 
+/** homeMarkdown — documented for Open MAGO Kit API/type reference. */
 export function homeMarkdown(data: HomePageData) {
   const summary = homeSummary("en", data)
   const latest = data.market.daily.at(-1)
@@ -129,6 +136,7 @@ export function homeMarkdown(data: HomePageData) {
   )
 }
 
+/** homeJson — documented for Open MAGO Kit API/type reference. */
 export function homeJson(data: HomePageData) {
   return {
     page: pageUrl("/data/"),
@@ -179,6 +187,7 @@ export function homeJson(data: HomePageData) {
   }
 }
 
+/** labMarkdown — documented for Open MAGO Kit API/type reference. */
 export function labMarkdown(data: LabPageData) {
   const lab = data.lab
   if (!lab) return undefined
@@ -221,6 +230,7 @@ export function labMarkdown(data: LabPageData) {
   )
 }
 
+/** labJson — documented for Open MAGO Kit API/type reference. */
 export function labJson(data: LabPageData) {
   const lab = data.lab
   if (!lab) return undefined
@@ -253,6 +263,7 @@ export function labJson(data: LabPageData) {
   }
 }
 
+/** modelMarkdown — documented for Open MAGO Kit API/type reference. */
 export function modelMarkdown(data: ModelPageData, name: string) {
   const entry = data.catalog.entry
   const stats = data.stats
@@ -345,6 +356,7 @@ export function modelMarkdown(data: ModelPageData, name: string) {
   )
 }
 
+/** modelJson — documented for Open MAGO Kit API/type reference. */
 export function modelJson(data: ModelPageData, name: string) {
   const entry = data.catalog.entry
   const stats = data.stats
@@ -412,6 +424,7 @@ export function modelJson(data: ModelPageData, name: string) {
   }
 }
 
+/** compareMarkdown — documented for Open MAGO Kit API/type reference. */
 export function compareMarkdown(data: ComparePageData, params: string[]) {
   const [first, second] = data.models
   if (!first || !second || data.models.some((model) => !model.entry && !model.stats)) return undefined
@@ -462,6 +475,7 @@ export function compareMarkdown(data: ComparePageData, params: string[]) {
   )
 }
 
+/** llmsTxt — documented for Open MAGO Kit API/type reference. */
 export function llmsTxt(home: HomePageData, catalog: ModelCatalog) {
   return markdown(
     "# OpenCode Data",

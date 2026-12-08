@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/gen/grammars.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Writes assets/queries/<filetype>/highlights.scm: the highlight queries the TypeScript TUI uses, so the linked
 // grammars capture the same names. The TUI's 34 grammars take theirs from packages/tui/src/parsers-config.ts,
 // downloaded and joined as Core's DownloadUtils.fetchHighlightQueries does. Core's own grammars (JavaScript,

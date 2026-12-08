@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/bar.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, onCleanup, Show, untrack } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
 import { IconButton } from "@opencode/ui/icon-button"
@@ -156,6 +162,7 @@ function CopyCell(props: { inline?: boolean; label: string; onClick?: () => void
   )
 }
 
+/** DebugBar — documented for Open MAGO Kit API/type reference. */
 export default function DebugBar(props: {
   /** The dev server's layout tools: the direction and focus toggles. */
   devTools?: boolean

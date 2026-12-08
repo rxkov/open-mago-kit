@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/machine/iroh.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Iroh from "./iroh.js"
 
 import type { BiStream, Endpoint, Incoming } from "@number0/iroh"

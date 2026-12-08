@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/utils/partial-json-options.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /*
  * Adapted from partial-json by the Promplate Dev Team:
  * https://github.com/promplate/partial-json-parser-js/blob/main/src/options.ts
@@ -49,10 +55,15 @@ export const INFINITY = 0b010000000
  */
 export const _INFINITY = 0b100000000
 
+/** INF — documented for Open MAGO Kit API/type reference. */
 export const INF = INFINITY | _INFINITY
+/** SPECIAL — documented for Open MAGO Kit API/type reference. */
 export const SPECIAL = NULL | BOOL | INF | NAN
+/** ATOM — documented for Open MAGO Kit API/type reference. */
 export const ATOM = STR | NUM | SPECIAL
+/** COLLECTION — documented for Open MAGO Kit API/type reference. */
 export const COLLECTION = ARR | OBJ
+/** ALL — documented for Open MAGO Kit API/type reference. */
 export const ALL = ATOM | COLLECTION
 
 /**

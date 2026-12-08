@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/src/service-timing.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type EnsureTiming = {
   readonly pollInterval: number
   readonly requestTimeout: number
@@ -13,6 +19,7 @@ const timings = new WeakMap<object, EnsureTiming>()
 // A freshly spawned service registers in ~250 ms, so the poll cadence is a large share of the
 // time a client waits for it. Probes are sequential, so the wait between them only matters while
 // the connection is refused; both variants give up after promiseTimeout of wall-clock time.
+/** defaultEnsureTiming — documented for Open MAGO Kit API/type reference. */
 export const defaultEnsureTiming: EnsureTiming = {
   pollInterval: 25,
   requestTimeout: 2_000,
@@ -23,11 +30,13 @@ export const defaultEnsureTiming: EnsureTiming = {
   stopPollAttempts: 100,
 }
 
+/** ensureTiming — documented for Open MAGO Kit API/type reference. */
 export function ensureTiming(options: object) {
   return timings.get(options) ?? defaultEnsureTiming
 }
 
 // Keep test timing out of the public lifecycle option types.
+/** withEnsureTiming — documented for Open MAGO Kit API/type reference. */
 export function withEnsureTiming<A extends object>(options: A, overrides: Partial<EnsureTiming>): A {
   timings.set(options, { ...defaultEnsureTiming, ...overrides })
   return options

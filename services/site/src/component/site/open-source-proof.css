@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/open-source-proof.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-page="home"] [data-component="oss-proof"] {
   --avatar: 32px;
   --avatar-gap: 4px;

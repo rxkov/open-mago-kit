@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/tool-count-label.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo } from "solid-js"
 import { AnimatedNumber } from "@opencode/ui/animated-number"
 import { pluralCategory, pluralKey, useI18n, type UiI18nPluralKey } from "@opencode/ui/context/i18n"
@@ -29,6 +35,7 @@ function common(one: string, other: string) {
   }
 }
 
+/** AnimatedCountLabel — documented for Open MAGO Kit API/type reference. */
 export function AnimatedCountLabel(props: { count: number; plural: UiI18nPluralKey; class?: string }) {
   const i18n = useI18n()
   const category = createMemo(() => pluralCategory(i18n.locale(), Math.round(props.count)))

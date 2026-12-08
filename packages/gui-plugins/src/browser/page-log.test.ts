@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/page-log.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, expect, jest, setSystemTime, test } from "bun:test"
 import { createPageLog, exitCodeHex, logOrigin, PROCESS_ACCOUNT_MS, processMemory, setupFailure } from "./page-log"
 

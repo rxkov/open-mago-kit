@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/context/catalog-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long one load of the provider and model catalogs may take before it counts as failed. */
 export const CATALOG_LOAD_TIMEOUT_MS = 15_000
 
@@ -19,6 +25,7 @@ export type CatalogPhase =
   | { readonly kind: "loaded" }
   | { readonly kind: "failed" }
 
+/** CatalogState — documented for Open MAGO Kit API/type reference. */
 export type CatalogState<Data> =
   | {
       readonly status: "open"
@@ -30,6 +37,7 @@ export type CatalogState<Data> =
     }
   | { readonly status: "disposed" }
 
+/** CatalogEvent — documented for Open MAGO Kit API/type reference. */
 export type CatalogEvent<Data> =
   | { readonly type: "input.changed"; readonly active: boolean; readonly target: CatalogTarget<Data> | undefined }
   | { readonly type: "load.succeeded"; readonly attempt: number }
@@ -41,21 +49,25 @@ export type CatalogEvent<Data> =
   | { readonly type: "retry.requested" }
   | { readonly type: "disposed" }
 
+/** CatalogEffect — documented for Open MAGO Kit API/type reference. */
 export type CatalogEffect<Data> =
   | { readonly type: "load"; readonly attempt: number; readonly target: CatalogTarget<Data> }
   | { readonly type: "schedule-retry"; readonly attempt: number; readonly delay: number }
   /** Stops waiting for an attempt's load or retry timer; its result, if any, is ignored. */
   | { readonly type: "cancel"; readonly attempt: number }
 
+/** CatalogTransition — documented for Open MAGO Kit API/type reference. */
 export type CatalogTransition<Data> = {
   readonly state: CatalogState<Data>
   readonly effects: readonly CatalogEffect<Data>[]
 }
 
+/** createCatalogState — documented for Open MAGO Kit API/type reference. */
 export function createCatalogState<Data>(): CatalogState<Data> {
   return { status: "open", issued: 0, active: false, target: undefined, phase: { kind: "idle" } }
 }
 
+/** transitionCatalog — documented for Open MAGO Kit API/type reference. */
 export function transitionCatalog<Data>(state: CatalogState<Data>, event: CatalogEvent<Data>): CatalogTransition<Data> {
   if (state.status === "disposed") return { state, effects: [] }
 

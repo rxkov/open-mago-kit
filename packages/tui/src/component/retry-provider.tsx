@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/retry-provider.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   CliRenderer,
   RGBA,
@@ -180,6 +186,7 @@ export class RetryProviderRenderable extends TextNodeRenderable {
 
 extend({ retry_provider: RetryProviderRenderable })
 
+/** RetryProvider — documented for Open MAGO Kit API/type reference. */
 export function RetryProvider(props: { value: Value; enabled: boolean }) {
   // Solid's text-node reconciler only applies inline styles; control the custom span through its ref.
   return (

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/voice.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Voice from "./voice.js"
 
 import { type AIError } from "@opencode/ai/effect"
@@ -18,6 +24,7 @@ import { Integration } from "./integration.js"
 import { Model } from "./model.js"
 import { ModelsDev } from "./models-dev.js"
 
+/** ModelInfo — documented for Open MAGO Kit API/type reference. */
 export interface ModelInfo {
   readonly model: string
   readonly name: string
@@ -27,35 +34,43 @@ export interface ModelInfo {
   readonly available: boolean
 }
 
+/** Models — documented for Open MAGO Kit API/type reference. */
 export interface Models {
   readonly models: readonly ModelInfo[]
   readonly default?: string
 }
 
+/** SessionInput — documented for Open MAGO Kit API/type reference. */
 export interface SessionInput {
   readonly model: string
   readonly session?: RealtimeSession
   readonly transport: RealtimeTransportInput
 }
 
+/** InvalidRequestError — documented for Open MAGO Kit API/type reference. */
 export class InvalidRequestError extends Schema.TaggedError<InvalidRequestError>()("Voice.InvalidRequestError", {
   message: Schema.String,
 }) {}
 
+/** UnavailableError — documented for Open MAGO Kit API/type reference. */
 export class UnavailableError extends Schema.TaggedError<UnavailableError>()("Voice.UnavailableError", {
   message: Schema.String,
   service: Schema.optional(Schema.String),
 }) {}
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export type Error = InvalidRequestError | UnavailableError
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly models: () => Effect.Effect<Models>
   readonly session: (input: SessionInput) => Effect.Effect<RealtimeTransport, Error>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Voice") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -163,6 +178,7 @@ export const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

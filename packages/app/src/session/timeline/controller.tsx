@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/controller.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageInfo } from "@opencode/client/promise"
 import { DialogFooter, DialogHeader, DialogTitleGroup, Dialog } from "@opencode/ui/dialog"
 import { Button } from "@opencode/ui/button"
@@ -64,12 +70,14 @@ const taskDescription = (message: SessionMessageInfo, sessionID: string): string
   return undefined
 }
 
+/** TimelineSessionSource — documented for Open MAGO Kit API/type reference. */
 export type TimelineSessionSource = {
   identity: Pick<SessionModel["identity"], "params" | "sessionID" | "sessionKey">
   data: Pick<SessionModel["data"], "info" | "parent" | "parentID" | "status">
   history: Pick<SessionModel["history"], "messages">
 }
 
+/** createTimelineController — documented for Open MAGO Kit API/type reference. */
 export function createTimelineController(input: {
   session: TimelineSessionSource
   active: Accessor<boolean>
@@ -510,4 +518,5 @@ export function createTimelineController(input: {
   }
 }
 
+/** TimelineController — documented for Open MAGO Kit API/type reference. */
 export type TimelineController = ReturnType<typeof createTimelineController>

@@ -1,5 +1,12 @@
+/**
+ * @file packages/mago-kit/tool-pane/client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type ToolPaneEvent, type ToolPaneEventInput, validateToolPaneEvent } from "./contract"
 
+/** ToolPaneEnvelopeRefs — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneEnvelopeRefs = {
   event_id: string
   pane_id: string
@@ -14,11 +21,13 @@ export type ToolPaneEnvelopeRefs = {
   sequence: number
 }
 
+/** ToolPaneEnvelopeClient — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneEnvelopeClient = {
   dispatch(input: ToolPaneEventInput): ToolPaneEvent
   refs(input: ToolPaneEventInput): ToolPaneEnvelopeRefs
 }
 
+/** toolPaneEnvelopeRefs — documented for Open MAGO Kit API/type reference. */
 export function toolPaneEnvelopeRefs(event: ToolPaneEvent): ToolPaneEnvelopeRefs {
   return {
     event_id: event.event_id,
@@ -35,6 +44,7 @@ export function toolPaneEnvelopeRefs(event: ToolPaneEvent): ToolPaneEnvelopeRefs
   }
 }
 
+/** createToolPaneEnvelopeClient — documented for Open MAGO Kit API/type reference. */
 export function createToolPaneEnvelopeClient(dispatch: (event: ToolPaneEvent) => void): ToolPaneEnvelopeClient {
   return {
     dispatch(input) {

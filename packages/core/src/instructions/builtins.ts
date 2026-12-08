@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/instructions/builtins.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as InstructionBuiltIns from "./builtins.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -14,11 +20,13 @@ export interface Cwd {
   readonly machine?: string
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /** Loads the built-in instructions, with the session's working directory when it has one. */
   readonly load: (input?: { readonly cwd?: Cwd }) => Effect.Effect<Instructions.List>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/InstructionBuiltIns") {}
 
 const layer = Layer.effect(
@@ -100,4 +108,5 @@ const box = (lines: ReadonlyArray<string>) => ["<env>", ...lines, "</env>"].join
 const preferTemporary = (path: string) =>
   `  Prefer ${path} over generic system temporary directories such as /tmp; it is pre-created and approved for external access.`
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({ service: Service, layer, deps: [Global.node, Location.node] })

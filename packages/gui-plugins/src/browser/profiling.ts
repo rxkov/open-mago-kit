@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profiling.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { WebContents } from "electron"
 import { Browser } from "@opencode/plugin-browser/rpc"
 import { gzipSync, gunzipSync } from "node:zlib"

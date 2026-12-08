@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/models-dev.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "path"
 import { describe, expect } from "bun:test"
 import { Document, Event, Info } from "@opencode/schema/config"

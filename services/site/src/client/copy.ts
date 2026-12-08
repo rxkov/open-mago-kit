@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/copy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { copyWithFeedback } from "~/component/site/copy-feedback"
 import { checkPath, copyPath } from "~/component/site/icon-paths"
 import { t } from "./dom"

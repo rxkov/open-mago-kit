@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/file-access.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as FileAccess from "./file-access.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -16,7 +22,9 @@ import { AbsolutePath } from "./schema.js"
 import type { SessionErrors } from "./session/error.js"
 import type { Tool } from "./tool.js"
 
+/** Kind — documented for Open MAGO Kit API/type reference. */
 export const Kind = Schema.Literals(["file", "directory"])
+/** Kind — documented for Open MAGO Kit API/type reference. */
 export type Kind = typeof Kind.Type
 
 /** @deprecated Use Environment.Place. Removed in the next minor. */
@@ -24,6 +32,7 @@ export const Place = Environment.Place
 /** @deprecated Use Environment.Place. Removed in the next minor. */
 export type Place = Environment.Place
 
+/** ResolveInput — documented for Open MAGO Kit API/type reference. */
 export const ResolveInput = Schema.Struct({
   path: Schema.String,
   /** Selects the external approval boundary; it does not validate the target type. */
@@ -31,8 +40,10 @@ export const ResolveInput = Schema.Struct({
   /** The directory and machine the text was written in, for a path derived from an existing target. */
   base: Environment.Place.pipe(Schema.optional),
 })
+/** ResolveInput — documented for Open MAGO Kit API/type reference. */
 export type ResolveInput = typeof ResolveInput.Type
 
+/** ExternalDirectoryAuthorization — documented for Open MAGO Kit API/type reference. */
 export interface ExternalDirectoryAuthorization {
   readonly action: "external_directory"
   /** Lexical directory used as the external approval boundary. */
@@ -41,6 +52,7 @@ export interface ExternalDirectoryAuthorization {
   readonly save: string
 }
 
+/** Target — documented for Open MAGO Kit API/type reference. */
 export interface Target {
   readonly absolute: AbsolutePath
   /** Location-relative for internal paths, absolute for external paths. */
@@ -52,6 +64,7 @@ export interface Target {
   readonly machine?: Environment.ID
 }
 
+/** externalDirectoryRequest — documented for Open MAGO Kit API/type reference. */
 export function externalDirectoryRequest(targets: readonly Target[]) {
   const external = Array.dedupeWith(
     targets.flatMap((target) => (target.externalDirectory ? [target.externalDirectory] : [])),
@@ -75,13 +88,16 @@ export const key = (target: { readonly absolute: string; readonly environment: {
 /** The rule "always" saves for a file action: every file on the target's machine. */
 export const always = (target: Target) => (target.machine ? EnvironmentPath.format(target.machine, "*") : "*")
 
+/** Invocation — documented for Open MAGO Kit API/type reference. */
 export type Invocation = Pick<Tool.Context, "sessionID" | "agent" | "messageID" | "id">
 
+/** ReadOptions — documented for Open MAGO Kit API/type reference. */
 export interface ReadOptions {
   /** A target already authorized by this invocation, used for filename recovery. */
   readonly siblingOf: Target
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /**
    * Where a typed path points, from its text: no disk is touched and no machine is called. Only a path that starts at
@@ -105,6 +121,7 @@ export interface Interface {
   ) => Effect.Effect<Target, Environment.Failed | Permission.Error | SessionErrors.NotFoundError>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/FileAccess") {}
 
 /** Expand a leading ~ and normalize Windows shell paths before lexical resolution. */
@@ -345,6 +362,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

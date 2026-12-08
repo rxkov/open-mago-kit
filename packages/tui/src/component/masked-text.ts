@@ -1,8 +1,15 @@
+/**
+ * @file packages/tui/src/component/masked-text.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { OptimizedBuffer, RGBA, TargetChannel, TextRenderable } from "@opentui/core"
 
 const TRANSPARENT = RGBA.fromValues(0, 0, 0, 0)
 const CONTINUATION = 0xc0000000 | 0
 
+/** MaskedTextRenderable — documented for Open MAGO Kit API/type reference. */
 export class MaskedTextRenderable extends TextRenderable {
   protected readonly matrix = new Float32Array(16)
   private scratch: OptimizedBuffer | undefined

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/file-write.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as FileWrite from "./file-write.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -12,16 +18,19 @@ import { Permission } from "./permission.js"
 import type { SessionErrors } from "./session/error.js"
 import { fileDiff } from "./tool/plugin/file-diff.js"
 
+/** WriteInput — documented for Open MAGO Kit API/type reference. */
 export interface WriteInput {
   readonly path: string
   readonly content: string
 }
 
+/** Written — documented for Open MAGO Kit API/type reference. */
 export interface Written extends FileMutation.TextWriteResult {
   /** The file text after a formatter ran on it. */
   readonly formatted?: string
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /** Resolve a file to write and obtain external-directory approval. */
   readonly target: (
@@ -49,6 +58,7 @@ export interface Interface {
   >
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/FileWrite") {}
 
 const layer = Layer.effect(
@@ -103,6 +113,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

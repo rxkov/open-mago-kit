@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_dns_records.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from recon.dns_records import enum_records
 
 

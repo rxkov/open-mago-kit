@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/host-display.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** The longest host a prompt, bar or list names as text; the address bar elides its own from the left instead. */
 export const HOST_MAX = 64
 

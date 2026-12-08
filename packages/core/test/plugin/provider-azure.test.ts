@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider-azure.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { chmod } from "node:fs/promises"
 import { Agent } from "@opencode/core/agent"
 import { Bus } from "@opencode/core/bus"

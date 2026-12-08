@@ -1,9 +1,17 @@
+/**
+ * @file packages/tui/src/devtools/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as DevTools from "."
 
 import { createSignal } from "solid-js"
 
+/** Value — documented for Open MAGO Kit API/type reference. */
 export type Value = string | number | boolean | null
 
+/** Group — documented for Open MAGO Kit API/type reference. */
 export type Group = Readonly<{
   id: string
   title: string
@@ -12,6 +20,7 @@ export type Group = Readonly<{
 
 const [groups, setGroups] = createSignal<readonly Group[]>([])
 
+/** register — documented for Open MAGO Kit API/type reference. */
 export function register(input: { id: string; title: string }) {
   setGroups((groups) => {
     if (groups.some((group) => group.id === input.id)) {
@@ -38,4 +47,5 @@ export function register(input: { id: string; title: string }) {
   }
 }
 
+/** data — documented for Open MAGO Kit API/type reference. */
 export const data = groups

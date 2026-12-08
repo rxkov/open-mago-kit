@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/src/new-session/commands.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useDialog } from "@opencode/ui/context/dialog"
 import { useSettingsCommand } from "@/settings/command"
 import { useCommand } from "@/shell/commands/command"
 import { useLanguage } from "@/runtime/i18n/language"
 import { projectSearchCommand } from "@/shell/titlebar/titlebar"
 
+/** useNewSessionCommands — documented for Open MAGO Kit API/type reference. */
 export function useNewSessionCommands(input: {
   restoreFocus: (cursor?: number) => void
   project: {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/inbox-list.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { createEffect, createMemo, For, Show } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -282,10 +288,13 @@ export default {
   },
 }
 
+/** Mixed — documented for Open MAGO Kit API/type reference. */
 export const Mixed = {}
 
+/** CurrentSession — documented for Open MAGO Kit API/type reference. */
 export const CurrentSession = { args: { currentCount: 1, selectedSession: "current-0" } }
 
+/** CurrentOnly — documented for Open MAGO Kit API/type reference. */
 export const CurrentOnly = {
   args: {
     currentCount: 1,
@@ -298,12 +307,15 @@ export const CurrentOnly = {
   },
 }
 
+/** RecentOnly — documented for Open MAGO Kit API/type reference. */
 export const RecentOnly = { args: { needsCount: 0, workingCount: 0 } }
 
+/** NeedsAttention — documented for Open MAGO Kit API/type reference. */
 export const NeedsAttention = {
   args: { needsCount: 4, recentCount: 0, workingCount: 0, pinnedCount: 0, archivedCount: 0 },
 }
 
+/** WorkingOnly — documented for Open MAGO Kit API/type reference. */
 export const WorkingOnly = {
   args: {
     needsCount: 0,
@@ -315,28 +327,40 @@ export const WorkingOnly = {
   },
 }
 
+/** WorkingCollapsed — documented for Open MAGO Kit API/type reference. */
 export const WorkingCollapsed = { args: { workingExpanded: false, selectedSession: "working-0" } }
 
+/** Empty — documented for Open MAGO Kit API/type reference. */
 export const Empty = {
   args: { needsCount: 0, recentCount: 0, workingCount: 0, pinnedCount: 0, archivedCount: 0 },
 }
 
+/** NeverRun — documented for Open MAGO Kit API/type reference. */
 export const NeverRun = { args: { neverRun: true } }
 
+/** CurrentPastLimit — documented for Open MAGO Kit API/type reference. */
 export const CurrentPastLimit = { args: { currentCount: 1, recentCount: 10, selectedSession: "current-0" } }
 
+/** ArchivedCurrent — documented for Open MAGO Kit API/type reference. */
 export const ArchivedCurrent = { args: { currentCount: 1, currentArchived: true, selectedSession: "current-0" } }
 
+/** MoreRecent — documented for Open MAGO Kit API/type reference. */
 export const MoreRecent = { args: { recentCount: 16 } }
 
+/** Dense — documented for Open MAGO Kit API/type reference. */
 export const Dense = { args: { needsCount: 4, recentCount: 10, workingCount: 5 } }
 
+/** Narrow — documented for Open MAGO Kit API/type reference. */
 export const Narrow = { args: { width: 136 } }
 
+/** ShortSidebar — documented for Open MAGO Kit API/type reference. */
 export const ShortSidebar = { args: { height: 360 } }
 
+/** Loading — documented for Open MAGO Kit API/type reference. */
 export const Loading = { args: { loading: true } }
 
+/** RecentExpanded — documented for Open MAGO Kit API/type reference. */
 export const RecentExpanded = { args: { recentCount: 16, recentExpanded: true } }
 
+/** ArchivedOnly — documented for Open MAGO Kit API/type reference. */
 export const ArchivedOnly = { args: { needsCount: 0, recentCount: 0, workingCount: 0, pinnedCount: 0 } }

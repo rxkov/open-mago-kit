@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/osint/osint.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { OsintWorkbench } from "./osint"
 import osintStyles from "./osint.css?inline"
 import { osintFindings, osintGraph, osintModules, osintProfile, osintRuns, osintStats } from "./fixtures"
@@ -94,18 +100,25 @@ export default {
   ),
 }
 
+/** Overview — documented for Open MAGO Kit API/type reference. */
 export const Overview = { args: { screen: "overview" } }
 
+/** Catalog — documented for Open MAGO Kit API/type reference. */
 export const Catalog = { args: { screen: "catalog" } }
 
+/** RunActiveGated — documented for Open MAGO Kit API/type reference. */
 export const RunActiveGated = { args: { screen: "run" } }
 
+/** Findings — documented for Open MAGO Kit API/type reference. */
 export const Findings = { args: { screen: "findings" } }
 
+/** Graph — documented for Open MAGO Kit API/type reference. */
 export const Graph = { args: { screen: "graph" } }
 
+/** History — documented for Open MAGO Kit API/type reference. */
 export const History = { args: { screen: "history" } }
 
+/** Empty — documented for Open MAGO Kit API/type reference. */
 export const Empty = {
   render: () => (
     <div style={{ height: "720px" }}>

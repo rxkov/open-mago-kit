@@ -1,6 +1,13 @@
+/**
+ * @file packages/tui/src/prompt/part.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { WidthMethod } from "@opentui/core"
 import { promptOffsetIndex } from "./display"
 
+/** expandPastedTextPlaceholders — documented for Open MAGO Kit API/type reference. */
 export function expandPastedTextPlaceholders(
   text: string,
   pasted: readonly { text: string; source: { text: string; start?: number } }[],
@@ -16,6 +23,7 @@ export function expandPastedTextPlaceholders(
   return result + text.slice(cursor)
 }
 
+/** expandTrackedPastedText — documented for Open MAGO Kit API/type reference. */
 export function expandTrackedPastedText(
   text: string,
   ranges: { start: number; end: number; text: string }[],

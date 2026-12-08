@@ -1,8 +1,15 @@
+/**
+ * @file packages/app/src/session/timeline/follow.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, untrack, type Accessor } from "solid-js"
 import { createFollowState, followAnchor, isFollowing, transitionFollow, type FollowEvent } from "./machine"
 
 // Each session gets a fresh machine. Reading the state recomputes it for a changed key, so a view that mounts for the
 // new session starts out following, whatever order the flush runs its computations in.
+/** createTimelineFollow — documented for Open MAGO Kit API/type reference. */
 export function createTimelineFollow(sessionKey: Accessor<string>) {
   const machine = createMemo(() => {
     sessionKey()
@@ -37,4 +44,5 @@ export function createTimelineFollow(sessionKey: Accessor<string>) {
   }
 }
 
+/** TimelineFollow — documented for Open MAGO Kit API/type reference. */
 export type TimelineFollow = ReturnType<typeof createTimelineFollow>

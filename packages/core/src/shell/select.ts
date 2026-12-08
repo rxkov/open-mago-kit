@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/shell/select.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ShellSelect from "./select.js"
 
 import path from "path"
@@ -23,36 +29,44 @@ const META: Record<string, { deny?: boolean; login?: boolean; ps?: boolean }> = 
   zsh: { login: true },
 }
 
+/** Item — documented for Open MAGO Kit API/type reference. */
 export type Item = {
   path: string
   name: string
   acceptable: boolean
 }
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export const Options = Schema.Struct({
   gitbash: Schema.optional(Schema.String),
 })
+/** Options — documented for Open MAGO Kit API/type reference. */
 export type Options = typeof Options.Type
 
 type Data = {
   shell?: string
 }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export type Editor = {
   configure: (shell: string) => void
 }
 
+/** ResolveInput — documented for Open MAGO Kit API/type reference. */
 export type ResolveInput = {
   priority: "config" | "compat"
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   readonly resolve: (input: ResolveInput) => Effect.Effect<string>
   readonly list?: () => Effect.Effect<Item[]>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/ShellSelect") {}
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = {
   /** The configured shell changed, so whatever names the shell can refresh. */
   Updated: Bus.ephemeral({ type: "shell-select.updated", schema: {} }),
@@ -129,6 +143,7 @@ function select(file: string | undefined, options?: Options, opts?: { compatible
   return fallback(bin)
 }
 
+/** gitbash — documented for Open MAGO Kit API/type reference. */
 export function gitbash(options?: Options, bin?: string) {
   if (process.platform !== "win32") return
   if (options?.gitbash) return options.gitbash
@@ -145,15 +160,18 @@ function fallback(bin?: string) {
   return "/bin/sh"
 }
 
+/** name — documented for Open MAGO Kit API/type reference. */
 export function name(file: string) {
   if (process.platform === "win32") return path.win32.parse(FSUtil.windowsPath(file)).name.toLowerCase()
   return path.basename(file).toLowerCase()
 }
 
+/** login — documented for Open MAGO Kit API/type reference. */
 export function login(file: string) {
   return meta(file)?.login === true
 }
 
+/** ps — documented for Open MAGO Kit API/type reference. */
 export function ps(file: string) {
   return meta(file)?.ps === true
 }
@@ -168,6 +186,7 @@ function info(file: string, options?: Options, bin?: string): Item {
   }
 }
 
+/** args — documented for Open MAGO Kit API/type reference. */
 export function args(file: string, command: string) {
   const n = name(file)
   if (n === "cmd") return ["/c", command]
@@ -178,6 +197,7 @@ export function args(file: string, command: string) {
 }
 
 // Resolve afresh so removing a shell does not leave terminals using a stale cached path.
+/** environment — documented for Open MAGO Kit API/type reference. */
 export function environment(bin?: string, filter?: { compatible?: boolean }) {
   return select(process.env.SHELL, undefined, filter, bin)
 }
@@ -185,6 +205,7 @@ export function environment(bin?: string, filter?: { compatible?: boolean }) {
 let defaultConfigured: { bin?: string; value: string } | undefined
 let defaultCompatible: { bin?: string; value: string } | undefined
 
+/** resolve — documented for Open MAGO Kit API/type reference. */
 export function resolve(input: ResolveInput, configShell?: string, options?: Options, bin?: string) {
   const filter = input.priority === "compat" ? { compatible: true } : undefined
   if (configShell) return select(configShell, options, filter, bin)
@@ -201,6 +222,7 @@ resolve.reset = () => {
   defaultCompatible = undefined
 }
 
+/** list — documented for Open MAGO Kit API/type reference. */
 export async function list(options?: Options, bin?: string): Promise<Item[]> {
   const shells = process.platform === "win32" ? win(options, bin) : await unix()
   return shells.filter((shell) => executable(shell, options, bin)).map((shell) => info(shell, options, bin))
@@ -234,8 +256,10 @@ const layer = (options?: Options) =>
     }),
   )
 
+/** configured — documented for Open MAGO Kit API/type reference. */
 export function configured(options?: Options) {
   return makeLocationNode({ service: Service, layer: layer(options), deps: [Global.node, Bus.node] })
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = configured()

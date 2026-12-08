@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/navigation/segmented-control/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type IndicatorBox = {
   readonly x: number
   readonly width: number
@@ -13,6 +19,7 @@ export type SegmentedIndicatorState =
   | { readonly status: "placed"; readonly value: string; readonly box: IndicatorBox }
   | { readonly status: "disposed" }
 
+/** SegmentedIndicatorEvent — documented for Open MAGO Kit API/type reference. */
 export type SegmentedIndicatorEvent =
   | {
       readonly type: "measured"
@@ -22,22 +29,26 @@ export type SegmentedIndicatorEvent =
     }
   | { readonly type: "disposed" }
 
+/** SegmentedIndicatorEffect — documented for Open MAGO Kit API/type reference. */
 export type SegmentedIndicatorEffect =
   | { readonly type: "jump"; readonly box: IndicatorBox }
   | { readonly type: "animate"; readonly box: IndicatorBox }
   | { readonly type: "stop" }
 
+/** SegmentedIndicatorTransition — documented for Open MAGO Kit API/type reference. */
 export type SegmentedIndicatorTransition = {
   readonly state: SegmentedIndicatorState
   readonly effect: SegmentedIndicatorEffect | null
 }
 
+/** HIDDEN_INDICATOR — documented for Open MAGO Kit API/type reference. */
 export const HIDDEN_INDICATOR: SegmentedIndicatorState = Object.freeze({ status: "hidden" })
 
 const DISPOSED_INDICATOR: SegmentedIndicatorState = Object.freeze({ status: "disposed" })
 
 const STOP: SegmentedIndicatorEffect = Object.freeze({ type: "stop" })
 
+/** transitionSegmentedIndicator — documented for Open MAGO Kit API/type reference. */
 export function transitionSegmentedIndicator(
   state: SegmentedIndicatorState,
   event: SegmentedIndicatorEvent,
@@ -67,6 +78,7 @@ export function transitionSegmentedIndicator(
   return { state: next, effect: { type: event.reducedMotion ? "jump" : "animate", box: event.box } }
 }
 
+/** selectIndicatorReady — documented for Open MAGO Kit API/type reference. */
 export function selectIndicatorReady(state: SegmentedIndicatorState) {
   return state.status === "placed"
 }

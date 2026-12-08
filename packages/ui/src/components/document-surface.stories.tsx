@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/document-surface.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Index } from "solid-js"
 import { DocumentSurface } from "./document-surface"
 
@@ -35,8 +41,11 @@ export default {
   ),
 }
 
+/** SinglePage — documented for Open MAGO Kit API/type reference. */
 export const SinglePage = {}
 
+/** PageStack — documented for Open MAGO Kit API/type reference. */
 export const PageStack = { args: { pages: 3 } }
 
+/** Narrow — documented for Open MAGO Kit API/type reference. */
 export const Narrow = { args: { pages: 2, width: 300 } }

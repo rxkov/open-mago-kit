@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/prompt/stash.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "path"
 import { onMount } from "solid-js"
 import { createStore, produce, unwrap } from "solid-js/store"
@@ -6,13 +12,16 @@ import { useTuiPaths } from "../context/runtime"
 import { appendText, readText, writeText } from "../util/persistence"
 import { parsePromptInfo, type PromptInfo } from "./history"
 
+/** StashEntry — documented for Open MAGO Kit API/type reference. */
 export type StashEntry = {
   prompt: PromptInfo
   timestamp: number
 }
 
+/** MAX_STASH_ENTRIES — documented for Open MAGO Kit API/type reference. */
 export const MAX_STASH_ENTRIES = 50
 
+/** parsePromptStash — documented for Open MAGO Kit API/type reference. */
 export function parsePromptStash(text: string) {
   return text
     .split("\n")
@@ -33,6 +42,7 @@ export function parsePromptStash(text: string) {
     .slice(-MAX_STASH_ENTRIES)
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: usePromptStash, provider: PromptStashProvider } = createSimpleContext({
   name: "PromptStash",
   init: () => {

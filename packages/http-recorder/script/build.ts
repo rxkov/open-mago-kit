@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file packages/http-recorder/script/build.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { $ } from "bun"
 import { readdir, rm } from "node:fs/promises"
 

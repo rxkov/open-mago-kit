@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/recorded-scenarios.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Effect, Schema, Stream } from "effect"
 import {
@@ -17,6 +23,7 @@ import {
 import { LLMClient } from "../src/route.js"
 import { tool } from "../src/tool.js"
 
+/** weatherToolName — documented for Open MAGO Kit API/type reference. */
 export const weatherToolName = "get_weather"
 
 // A deterministic system prompt long enough to clear every supported provider's
@@ -24,6 +31,7 @@ export const weatherToolName = "get_weather"
 // Opus/Haiku 4.5: 4096 tokens; OpenAI/Gemini/Bedrock: lower). Built by repeating
 // a fixed sentence — the cassette replays bit-for-bit, so the exact text matters
 // only when re-recording with `RECORD=true`.
+/** LARGE_CACHEABLE_SYSTEM — documented for Open MAGO Kit API/type reference. */
 export const LARGE_CACHEABLE_SYSTEM = (() => {
   const sentence = "You are a concise, factual assistant. Answer precisely and avoid filler. Cite numbers when known. "
   // ~100 chars per sentence × 250 repeats ≈ 25,000 chars ≈ 5k+ tokens, safely
@@ -31,6 +39,7 @@ export const LARGE_CACHEABLE_SYSTEM = (() => {
   return sentence.repeat(250)
 })()
 
+/** weatherTool — documented for Open MAGO Kit API/type reference. */
 export const weatherTool = ToolDefinition.make({
   name: weatherToolName,
   description: "Get current weather for a city.",
@@ -42,6 +51,7 @@ export const weatherTool = ToolDefinition.make({
   },
 })
 
+/** weatherRuntimeTool — documented for Open MAGO Kit API/type reference. */
 export const weatherRuntimeTool = tool({
   name: weatherToolName,
   description: weatherTool.description,
@@ -53,6 +63,7 @@ export const weatherRuntimeTool = tool({
     ),
 })
 
+/** weatherToolLoopRequest — documented for Open MAGO Kit API/type reference. */
 export const weatherToolLoopRequest = (input: {
   readonly id: string
   readonly model: LanguageModel
@@ -70,6 +81,7 @@ export const weatherToolLoopRequest = (input: {
     temperature: input.temperature === false ? undefined : (input.temperature ?? 0),
   })
 
+/** goldenWeatherToolLoopRequest — documented for Open MAGO Kit API/type reference. */
 export const goldenWeatherToolLoopRequest = (input: {
   readonly id: string
   readonly model: LanguageModel
@@ -87,12 +99,15 @@ const restroomImage = () =>
     Effect.map((bytes) => Buffer.from(bytes).toString("base64")),
   )
 
+/** runWeatherToolLoop — documented for Open MAGO Kit API/type reference. */
 export const runWeatherToolLoop = (request: LLMRequest) =>
   ai.loop({ ...request, tools: [weatherRuntimeTool] }).pipe(Stream.runCollect)
 
+/** expectFinish — documented for Open MAGO Kit API/type reference. */
 export const expectFinish = (events: ReadonlyArray<LLMEvent>, reason: FinishReason) =>
   expect(events.at(-1)).toMatchObject({ type: "finish", reason: { normalized: reason } })
 
+/** expectWeatherToolLoop — documented for Open MAGO Kit API/type reference. */
 export const expectWeatherToolLoop = (events: ReadonlyArray<LLMEvent>) => {
   const finishes = events.filter(LLMEvent.is.finish)
   expect(finishes).toHaveLength(1)
@@ -118,11 +133,13 @@ export const expectWeatherToolLoop = (events: ReadonlyArray<LLMEvent>) => {
   expect(output.trim().length).toBeGreaterThan(0)
 }
 
+/** expectGoldenWeatherToolLoop — documented for Open MAGO Kit API/type reference. */
 export const expectGoldenWeatherToolLoop = (events: ReadonlyArray<LLMEvent>) => {
   expectWeatherToolLoop(events)
   expect(LLMResponse.text({ events }).trim()).toMatch(/^Paris is sunny\.?$/)
 }
 
+/** GoldenScenarioContext — documented for Open MAGO Kit API/type reference. */
 export interface GoldenScenarioContext {
   readonly id: string
   readonly model: LanguageModel
@@ -398,9 +415,13 @@ const goldenScenarios = {
   },
 } as const
 
+/** GoldenScenarioID — documented for Open MAGO Kit API/type reference. */
 export type GoldenScenarioID = keyof typeof goldenScenarios
+/** goldenScenarioTitle — documented for Open MAGO Kit API/type reference. */
 export const goldenScenarioTitle = (id: GoldenScenarioID) => goldenScenarios[id].title
+/** goldenScenarioTags — documented for Open MAGO Kit API/type reference. */
 export const goldenScenarioTags = (id: GoldenScenarioID) => [...goldenScenarios[id].tags]
+/** runGoldenScenario — documented for Open MAGO Kit API/type reference. */
 export const runGoldenScenario = (id: GoldenScenarioID, context: GoldenScenarioContext) =>
   goldenScenarios[id].run(context)
 
@@ -427,6 +448,7 @@ const pushText = (summary: Array<Record<string, unknown>>, type: "text" | "reaso
   summary.push({ type, value })
 }
 
+/** eventSummary — documented for Open MAGO Kit API/type reference. */
 export const eventSummary = (events: ReadonlyArray<LLMEvent>) => {
   const summary: Array<Record<string, unknown>> = []
   for (const event of events) {

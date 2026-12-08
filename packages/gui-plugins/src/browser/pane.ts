@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/pane.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeHttpClient } from "@effect/platform-node"
 import { homedir } from "node:os"
 import { Browser } from "@opencode/plugin-browser/rpc"
@@ -102,8 +108,10 @@ type PaneMachine = { state: PaneState }
 /** How often the pane notes each live page's process memory. */
 const MEMORY_SAMPLE_MS = 30_000
 
+/** Pane — documented for Open MAGO Kit API/type reference. */
 export type Pane = ReturnType<typeof createBrowserPane>
 
+/** createBrowserPane — documented for Open MAGO Kit API/type reference. */
 export function createBrowserPane(input: {
   readonly windows: Windows
   readonly t: (key: string) => string

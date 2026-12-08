@@ -1,9 +1,16 @@
+/**
+ * @file packages/tui/src/prompt/directory-completion.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { KeymapCommand } from "@opencode/plugin/tui/context"
 import type { OpenCodeClient } from "@opencode/client"
 import { measureEditText, type WidthMethod } from "@opentui/core"
 import path from "path"
 import { parseSlashHead } from "./parse"
 
+/** directoryAutocomplete — documented for Open MAGO Kit API/type reference. */
 export async function directoryAutocomplete(
   file: Pick<OpenCodeClient["file"], "list">,
   location: { directory: string },
@@ -26,6 +33,7 @@ export async function directoryAutocomplete(
   ]
 }
 
+/** slashArgumentAutocomplete — documented for Open MAGO Kit API/type reference. */
 export function slashArgumentAutocomplete(
   beforeCursor: string,
   widthMethod: WidthMethod,
@@ -50,6 +58,7 @@ export function slashArgumentAutocomplete(
   }
 }
 
+/** directoryAutocompleteSearch — documented for Open MAGO Kit API/type reference. */
 export function directoryAutocompleteSearch(query: string, directory: string, home: string) {
   if (query === "~") return { directory: home, prefix: "~/", query: "" }
   if (query.startsWith("~/")) return directorySearch(query.slice(2), home, "~/")
@@ -70,6 +79,7 @@ function directorySearch(query: string, root: string, prefix: string) {
   }
 }
 
+/** directoryAutocompleteResultValue — documented for Open MAGO Kit API/type reference. */
 export function directoryAutocompleteResultValue(
   directory: string,
   search: ReturnType<typeof directoryAutocompleteSearch>,
@@ -77,17 +87,20 @@ export function directoryAutocompleteResultValue(
   return search.prefix + directory.replace(/^[\\/]+/, "")
 }
 
+/** directoryAutocompleteExactValue — documented for Open MAGO Kit API/type reference. */
 export function directoryAutocompleteExactValue(value: string, search: ReturnType<typeof directoryAutocompleteSearch>) {
   if (!value || !search.prefix || search.query) return
   return value
 }
 
+/** directoryAutocompleteMatches — documented for Open MAGO Kit API/type reference. */
 export function directoryAutocompleteMatches(directory: string, query: string) {
   const value = directory.replace(/^[\\/]+/, "")
   if (!query && value.startsWith(".")) return false
   return value.toLowerCase().startsWith(query.toLowerCase())
 }
 
+/** directoryRecentValue — documented for Open MAGO Kit API/type reference. */
 export function directoryRecentValue(directory: string, home: string) {
   const relative = path.relative(home, directory)
   if (!relative) return "~"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/pty/run.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-PTY: runs one command with the TS CLI and with `opencode-native` under a fixed-size
 // pseudo-terminal, renders the output through OpenTUI's embedded terminal (which also answers the
 // program's terminal queries), and compares the OSC log, the screens at checkpoints, and the exit.
@@ -30,8 +36,10 @@ import {
 import { requestLog } from "../cli/run"
 import { diffRecords } from "../cli/diff"
 
+/** OscKind — documented for Open MAGO Kit API/type reference. */
 export type OscKind = "title" | "progress" | "status" | "clipboard" | "notify" | "other"
 
+/** PtyStep — documented for Open MAGO Kit API/type reference. */
 export type PtyStep = {
   // Written to the terminal as is, for example "\x03" for Ctrl+C, or "\x1b[O" to report a focus loss.
   keys?: string
@@ -75,6 +83,7 @@ export type PtyStep = {
   timeout?: number
 }
 
+/** PtyCase — documented for Open MAGO Kit API/type reference. */
 export type PtyCase = {
   args: string[]
   // Runs this program on each side instead of the CLI (`args` is then unused); `server` is the fake server's URL.
@@ -124,10 +133,12 @@ export type PtyCase = {
   verify?: (run: { requests: Logged[]; exit: number | undefined; screen: string[] }) => string[]
 }
 
+/** definePty — documented for Open MAGO Kit API/type reference. */
 export function definePty(value: PtyCase) {
   return value
 }
 
+/** runPty — documented for Open MAGO Kit API/type reference. */
 export async function runPty(side: Side, value: PtyCase) {
   const cols = value.cols ?? 100
   const rows = value.rows ?? 30
@@ -333,6 +344,7 @@ function allowDeviations(value: PtyCase, left: Record<string, unknown>, right: R
 }
 
 // OSC sequences in the order the program wrote them: ESC ] … terminated by BEL or ESC \.
+/** oscLog — documented for Open MAGO Kit API/type reference. */
 export function oscLog(text: string) {
   return [...text.matchAll(/\x1b\]([^\x07\x1b]*)(?:\x07|\x1b\\)/g)].map((match) => ({
     kind: oscKind(match[1]),
@@ -342,6 +354,7 @@ export function oscLog(text: string) {
 
 // The Kitty keyboard protocol sequences in the order the program wrote them: a query (`CSI ? u`), a push
 // (`CSI > flags u`), a pop (`CSI < count u`) or a set (`CSI = flags ; mode u`).
+/** keyboardLog — documented for Open MAGO Kit API/type reference. */
 export function keyboardLog(text: string) {
   return [...text.matchAll(/\x1b\[([?<>=][\d;]*)u/g)].map((match) => match[1])
 }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin-browser/src/wildcard.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Wildcard from "./wildcard.js"
 
 /**

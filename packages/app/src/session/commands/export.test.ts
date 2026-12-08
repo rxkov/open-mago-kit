@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/commands/export.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { SessionInfo, SessionMessageInfo } from "@opencode/client/promise"
 import type { ServerApi, ServerRequestOptions } from "@/runtime/server/api"

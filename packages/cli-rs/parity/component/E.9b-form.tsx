@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/E.9b-form.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixtures for the form prompt (packages/tui/src/routes/session/form.tsx), one per field kind plus the
 // review: crates/tui/tests/all/form_parity.rs. The Rust prompt sits in the session route of a 100x30 app, inside two

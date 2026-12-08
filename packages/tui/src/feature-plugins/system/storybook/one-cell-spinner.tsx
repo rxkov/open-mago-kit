@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/storybook/one-cell-spinner.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Plugin } from "@opencode/plugin/tui"
 import { TextAttributes, type ScrollBoxRenderable } from "@opentui/core"
 import { useTerminalDimensions } from "@opentui/solid"
@@ -286,6 +292,7 @@ function OneCellSpinnerStory(props: { context: Plugin.Context }) {
   )
 }
 
+/** oneCellSpinnerStory — documented for Open MAGO Kit API/type reference. */
 export const oneCellSpinnerStory: Story = {
   id: "one-cell-spinners",
   title: "one-cell spinners.",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/search-build.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionSearchBuild from "./search-build.js"
 
 import { Cause, Clock, Context, Effect, Exit, Latch, Layer } from "effect"
@@ -5,6 +11,7 @@ import { makeGlobalNode } from "@opencode/util/effect/app-node"
 import { Database } from "../database/database.js"
 import { SessionSearchIndex } from "./search-index.js"
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /**
    * Waits for {@link start}, then runs the one-time build of existing history until it is done, from its persisted
@@ -16,6 +23,7 @@ export interface Interface {
   readonly start: Effect.Effect<void>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/SessionSearchBuild") {}
 
 /** Pause between transactions so requests waiting on the JS thread or the write lock get a turn. */
@@ -33,6 +41,7 @@ const retryOnBusy = <A, E>(effect: Effect.Effect<A, E>): Effect.Effect<A, E> =>
     ),
   )
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -109,6 +118,7 @@ export const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({
   service: Service,
   layer,

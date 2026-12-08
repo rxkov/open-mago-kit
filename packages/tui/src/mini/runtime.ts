@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/runtime.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Top-level orchestrator for `opencode mini`.
 //
 // Wires the boot sequence, lifecycle (renderer + footer), stream transport,
@@ -65,6 +71,7 @@ type RunRuntimeInput = {
   config?: Pick<Config.Interface, "update">
 }
 
+/** RunDeferredInput — documented for Open MAGO Kit API/type reference. */
 export type RunDeferredInput = {
   host: MiniHost
   sdk: RunInput["sdk"]
@@ -89,6 +96,7 @@ type StreamTransportModule = Pick<
   "createSessionTransport" | "formatUnknownError"
 >
 
+/** RunRuntimeDeps — documented for Open MAGO Kit API/type reference. */
 export type RunRuntimeDeps = {
   createRuntimeLifecycle?: typeof createRuntimeLifecycle
   streamTransport?: Promise<StreamTransportModule>
@@ -1085,6 +1093,7 @@ async function runInteractiveRuntime(input: RunRuntimeInput, deps: RunRuntimeDep
 
 // Deferred mode paints before session resolution. The caller may back the
 // generated client with a transport that is still acquiring a daemon.
+/** runInteractiveDeferredMode — documented for Open MAGO Kit API/type reference. */
 export async function runInteractiveDeferredMode(input: RunDeferredInput, deps?: RunRuntimeDeps): Promise<void> {
   const sdk = input.sdk
 

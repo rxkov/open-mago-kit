@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/tabs/tabs.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo, SessionMessageUser } from "@opencode/client/promise"
 import type { ComposerSelection } from "@/composer/adapter"
 import { createSimpleContext } from "@opencode/ui/context"
@@ -50,12 +56,16 @@ import {
   type TabsHydrationEvent,
 } from "./hydration-machine"
 
+/** SessionTab — documented for Open MAGO Kit API/type reference. */
 export type SessionTab = typeof TabStorage.Session.Type
 
+/** DraftTab — documented for Open MAGO Kit API/type reference. */
 export type DraftTab = typeof TabStorage.Draft.Type
 
+/** Tab — documented for Open MAGO Kit API/type reference. */
 export type Tab = typeof TabStorage.Tab.Type
 
+/** PendingSession — documented for Open MAGO Kit API/type reference. */
 export type PendingSession = {
   draft: DraftTab
   message: SessionMessageUser
@@ -64,24 +74,32 @@ export type PendingSession = {
   view: Accessor<NewSessionStartView>
 }
 
+/** TabInfo — documented for Open MAGO Kit API/type reference. */
 export type TabInfo = typeof TabStorage.Info.Type
 
+/** TabRegion — documented for Open MAGO Kit API/type reference. */
 export type TabRegion = "side" | "bottom"
 
+/** TabRegionSize — documented for Open MAGO Kit API/type reference. */
 export type TabRegionSize = "sessionWidth" | "bottomHeight" | "splitRatio"
 
+/** draftHref — documented for Open MAGO Kit API/type reference. */
 export const draftHref = (draftID: string) => `/new-session?draftId=${encodeURIComponent(draftID)}`
 
+/** tabHref — documented for Open MAGO Kit API/type reference. */
 export const tabHref = (tab: Tab) =>
   tab.type === "draft" ? draftHref(tab.draftID) : sessionHref(tab.server, tab.routeSessionId ?? tab.sessionId)
 
+/** tabKey — documented for Open MAGO Kit API/type reference. */
 export const tabKey = (tab: Tab) =>
   tab.type === "draft" ? `draft:${tab.draftID}` : `${tab.server}\n${sessionHref(tab.server, tab.sessionId)}`
 
+/** sessionHasOpenTab — documented for Open MAGO Kit API/type reference. */
 export function sessionHasOpenTab(tabs: Tab[], server: ServerConnection.Key, session: SessionInfo) {
   return sessionIDHasOpenTab(tabs, server, session.id)
 }
 
+/** findSessionTab — documented for Open MAGO Kit API/type reference. */
 export function findSessionTab(tabs: Tab[], server: ServerConnection.Key, sessionID: string) {
   return tabs.find(
     (tab) =>
@@ -91,6 +109,7 @@ export function findSessionTab(tabs: Tab[], server: ServerConnection.Key, sessio
   )
 }
 
+/** sessionIDHasOpenTab — documented for Open MAGO Kit API/type reference. */
 export function sessionIDHasOpenTab(tabs: Tab[], server: ServerConnection.Key, sessionID: string) {
   return !!findSessionTab(tabs, server, sessionID)
 }
@@ -102,6 +121,7 @@ export function tabMatchesRoute(tab: Tab, route: LayoutRoute) {
   return route.type === "session" && sessionIDHasOpenTab([tab], route.server, route.sessionId)
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useTabs, provider: TabsProvider } = createSimpleContext({
   name: "Tabs",
   gate: false,

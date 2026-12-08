@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/effect-flock-worker.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import fs from "fs/promises"
 import os from "os"
 import { Effect } from "effect"

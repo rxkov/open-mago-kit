@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/resource.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Extension } from "electron"
 import { Option, Schema } from "effect"
 import { globMatch, matchesHost } from "./match-pattern"

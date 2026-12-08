@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/pty-windows.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import assert from "node:assert/strict"
 import { spawn } from "../../src/pty/pty.bun"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/usage-limits.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Credential } from "@opencode/core/credential"
 import { Integration } from "@opencode/core/integration"

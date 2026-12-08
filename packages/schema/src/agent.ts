@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/agent.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Agent from "./agent.js"
 
 import { Schema } from "effect"
@@ -10,16 +16,24 @@ import { PositiveInt, statics } from "./schema.js"
 
 const Updated = ephemeral({ type: "agent.updated", schema: {} })
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Schema.String.pipe(Schema.brand("Agent.ID"), Schema.annotate({ identifier: "Agent.ID" }))
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = typeof ID.Type
 
+/** Name — documented for Open MAGO Kit API/type reference. */
 export const Name = Schema.String.pipe(Schema.brand("Agent.Name"))
+/** Name — documented for Open MAGO Kit API/type reference. */
 export type Name = typeof Name.Type
 
+/** Color — documented for Open MAGO Kit API/type reference. */
 export const Color = Schema.String.annotate({ identifier: "Agent.Color" })
+/** Color — documented for Open MAGO Kit API/type reference. */
 export type Color = typeof Color.Type
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export interface Info extends Schema.Schema.Type<typeof Info> {}
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Schema.Struct({
   id: ID,
   name: Name,
@@ -62,6 +76,7 @@ export const Info = Schema.Struct({
     })),
   )
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = {
   Updated,
   Definitions: inventory(Updated),

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/prompt-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // What a tab waits on the user for, besides a page dialog (the dialog gate owns those): a site's permission request,
 // a site's sign-in, the page asking before the user leaves it, and the system refusing a device the user allowed.
 // Oldest first; the pane shows one at a time with a count of the rest. A request with the key of one that waits joins
@@ -8,6 +14,7 @@ import { displayHost } from "./host-display"
 import { previewScheme } from "./scheme"
 import { originOf, type PermissionKind } from "./site-permissions"
 
+/** Waiting — documented for Open MAGO Kit API/type reference. */
 export type Waiting =
   | {
       readonly kind: "permission"
@@ -41,10 +48,13 @@ export type Waiting =
 /** Each item, with how many requests it holds (`asked`): a repeated request shows the same item again. */
 export type Asked = Waiting & { readonly asked: number }
 
+/** WaitingRequest — documented for Open MAGO Kit API/type reference. */
 export type WaitingRequest = Waiting extends infer Item ? (Item extends Waiting ? Omit<Item, "id"> : never) : never
 
+/** PromptState — documented for Open MAGO Kit API/type reference. */
 export type PromptState = { readonly next: number; readonly items: readonly Asked[] }
 
+/** PromptEvent — documented for Open MAGO Kit API/type reference. */
 export type PromptEvent =
   | { readonly type: "requested"; readonly request: WaitingRequest }
   /** The user answered, or its deadline passed. */
@@ -52,6 +62,7 @@ export type PromptEvent =
   /** A navigation or close ends these kinds, or every item; `navigation` limits it to the navigation's sign-ins. */
   | { readonly type: "cleared"; readonly kinds?: readonly Waiting["kind"][]; readonly navigation?: boolean }
 
+/** PromptTransition — documented for Open MAGO Kit API/type reference. */
 export type PromptTransition = {
   readonly state: PromptState
   /** For `requested`: the item the request waits on, a new one or the one it joined. */
@@ -60,8 +71,10 @@ export type PromptTransition = {
   readonly ended: readonly number[]
 }
 
+/** initialPrompts — documented for Open MAGO Kit API/type reference. */
 export const initialPrompts: PromptState = { next: 1, items: [] }
 
+/** transitionPrompts — documented for Open MAGO Kit API/type reference. */
 export function transitionPrompts(state: PromptState, event: PromptEvent): PromptTransition {
   switch (event.type) {
     case "requested": {
@@ -111,6 +124,7 @@ export function selectPrompt(state: PromptState) {
   )
 }
 
+/** selectPrompted — documented for Open MAGO Kit API/type reference. */
 export function selectPrompted(state: PromptState, id: number) {
   return state.items.find((item) => item.id === id)
 }
@@ -138,6 +152,7 @@ export type Visit = {
   readonly dismissed: readonly string[]
 }
 
+/** VisitEvent — documented for Open MAGO Kit API/type reference. */
 export type VisitEvent =
   /** A top-level, cross-document navigation started. */
   | { readonly type: "started"; readonly url: string }
@@ -158,6 +173,7 @@ export type VisitEvent =
   | { readonly type: "challenged"; readonly key: string; readonly attempt: number }
   | { readonly type: "dismissed"; readonly origin: string }
 
+/** VisitTransition — documented for Open MAGO Kit API/type reference. */
 export type VisitTransition = {
   readonly state: Visit
   /** Prompts this event ends (see the `cleared` prompt event). */
@@ -170,8 +186,10 @@ export type VisitTransition = {
   readonly proceed?: boolean
 }
 
+/** createVisit — documented for Open MAGO Kit API/type reference. */
 export const createVisit = (committed: string): Visit => ({ committed, bypass: false, attempts: {}, dismissed: [] })
 
+/** transitionVisit — documented for Open MAGO Kit API/type reference. */
 export function transitionVisit(state: Visit, event: VisitEvent): VisitTransition {
   switch (event.type) {
     case "started": {

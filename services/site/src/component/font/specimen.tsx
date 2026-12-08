@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/font/specimen.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Analysis, Kerning, Performance } from "./analysis"
 import { Construction, Timeline } from "./construction"
 import { Anagrams, Colophon, Cover, Poster, Tester, Waterfall } from "./display"

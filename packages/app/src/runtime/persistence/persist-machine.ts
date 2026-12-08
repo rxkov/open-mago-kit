@@ -1,4 +1,10 @@
 /**
+ * @file packages/app/src/runtime/persistence/persist-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Lifecycle of one persisted store. `last` is the serialized value storage is known to hold, so a save
  * that serializes to it writes nothing. `remote` is the newest value another window wrote while a local
  * edit was unsaved. `baseline` is the store serialized just before the first edit made while loading:
@@ -18,6 +24,7 @@ export type PersistStoreState =
     }
   | { readonly status: "disposed" }
 
+/** PersistStoreEvent — documented for Open MAGO Kit API/type reference. */
 export type PersistStoreEvent =
   | { readonly type: "init.resolved"; readonly raw: string | null }
   | { readonly type: "init.failed" }
@@ -30,12 +37,14 @@ export type PersistStoreEvent =
   /** `serialized` is present when the store had an unsaved edit at disposal. */
   | { readonly type: "disposed"; readonly serialized: string | undefined }
 
+/** PersistStoreEffect — documented for Open MAGO Kit API/type reference. */
 export type PersistStoreEffect =
   | { readonly type: "hydrate"; readonly raw: string }
   | { readonly type: "schedule-save" }
   /** Broadcast to other windows, then write; `fallback` rolls `last` back if the write fails. */
   | { readonly type: "save"; readonly serialized: string; readonly fallback: string | undefined }
 
+/** PersistStoreTransition — documented for Open MAGO Kit API/type reference. */
 export type PersistStoreTransition = {
   readonly state: PersistStoreState
   readonly effects: readonly PersistStoreEffect[]
@@ -56,6 +65,7 @@ export function createPersistStoreState(init: { readonly async: true } | { reado
   return loaded(init.raw)
 }
 
+/** transitionPersistStore — documented for Open MAGO Kit API/type reference. */
 export function transitionPersistStore(state: PersistStoreState, event: PersistStoreEvent): PersistStoreTransition {
   const same = { state, effects: EMPTY_EFFECTS }
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/media-model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { Endpoint } from "./route/endpoint.js"
 import { MediaRoute } from "./route/media.js"
@@ -38,8 +44,10 @@ export class MediaModel<Route, Options> {
 }
 
 export namespace MediaModel {
+  /** Options — documented for Open MAGO Kit API/type reference. */
   export type Options = ProviderOptions
 
+  /** Input — documented for Open MAGO Kit API/type reference. */
   export interface Input<Route> {
     readonly id: string | ModelID
     readonly provider: string | ProviderID
@@ -57,21 +65,25 @@ export namespace MediaModel {
     readonly headers?: Record<string, string>
   }
 
+  /** InlineRouteInput — documented for Open MAGO Kit API/type reference. */
   export type InlineRouteInput<Request extends MediaRoute.MediaRequest, Response> = RouteInput<
     Request,
     MediaProtocol.Inline<Request, Response>
   >
 
+  /** StreamRouteInput — documented for Open MAGO Kit API/type reference. */
   export type StreamRouteInput<Request extends MediaRoute.MediaRequest, Event, Frame, State> = RouteInput<
     MediaProtocol.Addressed<Request>,
     MediaProtocol.Streamed<Request, Event, Frame, State>
   >
 
+  /** QueuedRouteInput — documented for Open MAGO Kit API/type reference. */
   export type QueuedRouteInput<Request extends MediaRoute.MediaRequest, Response, Token> = RouteInput<
     Request,
     MediaProtocol.Queued<Request, Response, Token>
   >
 
+  /** AnyRouteInput — documented for Open MAGO Kit API/type reference. */
   export type AnyRouteInput<Request extends MediaRoute.MediaRequest, Event, Response, Frame, State, Token> =
     | InlineRouteInput<Request, Response>
     | StreamRouteInput<Request, Event, Frame, State>

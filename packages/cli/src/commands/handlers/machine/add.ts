@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/machine/add.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { Commands } from "../../commands"
 import { Runtime } from "../../../framework/runtime"

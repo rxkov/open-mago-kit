@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/plugin/update.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { EOL } from "node:os"
 import { Cause, Effect, Exit, Option } from "effect"
 import { Npm } from "@opencode/util/npm"

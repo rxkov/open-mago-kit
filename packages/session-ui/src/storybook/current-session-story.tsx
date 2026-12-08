@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/storybook/current-session-story.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionDocument } from "../document"
 import { File } from "../components/file"
 import { DataProvider, type ReadMediaUrlFn, type TurnDiffSource } from "../context/data"
@@ -9,6 +15,7 @@ import { Button } from "@opencode/ui/button"
 import { Show, createMemo, createSignal, type JSX } from "solid-js"
 import { CURRENT_SESSION_ID, STORY_TIME } from "./current-session-fixtures"
 
+/** CurrentSessionProviders — documented for Open MAGO Kit API/type reference. */
 export function CurrentSessionProviders(props: {
   document: SessionDocument
   /** The session's directory, which paths in the timeline are shown relative to. */
@@ -88,6 +95,7 @@ export function CurrentSessionProviders(props: {
   )
 }
 
+/** CurrentSessionTimelineStory — documented for Open MAGO Kit API/type reference. */
 export function CurrentSessionTimelineStory(props: {
   title: string
   description: string

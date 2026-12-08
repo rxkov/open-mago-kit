@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/voice/protocol.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Option, Schema } from "effect"
 
 const Item = Schema.Struct({
@@ -38,10 +44,13 @@ const Envelope = Schema.Struct({
 
 const decode = Schema.decodeUnknownOption(Schema.fromJsonString(Envelope))
 
+/** VoiceEvent — documented for Open MAGO Kit API/type reference. */
 export type VoiceEvent = typeof Envelope.Type
 
+/** decodeEvent — documented for Open MAGO Kit API/type reference. */
 export const decodeEvent = (raw: string) => Option.getOrUndefined(decode(raw))
 
+/** decodeArguments — documented for Open MAGO Kit API/type reference. */
 export const decodeArguments = Schema.decodeUnknownSync(
   Schema.fromJsonString(
     Schema.Struct({
@@ -59,4 +68,5 @@ export const decodeArguments = Schema.decodeUnknownSync(
   ),
 )
 
+/** ToolCall — documented for Open MAGO Kit API/type reference. */
 export type ToolCall = { call_id: string; name: string; arguments: string }

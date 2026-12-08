@@ -1,4 +1,10 @@
 /**
+ * @file packages/gui-plugins/src/terminal/focus-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * The window's one terminal focus request. `pending` waits for a terminal being created; `target` waits for that
  * terminal to show and take focus. `request` is the last request handed out, so an answer for an older one is stale.
  * `overlay` marks a request started from a dialog or menu: closing it returns focus once, which does not cancel.
@@ -19,6 +25,7 @@ export type FocusState =
       readonly overlay: boolean
     }
 
+/** FocusRequestEvent — documented for Open MAGO Kit API/type reference. */
 export type FocusRequestEvent =
   /** A terminal is being created and should take focus once it exists. */
   | { readonly type: "request.pending"; readonly session: string; readonly overlay: boolean }
@@ -38,6 +45,7 @@ export type FocusRequestEvent =
   /** Drops the request, or only one for `session`. */
   | { readonly type: "cancelled"; readonly session?: string }
 
+/** initialFocusState — documented for Open MAGO Kit API/type reference. */
 export const initialFocusState: FocusState = { status: "idle", request: 0 }
 
 /**
@@ -94,10 +102,12 @@ export function transitionFocus(state: FocusState, event: FocusRequestEvent): Fo
   return event.session === undefined || event.session === state.session ? idle(state) : state
 }
 
+/** hasFocusRequest — documented for Open MAGO Kit API/type reference. */
 export function hasFocusRequest(state: FocusState) {
   return state.status !== "idle"
 }
 
+/** isFocusRequested — documented for Open MAGO Kit API/type reference. */
 export function isFocusRequested(state: FocusState, session: string, id: string) {
   return state.status === "target" && state.session === session && state.id === id
 }

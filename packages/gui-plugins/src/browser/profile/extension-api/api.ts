@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/api.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import type { Extension, WebContents, WebFrameMain } from "electron"
 import type { ApiManifest } from "./manifest"

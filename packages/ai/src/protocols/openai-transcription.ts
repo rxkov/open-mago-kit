@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/openai-transcription.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema, SchemaGetter, Stream } from "effect"
 import { classifyProviderFailure } from "../provider-error.js"
 import { Framing } from "../route/framing.js"
@@ -18,13 +24,16 @@ import { ProviderShared } from "./shared.js"
 import { MediaInput } from "./utils/media-input.js"
 
 const route = MediaProtocol.identity({ id: "openai-transcription", name: "OpenAI Transcription", provider: "openai" })
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.openai.com/v1"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/audio/transcriptions"
 
 // ---------------------------------------------------------------------------
 // 1. Public model input
 // ---------------------------------------------------------------------------
 
+/** OpenAITranscriptionOptions — documented for Open MAGO Kit API/type reference. */
 export type OpenAITranscriptionOptions = {
   readonly chunking_strategy?:
     | "auto"
@@ -41,6 +50,7 @@ export type OpenAITranscriptionOptions = {
   readonly temperature?: number
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = TranscriptionRequest<TranscriptionModel<OpenAITranscriptionOptions>>
 
 // ---------------------------------------------------------------------------
@@ -271,6 +281,7 @@ const finish = (state: State) => {
 // 7. Protocol and route
 // ---------------------------------------------------------------------------
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = MediaProtocol.stream<Request, TranscriptionEvent, Frame, State>(route, {
   unsupported: ["speakers"],
   body: { from: fromRequest },
@@ -283,12 +294,14 @@ export const protocol = MediaProtocol.stream<Request, TranscriptionEvent, Frame,
   finish,
 })
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = (input: MediaRoute.ModelInput) =>
   TranscriptionModel.fromRoute<OpenAITranscriptionOptions, Frame, State>(
     { protocol, baseURL: DEFAULT_BASE_URL, path: PATH },
     input,
   )
 
+/** OpenAITranscription — documented for Open MAGO Kit API/type reference. */
 export const OpenAITranscription = {
   protocol,
   model,

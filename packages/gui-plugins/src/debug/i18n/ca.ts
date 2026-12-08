@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/ca.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "Commuta la barra de depuració",
   providerAriaLabel: "Diagnòstic del rendiment del proveïdor",

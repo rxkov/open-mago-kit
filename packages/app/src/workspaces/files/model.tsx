@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/files/model.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { batch, createComputed, createEffect, createMemo, on, onCleanup, untrack } from "solid-js"
 import { createStore, produce, reconcile, unwrap } from "solid-js/store"
 import type { FileContent } from "@opencode/plugin/gui"
@@ -34,10 +40,13 @@ import { createFileTreeStore } from "./tree-store"
 import { invalidateFromWatcher } from "./watcher"
 import { selectionFromLines, type FileState, type FileSelection, type SelectedLineRange } from "./types"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { FileSelection, SelectedLineRange, FileState }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { selectionFromLines }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useFile, provider: FileProvider } = createSimpleContext({
   name: "File",
   gate: false,

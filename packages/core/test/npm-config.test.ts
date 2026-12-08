@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/npm-config.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "path"
 import { describe, expect, test } from "bun:test"
 import { Effect } from "effect"

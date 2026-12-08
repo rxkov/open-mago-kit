@@ -1,3 +1,9 @@
+/**
+ * @file services/data/script/build.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Builds the data site's three Workers into one Build Output Specification tree (.cloudflare/output) for
 // `cf deploy --prebuilt --worker <dir>` (script/deploy.ts):
 // - default: the SolidStart site (packages/data/app, Nitro's cloudflare-module preset) with .output/public as assets

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/regression/session-timeline-locale-projection.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "@playwright/test"
 import { assistantMessage, setupTimeline, toolPart, userMessage } from "../utils/timeline"
 

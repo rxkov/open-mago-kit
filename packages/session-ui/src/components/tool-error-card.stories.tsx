@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/tool-error-card.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For } from "solid-js"
 import { ToolErrorCard } from "./tool-error-card"
 
@@ -92,6 +98,7 @@ export default {
   },
 }
 
+/** All — documented for Open MAGO Kit API/type reference. */
 export const All = {
   render: (args: { tool: string; error: string; subtitle?: string; defaultOpen: boolean }) => {
     return (

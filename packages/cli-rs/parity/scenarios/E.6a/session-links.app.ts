@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.6a/session-links.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Session IDs in a reply link to their sessions (#63224, #63247): a loaded session shows as `@<title>`, the current,
 // an archived and an unknown session stay IDs, and so does a code span that is more than the ID. A rename draws the
 // new title, and a click on the link opens that session.

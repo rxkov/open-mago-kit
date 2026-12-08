@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/context/i18n/zh.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "上下文",
   "mobile.title": "用法",

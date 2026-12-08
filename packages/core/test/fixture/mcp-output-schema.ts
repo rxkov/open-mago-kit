@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/mcp-output-schema.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { isInitializeRequest, Server } from "@modelcontextprotocol/server"
 import { StdioServerTransport } from "@modelcontextprotocol/server/stdio"
 import { appendFileSync } from "node:fs"

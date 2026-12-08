@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/artifact.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Artifact } from "@opencode/core/artifact"
 import { KV } from "@opencode/core/kv"
 import { Location } from "@opencode/core/location"

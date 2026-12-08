@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/text-reveal-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Fonts that never settle must not keep the reveal from animating. */
 export const TEXT_REVEAL_READY_TIMEOUT_MS = 1_000
 
@@ -26,6 +32,7 @@ export type TextRevealState =
 
 type Measured = { readonly widthPx: number; readonly growOnly: boolean }
 
+/** TextRevealEvent — documented for Open MAGO Kit API/type reference. */
 export type TextRevealEvent =
   | { readonly type: "text.changed"; readonly text: string | undefined }
   | ({ readonly type: "width.measured" } & Measured)
@@ -35,6 +42,7 @@ export type TextRevealEvent =
   | ({ readonly type: "swap.settled"; readonly attempt: number } & Measured)
   | { readonly type: "disposed" }
 
+/** TextRevealEffect — documented for Open MAGO Kit API/type reference. */
 export type TextRevealEffect =
   | { readonly type: "measure.entering" }
   | { readonly type: "ready.frame" }
@@ -42,6 +50,7 @@ export type TextRevealEffect =
   | { readonly type: "cancel.frame" }
   | { readonly type: "cancel.ready-timer" }
 
+/** TextRevealTransition — documented for Open MAGO Kit API/type reference. */
 export type TextRevealTransition = {
   readonly state: TextRevealState
   readonly effects: readonly TextRevealEffect[]
@@ -59,10 +68,12 @@ const CANCEL_READY_TIMER: TextRevealEffect = Object.freeze({ type: "cancel.ready
 
 const DISPOSED: TextRevealState = Object.freeze({ status: "disposed" })
 
+/** createTextRevealState — documented for Open MAGO Kit API/type reference. */
 export function createTextRevealState(text: string | undefined): TextRevealState {
   return { status: "measuring", current: text, widthPx: 0 }
 }
 
+/** transitionTextReveal — documented for Open MAGO Kit API/type reference. */
 export function transitionTextReveal(state: TextRevealState, event: TextRevealEvent): TextRevealTransition {
   if (state.status === "disposed") return { state, effects: NO_EFFECTS }
 
@@ -119,18 +130,22 @@ export function selectTextRevealReady(state: TextRevealState) {
   return state.status === "idle" || state.status === "swapping"
 }
 
+/** selectTextRevealSwapping — documented for Open MAGO Kit API/type reference. */
 export function selectTextRevealSwapping(state: TextRevealState) {
   return state.status === "swapping"
 }
 
+/** selectTextRevealEntering — documented for Open MAGO Kit API/type reference. */
 export function selectTextRevealEntering(state: TextRevealState) {
   return (state.status === "disposed" ? undefined : state.current) ?? "\u00A0"
 }
 
+/** selectTextRevealLeaving — documented for Open MAGO Kit API/type reference. */
 export function selectTextRevealLeaving(state: TextRevealState) {
   return (state.status === "idle" || state.status === "swapping" ? state.leaving : undefined) ?? "\u00A0"
 }
 
+/** selectTextRevealTrackWidth — documented for Open MAGO Kit API/type reference. */
 export function selectTextRevealTrackWidth(state: TextRevealState, truncate: boolean | undefined) {
   if (truncate) return "100%"
 

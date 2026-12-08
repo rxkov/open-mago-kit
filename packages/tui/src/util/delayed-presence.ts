@@ -1,5 +1,12 @@
+/**
+ * @file packages/tui/src/util/delayed-presence.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, onCleanup, type Accessor } from "solid-js"
 
+/** createDelayedPresence — documented for Open MAGO Kit API/type reference. */
 export function createDelayedPresence<T>(
   source: Accessor<T | undefined>,
   delay: number | ((value: T) => number),

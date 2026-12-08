@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/new-session-location.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { newSessionLocation } from "../src/config/new-session-location"
 

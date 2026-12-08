@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.1/replay-limit.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `mini -s ses_mini --replay-limit 2`: only the newest two messages are listed and replayed, below the header.
 import { definePty } from "../../pty/run"
 import { config, server, statusMask } from "./fixture"

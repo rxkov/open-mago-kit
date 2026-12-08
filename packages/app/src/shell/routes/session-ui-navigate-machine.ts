@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/routes/session-ui-navigate-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 import type { ServerConnection } from "@/runtime/server/registry"
 
@@ -23,6 +29,7 @@ export type SessionUINavigateState =
     }
   | { readonly status: "disposed" }
 
+/** SessionUINavigateEvent — documented for Open MAGO Kit API/type reference. */
 export type SessionUINavigateEvent =
   | { readonly type: "child.requested"; readonly origin: SessionNavigateOrigin; readonly targetSessionID: string }
   /** The sync settled, either way: the session route shows the child, or its error, from there. */
@@ -34,6 +41,7 @@ export type SessionUINavigateEvent =
   | { readonly type: "origin.changed"; readonly origin: SessionNavigateOrigin }
   | { readonly type: "disposed" }
 
+/** SessionUINavigateEffect — documented for Open MAGO Kit API/type reference. */
 export type SessionUINavigateEffect =
   | { readonly type: "child.sync"; readonly attempt: number; readonly targetSessionID: string }
   | { readonly type: "child.navigate"; readonly origin: SessionNavigateOrigin; readonly targetSessionID: string }
@@ -43,6 +51,7 @@ export type SessionUINavigateEffect =
   | { readonly type: "toast.not-found" }
   | { readonly type: "toast.request-failed"; readonly cause: unknown }
 
+/** SessionUINavigateTransition — documented for Open MAGO Kit API/type reference. */
 export type SessionUINavigateTransition = {
   readonly state: SessionUINavigateState
   readonly effects: readonly SessionUINavigateEffect[]
@@ -50,10 +59,12 @@ export type SessionUINavigateTransition = {
 
 const NO_EFFECTS: readonly never[] = Object.freeze([])
 
+/** INITIAL_SESSION_UI_NAVIGATE_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_SESSION_UI_NAVIGATE_STATE: SessionUINavigateState = Object.freeze({ status: "idle", attempt: 0 })
 
 const DISPOSED: SessionUINavigateState = Object.freeze({ status: "disposed" })
 
+/** transitionSessionUINavigate — documented for Open MAGO Kit API/type reference. */
 export function transitionSessionUINavigate(
   state: SessionUINavigateState,
   event: SessionUINavigateEvent,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/mcp/auth.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { confirm, intro, log, outro } from "@clack/prompts"
 import { Effect, Option } from "effect"
 import { OpenCode, type IntegrationInfo, type IntegrationOAuthMethod, type McpServer } from "@opencode/client"
@@ -85,6 +91,7 @@ const exampleConfig = `
   }`
 
 // Choices carry the server-owned integration ID so provider integrations with colliding names never match.
+/** mcpAuthChoices — documented for Open MAGO Kit API/type reference. */
 export function mcpAuthChoices(servers: McpServer[], integrations: IntegrationInfo[]): IntegrationChoice[] {
   const byID = new Map(integrations.map((integration) => [integration.id, integration]))
   return servers

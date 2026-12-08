@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_domain_dnsgen_algos.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from recon.domain.permutations import available_algorithms, generate
 
 

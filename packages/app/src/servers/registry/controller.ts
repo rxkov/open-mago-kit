@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/servers/registry/controller.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo } from "solid-js"
 import { useGlobal } from "@/runtime/server/runtime"
 import { useLanguage } from "@/runtime/i18n/language"
@@ -7,6 +13,7 @@ import { selectServerHealthRank, type ServerHealth } from "@/runtime/server/heal
 import { showToast } from "@/shell/notifications/toast"
 import { usePluginServers } from "@/runtime/plugin/servers"
 
+/** sortServerConnections — documented for Open MAGO Kit API/type reference. */
 export function sortServerConnections(input: {
   servers: ServerConnection.Any[]
   health: Record<string, ServerHealth | undefined>
@@ -23,6 +30,7 @@ export function sortServerConnections(input: {
   })
 }
 
+/** useServerActionsController — documented for Open MAGO Kit API/type reference. */
 export function useServerActionsController() {
   const server = useServers()
   const plugins = usePluginServers()
@@ -58,8 +66,10 @@ export function useServerActionsController() {
   }
 }
 
+/** ServerActionsController — documented for Open MAGO Kit API/type reference. */
 export type ServerActionsController = ReturnType<typeof useServerActionsController>
 
+/** useServerCollectionController — documented for Open MAGO Kit API/type reference. */
 export function useServerCollectionController() {
   const server = useServers()
   const global = useGlobal()
@@ -83,4 +93,5 @@ export function useServerCollectionController() {
   }
 }
 
+/** ServerCollectionController — documented for Open MAGO Kit API/type reference. */
 export type ServerCollectionController = ReturnType<typeof useServerCollectionController>

@@ -1,6 +1,14 @@
+/**
+ * @file packages/app/src/session/timeline/reconnect-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // TanStack's reset timer can still report a stale offset in the frame after its deadline, so the check outlives it.
+/** RECONNECT_POST_DEADLINE_FRAMES — documented for Open MAGO Kit API/type reference. */
 export const RECONNECT_POST_DEADLINE_FRAMES = 2
 
+/** RECONNECT_OFFSET_EPSILON — documented for Open MAGO Kit API/type reference. */
 export const RECONNECT_OFFSET_EPSILON = 1
 
 /**
@@ -18,6 +26,7 @@ export type ReconnectState =
     }
   | { readonly status: "disposed" }
 
+/** ReconnectEvent — documented for Open MAGO Kit API/type reference. */
 export type ReconnectEvent =
   /**
    * One MutationObserver batch. `connected` is the element's final connection; `added` means an external record
@@ -39,17 +48,20 @@ export type ReconnectEvent =
     }
   | { readonly type: "disposed" }
 
+/** ReconnectEffect — documented for Open MAGO Kit API/type reference. */
 export type ReconnectEffect =
   | { readonly type: "reconnected" }
   | { readonly type: "frame.schedule"; readonly attempt: number }
   | { readonly type: "frame.cancel" }
   | { readonly type: "offset.deliver"; readonly offset: number }
 
+/** ReconnectTransition — documented for Open MAGO Kit API/type reference. */
 export type ReconnectTransition = {
   readonly state: ReconnectState
   readonly effects: readonly ReconnectEffect[]
 }
 
+/** DISPOSED_RECONNECT_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_RECONNECT_EVENT: ReconnectEvent = Object.freeze({ type: "disposed" })
 
 const DISPOSED_STATE: ReconnectState = Object.freeze({ status: "disposed" })
@@ -63,10 +75,12 @@ const RECONNECTED: ReconnectEffect = Object.freeze({ type: "reconnected" })
 const FRAME_CANCEL_EFFECT: ReconnectEffect = Object.freeze({ type: "frame.cancel" })
 
 // Cached views can be constructed before their first attachment to the page.
+/** createReconnectState — documented for Open MAGO Kit API/type reference. */
 export function createReconnectState(connected: boolean): ReconnectState {
   return connected ? { status: "attached", attempt: 0 } : { status: "detached", attempt: 0 }
 }
 
+/** transitionReconnect — documented for Open MAGO Kit API/type reference. */
 export function transitionReconnect(state: ReconnectState, event: ReconnectEvent): ReconnectTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -121,6 +135,7 @@ export function transitionReconnect(state: ReconnectState, event: ReconnectEvent
   }
 }
 
+/** isReconnectObserverActive — documented for Open MAGO Kit API/type reference. */
 export function isReconnectObserverActive(state: ReconnectState) {
   return state.status !== "disposed"
 }

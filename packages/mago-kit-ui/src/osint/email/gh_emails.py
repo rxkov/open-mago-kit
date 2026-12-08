@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""
+Module: packages/mago-kit-ui/src/osint/email/gh_emails.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from __future__ import annotations
 
 """Harvest commit author/committer emails from a GitHub user's owned repos via Tor.

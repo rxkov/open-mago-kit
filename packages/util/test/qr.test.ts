@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/test/qr.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { randomBytes } from "node:crypto"
 import jsQR from "jsqr"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.3/empty.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `stats --all`: no activity in the range gives the short card. The range ends now, so `to` is masked.
 import { defineCli } from "../../cli/run"
 import { statsRoute } from "./fixture"

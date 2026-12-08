@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/test/estimate-users.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { estimateUsersSinceLaunch } from "../src/lib/estimate-users"
 

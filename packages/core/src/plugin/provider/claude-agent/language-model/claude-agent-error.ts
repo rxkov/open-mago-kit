@@ -1,7 +1,14 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/language-model/claude-agent-error.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ClaudeAgentError from "./claude-agent-error.js"
 
 import type { SDKAssistantMessageError, SDKMessage, SDKRateLimitInfo } from "@anthropic-ai/claude-agent-sdk"
 
+/** Failure — documented for Open MAGO Kit API/type reference. */
 export class Failure extends Error {
   constructor(
     message: string,
@@ -13,6 +20,7 @@ export class Failure extends Error {
 
 // Keep request-local diagnostics until the terminal result. A usage warning alone
 // is not a failed request, and Claude Code owns any retries before this result.
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make() {
   let code: SDKAssistantMessageError | undefined
   let rejected: SDKRateLimitInfo | undefined

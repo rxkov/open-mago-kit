@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/environment/local.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import fs from "node:fs/promises"
 import path from "node:path"
 import { Effect } from "effect"

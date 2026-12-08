@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/session-search.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionSearchTools from "./session-search.js"
 
 import { ToolFailure } from "@opencode/ai/effect"
@@ -10,6 +16,7 @@ import { Flag } from "../../flag.js"
 import { SessionMessage } from "../../session/message.js"
 import { SessionSearch } from "../../session/search.js"
 
+/** SearchInput — documented for Open MAGO Kit API/type reference. */
 export const SearchInput = Schema.Struct({
   query: Schema.optionalKey(Schema.String).annotate({
     description: "Distinctive keywords, names, numbers or phrases. Omit to list sessions.",
@@ -34,6 +41,7 @@ export const SearchInput = Schema.Struct({
   }),
 })
 
+/** ReadInput — documented for Open MAGO Kit API/type reference. */
 export const ReadInput = Schema.Struct({
   sessionID: Session.ID.annotate({ description: "Session to read." }),
   messageID: Schema.optionalKey(SessionMessage.ID).annotate({
@@ -51,6 +59,7 @@ export const ReadInput = Schema.Struct({
   }),
 })
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.session-search",
   effect: Effect.fn("SessionSearchTools.Plugin")(function* (ctx: Context) {

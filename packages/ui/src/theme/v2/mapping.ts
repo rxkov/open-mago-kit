@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/theme/v2/mapping.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { V2ColorValue } from "../types"
 import { V2_AVATAR_DARK, V2_AVATAR_LIGHT } from "./avatar"
 
@@ -171,10 +177,12 @@ const dark = {
   "v2-illustration-illustration-layer-03": ref("v2-grey-700"),
 } satisfies Record<string, V2ColorValue>
 
+/** mapV2Semantics — documented for Open MAGO Kit API/type reference. */
 export function mapV2Semantics(isDark: boolean): Record<string, V2ColorValue> {
   return isDark ? dark : light
 }
 
+/** mergeV2Tokens — documented for Open MAGO Kit API/type reference. */
 export function mergeV2Tokens(...layers: Record<string, V2ColorValue>[]): Record<string, V2ColorValue> {
   return Object.assign({}, ...layers)
 }

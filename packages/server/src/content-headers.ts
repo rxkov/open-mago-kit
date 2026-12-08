@@ -1,8 +1,15 @@
+/**
+ * @file packages/server/src/content-headers.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ContentHeaders from "./content-headers"
 
 import path from "path"
 
 // Media elements still load the bytes; a browser that opens the response as a page gets a sandboxed, inert document.
+/** CONTENT_SECURITY_POLICY — documented for Open MAGO Kit API/type reference. */
 export const CONTENT_SECURITY_POLICY = "default-src 'none'; img-src 'self'; media-src 'self'; sandbox"
 
 const TEXT_TYPE = "text/plain; charset=utf-8"
@@ -21,6 +28,7 @@ export function download(input: { readonly path?: string; readonly mime: string 
 }
 
 // RFC 6266: an ASCII filename for older clients plus the exact UTF-8 name in filename*.
+/** disposition — documented for Open MAGO Kit API/type reference. */
 export function disposition(name: string) {
   if (name === "") return "attachment"
   const fallback = name.replace(/[^\x20-\x7e]|["\\%]/g, "_")

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/image.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { resolveObjectURL } from "node:buffer"
 import { resolveBlobUrl, setMediaBlobLoader } from "../persistence/drafts"

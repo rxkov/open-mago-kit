@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/workspaces/project-options.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show, type Component } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
 import { IconButton } from "@opencode/ui/icon-button"
@@ -11,6 +17,7 @@ import { fileManagerApp } from "@/home/projects/file-manager"
 import { useRevealProject } from "@/home/projects/reveal"
 import { pathKey } from "@/workspaces/path-key"
 
+/** ProjectOptions — documented for Open MAGO Kit API/type reference. */
 export const ProjectOptions: Component<{
   server: ServerConnection.Any
   project: LocalProject

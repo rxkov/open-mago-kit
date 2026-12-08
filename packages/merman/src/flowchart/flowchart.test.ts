@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/flowchart/flowchart.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { parseColor, TextAttributes } from "@opentui/core"
 import stringWidth from "string-width"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.1/debug-heap-dump-unauthorized.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `debug heap-dump` answered by a declared error (401): stderr has its message without the tag, as
 // `errorMessage` prints it, and the exit is 1.
 import { defineCli } from "../../cli/run"

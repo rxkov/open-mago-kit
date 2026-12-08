@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/screen.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   batch,
   ErrorBoundary,
@@ -51,6 +57,7 @@ import { reviewGlyphFill, SessionReviewToggle } from "./header/session-header-ac
 import { createTimelineCache } from "./timeline/cache"
 import { createPanelMotion, holdLandingWidth, panelOpacity, setPanelResizing } from "@/shell/panel-motion"
 
+/** SessionScreenView — documented for Open MAGO Kit API/type reference. */
 export function SessionScreenView(props: { session: SessionModel }) {
   // Link handling for the rest of the screen; each cached timeline provides its own for its session.
   const mounted = createMountedSession(props.session)

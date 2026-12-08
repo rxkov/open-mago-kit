@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.1/debug-paths.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `debug paths`: every global path from the sandbox's XDG roots. The database name depends on the
 // channel, which TS embeds at build time (`local` from source) and Rust reads at run time; turning
 // channel databases off makes both `opencode.db` (deviation C09-db-channel).

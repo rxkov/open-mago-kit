@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/storage/write-behind.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   initialWriteBehindState,
   isWriteBehindClosed,
@@ -9,6 +15,7 @@ import {
 
 // Coalesces a burst of writes into one batch. The latest value per key wins, so a store that
 // re-serializes on every mutation costs one row write per flush instead of one per change.
+/** createWriteBehind — documented for Open MAGO Kit API/type reference. */
 export function createWriteBehind<T>(input: {
   delay: number
   write: (batch: Map<string, T>) => void

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/xai-responses.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { Protocol } from "../route/protocol.js"
 import type { CompactOperation } from "../route/client.js"
@@ -36,6 +42,7 @@ const XAIResponsesHostedToolItem = Schema.Union([
 const Options = Schema.Struct({
   minP: Schema.optional(Schema.Number),
 })
+/** OptionsInput — documented for Open MAGO Kit API/type reference. */
 export type OptionsInput = typeof Options.Type
 
 const Body = Schema.Struct({
@@ -85,6 +92,7 @@ const HOSTED_TOOLS = {
   image_generation_call: { name: "image_generation", input: () => ({}) },
 } as const satisfies ResponsesHostedTools.Definitions
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = Protocol.make({
   id: ADAPTER,
   body: {
@@ -100,6 +108,7 @@ const compactFlat = ResponsesCompaction.make(adapter, (request) =>
 
 // /compact lowers the history itself, so flatten the whole request as `Protocol.make` does before every step's body:
 // past calls to namespaced tools then carry the same names as on those steps, and /compact reads the prefix they cached.
+/** compact — documented for Open MAGO Kit API/type reference. */
 export const compact: CompactOperation = (request, executor, options) =>
   compactFlat(ProviderShared.flattenRequest(request), executor, options)
 

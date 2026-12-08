@@ -1,11 +1,19 @@
+/**
+ * @file packages/server/src/handlers/pty-socket.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { LocationLifecycle } from "@opencode/core/location-lifecycle"
 import { Effect, Queue } from "effect"
 import { Socket } from "effect/socket"
 
+/** Outbound — documented for Open MAGO Kit API/type reference. */
 export type Outbound = string | Uint8Array | Socket.CloseEvent
 
 // Outbound frames flow through one queue drained by a single writer so replay, live output, and the close
 // frame keep their order. Either side closing ends the connection normally, and every exit detaches.
+/** runPtySocket — documented for Open MAGO Kit API/type reference. */
 export function runPtySocket<R>(input: {
   readonly socket: Socket.Socket
   readonly outbox: Queue.Dequeue<Outbound>
@@ -37,6 +45,7 @@ export function runPtySocket<R>(input: {
 // closes, so it keeps the idle sweep from evicting the Location (eviction would only boot a fresh one). Any other
 // shutdown (reload, VCS init, debug eviction) closes the socket with 1012, which releases the borrow so the
 // Location's scope can close, and the client reconnects to the replacement.
+/** holdLocation — documented for Open MAGO Kit API/type reference. */
 export const holdLocation = Effect.fnUntraced(function* (outbox: Queue.Enqueue<Outbound>) {
   const lifecycle = yield* LocationLifecycle.Service
   yield* lifecycle.retain

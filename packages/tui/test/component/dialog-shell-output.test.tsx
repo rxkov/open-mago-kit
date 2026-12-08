@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/component/dialog-shell-output.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { ScrollBoxRenderable } from "@opentui/core"
 import { testRender } from "@opentui/solid"

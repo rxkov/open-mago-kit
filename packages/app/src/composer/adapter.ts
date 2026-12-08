@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/adapter.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Data } from "@opencode/client/solid"
 import type { SessionMessageUser } from "@opencode/client/promise"
 import type { Accessor } from "solid-js"
@@ -7,6 +13,7 @@ import type { SessionMessageHandoff } from "@/session/handoff"
 import type { ComposerStateTarget } from "./submission-state"
 import type { ComposerModelLabel } from "./model-label"
 
+/** ComposerControls — documented for Open MAGO Kit API/type reference. */
 export type ComposerControls = {
   agents: {
     available: { name: string; hidden?: boolean; mode: string }[]
@@ -26,18 +33,21 @@ export type ComposerControls = {
   }
 }
 
+/** ComposerSelection — documented for Open MAGO Kit API/type reference. */
 export type ComposerSelection = {
   agent: string
   model: { providerID: string; modelID: string }
   variant?: string
 }
 
+/** ComposerDelivery — documented for Open MAGO Kit API/type reference. */
 export type ComposerDelivery = "steer" | "queue"
 
 // Contract between the composer and the session prompt queue. The session
 // owns the queue (pending inbox items); the composer only asks which delivery
 // a submit should use and delegates edit confirmation while a queued prompt
 // is loaded in the editor.
+/** ComposerQueue — documented for Open MAGO Kit API/type reference. */
 export type ComposerQueue = {
   count: Accessor<number>
   undoing: Accessor<boolean>
@@ -57,6 +67,7 @@ export type ComposerQueue = {
   steerFirst: () => void
 }
 
+/** ComposerSession — documented for Open MAGO Kit API/type reference. */
 export type ComposerSession = {
   id: string
   directory: string
@@ -125,6 +136,7 @@ type ComposerAdapterBase = {
   submitted: () => void
 }
 
+/** ActiveComposerAdapter — documented for Open MAGO Kit API/type reference. */
 export type ActiveComposerAdapter = ComposerAdapterBase & {
   kind: "active-session"
   session: () => ComposerSession
@@ -134,11 +146,13 @@ export type ActiveComposerAdapter = ComposerAdapterBase & {
 
 // The first prompt's draft while its new Session starts. `retarget` moves the draft into the promoted Session's
 // composer; `target` reads the composer that owns it now.
+/** ComposerSubmissionHandle — documented for Open MAGO Kit API/type reference. */
 export type ComposerSubmissionHandle = {
   target: () => ComposerStateTarget
   retarget: (next: ComposerStateTarget, options?: { preserveDraft?: boolean }) => void
 }
 
+/** NewSessionComposerAdapter — documented for Open MAGO Kit API/type reference. */
 export type NewSessionComposerAdapter = ComposerAdapterBase & {
   kind: "new-session"
   start: (
@@ -148,4 +162,5 @@ export type NewSessionComposerAdapter = ComposerAdapterBase & {
   ) => Promise<{ session: ComposerSession; cleanupReady: Promise<void>; complete?: () => Promise<void> } | undefined>
 }
 
+/** ComposerAdapter — documented for Open MAGO Kit API/type reference. */
 export type ComposerAdapter = ActiveComposerAdapter | NewSessionComposerAdapter

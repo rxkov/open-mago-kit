@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/ur.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "جائزہ لیں",
   "tab.count.one": "⁨{{count}}⁩ فائل تبدیل ہوئی",

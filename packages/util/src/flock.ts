@@ -1,9 +1,16 @@
+/**
+ * @file packages/util/src/flock.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "path"
 import os from "os"
 import { randomBytes, randomUUID } from "crypto"
 import { mkdir, readFile, rm, stat, utimes, writeFile } from "fs/promises"
 import { Hash } from "./hash.js"
 
+/** FlockGlobal — documented for Open MAGO Kit API/type reference. */
 export type FlockGlobal = {
   state: string
 }
@@ -11,6 +18,7 @@ export type FlockGlobal = {
 export namespace Flock {
   let global: FlockGlobal | undefined
 
+  /** setGlobal — documented for Open MAGO Kit API/type reference. */
   export function setGlobal(g: FlockGlobal) {
     global = g
   }
@@ -28,6 +36,7 @@ export namespace Flock {
     maxDelayMs: 2_000,
   }
 
+  /** WaitEvent — documented for Open MAGO Kit API/type reference. */
   export interface WaitEvent {
     key: string
     attempt: number
@@ -35,8 +44,10 @@ export namespace Flock {
     waited: number
   }
 
+  /** Wait — documented for Open MAGO Kit API/type reference. */
   export type Wait = (input: WaitEvent) => void | Promise<void>
 
+  /** Options — documented for Open MAGO Kit API/type reference. */
   export interface Options {
     dir?: string
     signal?: AbortSignal
@@ -60,6 +71,7 @@ export namespace Flock {
     release: () => Promise<void>
   }
 
+  /** Lease — documented for Open MAGO Kit API/type reference. */
   export interface Lease {
     release: () => Promise<void>
     [Symbol.asyncDispose]: () => Promise<void>
@@ -306,6 +318,7 @@ export namespace Flock {
     }
   }
 
+  /** acquire — documented for Open MAGO Kit API/type reference. */
   export async function acquire(key: string, input: Options = {}): Promise<Lease> {
     input.signal?.throwIfAborted()
     const cfg: Opts = {
@@ -338,6 +351,7 @@ export namespace Flock {
     }
   }
 
+  /** withLock — documented for Open MAGO Kit API/type reference. */
   export async function withLock<T>(key: string, fn: () => Promise<T>, input: Options = {}) {
     await using _ = await acquire(key, input)
     input.signal?.throwIfAborted()

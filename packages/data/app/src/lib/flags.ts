@@ -1,14 +1,23 @@
+/**
+ * @file packages/data/app/src/lib/flags.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Resource } from "@opencode/data-core/resource"
 
 // The data site's feature flags, decided when it's built: on in local builds (`vite dev`, STAGE unset) and on every
 // stage but production, off in production. DATA_FLAGS names flags to force either way, as in `share` or `-share`.
 // vite.config.ts passes the result to the app as import.meta.env.DATA_FLAGS; read it with dataFlag() (lib/flag.ts).
+/** registry — documented for Open MAGO Kit API/type reference. */
 export const registry = {
   share: "Share and embed cards for each section of the home page: the share editor, /data/embed and /data/oembed.",
 } as const satisfies Record<string, string>
 
+/** DataFlag — documented for Open MAGO Kit API/type reference. */
 export type DataFlag = keyof typeof registry
 
+/** enabledDataFlags — documented for Open MAGO Kit API/type reference. */
 export function enabledDataFlags() {
   const named = (process.env.DATA_FLAGS ?? "").split(",").map((item) => item.trim())
   const production = process.env.STAGE ? Resource.App.stage === "production" : false

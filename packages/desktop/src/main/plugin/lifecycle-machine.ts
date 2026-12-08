@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/plugin/lifecycle-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Scope } from "@opencode/plugin/gui/host"
 
 /** One running copy of a plugin's main code; the machine only compares its scope. */
@@ -50,12 +56,14 @@ export type PluginEntry<R extends Managed, Rev> =
       readonly after: readonly (() => void)[]
     })
 
+/** LifecycleState — documented for Open MAGO Kit API/type reference. */
 export type LifecycleState<R extends Managed, Rev> = {
   readonly issued: number
   readonly plugins: Readonly<Record<string, PluginEntry<R, Rev>>>
 }
 
 // `keep` is the scope a restart handoff keeps running, when one runs.
+/** LifecycleEvent — documented for Open MAGO Kit API/type reference. */
 export type LifecycleEvent<R extends Managed, Rev> =
   | { readonly type: "activate.requested"; readonly id: string; readonly reply: Reply }
   | { readonly type: "deactivate.requested"; readonly id: string; readonly after?: () => void; readonly reply: Reply }
@@ -72,6 +80,7 @@ export type LifecycleEvent<R extends Managed, Rev> =
   | { readonly type: "setup.failed"; readonly id: string; readonly attempt: number; readonly error: unknown }
   | { readonly type: "dispose.settled"; readonly id: string; readonly attempt: number; readonly canRun: boolean }
 
+/** LifecycleCommand — documented for Open MAGO Kit API/type reference. */
 export type LifecycleCommand<R extends Managed, Rev> =
   | { readonly type: "load"; readonly id: string; readonly attempt: number }
   | { readonly type: "create"; readonly id: string; readonly attempt: number; readonly revision: Rev }
@@ -84,6 +93,7 @@ export type LifecycleCommand<R extends Managed, Rev> =
   | { readonly type: "notify-changed" }
   | { readonly type: "log-failure"; readonly id: string; readonly error: unknown }
 
+/** LifecycleTransition — documented for Open MAGO Kit API/type reference. */
 export type LifecycleTransition<R extends Managed, Rev> = {
   readonly state: LifecycleState<R, Rev>
   readonly commands: readonly LifecycleCommand<R, Rev>[]
@@ -100,10 +110,12 @@ type Context<R extends Managed, Rev> = {
   readonly commands: LifecycleCommand<R, Rev>[]
 }
 
+/** createLifecycleState — documented for Open MAGO Kit API/type reference. */
 export function createLifecycleState<R extends Managed, Rev>(): LifecycleState<R, Rev> {
   return { issued: 0, plugins: {} }
 }
 
+/** transitionLifecycle — documented for Open MAGO Kit API/type reference. */
 export function transitionLifecycle<R extends Managed, Rev>(
   state: LifecycleState<R, Rev>,
   event: LifecycleEvent<R, Rev>,

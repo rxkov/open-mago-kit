@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/git.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { $ } from "bun"
 import { execFile } from "child_process"
 import fs from "fs/promises"
@@ -21,11 +27,13 @@ const repositoryConfig = `[core]
 	name = Test
 `
 
+/** initGit — documented for Open MAGO Kit API/type reference. */
 export async function initGit(directory: string, ...args: string[]) {
   await $`git init ${args} ${directory}`.quiet()
   await fs.appendFile(path.join(directory, ".git", "config"), repositoryConfig)
 }
 
+/** gitRemote — documented for Open MAGO Kit API/type reference. */
 export async function gitRemote(root: string) {
   const origin = path.join(root, "origin.git")
   const source = path.join(root, "source")
@@ -46,6 +54,7 @@ export async function gitRemote(root: string) {
   }
 }
 
+/** withRemote — documented for Open MAGO Kit API/type reference. */
 export function withRemote<A, E, R>(body: (fixture: Awaited<ReturnType<typeof gitRemote>>) => Effect.Effect<A, E, R>) {
   return Effect.acquireUseRelease(
     Effect.promise(async () => {
@@ -57,15 +66,18 @@ export function withRemote<A, E, R>(body: (fixture: Awaited<ReturnType<typeof gi
   )
 }
 
+/** read — documented for Open MAGO Kit API/type reference. */
 export function read(file: string) {
   return Effect.promise(() => fs.readFile(file, "utf8")).pipe(Effect.map((content) => content.replace(/\r\n/g, "\n")))
 }
 
+/** initRepo — documented for Open MAGO Kit API/type reference. */
 export async function initRepo(directory: string) {
   await initGit(directory)
   await $`git commit --allow-empty -m root`.cwd(directory).quiet()
 }
 
+/** commit — documented for Open MAGO Kit API/type reference. */
 export async function commit(source: string, content: string, message: string) {
   await fs.writeFile(path.join(source, "README.md"), content)
   await git(source, "add", "README.md")
@@ -73,6 +85,7 @@ export async function commit(source: string, content: string, message: string) {
   await git(source, "push")
 }
 
+/** branch — documented for Open MAGO Kit API/type reference. */
 export async function branch(source: string, name: string, content: string) {
   await git(source, "checkout", "-b", name)
   await fs.writeFile(path.join(source, "README.md"), content)
@@ -81,6 +94,7 @@ export async function branch(source: string, name: string, content: string) {
   await git(source, "push", "-u", "origin", name)
 }
 
+/** git — documented for Open MAGO Kit API/type reference. */
 export async function git(cwd: string, ...args: string[]) {
   await exec("git", args, { cwd })
 }

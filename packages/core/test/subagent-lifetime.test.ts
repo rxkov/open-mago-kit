@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/subagent-lifetime.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Effect, Layer } from "effect"
 import { LanguageModel } from "@opencode/ai/effect"

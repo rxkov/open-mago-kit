@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/app-links.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { makeEventListener } from "@solid-primitives/event-listener"
 
 function target(event: Event) {
@@ -32,6 +38,7 @@ function modified(event: MouseEvent | KeyboardEvent) {
   return event.metaKey || event.shiftKey || event.ctrlKey || event.altKey
 }
 
+/** createAppLinks — documented for Open MAGO Kit API/type reference. */
 export function createAppLinks(review: (href: string) => void) {
   let pressed: ReturnType<typeof target>
   makeEventListener(

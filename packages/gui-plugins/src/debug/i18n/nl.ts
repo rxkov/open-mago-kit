@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/nl.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "Debugbalk in-/uitschakelen",
   providerAriaLabel: "Prestatiediagnose van provider",

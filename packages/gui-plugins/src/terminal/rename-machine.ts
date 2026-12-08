@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/rename-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** What started a rename: a double-click on the title, or the tab's context menu. */
 export type RenameSource = "pointer" | "menu"
 
@@ -18,6 +24,7 @@ export type RenameState =
     }
   | { readonly status: "editing"; readonly issued: number; readonly draft: string }
 
+/** RenameEvent — documented for Open MAGO Kit API/type reference. */
 export type RenameEvent =
   /** `enabled` is false for a terminal that cannot be renamed. */
   | { readonly type: "start"; readonly title: string; readonly source: RenameSource; readonly enabled: boolean }
@@ -30,6 +37,7 @@ export type RenameEvent =
   /** Escape. */
   | { readonly type: "cancel" }
 
+/** RenameEffect — documented for Open MAGO Kit API/type reference. */
 export type RenameEffect =
   /** Focus the field: a double-click at once and again next frame, a menu pick once the menu has closed. */
   | { readonly type: "arm"; readonly attempt: number; readonly source: RenameSource }
@@ -37,14 +45,17 @@ export type RenameEffect =
   /** `null` for an emptied field. */
   | { readonly type: "save"; readonly title: string | null }
 
+/** RenameTransition — documented for Open MAGO Kit API/type reference. */
 export type RenameTransition = { readonly state: RenameState; readonly effects: readonly RenameEffect[] }
 
+/** initialRenameState — documented for Open MAGO Kit API/type reference. */
 export const initialRenameState: RenameState = { status: "idle", issued: 0 }
 
 const NONE: readonly RenameEffect[] = []
 
 const DISARM: readonly RenameEffect[] = [{ type: "disarm" }]
 
+/** transitionRename — documented for Open MAGO Kit API/type reference. */
 export function transitionRename(state: RenameState, event: RenameEvent): RenameTransition {
   if (event.type === "start") {
     // A rename already open keeps its field, its draft and its blur handling.
@@ -89,10 +100,12 @@ export function transitionRename(state: RenameState, event: RenameEvent): Rename
   return { state: idle, effects: [...disarm, { type: "save", title: state.draft.trim() || null }] }
 }
 
+/** isRenaming — documented for Open MAGO Kit API/type reference. */
 export function isRenaming(state: RenameState) {
   return state.status !== "idle"
 }
 
+/** renameDraft — documented for Open MAGO Kit API/type reference. */
 export function renameDraft(state: RenameState) {
   return state.status === "idle" ? "" : state.draft
 }

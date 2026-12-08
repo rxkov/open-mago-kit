@@ -1,9 +1,16 @@
+/**
+ * @file packages/client/src/solid/pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { PersistentPty } from "@opencode/schema/persistent-pty"
 import { Schema } from "effect"
 import type { ExperimentalPersistentPtyConnectTokenInput, OpenCodeClient } from "../promise"
 
 // Declares only the fields clients read, so servers can add or drop the rest without a client silently ignoring a
 // message it depends on.
+/** PersistentPtyMessage — documented for Open MAGO Kit API/type reference. */
 export const PersistentPtyMessage = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("attached"),
@@ -29,14 +36,17 @@ export const PersistentPtyMessage = Schema.Union([
   Schema.Struct({ type: Schema.Literal("title_changed"), title: Schema.String }),
   Schema.Struct({ type: Schema.Literal("foreground_process_changed"), process: Schema.NullOr(Schema.String) }),
 ])
+/** PersistentPtyMessage — documented for Open MAGO Kit API/type reference. */
 export type PersistentPtyMessage = typeof PersistentPtyMessage.Type
 
 const decodeMessage = Schema.decodeUnknownOption(Schema.fromJsonString(PersistentPtyMessage))
 
+/** decodePersistentPtyMessage — documented for Open MAGO Kit API/type reference. */
 export function decodePersistentPtyMessage(text: string) {
   return decodeMessage(text)
 }
 
+/** persistentPtyFrame — documented for Open MAGO Kit API/type reference. */
 export function persistentPtyFrame(size: { cols: number; rows: number }, data?: Uint8Array) {
   const frame = new Uint8Array(5 + (data?.byteLength ?? 0))
   const view = new DataView(frame.buffer)
@@ -47,11 +57,13 @@ export function persistentPtyFrame(size: { cols: number; rows: number }, data?: 
   return frame
 }
 
+/** PtyClientOptions — documented for Open MAGO Kit API/type reference. */
 export type PtyClientOptions = {
   readonly url: string
   readonly openSocket?: (url: URL) => WebSocket
 }
 
+/** PersistentPtyConnectInput — documented for Open MAGO Kit API/type reference. */
 export type PersistentPtyConnectInput = {
   readonly ptyID: ExperimentalPersistentPtyConnectTokenInput["ptyID"]
   readonly cursor: number
@@ -59,6 +71,7 @@ export type PersistentPtyConnectInput = {
   readonly takeover?: boolean
 }
 
+/** createPersistentPtyClient — documented for Open MAGO Kit API/type reference. */
 export function createPersistentPtyClient(api: OpenCodeClient, options: PtyClientOptions) {
   return {
     async connect(input: PersistentPtyConnectInput) {

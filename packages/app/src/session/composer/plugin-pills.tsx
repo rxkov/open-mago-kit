@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/plugin-pills.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Icon } from "@opencode/ui/icon"
 import { Menu } from "@opencode/ui/menu"
 import { Popover } from "@kobalte/core/popover"
@@ -28,6 +34,7 @@ const tones: Record<ComposerPillTone, string> = {
 
 // Plugin pills in the composer lane, after the app's own: on the side away from the lane's aligned edge. A pill with
 // nothing to show renders no element, so the row hides while it is empty and takes no gap in the lane.
+/** SessionPluginPills — documented for Open MAGO Kit API/type reference. */
 export function SessionPluginPills(props: {
   session: MountedSession
   screen: SessionScreen

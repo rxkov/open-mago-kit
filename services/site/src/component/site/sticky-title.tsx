@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/sticky-title.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./sticky-title.css"
 import { createEffect, on, onCleanup, onMount } from "solid-js"
 import { siteSettings } from "./settings"

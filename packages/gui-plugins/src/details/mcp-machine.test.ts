@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/mcp-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   MCP_TOGGLE_TIMEOUT_MS,

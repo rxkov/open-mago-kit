@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/pty/protocol.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { PtyProtocol } from "@opencode/core/pty/protocol"
 

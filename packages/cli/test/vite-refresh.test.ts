@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/vite-refresh.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { createComponent, createContext, createRoot, useContext } from "solid-js"
 import { $$context, $$registry } from "solid-refresh/dist/solid-refresh.mjs"

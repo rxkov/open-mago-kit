@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/persistent-pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { PersistentPty } from "@opencode/core/persistent-pty"
 import { PtyTicket } from "@opencode/core/pty/ticket"
 import {
@@ -28,6 +34,7 @@ import { makePush } from "./push"
 import { makeSpace } from "./space"
 import { type Outbound, runPtySocket } from "./pty-socket"
 
+/** PersistentPtyHandler — documented for Open MAGO Kit API/type reference. */
 export const PersistentPtyHandler = HttpApiBuilder.group(Api, "server.experimental", (handlers) =>
   Effect.gen(function* () {
     const tickets = yield* PtyTicket.Service

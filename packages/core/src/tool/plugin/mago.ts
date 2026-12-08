@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/mago.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as MagoTool from "./mago.js"
 
 import { execFile } from "node:child_process"
@@ -23,6 +29,7 @@ const Action = Schema.Literals(["list", "describe", "run"]).annotate({
   description: "Action to perform: list catalog, describe a tool, or run a tool",
 })
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = Schema.Struct({
   action: Action,
   tool: Schema.optionalKey(Schema.String).annotate({ description: "Tool name (required for describe/run)" }),
@@ -31,6 +38,7 @@ export const Input = Schema.Struct({
   cwd: Schema.optionalKey(Schema.String).annotate({ description: "Optional mago-kit project directory override" }),
 })
 
+/** Output — documented for Open MAGO Kit API/type reference. */
 export const Output = Schema.Struct({
   action: Action,
   ok: Schema.Boolean,
@@ -43,8 +51,10 @@ export const Output = Schema.Struct({
   stdout: Schema.optionalKey(Schema.String),
 })
 
+/** skillID — documented for Open MAGO Kit API/type reference. */
 export const skillID = Skill.ID.make("mago")
 
+/** skill — documented for Open MAGO Kit API/type reference. */
 export const skill = Skill.Info.make({
   id: skillID,
   name: Skill.Name.make("MAGO"),
@@ -144,6 +154,7 @@ async function exec(input: typeof Input.Type): Promise<MagoOutput> {
   }
 }
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.mago",
   effect: Effect.fn("MagoTool.Plugin")(function* (ctx: Context) {

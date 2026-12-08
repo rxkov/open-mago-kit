@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/navigation-story.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ProjectListOutput, SessionInfo } from "@opencode/client/promise"
 import { createMemoryHistory, MemoryRouter, Route } from "@solidjs/router"
 import { createEffect, on, Show } from "solid-js"
@@ -101,6 +107,7 @@ function navigationFetch(): typeof fetch {
 
 type Preset = "sessions" | "draft" | "crowded" | "projects" | "collapsed"
 
+/** NavigationStory — documented for Open MAGO Kit API/type reference. */
 export function NavigationStory(props: { preset: Preset; width: number }) {
   const draft: Tab = { type: "draft", server, directory: STORY_DIRECTORY, draftID: "navigation-draft" }
 

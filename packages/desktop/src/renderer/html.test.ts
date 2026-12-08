@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/html.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { join } from "node:path"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/question.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as QuestionTool from "./question.js"
 
 import type { Context } from "@opencode/plugin/effect/plugin"
@@ -7,8 +13,10 @@ import { Form } from "../../form.js"
 import { Permission } from "../../permission.js"
 import { Question } from "@opencode/schema/question"
 
+/** name — documented for Open MAGO Kit API/type reference. */
 export const name = "question"
 
+/** description — documented for Open MAGO Kit API/type reference. */
 export const description = `Use this tool when you need to ask the user questions during execution. This allows you to:
 1. Gather user preferences or requirements
 2. Clarify ambiguous instructions
@@ -20,21 +28,26 @@ Usage notes:
 - Set \`multiple: true\` to allow selecting more than one option
 - If you recommend a specific option, make that the first option in the list and add "(Recommended)" at the end of the label`
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = Schema.Struct({
   questions: Schema.Array(Question.Prompt).check(Schema.isNonEmpty()).annotate({ description: "Questions to ask" }),
 })
 
+/** Output — documented for Open MAGO Kit API/type reference. */
 export const Output = Schema.Struct({
   answers: Schema.Array(Question.Answer),
 })
+/** Output — documented for Open MAGO Kit API/type reference. */
 export type Output = typeof Output.Type
 
+/** CancelledError — documented for Open MAGO Kit API/type reference. */
 export class CancelledError extends Schema.TaggedError<CancelledError>()("QuestionTool.CancelledError", {}) {
   override get message() {
     return "The user dismissed this question"
   }
 }
 
+/** toModelContent — documented for Open MAGO Kit API/type reference. */
 export const toModelContent = (questions: ReadonlyArray<Question.Prompt>, answers: ReadonlyArray<Question.Answer>) => {
   const formatted = questions
     .map(
@@ -45,6 +58,7 @@ export const toModelContent = (questions: ReadonlyArray<Question.Prompt>, answer
   return `User has answered your questions: ${formatted}. You can now continue with the user's answers in mind.`
 }
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.question",
   effect: Effect.fn("QuestionTool.Plugin")(function* (ctx: Context) {

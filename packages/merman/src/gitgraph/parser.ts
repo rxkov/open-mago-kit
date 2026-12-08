@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/gitgraph/parser.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { firstMeaningfulMermaidLine, meaningfulNumberedMermaidLines, stripMermaidQuotes } from "../core/mermaid.js"
 import { MermaidSyntaxError } from "../diagnostics.js"
 import type { GitGraphBranch, GitGraphCommit, GitGraphCommitType, GitGraphDiagram, GitGraphDirection } from "./types.js"
@@ -5,10 +11,12 @@ import type { GitGraphBranch, GitGraphCommit, GitGraphCommitType, GitGraphDiagra
 const HEADER_RE = /^gitGraph(?:\s+(LR|TB|BT))?\s*:?$/i
 const ACCESSIBILITY_RE = /^acc(?:Title|Descr)(?::|\s|$)/i
 
+/** isMermaidGitGraphDiagram — documented for Open MAGO Kit API/type reference. */
 export function isMermaidGitGraphDiagram(content: string): boolean {
   return HEADER_RE.test(firstMeaningfulMermaidLine(content) ?? "")
 }
 
+/** parseMermaidGitGraphDiagram — documented for Open MAGO Kit API/type reference. */
 export function parseMermaidGitGraphDiagram(content: string): GitGraphDiagram {
   const firstLine = firstMeaningfulMermaidLine(content)
   if (!HEADER_RE.test(firstLine ?? "")) throw syntaxError(1, firstLine ?? "", "GitGraph header is required")

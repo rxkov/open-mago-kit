@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/context-menu.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, onMount, type ParentProps } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
 import { ContextMenu } from "./context-menu"
@@ -77,6 +83,7 @@ function MenuArea(props: ParentProps<{ initiallyOpen?: boolean }>) {
   )
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {
   render: () => (
     <MenuArea>
@@ -145,6 +152,8 @@ function OptionsMenu(props: { initiallyOpen?: boolean }) {
   )
 }
 
+/** CheckboxRadio — documented for Open MAGO Kit API/type reference. */
 export const CheckboxRadio = { render: () => <OptionsMenu /> }
 
+/** OpenWithDisabledItem — documented for Open MAGO Kit API/type reference. */
 export const OpenWithDisabledItem = { render: () => <OptionsMenu initiallyOpen /> }

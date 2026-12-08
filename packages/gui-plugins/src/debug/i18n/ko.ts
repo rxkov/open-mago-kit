@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/ko.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "디버그 표시줄 전환",
   providerAriaLabel: "공급자 성능 진단",

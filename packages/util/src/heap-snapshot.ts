@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/heap-snapshot.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Clock, Effect, Semaphore } from "effect"
 import { mkdir, open } from "node:fs/promises"
 import path from "node:path"

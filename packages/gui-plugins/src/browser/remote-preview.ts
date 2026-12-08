@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/remote-preview.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ServerEndpoint } from "@opencode/plugin/gui/main"
 import type { WorkspaceSource } from "./workspace-file"
 import { workspacePrefix } from "./remote-address"

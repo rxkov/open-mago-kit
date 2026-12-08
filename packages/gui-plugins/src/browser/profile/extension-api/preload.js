@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/preload.js
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The browser profile's preload, for every frame and service worker of its partition. In the pages and background
 // worker of an installed extension it adds the chrome.* namespaces main implements; anywhere else, such as a web
 // page or a site's own service worker, it does nothing. Main writes the namespace list in place of the marker.

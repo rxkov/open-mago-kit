@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/wsl/probes.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, onCleanup, untrack } from "solid-js"
 import type { Accessor } from "solid-js"
 import { createKeyed, type IpcClient } from "@opencode/plugin/gui"
@@ -12,6 +18,7 @@ import {
   type WslProbeInput,
 } from "./probe-machine"
 
+/** useWslAddServerProbes — documented for Open MAGO Kit API/type reference. */
 export function useWslAddServerProbes(input: {
   state: Accessor<WslServersState | undefined>
   api: () => IpcClient<(typeof Wsl)["spec"]>

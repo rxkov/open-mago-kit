@@ -1,3 +1,9 @@
+/**
+ * @file packages/simulation/test/recording.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { mkdir, mkdtemp, rm } from "node:fs/promises"
 import { WriteStream } from "node:fs"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/sim/compare.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-TUI comparison (docs/testing.md): captures become H.1 cell fixtures, masked with H.2's `applyMasks`, and compared
 // cell by cell as `opencode_parity::compare` does. Requests follow H.2's P-REQ rule.
 import type { Frontend } from "@opencode/protocol/simulation"
@@ -13,6 +19,7 @@ const segmenter = new Intl.Segmenter()
 
 // One symbol per cell, the trailing cells of a wide grapheme "", as the H.1 format keeps them. Captures carry no
 // palette intent, so a color is plain `#rrggbbaa`.
+/** toFixture — documented for Open MAGO Kit API/type reference. */
 export function toFixture(frame: Frontend.CapturedFrame): Fixture {
   const color = (rgba: Frontend.Color) => "#" + rgba.map((part) => part.toString(16).padStart(2, "0")).join("")
   const styles = new Map<string, number>()
@@ -47,6 +54,7 @@ export function toFixture(frame: Frontend.CapturedFrame): Fixture {
   }
 }
 
+/** text — documented for Open MAGO Kit API/type reference. */
 export function text(fixture: Fixture) {
   return cells(fixture)
     .map((row) =>
@@ -59,10 +67,12 @@ export function text(fixture: Fixture) {
 }
 
 // `text`: the differing cells whose symbols differ.
+/** Comparison — documented for Open MAGO Kit API/type reference. */
 export type Comparison = { equal: boolean; differences: number; text: number; colorOnly: number; report: string }
 
 // Cells differ when their symbol, colors, or attributes differ. The report has the shape of crates/parity's:
 // each differing row from both sides with markers, then the first differing cells.
+/** compareFixtures — documented for Open MAGO Kit API/type reference. */
 export function compareFixtures(expected: Fixture, actual: Fixture): Comparison {
   if (expected.width !== actual.width || expected.height !== actual.height)
     return {
@@ -132,6 +142,7 @@ export function compareFixtures(expected: Fixture, actual: Fixture): Comparison 
 
 // Whether `deviation` allows `comparison`: at most the cells its entries add up to, and cells whose symbols differ
 // only within the entries that are not `styleOnly`.
+/** allows — documented for Open MAGO Kit API/type reference. */
 export function allows(deviation: Deviation[], comparison: Comparison) {
   const sum = (entries: Deviation[]) => entries.reduce((total, entry) => total + entry.cells, 0)
   return (
@@ -152,10 +163,12 @@ function cells(fixture: Fixture) {
 const minted = /\b([a-z]+)_[A-Za-z0-9]{20,}\b/g
 
 // H.2's `isRead`: a GET, or a plugin RPC named `get`.
+/** isRead — documented for Open MAGO Kit API/type reference. */
 export function isRead(method: string, path: string) {
   return method === "GET" || /^\/api\/rpc\/[^/]+\/get$/.test(path)
 }
 
+/** RequestComparison — documented for Open MAGO Kit API/type reference. */
 export type RequestComparison = {
   equal: boolean
   writes: { a: string[]; b: string[] }
@@ -165,6 +178,7 @@ export type RequestComparison = {
 
 // Writes must match in order after the normalizers, with their sorted query and any status other than 2xx; reads
 // one side sent and the other did not are listed only.
+/** compareRequests — documented for Open MAGO Kit API/type reference. */
 export function compareRequests(a: Logged[], b: Logged[], root: string): RequestComparison {
   // A live server stamps real times, so epoch milliseconds are normalized too.
   // Bodies are compared as JSON values, so key order does not count.

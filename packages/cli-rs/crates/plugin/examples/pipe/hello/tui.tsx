@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/crates/plugin/examples/pipe/hello/tui.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // The quick start as a TypeScript TUI plugin, which the JS host runs.
 import { Plugin } from "@opencode/plugin/tui"

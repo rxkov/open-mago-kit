@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/open-mago-kit/catalog.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const magoSurfaceSlugs = [
   "design-system",
   "mt",
@@ -28,6 +34,7 @@ export const magoSurfaceSlugs = [
   "osint-results",
 ] as const
 
+/** magoCliCommands — documented for Open MAGO Kit API/type reference. */
 export const magoCliCommands = [
   "db",
   "evidence",
@@ -60,6 +67,7 @@ export const magoCliCommands = [
   "shell",
 ] as const
 
+/** magoCockpitKeys — documented for Open MAGO Kit API/type reference. */
 export const magoCockpitKeys = [
   "1",
   "2",
@@ -105,6 +113,7 @@ export const magoCockpitKeys = [
   "q",
 ] as const
 
+/** magoToolIds — documented for Open MAGO Kit API/type reference. */
 export const magoToolIds = [
   "keylog",
   "hashdump",

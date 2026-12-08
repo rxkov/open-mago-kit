@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/commands/machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   CLOSE_TAB_GUARD_QUIET_MS,

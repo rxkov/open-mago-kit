@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/chromium.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createDecipheriv, createHash, pbkdf2Sync } from "node:crypto"
 import { chromiumTime, type CookieRead, type ImportedCookie } from "./cookie"
 import { snapshotDatabase, type SnapshotScratch } from "./database"

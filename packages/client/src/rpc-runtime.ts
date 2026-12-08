@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/src/rpc-runtime.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as RpcRuntime from "./rpc-runtime.js"
 
 import type { Rpc } from "@opencode/schema/rpc"
@@ -7,11 +13,13 @@ import { Effect, Schema } from "effect"
 
 type RpcEvent = Extract<OpenCodeEvent, { type: `rpc.${string}` }>
 
+/** read — documented for Open MAGO Kit API/type reference. */
 export function read(schema: Rpc.Method["output"], value: unknown) {
   // Standard Schema results have already been parsed by the server.
   return Schema.isSchema(schema) ? Schema.decodeUnknownEffect(schema)(value) : Effect.succeed(value)
 }
 
+/** readError — documented for Open MAGO Kit API/type reference. */
 export function readError(method: Rpc.Method, error: unknown): Effect.Effect<never, unknown> {
   if (!(error instanceof RpcError) && !(error instanceof RpcInternalError)) return Effect.fail(error)
   if (!method.errors || !Object.hasOwn(method.errors, error.type)) {
@@ -33,6 +41,7 @@ export function readError(method: Rpc.Method, error: unknown): Effect.Effect<nev
   )
 }
 
+/** event — documented for Open MAGO Kit API/type reference. */
 export const event = Effect.fn("Client.Rpc.event")(function* <
   D extends Rpc.Definition,
   Name extends keyof D["events"] & string,
@@ -52,6 +61,7 @@ export const event = Effect.fn("Client.Rpc.event")(function* <
   } as Rpc.EventPayload<D, Name>
 })
 
+/** eventType — documented for Open MAGO Kit API/type reference. */
 export function eventType<const D extends Rpc.Definition, const Name extends keyof D["events"] & string>(
   definition: D,
   name: Name,

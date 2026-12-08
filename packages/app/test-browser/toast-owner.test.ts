@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/toast-owner.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { beforeEach, describe, expect, test } from "bun:test"
 import { createSignal, type JSX } from "solid-js"
 import { showToast, toaster } from "@opencode/ui/toast"

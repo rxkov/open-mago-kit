@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/voice/call-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ServerConnection } from "@/runtime/server/registry"
 import type { VoiceFailure } from "./transport"
 
@@ -7,14 +13,19 @@ export const CONNECT_TIMEOUT = 45_000
 /** Bounds the teardown before Call is offered again; above the transport's 1 s close handshake. */
 export const END_TIMEOUT = 2_000
 
+/** MAX_CAPTIONS — documented for Open MAGO Kit API/type reference. */
 export const MAX_CAPTIONS = 4
 
+/** VoiceFailureReason — documented for Open MAGO Kit API/type reference. */
 export type VoiceFailureReason = VoiceFailure["reason"]
 
+/** VoiceSpeaker — documented for Open MAGO Kit API/type reference. */
 export type VoiceSpeaker = "user" | "assistant"
 
+/** VoiceCaption — documented for Open MAGO Kit API/type reference. */
 export type VoiceCaption = { utterance: number; speaker: VoiceSpeaker; text: string }
 
+/** VoiceViewedSession — documented for Open MAGO Kit API/type reference. */
 export type VoiceViewedSession = { id: string; title?: string }
 
 /** What a call keeps from Call until End, across drops and Rejoin. */
@@ -27,6 +38,7 @@ type Call<TCtx> = {
   captions: readonly VoiceCaption[]
 }
 
+/** VoiceCallState — documented for Open MAGO Kit API/type reference. */
 export type VoiceCallState<TCtx = unknown> =
   | { status: "idle"; attempt: number }
   /** `joined` is the session the backend was given; navigation while connecting syncs it once connected. */
@@ -36,6 +48,7 @@ export type VoiceCallState<TCtx = unknown> =
   /** End was pressed; Call stays unavailable until the previous call's audio and IPC are released. */
   | { status: "ending"; attempt: number }
 
+/** VoiceCallEvent — documented for Open MAGO Kit API/type reference. */
 export type VoiceCallEvent<TCtx = unknown> =
   | { type: "start"; server: ServerConnection.Key; ctx: TCtx; session: VoiceViewedSession }
   | { type: "rejoin" }
@@ -53,6 +66,7 @@ export type VoiceCallEvent<TCtx = unknown> =
   | { type: "end.settled"; attempt: number }
   | { type: "end.timeout"; attempt: number }
 
+/** VoiceCallEffect — documented for Open MAGO Kit API/type reference. */
 export type VoiceCallEffect<TCtx = unknown> =
   /** Opens a transport; dispatch `connect.succeeded` or `connect.failed`, and `connect.timeout` after `timeout`. */
   | {
@@ -73,11 +87,13 @@ export type VoiceCallEffect<TCtx = unknown> =
   /** Releases the whole call; dispatch `end.settled` once done, or `end.timeout` after `timeout`. */
   | { type: "teardown"; attempt: number; timeout: number }
 
+/** VoiceCallTransition — documented for Open MAGO Kit API/type reference. */
 export type VoiceCallTransition<TCtx = unknown> = {
   state: VoiceCallState<TCtx>
   effects: VoiceCallEffect<TCtx>[]
 }
 
+/** VoiceCallView — documented for Open MAGO Kit API/type reference. */
 export type VoiceCallView = {
   canStart: boolean
   panelOpen: boolean
@@ -96,10 +112,12 @@ type Active<TCtx> = Exclude<VoiceCallState<TCtx>, { status: "idle" | "ending" }>
 
 const NO_CAPTIONS: readonly VoiceCaption[] = []
 
+/** createVoiceCallState — documented for Open MAGO Kit API/type reference. */
 export function createVoiceCallState<TCtx = unknown>(): VoiceCallState<TCtx> {
   return { status: "idle", attempt: 0 }
 }
 
+/** transitionVoiceCall — documented for Open MAGO Kit API/type reference. */
 export function transitionVoiceCall<TCtx>(
   state: VoiceCallState<TCtx>,
   event: VoiceCallEvent<TCtx>,
@@ -233,6 +251,7 @@ export function transitionVoiceCall<TCtx>(
   }
 }
 
+/** voiceCallView — documented for Open MAGO Kit API/type reference. */
 export function voiceCallView(state: VoiceCallState): VoiceCallView {
   if (state.status === "idle" || state.status === "ending")
     return {
@@ -271,14 +290,17 @@ export function viewedSession(state: VoiceCallState) {
   return state.viewing
 }
 
+/** isMuted — documented for Open MAGO Kit API/type reference. */
 export function isMuted(state: VoiceCallState) {
   return state.status !== "idle" && state.status !== "ending" && state.muted
 }
 
+/** isConnecting — documented for Open MAGO Kit API/type reference. */
 export function isConnecting(state: VoiceCallState, attempt: number) {
   return state.status === "connecting" && state.attempt === attempt
 }
 
+/** isConnected — documented for Open MAGO Kit API/type reference. */
 export function isConnected(state: VoiceCallState) {
   return state.status === "connected"
 }

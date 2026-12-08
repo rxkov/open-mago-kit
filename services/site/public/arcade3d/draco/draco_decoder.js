@@ -1,3 +1,9 @@
+/**
+ * @file services/site/public/arcade3d/draco/draco_decoder.js
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 var DracoDecoderModule = (() => {
   var _scriptDir = typeof document !== 'undefined' && document.currentScript ? document.currentScript.src : undefined;

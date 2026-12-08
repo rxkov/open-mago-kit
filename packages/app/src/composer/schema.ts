@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/schema.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema, SchemaGetter, Struct } from "effect"
 import { checksum } from "@opencode/util/encode"
 import { SessionMessage } from "@opencode/schema/session-message"
@@ -29,10 +35,13 @@ const FilePartSource = Schema.Union([
   Schema.Struct({ type: Schema.Literal("resource"), text: SourceText, clientName: Schema.String, uri: Schema.String }),
 ])
 
+/** TextPart — documented for Open MAGO Kit API/type reference. */
 export const TextPart = Persistence.struct({ type: Schema.Literal("text"), ...PartBase })
 
+/** TextPart — documented for Open MAGO Kit API/type reference. */
 export type TextPart = typeof TextPart.Type
 
+/** FileAttachmentPart — documented for Open MAGO Kit API/type reference. */
 export const FileAttachmentPart = Persistence.struct({
   type: Schema.Literal("file"),
   ...PartBase,
@@ -45,12 +54,16 @@ export const FileAttachmentPart = Persistence.struct({
   source: Persistence.optional(FilePartSource),
 })
 
+/** FileAttachmentPart — documented for Open MAGO Kit API/type reference. */
 export type FileAttachmentPart = typeof FileAttachmentPart.Type
 
+/** AgentPart — documented for Open MAGO Kit API/type reference. */
 export const AgentPart = Persistence.struct({ type: Schema.Literal("agent"), ...PartBase, name: Schema.String })
 
+/** AgentPart — documented for Open MAGO Kit API/type reference. */
 export type AgentPart = typeof AgentPart.Type
 
+/** SkillPart — documented for Open MAGO Kit API/type reference. */
 export const SkillPart = Persistence.struct({
   type: Schema.Literal("skill"),
   ...PartBase,
@@ -58,14 +71,17 @@ export const SkillPart = Persistence.struct({
   name: Skill.Name,
 })
 
+/** SkillPart — documented for Open MAGO Kit API/type reference. */
 export type SkillPart = typeof SkillPart.Type
 
+/** SessionPart — documented for Open MAGO Kit API/type reference. */
 export const SessionPart = Persistence.struct({
   type: Schema.Literal("session"),
   ...PartBase,
   id: Session.ID,
 })
 
+/** SessionPart — documented for Open MAGO Kit API/type reference. */
 export type SessionPart = typeof SessionPart.Type
 
 const ImageFields = {
@@ -84,6 +100,7 @@ const Image = Persistence.struct({
 
 // Draft storage keeps content-addressed blobs in the store until an image is shown or sent; a
 // reference without a URL resolves through `resolveBlobUrl`. Legacy inline data remains usable.
+/** ImageAttachmentPart — documented for Open MAGO Kit API/type reference. */
 export const ImageAttachmentPart = Schema.Struct({
   ...ImageFields,
   blob: Persistence.optional(
@@ -112,9 +129,11 @@ export const ImageAttachmentPart = Schema.Struct({
   }),
 )
 
+/** ImageAttachmentPart — documented for Open MAGO Kit API/type reference. */
 export type ImageAttachmentPart = typeof ImageAttachmentPart.Type
 
 // A file the model receives as a path on the server: its bytes never enter the draft store.
+/** PathAttachmentPart — documented for Open MAGO Kit API/type reference. */
 export const PathAttachmentPart = Persistence.struct({
   type: Schema.Literal("path"),
   id: Schema.String,
@@ -123,8 +142,10 @@ export const PathAttachmentPart = Persistence.struct({
   path: Schema.String,
 })
 
+/** PathAttachmentPart — documented for Open MAGO Kit API/type reference. */
 export type PathAttachmentPart = typeof PathAttachmentPart.Type
 
+/** ContentPart — documented for Open MAGO Kit API/type reference. */
 export const ContentPart = Schema.Union([
   TextPart,
   FileAttachmentPart,
@@ -135,20 +156,26 @@ export const ContentPart = Schema.Union([
   PathAttachmentPart,
 ])
 
+/** ContentPart — documented for Open MAGO Kit API/type reference. */
 export type ContentPart = typeof ContentPart.Type
 
+/** Prompt — documented for Open MAGO Kit API/type reference. */
 export const Prompt = Persistence.array(ContentPart)
 
+/** Prompt — documented for Open MAGO Kit API/type reference. */
 export type Prompt = typeof Prompt.Type
 
+/** PromptModel — documented for Open MAGO Kit API/type reference. */
 export const PromptModel = Persistence.struct({
   providerID: Schema.String,
   modelID: Schema.String,
   variant: Persistence.optional(Schema.NullOr(Schema.String)),
 })
 
+/** PromptModel — documented for Open MAGO Kit API/type reference. */
 export type PromptModel = typeof PromptModel.Type
 
+/** FileContextItem — documented for Open MAGO Kit API/type reference. */
 export const FileContextItem = Persistence.struct({
   type: Schema.Literal("file"),
   path: Schema.String,
@@ -162,6 +189,7 @@ export const FileContextItem = Persistence.struct({
   description: Persistence.optional(Schema.String),
 })
 
+/** FileContextItem — documented for Open MAGO Kit API/type reference. */
 export type FileContextItem = typeof FileContextItem.Type
 
 const NoteFields = {
@@ -180,10 +208,13 @@ const NoteFields = {
 /** A plugin's comment on something other than workspace lines, as sent in message metadata. */
 export const NoteComment = Persistence.struct(NoteFields)
 
+/** NoteComment — documented for Open MAGO Kit API/type reference. */
 export type NoteComment = typeof NoteComment.Type
 
+/** NoteContextItem — documented for Open MAGO Kit API/type reference. */
 export const NoteContextItem = Persistence.struct({ ...NoteFields, commentID: Schema.String })
 
+/** NoteContextItem — documented for Open MAGO Kit API/type reference. */
 export type NoteContextItem = typeof NoteContextItem.Type
 
 /** Where text quoted from outside the timeline came from, such as a plugin's terminal. */
@@ -193,6 +224,7 @@ export const QuoteSource = Persistence.struct({
   subject: Schema.String,
 })
 
+/** QuoteSource — documented for Open MAGO Kit API/type reference. */
 export type QuoteSource = typeof QuoteSource.Type
 
 /** Timeline coordinates kept only with the app's draft, never in quote metadata. */
@@ -208,6 +240,7 @@ export const TimelineQuoteSource = Persistence.array(
   }),
 )
 
+/** TimelineQuoteSource — documented for Open MAGO Kit API/type reference. */
 export type TimelineQuoteSource = typeof TimelineQuoteSource.Type
 
 const QuoteFields = {
@@ -223,12 +256,16 @@ const QuoteFields = {
  */
 export const QuoteComment = Persistence.struct(QuoteFields)
 
+/** QuoteComment — documented for Open MAGO Kit API/type reference. */
 export type QuoteComment = typeof QuoteComment.Type
 
+/** QuoteContextItem — documented for Open MAGO Kit API/type reference. */
 export const QuoteContextItem = Persistence.struct({ ...QuoteFields, commentID: Schema.String })
 
+/** QuoteContextItem — documented for Open MAGO Kit API/type reference. */
 export type QuoteContextItem = typeof QuoteContextItem.Type
 
+/** ContextItem — documented for Open MAGO Kit API/type reference. */
 export type ContextItem = FileContextItem | NoteContextItem | QuoteContextItem
 
 /** A note's live part names state inside the app process that attached it; anything that may outlive it drops it. */
@@ -254,6 +291,7 @@ const LegacyBrowserComment = Persistence.struct({
   comment: Schema.String,
 })
 
+/** LegacyBrowserNote — documented for Open MAGO Kit API/type reference. */
 export const LegacyBrowserNote = LegacyBrowserComment.pipe(
   Schema.decodeTo(Schema.toType(NoteComment), {
     decode: SchemaGetter.transform(legacyBrowserNote),
@@ -285,6 +323,7 @@ function legacyBrowserNote(item: typeof LegacyBrowserComment.Type): NoteComment 
   }
 }
 
+/** contextItemKey — documented for Open MAGO Kit API/type reference. */
 export function contextItemKey(item: ContextItem) {
   if (item.type === "note") return `note:${item.origin}:c=${item.commentID}`
 
@@ -345,8 +384,10 @@ const LegacyBrowserContextEntry = Schema.Struct({
 
 const ContextEntry = Schema.Union([FileContextEntry, NoteContextEntry, QuoteContextEntry, LegacyBrowserContextEntry])
 
+/** DEFAULT_PROMPT — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_PROMPT: Prompt = [{ type: "text", content: "", start: 0, end: 0 }]
 
+/** ComposerStore — documented for Open MAGO Kit API/type reference. */
 export const ComposerStore = Persistence.struct({
   prompt: Prompt.pipe(
     Schema.decode({
@@ -372,8 +413,10 @@ export const ComposerStore = Persistence.struct({
   quoteSources: Persistence.optional(Persistence.record(Schema.UndefinedOr(TimelineQuoteSource))),
 })
 
+/** ComposerStore — documented for Open MAGO Kit API/type reference. */
 export type ComposerStore = typeof ComposerStore.Type
 
+/** LineComment — documented for Open MAGO Kit API/type reference. */
 export const LineComment = Persistence.struct({
   id: Schema.String,
   file: Schema.String,
@@ -382,14 +425,18 @@ export const LineComment = Persistence.struct({
   time: Schema.Number,
 })
 
+/** LineComment — documented for Open MAGO Kit API/type reference. */
 export type LineComment = typeof LineComment.Type
 
+/** CommentStore — documented for Open MAGO Kit API/type reference. */
 export const CommentStore = Persistence.struct({
   comments: Schema.Record(Schema.String, Persistence.entry(Persistence.array(LineComment))),
 })
 
+/** CommentStore — documented for Open MAGO Kit API/type reference. */
 export type CommentStore = typeof CommentStore.Type
 
+/** PromptHistoryComment — documented for Open MAGO Kit API/type reference. */
 export const PromptHistoryComment = Persistence.struct({
   id: Schema.String,
   path: Schema.String,
@@ -400,6 +447,7 @@ export const PromptHistoryComment = Persistence.struct({
   preview: Persistence.optional(Schema.String),
 })
 
+/** PromptHistoryComment — documented for Open MAGO Kit API/type reference. */
 export type PromptHistoryComment = typeof PromptHistoryComment.Type
 
 // History entries require a prompt array; only its individual parts recover.
@@ -412,6 +460,7 @@ const HistoryPrompt = Schema.Array(Persistence.fallback(Schema.UndefinedOr(Conte
 
 const HistoryEntry = Schema.Struct({ prompt: HistoryPrompt, comments: Persistence.array(PromptHistoryComment) })
 
+/** PromptHistoryEntry — documented for Open MAGO Kit API/type reference. */
 export const PromptHistoryEntry = Schema.Union([HistoryEntry, HistoryPrompt]).pipe(
   Schema.decodeTo(Schema.toType(HistoryEntry), {
     decode: SchemaGetter.transform((entry) => ("prompt" in entry ? entry : { prompt: entry, comments: [] })),
@@ -419,6 +468,8 @@ export const PromptHistoryEntry = Schema.Union([HistoryEntry, HistoryPrompt]).pi
   }),
 )
 
+/** PromptHistoryEntry — documented for Open MAGO Kit API/type reference. */
 export type PromptHistoryEntry = typeof PromptHistoryEntry.Type
 
+/** PromptHistoryState — documented for Open MAGO Kit API/type reference. */
 export const PromptHistoryState = Persistence.struct({ entries: Persistence.array(PromptHistoryEntry) })

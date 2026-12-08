@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/links.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { externalUrl, wordLink } from "./links"
 

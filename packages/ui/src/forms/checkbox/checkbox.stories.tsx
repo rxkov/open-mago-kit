@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/forms/checkbox/checkbox.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
 import { Checkbox, type CheckboxProps } from "./checkbox"
@@ -52,8 +58,10 @@ export default {
   parameters: { docs: { description: { component: docs } } },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {}
 
+/** States — documented for Open MAGO Kit API/type reference. */
 export const States = {
   args: { children: "Checked" },
   render: (args: CheckboxProps) => (
@@ -66,13 +74,16 @@ export const States = {
   ),
 }
 
+/** CustomIcon — documented for Open MAGO Kit API/type reference. */
 export const CustomIcon = {
   args: { children: "Custom icon" },
   render: (args: CheckboxProps) => <Sample {...args} icon={<Icon name="check" size="small" />} />,
 }
 
+/** HiddenLabel — documented for Open MAGO Kit API/type reference. */
 export const HiddenLabel = { args: { children: "Hidden label", defaultChecked: false, hideLabel: true } }
 
+/** Compact — documented for Open MAGO Kit API/type reference. */
 export const Compact = {
   args: { appearance: "compact", children: "Default", description: "Suffix", defaultChecked: false },
   render: (args: CheckboxProps) => (

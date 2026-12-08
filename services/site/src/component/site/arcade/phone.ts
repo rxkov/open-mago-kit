@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade/phone.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { detectPlatform, isMobile } from "~/lib/platform"
 
 /**

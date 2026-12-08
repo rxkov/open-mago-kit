@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/prompt-gate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionRef } from "@opencode/plugin/gui"
 import type { BuiltinPromptGate } from "@opencode/plugin/gui/builtin"
 

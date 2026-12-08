@@ -1,5 +1,12 @@
+/**
+ * @file packages/desktop/src/main/identity.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "node:path"
 
+/** Channel — documented for Open MAGO Kit API/type reference. */
 export type Channel = "local" | "dev" | "beta" | "prod"
 
 const appNames: Record<Channel, string> = {
@@ -22,6 +29,7 @@ const appIDs: Record<Channel, string> = {
 // clicks to bare `electron.exe`.
 const LOCAL_APP_USER_MODEL_ID = "ai.opencode.desktop.local"
 
+/** resolveIdentity — documented for Open MAGO Kit API/type reference. */
 export function resolveIdentity(channel: Channel, packaged: boolean) {
   return {
     appName: packaged ? appNames[channel] : "Open MAGO Kit Dev",
@@ -30,6 +38,7 @@ export function resolveIdentity(channel: Channel, packaged: boolean) {
   }
 }
 
+/** isCollidingDevShortcut — documented for Open MAGO Kit API/type reference. */
 export function isCollidingDevShortcut(
   shortcut: { readonly appUserModelId?: string; readonly target: string },
   appUserModelID: string,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/rolling-number.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RollingNumber } from "./rolling-number"
 
 const defaults = { value: 9, duration: 0.375, bounce: 0 }
@@ -16,8 +22,11 @@ export default {
   ),
 }
 
+/** SingleDigit — documented for Open MAGO Kit API/type reference. */
 export const SingleDigit = {}
 
+/** Carry — documented for Open MAGO Kit API/type reference. */
 export const Carry = { args: { value: 10 } }
 
+/** CountDown — documented for Open MAGO Kit API/type reference. */
 export const CountDown = { args: { value: 8 } }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/mago-kit/tool-pane/sidecar-replay-gate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { spawn } from "node:child_process"
 import { Schema } from "effect"
 import { ToolPaneContractError } from "./contract"
@@ -14,6 +20,7 @@ type SidecarCommand = {
   readonly args: readonly string[]
 }
 
+/** createSidecarToolPaneReplayGate — documented for Open MAGO Kit API/type reference. */
 export function createSidecarToolPaneReplayGate(): ToolPaneReplayGate {
   return async (request, options) => {
     const sidecar = sidecarCommand()

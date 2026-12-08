@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/updater/section.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { showToast } from "@opencode/ui/toast"
 import { Show } from "solid-js"
 import { usePlugin } from "@opencode/plugin/gui"
@@ -12,6 +18,7 @@ export type UpdatesAction = {
   readonly run?: string
 }
 
+/** UpdatesSection — documented for Open MAGO Kit API/type reference. */
 export default function UpdatesSection(props: {
   action: () => UpdatesAction
   /** Desktop only: true when this build cannot self-update (for example, managed by a package manager). */

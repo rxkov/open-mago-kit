@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/files/content-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileContent } from "@opencode/plugin/gui"
 import { getFilename } from "@opencode/util/path"
 import type { FileState } from "./types"
@@ -7,6 +13,7 @@ import type { FileState } from "./types"
 // when it settles. `stale` records a failed refresh, so the next plain load reads again. A read has no deadline of its
 // own: the transport gives up on a server that sends no response, which arrives here as `load.failed`, and a large file
 // may download for as long as it needs.
+/** FileEntryState — documented for Open MAGO Kit API/type reference. */
 export type FileEntryState =
   | { readonly status: "loading"; readonly attempt: number; readonly silent: boolean; readonly rerun: boolean }
   | { readonly status: "ready"; readonly content: FileContent; readonly stale: boolean }
@@ -23,6 +30,7 @@ export type FileEntryState =
 // One file provider's content. `issued` only grows, also across directories, so a reply to a read from an earlier
 // directory never matches a read in the current one. The driver's store write replaces changed entries in place, so
 // `issued` and `files` are mutable; the transition never mutates them.
+/** FileContentState — documented for Open MAGO Kit API/type reference. */
 export type FileContentState =
   | {
       readonly status: "active"
@@ -32,6 +40,7 @@ export type FileContentState =
     }
   | { readonly status: "disposed" }
 
+/** FileContentEvent — documented for Open MAGO Kit API/type reference. */
 export type FileContentEvent =
   | { readonly type: "load.requested"; readonly path: string; readonly force: boolean; readonly silent: boolean }
   | { readonly type: "load.succeeded"; readonly path: string; readonly attempt: number; readonly content: FileContent }
@@ -48,6 +57,7 @@ export type FileContentEvent =
   | { readonly type: "scope.changed"; readonly directory: string }
   | { readonly type: "disposed" }
 
+/** FileContentEffect — documented for Open MAGO Kit API/type reference. */
 export type FileContentEffect =
   | { readonly type: "read"; readonly directory: string; readonly path: string; readonly attempt: number }
   | { readonly type: "abort.all" }
@@ -57,6 +67,7 @@ export type FileContentEffect =
   | { readonly type: "cache.reset" }
   | { readonly type: "toast"; readonly message: string }
 
+/** FileContentTransition — documented for Open MAGO Kit API/type reference. */
 export type FileContentTransition = {
   readonly state: FileContentState
   readonly effects: readonly FileContentEffect[]
@@ -66,10 +77,12 @@ type ActiveState = Extract<FileContentState, { status: "active" }>
 
 type ResultEvent = Extract<FileContentEvent, { type: "load.succeeded" | "load.missing" | "load.failed" }>
 
+/** createFileContentState — documented for Open MAGO Kit API/type reference. */
 export function createFileContentState(directory: string): FileContentState {
   return { status: "active", directory, issued: 0, files: {} }
 }
 
+/** transitionFileContent — documented for Open MAGO Kit API/type reference. */
 export function transitionFileContent(state: FileContentState, event: FileContentEvent): FileContentTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -212,6 +225,7 @@ function unchanged(state: FileContentState): FileContentTransition {
 }
 
 // The file's state as readers see it; undefined while unloaded or evicted.
+/** selectFileState — documented for Open MAGO Kit API/type reference. */
 export function selectFileState(path: string, entry: FileEntryState | undefined): FileState | undefined {
   if (!entry) return undefined
   const name = getFilename(path)
@@ -234,10 +248,12 @@ export function selectFileState(path: string, entry: FileEntryState | undefined)
   return { status: "error", path, name, loaded: false, loading: false, notFound: false, error: entry.error }
 }
 
+/** selectFileMissing — documented for Open MAGO Kit API/type reference. */
 export function selectFileMissing(entry: FileEntryState | undefined) {
   return entry?.status === "missing"
 }
 
+/** selectFileLoading — documented for Open MAGO Kit API/type reference. */
 export function selectFileLoading(entry: FileEntryState | undefined) {
   return entry?.status === "loading" || entry?.status === "refreshing"
 }

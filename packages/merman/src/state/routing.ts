@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/state/routing.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { BorderChars } from "@opentui/core"
 import { diagramLineGlyph } from "../core/drawing.js"
 import { orthogonalPathPoints, type DiagramDirection } from "../core/geometry.js"
@@ -23,6 +29,7 @@ interface StateTransitionRoutePlanBase {
   targetIsHiddenMarker: boolean
 }
 
+/** StateTransitionRoutePlan — documented for Open MAGO Kit API/type reference. */
 export type StateTransitionRoutePlan =
   | (StateTransitionRoutePlanBase & { kind: "self"; lane: number })
   | (StateTransitionRoutePlanBase & { kind: "horizontal-forward"; leftToRight: boolean })
@@ -37,6 +44,7 @@ export type StateTransitionRoutePlan =
     })
   | (StateTransitionRoutePlanBase & { kind: "vertical" })
 
+/** StateTransitionPathPoint — documented for Open MAGO Kit API/type reference. */
 export type StateTransitionPathPoint = readonly [number, number]
 
 interface StateTransitionRenderCellBase {
@@ -44,15 +52,18 @@ interface StateTransitionRenderCellBase {
   y: number
 }
 
+/** StateTransitionRenderCell — documented for Open MAGO Kit API/type reference. */
 export type StateTransitionRenderCell = StateTransitionRenderCellBase &
   ({ char: string; arrowDirection?: never } | { char?: never; arrowDirection: DiagramDirection })
 
+/** StateTransitionRenderLabel — documented for Open MAGO Kit API/type reference. */
 export interface StateTransitionRenderLabel {
   x: number
   y: number
   lines: readonly string[]
 }
 
+/** StateTransitionRenderPlan — documented for Open MAGO Kit API/type reference. */
 export interface StateTransitionRenderPlan {
   route: StateTransitionRoutePlan
   cells: readonly StateTransitionRenderCell[]
@@ -61,6 +72,7 @@ export interface StateTransitionRenderPlan {
   pathRepaired?: boolean
 }
 
+/** StateTransitionRenderOptions — documented for Open MAGO Kit API/type reference. */
 export interface StateTransitionRenderOptions {
   feedbackTopY?: number
   noteBounds?: readonly StateDiagramNoteBounds[]
@@ -68,6 +80,7 @@ export interface StateTransitionRenderOptions {
   searchBudget?: StateSearchBudget
 }
 
+/** StateTransitionJunctionPlan — documented for Open MAGO Kit API/type reference. */
 export interface StateTransitionJunctionPlan {
   state: StateDiagramState
   bounds: BoxBounds
@@ -83,16 +96,19 @@ interface StateTransitionRenderBuilder {
   label?: StateTransitionRenderLabel
 }
 
+/** measureStateTransitionLabel — documented for Open MAGO Kit API/type reference. */
 export function measureStateTransitionLabel(label: string): { lines: string[]; width: number; height: number } {
   if (!label) return { lines: [], width: 0, height: 0 }
   const lines = splitDiagramLines(label)
   return { lines, width: Math.max(...lines.map(diagramTextWidth)), height: lines.length }
 }
 
+/** hasReverseTransition — documented for Open MAGO Kit API/type reference. */
 export function hasReverseTransition(diagram: StateDiagram, transition: StateDiagramTransition): boolean {
   return diagram.transitions.some((other) => other.from === transition.to && other.to === transition.from)
 }
 
+/** isStateHorizontalFeedback — documented for Open MAGO Kit API/type reference. */
 export function isStateHorizontalFeedback(
   diagram: Pick<StateDiagram, "direction">,
   from: BoxBounds,
@@ -371,6 +387,7 @@ function innermostCommonComposite(
   return containingCompositeIds(diagram, transition.from).find((id) => target.has(id))
 }
 
+/** createStateTransitionRoutePlans — documented for Open MAGO Kit API/type reference. */
 export function createStateTransitionRoutePlans(
   diagram: StateVisibleDiagram,
   bounds: ReadonlyMap<string, BoxBounds>,
@@ -1381,6 +1398,7 @@ function placeStateTransitionLabels(
   return plans.map((plan, index) => placed.get(index) ?? plan)
 }
 
+/** createStateTransitionRenderPlans — documented for Open MAGO Kit API/type reference. */
 export function createStateTransitionRenderPlans(
   diagram: StateVisibleDiagram,
   bounds: ReadonlyMap<string, BoxBounds>,
@@ -1485,6 +1503,7 @@ function connectionDirection(from: StateTransitionPathPoint, to: StateTransition
   return "right"
 }
 
+/** createStateTransitionJunctionPlans — documented for Open MAGO Kit API/type reference. */
 export function createStateTransitionJunctionPlans(
   diagram: StateVisibleDiagram,
   bounds: ReadonlyMap<string, BoxBounds>,

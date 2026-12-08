@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/stability/interaction.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "@playwright/test"
 import { createTwoFilesPatch } from "diff"
 import {

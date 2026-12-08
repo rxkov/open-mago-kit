@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/palette.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo } from "solid-js"
 import { useLanguage } from "@/runtime/i18n/language"
 import type { CommandPaletteEntry } from "@/shell/commands/palette"

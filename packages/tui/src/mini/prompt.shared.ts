@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/prompt.shared.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Pure state machine for the prompt input.
 //
 // Handles history ring navigation and prompt text helpers. All functions are
@@ -7,18 +13,21 @@
 // the current browse position. When the user arrows up at cursor offset 0,
 // the current draft is saved and history begins. Arrowing past the end
 // restores the draft.
+/** export — documented for Open MAGO Kit API/type reference. */
 export { mentionTriggerIndex, slashTriggerIndex } from "../prompt/display"
 import { measureEditText, type WidthMethod } from "@opentui/core"
 import type { RunPrompt } from "./types"
 
 const HISTORY_LIMIT = 200
 
+/** PromptHistoryState — documented for Open MAGO Kit API/type reference. */
 export type PromptHistoryState = {
   items: RunPrompt[]
   index: number | null
   draft: string
 }
 
+/** PromptMove — documented for Open MAGO Kit API/type reference. */
 export type PromptMove = {
   state: PromptHistoryState
   text?: string
@@ -26,6 +35,7 @@ export type PromptMove = {
   apply: boolean
 }
 
+/** promptCopy — documented for Open MAGO Kit API/type reference. */
 export function promptCopy(prompt: RunPrompt): RunPrompt {
   return {
     text: prompt.text,
@@ -36,6 +46,7 @@ export function promptCopy(prompt: RunPrompt): RunPrompt {
 }
 
 // Part ranges are textarea offsets, so shift by the measured offset rather than string length.
+/** promptAppend — documented for Open MAGO Kit API/type reference. */
 export function promptAppend(prompt: RunPrompt, following: RunPrompt, widthMethod: WidthMethod): RunPrompt {
   const text = prompt.text ? `${prompt.text}\n\n` : ""
   const offset = measureEditText(text, { widthMethod })
@@ -59,6 +70,7 @@ export function promptAppend(prompt: RunPrompt, following: RunPrompt, widthMetho
   }
 }
 
+/** promptSame — documented for Open MAGO Kit API/type reference. */
 export function promptSame(a: RunPrompt, b: RunPrompt): boolean {
   return (
     a.mode === b.mode &&
@@ -68,21 +80,26 @@ export function promptSame(a: RunPrompt, b: RunPrompt): boolean {
   )
 }
 
+/** EXIT_COMMANDS — documented for Open MAGO Kit API/type reference. */
 export const EXIT_COMMANDS = ["exit", "quit", "q"]
 
+/** isExitCommand — documented for Open MAGO Kit API/type reference. */
 export function isExitCommand(input: string): boolean {
   const text = input.trim().toLowerCase()
   return text === ":q" || EXIT_COMMANDS.some((name) => text === `/${name}`)
 }
 
+/** isNewCommand — documented for Open MAGO Kit API/type reference. */
 export function isNewCommand(input: string): boolean {
   return input.trim().toLowerCase() === "/new"
 }
 
+/** isCompactCommand — documented for Open MAGO Kit API/type reference. */
 export function isCompactCommand(input: string): boolean {
   return input.trim().toLowerCase() === "/compact"
 }
 
+/** createPromptHistory — documented for Open MAGO Kit API/type reference. */
 export function createPromptHistory(items?: RunPrompt[]): PromptHistoryState {
   const list = (items ?? [])
     .filter((item) => item.text.trim().length > 0 || item.parts.some((part) => part.type === "file"))
@@ -103,6 +120,7 @@ export function createPromptHistory(items?: RunPrompt[]): PromptHistoryState {
   }
 }
 
+/** pushPromptHistory — documented for Open MAGO Kit API/type reference. */
 export function pushPromptHistory(state: PromptHistoryState, prompt: RunPrompt): PromptHistoryState {
   if (!prompt.text.trim() && !prompt.parts.some((part) => part.type === "file")) {
     return state
@@ -126,6 +144,7 @@ export function pushPromptHistory(state: PromptHistoryState, prompt: RunPrompt):
   }
 }
 
+/** movePromptHistory — documented for Open MAGO Kit API/type reference. */
 export function movePromptHistory(
   state: PromptHistoryState,
   dir: -1 | 1,

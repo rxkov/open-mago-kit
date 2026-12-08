@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/config/experimental.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigExperimental from "./experimental.js"
 
 import { Record, Schema } from "effect"
@@ -6,6 +12,7 @@ import { ConfigFlag } from "./flag.js"
 import { ConfigModel } from "./model.js"
 import { ConfigPolicy } from "./policy.js"
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export class Info extends Schema.Class<Info>("ConfigExperimental.Info")({
   portable_shell_scanner: Schema.Boolean.pipe(optional).annotate({
     description: "Deprecated: the built-in shell permission scanner is now always enabled.",

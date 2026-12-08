@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/sigint-background.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // SIGINT while waiting on a background job: the run interrupts the session, removes the shell job this
 // prompt started (not the older one), waits until the tree is quiet, and exits with 130.
 import { defineCli } from "../../cli/run"

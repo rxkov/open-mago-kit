@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/ko.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "검토",
   "tab.count.one": "{{count}}개의 파일이 변경되었습니다.",

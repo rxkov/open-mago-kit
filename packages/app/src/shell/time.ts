@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/time.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 type TimeKey =
   | "common.time.justNow"
   | "common.time.minutesAgo.short"
@@ -6,6 +12,7 @@ type TimeKey =
 
 type Translate = (key: TimeKey, params?: Record<string, string | number>) => string
 
+/** getRelativeTime — documented for Open MAGO Kit API/type reference. */
 export function getRelativeTime(dateString: string, t: Translate, locale: string): string {
   const date = new Date(dateString)
   const now = new Date()

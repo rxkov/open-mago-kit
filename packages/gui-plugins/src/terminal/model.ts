@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, getOwner, runWithOwner, untrack } from "solid-js"
 import { unwrap } from "solid-js/store"
 import { Predicate, Schema } from "effect"
@@ -38,8 +44,10 @@ const LEGACY = { key: "terminals", from: "workspace:terminal" }
 
 const Selected = Schema.Struct({ id: Schema.optional(Schema.String) })
 
+/** TerminalModel — documented for Open MAGO Kit API/type reference. */
 export type TerminalModel = ReturnType<typeof createTerminalModel>
 
+/** TerminalSession — documented for Open MAGO Kit API/type reference. */
 export type TerminalSession = ReturnType<TerminalModel["load"]>
 
 const PANELS = "#terminal-panel, #review-panel"

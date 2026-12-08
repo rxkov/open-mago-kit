@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/util/fs-util.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "path"
 import { describe, expect } from "bun:test"
 import { Effect, FileSystem, Layer, PlatformError } from "effect"

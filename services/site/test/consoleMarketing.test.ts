@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/consoleMarketing.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 // Every language, as the Worker registers them at startup.
 import "../src/i18n/server"

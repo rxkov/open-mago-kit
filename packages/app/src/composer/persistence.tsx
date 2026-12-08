@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/persistence.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { base64Encode } from "@opencode/util/encode"
 import { createSimpleContext } from "@opencode/ui/context"
 import { useParams, useSearchParams } from "@solidjs/router"
@@ -18,12 +24,14 @@ import {
   type ComposerState,
 } from "./state"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { ComposerState } from "./state"
 
 const WORKSPACE_KEY = "__workspace__"
 
 const MAX_PROMPT_SESSIONS = 20
 
+/** selectPromptTab — documented for Open MAGO Kit API/type reference. */
 export function selectPromptTab(tabs: Tab[], scope: PromptScope, server: ServerConnection.Key) {
   if ("draftID" in scope) return tabs.find((tab) => tab.type === "draft" && tab.draftID === scope.draftID)
 
@@ -46,12 +54,14 @@ type ComposerCacheEntry = {
   dispose: VoidFunction
 }
 
+/** createTabComposerState — documented for Open MAGO Kit API/type reference. */
 export const createTabComposerState = (
   tabs: ReturnType<typeof useTabs>,
   tab: Tab,
   ...args: Parameters<typeof createComposerState>
 ) => tabs.state(tab, "prompt", () => createComposerState(...args))
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useComposerState, provider: ComposerPersistenceProvider } = createSimpleContext({
   name: "ComposerState",
   gate: false,

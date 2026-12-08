@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/voice/messages.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { SessionMessageInfo } from "@opencode/client/promise"
 import { messageExcerpts } from "./messages"

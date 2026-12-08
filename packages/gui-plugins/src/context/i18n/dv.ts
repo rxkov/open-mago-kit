@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/context/i18n/dv.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "ކޮންޓެކްސްޓް",
   "mobile.title": "ބޭނުންކުރުން",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/models/select-dialog.standalone.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { onMount } from "solid-js"
@@ -184,6 +190,7 @@ export default {
   id: "app-dialog-model-selector",
 }
 
+/** Dialog — documented for Open MAGO Kit API/type reference. */
 export const Dialog = {
   render: () => (
     <DialogStoryRuntime>
@@ -192,6 +199,7 @@ export const Dialog = {
   ),
 }
 
+/** Favorites — documented for Open MAGO Kit API/type reference. */
 export const Favorites = {
   render: () => (
     <DialogStoryRuntime>
@@ -200,6 +208,7 @@ export const Favorites = {
   ),
 }
 
+/** LongList — documented for Open MAGO Kit API/type reference. */
 export const LongList = {
   render: () => (
     <DialogStoryRuntime>
@@ -208,6 +217,7 @@ export const LongList = {
   ),
 }
 
+/** ProviderOnly — documented for Open MAGO Kit API/type reference. */
 export const ProviderOnly = {
   render: () => (
     <DialogStoryRuntime>
@@ -216,6 +226,7 @@ export const ProviderOnly = {
   ),
 }
 
+/** NoModels — documented for Open MAGO Kit API/type reference. */
 export const NoModels = {
   render: () => (
     <DialogStoryRuntime>

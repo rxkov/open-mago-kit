@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/D.1/plugin-list.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `plugin list --builtin` against a fake server: the server's plugins as a table, read by the delegated TS CLI
 // through the `--server` argument it was given.
 import { defineCli } from "../../cli/run"

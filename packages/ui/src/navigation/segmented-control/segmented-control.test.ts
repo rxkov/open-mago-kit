@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/navigation/segmented-control/segmented-control.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   HIDDEN_INDICATOR,

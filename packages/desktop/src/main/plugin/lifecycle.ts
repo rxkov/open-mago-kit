@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/plugin/lifecycle.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Scope } from "@opencode/plugin/gui/host"
 import type { Cleanup } from "@opencode/plugin/gui/main"
 import { isQuitting, keptScope, type Handoff, type State } from "../lifecycle/machine"

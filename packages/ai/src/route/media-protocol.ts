@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/route/media-protocol.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Clock, Duration, Effect, Schema, type Stream } from "effect"
 import { HttpClientResponse } from "effect/http"
 import type { Reason, Snapshot } from "../generation.js"
@@ -35,12 +41,15 @@ export type Body =
       readonly query?: Query
     }
 
+/** json — documented for Open MAGO Kit API/type reference. */
 export const json = (value: Record<string, unknown>, query?: Query): Body => ({
   type: "json",
   value,
   query,
 })
+/** multipart — documented for Open MAGO Kit API/type reference. */
 export const multipart = (value: FormData): Body => ({ type: "multipart", value })
+/** binary — documented for Open MAGO Kit API/type reference. */
 export const binary = (value: Uint8Array, contentType: string, query?: Query): Body => ({
   type: "binary",
   value,
@@ -48,6 +57,7 @@ export const binary = (value: Uint8Array, contentType: string, query?: Query): B
   query,
 })
 
+/** Send — documented for Open MAGO Kit API/type reference. */
 export type Send = (path: string, body: Body) => Effect.Effect<HttpClientResponse.HttpClientResponse, AIError>
 
 /** Runs after unsupported-field rejection and before `body.from`, for providers that need an upload first. */
@@ -57,6 +67,7 @@ export type Prepare<Request> = (request: Request, send: Send) => Effect.Effect<R
 // Protocol kinds
 // ---------------------------------------------------------------------------
 
+/** DecodeContext — documented for Open MAGO Kit API/type reference. */
 export interface DecodeContext<Request> {
   readonly request: Request
   readonly body: Body
@@ -78,6 +89,7 @@ export interface Inline<Request, Response> {
   }
 }
 
+/** inline — documented for Open MAGO Kit API/type reference. */
 export const inline = <Request, Response>(
   route: Identity,
   input: Omit<Inline<Request, Response>, "kind" | "id" | "provider">,
@@ -148,15 +160,19 @@ export interface Queued<Request, Response, Token> {
   }
 }
 
+/** queued — documented for Open MAGO Kit API/type reference. */
 export const queued = <Request, Response, Token>(
   route: Identity,
   input: Omit<Queued<Request, Response, Token>, "kind" | "id" | "provider">,
 ): Queued<Request, Response, Token> => ({ kind: "queued", id: route.id, provider: route.provider, ...input })
 
+/** Mode — documented for Open MAGO Kit API/type reference. */
 export type Mode = "generate" | "stream"
 
+/** Addressed — documented for Open MAGO Kit API/type reference. */
 export type Addressed<Request> = Request & { readonly mode: Mode }
 
+/** ResponseContext — documented for Open MAGO Kit API/type reference. */
 export interface ResponseContext<Request> extends DecodeContext<Addressed<Request>> {
   readonly http: HttpContext
 }
@@ -182,6 +198,7 @@ export interface Streamed<Request, Event, Frame, State> {
   readonly finish: (state: State, context: ResponseContext<Request>) => Effect.Effect<ReadonlyArray<Event>, AIError>
 }
 
+/** stream — documented for Open MAGO Kit API/type reference. */
 export const stream = <Request, Event, Frame, State>(
   route: Identity,
   input: Omit<Streamed<Request, Event, Frame, State>, "kind" | "id" | "provider">,
@@ -199,6 +216,7 @@ const FAILURES = {
   ProviderInternal: ProviderInternalError,
 }
 
+/** Failure — documented for Open MAGO Kit API/type reference. */
 export type Failure = keyof typeof FAILURES
 
 /** One protocol's route id, display name, and provider, with the decoders and errors that carry them. */
@@ -292,6 +310,7 @@ export const identity = (input: { readonly id: string; readonly name: string; re
   }
 }
 
+/** Identity — documented for Open MAGO Kit API/type reference. */
 export type Identity = ReturnType<typeof identity>
 
 /** A provider status in package terms: still running, completed, or the reason it ended in `error`. */

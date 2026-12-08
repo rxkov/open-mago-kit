@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_defang.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from intel.defang import defang, refang
 
 

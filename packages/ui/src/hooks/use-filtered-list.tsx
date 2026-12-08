@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/hooks/use-filtered-list.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { batch, createComputed, createMemo, createReaction, createSignal, on, onCleanup, untrack } from "solid-js"
 import {
   createListState,
@@ -9,8 +15,10 @@ import {
   type ListGroup,
 } from "./list-machine"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { groupItems } from "./list-machine"
 
+/** FilteredListProps — documented for Open MAGO Kit API/type reference. */
 export interface FilteredListProps<T> {
   items: T[] | ((filter: string) => T[] | Promise<T[]>)
   key: (item: T) => string
@@ -26,6 +34,7 @@ export interface FilteredListProps<T> {
   onFilter?: (value: string) => void
 }
 
+/** useFilteredList — documented for Open MAGO Kit API/type reference. */
 export function useFilteredList<T>(props: FilteredListProps<T>) {
   const [state, setState] = createSignal(createListState<T>(props.filter))
   let loadTimer: ReturnType<typeof setTimeout> | undefined

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/transfer.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionTransfer from "./transfer.js"
 
 import { SessionTransfer } from "@opencode/schema/session-transfer"
@@ -25,14 +31,18 @@ import { SessionMessage } from "./message.js"
 import { SessionProjector } from "./projector.js"
 import { SessionMessageTable, SessionTable } from "./sql.js"
 
+/** Data — documented for Open MAGO Kit API/type reference. */
 export const Data = SessionTransfer.Data
+/** Data — documented for Open MAGO Kit API/type reference. */
 export type Data = SessionTransfer.Data
 
+/** ImportConflictError — documented for Open MAGO Kit API/type reference. */
 export class ImportConflictError extends Schema.TaggedError<ImportConflictError>()(
   "SessionTransfer.ImportConflictError",
   { sessionID: Session.ID },
 ) {}
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly export: (input: {
     sessionID: Session.ID
@@ -44,6 +54,7 @@ export interface Interface {
   }) => Effect.Effect<Session.Info, ImportConflictError | Session.NotFoundError>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/SessionTransfer") {}
 
 const layer = Layer.effect(
@@ -195,6 +206,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({
   service: Service,
   layer,

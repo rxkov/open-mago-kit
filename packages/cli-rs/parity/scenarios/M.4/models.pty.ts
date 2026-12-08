@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.4/models.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The status row names the model and provider from the catalog. The command menu's "Switch model" lists the
 // catalog (opencode first, deprecated models left out); a pick names the new model, and the variant cycle steps
 // through its variants. `/settings` lists mini's settings, and right on Verbosity saves the next preset.

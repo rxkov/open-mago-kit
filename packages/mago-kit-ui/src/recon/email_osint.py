@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""
+Module: packages/mago-kit-ui/src/recon/email_osint.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed

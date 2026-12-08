@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/sheet.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The bottom sheet (sheet.tsx). The popover is a full-screen layer in the top layer: a backdrop and
    the panel at the bottom, a drag handle over a scrolling body. Without JavaScript the panel rests at
    the medium detent; with it, the code moves the panel (transform) and fades the backdrop (opacity). */

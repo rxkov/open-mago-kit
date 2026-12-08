@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/recent-sessions-model.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { OpenCodeEvent, SessionInfo } from "@opencode/client/promise"
 import { resolveServerList, ServerConnection } from "@/runtime/server/registry"

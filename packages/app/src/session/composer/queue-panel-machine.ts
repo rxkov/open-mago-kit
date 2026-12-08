@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/queue-panel-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { movedTarget, type QueueRow } from "./queue-machine"
 
 /**
@@ -6,6 +12,7 @@ import { movedTarget, type QueueRow } from "./queue-machine"
  */
 export type QueuePanelRowPhase = "entering" | "present" | "leaving"
 
+/** QueuePanelEntry — documented for Open MAGO Kit API/type reference. */
 export type QueuePanelEntry = {
   readonly id: string
   readonly row: QueueRow
@@ -28,6 +35,7 @@ export type QueuePanelState =
   | { readonly status: "closing"; readonly attempt: number; readonly entries: readonly QueuePanelEntry[] }
   | { readonly status: "disposed" }
 
+/** QueuePanelEvent — documented for Open MAGO Kit API/type reference. */
 export type QueuePanelEvent =
   | {
       readonly type: "sync"
@@ -43,18 +51,22 @@ export type QueuePanelEvent =
   | { readonly type: "panel.closed" }
   | { readonly type: "disposed" }
 
+/** QueuePanelEffect — documented for Open MAGO Kit API/type reference. */
 export type QueuePanelEffect =
   | { readonly type: "cascade.schedule"; readonly attempt: number }
   | { readonly type: "cascade.paint"; readonly step: number }
   | { readonly type: "cascade.cancel" }
 
+/** QueuePanelTransition — documented for Open MAGO Kit API/type reference. */
 export type QueuePanelTransition = {
   readonly state: QueuePanelState
   readonly effects: readonly QueuePanelEffect[]
 }
 
+/** PANEL_CLOSED_EVENT — documented for Open MAGO Kit API/type reference. */
 export const PANEL_CLOSED_EVENT: QueuePanelEvent = Object.freeze({ type: "panel.closed" })
 
+/** DISPOSED_QUEUE_PANEL_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_QUEUE_PANEL_EVENT: QueuePanelEvent = Object.freeze({ type: "disposed" })
 
 const NO_EFFECTS: readonly QueuePanelEffect[] = Object.freeze([])
@@ -63,10 +75,12 @@ const CASCADE_CANCEL: readonly QueuePanelEffect[] = Object.freeze([{ type: "casc
 
 const DISPOSED_STATE: QueuePanelState = Object.freeze({ status: "disposed" })
 
+/** createQueuePanelState — documented for Open MAGO Kit API/type reference. */
 export function createQueuePanelState(rows: readonly QueueRow[], hidden: boolean): QueuePanelState {
   return { status: !hidden && rows.length > 0 ? "open" : "closed", attempt: 0, entries: present(rows) }
 }
 
+/** transitionQueuePanel — documented for Open MAGO Kit API/type reference. */
 export function transitionQueuePanel(state: QueuePanelState, event: QueuePanelEvent): QueuePanelTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -154,6 +168,7 @@ export function transitionQueuePanel(state: QueuePanelState, event: QueuePanelEv
   }
 }
 
+/** isQueuePanelOpen — documented for Open MAGO Kit API/type reference. */
 export function isQueuePanelOpen(state: QueuePanelState) {
   return state.status === "open"
 }
@@ -167,16 +182,19 @@ export function queuePanelCount(state: QueuePanelState) {
   return state.entries.filter((entry) => entry.phase !== "leaving").length
 }
 
+/** selectQueuePanelIDs — documented for Open MAGO Kit API/type reference. */
 export function selectQueuePanelIDs(state: QueuePanelState) {
   return state.status === "disposed" ? [] : state.entries.map((entry) => entry.id)
 }
 
+/** selectQueuePanelLiveIDs — documented for Open MAGO Kit API/type reference. */
 export function selectQueuePanelLiveIDs(state: QueuePanelState) {
   return state.status === "disposed"
     ? []
     : state.entries.flatMap((entry) => (entry.phase === "leaving" ? [] : [entry.id]))
 }
 
+/** queuePanelEntry — documented for Open MAGO Kit API/type reference. */
 export function queuePanelEntry(state: QueuePanelState, id: string) {
   return state.status === "disposed" ? undefined : state.entries.find((entry) => entry.id === id)
 }

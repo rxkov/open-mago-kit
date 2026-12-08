@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/mermaid.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal } from "solid-js"
 import type { SessionDocument } from "../document"
 import { CURRENT_SESSION_ID, STORY_MODEL, STORY_TIME } from "../storybook/current-session-fixtures"
@@ -11,11 +17,13 @@ export default {
   parameters: { layout: "fullscreen" },
 }
 
+/** Diagrams — documented for Open MAGO Kit API/type reference. */
 export const Diagrams = {
   args: { streaming: false },
   render: (args: { streaming: boolean }) => <MermaidTimeline streaming={args.streaming} />,
 }
 
+/** StateGraph — documented for Open MAGO Kit API/type reference. */
 export const StateGraph = {
   render: () => <StateGraphTimeline />,
 }

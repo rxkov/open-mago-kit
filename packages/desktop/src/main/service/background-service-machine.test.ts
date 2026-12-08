@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/service/background-service-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Deferred, Effect, Fiber } from "effect"
 import { BackgroundServiceMachine } from "./background-service-machine"

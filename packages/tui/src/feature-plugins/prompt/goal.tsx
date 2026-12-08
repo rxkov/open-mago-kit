@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/prompt/goal.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Plugin } from "@opencode/plugin/tui"
 import { Goal } from "@opencode/schema/goal"
 import type { ScrollBoxRenderable } from "@opentui/core"
@@ -103,6 +109,7 @@ function showGoal(context: Plugin.Context, sessionID: string, goal: Accessor<Goa
   context.ui.dialog.show(() => <GoalDialog context={context} sessionID={sessionID} goal={goal} />)
 }
 
+/** GoalDialog — documented for Open MAGO Kit API/type reference. */
 export function GoalDialog(props: {
   context: {
     ui: {

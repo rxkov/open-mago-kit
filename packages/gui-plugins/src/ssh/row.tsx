@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/ssh/row.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { Icon } from "@opencode/ui/icon"
 import { IconButton } from "@opencode/ui/icon-button"
@@ -8,6 +14,7 @@ import { usePlugin, type ServerRow } from "@opencode/plugin/gui"
 import { sshName } from "./name"
 import type { SshController } from "./state"
 
+/** SshRow — documented for Open MAGO Kit API/type reference. */
 export default function SshRow(props: { row: ServerRow; id: string; ssh: SshController }) {
   const plugin = usePlugin()
   const pending = () => props.ssh.pending(props.id)

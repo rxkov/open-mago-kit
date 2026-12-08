@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/page-data.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createAsync } from "@solidjs/router"
 import { getRequestEvent } from "solid-js/web"
 

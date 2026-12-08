@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/openai.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { IntegrationOAuthMethodRegistration } from "@opencode/plugin/effect/integration"
 import { define } from "@opencode/plugin/effect/plugin"
 import type { SessionRequest } from "@opencode/plugin/effect/session"
@@ -236,6 +242,7 @@ const headless = (app: App.Info) =>
     refresh: (value) => refresh(headlessMethodID, value, app),
   }) satisfies IntegrationOAuthMethodRegistration
 
+/** OpenAIPlugin — documented for Open MAGO Kit API/type reference. */
 export const OpenAIPlugin = define({
   id: "opencode.provider.openai",
   effect: Effect.fn(function* (ctx) {

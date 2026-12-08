@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/connect/dialog-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   selectProviderConnectView,
   startProviderConnect,
@@ -11,15 +17,20 @@ import {
 
 // The OpenCode Console account is the `opencode` integration. OpenCode Go is its own integration
 // and connects with its own methods, the same as the TUI.
+/** CONSOLE_INTEGRATION — documented for Open MAGO Kit API/type reference. */
 export const CONSOLE_INTEGRATION = "opencode"
 
+/** CLAUDE_AGENT_INTEGRATION — documented for Open MAGO Kit API/type reference. */
 export const CLAUDE_AGENT_INTEGRATION = "claude-agent"
 
 // The server allows 30 seconds for `claude` to start and 30 more to read each model's context size.
+/** CLAUDE_CHECK_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const CLAUDE_CHECK_TIMEOUT_MS = 65_000
 
+/** ProviderReturnTarget — documented for Open MAGO Kit API/type reference. */
 export type ProviderReturnTarget = "picker" | "accounts"
 
+/** AccountStepAction — documented for Open MAGO Kit API/type reference. */
 export type AccountStepAction =
   | { readonly type: "idle" }
   | { readonly type: "confirming"; readonly accountID: string }
@@ -37,6 +48,7 @@ export type ClaudeStepPhase =
   | { readonly status: "confirming"; readonly check: number }
   | { readonly status: "timed-out"; readonly check: number }
 
+/** ProviderDialogStep — documented for Open MAGO Kit API/type reference. */
 export type ProviderDialogStep =
   | { readonly kind: "accounts"; readonly action: AccountStepAction; readonly connect: ProviderConnectState }
   | {
@@ -84,6 +96,7 @@ type DialogMeta = {
   readonly chatgptWelcome: boolean
 }
 
+/** ProviderDialogState — documented for Open MAGO Kit API/type reference. */
 export type ProviderDialogState =
   | (DialogMeta & { readonly status: "picker" })
   | (DialogMeta & {
@@ -96,14 +109,17 @@ export type ProviderDialogState =
     })
   | (DialogMeta & { readonly status: "disposed" })
 
+/** ProviderCatalogSnapshot — documented for Open MAGO Kit API/type reference. */
 export type ProviderCatalogSnapshot = {
   /** The Console workspace providers had not loaded when the wait ran out. */
   readonly pending: boolean
   readonly firstModel: string | undefined
 }
 
+/** ModelChoice — documented for Open MAGO Kit API/type reference. */
 export type ModelChoice = { readonly providerID: string; readonly modelID: string }
 
+/** ProviderDialogEvent — documented for Open MAGO Kit API/type reference. */
 export type ProviderDialogEvent =
   | {
       readonly type: "provider.selected"
@@ -150,6 +166,7 @@ export type ProviderDialogEvent =
   | { readonly type: "navigate"; readonly target: ProviderBackTarget }
   | { readonly type: "disposed" }
 
+/** ProviderDialogEffect — documented for Open MAGO Kit API/type reference. */
 export type ProviderDialogEffect =
   | {
       readonly type: "connect.effect"
@@ -190,6 +207,7 @@ export type ProviderDialogEffect =
   | { readonly type: "model.apply"; readonly selection: ModelChoice }
   | { readonly type: "dialog.close" }
 
+/** ProviderDialogTransition — documented for Open MAGO Kit API/type reference. */
 export type ProviderDialogTransition = {
   readonly state: ProviderDialogState
   readonly effects: readonly ProviderDialogEffect[]
@@ -199,6 +217,7 @@ type ProviderState = Extract<ProviderDialogState, { status: "provider" }>
 
 type ConnectStep = Extract<ProviderDialogStep, { connect: ProviderConnectState }>
 
+/** createProviderDialogState — documented for Open MAGO Kit API/type reference. */
 export function createProviderDialogState(input: { standalone: boolean }): ProviderDialogState {
   return {
     status: "picker",
@@ -210,6 +229,7 @@ export function createProviderDialogState(input: { standalone: boolean }): Provi
   }
 }
 
+/** transitionProviderDialog — documented for Open MAGO Kit API/type reference. */
 export function transitionProviderDialog(
   state: ProviderDialogState,
   event: ProviderDialogEvent,
@@ -307,6 +327,7 @@ export function transitionProviderDialog(
   return unchanged({ ...state, step: { ...step, copy: { attemptID: event.attemptID, copied: event.copied } } })
 }
 
+/** ProviderBackTarget — documented for Open MAGO Kit API/type reference. */
 export type ProviderBackTarget = "accounts" | "methods" | "picker"
 
 /** Where Back goes from the current step; undefined when there is nowhere to go. */
@@ -348,6 +369,7 @@ export type ProviderDialogCrumb =
   | { readonly kind: "root"; readonly target?: "picker" }
   | { readonly kind: "provider"; readonly target?: "accounts" | "methods" }
 
+/** ProviderDialogBody — documented for Open MAGO Kit API/type reference. */
 export type ProviderDialogBody =
   | { readonly kind: "picker" }
   | { readonly kind: "models"; readonly selectedModel: string; readonly collapsed: Readonly<Record<string, boolean>> }
@@ -363,6 +385,7 @@ export type ProviderDialogBody =
   | { readonly kind: "console-sign-in"; readonly copy: "idle" | "copied" | "failed" }
   | { readonly kind: ProviderConnectScreen }
 
+/** selectProviderDialogView — documented for Open MAGO Kit API/type reference. */
 export function selectProviderDialogView(state: ProviderDialogState) {
   const provider = state.status === "provider" ? state : undefined
   const step = provider?.step
@@ -389,6 +412,7 @@ export function selectProviderDialogView(state: ProviderDialogState) {
   }
 }
 
+/** ProviderDialogView — documented for Open MAGO Kit API/type reference. */
 export type ProviderDialogView = ReturnType<typeof selectProviderDialogView>
 
 function crumbs(state: ProviderDialogState, target: ProviderBackTarget | undefined): readonly ProviderDialogCrumb[] {

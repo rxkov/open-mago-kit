@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/region.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionUserActions } from "@opencode/session-ui/message"
 import type { ShellOutputInput } from "@opencode/client/promise"
 import { getFilename, sameDirectory } from "@opencode/util/path"
@@ -56,6 +62,7 @@ import { SessionPluginPills } from "./plugin-pills"
 import { createTimelineActions, type TimelineActionsView, type TimelinePendingActions } from "./timeline-actions"
 import type { MountedSession, SessionScreen } from "@opencode/plugin/gui"
 
+/** createActiveSessionRegion — documented for Open MAGO Kit API/type reference. */
 export function createActiveSessionRegion(input: {
   session: SessionModel
   screen: SessionScreenLayout
@@ -425,8 +432,10 @@ export function createActiveSessionRegion(input: {
   }
 }
 
+/** ActiveSessionRegionModel — documented for Open MAGO Kit API/type reference. */
 export type ActiveSessionRegionModel = ReturnType<typeof createActiveSessionRegion>
 
+/** ActiveSessionComposerRegion — documented for Open MAGO Kit API/type reference. */
 export function ActiveSessionComposerRegion(props: {
   session: SessionModel
   /** The routed session as plugins see it, for their composer pills. */

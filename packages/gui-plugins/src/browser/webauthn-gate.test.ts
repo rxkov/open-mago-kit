@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/webauthn-gate.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { Cdp } from "./cdp"
 import { afterRefusal, agentPasskeyRefusal, guardWebAuthn, type PasskeyAsker } from "./webauthn-gate"

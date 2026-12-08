@@ -1,3 +1,9 @@
+/**
+ * @file services/site/public/font/gif-worker.mjs
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { GIFEncoder, applyPalette } from './vendor/gifenc.js';
 import { CONFETTI_DURATION, confettiColors, createConfetti, drawConfetti, letterCelebrationAt, projectLetterSlice } from './confetti.mjs';
 

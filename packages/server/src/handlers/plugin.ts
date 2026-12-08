@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/plugin.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/core/plugin"
 import { PluginUpdate } from "@opencode/core/plugin/update"
 import { InvalidRequestError, PluginNotFoundError, ServiceUnavailableError } from "@opencode/protocol/errors"
@@ -6,6 +12,7 @@ import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"
 import { response } from "../location"
 
+/** PluginHandler — documented for Open MAGO Kit API/type reference. */
 export const PluginHandler = HttpApiBuilder.group(Api, "server.plugin", (handlers) =>
   handlers
     .handle("plugin.list", () =>

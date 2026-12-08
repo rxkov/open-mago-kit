@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/perf/fixtures/home.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Page } from "@playwright/test"
 import { mockOpenCodeServer } from "../../e2e/utils/mock-server"
 import { fixture as stress } from "../../e2e/utils/session-fixture"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/user-story/model-selection-flow.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "@playwright/test"
 import { project, provider, sessionHref } from "../utils/app"
 import { mockOpenCodeServer } from "../utils/mock-server"

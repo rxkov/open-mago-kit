@@ -1,7 +1,14 @@
+/**
+ * @file packages/core/src/account/sql.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { sqliteTable, text, integer, primaryKey } from "drizzle-orm/sqlite-core"
 
 import { Timestamps } from "../database/schema.sql.js"
 
+/** AccountTable — documented for Open MAGO Kit API/type reference. */
 export const AccountTable = sqliteTable("account", {
   id: text().primaryKey(),
   email: text().notNull(),
@@ -12,6 +19,7 @@ export const AccountTable = sqliteTable("account", {
   ...Timestamps,
 })
 
+/** AccountStateTable — documented for Open MAGO Kit API/type reference. */
 export const AccountStateTable = sqliteTable("account_state", {
   id: integer().primaryKey(),
   active_account_id: text().references(() => AccountTable.id, { onDelete: "set null" }),
@@ -19,6 +27,7 @@ export const AccountStateTable = sqliteTable("account_state", {
 })
 
 // LEGACY
+/** ControlAccountTable — documented for Open MAGO Kit API/type reference. */
 export const ControlAccountTable = sqliteTable(
   "control_account",
   {

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/contributor-faces.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Contributors whose GitHub avatar is a photo of a human face, the only ones the home page's
 // contributor wall shows (no logos, organisations, default identicons or illustrations). Reviewed
 // by hand from the top 200 contributors on Nov 2, 2026; borderline ones (a small figure in a
@@ -8,6 +14,7 @@
 // first, then orders the rest by live contributions when GitHub answers, or by these stored counts
 // when it doesn't (rate limited or down). Avatars load from the user id, so they never need the API.
 // `avatar` replaces the GitHub avatar with a photo of the person in public/, where theirs isn't one.
+/** faces — documented for Open MAGO Kit API/type reference. */
 export const faces: { login: string; id: number; contributions: number; avatar?: string }[] = [
   // An exception to the faces rule (his avatar is a painting), on David's request; see `pinned`.
   { login: "thdxr", id: 826656, contributions: 2998 },
@@ -110,12 +117,14 @@ export const faces: { login: string; id: number; contributions: number; avatar?:
 // Always first on the wall, in this order, whatever the contribution order (David's request):
 // thdxr, jayair (Jay), fwang (Frank), adamdotdevin, iamdavidhill, rekram1-node, kitlangton (Kit).
 // The rest of the Anomaly team follows (`employees`), then everyone else by contributions.
+/** pinned — documented for Open MAGO Kit API/type reference. */
 export const pinned = [826656, 53023, 83515, 2363879, 1879069, 63023139, 7587245]
 
 // The rest of the Anomaly team (the team in humans.txt, matched to GitHub on Nov 5, 2026), right
 // after `pinned` and ordered among themselves like everyone else. Only those in `faces` show;
 // Brendonovich, usrnk1, kommander (Sebastian) and arvsrn (Aarav) are listed but left off the wall
 // until there's a photo of them, as neither their GitHub nor their X avatar is one.
+/** employees — documented for Open MAGO Kit API/type reference. */
 export const employees = [
   10430890, // Hona (Luke)
   14191578, // Brendonovich (Brendan)

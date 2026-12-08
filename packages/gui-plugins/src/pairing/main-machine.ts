@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/pairing/main-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Ceiling for `opencode service get remote`. Every command has one, so a hung command never holds the queue. */
 export const SERVICE_READ_TIMEOUT_MS = 20_000
 
@@ -24,6 +30,7 @@ export type ActiveServiceJob = {
     | { readonly kind: "set-remote"; readonly enabled: boolean; readonly step: "setting" | "starting" }
 }
 
+/** PendingServiceJob — documented for Open MAGO Kit API/type reference. */
 export type PendingServiceJob = {
   readonly waiter: number
   readonly request: ServiceRequest
@@ -43,6 +50,7 @@ export type PairingMainState =
     }
   | { readonly status: "disposed" }
 
+/** PairingMainEvent — documented for Open MAGO Kit API/type reference. */
 export type PairingMainEvent =
   | { readonly type: "screen.set"; readonly enabled: boolean; readonly started: boolean }
   | { readonly type: "blocker.started"; readonly id: number }
@@ -52,6 +60,7 @@ export type PairingMainEvent =
   | { readonly type: "service.failed"; readonly attempt: number; readonly message: string }
   | { readonly type: "disposed" }
 
+/** PairingMainEffect — documented for Open MAGO Kit API/type reference. */
 export type PairingMainEffect =
   | { readonly type: "blocker.start" }
   | { readonly type: "blocker.stop"; readonly id: number }
@@ -66,6 +75,7 @@ export type PairingMainEffect =
   | { readonly type: "waiter.resolve"; readonly waiter: number; readonly value: boolean | undefined }
   | { readonly type: "waiter.reject"; readonly waiter: number; readonly message: string }
 
+/** PairingMainTransition — documented for Open MAGO Kit API/type reference. */
 export type PairingMainTransition = {
   readonly state: PairingMainState
   readonly effects: readonly PairingMainEffect[]
@@ -73,10 +83,12 @@ export type PairingMainTransition = {
 
 const stopped = "Pairing stopped"
 
+/** createPairingMainState — documented for Open MAGO Kit API/type reference. */
 export function createPairingMainState(): PairingMainState {
   return { status: "open", issued: 0, blocker: { status: "released" }, pending: [] }
 }
 
+/** transitionPairingMain — documented for Open MAGO Kit API/type reference. */
 export function transitionPairingMain(state: PairingMainState, event: PairingMainEvent): PairingMainTransition {
   if (state.status === "disposed") {
     if (event.type === "service.requested")

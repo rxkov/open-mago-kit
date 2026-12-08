@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/settings-transfer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, onCleanup, Show } from "solid-js"
 import { unwrap } from "solid-js/store"
 import { exportDesignCopy, importDesignCopy } from "./design-mode"

@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/new-session/workspace/branch-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** A preload or revalidation that has not answered by then fails, so the picker can offer Retry. */
 export const BRANCH_PRELOAD_TIMEOUT_MS = 10_000
 
+/** BranchList — documented for Open MAGO Kit API/type reference. */
 export type BranchList = {
   readonly items: string[]
   readonly failed: boolean
@@ -25,6 +32,7 @@ export type BranchPickerState =
     }
   | { readonly status: "disposed" }
 
+/** BranchPickerEvent — documented for Open MAGO Kit API/type reference. */
 export type BranchPickerEvent =
   /** The project root while the draft creates a worktree, otherwise `undefined`. */
   | { readonly type: "target.changed"; readonly directory: string | undefined }
@@ -42,6 +50,7 @@ export type BranchPickerEvent =
   | { readonly type: "branches.synced"; readonly directory: string; readonly items: string[] }
   | { readonly type: "disposed" }
 
+/** BranchPickerEffect — documented for Open MAGO Kit API/type reference. */
 export type BranchPickerEffect =
   | { readonly type: "branches.fetch"; readonly attempt: number; readonly directory: string }
   | { readonly type: "branches.abort"; readonly attempt: number }
@@ -49,6 +58,7 @@ export type BranchPickerEffect =
   | { readonly type: "checkout.use" }
   | { readonly type: "focus.composer" }
 
+/** BranchPickerTransition — documented for Open MAGO Kit API/type reference. */
 export type BranchPickerTransition = {
   readonly state: BranchPickerState
   readonly effects: readonly BranchPickerEffect[]
@@ -58,6 +68,7 @@ type LiveState = Exclude<BranchPickerState, { status: "disposed" }>
 
 type ReadyState = Extract<BranchPickerState, { status: "ready" }>
 
+/** INITIAL_BRANCH_PICKER_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_BRANCH_PICKER_STATE: BranchPickerState = Object.freeze({ status: "inactive", attempt: 0 })
 
 const DISPOSED: BranchPickerState = Object.freeze({ status: "disposed" })
@@ -66,6 +77,7 @@ const NONE: readonly BranchPickerEffect[] = Object.freeze([])
 
 const FOCUS: BranchPickerEffect = Object.freeze({ type: "focus.composer" })
 
+/** transitionBranchPicker — documented for Open MAGO Kit API/type reference. */
 export function transitionBranchPicker(state: BranchPickerState, event: BranchPickerEvent): BranchPickerTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -134,6 +146,7 @@ export function selectBranchPending(state: BranchPickerState) {
   return state.status === "loading" && state.open
 }
 
+/** selectBranchBusy — documented for Open MAGO Kit API/type reference. */
 export function selectBranchBusy(state: BranchPickerState) {
   return state.status === "loading" || (state.status === "ready" && state.refreshing)
 }

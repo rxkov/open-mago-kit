@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/openai-chat.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Option, Schema } from "effect"
 import { Tool } from "@opencode/schema/tool"
 import { Route } from "../route/client.js"
@@ -37,7 +43,9 @@ import { OpenAIFreeform } from "./openai-freeform.js"
 
 const ADAPTER = "openai-chat"
 const RESERVED_REASONING_FIELDS = new Set(["role", "content", "refusal", "tool_calls"])
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.openai.com/v1"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/chat/completions"
 
 // =============================================================================
@@ -89,6 +97,7 @@ const ExtraContent = Schema.Struct({
 })
 const decodeExtraContent = (value: unknown) => Option.getOrUndefined(Schema.decodeUnknownOption(ExtraContent)(value))
 
+/** OpenAIChatAssistantToolCall — documented for Open MAGO Kit API/type reference. */
 export const OpenAIChatAssistantToolCall = Schema.Struct({
   id: Schema.String,
   type: Schema.tag("function"),
@@ -99,6 +108,7 @@ export const OpenAIChatAssistantToolCall = Schema.Struct({
   extra_content: Schema.optional(ExtraContent),
 })
 
+/** OpenAIChatAssistantCustomToolCall — documented for Open MAGO Kit API/type reference. */
 export const OpenAIChatAssistantCustomToolCall = Schema.Struct({
   id: Schema.String,
   type: Schema.tag("custom"),
@@ -177,6 +187,7 @@ const OpenAIChatUserContent = Schema.Union([
 ])
 type OpenAIChatUserContent = Schema.Schema.Type<typeof OpenAIChatUserContent>
 
+/** OpenAIChatMessage — documented for Open MAGO Kit API/type reference. */
 export const OpenAIChatMessage = Schema.Union([
   Schema.Struct({
     role: Schema.Literal("system"),
@@ -219,6 +230,7 @@ const OpenAIChatToolChoice = Schema.Union([
   }),
 ])
 
+/** bodyFields — documented for Open MAGO Kit API/type reference. */
 export const bodyFields = {
   model: Schema.String,
   messages: Schema.Array(OpenAIChatMessage),
@@ -247,6 +259,7 @@ export const bodyFields = {
   stop: optionalArray(Schema.String),
 }
 const OpenAIChatBody = Schema.Struct(bodyFields)
+/** OpenAIChatBody — documented for Open MAGO Kit API/type reference. */
 export type OpenAIChatBody = Schema.Schema.Type<typeof OpenAIChatBody>
 
 // =============================================================================
@@ -255,6 +268,7 @@ export type OpenAIChatBody = Schema.Schema.Type<typeof OpenAIChatBody>
 // The event schema is one decoded SSE `data:` payload. `Framing.sse` splits the
 // byte stream into strings, then `Protocol.jsonEvent` decodes each string into
 // this provider-native event shape.
+/** OpenAIChatUsage — documented for Open MAGO Kit API/type reference. */
 export const OpenAIChatUsage = Schema.StructWithRest(
   Schema.Struct({
     prompt_tokens: optionalNull(Schema.Number),
@@ -295,6 +309,7 @@ const OpenAIChatToolCallDeltaFunction = Schema.Struct({
   arguments: optionalNull(Schema.String),
 })
 
+/** OpenAIChatToolCallDelta — documented for Open MAGO Kit API/type reference. */
 export const OpenAIChatToolCallDelta = Schema.Struct({
   index: optionalNull(Schema.Number),
   id: optionalNull(Schema.String),
@@ -304,6 +319,7 @@ export const OpenAIChatToolCallDelta = Schema.Struct({
 })
 type OpenAIChatToolCallDelta = Schema.Schema.Type<typeof OpenAIChatToolCallDelta>
 
+/** OpenAIChatDelta — documented for Open MAGO Kit API/type reference. */
 export const OpenAIChatDelta = Schema.StructWithRest(
   Schema.Struct({
     content: optionalNull(Schema.String),
@@ -319,6 +335,7 @@ export const OpenAIChatDelta = Schema.StructWithRest(
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
 
+/** OpenAIChatChoice — documented for Open MAGO Kit API/type reference. */
 export const OpenAIChatChoice = Schema.StructWithRest(
   Schema.Struct({
     delta: optionalNull(OpenAIChatDelta),
@@ -338,6 +355,7 @@ const OpenAIChatError = Schema.StructWithRest(
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
 
+/** OpenAIChatEvent — documented for Open MAGO Kit API/type reference. */
 export const OpenAIChatEvent = Schema.StructWithRest(
   Schema.Struct({
     choices: optionalNull(Schema.Array(OpenAIChatChoice)),
@@ -346,6 +364,7 @@ export const OpenAIChatEvent = Schema.StructWithRest(
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
+/** OpenAIChatEvent — documented for Open MAGO Kit API/type reference. */
 export type OpenAIChatEvent = Schema.Schema.Type<typeof OpenAIChatEvent>
 const DONE = "[DONE]" as const
 const OpenAIChatStreamEvent = Schema.Union([Schema.Literal(DONE), Protocol.jsonEvent(OpenAIChatEvent)])
@@ -357,6 +376,7 @@ interface PendingToolDelta {
   readonly extraContent?: Schema.Schema.Type<typeof ExtraContent>
 }
 
+/** ParserState — documented for Open MAGO Kit API/type reference. */
 export interface ParserState {
   readonly providerMetadataKey: string
   readonly tools: ToolStream.State<number>
@@ -1334,6 +1354,7 @@ const finishTools = Effect.fnUntraced(function* (
   return { tools: finished.tools, events: [...closed.events, ...finished.events] }
 })
 
+/** finishEvents — documented for Open MAGO Kit API/type reference. */
 export const finishEvents = Effect.fnUntraced(function* (state: ParserState) {
   if (state.finishReason === undefined && state.requireFinishReason)
     return yield* new AIError({
@@ -1419,9 +1440,12 @@ export const protocol = Protocol.make({
   },
 })
 
+/** framing — documented for Open MAGO Kit API/type reference. */
 export const framing = Framing.sseWithDone
+/** httpTransport — documented for Open MAGO Kit API/type reference. */
 export const httpTransport = HttpTransport.sseJson.with<OpenAIChatBody>().with({ framing })
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export const route = Route.make({
   id: ADAPTER,
   provider: "openai",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/U.3-alert.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixture for DialogAlert (packages/tui/src/ui/dialog-alert.tsx): crates/ui/tests/all/dialogs.rs.
 import { DialogAlert } from "../../../tui/src/ui/dialog-alert"

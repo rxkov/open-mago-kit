@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/gemini-cache.recorded.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
 import { ai } from "../../src/effect.js"

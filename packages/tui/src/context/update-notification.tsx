@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/context/update-notification.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, onCleanup, onMount } from "solid-js"
 import { createSimpleContext } from "./helper"
 import { useLog } from "./log"
@@ -11,11 +17,13 @@ import { DialogUpdate } from "../component/dialog-update"
 
 type ClientNotice = { readonly type: "available" | "installed"; readonly version: string }
 type Notice = ClientNotice & ({ readonly source: "client" } | { readonly source: "server"; readonly remote: boolean })
+/** UpdateState — documented for Open MAGO Kit API/type reference. */
 export type UpdateState =
   | ClientNotice
   | { readonly type: "installing"; readonly version: string }
   | { readonly type: "failed"; readonly message: string }
 
+/** UpdateSource — documented for Open MAGO Kit API/type reference. */
 export type UpdateSource = {
   readonly remote: boolean
   readonly subscribe: (notify: (notice: ClientNotice) => void) => () => void
@@ -26,6 +34,7 @@ export type UpdateSource = {
   readonly apply: (version: string) => Promise<void>
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useUpdateNotification, provider: UpdateNotificationProvider } = createSimpleContext({
   name: "UpdateNotification",
   init: (props: { updater?: UpdateSource }) => {

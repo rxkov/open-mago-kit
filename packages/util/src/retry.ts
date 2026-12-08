@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/retry.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export interface RetryOptions {
   attempts?: number
   delay?: number
@@ -30,6 +36,7 @@ function isTransientError(error: unknown, depth = 0): boolean {
   return isTransientError(error.cause, depth + 1)
 }
 
+/** retry — documented for Open MAGO Kit API/type reference. */
 export async function retry<T>(operation: () => Promise<T>, options: RetryOptions = {}): Promise<T> {
   const attempts = options.attempts ?? 3
   const delay = options.delay ?? 500

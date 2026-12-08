@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/submit.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { SessionMessage } from "@opencode/schema/session-message"
 import type { SessionMessageUser } from "@opencode/client/promise"
 import { createEffect, createSignal, onCleanup, untrack, type Accessor } from "solid-js"
@@ -119,6 +125,7 @@ type ComposerSubmitInput = {
 }
 
 // The submit lifecycle is `transitionComposerSubmit`; this runs its effects and turns their results into events.
+/** createComposerSubmit — documented for Open MAGO Kit API/type reference. */
 export function createComposerSubmit(input: ComposerSubmitInput) {
   const [state, setState] = createSignal(createComposerSubmitState())
 

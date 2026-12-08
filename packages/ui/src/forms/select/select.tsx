@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/forms/select/select.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   Content,
   Item,
@@ -68,6 +74,7 @@ const CheckSmall = () => (
   </svg>
 )
 
+/** SelectProps — documented for Open MAGO Kit API/type reference. */
 export type SelectProps<T> = Omit<
   ComponentProps<typeof Root<T, { category: string; options: T[] }>>,
   "value" | "onSelect" | "children" | "options" | "itemComponent" | "sectionComponent" | "defaultValue" | "multiple"
@@ -92,6 +99,7 @@ export type SelectProps<T> = Omit<
   contentClass?: string
 }
 
+/** Select — documented for Open MAGO Kit API/type reference. */
 export function Select<T>(props: SelectProps<T>) {
   const [local, others] = splitProps(props, [
     "class",

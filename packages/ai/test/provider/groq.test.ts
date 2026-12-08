@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/groq.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Effect } from "effect"
 import { ai, LanguageModel, Message } from "../../src/effect.js"

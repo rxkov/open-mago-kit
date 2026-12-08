@@ -1,7 +1,14 @@
+/**
+ * @file packages/session-ui/src/components/timeline-separator.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ProviderIcon } from "@opencode/ui/provider-icon"
 import { Tooltip } from "@opencode/ui/tooltip"
 import { Show } from "solid-js"
 
+/** TimelineSeparator — documented for Open MAGO Kit API/type reference. */
 export function TimelineSeparator(props: {
   label: string
   value?: string

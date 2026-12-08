@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/src/promise/generated/client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   ServerInfoOutput,
   ServerPairOutput,
@@ -369,12 +375,14 @@ import type {
 } from "./types.js"
 import { ClientError } from "./client-error.js"
 
+/** ClientOptions — documented for Open MAGO Kit API/type reference. */
 export interface ClientOptions {
   readonly baseUrl: string
   readonly fetch?: typeof globalThis.fetch
   readonly headers?: RequestInit["headers"]
 }
 
+/** RequestOptions — documented for Open MAGO Kit API/type reference. */
 export interface RequestOptions {
   readonly signal?: AbortSignal
   readonly headers?: RequestInit["headers"]
@@ -397,6 +405,7 @@ interface RequestDescriptor {
 
 const maxSseEventBytes = 16 * 1024 * 1024
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make(options: ClientOptions) {
   const fetch = options.fetch ?? globalThis.fetch
 

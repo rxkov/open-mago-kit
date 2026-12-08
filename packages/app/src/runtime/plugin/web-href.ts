@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/web-href.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** A web address written in a session, never a relative file, fragment, or UNC path. Desktop renderer origins
  * need not be HTTP, so use the session server's web scheme for a network-path reference. */
 export function webHref(written: string, server: string) {

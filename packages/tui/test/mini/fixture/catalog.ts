@@ -1,6 +1,13 @@
+/**
+ * @file packages/tui/test/mini/fixture/catalog.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { spyOn } from "bun:test"
 import type { LocationRef, ModelListOutput, OpenCodeClient, ProviderListOutput } from "@opencode/client/promise"
 
+/** catalogProvider — documented for Open MAGO Kit API/type reference. */
 export function catalogProvider(id: string, name: string): ProviderListOutput["data"][number] {
   return {
     id,
@@ -10,6 +17,7 @@ export function catalogProvider(id: string, name: string): ProviderListOutput["d
   }
 }
 
+/** catalogModel — documented for Open MAGO Kit API/type reference. */
 export function catalogModel(input: {
   id: string
   modelID?: string
@@ -37,6 +45,7 @@ export function catalogModel(input: {
   }
 }
 
+/** stubCatalogLists — documented for Open MAGO Kit API/type reference. */
 export function stubCatalogLists(
   sdk: OpenCodeClient,
   input: {

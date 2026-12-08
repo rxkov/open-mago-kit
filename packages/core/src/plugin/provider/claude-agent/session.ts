@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/session.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ClaudeSessionHooks from "./session.js"
 
 import { AssistantMessage, ToolMessage, type ToolResultPart } from "@opencode/ai/effect"
@@ -19,6 +25,7 @@ const flagToolError = (part: ToolResultPart): ToolResultPart => {
   return { ...part, providerMetadata: { ...part.providerMetadata, [ClaudeProvider.ID]: flags } }
 }
 
+/** register — documented for Open MAGO Kit API/type reference. */
 export const register = Effect.fn("ClaudeSessionHooks.register")(function* (ctx: Context) {
   yield* ctx.session.hook(
     "model.request",

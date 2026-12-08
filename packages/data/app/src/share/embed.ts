@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/share/embed.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Embeds: a section's share card on someone else's page, in an iframe of /data/embed/<section> (routes/embed). The
 // URL carries the card's options. A live embed rebuilds the card from the latest data each time it loads; a fixed one
 // carries its card in the URL's fragment, compressed, so it keeps the numbers it was made with. The fragment never
@@ -7,6 +13,7 @@ import type { Period } from "../component/period-toggle"
 import { translate, type Key } from "../i18n"
 import { parseLocale, type Locale } from "../lib/language"
 
+/** shareSections — documented for Open MAGO Kit API/type reference. */
 export const shareSections = [
   "top-models",
   "leaderboard",
@@ -20,9 +27,11 @@ export const shareSections = [
   "comparison",
 ] as const
 
+/** ShareSection — documented for Open MAGO Kit API/type reference. */
 export type ShareSection = (typeof shareSections)[number]
 
 // What a section's card depends on besides its data: the range its chart shows and, for Top Models, the leaderboard's.
+/** ShareView — documented for Open MAGO Kit API/type reference. */
 export type ShareView = { period: Period; leaderboard: Period }
 
 const shareTitles: Record<ShareSection, Key> = {
@@ -38,6 +47,7 @@ const shareTitles: Record<ShareSection, Key> = {
   comparison: "share.title.comparison",
 }
 
+/** shareTitle — documented for Open MAGO Kit API/type reference. */
 export function shareTitle(locale: Locale, section: ShareSection) {
   return translate(locale, shareTitles[section])
 }
@@ -49,6 +59,7 @@ const periods = ["weekly", "daily"] as const
 // The widest each size sits on a host page by default; the iframe shrinks with narrower columns.
 const widths: Record<ShareOptions["size"], number> = { "4:5": 540, "1:1": 540, "9:16": 405, "16:9": 960 }
 
+/** embedUrl — documented for Open MAGO Kit API/type reference. */
 export function embedUrl(base: string, card: ShareCard & { view?: ShareView }, options: ShareOptions) {
   const url = new URL(`embed/${card.id}`, base)
   url.searchParams.set("layout", options.layout)
@@ -67,6 +78,7 @@ export function embedSnippet(url: string, title: string, size: ShareOptions["siz
   return `<iframe src="${url}" title="OpenCode Data: ${title}" style="${style}" loading="lazy"></iframe>`
 }
 
+/** embedSize — documented for Open MAGO Kit API/type reference. */
 export function embedSize(size: ShareOptions["size"], maxWidth?: number) {
   const [width, height] = shareSizes[size]
   const shown = Math.min(widths[size], maxWidth ?? Infinity)
@@ -100,6 +112,7 @@ export async function packCard(card: ShareCard) {
     .replace(/=+$/, "")
 }
 
+/** unpackCard — documented for Open MAGO Kit API/type reference. */
 export async function unpackCard(packed: string) {
   const binary = atob(packed.replaceAll("-", "+").replaceAll("_", "/"))
   const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0))

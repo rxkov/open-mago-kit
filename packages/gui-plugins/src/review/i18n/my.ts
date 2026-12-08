@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/my.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "သုံးသပ်ချက်",
   "tab.count.one": "ဖိုင် {{count}} ဖိုင်ကို ပြောင်းထားသည်။",

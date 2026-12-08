@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/acp/wire-fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   client,
   ndJsonStream,
@@ -137,6 +143,7 @@ const ChildUpdate = Schema.Union([
   }),
 ])
 
+/** WireOptions — documented for Open MAGO Kit API/type reference. */
 export type WireOptions = {
   readonly fetch?: (request: ServerRequest) => Response | undefined | Promise<Response | undefined>
   readonly onPrompt?: Hook<{
@@ -175,6 +182,7 @@ type Catalog = {
   projectID: string
 }
 
+/** InitializeOptions — documented for Open MAGO Kit API/type reference. */
 export type InitializeOptions = {
   readonly childSessionUpdates?: boolean
   readonly terminalAuth?: boolean
@@ -196,6 +204,7 @@ const testModel = {
   limit: { context: 100_000, output: 10_000 },
 } satisfies ModelInfo
 
+/** secondModel — documented for Open MAGO Kit API/type reference. */
 export const secondModel = {
   id: "second-model",
   modelID: "second-model",
@@ -229,11 +238,13 @@ const planAgent = {
   permissions: [],
 } satisfies AgentInfo
 
+/** reviewCommand — documented for Open MAGO Kit API/type reference. */
 export const reviewCommand = {
   name: "review",
   description: "Review changes",
 } satisfies CommandInfo
 
+/** makeSession — documented for Open MAGO Kit API/type reference. */
 export function makeSession(
   id: string,
   input: {
@@ -260,6 +271,7 @@ export function makeSession(
   }
 }
 
+/** assistantMessage — documented for Open MAGO Kit API/type reference. */
 export function assistantMessage(id: string, input: Partial<AssistantMessage> = {}) {
   return {
     id,
@@ -274,6 +286,7 @@ export function assistantMessage(id: string, input: Partial<AssistantMessage> = 
   } satisfies SessionMessageInfo
 }
 
+/** tokens — documented for Open MAGO Kit API/type reference. */
 export function tokens(value = 1): TokenUsageInfo {
   return { input: value, output: value, reasoning: 0, cache: { read: 0, write: 0 } }
 }
@@ -290,9 +303,11 @@ function durable(version: number) {
   })
 }
 
+/** durableEvent — documented for Open MAGO Kit API/type reference. */
 export const durableEvent = durable(1)
 const durableEventV2 = durable(2)
 
+/** ephemeralEvent — documented for Open MAGO Kit API/type reference. */
 export function ephemeralEvent<Type extends EphemeralEvent["type"]>(
   type: Type,
   data: EventData<Type>,
@@ -301,27 +316,35 @@ export function ephemeralEvent<Type extends EphemeralEvent["type"]>(
   return { id: "", created: 0, type, data, ...(location ? { location } : {}) }
 }
 
+/** delivered — documented for Open MAGO Kit API/type reference. */
 export const delivered = (sessionID: string, inboxID: string) =>
   durableEvent("session.inbox.delivered", { sessionID, inboxID })
 
+/** succeeded — documented for Open MAGO Kit API/type reference. */
 export const succeeded = (sessionID: string) => durableEvent("session.execution.succeeded", { sessionID })
 
+/** interrupted — documented for Open MAGO Kit API/type reference. */
 export const interrupted = (sessionID: string) =>
   durableEvent("session.execution.interrupted", { sessionID, reason: "user" })
 
+/** failed — documented for Open MAGO Kit API/type reference. */
 export const failed = (sessionID: string, error: EventData<"session.execution.failed">["error"]) =>
   durableEvent("session.execution.failed", { sessionID, error })
 
+/** turn — documented for Open MAGO Kit API/type reference. */
 export function turn(sessionID: string, inboxID: string, ...events: OpenCodeEvent[]): OpenCodeEvent[] {
   return [delivered(sessionID, inboxID), ...events, succeeded(sessionID)]
 }
 
+/** textDelta — documented for Open MAGO Kit API/type reference. */
 export const textDelta = (sessionID: string, assistantMessageID: string, delta: string, ordinal = 0) =>
   ephemeralEvent("session.text.delta", { sessionID, assistantMessageID, ordinal, delta })
 
+/** reasoningDelta — documented for Open MAGO Kit API/type reference. */
 export const reasoningDelta = (sessionID: string, assistantMessageID: string, delta: string, ordinal = 0) =>
   ephemeralEvent("session.reasoning.delta", { sessionID, assistantMessageID, ordinal, delta })
 
+/** stepEnded — documented for Open MAGO Kit API/type reference. */
 export const stepEnded = (
   sessionID: string,
   assistantMessageID: string,
@@ -335,6 +358,7 @@ export const stepEnded = (
     tokens: input.tokens ?? tokens(),
   })
 
+/** childCreated — documented for Open MAGO Kit API/type reference. */
 export const childCreated = (sessionID: string, parentID: string, title: string) =>
   durableEvent("session.created", {
     sessionID,
@@ -346,18 +370,22 @@ export const childCreated = (sessionID: string, parentID: string, title: string)
     version: "test",
   })
 
+/** toolStarted — documented for Open MAGO Kit API/type reference. */
 export function toolStarted(sessionID: string, id: string, name: string) {
   return durableEvent("session.tool.input.started", { sessionID, assistantMessageID: "msg_tools", id, name })
 }
 
+/** toolCalled — documented for Open MAGO Kit API/type reference. */
 export function toolCalled(sessionID: string, id: string, input: EventData<"session.tool.called">["input"]) {
   return durableEvent("session.tool.called", { sessionID, assistantMessageID: "msg_tools", id, input, executed: false })
 }
 
+/** toolProgress — documented for Open MAGO Kit API/type reference. */
 export function toolProgress(sessionID: string, id: string, metadata: EventData<"session.tool.progress">["metadata"]) {
   return ephemeralEvent("session.tool.progress", { sessionID, assistantMessageID: "msg_tools", id, metadata })
 }
 
+/** fileDiff — documented for Open MAGO Kit API/type reference. */
 export function fileDiff(
   file: string,
   before: string,
@@ -367,6 +395,7 @@ export function fileDiff(
   return { file, patch: createTwoFilesPatch(file, file, before, after), additions: 1, deletions: 1, status }
 }
 
+/** toolSucceeded — documented for Open MAGO Kit API/type reference. */
 export function toolSucceeded(
   sessionID: string,
   id: string,
@@ -383,6 +412,7 @@ export function toolSucceeded(
   })
 }
 
+/** toolFailed — documented for Open MAGO Kit API/type reference. */
 export function toolFailed(
   sessionID: string,
   id: string,
@@ -422,6 +452,7 @@ export function shellNotice(sessionID: string, inboxID: string, shellID: string,
   })
 }
 
+/** permissionAsked — documented for Open MAGO Kit API/type reference. */
 export function permissionAsked(
   sessionID: string,
   id: string,
@@ -447,6 +478,7 @@ export function enqueued(sessionID: string, id: string, type: string, payload: o
   return Response.json({ data: { id, sessionID, time: { created: 0 }, type, payload, delivery: "steer" } })
 }
 
+/** startWire — documented for Open MAGO Kit API/type reference. */
 export async function startWire(options: WireOptions = {}) {
   const waiters = new Set<() => void>()
   const changed = () => waiters.forEach((check) => check())
@@ -593,8 +625,10 @@ export async function startWire(options: WireOptions = {}) {
   }
 }
 
+/** Wire — documented for Open MAGO Kit API/type reference. */
 export type Wire = Awaited<ReturnType<typeof startWire>>
 
+/** startSession — documented for Open MAGO Kit API/type reference. */
 export async function startSession(options: WireOptions & { readonly capabilities?: InitializeOptions } = {}) {
   const wire = await startWire(options)
   await wire.initialize(options.capabilities)
@@ -602,6 +636,7 @@ export async function startSession(options: WireOptions & { readonly capabilitie
   return Object.assign(wire, { sessionId: session.sessionId })
 }
 
+/** rpcError — documented for Open MAGO Kit API/type reference. */
 export async function rpcError(promise: Promise<unknown>) {
   const error = await promise.then(
     (result) => {

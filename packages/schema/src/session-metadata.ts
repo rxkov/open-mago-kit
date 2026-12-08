@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/session-metadata.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 
 /**
@@ -8,4 +14,5 @@ import { Schema } from "effect"
 export const SessionMetadata = Schema.Record(Schema.String, Schema.Json).annotate({
   identifier: "Session.Metadata",
 })
+/** SessionMetadata — documented for Open MAGO Kit API/type reference. */
 export type SessionMetadata = typeof SessionMetadata.Type

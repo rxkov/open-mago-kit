@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/diagnostics-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Browser } from "@opencode/plugin-browser/rpc"
 import type { Protocol } from "devtools-protocol"
 
@@ -5,6 +11,7 @@ import type { Protocol } from "devtools-protocol"
 // service sends each hop's wire headers and status as ExtraInfo events that can arrive before or
 // after the renderer's events for that hop.
 
+/** MAX_RETAINED_REQUESTS — documented for Open MAGO Kit API/type reference. */
 export const MAX_RETAINED_REQUESTS = 500
 
 /** Request IDs that have ExtraInfo but no hop yet; past this the oldest is forgotten. */
@@ -13,6 +20,7 @@ export const MAX_STASHED_CHAINS = 128
 /** ExtraInfo payloads queued per request ID before their hops arrive. */
 export const MAX_WIRE_QUEUE = 16
 
+/** HopPhase — documented for Open MAGO Kit API/type reference. */
 export type HopPhase =
   /** A WebSocket before its handshake request, so it has no start time yet. */
   | { readonly status: "connecting" }
@@ -25,6 +33,7 @@ export type HopPhase =
 /** Which ExtraInfo events the hop can still take: `none` once it took both or never will. */
 export type HopWire = "both" | "request" | "response" | "none"
 
+/** Hop — documented for Open MAGO Kit API/type reference. */
 export type Hop = {
   readonly extension: boolean
   readonly id: string
@@ -43,8 +52,10 @@ export type Hop = {
   readonly phase: HopPhase
 }
 
+/** WireResponse — documented for Open MAGO Kit API/type reference. */
 export type WireResponse = { readonly headers: Protocol.Network.Headers; readonly statusCode: number }
 
+/** Chain — documented for Open MAGO Kit API/type reference. */
 export type Chain = {
   readonly hops: readonly Hop[]
   /** Request ExtraInfo that arrived before its hop, oldest first. */
@@ -53,6 +64,7 @@ export type Chain = {
   readonly responseWire: readonly WireResponse[]
 }
 
+/** ChainEvent — documented for Open MAGO Kit API/type reference. */
 export type ChainEvent =
   | {
       readonly type: "request"

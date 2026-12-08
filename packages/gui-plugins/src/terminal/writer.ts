@@ -1,6 +1,13 @@
+/**
+ * @file packages/gui-plugins/src/terminal/writer.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Writes output and runs steps such as resizes in the order they were pushed. Consecutive output is written as one
 // chunk, and nothing after it starts until the terminal reports that chunk done. `clear` drops everything not yet
 // written and ignores later pushes and a late `done`.
+/** terminalWriter — documented for Open MAGO Kit API/type reference. */
 export function terminalWriter(write: (data: Uint8Array, done: VoidFunction) => void) {
   const queue: (Uint8Array | VoidFunction)[] = []
   let status: "idle" | "scheduled" | "writing" | "cleared" = "idle"

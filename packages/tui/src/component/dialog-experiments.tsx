@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-experiments.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal } from "solid-js"
 import { useConfig, useNewDesigns } from "../config"
 import { DIALOG_LIST_INSET } from "../ui/dialog"
@@ -16,6 +22,7 @@ type Experiment = {
 // In-flight features anyone can opt into. Each entry is temporary: an
 // experiment either graduates (delete the entry, make the behavior
 // unconditional) or dies (delete the entry and the branch it gated).
+/** experiments — documented for Open MAGO Kit API/type reference. */
 export const experiments: Experiment[] = [
   {
     id: "new-designs",
@@ -30,6 +37,7 @@ export const experiments: Experiment[] = [
   },
 ]
 
+/** DialogExperiments — documented for Open MAGO Kit API/type reference. */
 export function DialogExperiments() {
   const config = useConfig()
   const newDesigns = useNewDesigns()

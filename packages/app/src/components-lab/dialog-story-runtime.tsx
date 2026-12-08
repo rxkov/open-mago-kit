@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/components-lab/dialog-story-runtime.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { IntegrationInfo, PluginInfo } from "@opencode/client/promise"
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query"
 import type { ParentProps } from "solid-js"
@@ -20,14 +26,17 @@ const STORY_UNAUTHORIZED_URL = "http://locked.opencode.local:4096"
 
 const STORY_HOME = "/Users/alex"
 
+/** STORY_DIRECTORY — documented for Open MAGO Kit API/type reference. */
 export const STORY_DIRECTORY = "/Users/alex/work/mago-kit"
 
+/** STORY_SERVER — documented for Open MAGO Kit API/type reference. */
 export const STORY_SERVER: ServerConnection.Http = {
   type: "http",
   displayName: "This computer",
   http: { url: STORY_SERVER_URL },
 }
 
+/** STORY_LOCKED_SERVER — documented for Open MAGO Kit API/type reference. */
 export const STORY_LOCKED_SERVER: ServerConnection.Http = {
   type: "http",
   displayName: "Staging server",
@@ -82,6 +91,7 @@ const directoryTree = {
   ],
 } satisfies Record<string, DirectoryEntry[]>
 
+/** STORY_PROJECTS — documented for Open MAGO Kit API/type reference. */
 export const STORY_PROJECTS = [
   {
     id: "prj_mago_kit",
@@ -525,6 +535,7 @@ const storyPlugins: PluginInfo[] = [
   },
 ]
 
+/** createStoryFetch — documented for Open MAGO Kit API/type reference. */
 export function createStoryFetch(overrides: IntegrationInfo[] = []): typeof fetch {
   const integrations = [
     ...overrides,
@@ -759,6 +770,7 @@ export function createStoryFetch(overrides: IntegrationInfo[] = []): typeof fetc
   return Object.assign(handler, { preconnect: globalThis.fetch.preconnect })
 }
 
+/** createMemoryStorage — documented for Open MAGO Kit API/type reference. */
 export function createMemoryStorage() {
   const namespaces = new Map<string, Map<string, string>>()
 
@@ -789,6 +801,7 @@ export function createMemoryStorage() {
 
 // Standalone story-server fixtures only: web persistence does not honor the storage override.
 // Callers use *.standalone.stories.tsx so the in-app lab never mounts these providers.
+/** DialogStoryRuntime — documented for Open MAGO Kit API/type reference. */
 export function DialogStoryRuntime(props: ParentProps<DialogStoryRuntimeOptions>) {
   const servers = () => props.servers ?? [STORY_SERVER]
 

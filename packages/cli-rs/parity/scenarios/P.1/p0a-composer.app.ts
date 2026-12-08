@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/P.1/p0a-composer.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A plugin's composer edits (rich plugins P0a, ABI 1.5): F8 inserts text at the cursor, in the middle of typed text,
 // and typing goes on after it; F9 sets the text and puts the cursor at its end. TS's plugin inserts through `renderer.currentFocusedEditor`, as npm plugins do; Rust's twin
 // through `edit_composer`. TS loads the plugin from parity/plugins/p0a as a local plugin; Rust registers its twin when

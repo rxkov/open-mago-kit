@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/utils/side-panel.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Locator, Page } from "@playwright/test"
 import { base64Encode } from "@opencode/util/encode"
 

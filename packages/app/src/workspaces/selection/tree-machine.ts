@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/selection/tree-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { getFilename } from "@opencode/util/path"
 import {
   pickerFileSearchQuery,
@@ -10,6 +16,7 @@ import {
 /** Bounded fallback so a hung location or listing request cannot leave the picker loading forever. */
 export const PICKER_LOAD_TIMEOUT_MS = 30_000
 
+/** PickerNode — documented for Open MAGO Kit API/type reference. */
 export type PickerNode = { readonly name: string; readonly type: "file" | "directory" }
 
 /** One folder's listing inside the current root, keyed by its tree path without a trailing slash ("" is the root). */
@@ -78,6 +85,7 @@ type PickerNavigation = {
   readonly located: boolean
 }
 
+/** PickerTreeEvent — documented for Open MAGO Kit API/type reference. */
 export type PickerTreeEvent =
   | { readonly type: "location.requested" }
   | { readonly type: "location.resolved"; readonly attempt: number; readonly directory: string | undefined }
@@ -98,6 +106,7 @@ export type PickerTreeEvent =
   | { readonly type: "dir.timed-out"; readonly dir: string; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** PickerTreeEffect — documented for Open MAGO Kit API/type reference. */
 export type PickerTreeEffect =
   | { readonly type: "resolve-location"; readonly attempt: number; readonly timeoutMs: number }
   | {
@@ -119,16 +128,19 @@ export type PickerTreeEffect =
   | { readonly type: "tree.refresh-decorations" }
   | { readonly type: "submit" }
 
+/** PickerTreeTransition — documented for Open MAGO Kit API/type reference. */
 export type PickerTreeTransition = { readonly state: PickerTreeState; readonly effects: readonly PickerTreeEffect[] }
 
 type LiveTree = Exclude<PickerTreeState, { status: "disposed" }>
 
 type ReadyTree = Extract<PickerTreeState, { status: "ready" }>
 
+/** createPickerTreeState — documented for Open MAGO Kit API/type reference. */
 export function createPickerTreeState(): PickerTreeState {
   return { status: "booting", issued: 0 }
 }
 
+/** transitionPickerTree — documented for Open MAGO Kit API/type reference. */
 export function transitionPickerTree(
   state: PickerTreeState,
   event: PickerTreeEvent,
@@ -183,6 +195,7 @@ export function transitionPickerTree(
   )
 }
 
+/** pickerTreeView — documented for Open MAGO Kit API/type reference. */
 export function pickerTreeView(state: PickerTreeState, policy: PickerPolicy) {
   return {
     root: rootOf(state),
@@ -194,6 +207,7 @@ export function pickerTreeView(state: PickerTreeState, policy: PickerPolicy) {
   }
 }
 
+/** hasPickerGitRepo — documented for Open MAGO Kit API/type reference. */
 export function hasPickerGitRepo(state: PickerTreeState, dir: string) {
   return state.status === "ready" && Boolean(state.gitRepos[dir.replace(/\/+$/, "")])
 }

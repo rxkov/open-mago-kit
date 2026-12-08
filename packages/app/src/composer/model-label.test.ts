@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/model-label.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { composerModelLabelKey, composerModelLabels, composerProviderName } from "./model-label"
 

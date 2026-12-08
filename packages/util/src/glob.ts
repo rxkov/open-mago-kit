@@ -1,7 +1,14 @@
+/**
+ * @file packages/util/src/glob.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { glob, type GlobOptionsWithFileTypesFalse } from "glob"
 import { Minimatch, minimatch } from "minimatch"
 
 export namespace Glob {
+  /** Options — documented for Open MAGO Kit API/type reference. */
   export interface Options {
     cwd?: string
     absolute?: boolean
@@ -22,10 +29,12 @@ export namespace Glob {
     }
   }
 
+  /** scan — documented for Open MAGO Kit API/type reference. */
   export async function scan(pattern: string, options: Options = {}): Promise<string[]> {
     return glob(pattern, toGlobOptions(options))
   }
 
+  /** match — documented for Open MAGO Kit API/type reference. */
   export function match(pattern: string, filepath: string, options: { dot?: boolean } = {}): boolean {
     return minimatch(filepath, pattern, { dot: options.dot ?? true })
   }

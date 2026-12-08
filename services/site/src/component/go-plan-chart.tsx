@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/go-plan-chart.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./go-plan-chart.css"
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js"
 import { useI18n } from "~/context/i18n"
@@ -7,6 +13,7 @@ import { goPlanModels } from "./go-models"
 const ticks = [100, 1000, 10000]
 const max = Math.max(...goPlanModels.map((model) => model.plusRequests).filter(Number.isFinite))
 
+/** GoPlanChart — documented for Open MAGO Kit API/type reference. */
 export function GoPlanChart(props: { href: string; audience?: "individuals" | "teams" }) {
   const i18n = useI18n()
   const language = useLanguage()

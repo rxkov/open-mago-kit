@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/selection/domain.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function treeEntries(parent: string, nodes: ReadonlyArray<{ name: string; type: "file" | "directory" }>) {
   const prefix = parent.replace(/^\/+|\/+$/g, "")
 
@@ -8,6 +14,7 @@ export function treeEntries(parent: string, nodes: ReadonlyArray<{ name: string;
   })
 }
 
+/** pickerMode — documented for Open MAGO Kit API/type reference. */
 export function pickerMode(mode: "directory" | "file", base?: string) {
   if (mode === "file") {
     return {
@@ -53,6 +60,7 @@ export function pickerMode(mode: "directory" | "file", base?: string) {
   }
 }
 
+/** pickerFileSearchQuery — documented for Open MAGO Kit API/type reference. */
 export function pickerFileSearchQuery(root: string, input: string, home: string) {
   const value = input
     .replace(/\\/g, "/")
@@ -68,12 +76,14 @@ export function pickerFileSearchQuery(root: string, input: string, home: string)
   return value
 }
 
+/** pickerAbsoluteInput — documented for Open MAGO Kit API/type reference. */
 export function pickerAbsoluteInput(input: string, home: string, current: string) {
   const value = normalizePickerDrive(input).replace(/^~(?=\/|$)/, normalizePickerDrive(home))
 
   return pickerAbsolutePath(value, current)
 }
 
+/** pickerAbsolutePath — documented for Open MAGO Kit API/type reference. */
 export function pickerAbsolutePath(input: string, current: string) {
   const value = normalizePickerDrive(input)
   const absolute = pickerRoot(value) ? value : joinPickerPath(current, value)
@@ -81,10 +91,12 @@ export function pickerAbsolutePath(input: string, current: string) {
   return canonicalPickerPath(absolute)
 }
 
+/** treePathWithin — documented for Open MAGO Kit API/type reference. */
 export function treePathWithin(base: string | undefined, path: string) {
   return pickerRelativePath(base, path) !== undefined
 }
 
+/** canonicalPickerPath — documented for Open MAGO Kit API/type reference. */
 export function canonicalPickerPath(path: string) {
   const value = normalizePickerDrive(path)
   const root = pickerRoot(value)
@@ -107,6 +119,7 @@ export function canonicalPickerPath(path: string) {
   return joinPickerPath(root, resolved.join("/"))
 }
 
+/** pickerRelativePath — documented for Open MAGO Kit API/type reference. */
 export function pickerRelativePath(base: string | undefined, path: string) {
   if (!base) return
   const rootPath = canonicalPickerPath(base)
@@ -123,13 +136,16 @@ export function pickerRelativePath(base: string | undefined, path: string) {
   return targetPath.slice(prefix.length)
 }
 
+/** PickerPolicy — documented for Open MAGO Kit API/type reference. */
 export type PickerPolicy = ReturnType<typeof pickerMode>
 
 // The folder a typed or chosen path opens, or undefined when the mode does not allow it.
+/** resolvePickerTarget — documented for Open MAGO Kit API/type reference. */
 export function resolvePickerTarget(policy: PickerPolicy, path: string, home: string, base: string) {
   return policy.navigation(pickerAbsoluteInput(cleanPickerInput(path), home, base))
 }
 
+/** displayInputDirectory — documented for Open MAGO Kit API/type reference. */
 export function displayInputDirectory(path: string, home: string) {
   const displayed = displayPickerPath(path, "", home)
   const separator = displayed.includes("\\") ? "\\" : "/"
@@ -139,6 +155,7 @@ export function displayInputDirectory(path: string, home: string) {
 
 // `abort(key)` and `clear()` abort the task's signal and resolve its promise with undefined at once, so a task that
 // never settles cannot keep its slot. The queue order lives in `PriorityQueueState`; this map holds only the I/O.
+/** createPriorityTaskQueue — documented for Open MAGO Kit API/type reference. */
 export function createPriorityTaskQueue<T>(concurrency: number) {
   type Entry = {
     controller: AbortController
@@ -213,12 +230,14 @@ export function createPriorityTaskQueue<T>(concurrency: number) {
   }
 }
 
+/** nextSuggestionIndex — documented for Open MAGO Kit API/type reference. */
 export function nextSuggestionIndex(current: number, delta: -1 | 1, count: number) {
   if (count === 0) return -1
 
   return (current + delta + count) % count
 }
 
+/** absoluteTreePath — documented for Open MAGO Kit API/type reference. */
 export function absoluteTreePath(root: string, path: string) {
   const base = trimPickerPath(root)
   const relative = path.replace(/\\/g, "/").replace(/^\/+|\/+$/g, "")
@@ -232,6 +251,7 @@ export function absoluteTreePath(root: string, path: string) {
   return `${base}/${relative}`
 }
 
+/** selectedTreePath — documented for Open MAGO Kit API/type reference. */
 export function selectedTreePath(root: string, path: string, mode: "directory" | "file", base?: string) {
   const directory = path.endsWith("/")
 
@@ -269,6 +289,7 @@ import {
   type TaskPriority,
 } from "./queue-machine"
 
+/** cleanPickerInput — documented for Open MAGO Kit API/type reference. */
 export function cleanPickerInput(value: string) {
   const first = (value ?? "").split(/\r?\n/)[0] ?? ""
 
@@ -312,6 +333,7 @@ function joinPickerPath(base: string | undefined, relative: string) {
   return root + "/" + path
 }
 
+/** pickerRoot — documented for Open MAGO Kit API/type reference. */
 export function pickerRoot(input: string) {
   const value = normalizePickerDrive(input)
 
@@ -330,6 +352,7 @@ export function pickerRoot(input: string) {
   return ""
 }
 
+/** pickerParent — documented for Open MAGO Kit API/type reference. */
 export function pickerParent(input: string) {
   const value = trimPickerPath(input)
   const root = pickerRoot(value)
@@ -363,6 +386,7 @@ function pickerTilde(absolute: string, home: string) {
   return ""
 }
 
+/** displayPickerPath — documented for Open MAGO Kit API/type reference. */
 export function displayPickerPath(path: string, input: string, home: string) {
   const value = trimPickerPath(path)
 
@@ -371,6 +395,7 @@ export function displayPickerPath(path: string, input: string, home: string) {
   return pickerTilde(value, home) || value
 }
 
+/** shortenPickerRecentPath — documented for Open MAGO Kit API/type reference. */
 export function shortenPickerRecentPath(path: string, home: string) {
   const display = displayPickerPath(path, "", home)
 
@@ -402,6 +427,7 @@ export function shortenPickerRecentPath(path: string, home: string) {
 }
 
 // The folders from the root down to `path`, with home shown as `~`.
+/** pickerBreadcrumbs — documented for Open MAGO Kit API/type reference. */
 export function pickerBreadcrumbs(path: string, home: string) {
   const value = trimPickerPath(path)
   const root = pickerRoot(value)
@@ -419,6 +445,7 @@ export function pickerBreadcrumbs(path: string, home: string) {
   ]
 }
 
+/** listPickerDirectory — documented for Open MAGO Kit API/type reference. */
 export async function listPickerDirectory(
   sdk: ServerSDK,
   location: { directory: string; workspace?: string },
@@ -434,6 +461,7 @@ export async function listPickerDirectory(
   })
 }
 
+/** createDirectorySearch — documented for Open MAGO Kit API/type reference. */
 export function createDirectorySearch(args: {
   sdk: ServerSDK
   location: () => { directory: string; workspace?: string } | undefined

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/popstate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { isServer } from "solid-js/web"
 
 // The router swaps the page as soon as popstate fires. Listeners on window run in the order they

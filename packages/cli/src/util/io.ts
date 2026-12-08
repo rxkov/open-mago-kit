@@ -1,7 +1,14 @@
+/**
+ * @file packages/cli/src/util/io.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { once } from "node:events"
 import { fstatSync } from "node:fs"
 import { text } from "node:stream/consumers"
 
+/** readStdin — documented for Open MAGO Kit API/type reference. */
 export function readStdin() {
   return text(process.stdin)
 }

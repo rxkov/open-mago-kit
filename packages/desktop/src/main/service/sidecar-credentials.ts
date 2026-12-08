@@ -1,7 +1,14 @@
+/**
+ * @file packages/desktop/src/main/service/sidecar-credentials.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SidecarCredentials from "./sidecar-credentials"
 
 import type { ServerReadyData } from "../../shared/ipc-contract"
 
+/** Data — documented for Open MAGO Kit API/type reference. */
 export type Data = ServerReadyData & { password: string | null }
 
 // The renderer talks to the sidecar without an Authorization header; the main process adds it from
@@ -11,11 +18,13 @@ let current: Data | undefined
 
 const listeners = new Set<() => void>()
 
+/** set — documented for Open MAGO Kit API/type reference. */
 export function set(data: Data) {
   current = data
   listeners.forEach((listener) => listener())
 }
 
+/** get — documented for Open MAGO Kit API/type reference. */
 export function get() {
   return current
 }

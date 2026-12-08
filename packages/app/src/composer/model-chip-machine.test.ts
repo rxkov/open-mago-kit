@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/model-chip-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   MODEL_CHIP_DEFER_TIMEOUT_MS,

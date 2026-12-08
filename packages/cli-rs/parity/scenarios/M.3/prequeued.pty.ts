@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.3/prequeued.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A prompt waits in the inbox when mini attaches. Once the server delivers it, the transcript prints it above the
 // answer, as a prompt this client sent.
 import type { Logged } from "../../lib/fake-server"

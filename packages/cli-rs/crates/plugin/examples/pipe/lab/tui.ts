@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/crates/plugin/examples/pipe/lab/tui.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Exercises reads, effects and snapshots through the public plugin context.
 
 export default {

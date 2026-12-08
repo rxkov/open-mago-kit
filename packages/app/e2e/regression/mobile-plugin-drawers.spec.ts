@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/regression/mobile-plugin-drawers.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "@playwright/test"
 import { fixture, mockStressTimeline } from "../utils/session-fixture"
 import { sessionHref } from "../utils/app"

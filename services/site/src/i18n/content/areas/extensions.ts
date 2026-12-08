@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/i18n/content/areas/extensions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { extensionPages, type ExtensionSlug } from "~/component/site/extension-data"
 
 /** The extension pages' English copy, by extension. */

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/stability/shell-matrix.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { test } from "@playwright/test"
 import {
   defineVisualRegions,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/contract.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Contract, type MountedSession } from "@opencode/plugin/gui"
 
 /**

@@ -1,8 +1,15 @@
+/**
+ * @file packages/util/src/npm-config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as NpmConfig from "./npm-config.js"
 
 import { fileURLToPath } from "url"
 import { Effect } from "effect"
 
+/** load — documented for Open MAGO Kit API/type reference. */
 export const load = (dir: string) =>
   Effect.tryPromise({
     try: async () => {
@@ -32,6 +39,7 @@ export const load = (dir: string) =>
     catch: (cause) => cause,
   }).pipe(Effect.orElseSucceed(() => ({}) as Record<string, unknown>))
 
+/** registry — documented for Open MAGO Kit API/type reference. */
 export const registry = (dir: string) =>
   load(dir).pipe(
     Effect.map((config) => {

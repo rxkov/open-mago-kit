@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/notifications/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Toasts from "./index"
 
 import { app, BrowserWindow, Notification, type WebContents } from "electron"
@@ -5,6 +11,7 @@ import { ToastActivated } from "../../shared/ipc-rpc/events"
 import { emitIpcEvent } from "../ipc-events"
 import { focusWindow, showWindow } from "../windows/focus"
 
+/** ToastInput — documented for Open MAGO Kit API/type reference. */
 export type ToastInput = { readonly title: string; readonly body: string }
 
 // Windows toasts by tag (a tag names its server too), so any window's answer takes one back. Main posts them, not
@@ -39,6 +46,7 @@ export function show(sender: WebContents, tag: string, input: ToastInput) {
   notification.show()
 }
 
+/** dismiss — documented for Open MAGO Kit API/type reference. */
 export function dismiss(tag: string) {
   posted.get(tag)?.close()
   posted.delete(tag)

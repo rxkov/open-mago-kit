@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/i18n/ca.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.category": "Terminal",
   "command.toggle": "Canvia el terminal",

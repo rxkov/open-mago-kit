@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/revert-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { SessionMessageUser } from "@opencode/client/promise"
 import {

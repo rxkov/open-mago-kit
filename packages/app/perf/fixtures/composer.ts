@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/perf/fixtures/composer.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { base64Encode } from "@opencode/util/encode"
 import type { Page } from "@playwright/test"
 import { sessionHref } from "../../e2e/utils/app"

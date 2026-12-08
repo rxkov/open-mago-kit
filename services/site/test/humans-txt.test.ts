@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/humans-txt.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 
 // Served at /humans.txt by src/middleware.ts, as text/plain; charset=utf-8.

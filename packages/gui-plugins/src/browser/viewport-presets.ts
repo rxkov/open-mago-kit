@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/viewport-presets.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const quickPresets = [
   { id: "galaxy-s26", width: 360, height: 780, profile: "phone" },
   { id: "iphone-18-pro", width: 402, height: 874, profile: "phone" },
@@ -6,6 +12,7 @@ export const quickPresets = [
   { id: "desktop", width: 1440, height: 900, profile: "desktop" },
 ] as const
 
+/** moreDevices — documented for Open MAGO Kit API/type reference. */
 export const moreDevices = [
   { id: "iphone-se", width: 375, height: 667, profile: "phone" },
   { id: "iphone-16", width: 393, height: 852, profile: "phone" },
@@ -21,8 +28,11 @@ export const moreDevices = [
   { id: "surface-pro-10", width: 960, height: 1440, profile: "windows-tablet" },
 ] as const
 
+/** devices — documented for Open MAGO Kit API/type reference. */
 export const devices = [...quickPresets, ...moreDevices] as const
 
+/** Device — documented for Open MAGO Kit API/type reference. */
 export type Device = (typeof devices)[number]
 
+/** previewScales — documented for Open MAGO Kit API/type reference. */
 export const previewScales = [0.5, 0.75, 1, 1.25, 1.5, 2] as const

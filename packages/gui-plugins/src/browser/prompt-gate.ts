@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/prompt-gate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionRef } from "@opencode/plugin/gui"
 
 /**

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/to-session-error.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { AIError, ToolFailure, type FinishReasonDetails } from "@opencode/ai/effect"
 import { Tool } from "@opencode/schema/tool"
 import { SessionError } from "@opencode/schema/session-error"
@@ -40,6 +46,7 @@ const FREE_USAGE_LIMIT_MESSAGE =
 const BUDGET_LIMIT_MESSAGE = "Workspace usage limit reached. Model use is paused until the limit resets."
 const MODEL_BUDGET_LIMIT_MESSAGE = "You've reached the spend limit for this model. Switch models to keep going."
 
+/** toSessionError — documented for Open MAGO Kit API/type reference. */
 export function toSessionError(cause: unknown): SessionError.Error {
   if (cause instanceof AIError) {
     // ChatGPT's usage limit arrives in HTTP and stream errors alike, whatever their reason, so its code decides the type.
@@ -111,6 +118,7 @@ export function toSessionError(cause: unknown): SessionError.Error {
   return { type: "unknown", message: cause instanceof Error ? cause.message : String(cause) }
 }
 
+/** contentFilterError — documented for Open MAGO Kit API/type reference. */
 export function contentFilterError(summary: string, reason: FinishReasonDetails): SessionError.Error {
   return {
     type: "provider.content-filter",

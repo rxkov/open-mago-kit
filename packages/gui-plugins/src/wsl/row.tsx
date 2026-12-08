@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/wsl/row.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { Icon } from "@opencode/ui/icon"
 import { IconButton } from "@opencode/ui/icon-button"
@@ -7,6 +13,7 @@ import { usePlugin, type IpcClient, type ServerRow } from "@opencode/plugin/gui"
 import type { Wsl, WslServersState } from "./contract"
 import { wslRowView } from "./row-view"
 
+/** WslRow — documented for Open MAGO Kit API/type reference. */
 export default function WslRow(props: {
   row: ServerRow
   distro: string

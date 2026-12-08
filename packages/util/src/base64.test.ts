@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/base64.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { base64ToBytes, bytesToBase64 } from "./base64.js"
 

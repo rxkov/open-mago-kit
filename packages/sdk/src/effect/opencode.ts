@@ -1,3 +1,9 @@
+/**
+ * @file packages/sdk/src/effect/opencode.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as OpenCode from "./opencode"
 
 import { OpenCode, type OpenCodeClient } from "@opencode/client/effect"
@@ -9,13 +15,19 @@ import { FetchHttpClient, HttpClient } from "effect/http"
 import { EmbeddedHost } from "../internal/host"
 import type { SdkInstances } from "../internal/instances"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { LogEntry, LogLevel, LogOptions, LogWriter } from "../logging"
 
+/** CreateOptions — documented for Open MAGO Kit API/type reference. */
 export type CreateOptions<R = never> = EmbeddedHost.CreateOptions<R>
+/** EmbedOptions — documented for Open MAGO Kit API/type reference. */
 export type EmbedOptions = EmbeddedHost.EmbedOptions
+/** InstanceOptions — documented for Open MAGO Kit API/type reference. */
 export type InstanceOptions<R = never> = SdkInstances.Options<R>
+/** InstanceConfiguration — documented for Open MAGO Kit API/type reference. */
 export type InstanceConfiguration = SdkInstances.Configuration
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export type Interface = Omit<OpenCodeClient, "plugin" | "workspace"> & {
   readonly sessions: Omit<OpenCodeClient["session"], "create" | "get" | "move"> & {
     readonly create: Session.Interface["create"]
@@ -35,6 +47,7 @@ export type Interface = Omit<OpenCodeClient, "plugin" | "workspace"> & {
   readonly plugin: EmbeddedHost.Interface["plugins"]["register"] & OpenCodeClient["plugin"]
 }
 
+/** create — documented for Open MAGO Kit API/type reference. */
 export const create: <R = never>(
   options?: CreateOptions<R>,
   embed?: EmbedOptions,
@@ -71,8 +84,10 @@ export const create: <R = never>(
   }
 })
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/sdk/OpenCode") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = <R = never>(
   options: CreateOptions<R> = {},
 ): Layer.Layer<Service, Config.ConfigError | Error, Exclude<R, Scope.Scope>> => Layer.effect(Service, create(options))

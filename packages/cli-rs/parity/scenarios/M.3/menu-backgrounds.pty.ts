@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.3/menu-backgrounds.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The command menu's backgrounds under the `system` theme, in a terminal that reports Tokyo Night's colors: the
 // panel's shade, the focused search field, the highlighted row and the half-block edge below the panel.
 import { definePty } from "../../pty/run"

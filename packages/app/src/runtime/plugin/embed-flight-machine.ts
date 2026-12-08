@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/embed-flight-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long the shown view's layout must settle before its first still. */
 export const STILL_SETTLE_DELAY_MS = 600
 
@@ -62,6 +68,7 @@ export type EmbedStillState =
     } & StillContext)
   | { readonly status: "disposed" }
 
+/** EmbedStillEvent — documented for Open MAGO Kit API/type reference. */
 export type EmbedStillEvent =
   /** The box shows another embed or page; the kept still belongs to neither. */
   | { readonly type: "target.changed"; readonly id: string | undefined; readonly page: string | undefined }
@@ -78,6 +85,7 @@ export type EmbedStillEvent =
   | { readonly type: "capture.timeout"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** EmbedStillEffect — documented for Open MAGO Kit API/type reference. */
 export type EmbedStillEffect =
   | { readonly type: "warm-timer.start"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "warm-timer.stop" }
@@ -86,6 +94,7 @@ export type EmbedStillEffect =
   | { readonly type: "capture-timer.stop" }
   | { readonly type: "url.revoke"; readonly url: string }
 
+/** EmbedStillTransition — documented for Open MAGO Kit API/type reference. */
 export type EmbedStillTransition = {
   readonly state: EmbedStillState
   readonly effects: readonly EmbedStillEffect[]
@@ -99,6 +108,7 @@ export type EmbedFlightState =
   | { readonly status: "landing"; readonly issued: number; readonly attempt: number }
   | { readonly status: "disposed" }
 
+/** EmbedFlightEvent — documented for Open MAGO Kit API/type reference. */
 export type EmbedFlightEvent =
   | {
       readonly type: "sync"
@@ -111,10 +121,12 @@ export type EmbedFlightEvent =
   | { readonly type: "landing.settled"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** EmbedFlightEffect — documented for Open MAGO Kit API/type reference. */
 export type EmbedFlightEffect =
   | { readonly type: "landing-timer.start"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "landing-timer.stop" }
 
+/** EmbedFlightTransition — documented for Open MAGO Kit API/type reference. */
 export type EmbedFlightTransition = {
   readonly state: EmbedFlightState
   readonly effects: readonly EmbedFlightEffect[]
@@ -122,16 +134,20 @@ export type EmbedFlightTransition = {
 
 type ActiveStill = Exclude<EmbedStillState, { readonly status: "disposed" }>
 
+/** DISPOSED_STILL_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_STILL_STATE: EmbedStillState = Object.freeze({ status: "disposed" })
 
+/** INITIAL_FLIGHT_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_FLIGHT_STATE: EmbedFlightState = Object.freeze({ status: "idle", issued: 0 })
 
+/** DISPOSED_FLIGHT_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_FLIGHT_STATE: EmbedFlightState = Object.freeze({ status: "disposed" })
 
 const NO_STILL_EFFECTS: readonly EmbedStillEffect[] = Object.freeze([])
 
 const NO_FLIGHT_EFFECTS: readonly EmbedFlightEffect[] = Object.freeze([])
 
+/** createEmbedStillState — documented for Open MAGO Kit API/type reference. */
 export function createEmbedStillState(input: {
   id: string | undefined
   page: string | undefined
@@ -153,6 +169,7 @@ export function createEmbedStillState(input: {
   }
 }
 
+/** transitionEmbedStill — documented for Open MAGO Kit API/type reference. */
 export function transitionEmbedStill(state: EmbedStillState, event: EmbedStillEvent): EmbedStillTransition {
   // A decoded still that arrives after its attempt ended still owns its URL.
   if (event.type === "capture.decoded" && (state.status !== "capturing" || state.attempt !== event.attempt))
@@ -243,6 +260,7 @@ export function transitionEmbedStill(state: EmbedStillState, event: EmbedStillEv
   )
 }
 
+/** transitionEmbedFlight — documented for Open MAGO Kit API/type reference. */
 export function transitionEmbedFlight(state: EmbedFlightState, event: EmbedFlightEvent): EmbedFlightTransition {
   if (state.status === "disposed") return unchangedFlight(state)
 

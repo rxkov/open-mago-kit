@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider-zenmux.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Effect } from "effect"
 import { Plugin } from "@opencode/core/plugin"

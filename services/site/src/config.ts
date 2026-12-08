@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Application-wide constants and configuration
  */
 export const config = {

@@ -1,6 +1,13 @@
+/**
+ * @file packages/ui/src/actions/split-button/split-button.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { splitProps, type ComponentProps, type ParentProps } from "solid-js"
 import "./split-button.css"
 
+/** SplitButton — documented for Open MAGO Kit API/type reference. */
 export function SplitButton(props: ParentProps<ComponentProps<"div">>) {
   const [split, rest] = splitProps(props, ["class", "classList", "children"])
 
@@ -18,6 +25,7 @@ export function SplitButton(props: ParentProps<ComponentProps<"div">>) {
   )
 }
 
+/** SplitButtonAction — documented for Open MAGO Kit API/type reference. */
 export function SplitButtonAction(props: ComponentProps<"button">) {
   const [split, rest] = splitProps(props, ["class", "classList"])
 
@@ -34,6 +42,7 @@ export function SplitButtonAction(props: ComponentProps<"button">) {
   )
 }
 
+/** SplitButtonMenuTrigger — documented for Open MAGO Kit API/type reference. */
 export function SplitButtonMenuTrigger(props: ComponentProps<"button">) {
   const [split, rest] = splitProps(props, ["class", "classList"])
 

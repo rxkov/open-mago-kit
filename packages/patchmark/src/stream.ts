@@ -1,3 +1,9 @@
+/**
+ * @file packages/patchmark/src/stream.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { BlockParser, BNode, splitTableRow } from "./blocks"
 import { applyTailHeal, computeTailHeal, type TailHeal } from "./heal"
 import { renderBlockKindToHtml } from "./html"
@@ -96,6 +102,7 @@ interface SettledMeta {
 
 type ResolvedStreamOptions = Required<StreamOptions>
 
+/** PatchmarkStream — documented for Open MAGO Kit API/type reference. */
 export class PatchmarkStream {
   private readonly options: ResolvedStreamOptions
   private text = ""
@@ -957,6 +964,7 @@ function matchTask(content: string): { checked: boolean; rest: string } | null {
   return { checked: mark !== " ", rest: content.slice(4) }
 }
 
+/** createMarkdownStream — documented for Open MAGO Kit API/type reference. */
 export function createMarkdownStream(options?: StreamOptions): PatchmarkStream {
   return new PatchmarkStream(options)
 }

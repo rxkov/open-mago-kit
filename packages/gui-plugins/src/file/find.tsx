@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/find.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Option, Schema } from "effect"
 import { createSignal, onCleanup, Show, untrack } from "solid-js"
 import { makeEventListener } from "@solid-primitives/event-listener"
@@ -213,6 +219,7 @@ export function createPreviewFind(input: { root: () => HTMLElement | undefined; 
   }
 }
 
+/** PreviewFindBar — documented for Open MAGO Kit API/type reference. */
 export function PreviewFindBar(props: { find: ReturnType<typeof createPreviewFind> }) {
   return (
     <Show when={props.find.state()}>

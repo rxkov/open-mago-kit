@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/media.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Database as Sqlite } from "bun:sqlite"
 import { createHash } from "node:crypto"
 import fs from "node:fs/promises"

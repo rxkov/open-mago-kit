@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/component/session-tabs-rail.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { TextAttributes } from "@opentui/core"
 import { testRender } from "@opentui/solid"

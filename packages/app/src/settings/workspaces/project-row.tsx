@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/workspaces/project-row.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show, onMount } from "solid-js"
 import { InlineInput } from "@opencode/ui/inline-input"
 import { getFilename } from "@opencode/util/path"
@@ -12,6 +18,7 @@ import { showToast } from "@/shell/notifications/toast"
 import { createInlineRename } from "@/settings/rename"
 import { ProjectOptions } from "./project-options"
 
+/** SettingsProjectRow — documented for Open MAGO Kit API/type reference. */
 export function SettingsProjectRow(props: {
   project: LocalProject
   server: ServerConnection.Any

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/optimize.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as OptimizePlugin from "./optimize.js"
 
 import { define, type Context } from "@opencode/plugin/effect/plugin"
@@ -23,6 +29,7 @@ const GPT_6_2 = [
   "gpt-terra-latest",
 ]
 
+/** OpenAIPlugin — documented for Open MAGO Kit API/type reference. */
 export const OpenAIPlugin = make("opencode.prompt.openai", (model) => {
   const id = model.id.toLowerCase()
   // Derived from Codex's prompts, where GPT-6.2 Sol and Astra share the same core instructions.
@@ -31,6 +38,7 @@ export const OpenAIPlugin = make("opencode.prompt.openai", (model) => {
   return id.includes("astra") ? PROMPT_ASTRA : PROMPT_GPT
 })
 
+/** AnthropicPlugin — documented for Open MAGO Kit API/type reference. */
 export const AnthropicPlugin = make(
   "opencode.prompt.anthropic",
   (model) => {
@@ -41,18 +49,22 @@ export const AnthropicPlugin = make(
   "append",
 )
 
+/** ArceePlugin — documented for Open MAGO Kit API/type reference. */
 export const ArceePlugin = make("opencode.prompt.arcee", (model) =>
   model.id.toLowerCase().includes("trinity") ? PROMPT_TRINITY : undefined,
 )
+/** MetaPlugin — documented for Open MAGO Kit API/type reference. */
 export const MetaPlugin = make("opencode.prompt.meta", (model) => {
   if (!model.id.toLowerCase().includes("muse")) return undefined
   return PROMPT_META.replaceAll("{{MODEL_NAME}}", model.name)
 })
 
+/** Plugins — documented for Open MAGO Kit API/type reference. */
 export const Plugins = [OpenAIPlugin, AnthropicPlugin, ArceePlugin, MetaPlugin] as const
 
 const models = new WeakMap<SessionHooks["context"], Model.Info>()
 
+/** resolveModel — documented for Open MAGO Kit API/type reference. */
 export const resolveModel = (ctx: Context, event: SessionHooks["context"]) =>
   Effect.gen(function* () {
     const cached = models.get(event)

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/previews.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Session } from "electron"
 import { previewScheme } from "../scheme"
 import type { PreviewSource } from "../workspace-file"
@@ -5,6 +11,7 @@ import { servePreview } from "./serve"
 import { FileVerificationError } from "../file-verification"
 import type { HandlePath } from "../disk"
 
+/** createPreviews — documented for Open MAGO Kit API/type reference. */
 export function createPreviews(session: Session, signal: AbortSignal, verifier: HandlePath) {
   signal.throwIfAborted()
   const grants = new Map<string, PreviewSource>()

@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/gui/browser.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Contract } from "./core.js"
 import type { Brand } from "effect"
 import type { SessionRef } from "./host-apis.js"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/sdk/src/internal/instances.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SdkInstances from "./instances"
 
 import { Instance } from "@opencode/core/instance"
@@ -9,10 +15,12 @@ import { makeGlobalNode } from "@opencode/util/effect/app-node"
 import type { LayerNode } from "@opencode/util/effect/layer-node"
 import { Context, Duration, Effect, Layer, LayerMap, RcMap, Scope } from "effect"
 
+/** Configuration — documented for Open MAGO Kit API/type reference. */
 export interface Configuration {
   readonly plugins: InstancePlugins.List
 }
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export interface Options<R = never> {
   /** Select a sharing key within the Session's current Location. Must not initialize plugins. */
   readonly key: (session: Session.Info) => string
@@ -45,6 +53,7 @@ export function node(options: Options, replacements: () => LayerNode.Replacement
   })
 }
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export function layer(options: Options, replacements: () => LayerNode.Replacements) {
   return Layer.effect(
     Instance.Service,

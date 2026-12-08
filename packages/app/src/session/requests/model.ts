@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/requests/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, onCleanup, untrack } from "solid-js"
 import {
   isPermissionNotFoundError,
@@ -35,6 +41,7 @@ import {
   type PermissionReplyState,
 } from "./permission-machine"
 
+/** createSessionRequestModel — documented for Open MAGO Kit API/type reference. */
 export function createSessionRequestModel() {
   const params = useParams()
   const sdk = useWorkspaceLocation()
@@ -335,6 +342,7 @@ export function createSessionRequestModel() {
   }
 }
 
+/** SessionRequestModel — documented for Open MAGO Kit API/type reference. */
 export type SessionRequestModel = ReturnType<typeof createSessionRequestModel>
 
 // Replied entries only hide requests until `permission.replied` removes them, so the oldest can go.

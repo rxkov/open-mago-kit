@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/config-action-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long reading the configuration and opening, revealing or copying its file may take before it gives up. */
 export const CONFIG_ACTION_TIMEOUT_MS = 15_000
 
@@ -16,6 +22,7 @@ export type ConfigActionState =
   | { readonly status: "copied"; readonly attempt: number }
   | { readonly status: "disposed" }
 
+/** ConfigActionEvent — documented for Open MAGO Kit API/type reference. */
 export type ConfigActionEvent =
   | { readonly type: "activate" }
   /** The file or draft opened; `close` closes the popover, which a side tab or a draft replaces. */
@@ -28,6 +35,7 @@ export type ConfigActionEvent =
   | { readonly type: "hidden" }
   | { readonly type: "disposed" }
 
+/** ConfigActionEffect — documented for Open MAGO Kit API/type reference. */
 export type ConfigActionEffect =
   /** Starts the attempt's controller and timeout, then runs the action. */
   | { readonly type: "run"; readonly attempt: number; readonly timeoutMs: number }
@@ -39,17 +47,20 @@ export type ConfigActionEffect =
   | { readonly type: "toast-failed"; readonly error: string }
   | { readonly type: "toast-timed-out" }
 
+/** ConfigActionTransition — documented for Open MAGO Kit API/type reference. */
 export type ConfigActionTransition = {
   readonly state: ConfigActionState
   readonly effects: readonly ConfigActionEffect[]
 }
 
+/** initialConfigActionState — documented for Open MAGO Kit API/type reference. */
 export const initialConfigActionState: ConfigActionState = { status: "idle", issued: 0 }
 
 const NONE: readonly ConfigActionEffect[] = []
 
 const CANCEL_RESET: readonly ConfigActionEffect[] = [{ type: "cancel-reset" }]
 
+/** transitionConfigAction — documented for Open MAGO Kit API/type reference. */
 export function transitionConfigAction(state: ConfigActionState, event: ConfigActionEvent): ConfigActionTransition {
   if (state.status === "disposed") return { state, effects: NONE }
 
@@ -102,6 +113,7 @@ export function transitionConfigAction(state: ConfigActionState, event: ConfigAc
   return { state: idle, effects: [abort, { type: "toast-timed-out" }] }
 }
 
+/** configActionView — documented for Open MAGO Kit API/type reference. */
 export function configActionView(state: ConfigActionState) {
   return { disabled: state.status === "opening", copied: state.status === "copied" }
 }

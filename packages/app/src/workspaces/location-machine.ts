@@ -1,9 +1,18 @@
+/**
+ * @file packages/app/src/workspaces/location-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { LocationRef } from "@opencode/client/promise"
 
+/** LOCATION_SYNC_RETRIES — documented for Open MAGO Kit API/type reference. */
 export const LOCATION_SYNC_RETRIES = 2
 
+/** LOCATION_SYNC_RETRY_DELAY — documented for Open MAGO Kit API/type reference. */
 export const LOCATION_SYNC_RETRY_DELAY = 500
 
+/** LOCATION_SYNC_TIMEOUT — documented for Open MAGO Kit API/type reference. */
 export const LOCATION_SYNC_TIMEOUT = 30_000
 
 /** `missing` on an attempt: the folder was missing before, so the missing view stays while the server checks again. */
@@ -28,6 +37,7 @@ export type LocationSyncState =
   | { readonly status: "failed"; readonly attempt: number; readonly location: LocationRef }
   | { readonly status: "disposed" }
 
+/** LocationSyncEvent — documented for Open MAGO Kit API/type reference. */
 export type LocationSyncEvent =
   | { readonly type: "target.updated"; readonly location: LocationRef; readonly connected: boolean }
   /** The server resolved the Location, so its folder exists. */
@@ -39,20 +49,24 @@ export type LocationSyncEvent =
   | { readonly type: "retry.due"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** LocationSyncEffect — documented for Open MAGO Kit API/type reference. */
 export type LocationSyncEffect =
   | { readonly type: "sync"; readonly attempt: number; readonly location: LocationRef; readonly timeout: number }
   | { readonly type: "retry"; readonly attempt: number; readonly delay: number }
   | { readonly type: "timer.clear" }
 
+/** LocationSyncTransition — documented for Open MAGO Kit API/type reference. */
 export type LocationSyncTransition = {
   readonly state: LocationSyncState
   readonly effects: readonly LocationSyncEffect[]
 }
 
+/** createLocationSyncState — documented for Open MAGO Kit API/type reference. */
 export function createLocationSyncState(location: LocationRef): LocationSyncState {
   return { status: "idle", attempt: 0, location }
 }
 
+/** transitionLocationSync — documented for Open MAGO Kit API/type reference. */
 export function transitionLocationSync(state: LocationSyncState, event: LocationSyncEvent): LocationSyncTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -100,6 +114,7 @@ export function missingLocation(state: LocationSyncState, current: LocationRef) 
   if ((state.status === "syncing" || state.status === "waiting-retry") && state.missing) return state.location
 }
 
+/** sameLocationRef — documented for Open MAGO Kit API/type reference. */
 export function sameLocationRef(a: LocationRef, b: LocationRef) {
   return a.directory === b.directory && a.workspaceID === b.workspaceID
 }

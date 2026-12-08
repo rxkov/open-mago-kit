@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/card-morph.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Settings › Card to page: a product card's media grows into its product page's hero, and the hero
 // shrinks back into the card going back, with a view transition (products.css). The app runs it
 // within one page (products.tsx); the static pages across two (`@view-transition`, which

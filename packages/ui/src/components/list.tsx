@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/list.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type FilteredListProps, useFilteredList } from "@opencode/ui/hooks"
 import { createEffect, createMemo, createSignal, For, type JSX, on, Show } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -16,6 +22,7 @@ function findByKey(container: HTMLElement, key: string) {
   }
 }
 
+/** ListSearchProps — documented for Open MAGO Kit API/type reference. */
 export interface ListSearchProps {
   placeholder?: string
   autofocus?: boolean
@@ -24,11 +31,13 @@ export interface ListSearchProps {
   action?: JSX.Element
 }
 
+/** ListAddProps — documented for Open MAGO Kit API/type reference. */
 export interface ListAddProps {
   class?: string
   render: () => JSX.Element
 }
 
+/** ListProps — documented for Open MAGO Kit API/type reference. */
 export interface ListProps<T> extends FilteredListProps<T> {
   class?: string
   children: (item: T) => JSX.Element
@@ -46,12 +55,14 @@ export interface ListProps<T> extends FilteredListProps<T> {
   groupHeader?: (group: { category: string; items: T[] }) => JSX.Element
 }
 
+/** ListRef — documented for Open MAGO Kit API/type reference. */
 export interface ListRef {
   onKeyDown: (e: KeyboardEvent) => void
   setScrollRef: (el: HTMLDivElement | undefined) => void
   setFilter: (value: string) => void
 }
 
+/** List — documented for Open MAGO Kit API/type reference. */
 export function List<T>(props: ListProps<T> & { ref?: (ref: ListRef) => void }) {
   const i18n = useI18n()
   let inputRef: HTMLInputElement | HTMLTextAreaElement | undefined

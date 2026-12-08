@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_ip_info.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from net.ip_info import ip_info
 
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/golden.recorded.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import * as Anthropic from "../../src/providers/anthropic.js"
 import * as AnthropicCompatible from "../../src/providers/anthropic-compatible.js"
 import {

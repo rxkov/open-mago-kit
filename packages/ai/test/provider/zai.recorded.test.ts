@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/zai.recorded.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Effect } from "effect"
 import { ai, LLMEvent, type LLMResponse, Message, ToolDefinition } from "../../src/effect.js"

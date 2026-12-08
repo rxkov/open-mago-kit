@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/islands/brand.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { startDrawings } from "~/component/site/brand-drawings"
 import { copied, copyUrl } from "../copy"
 import { $, $$, reducedMotion, target } from "../dom"

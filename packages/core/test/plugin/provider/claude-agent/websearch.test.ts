@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider/claude-agent/websearch.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Credential } from "@opencode/core/credential"
 import { Integration } from "@opencode/core/integration"
 import { KV } from "@opencode/core/kv"

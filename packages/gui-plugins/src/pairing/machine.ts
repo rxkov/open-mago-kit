@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/pairing/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long one read of the remote access setting may take. */
 export const REMOTE_READ_TIMEOUT_MS = 15_000
 
@@ -18,6 +24,7 @@ export const REMOTE_CHANGE_TIMEOUT_MS = 180_000
  */
 export const TUNNEL_RETRIES = 180
 
+/** TUNNEL_RETRY_DELAY_MS — documented for Open MAGO Kit API/type reference. */
 export const TUNNEL_RETRY_DELAY_MS = 1_000
 
 /** How long one request for the server's addresses may take before it counts as one more try. */
@@ -129,6 +136,7 @@ export type PairingState = {
   readonly dialog: DialogState
 }
 
+/** PairingEvent — documented for Open MAGO Kit API/type reference. */
 export type PairingEvent =
   | { readonly type: "main.changed"; readonly main: MainStatus }
   | { readonly type: "server.changed"; readonly available: boolean }
@@ -173,6 +181,7 @@ export type PairingEvent =
   | { readonly type: "tick"; readonly now: number }
   | { readonly type: "disposed" }
 
+/** PairingEffect — documented for Open MAGO Kit API/type reference. */
 export type PairingEffect =
   | { readonly type: "read-remote"; readonly generation: number; readonly attempt: number; readonly timeoutMs: number }
   | {
@@ -208,10 +217,12 @@ export type PairingEffect =
   | { readonly type: "open-dialog" }
   | { readonly type: "close-dialog" }
 
+/** PairingTransition — documented for Open MAGO Kit API/type reference. */
 export type PairingTransition = { readonly state: PairingState; readonly effects: readonly PairingEffect[] }
 
 const NONE: readonly PairingEffect[] = []
 
+/** createPairingState — documented for Open MAGO Kit API/type reference. */
 export function createPairingState(): PairingState {
   return {
     issued: 0,
@@ -222,6 +233,7 @@ export function createPairingState(): PairingState {
   }
 }
 
+/** transitionPairing — documented for Open MAGO Kit API/type reference. */
 export function transitionPairing(state: PairingState, event: PairingEvent): PairingTransition {
   const remote = state.remote
   const screen = state.screen
@@ -821,6 +833,7 @@ export function viewPairingPage(state: PairingState) {
   }
 }
 
+/** DialogView — documented for Open MAGO Kit API/type reference. */
 export type DialogView =
   | { readonly kind: "unavailable" }
   /** `setup` says remote access is still being set up, rather than a code loading. */
@@ -835,6 +848,7 @@ export type DialogView =
   | { readonly kind: "code-error" }
   | { readonly kind: "failed" }
 
+/** viewDialog — documented for Open MAGO Kit API/type reference. */
 export function viewDialog(dialog: DialogState): DialogView {
   if (dialog.status === "turning-on" || dialog.status === "tunnel") return { kind: "loading", setup: true }
 

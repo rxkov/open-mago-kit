@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/link.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { cookieDetails, cookieURL, fromElectron, PROBE_COOKIE, type ImportedCookie } from "./cookie"
 import {
   agreementKnown,
@@ -15,6 +21,7 @@ import {
   type MirrorState,
 } from "./link-machine"
 
+/** CookieMirror — documented for Open MAGO Kit API/type reference. */
 export type CookieMirror = ReturnType<typeof createCookieMirror>
 
 type ChangeListener = (event: Electron.Event, cookie: Electron.Cookie, cause: string, removed: boolean) => void

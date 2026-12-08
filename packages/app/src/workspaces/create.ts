@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/workspaces/create.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { LocationGetOutput, OpenCodeClient } from "@opencode/client/promise"
 import type { Data } from "@opencode/client/solid"
 
+/** createWorktree — documented for Open MAGO Kit API/type reference. */
 export async function createWorktree(input: {
   api: Pick<OpenCodeClient, "location" | "worktree">
   data: Pick<Data, "location">

@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/component/site/menu-watch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Whether any menu, sheet or pop-up is open on the page, told to each caller and set as
  * `data-menu-open` on <html>, for floating things (the corner orb) to step aside. No framework code,
  * so the static pages' orb (voice/hex-orb.ts) loads none. It reads the page, not each component, so

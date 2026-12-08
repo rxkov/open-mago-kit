@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/gui-plugins/src/file/tree-focus.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 button[data-type="item"]:focus-visible,
 :host(:focus-visible) button[data-type="item"][data-item-focused="true"] {
   outline: 2px solid var(--v2-border-border-focus) !important;

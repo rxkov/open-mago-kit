@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/artifact.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { base64ToBytes } from "@opencode/util/base64"
 import type { FileContent } from "@opencode/plugin/gui"
 

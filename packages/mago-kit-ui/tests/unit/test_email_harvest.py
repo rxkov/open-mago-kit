@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_email_harvest.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from osint.email_harvest import harvest_emails
 
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/site-permissions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Which device and browser features a web page gets, and the decisions the user kept. Electron-free: the session
 // guard and each page's prompt driver call these, and the settings page lists the decisions through `BrowserSites`.
 import { Schema } from "effect"
@@ -8,6 +14,7 @@ import { previewScheme } from "./scheme"
 /** The features a page may ask the user for. Every other permission stays denied without asking. */
 export const PermissionKinds = ["camera", "microphone", "location", "notifications", "clipboard-read"] as const
 
+/** PermissionKind — documented for Open MAGO Kit API/type reference. */
 export type PermissionKind = (typeof PermissionKinds)[number]
 
 const SiteDecision = Schema.Struct({
@@ -17,6 +24,7 @@ const SiteDecision = Schema.Struct({
   setting: Schema.Literals(["allow", "block"]),
 })
 
+/** SiteDecision — documented for Open MAGO Kit API/type reference. */
 export type SiteDecision = typeof SiteDecision.Type
 
 const SiteDecisions = Schema.Array(SiteDecision)
@@ -87,6 +95,7 @@ export function previewOrigin(origin: string) {
   return origin.toLowerCase().startsWith(`${previewScheme}:`)
 }
 
+/** SiteRequest — documented for Open MAGO Kit API/type reference. */
 export type SiteRequest = {
   /** The requesting frame's origin. */
   readonly origin: string
@@ -204,6 +213,7 @@ export function createSitePermissions(storage: Storage, changed: () => void) {
   }
 }
 
+/** SitePermissions — documented for Open MAGO Kit API/type reference. */
 export type SitePermissions = ReturnType<typeof createSitePermissions>
 
 /**

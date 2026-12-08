@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/gen/keybinds.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Writes crates/ui/src/keymap/generated.rs from the TUI's keybind definitions: every name in definition order,
 // its default as JSON text, and its description.
 import { TuiKeybind } from "../../../tui/src/config/keybind"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/data-display/avatar/avatar.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type ComponentProps, splitProps, Show } from "solid-js"
 import "./avatar.css"
 
@@ -14,6 +20,7 @@ function first(value: string) {
   return segmenter.segment(value)[Symbol.iterator]().next().value?.segment ?? Array.from(value)[0] ?? ""
 }
 
+/** AvatarProps — documented for Open MAGO Kit API/type reference. */
 export interface AvatarProps extends ComponentProps<"div"> {
   fallback: string
   src?: string
@@ -23,6 +30,7 @@ export interface AvatarProps extends ComponentProps<"div"> {
   kind?: "user" | "org"
 }
 
+/** Avatar — documented for Open MAGO Kit API/type reference. */
 export function Avatar(props: AvatarProps) {
   const [split, rest] = splitProps(props, [
     "fallback",

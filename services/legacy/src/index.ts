@@ -1,3 +1,9 @@
+/**
+ * @file services/legacy/src/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import api, { type Env } from "./api"
 import share from "./share"
 

@@ -1,6 +1,13 @@
+/**
+ * @file packages/gui-plugins/src/file/artifact-view-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileContent } from "@opencode/plugin/gui"
 import { artifactKind, type ArtifactKind } from "@opencode/util/artifact"
 
+/** ArtifactMode — documented for Open MAGO Kit API/type reference. */
 export type ArtifactMode = "preview" | "source"
 
 /** Facts a viewer learns from the decoded media, shown in the toolbar. */
@@ -40,6 +47,7 @@ const EMPTY_INFO: ArtifactInfo = Object.freeze({})
 /** Kinds that render a preview from their text and can toggle back to highlighted source. */
 const previewableKinds: readonly ArtifactKind[] = ["svg", "html", "markdown", "mermaid", "table"]
 
+/** createArtifactViewerState — documented for Open MAGO Kit API/type reference. */
 export function createArtifactViewerState(content: FileContent): ArtifactViewerState {
   return { status: "preview", content, info: EMPTY_INFO }
 }
@@ -84,6 +92,7 @@ export function fixedArtifactMode(path: string, content: FileContent): ArtifactM
   if (!previewableKinds.includes(kind)) return "preview"
 }
 
+/** selectArtifactMode — documented for Open MAGO Kit API/type reference. */
 export function selectArtifactMode(state: ArtifactViewerState, content: FileContent): ArtifactMode {
   const value = current(state, content)
 
@@ -103,12 +112,14 @@ export function selectArtifactStageKind(
   return artifactKind(path)
 }
 
+/** selectArtifactInfo — documented for Open MAGO Kit API/type reference. */
 export function selectArtifactInfo(state: ArtifactViewerState, content: FileContent) {
   const value = current(state, content)
 
   return value.status === "undecodable" ? EMPTY_INFO : value.info
 }
 
+/** selectArtifactReason — documented for Open MAGO Kit API/type reference. */
 export function selectArtifactReason(state: ArtifactViewerState, content: FileContent) {
   const value = current(state, content)
 
@@ -152,10 +163,12 @@ export type ImageStageGestureEvent =
   | { readonly type: "click" }
   | { readonly type: "disposed" }
 
+/** ImageStageGestureEffect — documented for Open MAGO Kit API/type reference. */
 export type ImageStageGestureEffect =
   | { readonly type: "pointer.capture"; readonly pointerId: number }
   | { readonly type: "pointer.release"; readonly pointerId: number }
 
+/** ImageStageGestureTransition — documented for Open MAGO Kit API/type reference. */
 export type ImageStageGestureTransition = {
   readonly state: ImageStageGestureState
   readonly effects: readonly ImageStageGestureEffect[]
@@ -169,8 +182,10 @@ const STAGE_DISPOSED: ImageStageGestureState = Object.freeze({ status: "disposed
 
 const NO_STAGE_EFFECTS: readonly ImageStageGestureEffect[] = Object.freeze([])
 
+/** INITIAL_IMAGE_STAGE_GESTURE_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_IMAGE_STAGE_GESTURE_STATE: ImageStageGestureState = STAGE_IDLE
 
+/** transitionImageStageGesture — documented for Open MAGO Kit API/type reference. */
 export function transitionImageStageGesture(
   state: ImageStageGestureState,
   event: ImageStageGestureEvent,
@@ -238,6 +253,7 @@ export function selectStageClickSuppressed(state: ImageStageGestureState) {
   return state.status === "suppress-click"
 }
 
+/** selectStageCursor — documented for Open MAGO Kit API/type reference. */
 export function selectStageCursor(state: ImageStageGestureState, zoomed: boolean) {
   if (!zoomed) return undefined
 
@@ -269,6 +285,7 @@ export type VideoOverlayState =
   | { readonly status: "expanded"; readonly issued: number; readonly paused: boolean }
   | { readonly status: "disposed" }
 
+/** VideoOverlayEvent — documented for Open MAGO Kit API/type reference. */
 export type VideoOverlayEvent =
   | { readonly type: "media.loaded"; readonly paused: boolean }
   | { readonly type: "playback.changed"; readonly paused: boolean }
@@ -281,6 +298,7 @@ export type VideoOverlayEvent =
   | { readonly type: "preview.returned"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** VideoOverlayEffect — documented for Open MAGO Kit API/type reference. */
 export type VideoOverlayEffect =
   | { readonly type: "idle.schedule"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "idle.clear" }
@@ -290,6 +308,7 @@ export type VideoOverlayEffect =
   /** The stage is going away: stop watching and close the preview. */
   | { readonly type: "preview.close"; readonly attempt: number }
 
+/** VideoOverlayTransition — documented for Open MAGO Kit API/type reference. */
 export type VideoOverlayTransition = {
   readonly state: VideoOverlayState
   readonly effects: readonly VideoOverlayEffect[]
@@ -297,10 +316,12 @@ export type VideoOverlayTransition = {
 
 const VIDEO_DISPOSED: VideoOverlayState = Object.freeze({ status: "disposed" })
 
+/** createVideoOverlayState — documented for Open MAGO Kit API/type reference. */
 export function createVideoOverlayState(): VideoOverlayState {
   return { status: "loading", paused: true, issued: 0 }
 }
 
+/** transitionVideoOverlay — documented for Open MAGO Kit API/type reference. */
 export function transitionVideoOverlay(state: VideoOverlayState, event: VideoOverlayEvent): VideoOverlayTransition {
   if (state.status === "disposed") return { state, effects: [] }
 
@@ -382,6 +403,7 @@ export function selectVideoLoading(state: VideoOverlayState) {
   return state.status === "loading"
 }
 
+/** selectVideoControlsVisible — documented for Open MAGO Kit API/type reference. */
 export function selectVideoControlsVisible(state: VideoOverlayState) {
   return state.status === "paused" || state.status === "playing-active"
 }

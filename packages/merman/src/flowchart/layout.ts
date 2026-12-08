@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/flowchart/layout.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   diagramBoundsFromBounds,
   diagramBoundsFromPoints,
@@ -28,12 +34,18 @@ import type {
   FlowchartSubgraphBounds,
 } from "./types.js"
 
+/** DEFAULT_MIN_NODE_GAP — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_MIN_NODE_GAP = 5
+/** DEFAULT_MIN_BRANCH_LABEL_GAP — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_MIN_BRANCH_LABEL_GAP = 12
 const DEFAULT_MAX_UNLABELED_RANK_WIDTH = 120
+/** DEFAULT_MIN_RANK_GAP — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_MIN_RANK_GAP = 7
+/** DEFAULT_MIN_VERTICAL_RANK_GAP — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_MIN_VERTICAL_RANK_GAP = 4
+/** COMPACT_MIN_RANK_GAP — documented for Open MAGO Kit API/type reference. */
 export const COMPACT_MIN_RANK_GAP = 4
+/** COMPACT_MIN_VERTICAL_RANK_GAP — documented for Open MAGO Kit API/type reference. */
 export const COMPACT_MIN_VERTICAL_RANK_GAP = 2
 const SUBGRAPH_PADDING_X = 2
 const SUBGRAPH_PADDING_TOP = 1
@@ -41,6 +53,7 @@ const SUBGRAPH_PADDING_BOTTOM = 1
 const MIN_SUBGRAPH_VERTICAL_EDGE_GAP = 3
 const MIN_SUBGRAPH_HORIZONTAL_EDGE_GAP = 4
 
+/** FlowchartLayout — documented for Open MAGO Kit API/type reference. */
 export interface FlowchartLayout {
   diagram: FlowchartDiagram
   bounds: Map<string, FlowchartNodeBounds>
@@ -199,10 +212,12 @@ function isHorizontalDirection(direction: FlowchartDirection): boolean {
   return direction === "LR" || direction === "RL"
 }
 
+/** visualLength — documented for Open MAGO Kit API/type reference. */
 export function visualLength(value: string): number {
   return diagramTextWidth(value)
 }
 
+/** normalizePositiveInt — documented for Open MAGO Kit API/type reference. */
 export function normalizePositiveInt(value: number | undefined, fallback: number): number {
   if (value === undefined || !Number.isFinite(value)) return fallback
   return Math.max(1, Math.trunc(value))
@@ -1413,6 +1428,7 @@ function layoutFlowchartWithDirection(
   return { diagram, bounds, routes, subgraphBounds, width: maxX + 4, height: maxY + 4 }
 }
 
+/** layoutFlowchartDiagram — documented for Open MAGO Kit API/type reference. */
 export function layoutFlowchartDiagram(
   sourceDiagram: FlowchartDiagram,
   options: FlowchartDiagramRenderOptions = {},

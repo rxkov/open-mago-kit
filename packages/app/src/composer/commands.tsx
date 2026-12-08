@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/commands.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useCommand, type CommandOption } from "@/shell/commands/command"
 import { useLanguage } from "@/runtime/i18n/language"
 import { DialogSelectModel } from "@/providers/models/select-dialog"
@@ -19,6 +25,7 @@ const withCategory = (category: string) => {
   })
 }
 
+/** useComposerCommands — documented for Open MAGO Kit API/type reference. */
 export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
   const command = useCommand()
   const dialog = useDialog()

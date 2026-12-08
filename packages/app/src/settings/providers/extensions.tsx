@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/providers/extensions.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { McpServer, PluginInfo } from "@opencode/client/promise"
 import {
   Component,
@@ -51,6 +57,7 @@ const statusLabels = {
   disabled: "mcp.status.disabled",
 } as const
 
+/** SettingsExtensions — documented for Open MAGO Kit API/type reference. */
 export const SettingsExtensions: Component<{
   directory?: string
   subtab?: SettingsView["subtab"]

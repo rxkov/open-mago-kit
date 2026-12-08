@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/plugin/instruction.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigInstructionPlugin from "./instruction.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -17,6 +23,7 @@ type Loaded =
   | { readonly type: "available"; readonly files: InstructionDiscovery.File[] }
   | { readonly type: "unavailable" }
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.config.instruction",
   effect: Effect.fn(function* (ctx) {

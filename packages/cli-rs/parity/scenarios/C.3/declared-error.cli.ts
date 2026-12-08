@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.3/declared-error.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A declared 400 from the stats endpoint: the bare message, exit 1.
 import { defineCli } from "../../cli/run"
 import { statsRoute } from "./fixture"

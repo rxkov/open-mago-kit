@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/solid-start-routes.d.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** SolidStart's route manifest: one entry per route file, with its path (for example `/changelog/:tag`). */
 declare module "solid-start:routes" {
   const routes: { path: string; page?: boolean }[]
@@ -6,5 +12,6 @@ declare module "solid-start:routes" {
 
 /** The client build's Vite manifest, read by the server (empty on the development server). */
 declare module "solid-start:client-vite-manifest" {
+  /** clientViteManifest — documented for Open MAGO Kit API/type reference. */
   export const clientViteManifest: Record<string, { file: string; imports?: string[] }>
 }

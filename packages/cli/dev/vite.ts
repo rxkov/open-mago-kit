@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/dev/vite.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { plugin } from "bun"
 import { ensureSolidTransformPlugin } from "@opentui/solid/bun-plugin"
 

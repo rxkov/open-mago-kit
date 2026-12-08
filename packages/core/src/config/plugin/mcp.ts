@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/plugin/mcp.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigMcpPlugin from "./mcp.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -7,6 +13,7 @@ import { Effect, Stream } from "effect"
 import { Config } from "../../config.js"
 import { Mcp } from "../../mcp/index.js"
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.config.mcp",
   effect: Effect.fn(function* (ctx) {
@@ -14,6 +21,7 @@ export const Plugin = define({
   }),
 })
 
+/** register — documented for Open MAGO Kit API/type reference. */
 export const register = Effect.fn("ConfigMCPPlugin.register")(function* (
   events: Stream.Stream<{ readonly type: string }, unknown>,
 ) {

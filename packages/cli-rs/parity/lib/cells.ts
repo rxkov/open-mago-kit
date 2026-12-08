@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/lib/cells.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The P-COMP cell fixture format, shared with crates/parity/src/fixture.rs. A fixture is JSON with one
 // line per row:
 //
@@ -14,6 +20,7 @@
 // default; the RGBA part is the fallback snapshot native code keeps for those.
 import type { OptimizedBuffer } from "@opentui/core"
 
+/** Fixture — documented for Open MAGO Kit API/type reference. */
 export type Fixture = {
   width: number
   height: number
@@ -31,6 +38,7 @@ const META_SHIFT = 8
 // Reads the cells of a buffer with the same native calls opentui-rust's Capture uses
 // (ot_buffer_lease_write_resolved_chars with per-cell lengths). OpenTUI keeps this reader private; its
 // public getSpanLines merges cells into spans, which loses wide-grapheme cell boundaries.
+/** readCells — documented for Open MAGO Kit API/type reference. */
 export function readCells(buffer: OptimizedBuffer): Fixture {
   const reader = buffer as unknown as {
     withResolvedChars<T>(
@@ -65,6 +73,7 @@ export function readCells(buffer: OptimizedBuffer): Fixture {
   })
 }
 
+/** writeFixture — documented for Open MAGO Kit API/type reference. */
 export async function writeFixture(path: string, fixture: Fixture) {
   // One row per line, text and runs together, keeps fixture diffs readable.
   const text = [

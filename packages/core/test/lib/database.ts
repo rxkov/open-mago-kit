@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/lib/database.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as TestDatabase from "./database"
 
 import Sqlite, { type SQLQueryBindings } from "bun:sqlite"

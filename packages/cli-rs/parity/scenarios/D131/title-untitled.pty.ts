@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/D131/title-untitled.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // D131: a session the home prompt creates and the server never titles. The tab shows the fallback title, as in TS;
 // the exit summary names it "New session" where TS prints an
 // empty title (D131-epilogue-untitled).

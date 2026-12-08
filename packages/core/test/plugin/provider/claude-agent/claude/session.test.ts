@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider/claude-agent/claude/session.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { ClaudeQueryOptions } from "@opencode/core/plugin/provider/claude-agent/claude/query-options"
 import { ClaudeSession } from "@opencode/core/plugin/provider/claude-agent/claude/session"

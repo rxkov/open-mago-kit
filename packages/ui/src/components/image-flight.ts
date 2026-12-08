@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/image-flight.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Spring, type DurationOptions } from "../motion"
 
 /**
@@ -13,6 +19,7 @@ import { Spring, type DurationOptions } from "../motion"
 
 export type Box = { x: number; y: number; width: number; height: number }
 
+/** FlightFrame — documented for Open MAGO Kit API/type reference. */
 export type FlightFrame = { image: Box; clip: Box; radius: number; surface: Box; surfaceRadius: number; lift: number }
 
 /**
@@ -123,6 +130,7 @@ export function flightStyle(base: Box, frame: Pick<FlightFrame, "image" | "clip"
   }
 }
 
+/** intersect — documented for Open MAGO Kit API/type reference. */
 export function intersect(a: Box, b: Box): Box {
   const x = Math.max(a.x, b.x)
   const y = Math.max(a.y, b.y)

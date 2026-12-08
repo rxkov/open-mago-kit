@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/utils/gateway-protocol.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Option, Schema } from "effect"
 import { Protocol } from "../../route/protocol.js"
 import { LLMEvent, mergeJsonRecords, type AIError, type LLMRequest } from "../../schema/index.js"
@@ -39,6 +45,7 @@ function attachGatewayMetadata(
   )
 }
 
+/** gatewayProtocol — documented for Open MAGO Kit API/type reference. */
 export function gatewayProtocol<Body, Event, State>(
   protocol: Protocol<Body, string, Event, State>,
   input: {

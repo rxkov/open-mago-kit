@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/tabs/preview.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { ServerKey } from "@/runtime/server/persistence"
 import type { SessionTab } from "./tabs"

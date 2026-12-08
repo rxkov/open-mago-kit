@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/discovery.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigDiscovery from "./discovery.js"
 
 import os from "os"
@@ -10,6 +16,7 @@ import { Project } from "../project.js"
 import { AbsolutePath } from "../schema.js"
 import type { Options } from "../config.js"
 
+/** names — documented for Open MAGO Kit API/type reference. */
 export const names = ["opencode.json", "opencode.jsonc"]
 
 /** Eligible sources in priority order, including paths that may appear later. */
@@ -67,6 +74,7 @@ export const overlay = Effect.fn("ConfigDiscovery.overlay")(function* (options?:
   return { path: directory, present: yield* fs.isDir(directory) }
 })
 
+/** discover — documented for Open MAGO Kit API/type reference. */
 export const discover = Effect.fn("ConfigDiscovery.discover")(function* (options?: Options) {
   const fs = yield* FSUtil.Service
   const global = yield* Global.Service

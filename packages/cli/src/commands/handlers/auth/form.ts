@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/auth/form.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { confirm, log, multiselect, password, select, text, type Option } from "@clack/prompts"
 import { Effect, Schema } from "effect"
 import { Form } from "@opencode/schema/form"
@@ -9,6 +15,7 @@ const skip = Symbol("skip")
 const custom = Symbol("custom")
 const decodeAnswer = Schema.decodeUnknownOption(Schema.fromJsonString(Form.Value))
 
+/** answerForm — documented for Open MAGO Kit API/type reference. */
 export const answerForm = Effect.fn("cli.auth.form")(function* (
   fields: FormFields | undefined,
   input: ReadonlyArray<string> = [],
@@ -60,6 +67,7 @@ const suppliedAnswer = Effect.fn("cli.auth.form.answer")(function* (field: FormF
   return typeof value.value === "object" ? [...value.value] : value.value
 })
 
+/** secret — documented for Open MAGO Kit API/type reference. */
 export const secret = Effect.fn("cli.auth.secret")(function* (message: string) {
   yield* requireInteractive("API key input requires an interactive terminal")
   return yield* prompt<string>(() => password({ message, validate: (value) => (!value ? "Required" : undefined) }))

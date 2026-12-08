@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/fixture/plugin/dialog-throw/tui.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/plugin/tui"
 
 // A dialog that throws while rendering (anomalyco/opencode#61101).

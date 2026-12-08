@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/motion-tuning-fields.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { choice, easing, knob, spring, toggle } from "knobs"
 import type { DurationOptions } from "./motion"
 import { motionTuning, type Bezier, type MotionKnob } from "./motion-tuning"

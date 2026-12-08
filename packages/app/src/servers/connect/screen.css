@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/app/src/servers/connect/screen.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-component="connect-server"] {
   display: flex;
   flex: 1;

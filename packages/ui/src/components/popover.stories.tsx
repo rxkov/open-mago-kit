@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/popover.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal } from "solid-js"
 import { Popover, type PopoverProps } from "./popover"
 
@@ -57,8 +63,10 @@ export default {
   },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {}
 
+/** NoHeader — documented for Open MAGO Kit API/type reference. */
 export const NoHeader = {
   args: {
     title: "",
@@ -67,6 +75,7 @@ export const NoHeader = {
   },
 }
 
+/** Inline — documented for Open MAGO Kit API/type reference. */
 export const Inline = {
   args: {
     portal: false,
@@ -74,6 +83,7 @@ export const Inline = {
   },
 }
 
+/** Controlled — documented for Open MAGO Kit API/type reference. */
 export const Controlled = {
   args: {
     trigger: "Toggle popover",

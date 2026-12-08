@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/context/marked-regression.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Marked } from "marked"
 

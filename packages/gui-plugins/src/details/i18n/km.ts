@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/i18n/km.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   title: "ព័ត៌មានលម្អិតសម័យ",
   tooltip: "សង្ខេប",

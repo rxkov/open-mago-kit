@@ -1,9 +1,16 @@
+/**
+ * @file packages/cli-rs/crates/plugin/src/pipe/compat/core.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // What a V2 plugin imports from `@opentui/core` that the JS host can give without a renderer: colors and text
 // attributes. The package's other exports are inert (`inert.ts`): a plugin that imports a renderable class loads, and
 // the class does nothing.
 
 import { filetypes } from "./opentui.gen"
 
+/** TextAttributes — documented for Open MAGO Kit API/type reference. */
 export const TextAttributes = {
   NONE: 0,
   BOLD: 1 << 0,
@@ -19,8 +26,10 @@ export const TextAttributes = {
 // OpenTUI's color: channels from 0 to 1. `token` is the theme path the host restyles by, when the color is the
 // theme's.
 // OpenTUI's mouse buttons; a click the host reports is the left one.
+/** MouseButton — documented for Open MAGO Kit API/type reference. */
 export const MouseButton = { LEFT: 0, MIDDLE: 1, RIGHT: 2, WHEEL_UP: 4, WHEEL_DOWN: 5 } as const
 
+/** RGBA — documented for Open MAGO Kit API/type reference. */
 export class RGBA {
   constructor(
     public r: number,
@@ -55,6 +64,7 @@ export class RGBA {
   }
 }
 
+/** hexToRgb — documented for Open MAGO Kit API/type reference. */
 export function hexToRgb(hex: string) {
   const text = hex.replace(/^#/, "")
   const full = text.length === 3 || text.length === 4 ? [...text].map((char) => char + char).join("") : text
@@ -63,16 +73,19 @@ export function hexToRgb(hex: string) {
   return RGBA.fromInts(channel(0), channel(2), channel(4), full.length === 8 ? channel(6) : 255)
 }
 
+/** rgbToHex — documented for Open MAGO Kit API/type reference. */
 export function rgbToHex(color: RGBA) {
   return "#" + color.toInts().slice(0, 3).map((value) => value.toString(16).padStart(2, "0")).join("")
 }
 
+/** parseColor — documented for Open MAGO Kit API/type reference. */
 export function parseColor(value: string | RGBA) {
   if (value instanceof RGBA) return value
   if (value === "transparent") return RGBA.fromValues(0, 0, 0, 0)
   return value.startsWith("#") ? hexToRgb(value) : RGBA.fromValues(1, 1, 1, 1)
 }
 
+/** createTextAttributes — documented for Open MAGO Kit API/type reference. */
 export function createTextAttributes(style: Record<string, boolean | undefined> = {}) {
   return (
     (style.bold ? TextAttributes.BOLD : 0) |
@@ -89,6 +102,7 @@ export function createTextAttributes(style: Record<string, boolean | undefined> 
 // Retain the styled-text brand so text nodes read the chunks rather than stringify the object.
 const BrandedStyledText = Symbol.for("@opentui/core/StyledText")
 
+/** TextChunk — documented for Open MAGO Kit API/type reference. */
 export interface TextChunk {
   __isChunk: true
   text: string
@@ -100,15 +114,18 @@ export interface TextChunk {
 
 type Stylable = string | number | boolean | TextChunk
 
+/** StyledText — documented for Open MAGO Kit API/type reference. */
 export class StyledText {
   [BrandedStyledText] = true
   constructor(public chunks: TextChunk[]) {}
 }
 
+/** isStyledText — documented for Open MAGO Kit API/type reference. */
 export function isStyledText(value: unknown): value is StyledText {
   return !!value && typeof value === "object" && BrandedStyledText in value
 }
 
+/** stringToStyledText — documented for Open MAGO Kit API/type reference. */
 export function stringToStyledText(content: string) {
   return new StyledText([{ __isChunk: true, text: content }])
 }
@@ -129,20 +146,31 @@ function applyStyle(input: Stylable, style: Record<string, unknown>): TextChunk 
 }
 
 const styled = (style: Record<string, unknown>) => (input: Stylable) => applyStyle(input, style)
+/** bold — documented for Open MAGO Kit API/type reference. */
 export const bold = styled({ bold: true })
+/** italic — documented for Open MAGO Kit API/type reference. */
 export const italic = styled({ italic: true })
+/** underline — documented for Open MAGO Kit API/type reference. */
 export const underline = styled({ underline: true })
+/** strikethrough — documented for Open MAGO Kit API/type reference. */
 export const strikethrough = styled({ strikethrough: true })
+/** dim — documented for Open MAGO Kit API/type reference. */
 export const dim = styled({ dim: true })
+/** reverse — documented for Open MAGO Kit API/type reference. */
 export const reverse = styled({ reverse: true })
+/** blink — documented for Open MAGO Kit API/type reference. */
 export const blink = styled({ blink: true })
+/** fg — documented for Open MAGO Kit API/type reference. */
 export const fg = (color: string | RGBA) => styled({ fg: color })
+/** bg — documented for Open MAGO Kit API/type reference. */
 export const bg = (color: string | RGBA) => styled({ bg: color })
+/** link — documented for Open MAGO Kit API/type reference. */
 export const link = (url: string) => (input: Stylable) => ({
   ...(typeof input === "object" && "__isChunk" in input ? input : { __isChunk: true as const, text: String(input) }),
   link: { url },
 })
 
+/** t — documented for Open MAGO Kit API/type reference. */
 export function t(strings: TemplateStringsArray, ...values: Stylable[]) {
   const chunks: TextChunk[] = []
   strings.forEach((raw, index) => {
@@ -155,7 +183,9 @@ export function t(strings: TemplateStringsArray, ...values: Stylable[]) {
 }
 
 // Use the OpenTUI filetype maps so fence registration and lookup agree.
+/** extensionToFiletype — documented for Open MAGO Kit API/type reference. */
 export const extensionToFiletype = new Map<string, string>(filetypes.extensions as Array<[string, string]>)
+/** basenameToFiletype — documented for Open MAGO Kit API/type reference. */
 export const basenameToFiletype = new Map<string, string>(filetypes.basenames as Array<[string, string]>)
 
 function normalizeFiletypeToken(value: string) {
@@ -168,11 +198,13 @@ function basenameOf(value: string) {
   return text.replace(/\/+$/, "").split("/").at(-1)?.toLowerCase() || undefined
 }
 
+/** extToFiletype — documented for Open MAGO Kit API/type reference. */
 export function extToFiletype(extension: string) {
   const token = normalizeFiletypeToken(extension)
   return token ? extensionToFiletype.get(token) : undefined
 }
 
+/** pathToFiletype — documented for Open MAGO Kit API/type reference. */
 export function pathToFiletype(path: string) {
   if (typeof path !== "string") return undefined
   const basename = basenameOf(path)
@@ -184,6 +216,7 @@ export function pathToFiletype(path: string) {
   return extToFiletype(basename.substring(dot + 1))
 }
 
+/** infoStringToFiletype — documented for Open MAGO Kit API/type reference. */
 export function infoStringToFiletype(info: string) {
   if (typeof info !== "string") return undefined
   const token = info.trim().split(/\s+/, 1)[0] ?? ""

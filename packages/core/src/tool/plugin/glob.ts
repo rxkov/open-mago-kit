@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/glob.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as GlobTool from "./glob.js"
 
 import { ToolFailure } from "@opencode/ai/effect"
@@ -13,8 +19,10 @@ import { Ripgrep } from "../../ripgrep.js"
 import { RelativePath } from "../../schema.js"
 import { Permission } from "../../permission.js"
 
+/** name — documented for Open MAGO Kit API/type reference. */
 export const name = "glob"
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = Schema.Struct({
   pattern: FileSystem.GlobInput.fields.pattern.annotate({ description: "Glob pattern to match files against" }),
   path: Schema.optionalKey(RelativePath).annotate({
@@ -28,6 +36,7 @@ export const Input = Schema.Struct({
   }),
 })
 
+/** Output — documented for Open MAGO Kit API/type reference. */
 export const Output = Schema.Array(FileSystem.Entry)
 type EncodedOutput = typeof Output.Encoded
 

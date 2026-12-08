@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/fixture/animation-ticks.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { spyOn } from "bun:test"
 import { CliRenderer } from "@opentui/core"
 

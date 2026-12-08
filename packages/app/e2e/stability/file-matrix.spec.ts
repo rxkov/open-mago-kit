@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/stability/file-matrix.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { test } from "@playwright/test"
 import { createTwoFilesPatch } from "diff"
 import {

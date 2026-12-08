@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/session-admit-location.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import fs from "fs/promises"
 import { expect } from "bun:test"
 import { App } from "@opencode/core/app"

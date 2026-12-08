@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/root.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, lazy, onCleanup, Show, Suspense, type ParentProps } from "solid-js"
 import { runsOn, type Bridge, type Entry } from "@opencode/plugin/gui/host"
 import { builtins } from "./builtins"
@@ -31,6 +37,7 @@ export function useReservedPlugins() {
   return () => plugins?.reserved() ?? []
 }
 
+/** useHostApis — documented for Open MAGO Kit API/type reference. */
 export function useHostApis() {
   const value = useContext(HostApisContext)
 

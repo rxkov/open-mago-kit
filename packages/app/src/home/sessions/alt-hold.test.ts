@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/sessions/alt-hold.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { createAltHold } from "./alt-hold"

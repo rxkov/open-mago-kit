@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/credential.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Credential from "./credential.js"
 
 import { asc, desc, eq, type SQL } from "drizzle-orm"
@@ -12,27 +18,39 @@ import { EffectFlock } from "@opencode/util/effect-flock"
 import { CredentialTable } from "./credential/sql.js"
 import { ErrorSummary } from "./util/error-summary.js"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Credential.ID
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = Credential.ID
 
+/** OAuth — documented for Open MAGO Kit API/type reference. */
 export const OAuth = Credential.OAuth
+/** OAuth — documented for Open MAGO Kit API/type reference. */
 export type OAuth = Credential.OAuth
 
+/** Key — documented for Open MAGO Kit API/type reference. */
 export const Key = Credential.Key
+/** Key — documented for Open MAGO Kit API/type reference. */
 export type Key = Credential.Key
 
+/** External — documented for Open MAGO Kit API/type reference. */
 export const External = Credential.External
+/** External — documented for Open MAGO Kit API/type reference. */
 export type External = Credential.External
 
+/** Value — documented for Open MAGO Kit API/type reference. */
 export const Value = Credential.Value
+/** Value — documented for Open MAGO Kit API/type reference. */
 export type Value = Credential.Value
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = Credential.Event
 
 /** Whether an access token is due for a refresh. `expires` 0 means the issuer gave no lifetime. */
 export const expiring = (value: OAuth, now: number, margin: Duration.Input = Duration.minutes(5)) =>
   value.expires !== 0 && value.expires <= now + Duration.toMillis(margin)
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export class Info extends Schema.Class<Info>("Credential.Info")({
   id: ID,
   integrationID: Integration.ID,
@@ -40,6 +58,7 @@ export class Info extends Schema.Class<Info>("Credential.Info")({
   value: Value,
 }) {}
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /** Returns every stored credential. */
   readonly all: () => Effect.Effect<Info[]>
@@ -80,6 +99,7 @@ export interface Interface {
   readonly remove: (id: ID) => Effect.Effect<void>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Credential") {}
 
 const layer = Layer.effect(
@@ -347,4 +367,5 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [Database.node, Bus.node, EffectFlock.node] })

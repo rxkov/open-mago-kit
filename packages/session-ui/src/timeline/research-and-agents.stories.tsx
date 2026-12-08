@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/research-and-agents.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant, SessionMessageAssistantTool } from "@opencode/client/promise"
 import { createMemo } from "solid-js"
 import { Dynamic } from "solid-js/web"
@@ -33,6 +39,7 @@ export default {
   },
 }
 
+/** InspectTheCodebase — documented for Open MAGO Kit API/type reference. */
 export const InspectTheCodebase = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -44,6 +51,7 @@ export const InspectTheCodebase = {
   ),
 }
 
+/** ResearchTheWeb — documented for Open MAGO Kit API/type reference. */
 export const ResearchTheWeb = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -55,6 +63,7 @@ export const ResearchTheWeb = {
   ),
 }
 
+/** LoadedResources — documented for Open MAGO Kit API/type reference. */
 export const LoadedResources = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -66,6 +75,7 @@ export const LoadedResources = {
   ),
 }
 
+/** DelegateFocusedTasks — documented for Open MAGO Kit API/type reference. */
 export const DelegateFocusedTasks = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -110,6 +120,7 @@ const delegationDocument = storyDocument([
   },
 ])
 
+/** DelegateBetweenTools — documented for Open MAGO Kit API/type reference. */
 export const DelegateBetweenTools = {
   args: { subagents: "separate" },
   argTypes: { subagents: { control: { type: "inline-radio" }, options: ["separate", "grouped", "hidden"] } },
@@ -452,6 +463,7 @@ const researchScenarios = {
   background: StartingBackgroundWork,
 }
 
+/** AgentResearch — documented for Open MAGO Kit API/type reference. */
 export const AgentResearch = {
   args: { scenario: "workflow" },
   argTypes: { scenario: { control: "select", options: Object.keys(researchScenarios) } },

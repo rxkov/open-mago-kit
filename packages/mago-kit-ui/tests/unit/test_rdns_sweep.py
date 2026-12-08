@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_rdns_sweep.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from recon.rdns_sweep import rdns_sweep
 
 

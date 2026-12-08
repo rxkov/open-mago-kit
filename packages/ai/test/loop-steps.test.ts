@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/loop-steps.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { LanguageModel, LLMEvent, LLMResponse, Message, Usage } from "../src/effect.js"
 import { addUsage, nextRequest, pendingCalls } from "../src/loop.js"

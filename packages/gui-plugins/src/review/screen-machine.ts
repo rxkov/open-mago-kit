@@ -1,8 +1,15 @@
+/**
+ * @file packages/gui-plugins/src/review/screen-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Demand } from "./model"
 
 /** One `Changes.watch` hold: which view shows the screen's changes. */
 export type ReviewScreenWatch = { readonly id: number; readonly source: keyof Demand }
 
+/** ReviewScreenEntry — documented for Open MAGO Kit API/type reference. */
 export type ReviewScreenEntry =
   /** Views watch the screen's changes before it routes a session or renders the review panel. */
   | { readonly phase: "watching"; readonly watches: readonly ReviewScreenWatch[] }
@@ -27,6 +34,7 @@ export type ReviewScreenState =
     }
   | { readonly status: "disposed" }
 
+/** ReviewScreenEvent — documented for Open MAGO Kit API/type reference. */
 export type ReviewScreenEvent =
   | { readonly type: "route.entered"; readonly screenID: number }
   | { readonly type: "route.left" }
@@ -36,10 +44,12 @@ export type ReviewScreenEvent =
   | { readonly type: "watch.removed"; readonly screenID: number; readonly watchID: number }
   | { readonly type: "disposed" }
 
+/** ReviewScreenEffect — documented for Open MAGO Kit API/type reference. */
 export type ReviewScreenEffect =
   | { readonly type: "model.create"; readonly screenID: number; readonly attempt: number }
   | { readonly type: "model.dispose"; readonly screenID: number; readonly attempt: number }
 
+/** ReviewScreenTransition — documented for Open MAGO Kit API/type reference. */
 export type ReviewScreenTransition = {
   readonly state: ReviewScreenState
   readonly effects: readonly ReviewScreenEffect[]
@@ -47,6 +57,7 @@ export type ReviewScreenTransition = {
 
 type Active = Extract<ReviewScreenState, { status: "active" }>
 
+/** INITIAL_REVIEW_SCREEN_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_REVIEW_SCREEN_STATE: ReviewScreenState = {
   status: "active",
   issued: 0,
@@ -56,6 +67,7 @@ export const INITIAL_REVIEW_SCREEN_STATE: ReviewScreenState = {
 
 const NONE: readonly ReviewScreenEffect[] = []
 
+/** transitionReviewScreen — documented for Open MAGO Kit API/type reference. */
 export function transitionReviewScreen(state: ReviewScreenState, event: ReviewScreenEvent): ReviewScreenTransition {
   if (state.status === "disposed") return unchanged(state)
 

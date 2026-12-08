@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/presence.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, sourceURL, story } from "../../stories/playwright/story"
 
 const fixture = sourceURL(new URL("./presence.fixture.tsx", import.meta.url))

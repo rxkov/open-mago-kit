@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/new-session/brick-breaker-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const BRICK_BREAKER_LIVES = 3
 
 // Phase lengths in seconds, shared with the animations that fill them.
+/** BRICK_BREAKER_TIMING — documented for Open MAGO Kit API/type reference. */
 export const BRICK_BREAKER_TIMING = {
   // The ball lands on the shrinking composer, which has become the paddle by `enter`.
   enterLand: 0.38,
@@ -11,6 +18,7 @@ export const BRICK_BREAKER_TIMING = {
   exit: 1,
 } as const
 
+/** BrickBreakerExit — documented for Open MAGO Kit API/type reference. */
 export type BrickBreakerExit = "win" | "lose" | "quit"
 
 /**
@@ -27,6 +35,7 @@ export type BrickBreakerState =
   // The exit morph finished or the game unmounted.
   | { readonly status: "disposed" }
 
+/** BrickBreakerEvent — documented for Open MAGO Kit API/type reference. */
 export type BrickBreakerEvent =
   // The frame loop reuses one event object, so `now` is writable.
   | { readonly type: "frame"; now: number }
@@ -38,6 +47,7 @@ export type BrickBreakerEvent =
 
 const DISPOSED: BrickBreakerState = Object.freeze({ status: "disposed" })
 
+/** createBrickBreakerState — documented for Open MAGO Kit API/type reference. */
 export function createBrickBreakerState(now: number): BrickBreakerState {
   return { status: "enter", startedAt: now, landed: false }
 }
@@ -92,6 +102,7 @@ export function movesBrickBreakerPaddle(state: BrickBreakerState) {
   return state.status === "serve" || state.status === "play" || state.status === "miss"
 }
 
+/** isBrickBreakerBallMoving — documented for Open MAGO Kit API/type reference. */
 export function isBrickBreakerBallMoving(state: BrickBreakerState) {
   return state.status === "play" || state.status === "miss"
 }

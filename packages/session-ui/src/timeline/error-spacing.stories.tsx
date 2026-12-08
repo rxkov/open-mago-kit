@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/error-spacing.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionDocument } from "../document"
 import { CURRENT_SESSION_ID, STORY_MODEL, STORY_TIME } from "../storybook/current-session-fixtures"
 import { CurrentSessionProviders } from "../storybook/current-session-story"
@@ -55,6 +61,7 @@ const document = {
   ],
 } satisfies SessionDocument
 
+/** ErrorAndUpdates — documented for Open MAGO Kit API/type reference. */
 export const ErrorAndUpdates = {
   args: { preset: "detailed" },
   argTypes: { preset: { options: timelinePresets.map((preset) => preset.id) } },

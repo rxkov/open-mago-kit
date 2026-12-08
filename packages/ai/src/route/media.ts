@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/route/media.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Duration, Effect, Schedule, Schema, Stream } from "effect"
 import { Headers, HttpClientRequest, type HttpClientResponse } from "effect/http"
 import { Auth, type AuthInput } from "./auth.js"
@@ -23,6 +29,7 @@ import {
 import { encodeJson } from "../utils/json.js"
 import { sanitizeSurrogates } from "../utils/sanitize.js"
 
+/** Execute — documented for Open MAGO Kit API/type reference. */
 export type Execute = Interface["execute"]
 
 /** The minimum a media request must carry for the route to build a transport request. */
@@ -97,11 +104,13 @@ export interface StreamRoute<Request extends MediaRequest, Event, Response> {
   readonly generate: (request: Request, execute: Execute) => Effect.Effect<Response, AIError>
 }
 
+/** AnyRoute — documented for Open MAGO Kit API/type reference. */
 export type AnyRoute<Request extends MediaRequest, Event, Response> =
   | InlineRoute<Request, Response>
   | StreamRoute<Request, Event, Response>
   | QueuedRoute<Request, Response>
 
+/** Composition — documented for Open MAGO Kit API/type reference. */
 export interface Composition<Request extends MediaRequest> {
   readonly endpoint: Endpoint.Definition<MediaProtocol.Body, Request>
   readonly auth: Auth.Definition
@@ -109,14 +118,17 @@ export interface Composition<Request extends MediaRequest> {
   readonly headers?: Record<string, string>
 }
 
+/** InlineInput — documented for Open MAGO Kit API/type reference. */
 export interface InlineInput<Request extends MediaRequest, Response> extends Composition<Request> {
   readonly protocol: MediaProtocol.Inline<Request, Response>
 }
 
+/** QueuedInput — documented for Open MAGO Kit API/type reference. */
 export interface QueuedInput<Request extends MediaRequest, Response, Token> extends Composition<Request> {
   readonly protocol: MediaProtocol.Queued<Request, Response, Token>
 }
 
+/** StreamInput — documented for Open MAGO Kit API/type reference. */
 export interface StreamInput<Request extends MediaRequest, Event, Response, Frame, State>
   extends Composition<MediaProtocol.Addressed<Request>> {
   readonly protocol: MediaProtocol.Streamed<Request, Event, Frame, State>

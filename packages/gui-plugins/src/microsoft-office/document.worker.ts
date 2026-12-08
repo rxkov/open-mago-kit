@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/document.worker.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import {
   buildResidentRegionLayoutRequest,

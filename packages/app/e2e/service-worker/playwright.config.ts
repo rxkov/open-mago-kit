@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/service-worker/playwright.config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineConfig } from "@playwright/test"
 
 // Tiny fixture builds do not need a Rolldown thread for every host CPU.

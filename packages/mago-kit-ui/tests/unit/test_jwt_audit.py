@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_jwt_audit.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 import base64
 import hashlib
 import hmac

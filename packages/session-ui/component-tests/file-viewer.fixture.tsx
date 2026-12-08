@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/component-tests/file-viewer.fixture.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { render } from "solid-js/web"
 import { createSignal } from "solid-js"
 import type { SelectedLineRange } from "@pierre/diffs"
@@ -24,6 +30,7 @@ const ends: (SelectedLineRange | null)[] = []
 
 const comments: SelectedLineRange[] = []
 
+/** controls — documented for Open MAGO Kit API/type reference. */
 export const controls = {
   setOverflow,
   setSelected,
@@ -54,6 +61,7 @@ function host() {
   return element
 }
 
+/** mountTextViewer — documented for Open MAGO Kit API/type reference. */
 export function mountTextViewer(lines: number) {
   setContents(source(lines))
   render(
@@ -91,6 +99,7 @@ export function mountChangingDiff(lines: number) {
   )
 }
 
+/** mountDiffViewer — documented for Open MAGO Kit API/type reference. */
 export function mountDiffViewer(lines: number) {
   const view = normalize({ file: "a.ts", before: source(lines), after: source(lines, 1), additions: 0, deletions: 0 })
   render(

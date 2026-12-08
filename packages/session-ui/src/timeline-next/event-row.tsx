@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/event-row.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Badge } from "@opencode/ui/badge"
 import { useI18n } from "@opencode/ui/context/i18n"
 import { For, Show, createMemo } from "solid-js"

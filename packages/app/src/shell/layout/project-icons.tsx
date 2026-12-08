@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/layout/project-icons.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ProjectIconStoreProvider, type GeneratedProjectIcon } from "@opencode/ui/project-avatar"
 import { Schema } from "effect"
 import type { ParentProps } from "solid-js"
@@ -17,6 +23,7 @@ const ProjectIconState = Persistence.struct({
 // Generated default avatars are kept on this client, keyed by the project ID (or the directory for projects without
 // one), so each icon stays identical after restarts and after the generator's defaults change. Project IDs derive from
 // the repository, so the same repository shows the same icon on every server.
+/** ProjectIconsProvider — documented for Open MAGO Kit API/type reference. */
 export function ProjectIconsProvider(props: ParentProps) {
   const [store, setStore] = persisted(Persist.global("project-icons"), ProjectIconState, { icons: {} })
 

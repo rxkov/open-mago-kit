@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/state/parser.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { decodeMermaidText, firstMeaningfulMermaidLine, numberedMermaidLines } from "../core/mermaid.js"
 import { splitDiagramLines } from "../core/text-lines.js"
 import { MermaidSyntaxError } from "../diagnostics.js"
@@ -74,10 +80,12 @@ function resolveCompositeTransitions(
   }))
 }
 
+/** isMermaidStateDiagram — documented for Open MAGO Kit API/type reference. */
 export function isMermaidStateDiagram(content: string): boolean {
   return isMermaidHeader(firstMeaningfulMermaidLine(content) ?? "")
 }
 
+/** parseMermaidStateDiagram — documented for Open MAGO Kit API/type reference. */
 export function parseMermaidStateDiagram(content: string): StateDiagram {
   const states = new Map<string, StateDiagramState>()
   const transitions: StateDiagramTransition[] = []

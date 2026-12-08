@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/ui/toast.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createContext, createSignal, onCleanup, useContext, type ParentProps, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useTheme } from "../context/theme"
@@ -5,6 +11,7 @@ import { useRenderer, useTerminalDimensions } from "@opentui/solid"
 import { SplitBorder } from "./border"
 import { TextAttributes } from "@opentui/core"
 import { errorMessage } from "../util/error"
+/** ToastOptions — documented for Open MAGO Kit API/type reference. */
 export type ToastOptions = {
   title?: string
   message: string
@@ -109,6 +116,7 @@ function ToastSurface(props: {
   )
 }
 
+/** Toast — documented for Open MAGO Kit API/type reference. */
 export function Toast() {
   const toast = useToast()
 
@@ -204,15 +212,18 @@ function init() {
   return toast
 }
 
+/** ToastContext — documented for Open MAGO Kit API/type reference. */
 export type ToastContext = ReturnType<typeof init>
 
 const ctx = createContext<ToastContext>()
 
+/** ToastProvider — documented for Open MAGO Kit API/type reference. */
 export function ToastProvider(props: ParentProps) {
   const value = init()
   return <ctx.Provider value={value}>{props.children}</ctx.Provider>
 }
 
+/** useToast — documented for Open MAGO Kit API/type reference. */
 export function useToast() {
   const value = useContext(ctx)
   if (!value) {

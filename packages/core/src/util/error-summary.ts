@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/util/error-summary.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ErrorSummary from "./error-summary.js"
 
 import { Option, Schema } from "effect"

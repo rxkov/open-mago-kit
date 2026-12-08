@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/tabs/navigation-switch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, on, type Accessor } from "solid-js"
 import { Schema } from "effect"
 import { Persistence } from "@/runtime/persistence/schema"

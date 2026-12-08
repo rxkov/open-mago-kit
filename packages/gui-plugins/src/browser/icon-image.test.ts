@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/icon-image.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { inflateSync } from "node:zlib"
 import { iconImage } from "./icon-image"

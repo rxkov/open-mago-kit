@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.4/default-variant.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A session without a model uses the location's default model, and the variant cycle steps through that model's
 // variants however the default model and the provider catalog race.
 import { definePty } from "../../pty/run"

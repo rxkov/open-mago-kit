@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/composer/index.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, For, onCleanup, Show } from "solid-js"
 import { TextAttributes } from "@opentui/core"
 import { useTheme } from "../../../context/theme"
@@ -10,6 +16,7 @@ import { TerminalsTab } from "./terminals-tab"
 import { ComposerContext } from "./context"
 import { createComposerTabs } from "./tabs"
 
+/** ComposerProps — documented for Open MAGO Kit API/type reference. */
 export type ComposerProps = {
   sessionID: string
   open: boolean
@@ -19,6 +26,7 @@ export type ComposerProps = {
   visibleTerminalID?: string
 }
 
+/** Composer — documented for Open MAGO Kit API/type reference. */
 export function Composer(props: ComposerProps) {
   const theme = useTheme()
 

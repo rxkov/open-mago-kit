@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/disk/contained-file.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { constants } from "node:fs"
 import { open, realpath, stat } from "node:fs/promises"
 import { isAbsolute, join } from "node:path"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/updater/window-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long loading the actions chunk may take, so a missing or stalled chunk never holds the window's update actions. */
 export const ACTION_CHUNK_TIMEOUT_MS = 15_000
 
@@ -15,6 +21,7 @@ export type WindowUpdaterState =
   | { readonly status: "installing"; readonly attempt: number }
   | { readonly status: "disposed" }
 
+/** WindowUpdaterEvent — documented for Open MAGO Kit API/type reference. */
 export type WindowUpdaterEvent =
   /** The user asked from the menu, a command, Settings or the titlebar. `available` is false while main is missing. */
   | { readonly type: "action.requested"; readonly action: "check" | "install"; readonly available: boolean }
@@ -24,18 +31,22 @@ export type WindowUpdaterEvent =
   | { readonly type: "action.failed"; readonly attempt: number; readonly message?: string }
   | { readonly type: "disposed" }
 
+/** WindowUpdaterEffect — documented for Open MAGO Kit API/type reference. */
 export type WindowUpdaterEffect =
   /** Loads the actions chunk under `ACTION_CHUNK_TIMEOUT_MS` and runs the action. */
   | { readonly type: "run"; readonly action: "check" | "install"; readonly attempt: number }
   | { readonly type: "toast-failed"; readonly message?: string }
 
+/** WindowUpdaterTransition — documented for Open MAGO Kit API/type reference. */
 export type WindowUpdaterTransition = {
   readonly state: WindowUpdaterState
   readonly effects: readonly WindowUpdaterEffect[]
 }
 
+/** initialWindowUpdater — documented for Open MAGO Kit API/type reference. */
 export const initialWindowUpdater: WindowUpdaterState = { status: "idle", issued: 0 }
 
+/** transitionWindowUpdater — documented for Open MAGO Kit API/type reference. */
 export function transitionWindowUpdater(state: WindowUpdaterState, event: WindowUpdaterEvent): WindowUpdaterTransition {
   if (state.status === "disposed") return unchanged(state)
 

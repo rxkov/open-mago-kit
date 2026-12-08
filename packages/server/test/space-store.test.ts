@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/space-store.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Agent } from "@opencode/core/agent"
 import { Bus } from "@opencode/core/bus"

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/routes/brand/index.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Marked } from "~/component/site/marked"
 import { onCloseMenus } from "~/component/site/menu-open"
 import "./index.css"
@@ -44,6 +50,7 @@ import { placeMenu } from "~/component/site/place-menu"
 import { fitDrawings, snapLogos, startDrawings } from "~/component/site/brand-drawings"
 import { checkPath, copyPath } from "~/component/site/icon-paths"
 
+/** Brand — documented for Open MAGO Kit API/type reference. */
 export default function Brand() {
   const i18n = useI18n()
   const language = useLanguage()

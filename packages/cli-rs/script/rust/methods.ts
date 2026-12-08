@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/rust/methods.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Emits, per endpoint: the request builder in `opencode-api-types` (`client::<name>`, typed by
 // its output, with no transport), the `Client` method that sends it, the endpoint's row of the operations table the
 // Luau prelude's `plugin.client` builds requests from, and a probe that builds the request from JSON, for the table
@@ -7,6 +13,7 @@ import type { SchemaRepresentation } from "effect"
 import { example, luauType } from "./example.ts"
 import { pascal, snake, type Types } from "./types.ts"
 
+/** Field — documented for Open MAGO Kit API/type reference. */
 export type Field = {
   readonly name: string
   readonly source: "params" | "query" | "headers" | "payload" | "wildcard"
@@ -15,6 +22,7 @@ export type Field = {
   readonly representation: SchemaRepresentation.Representation | undefined
 }
 
+/** Method — documented for Open MAGO Kit API/type reference. */
 export type Method = {
   readonly group: Group
   readonly endpoint: Endpoint
@@ -41,6 +49,7 @@ export type Operation = {
   readonly reply: Method["success"]
 }
 
+/** emitMethod — documented for Open MAGO Kit API/type reference. */
 export function emitMethod(types: Types, method: Method) {
   const name = snake(
     [...method.group.path, ...method.endpoint.clientPath].map((part) => snake(part).replace(/^r#/, "")).join("_"),

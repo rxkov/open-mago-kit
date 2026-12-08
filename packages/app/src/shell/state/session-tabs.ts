@@ -1,8 +1,16 @@
+/**
+ * @file packages/app/src/shell/state/session-tabs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Where a tab shows: the side pane, the pane split below it, or the bottom pane under the session. */
 export type SessionPane = "side" | "split" | "bottom"
 
+/** SESSION_PANES — documented for Open MAGO Kit API/type reference. */
 export const SESSION_PANES: readonly SessionPane[] = ["side", "split", "bottom"]
 
+/** SessionTabs — documented for Open MAGO Kit API/type reference. */
 export type SessionTabs = {
   active?: string
   all: string[]
@@ -12,6 +20,7 @@ export type SessionTabs = {
   selected?: Partial<Record<SessionPane, string>>
 }
 
+/** SessionTabState — documented for Open MAGO Kit API/type reference. */
 export type SessionTabState = {
   tabs: SessionTabs
   preview?: string
@@ -23,8 +32,10 @@ export type SessionTabState = {
  */
 export type SessionPaneTarget = { readonly pane: SessionPane; readonly plugin?: string; readonly index?: number }
 
+/** sessionTabPane — documented for Open MAGO Kit API/type reference. */
 export const sessionTabPane = (tabs: SessionTabs, tab: string): SessionPane => tabs.panes?.[tab] ?? "side"
 
+/** paneTargetMatches — documented for Open MAGO Kit API/type reference. */
 export const paneTargetMatches = (target: SessionPaneTarget, tab: string) =>
   target.plugin === undefined || tab.startsWith(`${target.plugin}:`)
 
@@ -161,6 +172,7 @@ const sessionTabPreview = (current: SessionTabState, launchers: ReadonlySet<stri
   return current.preview ?? current.tabs.all.find((tab) => launchers.has(tab))
 }
 
+/** previewSessionTab — documented for Open MAGO Kit API/type reference. */
 export function previewSessionTab(
   current: SessionTabState,
   tab: string,
@@ -234,6 +246,7 @@ export function openSessionTab(
   }
 }
 
+/** closeSessionTab — documented for Open MAGO Kit API/type reference. */
 export function closeSessionTab(current: SessionTabState, tab: string): SessionTabState {
   const all = current.tabs.all.filter((item) => item !== tab)
   const preview = current.preview === tab ? undefined : current.preview

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/auto-scroll.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, expect, test } from "bun:test"
 import { createAutoScroll } from "@opencode/ui/hooks"
 import { createRoot } from "solid-js"

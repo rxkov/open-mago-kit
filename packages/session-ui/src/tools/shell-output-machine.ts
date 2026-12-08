@@ -1,10 +1,19 @@
+/**
+ * @file packages/session-ui/src/tools/shell-output-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TextBoundary } from "@opencode/util/text-boundary"
 
 // Same page size as the TUI shell output viewer; only this much recent output is retained and rendered.
+/** SHELL_OUTPUT_TAIL_BYTES — documented for Open MAGO Kit API/type reference. */
 export const SHELL_OUTPUT_TAIL_BYTES = 64 * 1024
 
+/** SHELL_POLL_MS — documented for Open MAGO Kit API/type reference. */
 export const SHELL_POLL_MS = 1_000
 
+/** SHELL_MAX_BACKOFF_MS — documented for Open MAGO Kit API/type reference. */
 export const SHELL_MAX_BACKOFF_MS = 16_000
 
 /** A read that has not settled by then counts as failed, so a hung request cannot stop the follower. */
@@ -13,8 +22,10 @@ export const SHELL_READ_TIMEOUT_MS = 15_000
 /** Retries for a shell that is no longer running before its output is left as it is. */
 export const SHELL_EXITED_MAX_RETRIES = 3
 
+/** ShellCachedOutput — documented for Open MAGO Kit API/type reference. */
 export type ShellCachedOutput = { readonly cursor: number; readonly output: string; readonly complete: boolean }
 
+/** ShellOutputPage — documented for Open MAGO Kit API/type reference. */
 export type ShellOutputPage = { readonly output: string; readonly cursor: number; readonly size: number }
 
 type Progress = { readonly attempt: number; readonly cursor: number; readonly output: string }
@@ -43,6 +54,7 @@ export type ShellFollowerState =
   | (Progress & { readonly status: "missing" })
   | { readonly status: "disposed" }
 
+/** ShellFollowerEvent — documented for Open MAGO Kit API/type reference. */
 export type ShellFollowerEvent =
   | { readonly type: "running.changed"; readonly running: boolean }
   | { readonly type: "read.succeeded"; readonly attempt: number; readonly page: ShellOutputPage }
@@ -60,6 +72,7 @@ export type ShellFollowerEffect =
   | { readonly type: "cache-missing" }
   | { readonly type: "emit"; readonly output: string }
 
+/** ShellFollowerTransition — documented for Open MAGO Kit API/type reference. */
 export type ShellFollowerTransition = {
   readonly state: ShellFollowerState
   readonly effects: readonly ShellFollowerEffect[]
@@ -71,6 +84,7 @@ const CANCEL: ShellFollowerEffect = Object.freeze({ type: "cancel" })
 
 const DISPOSED: ShellFollowerState = Object.freeze({ status: "disposed" })
 
+/** createShellFollowerState — documented for Open MAGO Kit API/type reference. */
 export function createShellFollowerState(input: {
   cached: ShellCachedOutput | undefined
   missing: boolean
@@ -104,6 +118,7 @@ export function createShellFollowerState(input: {
   }
 }
 
+/** transitionShellFollower — documented for Open MAGO Kit API/type reference. */
 export function transitionShellFollower(state: ShellFollowerState, event: ShellFollowerEvent): ShellFollowerTransition {
   if (state.status === "disposed") return { state, effects: NO_EFFECTS }
 

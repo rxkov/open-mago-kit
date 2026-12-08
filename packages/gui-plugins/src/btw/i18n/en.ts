@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/btw/i18n/en.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.title": "Ask a side question",
   "command.description": "Get a one-shot answer without adding to the conversation",

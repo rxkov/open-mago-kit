@@ -1,4 +1,10 @@
 /**
+ * @file packages/gui-plugins/src/file/arrival-guard-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * How long a file tab that an agent selected takes no input once the person can see it. A click or key press that was
  * on its way to what the pane showed before lands on nothing; the browser pane holds its pages back for as long.
  */
@@ -12,6 +18,7 @@ export type ArrivalGuardState =
   | { readonly status: "none"; readonly issued: number }
   | { readonly status: "waiting" | "timing"; readonly issued: number; readonly key: string; readonly token: number }
 
+/** ArrivalGuardEvent — documented for Open MAGO Kit API/type reference. */
 export type ArrivalGuardEvent =
   /** An agent's request selected the tab `key`, which the pane did not show. */
   | { readonly type: "arrived"; readonly key: string }
@@ -24,15 +31,18 @@ export type ArrivalGuardEvent =
 /** Starts the delay after which `elapsed` ends the guard. */
 export type ArrivalGuardEffect = { readonly type: "expire"; readonly token: number }
 
+/** ArrivalGuardTransition — documented for Open MAGO Kit API/type reference. */
 export type ArrivalGuardTransition = {
   readonly state: ArrivalGuardState
   readonly effects: readonly ArrivalGuardEffect[]
 }
 
+/** createArrivalGuardState — documented for Open MAGO Kit API/type reference. */
 export function createArrivalGuardState(): ArrivalGuardState {
   return { status: "none", issued: 0 }
 }
 
+/** transitionArrivalGuard — documented for Open MAGO Kit API/type reference. */
 export function transitionArrivalGuard(state: ArrivalGuardState, event: ArrivalGuardEvent): ArrivalGuardTransition {
   if (event.type === "arrived") {
     const token = state.issued + 1

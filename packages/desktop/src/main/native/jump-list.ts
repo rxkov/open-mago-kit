@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/native/jump-list.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { JumpListCategory } from "electron"
 import { nativeT } from "./translations"
 
@@ -8,6 +14,7 @@ const TASKS = [
   { id: "new-window", flag: "--opencode-task=new-window", labelKey: "desktop.menu.newWindow" },
 ] as const
 
+/** jumpList — documented for Open MAGO Kit API/type reference. */
 export function jumpList(program: string): JumpListCategory[] {
   return [
     {

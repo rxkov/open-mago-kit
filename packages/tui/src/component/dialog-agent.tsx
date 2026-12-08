@@ -1,8 +1,15 @@
+/**
+ * @file packages/tui/src/component/dialog-agent.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo } from "solid-js"
 import { useLocal } from "../context/local"
 import { DialogSelect } from "../ui/dialog-select"
 import { useDialog } from "../ui/dialog"
 
+/** DialogAgent — documented for Open MAGO Kit API/type reference. */
 export function DialogAgent() {
   const local = useLocal()
   const dialog = useDialog()

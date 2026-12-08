@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/message/compaction-entrance-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long a new compaction waits before showing Compacting; session-compaction.css delays its fade by the same. */
 export const COMPACTION_GRACE_MS = 400
 
@@ -19,15 +25,18 @@ export type CompactionEntranceState =
   | { readonly status: "settled" }
   | { readonly status: "disposed" }
 
+/** CompactionEntranceEvent — documented for Open MAGO Kit API/type reference. */
 export type CompactionEntranceEvent =
   | { readonly type: "running.changed"; readonly running: boolean }
   | { readonly type: "grace.elapsed" }
   | { readonly type: "disposed" }
 
+/** CompactionEntranceEffect — documented for Open MAGO Kit API/type reference. */
 export type CompactionEntranceEffect =
   | { readonly type: "schedule-grace"; readonly delayMs: number }
   | { readonly type: "cancel-grace" }
 
+/** CompactionEntranceTransition — documented for Open MAGO Kit API/type reference. */
 export type CompactionEntranceTransition = {
   readonly state: CompactionEntranceState
   readonly effects: readonly CompactionEntranceEffect[]
@@ -51,8 +60,10 @@ const SCHEDULE_GRACE: readonly CompactionEntranceEffect[] = Object.freeze([
 
 const CANCEL_GRACE: readonly CompactionEntranceEffect[] = Object.freeze([Object.freeze({ type: "cancel-grace" })])
 
+/** GRACE_ELAPSED_EVENT — documented for Open MAGO Kit API/type reference. */
 export const GRACE_ELAPSED_EVENT: CompactionEntranceEvent = Object.freeze({ type: "grace.elapsed" })
 
+/** DISPOSED_COMPACTION_ENTRANCE_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_COMPACTION_ENTRANCE_EVENT: CompactionEntranceEvent = Object.freeze({ type: "disposed" })
 
 /** `ageMs` is how long ago the compaction started, when the divider mounts. */
@@ -67,6 +78,7 @@ export function createCompactionEntranceState(input: {
   return { state: SETTLED, effects: NO_EFFECTS }
 }
 
+/** transitionCompactionEntrance — documented for Open MAGO Kit API/type reference. */
 export function transitionCompactionEntrance(
   state: CompactionEntranceState,
   event: CompactionEntranceEvent,

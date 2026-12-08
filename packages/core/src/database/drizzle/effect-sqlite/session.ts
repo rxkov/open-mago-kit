@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/drizzle/effect-sqlite/session.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /* oxlint-disable */
 import { Effect } from "effect"
 import { BeginTransaction, type SqlClient } from "effect/sql/SqlClient"
@@ -20,6 +26,7 @@ import {
 import type { SelectedFieldsOrdered } from "drizzle-orm/sqlite-core/query-builders/select.types"
 import type { PreparedQueryConfig, SQLiteExecuteMethod, SQLiteTransactionConfig } from "drizzle-orm/sqlite-core/session"
 
+/** EffectSQLiteQueryEffectHKT — documented for Open MAGO Kit API/type reference. */
 export interface EffectSQLiteQueryEffectHKT extends QueryEffectHKTBase {
   readonly error: EffectDrizzleQueryError
   readonly context: never
@@ -35,18 +42,22 @@ export interface NativeTransactionSqlClient extends SqlClient {
   readonly transactionStatements: false
 }
 
+/** managesTransactionsNatively — documented for Open MAGO Kit API/type reference. */
 export function managesTransactionsNatively(client: SqlClient): client is NativeTransactionSqlClient {
   return (client as SqlClient & { readonly transactionStatements?: boolean }).transactionStatements === false
 }
 
+/** EffectSQLiteRunResult — documented for Open MAGO Kit API/type reference. */
 export type EffectSQLiteRunResult = readonly never[]
 
+/** EffectSQLiteSessionOptions — documented for Open MAGO Kit API/type reference. */
 export interface EffectSQLiteSessionOptions {
   logger: EffectLoggerShape
   cache: EffectCacheShape
   useJitMappers?: boolean
 }
 
+/** EffectSQLiteSession — documented for Open MAGO Kit API/type reference. */
 export class EffectSQLiteSession<TRelations extends AnyRelations> extends SQLiteEffectSession<
   EffectSQLiteQueryEffectHKT,
   EffectSQLiteRunResult,
@@ -147,6 +158,7 @@ export class EffectSQLiteSession<TRelations extends AnyRelations> extends SQLite
   }
 }
 
+/** EffectSQLiteTransaction — documented for Open MAGO Kit API/type reference. */
 export class EffectSQLiteTransaction<TRelations extends AnyRelations> extends SQLiteEffectTransaction<
   EffectSQLiteQueryEffectHKT,
   EffectSQLiteRunResult,

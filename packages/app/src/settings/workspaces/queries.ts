@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/workspaces/queries.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { queryOptions, useQueryClient, type QueryClient } from "@tanstack/solid-query"
 import type { Accessor } from "solid-js"
 import type { ServerSDK } from "@/runtime/server/client"
@@ -14,6 +20,7 @@ function workspaceProjectsQuery(sdk: ServerSDK) {
   })
 }
 
+/** workspaceInventoryQuery — documented for Open MAGO Kit API/type reference. */
 export function workspaceInventoryQuery(
   context: ServerCtx,
   client: QueryClient,
@@ -41,6 +48,7 @@ export function workspaceInventoryQuery(
   })
 }
 
+/** useWorkspacesPrefetch — documented for Open MAGO Kit API/type reference. */
 export function useWorkspacesPrefetch(
   server: Accessor<ServerConnection.Any | undefined>,
   projectID?: Accessor<string | undefined>,

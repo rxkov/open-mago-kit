@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/rules/no-unknown-returns.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineRule } from "@oxlint/plugins";
 
 import type { ESTree } from "@oxlint/plugins";

@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/test/gui-scope.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, expect, jest, test } from "bun:test"
 import { Scope } from "../src/gui/scope"
 

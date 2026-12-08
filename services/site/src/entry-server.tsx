@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/entry-server.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // @refresh reload
 import { createHandler, StartServer } from "@solidjs/start/server"
 import { getRequestEvent, ssr } from "solid-js/web"

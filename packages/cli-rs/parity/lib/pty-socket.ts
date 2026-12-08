@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/lib/pty-socket.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A fake persistent PTY socket for P-APP (E.13a). The TS TUI opens `new WebSocket(url)` with no way to pass a
 // socket in (src/context/client.tsx builds the PTY client from the URL alone), and the fixture's server cannot
 // upgrade, so scenarios.test.tsx swaps the global WebSocket for persistent PTY URLs while a scenario with `pty` runs.
@@ -7,6 +13,7 @@
 // printed. It records the URL, the frames it got, and every message it sent with the step and frame count it was
 // sent at, so crates/tui/tests/all/app.rs can replay the same exchange to the Rust TUI.
 
+/** PtyScript — documented for Open MAGO Kit API/type reference. */
 export type PtyScript = {
   // The snapshot's size, which the server attaches at.
   size: { cols: number; rows: number }
@@ -16,8 +23,10 @@ export type PtyScript = {
   replay: string
 }
 
+/** PtyStep — documented for Open MAGO Kit API/type reference. */
 export type PtyStep = { output: string } | { close: true }
 
+/** SocketRecording — documented for Open MAGO Kit API/type reference. */
 export type SocketRecording = {
   path: string
   query: Record<string, string>
@@ -29,6 +38,7 @@ export type SocketRecording = {
 
 const PTY_PATH = /\/api\/experimental\/persistent-pty\/[^/]+\/connect$/
 
+/** installFakePty — documented for Open MAGO Kit API/type reference. */
 export function installFakePty(script: PtyScript, currentStep: () => number) {
   const original = globalThis.WebSocket
   const sockets: FakeSocket[] = []

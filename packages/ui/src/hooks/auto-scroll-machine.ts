@@ -1,7 +1,15 @@
+/**
+ * @file packages/ui/src/hooks/auto-scroll-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const SETTLE_MS = 300
 
+/** END_EPSILON — documented for Open MAGO Kit API/type reference. */
 export const END_EPSILON = 0.5
 
+/** OverflowAnchorMode — documented for Open MAGO Kit API/type reference. */
 export type OverflowAnchorMode = "none" | "auto" | "dynamic"
 
 /**
@@ -24,6 +32,7 @@ export type AutoScrollState =
   | { readonly status: "paused"; readonly working: boolean; readonly detached: boolean }
   | { readonly status: "disposed" }
 
+/** AutoScrollEvent — documented for Open MAGO Kit API/type reference. */
 export type AutoScrollEvent =
   | { readonly type: "working.changed"; readonly working: boolean; readonly attempt: number }
   | { readonly type: "settle.elapsed"; readonly attempt: number }
@@ -43,12 +52,14 @@ export type AutoScrollEvent =
   | { readonly type: "flight.started"; readonly top: number }
   | { readonly type: "disposed" }
 
+/** AutoScrollEffect — documented for Open MAGO Kit API/type reference. */
 export type AutoScrollEffect =
   | { readonly type: "pin.bottom" }
   | { readonly type: "notify.interacted" }
   | { readonly type: "settle.start"; readonly attempt: number }
   | { readonly type: "settle.stop" }
 
+/** AutoScrollTransition — documented for Open MAGO Kit API/type reference. */
 export type AutoScrollTransition = {
   readonly state: AutoScrollState
   readonly effects: readonly AutoScrollEffect[]
@@ -58,14 +69,19 @@ type Unpaused = Extract<AutoScrollState, { readonly detached: boolean; readonly 
 
 type Paused = Extract<AutoScrollState, { readonly status: "paused" }>
 
+/** IDLE — documented for Open MAGO Kit API/type reference. */
 export const IDLE: AutoScrollState = Object.freeze({ status: "idle", detached: false, flight: undefined })
 
+/** FOLLOWING — documented for Open MAGO Kit API/type reference. */
 export const FOLLOWING: AutoScrollState = Object.freeze({ status: "following", detached: false, flight: undefined })
 
+/** PAUSED_IDLE — documented for Open MAGO Kit API/type reference. */
 export const PAUSED_IDLE: AutoScrollState = Object.freeze({ status: "paused", working: false, detached: false })
 
+/** PAUSED_WORKING — documented for Open MAGO Kit API/type reference. */
 export const PAUSED_WORKING: AutoScrollState = Object.freeze({ status: "paused", working: true, detached: false })
 
+/** DISPOSED — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED: AutoScrollState = Object.freeze({ status: "disposed" })
 
 const NONE: readonly AutoScrollEffect[] = Object.freeze([])
@@ -95,10 +111,12 @@ const PINNED = new Map<AutoScrollState, AutoScrollTransition>(
   SINGLETONS.map((state) => [state, Object.freeze({ state, effects: PIN })]),
 )
 
+/** createAutoScrollState — documented for Open MAGO Kit API/type reference. */
 export function createAutoScrollState(working: boolean) {
   return working ? FOLLOWING : IDLE
 }
 
+/** transitionAutoScroll — documented for Open MAGO Kit API/type reference. */
 export function transitionAutoScroll(state: AutoScrollState, event: AutoScrollEvent): AutoScrollTransition {
   if (state.status === "disposed") return to(state, NONE)
 
@@ -109,10 +127,12 @@ export function transitionAutoScroll(state: AutoScrollState, event: AutoScrollEv
   return transitionUnpaused(state, event)
 }
 
+/** selectUserScrolled — documented for Open MAGO Kit API/type reference. */
 export function selectUserScrolled(state: AutoScrollState) {
   return state.status === "paused"
 }
 
+/** selectOverflowAnchor — documented for Open MAGO Kit API/type reference. */
 export function selectOverflowAnchor(state: AutoScrollState, mode: OverflowAnchorMode = "dynamic") {
   if (mode !== "dynamic") return mode
 

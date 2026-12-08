@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/supervisor.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PluginSupervisor from "./supervisor.js"
 
 import { Event } from "@opencode/schema/config"
@@ -116,6 +122,7 @@ const resolve = Effect.fn("PluginSupervisor.resolve")(function* (
   }
 })
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effectDiscard(
   Effect.gen(function* () {
     const registry = yield* Plugin.Service
@@ -285,4 +292,5 @@ const nodeDeps = [
   PluginInternal.requirements,
 ] as const
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({ name: "plugin-supervisor", layer, deps: nodeDeps })

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-cache.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { checksum } from "@opencode/util/encode"
 import { parseSmallMarkdown } from "@opencode/ui/context/marked-base"
 import DOMPurify from "dompurify"
@@ -12,6 +18,7 @@ import { abortParseMarkdown, markdownWorkerDisposed, startParseMarkdown } from "
 import { localImagePath, localLinkPath } from "./markdown-image"
 import type { MarkdownHTML } from "./markdown-worker-protocol"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { MarkdownCacheEntry } from "./markdown-cache-machine"
 
 const max = 200
@@ -312,6 +319,7 @@ function svgPaint(name: string, value: string) {
   return /^\d*\.?\d+$/.test(value) && Number(value) <= (name.endsWith("opacity") ? 1 : 64)
 }
 
+/** sanitizeMarkdown — documented for Open MAGO Kit API/type reference. */
 export function sanitizeMarkdown(html: MarkdownHTML) {
   if (!purifier.isSupported) return ""
   const template = document.createElement("template")
@@ -360,15 +368,18 @@ export function enableMarkdownAppLinks(source: ParentNode) {
   })
 }
 
+/** getCachedMarkdown — documented for Open MAGO Kit API/type reference. */
 export function getCachedMarkdown(key: string) {
   return cache.get(key)
 }
 
+/** touchCachedMarkdown — documented for Open MAGO Kit API/type reference. */
 export function touchCachedMarkdown(key: string, value: MarkdownCacheEntry) {
   remember(key, value)
   dispatch({ type: "cache.touched", key, src: value.src ?? value.raw })
 }
 
+/** preloadMarkdown — documented for Open MAGO Kit API/type reference. */
 export async function preloadMarkdown(text: string, cacheKey: string, signal?: AbortSignal) {
   if (signal?.aborted) throw markdownWorkerDisposed
   const block = { raw: text, src: text }
@@ -378,6 +389,7 @@ export async function preloadMarkdown(text: string, cacheKey: string, signal?: A
   await renderCachedMarkdown(block, key, signal)
 }
 
+/** getReadyMarkdown — documented for Open MAGO Kit API/type reference. */
 export function getReadyMarkdown(block: { raw: string; src: string }, key?: string) {
   const cached = key ? getCachedMarkdown(key) : undefined
 

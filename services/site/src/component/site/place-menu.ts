@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/place-menu.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { headerBottom, keepUnderHeader } from "./under-header"
 
 let anchors = 0

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/tools/shell.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageShell } from "@opencode/client/promise"
 import { Predicate } from "effect"
 import { type UiI18n, useI18n } from "@opencode/ui/context/i18n"

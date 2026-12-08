@@ -1,5 +1,12 @@
+/**
+ * @file services/site/src/i18n/content/pl.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ContentOverlay } from "./source"
 
+/** content — documented for Open MAGO Kit API/type reference. */
 export const content = {
   announcements: {
     "create-install-and-share-desktop-plugins": {

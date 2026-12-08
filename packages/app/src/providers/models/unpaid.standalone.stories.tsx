@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/models/unpaid.standalone.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { createMemo, createSignal, onMount } from "solid-js"
@@ -71,6 +77,8 @@ export default {
   ),
 }
 
+/** WithoutProviders — documented for Open MAGO Kit API/type reference. */
 export const WithoutProviders = {}
 
+/** NoFreeModels — documented for Open MAGO Kit API/type reference. */
 export const NoFreeModels = { args: { count: 0 } }

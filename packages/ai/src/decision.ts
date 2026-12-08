@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/decision.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { DecisionClient, Service, type Execute } from "./decision-client.js"
 import { Media } from "./media.js"
@@ -17,16 +23,21 @@ import {
 // Input
 // ---------------------------------------------------------------------------
 
+/** DecisionTextPart — documented for Open MAGO Kit API/type reference. */
 export const DecisionTextPart = Schema.Struct({ type: Schema.Literal("text"), text: Schema.String })
+/** DecisionJsonPart — documented for Open MAGO Kit API/type reference. */
 export const DecisionJsonPart = Schema.Struct({ type: Schema.Literal("json"), value: Schema.Json })
+/** DecisionMediaPart — documented for Open MAGO Kit API/type reference. */
 export const DecisionMediaPart = Schema.Struct({
   type: Schema.Literal("media"),
   media: Media.AssetSchema,
   filename: Schema.optional(Schema.String),
 })
+/** DecisionPart — documented for Open MAGO Kit API/type reference. */
 export const DecisionPart = Schema.Union([DecisionTextPart, DecisionJsonPart, DecisionMediaPart]).pipe(
   Schema.toTaggedUnion("type"),
 )
+/** DecisionPart — documented for Open MAGO Kit API/type reference. */
 export type DecisionPart = Schema.Schema.Type<typeof DecisionPart>
 
 /** A media part as input: `media` may be plain data, with `mediaType` naming its type when the content can't. */
@@ -34,6 +45,7 @@ export type DecisionMediaPartInput = Omit<typeof DecisionMediaPart.Type, "media"
   readonly media: Media.Input
   readonly mediaType?: string
 }
+/** DecisionPartInput — documented for Open MAGO Kit API/type reference. */
 export type DecisionPartInput = Exclude<DecisionPart, { readonly type: "media" }> | DecisionMediaPartInput
 
 /** A plain object is one `json` part. */
@@ -45,8 +57,10 @@ export type DecisionInput = typeof Schema.JsonObject.Type | ReadonlyArray<Decisi
 
 /** Choice values are typed: `true` and `"true"` are different values. */
 export const ChoiceValue = Schema.Union([Schema.String, Schema.Boolean])
+/** ChoiceValue — documented for Open MAGO Kit API/type reference. */
 export type ChoiceValue = Schema.Schema.Type<typeof ChoiceValue>
 
+/** PredicateQuestion — documented for Open MAGO Kit API/type reference. */
 export const PredicateQuestion = Schema.Struct({
   name: Schema.String,
   type: Schema.Literal("predicate"),
@@ -56,28 +70,36 @@ export const PredicateQuestion = Schema.Struct({
     Schema.Struct({ true: Schema.optional(Schema.String), false: Schema.optional(Schema.String) }),
   ),
 })
+/** PredicateQuestion — documented for Open MAGO Kit API/type reference. */
 export type PredicateQuestion = Schema.Schema.Type<typeof PredicateQuestion>
 
+/** ChoiceQuestion — documented for Open MAGO Kit API/type reference. */
 export const ChoiceQuestion = Schema.Struct({
   name: Schema.String,
   type: Schema.Literal("choice"),
   instructions: Schema.String,
   choices: Schema.Array(Schema.Struct({ value: ChoiceValue, description: Schema.optional(Schema.String) })),
 })
+/** ChoiceQuestion — documented for Open MAGO Kit API/type reference. */
 export type ChoiceQuestion = Schema.Schema.Type<typeof ChoiceQuestion>
 
+/** ScoreQuestion — documented for Open MAGO Kit API/type reference. */
 export const ScoreQuestion = Schema.Struct({
   name: Schema.String,
   type: Schema.Literal("score"),
   instructions: Schema.String,
   levels: Schema.Array(Schema.Struct({ label: Schema.String, description: Schema.optional(Schema.String) })),
 })
+/** ScoreQuestion — documented for Open MAGO Kit API/type reference. */
 export type ScoreQuestion = Schema.Schema.Type<typeof ScoreQuestion>
 
+/** DecisionQuestion — documented for Open MAGO Kit API/type reference. */
 export const DecisionQuestion = Schema.Union([PredicateQuestion, ChoiceQuestion, ScoreQuestion]).pipe(
   Schema.toTaggedUnion("type"),
 )
+/** DecisionQuestion — documented for Open MAGO Kit API/type reference. */
 export type DecisionQuestion = Schema.Schema.Type<typeof DecisionQuestion>
+/** DecisionQuestions — documented for Open MAGO Kit API/type reference. */
 export type DecisionQuestions = ReadonlyArray<DecisionQuestion>
 
 // Only what makes a request meaningless is checked here; counts and sizes are the host's to enforce.
@@ -94,13 +116,16 @@ const DecisionQuestionList = Schema.Array(DecisionQuestion).pipe(
 
 const Probability = Schema.Number.check(Schema.isBetween({ minimum: 0, maximum: 1 }))
 
+/** PredicateAnswer — documented for Open MAGO Kit API/type reference. */
 export const PredicateAnswer = Schema.Struct({
   name: Schema.String,
   type: Schema.Literal("predicate"),
   probability: Probability,
 })
+/** PredicateAnswer — documented for Open MAGO Kit API/type reference. */
 export type PredicateAnswer = Schema.Schema.Type<typeof PredicateAnswer>
 
+/** ChoiceAnswer — documented for Open MAGO Kit API/type reference. */
 export const ChoiceAnswer = Schema.Struct({
   name: Schema.String,
   type: Schema.Literal("choice"),
@@ -108,6 +133,7 @@ export const ChoiceAnswer = Schema.Struct({
   probabilities: Schema.Array(Schema.Struct({ value: ChoiceValue, probability: Probability })),
   confidence: Probability,
 })
+/** ChoiceAnswer — documented for Open MAGO Kit API/type reference. */
 export type ChoiceAnswer = Schema.Schema.Type<typeof ChoiceAnswer>
 
 /** `score` is the probability-weighted level index; `probabilities` has one entry per level. */
@@ -118,10 +144,12 @@ export const ScoreAnswer = Schema.Struct({
   probabilities: Schema.Array(Schema.Struct({ value: Schema.Int, label: Schema.String, probability: Probability })),
   confidence: Probability,
 })
+/** ScoreAnswer — documented for Open MAGO Kit API/type reference. */
 export type ScoreAnswer = Schema.Schema.Type<typeof ScoreAnswer>
 
 /** Why a question has no answer; hosts may report reasons beyond these. */
 export type ErrorReason = OpenString<"refusal">
+/** ErrorReason — documented for Open MAGO Kit API/type reference. */
 export const ErrorReason: Schema.Codec<ErrorReason> = Schema.Union([Schema.Literal("refusal"), Schema.String])
 
 /** This one question has no answer; the other answers still came back. */
@@ -131,17 +159,21 @@ export const ErrorAnswer = Schema.Struct({
   reason: ErrorReason,
   message: Schema.optional(Schema.String),
 })
+/** ErrorAnswer — documented for Open MAGO Kit API/type reference. */
 export type ErrorAnswer = Schema.Schema.Type<typeof ErrorAnswer>
 
+/** DecisionAnswer — documented for Open MAGO Kit API/type reference. */
 export const DecisionAnswer = Schema.Union([PredicateAnswer, ChoiceAnswer, ScoreAnswer, ErrorAnswer]).pipe(
   Schema.toTaggedUnion("type"),
 )
+/** DecisionAnswer — documented for Open MAGO Kit API/type reference. */
 export type DecisionAnswer = Schema.Schema.Type<typeof DecisionAnswer>
 
 type ChoiceValueOf<Question> = Question extends { readonly choices: ReadonlyArray<{ readonly value: infer Value }> }
   ? Value
   : never
 
+/** AnswerFor — documented for Open MAGO Kit API/type reference. */
 export type AnswerFor<Question extends DecisionQuestion> =
   | (Question extends { readonly type: "predicate" }
       ? PredicateAnswer & { readonly name: Question["name"] }
@@ -168,6 +200,7 @@ export type AnswersFor<Questions extends DecisionQuestions> = {
 // Model
 // ---------------------------------------------------------------------------
 
+/** DecisionOptions — documented for Open MAGO Kit API/type reference. */
 export type DecisionOptions = Record<string, unknown>
 
 /** What a decision model's route does; `DecisionRoute.make(...).model(...)` builds one from a protocol. */
@@ -189,12 +222,15 @@ export class DecisionModelCompatibility extends Schema.Class<DecisionModelCompat
 ) {}
 
 export namespace DecisionModelCompatibility {
+  /** Input — documented for Open MAGO Kit API/type reference. */
   export type Input = DecisionModelCompatibility | ConstructorParameters<typeof DecisionModelCompatibility>[0]
 
+  /** make — documented for Open MAGO Kit API/type reference. */
   export const make = (input: Input) =>
     input instanceof DecisionModelCompatibility ? input : new DecisionModelCompatibility(input)
 }
 
+/** DecisionModel — documented for Open MAGO Kit API/type reference. */
 export class DecisionModel<Options extends DecisionOptions = DecisionOptions> {
   declare protected readonly _Options: Options
   readonly id: ModelID
@@ -225,6 +261,7 @@ export class DecisionModel<Options extends DecisionOptions = DecisionOptions> {
 }
 
 export namespace DecisionModel {
+  /** Input — documented for Open MAGO Kit API/type reference. */
   export interface Input<Options extends DecisionOptions = DecisionOptions> {
     readonly id: ModelID
     readonly provider: ProviderID
@@ -234,6 +271,7 @@ export namespace DecisionModel {
     readonly providerOptions?: ProviderOptions
   }
 
+  /** MakeInput — documented for Open MAGO Kit API/type reference. */
   export interface MakeInput<Options extends DecisionOptions = DecisionOptions>
     extends Omit<Input<Options>, "id" | "provider"> {
     readonly id: string | ModelID
@@ -241,10 +279,12 @@ export namespace DecisionModel {
   }
 }
 
+/** DecisionModelSchema — documented for Open MAGO Kit API/type reference. */
 export const DecisionModelSchema = Schema.declare((value): value is DecisionModel => value instanceof DecisionModel, {
   expected: "Decision.Model",
 })
 
+/** DecisionModelOptions — documented for Open MAGO Kit API/type reference. */
 export type DecisionModelOptions<Model> = Model extends DecisionModel<infer Options> ? Options : never
 
 // ---------------------------------------------------------------------------
@@ -285,12 +325,14 @@ export class DecisionUsage extends Schema.Class<DecisionUsage>("Decision.Usage")
   cost: Schema.optional(Schema.Number),
 }) {}
 
+/** DecisionResponse — documented for Open MAGO Kit API/type reference. */
 export class DecisionResponse extends Schema.Class<DecisionResponse>("Decision.Response")({
   answers: Schema.Array(DecisionAnswer),
   usage: Schema.optional(DecisionUsage),
   providerMetadata: Schema.optional(ProviderMetadata),
 }) {}
 
+/** DecisionResponseFor — documented for Open MAGO Kit API/type reference. */
 export type DecisionResponseFor<Questions extends DecisionQuestions> = Omit<DecisionResponse, "answers"> & {
   readonly answers: AnswersFor<Questions>
 }
@@ -318,9 +360,11 @@ const decisionPart = (part: DecisionPartInput): DecisionPart => {
   return { ...rest, media: Media.make(part.media, mediaType) }
 }
 
+/** generate — documented for Open MAGO Kit API/type reference. */
 export function generate<const Model extends DecisionModel, const Questions extends DecisionQuestions>(
   input: DecisionRequestInput<Model, Questions>,
 ): Effect.Effect<DecisionResponseFor<Questions>, AIError, Service>
+/** generate — documented for Open MAGO Kit API/type reference. */
 export function generate(input: DecisionRequestInput) {
   return tryRequest(() => {
     const normalized = request(input)
@@ -329,6 +373,7 @@ export function generate(input: DecisionRequestInput) {
   }).pipe(Effect.flatMap(DecisionClient.generate))
 }
 
+/** Decision — documented for Open MAGO Kit API/type reference. */
 export const Decision = {
   request,
   generate,

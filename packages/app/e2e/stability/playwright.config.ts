@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/stability/playwright.config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import config from "../../playwright.config"
 
 const port = Number(process.env.PLAYWRIGHT_PORT ?? 3000)

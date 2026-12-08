@@ -1,9 +1,16 @@
 /**
+ * @file packages/app/src/shell/panel-motion-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * A flight that has not landed by then lands at once, e.g. in a hidden window whose frames stopped. The slowest
  * flight's spring rests in about 0.6s; the driver stretches this by the global speed and slow motion.
  */
 export const PANEL_FLIGHT_TIMEOUT_MS = 1_500
 
+/** PanelWaiter — documented for Open MAGO Kit API/type reference. */
 export type PanelWaiter = { readonly open: boolean; readonly run: () => void }
 
 /**
@@ -25,6 +32,7 @@ export type PanelMotionState =
     }
   | { readonly status: "disposed" }
 
+/** PanelMotionEvent — documented for Open MAGO Kit API/type reference. */
 export type PanelMotionEvent =
   | { readonly type: "target.changed"; readonly open: boolean; readonly identity: unknown; readonly reduced: boolean }
   /** `current` is the panel's open input when `sync` runs. */
@@ -35,6 +43,7 @@ export type PanelMotionEvent =
   | { readonly type: "flight.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** PanelMotionEffect — documented for Open MAGO Kit API/type reference. */
 export type PanelMotionEffect =
   /** Moves the spring to `open` at once and paints it. */
   | { readonly type: "snap"; readonly open: boolean }
@@ -48,6 +57,7 @@ export type PanelMotionEffect =
   /** Expires `sync` and rest `waiters` on the next microtask. */
   | { readonly type: "expire" }
 
+/** PanelMotionTransition — documented for Open MAGO Kit API/type reference. */
 export type PanelMotionTransition = {
   readonly state: PanelMotionState
   readonly effects: readonly PanelMotionEffect[]
@@ -56,6 +66,7 @@ export type PanelMotionTransition = {
 // No identity matches it, so the first target the driver reports snaps to its state without motion.
 const UNSEEN = Symbol("unseen")
 
+/** createPanelMotionState — documented for Open MAGO Kit API/type reference. */
 export const createPanelMotionState = (open: boolean): PanelMotionState => ({
   status: "rest",
   open,
@@ -66,6 +77,7 @@ export const createPanelMotionState = (open: boolean): PanelMotionState => ({
   waiters: [],
 })
 
+/** DISPOSED_PANEL_MOTION_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_PANEL_MOTION_STATE: PanelMotionState = { status: "disposed" }
 
 const NO_EFFECTS: readonly PanelMotionEffect[] = []
@@ -76,6 +88,7 @@ const LAND: PanelMotionEffect = { type: "land" }
 
 const EXPIRE: readonly PanelMotionEffect[] = [{ type: "expire" }]
 
+/** transitionPanelMotion — documented for Open MAGO Kit API/type reference. */
 export function transitionPanelMotion(state: PanelMotionState, event: PanelMotionEvent): PanelMotionTransition {
   if (state.status === "disposed") return { state, effects: NO_EFFECTS }
 

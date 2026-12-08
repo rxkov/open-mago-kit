@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/network.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Duplex } from "node:stream"
 import { net, session, type WebContents } from "electron"
 import type { RpcClient } from "@opencode/client/effect/api"
@@ -15,8 +21,10 @@ import {
   TunnelUpgradeError,
 } from "./tunnel-client"
 
+/** TunnelUpgradeFailureKind — documented for Open MAGO Kit API/type reference. */
 export { resolveBrowserTunnelUrl, TunnelUpgradeError, type TunnelUpgradeFailureKind } from "./tunnel-client"
 
+/** BrowserNetwork — documented for Open MAGO Kit API/type reference. */
 export type BrowserNetwork = {
   attach(contents: WebContents): () => void
   icon(url: string): Promise<{ mime: string; data: Buffer } | undefined>
@@ -30,6 +38,7 @@ export type BrowserNetwork = {
   readonly streamEnded?: Promise<"closed" | "replaced">
 }
 
+/** createBrowserNetwork — documented for Open MAGO Kit API/type reference. */
 export const createBrowserNetwork = Effect.fn("BrowserNetwork.create")(function* (input: {
   server: ServerEndpoint
   rpc: RpcClient<typeof Browser.Definition, unknown>

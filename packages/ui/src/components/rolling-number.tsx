@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/rolling-number.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, createEffect, createMemo, on, onCleanup } from "solid-js"
 import { frameLoop, prefersReducedMotion, Spring, type DurationOptions } from "../motion"
 
@@ -6,6 +12,7 @@ const settle: DurationOptions = { duration: 0.375, bounce: 0 }
 // A whole number whose changed digits roll: up when it grows, down when it shrinks. Each digit rolls inside its own
 // box on a bounce-free spring, by transform and opacity only, and swaps at once under reduced motion. Digits are
 // tabular, so the width holds while they roll.
+/** RollingNumber — documented for Open MAGO Kit API/type reference. */
 export function RollingNumber(props: { value: number; spring?: DurationOptions; class?: string }) {
   const shown = createMemo<{ text: string; dir: number }>(
     (last) => {

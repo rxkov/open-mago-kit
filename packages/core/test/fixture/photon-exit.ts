@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/photon-exit.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import photon from "@silvia-odwyer/photon-node"
 import { Effect } from "effect"
 import { Photon } from "@opencode/core/image/photon"

@@ -1,9 +1,16 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/sync/catch-up.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as CatchUp from "./catch-up.js"
 
 import type { LanguageModelV3Prompt } from "@ai-sdk/provider"
 import { ConvertToClaudeMessage } from "../language-model/convert-to-claude-message.js"
 import { Fingerprint } from "./fingerprint.js"
 
+/** content — documented for Open MAGO Kit API/type reference. */
 export function content(prompt: LanguageModelV3Prompt, start = 0): ConvertToClaudeMessage.ContentBlock[] {
   const missed = prompt.slice(start)
   const end = Fingerprint.groups(missed).findLast((group) => group.role !== "user")?.end ?? 0

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/updater/action.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { UpdaterState } from "@opencode/plugin/gui/updater"
 import type { WindowUpdaterState } from "./window-machine"
 

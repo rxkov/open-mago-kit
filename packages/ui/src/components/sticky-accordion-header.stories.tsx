@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/sticky-accordion-header.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal } from "solid-js"
 import { Accordion } from "@opencode/ui/accordion"
 import { StickyAccordionHeader } from "./sticky-accordion-header"
@@ -38,6 +44,7 @@ export default {
   },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {
   args: { expanded: false, disabled: false },
   render: (props: { expanded: boolean; disabled: boolean }) => {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/about/notices/dialog.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show } from "solid-js"
 import { Dialog, DialogBody, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
 import { useLanguage } from "@/runtime/i18n/language"
@@ -13,6 +19,7 @@ const texts = crateNotices.texts.map((text) => ({
   crates: [...new Set(crateNotices.crates.filter((crate) => crate.texts.includes(text.id)).map((crate) => crate.name))],
 }))
 
+/** DialogThirdPartyNotices — documented for Open MAGO Kit API/type reference. */
 export default function DialogThirdPartyNotices() {
   const language = useLanguage()
 

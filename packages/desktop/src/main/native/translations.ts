@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/native/translations.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   DESKTOP_NATIVE_ENGLISH,
   DESKTOP_NATIVE_KEYS,
@@ -11,6 +17,7 @@ let bundle: DesktopNativeBundle = { locale: "en", messages: { ...DESKTOP_NATIVE_
 
 const listeners = new Set<() => void>()
 
+/** setNativeTranslations — documented for Open MAGO Kit API/type reference. */
 export function setNativeTranslations(next: DesktopNativeBundle) {
   if (
     next.locale === bundle.locale &&
@@ -25,6 +32,7 @@ export function setNativeTranslations(next: DesktopNativeBundle) {
   return true
 }
 
+/** nativeT — documented for Open MAGO Kit API/type reference. */
 export function nativeT(key: DesktopNativeKey, params?: Record<string, string | number>) {
   return formatDesktopNativeMessage(bundle.messages[key], params)
 }
@@ -60,11 +68,13 @@ export function nativeMessage(key: string) {
   return Object.hasOwn(messages, key) ? messages[key] : undefined
 }
 
+/** nativePluralCategory — documented for Open MAGO Kit API/type reference. */
 export function nativePluralCategory(count: number) {
   return new Intl.PluralRules(DESKTOP_NATIVE_LOCALE_TAGS[bundle.locale]).select(count)
 }
 
 // Same placeholder syntax the renderer's language API resolves, so one catalog serves both hosts.
+/** formatNativeTemplate — documented for Open MAGO Kit API/type reference. */
 export function formatNativeTemplate(template: string, params?: Readonly<Record<string, string | number | boolean>>) {
   if (!params) return template
 

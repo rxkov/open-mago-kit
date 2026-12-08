@@ -1,3 +1,9 @@
+/**
+ * @file packages/latex/src/render.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { renderLatex, renderLatexToString } from "./render"
 

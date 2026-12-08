@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/artifact-view.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   createMemo,
   createSignal,
@@ -73,6 +79,7 @@ type MediaProps = {
   onError: (content: FileContent) => void
 }
 
+/** ArtifactView — documented for Open MAGO Kit API/type reference. */
 export default function ArtifactView(props: {
   session: MountedSession
   screen: SessionScreen

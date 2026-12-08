@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/acp/subprocess.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { InitializeResponse, NewSessionResponse } from "@agentclientprotocol/sdk"
 import fs from "node:fs/promises"
 import os from "node:os"
@@ -43,6 +49,7 @@ type AcpProcess = {
   readonly [Symbol.asyncDispose]: () => Promise<void>
 }
 
+/** createAcpFixture — documented for Open MAGO Kit API/type reference. */
 export async function createAcpFixture(
   options: {
     readonly respond?: (request: unknown) => string | Response | Promise<string | Response>
@@ -121,6 +128,7 @@ async function removeRoot(root: string, deadline = Date.now() + 15_000): Promise
   }
 }
 
+/** initialize — documented for Open MAGO Kit API/type reference. */
 export function initialize(acp: AcpProcess) {
   // A cold agent starts its own server and loads its plugins before it can answer; on the merge lane's loaded box
   // that has taken over 20 s (both sides failed their first request in suites-20261118-210025). The suites' own
@@ -138,10 +146,12 @@ export function initialize(acp: AcpProcess) {
     .then(expectOk)
 }
 
+/** newSession — documented for Open MAGO Kit API/type reference. */
 export function newSession(acp: AcpProcess, cwd: string) {
   return acp.request<NewSessionResponse>("session/new", { cwd, mcpServers: [] }).then(expectOk)
 }
 
+/** expectOk — documented for Open MAGO Kit API/type reference. */
 export function expectOk<T>(response: JsonRpcResponse<T>) {
   if (response.error) throw new Error(`ACP request failed: ${JSON.stringify(response.error)}`)
   if (response.result === undefined) throw new Error("ACP response did not include a result")

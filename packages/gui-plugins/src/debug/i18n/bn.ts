@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/bn.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "ডিবাগ বার টগল করুন",
   providerAriaLabel: "প্রদানকারীর কর্মক্ষমতা নির্ণয়",

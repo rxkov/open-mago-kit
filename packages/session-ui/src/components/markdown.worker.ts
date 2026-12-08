@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown.worker.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /// <reference lib="webworker" />
 
 import { codeToTokens, isSupportedLanguage, LiveTokenizer, type ThemedToken } from "@pierre/highlights"

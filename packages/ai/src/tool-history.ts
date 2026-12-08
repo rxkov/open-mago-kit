@@ -1,8 +1,15 @@
+/**
+ * @file packages/ai/src/tool-history.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type Message, ToolMessage, ToolResultPart, type ToolCallPart } from "./schema/messages.js"
 
 const EMPTY_TOOL_OUTPUT = "(no tool output)"
 const MISSING_TOOL_RESULT = "Tool result missing"
 
+/** normalizeToolHistory — documented for Open MAGO Kit API/type reference. */
 export function normalizeToolHistory(messages: ReadonlyArray<Message>) {
   const normalized: Message[] = []
   const pending = new Map<string, ToolCallPart>()

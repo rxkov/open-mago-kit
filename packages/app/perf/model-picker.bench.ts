@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/perf/model-picker.bench.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Opening, scrolling and selecting in the desktop model picker with 96 models from 19 providers, at 1440×900.
 import { bench, web, type Case } from "@hona/strobe"
 import { draftHref } from "../e2e/utils/app"

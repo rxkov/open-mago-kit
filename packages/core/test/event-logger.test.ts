@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/event-logger.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Effect, Logger } from "effect"
 import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"

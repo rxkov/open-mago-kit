@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/acp/replay.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { SessionMessage } from "@opencode/schema/session-message"
 import path from "node:path"

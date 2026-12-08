@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/extension-load-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long one list read may run before the section offers Retry. */
 export const EXTENSION_LOAD_TIMEOUT_MS = 15_000
 
@@ -28,6 +34,7 @@ export type ExtensionLoadState<T, K> =
   | { readonly status: "error"; readonly issued: number; readonly key: K }
   | { readonly status: "disposed" }
 
+/** ExtensionLoadEvent — documented for Open MAGO Kit API/type reference. */
 export type ExtensionLoadEvent<T, K> =
   | { readonly type: "target.synced"; readonly key: K }
   /** A config or plugin event for this list, or the event stream reconnected. */
@@ -38,19 +45,23 @@ export type ExtensionLoadEvent<T, K> =
   | { readonly type: "load.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** ExtensionLoadEffect — documented for Open MAGO Kit API/type reference. */
 export type ExtensionLoadEffect<K> =
   | { readonly type: "run"; readonly attempt: number; readonly key: K; readonly timeoutMs: number }
   | { readonly type: "abort"; readonly attempt: number }
 
+/** ExtensionLoadTransition — documented for Open MAGO Kit API/type reference. */
 export type ExtensionLoadTransition<T, K> = {
   readonly state: ExtensionLoadState<T, K>
   readonly effects: readonly ExtensionLoadEffect<K>[]
 }
 
+/** createExtensionLoadState — documented for Open MAGO Kit API/type reference. */
 export function createExtensionLoadState<T, K>(): ExtensionLoadState<T, K> {
   return { status: "idle", issued: 0 }
 }
 
+/** transitionExtensionLoad — documented for Open MAGO Kit API/type reference. */
 export function transitionExtensionLoad<T, K>(
   state: ExtensionLoadState<T, K>,
   event: ExtensionLoadEvent<T, K>,

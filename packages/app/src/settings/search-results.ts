@@ -1,8 +1,15 @@
+/**
+ * @file packages/app/src/settings/search-results.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import fuzzysort from "fuzzysort"
 import type { IconProps } from "@opencode/ui/icon"
 import type { SettingsView } from "./surface"
 import type { LocalProject } from "@/shell/state/layout"
 
+/** SettingsSearchResult — documented for Open MAGO Kit API/type reference. */
 export type SettingsSearchResult = {
   id: string
   title: string
@@ -21,6 +28,7 @@ export type SettingsSearchResult = {
   view: SettingsView
 }
 
+/** rankSettings — documented for Open MAGO Kit API/type reference. */
 export function rankSettings(query: string, items: SettingsSearchResult[]) {
   const value = normalize(query)
 

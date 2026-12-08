@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/app/src/session/composer/queue-panel.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The list scrolls under a fade that would cut a ring drawn outside a control, so rings sit inside each control and
    focus scrolls a row clear of the 8px and 12px fades. */
 [data-slot="session-queue-list"] {

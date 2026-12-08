@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/script/copy-icons.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { $ } from "bun"
 import { resolveChannel } from "./utils"
 

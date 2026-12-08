@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/menus.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { navMenusOnIntent } from "~/component/site/nav-intent"
 import { addMenuCloser, runMenuClosers } from "~/component/site/menu-closers"
 import type { SheetControl } from "~/component/site/sheet-motion"
@@ -25,6 +31,7 @@ export function closeMenus() {
   $$(":popover-open").forEach((popover) => popover.hidePopover())
 }
 
+/** startMenus — documented for Open MAGO Kit API/type reference. */
 export function startMenus() {
   phoneMenu()
   languagePicker()

@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/electron-builder.config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { copyFile, readdir, stat } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -234,6 +240,7 @@ const getBase = (appId: string): Configuration => {
   }
 }
 
+/** getConfig — documented for Open MAGO Kit API/type reference. */
 export function getConfig() {
   const channel = resolveChannel()
   const appId = APP_IDS[channel]

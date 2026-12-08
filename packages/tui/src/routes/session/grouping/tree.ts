@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/grouping/tree.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type GroupNode<Entry, Kind extends string> =
   | { readonly type: "entry"; readonly entry: Entry; readonly size: 1 }
   | {

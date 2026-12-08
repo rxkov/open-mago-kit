@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/composer-adapter.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Predicate } from "effect"
 import { base64Encode } from "@opencode/util/encode"
 import { Session } from "@opencode/schema/session"
@@ -28,6 +34,7 @@ import {
 const PHASES = { "worktree.create": "worktree", "mcp.prepare": "mcp", "session.create": "session" } as const
 
 // Lives in the draft's tab memory, so an attempt outlives the draft screen that the pending tab replaces.
+/** createNewSessionStartStore — documented for Open MAGO Kit API/type reference. */
 export function createNewSessionStartStore() {
   const [state, setState] = createSignal(createNewSessionStartState())
   // Only one attempt is active at a time, and one that has settled runs no further effects.
@@ -71,10 +78,12 @@ export function createNewSessionStartStore() {
   }
 }
 
+/** NewSessionStartStore — documented for Open MAGO Kit API/type reference. */
 export type NewSessionStartStore = ReturnType<typeof createNewSessionStartStore>
 
 type Started = Awaited<ReturnType<NewSessionComposerAdapter["start"]>>
 
+/** createNewSessionComposerAdapter — documented for Open MAGO Kit API/type reference. */
 export function createNewSessionComposerAdapter(props: {
   draftID: string
   worktree: () => string

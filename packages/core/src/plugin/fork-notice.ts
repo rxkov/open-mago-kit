@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/fork-notice.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ForkNoticePlugin from "./fork-notice.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -12,6 +18,7 @@ This conversation is a fork of another conversation, copied up to the previous m
 - If it's unclear whether this fork or the original should do something, ask.
 </fork-notice>`
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.fork-notice",
   effect: Effect.fn(function* (ctx) {

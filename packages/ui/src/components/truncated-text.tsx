@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/truncated-text.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createResizeObserver } from "@solid-primitives/resize-observer"
 import { createEffect, on } from "solid-js"
 import { createStore } from "solid-js/store"

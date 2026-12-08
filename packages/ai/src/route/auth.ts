@@ -1,7 +1,14 @@
+/**
+ * @file packages/ai/src/route/auth.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Config, Effect, Option, Redacted } from "effect"
 import { Headers } from "effect/http"
 import { AuthenticationError, AIError, type HttpOptions } from "../schema/index.js"
 
+/** MissingCredentialError — documented for Open MAGO Kit API/type reference. */
 export class MissingCredentialError extends Error {
   readonly _tag = "MissingCredentialError"
 
@@ -13,10 +20,13 @@ export class MissingCredentialError extends Error {
   }
 }
 
+/** CredentialError — documented for Open MAGO Kit API/type reference. */
 export type CredentialError = MissingCredentialError | Config.ConfigError
+/** AuthError — documented for Open MAGO Kit API/type reference. */
 export type AuthError = CredentialError | AIError
 type Secret = string | Redacted.Redacted | Config.Config<string | Redacted.Redacted>
 
+/** AuthInput — documented for Open MAGO Kit API/type reference. */
 export interface AuthInput {
   readonly request: { readonly http?: HttpOptions }
   readonly method: "POST" | "GET" | "PUT" | "DELETE"
@@ -25,6 +35,7 @@ export interface AuthInput {
   readonly headers: Headers.Headers
 }
 
+/** Credential — documented for Open MAGO Kit API/type reference. */
 export interface Credential {
   readonly load: Effect.Effect<Redacted.Redacted, CredentialError>
   readonly orElse: (that: Credential) => Credential
@@ -33,6 +44,7 @@ export interface Credential {
   readonly pipe: <A>(f: (self: Credential) => A) => A
 }
 
+/** Definition — documented for Open MAGO Kit API/type reference. */
 export interface Definition {
   readonly apply: (input: AuthInput) => Effect.Effect<Headers.Headers, AuthError>
   readonly andThen: (that: Definition) => Definition
@@ -82,13 +94,16 @@ const credentialFromSecret = (secret: Secret, source: string) => {
   )
 }
 
+/** value — documented for Open MAGO Kit API/type reference. */
 export const value = (secret: string, source = "value") => credentialFromSecret(secret, source)
 
+/** optional — documented for Open MAGO Kit API/type reference. */
 export const optional = (secret: Secret | undefined, source = "optional value") =>
   secret === undefined
     ? credential(Effect.fail(new MissingCredentialError(source)))
     : credentialFromSecret(secret, source)
 
+/** config — documented for Open MAGO Kit API/type reference. */
 export const config = (name: string) =>
   credential(
     Effect.gen(function* () {
@@ -98,17 +113,23 @@ export const config = (name: string) =>
     }),
   )
 
+/** effect — documented for Open MAGO Kit API/type reference. */
 export const effect = (load: Effect.Effect<Redacted.Redacted, CredentialError>) => credential(load)
 
+/** none — documented for Open MAGO Kit API/type reference. */
 export const none = auth((input) => Effect.succeed(input.headers))
 
+/** headers — documented for Open MAGO Kit API/type reference. */
 export const headers = (input: Headers.Input) =>
   auth((inputAuth) => Effect.succeed(Headers.setAll(inputAuth.headers, input)))
 
+/** remove — documented for Open MAGO Kit API/type reference. */
 export const remove = (name: string) => auth((input) => Effect.succeed(Headers.remove(input.headers, name)))
 
+/** custom — documented for Open MAGO Kit API/type reference. */
 export const custom = (apply: (input: AuthInput) => Effect.Effect<Headers.Headers, AIError>) => auth(apply)
 
+/** passthrough — documented for Open MAGO Kit API/type reference. */
 export const passthrough = none
 
 const credentialInput = (source: Secret | Credential) =>
@@ -116,13 +137,18 @@ const credentialInput = (source: Secret | Credential) =>
     ? credentialFromSecret(source, "value")
     : source
 
+/** bearer — documented for Open MAGO Kit API/type reference. */
 export function bearer(source: Secret | Credential): Definition
+/** bearer — documented for Open MAGO Kit API/type reference. */
 export function bearer(source: Secret | Credential) {
   return credentialInput(source).bearer()
 }
 
+/** header — documented for Open MAGO Kit API/type reference. */
 export function header(name: string): (source: Secret | Credential) => Definition
+/** header — documented for Open MAGO Kit API/type reference. */
 export function header(name: string, source: Secret | Credential): Definition
+/** header — documented for Open MAGO Kit API/type reference. */
 export function header(name: string, source?: Secret | Credential) {
   if (source === undefined) {
     return (next: Secret | Credential) => credentialInput(next).header(name)
@@ -130,8 +156,11 @@ export function header(name: string, source?: Secret | Credential) {
   return credentialInput(source).header(name)
 }
 
+/** bearerHeader — documented for Open MAGO Kit API/type reference. */
 export function bearerHeader(name: string): (source: Secret | Credential) => Definition
+/** bearerHeader — documented for Open MAGO Kit API/type reference. */
 export function bearerHeader(name: string, source: Secret | Credential): Definition
+/** bearerHeader — documented for Open MAGO Kit API/type reference. */
 export function bearerHeader(name: string, source?: Secret | Credential) {
   const render = (input: Secret | Credential) =>
     fromCredential(credentialInput(input), (secret) => ({ [name]: `Bearer ${secret}` }))
@@ -141,7 +170,9 @@ export function bearerHeader(name: string, source?: Secret | Credential) {
 
 /** `Authorization: <scheme> <secret>` for providers whose scheme is not `Bearer`, such as Deepgram's `Token`. */
 export function scheme(name: string): (source: Secret | Credential) => Definition
+/** scheme — documented for Open MAGO Kit API/type reference. */
 export function scheme(name: string, source: Secret | Credential): Definition
+/** scheme — documented for Open MAGO Kit API/type reference. */
 export function scheme(name: string, source?: Secret | Credential) {
   const render = (input: Secret | Credential) =>
     fromCredential(credentialInput(input), (secret) => ({ authorization: `${name} ${secret}` }))
@@ -156,6 +187,7 @@ const toAIError = (error: AuthError): AIError => {
   return new AIError({ reason: new AuthenticationError({ message, cause: error }) })
 }
 
+/** toEffect — documented for Open MAGO Kit API/type reference. */
 export const toEffect =
   (input: Definition) =>
   (authInput: AuthInput): Effect.Effect<Headers.Headers, AIError> =>

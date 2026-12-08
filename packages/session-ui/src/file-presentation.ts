@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/file-presentation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type PresentationFileDiff = {
   file?: string
   patch?: string
@@ -8,6 +14,7 @@ export type PresentationFileDiff = {
   status?: "added" | "deleted" | "modified"
 }
 
+/** PresentationFileContent — documented for Open MAGO Kit API/type reference. */
 export type PresentationFileContent = {
   type: "text" | "binary"
   content: string
@@ -21,6 +28,7 @@ type FilePartSourceText = {
   end: number
 }
 
+/** FilePartSource — documented for Open MAGO Kit API/type reference. */
 export type FilePartSource =
   | { type: "file"; text: FilePartSourceText; path: string }
   | {

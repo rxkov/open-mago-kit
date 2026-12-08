@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/pane-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { TerminalFailure, TerminalSize } from "./connection"
 import { createDispatch } from "./dispatch"
 
@@ -35,6 +41,7 @@ export type PaneState<T> =
   | { readonly status: "failed"; readonly failure: TerminalFailure; readonly term: T | undefined }
   | { readonly status: "disposed" }
 
+/** PaneEvent — documented for Open MAGO Kit API/type reference. */
 export type PaneEvent<L, T> =
   | { readonly type: "mounted" }
   | { readonly type: "ghostty.loaded"; readonly loaded: L }
@@ -54,6 +61,7 @@ export type PaneEvent<L, T> =
   | { readonly type: "size.debounced"; readonly seq: number }
   | { readonly type: "disposed" }
 
+/** PaneEffect — documented for Open MAGO Kit API/type reference. */
 export type PaneEffect<L> =
   /** Loads ghostty-web, and times out as `phase.timed-out` `loading`. */
   | { readonly type: "load-ghostty"; readonly timeoutMs: number }
@@ -75,6 +83,7 @@ export type PaneEffect<L> =
   /** Stops, then disposes the emulator, its listeners and focus timers. */
   | { readonly type: "release" }
 
+/** PaneTransition — documented for Open MAGO Kit API/type reference. */
 export type PaneTransition<L, T> = {
   readonly state: PaneState<T>
   readonly effects: readonly PaneEffect<L>[]
@@ -92,6 +101,7 @@ const RELEASE_AND_FAIL: readonly PaneEffect<never>[] = [{ type: "release" }, { t
 
 const RELEASE: readonly PaneEffect<never>[] = [{ type: "release" }]
 
+/** initialPaneState — documented for Open MAGO Kit API/type reference. */
 export const initialPaneState: PaneState<never> = { status: "idle" }
 
 /**

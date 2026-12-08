@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/review-focus-driver.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, onCleanup, untrack, type Accessor } from "solid-js"
 import {
   INITIAL_REVIEW_FOCUS_STATE,
@@ -34,6 +40,7 @@ type ReviewFocusDriverInput = {
 
 // Reveals a parent's focused comment: waits for it to render (DOM mutations, `poke`), scrolls to it, and clears
 // the parent's request once it is shown, unavailable or timed out.
+/** createReviewFocusDriver — documented for Open MAGO Kit API/type reference. */
 export function createReviewFocusDriver(input: ReviewFocusDriverInput) {
   const [focusState, setFocusState] = createSignal(INITIAL_REVIEW_FOCUS_STATE)
 

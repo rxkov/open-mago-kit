@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/deferred-menu-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long a chosen item waits for the closing menu to return focus before it runs anyway. */
 export const DEFERRED_MENU_FALLBACK_MS = 50
 
@@ -30,6 +36,7 @@ export type DeferredMenuState<T> =
     }
   | { readonly status: "disposed" }
 
+/** DeferredMenuEvent — documented for Open MAGO Kit API/type reference. */
 export type DeferredMenuEvent<T> =
   | { readonly type: "hover"; readonly hover: boolean }
   | { readonly type: "arm"; readonly intent: DeferredMenuIntent }
@@ -49,21 +56,25 @@ export type DeferredMenuEvent<T> =
   | { readonly type: "timer.fired"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** DeferredMenuEffect — documented for Open MAGO Kit API/type reference. */
 export type DeferredMenuEffect<T> =
   | { readonly type: "open.new-tab" }
   | { readonly type: "timer.start"; readonly attempt: number; readonly delay: number }
   | { readonly type: "timer.stop" }
   | { readonly type: "run.choice"; readonly choice: T }
 
+/** DeferredMenuTransition — documented for Open MAGO Kit API/type reference. */
 export type DeferredMenuTransition<T> = {
   readonly state: DeferredMenuState<T>
   readonly effects: readonly DeferredMenuEffect<T>[]
 }
 
+/** createDeferredMenuState — documented for Open MAGO Kit API/type reference. */
 export function createDeferredMenuState<T>(): DeferredMenuState<T> {
   return { status: "closed", attempt: 0, hover: false, armed: undefined }
 }
 
+/** transitionDeferredMenu — documented for Open MAGO Kit API/type reference. */
 export function transitionDeferredMenu<T>(
   state: DeferredMenuState<T>,
   event: DeferredMenuEvent<T>,
@@ -122,6 +133,7 @@ export function selectDeferredMenuOpen<T>(state: DeferredMenuState<T>) {
   return state.status === "open" || (state.status === "closing" && state.shown)
 }
 
+/** selectDeferredMenuHover — documented for Open MAGO Kit API/type reference. */
 export function selectDeferredMenuHover<T>(state: DeferredMenuState<T>) {
   return state.status !== "disposed" && state.hover
 }

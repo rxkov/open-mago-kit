@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/popover-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How the details popover opened: a pointer focuses the popover itself, the keyboard its first row. */
 export type DetailsPopoverVia = "pointer" | "keyboard"
 
@@ -17,6 +23,7 @@ export type DetailsPopoverState =
     }
   | { readonly status: "disposed" }
 
+/** DetailsPopoverEvent — documented for Open MAGO Kit API/type reference. */
 export type DetailsPopoverEvent =
   /** The trigger opened the popover. */
   | { readonly type: "opened"; readonly via: DetailsPopoverVia }
@@ -29,16 +36,19 @@ export type DetailsPopoverEvent =
   | { readonly type: "focus.due"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** DetailsPopoverEffect — documented for Open MAGO Kit API/type reference. */
 export type DetailsPopoverEffect =
   | { readonly type: "schedule-focus"; readonly attempt: number }
   | { readonly type: "cancel-focus" }
   | { readonly type: "focus-content" }
 
+/** DetailsPopoverTransition — documented for Open MAGO Kit API/type reference. */
 export type DetailsPopoverTransition = {
   readonly state: DetailsPopoverState
   readonly effects: readonly DetailsPopoverEffect[]
 }
 
+/** initialDetailsPopoverState — documented for Open MAGO Kit API/type reference. */
 export const initialDetailsPopoverState: DetailsPopoverState = { status: "closed", issued: 0 }
 
 const NONE: readonly DetailsPopoverEffect[] = []
@@ -47,6 +57,7 @@ const CANCEL_FOCUS: readonly DetailsPopoverEffect[] = [{ type: "cancel-focus" }]
 
 const FOCUS_CONTENT: readonly DetailsPopoverEffect[] = [{ type: "focus-content" }]
 
+/** transitionDetailsPopover — documented for Open MAGO Kit API/type reference. */
 export function transitionDetailsPopover(
   state: DetailsPopoverState,
   event: DetailsPopoverEvent,
@@ -87,6 +98,7 @@ export function transitionDetailsPopover(
   return { state, effects: NONE }
 }
 
+/** detailsPopoverOpen — documented for Open MAGO Kit API/type reference. */
 export function detailsPopoverOpen(state: DetailsPopoverState) {
   return state.status === "open"
 }

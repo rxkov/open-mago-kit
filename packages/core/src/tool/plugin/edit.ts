@@ -1,4 +1,10 @@
 /**
+ * @file packages/core/src/tool/plugin/edit.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Model-facing exact-edit leaf. Relative paths resolve within the active
  * Location. Absolute paths inside that Location are accepted, while explicit
  * absolute external paths retain mutation capability through a separate
@@ -18,8 +24,10 @@ import { FileWrite } from "../../file-write.js"
 import { Permission } from "../../permission.js"
 import { fileDiff } from "./file-diff.js"
 
+/** name — documented for Open MAGO Kit API/type reference. */
 export const name = "edit"
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = Schema.Struct({
   path: Schema.String.annotate({
     description: "File to edit",
@@ -32,7 +40,9 @@ export const Input = Schema.Struct({
   }),
 })
 
+/** Output — documented for Open MAGO Kit API/type reference. */
 export const Output = Schema.String
+/** Output — documented for Open MAGO Kit API/type reference. */
 export type Output = typeof Output.Type
 
 const crlf = "\r\n"
@@ -255,6 +265,7 @@ const countBefore = (positions: number[], offset: number) => {
 // TODO: Add snapshots / undo after design exists.
 // TODO: Add LSP notification and diagnostics after LSP runtime exists.
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.edit",
   effect: Effect.fn("EditTool.Plugin")(function* (ctx: Context) {

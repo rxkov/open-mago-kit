@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/lifecycle/desktop-initialization.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as DesktopInitialization from "./desktop-initialization"
 
 import { app } from "electron"
@@ -11,12 +17,15 @@ import {
   prepareDesktop,
 } from "./environment"
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly version: string
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("opencode/desktop/DesktopInitialization") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {

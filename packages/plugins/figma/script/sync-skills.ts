@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file packages/plugins/figma/script/sync-skills.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import { $ } from "bun"
 import { cp, mkdtemp, readdir, rm } from "node:fs/promises"

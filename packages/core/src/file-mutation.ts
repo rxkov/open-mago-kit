@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/file-mutation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as FileMutation from "./file-mutation.js"
 
 import { isUtf8 } from "node:buffer"
@@ -11,18 +17,22 @@ import type { Files } from "./environment/index.js"
 import { FileAccess } from "./file-access.js"
 import { AbsolutePath } from "./schema.js"
 
+/** Target — documented for Open MAGO Kit API/type reference. */
 export type Target = Pick<FileAccess.Target, "absolute" | "resource" | "environment">
 
+/** WriteInput — documented for Open MAGO Kit API/type reference. */
 export interface WriteInput {
   readonly target: Target
   readonly content: string | Uint8Array
 }
 
+/** TextWriteInput — documented for Open MAGO Kit API/type reference. */
 export interface TextWriteInput {
   readonly target: Target
   readonly content: string
 }
 
+/** WriteResult — documented for Open MAGO Kit API/type reference. */
 export interface WriteResult {
   readonly operation: "write"
   readonly target: string
@@ -30,10 +40,12 @@ export interface WriteResult {
   readonly existed: boolean
 }
 
+/** TextWriteResult — documented for Open MAGO Kit API/type reference. */
 export interface TextWriteResult extends WriteResult {
   readonly bom: boolean
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /**
    * Serialize a complete read/prepare/write mutation transaction by file. A typed path is located first, so it
@@ -51,8 +63,10 @@ export interface Interface {
   ) => Effect.Effect<TextWriteResult, Environment.WrongKind | Environment.Failed>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/FileMutation") {}
 
+/** InvalidUtf8Error — documented for Open MAGO Kit API/type reference. */
 export class InvalidUtf8Error extends Schema.TaggedError<InvalidUtf8Error>()("FileMutation.InvalidUtf8Error", {
   path: Schema.String,
 }) {
@@ -61,6 +75,7 @@ export class InvalidUtf8Error extends Schema.TaggedError<InvalidUtf8Error>()("Fi
   }
 }
 
+/** readText — documented for Open MAGO Kit API/type reference. */
 export const readText = Effect.fn("FileMutation.readText")(function* (files: Files, target: string) {
   return Bom.decodeBytes((yield* files.read(target)).bytes)
 })
@@ -72,11 +87,13 @@ export const readEditableText = Effect.fn("FileMutation.readEditableText")(funct
   return Bom.decodeBytes(bytes)
 })
 
+/** readOptionalText — documented for Open MAGO Kit API/type reference. */
 export const readOptionalText = Effect.fn("FileMutation.readOptionalText")(function* (files: Files, target: string) {
   const result = yield* files.read(target).pipe(Effect.catchTag("Environment.NotFound", () => Effect.undefined))
   return result ? Bom.decodeBytes(result.bytes) : undefined
 })
 
+/** syncTextBom — documented for Open MAGO Kit API/type reference. */
 export const syncTextBom = Effect.fn("FileMutation.syncTextBom")(function* (
   files: Files,
   target: string,
@@ -181,6 +198,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({ service: Service, layer, deps: [FileAccess.node, transactionLocksNode] })
 
 /**

@@ -1,9 +1,17 @@
+/**
+ * @file packages/gui-plugins/src/browser/cdp.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { WebContents } from "electron"
 import type { ProtocolMapping } from "devtools-protocol/types/protocol-mapping.js"
 import { protocolError } from "./errors"
 
+/** Cdp — documented for Open MAGO Kit API/type reference. */
 export type Cdp = ReturnType<typeof createCdp>
 
+/** createCdp — documented for Open MAGO Kit API/type reference. */
 export function createCdp(contents: WebContents) {
   const listeners = new Map<string, Set<(params: unknown, sessionID?: string) => void>>()
   const sessions = new Set([""])
@@ -68,6 +76,7 @@ export function createCdp(contents: WebContents) {
   }
 }
 
+/** abortError — documented for Open MAGO Kit API/type reference. */
 export function abortError(signal: AbortSignal) {
   if (signal.aborted)
     throw new Error(
@@ -75,6 +84,7 @@ export function abortError(signal: AbortSignal) {
     )
 }
 
+/** waitFor — documented for Open MAGO Kit API/type reference. */
 export async function waitFor(check: () => boolean | Promise<boolean>, signal: AbortSignal, timeoutMs = 10_000) {
   const deadline = Date.now() + timeoutMs
   const timeout = () => new Error(`Condition was not met within ${timeoutMs} ms.`)

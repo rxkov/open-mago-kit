@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/regression/mobile-session.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test, type Locator, type Page } from "@playwright/test"
 import { seed, sessionHref, type SeedInput } from "../utils/app"
 import { browseFiles, openFileLauncher } from "../utils/side-panel"

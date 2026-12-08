@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/tests/tool-pane-panel-view.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { toolPaneEvent, toolPaneHash, validToolPaneEvent } from "./fixtures/tool-pane"
 import { toolPaneEventsFromInput, toolPanePanelView } from "../tool-pane"

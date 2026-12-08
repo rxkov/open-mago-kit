@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/script/utils.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { chmod, copyFile, mkdtemp, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
@@ -7,8 +13,10 @@ const CLI_VERSION = "dev"
 
 const Manifest = Schema.fromJsonString(Schema.Struct({ version: Schema.NonEmptyString }))
 
+/** Channel — documented for Open MAGO Kit API/type reference. */
 export type Channel = "dev" | "beta" | "prod"
 
+/** resolveChannel — documented for Open MAGO Kit API/type reference. */
 export function resolveChannel(): Channel {
   const raw = process.env.OPENCODE_CHANNEL
 
@@ -19,6 +27,7 @@ export function resolveChannel(): Channel {
   return "dev"
 }
 
+/** CLI_BINARIES — documented for Open MAGO Kit API/type reference. */
 export const CLI_BINARIES: Array<{ target: string; package: string; os: string; cpu: string }> = [
   {
     target: "darwin-arm64",
@@ -69,6 +78,7 @@ function nativeTarget() {
   throw new Error(`Unsupported platform: ${platform}/${arch}`)
 }
 
+/** getCurrentCli — documented for Open MAGO Kit API/type reference. */
 export function getCurrentCli(target = process.env.OPENCODE_TARGET ?? nativeTarget()) {
   const binaryConfig = CLI_BINARIES.find((item) => item.target === target)
 
@@ -77,12 +87,14 @@ export function getCurrentCli(target = process.env.OPENCODE_TARGET ?? nativeTarg
   return binaryConfig
 }
 
+/** nodePtyPackage — documented for Open MAGO Kit API/type reference. */
 export function nodePtyPackage(target?: string) {
   const cli = getCurrentCli(target)
 
   return `@lydell/node-pty-${cli.os}-${cli.cpu}`
 }
 
+/** downloadCliToResources — documented for Open MAGO Kit API/type reference. */
 export async function downloadCliToResources(version = CLI_VERSION, dest = windowsify("resources/opencode-cli")) {
   const { $ } = await import("bun")
   const cli = getCurrentCli()
@@ -98,6 +110,7 @@ export async function downloadCliToResources(version = CLI_VERSION, dest = windo
   console.log(`Copied ${cli.package}@${version} to ${dest}`)
 }
 
+/** copyBuiltCliToResources — documented for Open MAGO Kit API/type reference. */
 export async function copyBuiltCliToResources(root: string, dest = windowsify("resources/opencode-cli")) {
   const cli = getCurrentCli()
   const directory = cli.package.replace("@opencode/", "")
@@ -120,6 +133,7 @@ async function copyCliToResources(pkg: string, dest: string) {
   await Bun.write(versionFile(dest), manifest.version)
 }
 
+/** versionFile — documented for Open MAGO Kit API/type reference. */
 export function versionFile(cli: string) {
   return join(dirname(cli), "opencode-cli.version")
 }
@@ -132,6 +146,7 @@ async function prepareCli(dest: string) {
   if (process.platform === "darwin") await $`codesign --force --sign - ${dest}`
 }
 
+/** windowsify — documented for Open MAGO Kit API/type reference. */
 export function windowsify(path: string) {
   if (path.endsWith(".exe")) return path
 

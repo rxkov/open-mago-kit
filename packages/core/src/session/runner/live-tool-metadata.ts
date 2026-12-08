@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/runner/live-tool-metadata.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as LiveToolMetadata from "./live-tool-metadata.js"
 
 import type { Tool } from "../../tool.js"
@@ -10,12 +16,14 @@ import type { SessionMessage } from "../message.js"
  */
 const live = new Map<string, Map<string, Tool.Metadata>>()
 
+/** set — documented for Open MAGO Kit API/type reference. */
 export function set(messageID: string, callID: string, metadata: Tool.Metadata) {
   const calls = live.get(messageID) ?? new Map<string, Tool.Metadata>()
   calls.set(callID, metadata)
   live.set(messageID, calls)
 }
 
+/** clear — documented for Open MAGO Kit API/type reference. */
 export function clear(messageID: string, callID?: string) {
   if (callID === undefined) return void live.delete(messageID)
   const calls = live.get(messageID)
@@ -24,8 +32,11 @@ export function clear(messageID: string, callID?: string) {
   if (calls.size === 0) live.delete(messageID)
 }
 
+/** overlay — documented for Open MAGO Kit API/type reference. */
 export function overlay(message: SessionMessage.Info): SessionMessage.Info
+/** overlay — documented for Open MAGO Kit API/type reference. */
 export function overlay(message: SessionMessage.MediaInfo): SessionMessage.MediaInfo
+/** overlay — documented for Open MAGO Kit API/type reference. */
 export function overlay(message: SessionMessage.Info | SessionMessage.MediaInfo) {
   if (message.type !== "assistant") return message
   const calls = live.get(message.id)

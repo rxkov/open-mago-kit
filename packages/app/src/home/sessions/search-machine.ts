@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/home/sessions/search-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { looksLikeSessionID } from "@/session/search"
 import type { HomeSessionRecord } from "./records"
 
+/** HOME_SESSION_LOOKUP_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const HOME_SESSION_LOOKUP_TIMEOUT_MS = 10_000
 
 type SearchFields = {
@@ -23,6 +30,7 @@ export type HomeSessionSearchState =
   | (SearchFields & { readonly status: "found"; readonly exact: HomeSessionRecord })
   | { readonly status: "disposed" }
 
+/** HomeSessionSearchEvent — documented for Open MAGO Kit API/type reference. */
 export type HomeSessionSearchEvent =
   | { readonly type: "scope.changed"; readonly scope: string; readonly connected: boolean }
   | { readonly type: "focused" }
@@ -36,10 +44,12 @@ export type HomeSessionSearchEvent =
   | { readonly type: "lookup.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** HomeSessionSearchEffect — documented for Open MAGO Kit API/type reference. */
 export type HomeSessionSearchEffect =
   | { readonly type: "lookup.start"; readonly attempt: number; readonly sessionID: string; readonly timeoutMs: number }
   | { readonly type: "lookup.abort" }
 
+/** HomeSessionSearchTransition — documented for Open MAGO Kit API/type reference. */
 export type HomeSessionSearchTransition = {
   readonly state: HomeSessionSearchState
   readonly effects: readonly HomeSessionSearchEffect[]
@@ -47,6 +57,7 @@ export type HomeSessionSearchTransition = {
 
 type LiveState = Exclude<HomeSessionSearchState, { status: "disposed" }>
 
+/** INITIAL_HOME_SESSION_SEARCH_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_HOME_SESSION_SEARCH_STATE: HomeSessionSearchState = Object.freeze({
   status: "idle",
   scope: "",
@@ -63,6 +74,7 @@ const NONE: readonly HomeSessionSearchEffect[] = Object.freeze([])
 
 const ABORT: readonly HomeSessionSearchEffect[] = Object.freeze([{ type: "lookup.abort" }])
 
+/** transitionHomeSessionSearch — documented for Open MAGO Kit API/type reference. */
 export function transitionHomeSessionSearch(
   state: HomeSessionSearchState,
   event: HomeSessionSearchEvent,
@@ -101,26 +113,32 @@ export function transitionHomeSessionSearch(
   return { state: { ...fields(state), status: "idle" }, effects: event.type === "lookup.timed-out" ? ABORT : NONE }
 }
 
+/** selectSearchValue — documented for Open MAGO Kit API/type reference. */
 export function selectSearchValue(state: HomeSessionSearchState) {
   return state.status === "disposed" ? "" : state.value
 }
 
+/** selectSearchQuery — documented for Open MAGO Kit API/type reference. */
 export function selectSearchQuery(state: HomeSessionSearchState) {
   return selectSearchValue(state).trim()
 }
 
+/** selectSearchOpen — documented for Open MAGO Kit API/type reference. */
 export function selectSearchOpen(state: HomeSessionSearchState) {
   return state.status !== "disposed" && state.focused && selectSearchQuery(state).length > 0
 }
 
+/** selectSearchLookingUp — documented for Open MAGO Kit API/type reference. */
 export function selectSearchLookingUp(state: HomeSessionSearchState) {
   return state.status === "looking-up"
 }
 
+/** selectSearchExact — documented for Open MAGO Kit API/type reference. */
 export function selectSearchExact(state: HomeSessionSearchState) {
   return state.status === "found" ? state.exact : undefined
 }
 
+/** selectSearchHighlighted — documented for Open MAGO Kit API/type reference. */
 export function selectSearchHighlighted(state: HomeSessionSearchState) {
   return state.status === "disposed" ? "" : state.highlighted
 }

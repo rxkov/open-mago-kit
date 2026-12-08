@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""
+Module: packages/mago-kit-ui/src/osint/cpf/cpf_stages_pt.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from osint.cpf.cpf_services import PORTAL_TRANSPARENCIA_BASE, _fetch_json, _pt_headers
 
 

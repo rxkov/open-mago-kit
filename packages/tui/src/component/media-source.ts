@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/media-source.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { mediaHashFromUri } from "@opencode/client"
 import { createEffect, createSignal, on, onCleanup, useContext, type Accessor } from "solid-js"
 import { ClientContext } from "../context/client"

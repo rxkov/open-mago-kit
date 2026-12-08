@@ -1,3 +1,9 @@
+/**
+ * @file services/site/script/css-variants-plugin.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Production CSS plugins shared by the site's build (vite.config.ts) and the docs' own build
 // (src/docs/script/build.ts), so both ship the same stylesheets for the same settings.
 import { readdirSync, readFileSync } from "node:fs"

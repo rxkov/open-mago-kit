@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/electron-workers.fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createServer } from "node:http"
 import electron from "electron"
 import { createCdp } from "./cdp"

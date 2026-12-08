@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/test/global-roots.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import os from "os"
 import path from "path"

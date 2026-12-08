@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/plugin/module.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createRequire, isBuiltin } from "node:module"
 import {
   evaluatePluginBundle,

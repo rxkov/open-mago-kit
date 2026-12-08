@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/zht.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "所有檔案",
   "tab.notFound": "找不到檔案：{{name}}",

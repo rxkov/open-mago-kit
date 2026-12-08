@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/platform/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Platform } from "@opencode/app/desktop"
 import type { ElectronAPI } from "../api-types"
 import { setPinchZoomEnabled, setZoomLevel, webviewZoom, zoomLevel } from "../window/zoom"
@@ -10,11 +16,13 @@ import { createDesktopMenuAction } from "./menu"
 import { createDesktopNotify } from "./notifications"
 import { createDesktopStorage } from "./storage"
 
+/** DesktopWindowState — documented for Open MAGO Kit API/type reference. */
 export type DesktopWindowState = {
   id: string
   version: string
 }
 
+/** createDesktopPlatform — documented for Open MAGO Kit API/type reference. */
 export function createDesktopPlatform(api: ElectronAPI, windowState: DesktopWindowState): Platform {
   const os = desktopOS()
 

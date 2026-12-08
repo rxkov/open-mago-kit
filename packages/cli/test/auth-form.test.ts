@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/auth-form.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Effect } from "effect"
 import type { FormFields } from "@opencode/client"

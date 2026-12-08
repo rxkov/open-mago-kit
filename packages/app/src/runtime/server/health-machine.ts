@@ -1,7 +1,14 @@
+/**
+ * @file packages/app/src/runtime/server/health-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { endpointCredentials } from "./machine"
 import type { PluginServerStatus } from "./plugin-machine"
 import type { ServerConnection } from "./registry"
 
+/** SERVER_HEALTH_POLL_MS — documented for Open MAGO Kit API/type reference. */
 export const SERVER_HEALTH_POLL_MS = 10_000
 
 /** The answer of one `/api/info` probe. */
@@ -63,6 +70,7 @@ type RetryWaiter = {
   readonly targets: ReadonlyMap<ServerConnection.Key, number>
 }
 
+/** ServerHealthState — documented for Open MAGO Kit API/type reference. */
 export type ServerHealthState = {
   readonly entries: ReadonlyMap<ServerConnection.Key, ServerHealthSlot>
   readonly waiters: readonly RetryWaiter[]
@@ -75,6 +83,7 @@ export type ServerProbe = {
   readonly result: ServerProbeResult
 }
 
+/** ServerHealthEvent — documented for Open MAGO Kit API/type reference. */
 export type ServerHealthEvent =
   | { readonly type: "servers.synced"; readonly servers: readonly ServerHealthInput[] }
   | { readonly type: "poll.due" }
@@ -87,6 +96,7 @@ export type ServerHealthEvent =
     }
   | { readonly type: "disposed" }
 
+/** ServerHealthEffect — documented for Open MAGO Kit API/type reference. */
 export type ServerHealthEffect =
   | {
       readonly type: "probe"
@@ -99,15 +109,18 @@ export type ServerHealthEffect =
   | { readonly type: "timer.stop" }
   | { readonly type: "waiters.resolve"; readonly resolvers: readonly (() => void)[] }
 
+/** ServerHealthTransition — documented for Open MAGO Kit API/type reference. */
 export type ServerHealthTransition = {
   readonly state: ServerHealthState
   readonly effects: readonly ServerHealthEffect[]
 }
 
+/** createServerHealthState — documented for Open MAGO Kit API/type reference. */
 export function createServerHealthState(): ServerHealthState {
   return { entries: new Map(), waiters: [] }
 }
 
+/** transitionServerHealth — documented for Open MAGO Kit API/type reference. */
 export function transitionServerHealth(state: ServerHealthState, event: ServerHealthEvent): ServerHealthTransition {
   if (event.type === "servers.synced") return synced(state, event.servers)
 
@@ -135,6 +148,7 @@ export function selectServerHealthRecord(state: ServerHealthState) {
 }
 
 // Builds a new object on every call: the driver hands it to a store, which adopts and later changes it.
+/** selectServerHealth — documented for Open MAGO Kit API/type reference. */
 export function selectServerHealth(slot: ServerHealthSlot): ServerHealth {
   if (slot.type === "staged") return slot.stage === "failed" ? { type: "unreachable" } : { type: slot.stage }
 
@@ -143,6 +157,7 @@ export function selectServerHealth(slot: ServerHealthSlot): ServerHealth {
   return { ...slot.result }
 }
 
+/** isServerHealthy — documented for Open MAGO Kit API/type reference. */
 export function isServerHealthy(health: ServerHealth | undefined) {
   return health?.type === "healthy"
 }
@@ -157,18 +172,22 @@ export function isServerFailed(health: ServerHealth | undefined) {
   return health?.type === "unreachable" || health?.type === "unauthorized" || health?.type === "incompatible"
 }
 
+/** isServerUnauthorized — documented for Open MAGO Kit API/type reference. */
 export function isServerUnauthorized(health: ServerHealth | undefined) {
   return health?.type === "unauthorized"
 }
 
+/** isServerIncompatible — documented for Open MAGO Kit API/type reference. */
 export function isServerIncompatible(health: ServerHealth | undefined) {
   return health?.type === "incompatible"
 }
 
+/** selectServerVersion — documented for Open MAGO Kit API/type reference. */
 export function selectServerVersion(health: ServerHealth | undefined) {
   return health?.type === "healthy" ? health.version : undefined
 }
 
+/** selectServerHostname — documented for Open MAGO Kit API/type reference. */
 export function selectServerHostname(health: ServerHealth | undefined) {
   return health?.type === "healthy" ? health.hostname : undefined
 }
@@ -195,6 +214,7 @@ export function selectServerIndicator(health: ServerHealth | undefined) {
   return health.type
 }
 
+/** ServerIndicator — documented for Open MAGO Kit API/type reference. */
 export type ServerIndicator = ReturnType<typeof selectServerIndicator>
 
 function synced(state: ServerHealthState, servers: readonly ServerHealthInput[]): ServerHealthTransition {

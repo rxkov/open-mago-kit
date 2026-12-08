@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/i18n/tables.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Locale } from "~/lib/language"
 import type { Payload, Table } from "~/i18n"
 import type { ContentOverlay } from "~/i18n/content/source"
@@ -6,6 +12,7 @@ import { dict as en } from "./en"
 // Where the browser loads each language's strings from (i18n/index.ts). This is the development
 // version, in which every slice is the whole language, read from its source files. A production
 // client build replaces this module with the split files (script/i18n-plugin.ts).
+/** tables — documented for Open MAGO Kit API/type reference. */
 export const tables: Record<Locale, () => Promise<Table>> = {
   en: () => whole(async () => ({ dict: en, content: {}, same: [] })),
   zh: () => language(import("./zh"), import("./content/zh")),

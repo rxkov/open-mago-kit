@@ -1,9 +1,17 @@
+/**
+ * @file services/site/src/component/site/icons.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useI18n } from "~/context/i18n"
 import { createUniqueId, Match, Show, Switch } from "solid-js"
 import type { OS } from "~/lib/download"
 
+/** themes — documented for Open MAGO Kit API/type reference. */
 export const themes = ["system", "light", "dark"] as const
 
+/** PlatformIcon — documented for Open MAGO Kit API/type reference. */
 export function PlatformIcon(props: { platform: NonNullable<OS> | "iOS" | "Android" | "TestFlight" }) {
   // The TestFlight blades' trail gradient, unique per icon so several on a page don't share one.
   const trail = createUniqueId()
@@ -60,6 +68,7 @@ export function PlatformIcon(props: { platform: NonNullable<OS> | "iOS" | "Andro
   )
 }
 
+/** ThemeIcon — documented for Open MAGO Kit API/type reference. */
 export function ThemeIcon(props: { theme: (typeof themes)[number] }) {
   return (
     // A small round sun with eight long rays. The "View as agent" robot uses the same size and stroke.
@@ -87,6 +96,7 @@ export function ThemeIcon(props: { theme: (typeof themes)[number] }) {
   )
 }
 
+/** ExternalArrow — documented for Open MAGO Kit API/type reference. */
 export function ExternalArrow() {
   return (
     <svg data-slot="external" width="6" height="6" viewBox="0 0 6 6" fill="none" aria-hidden="true">
@@ -101,6 +111,7 @@ export function NewTab() {
   return <span data-slot="sr-only">{i18n.t("site.newTabSuffix")}</span>
 }
 
+/** Chevron — documented for Open MAGO Kit API/type reference. */
 export function Chevron() {
   return (
     <svg data-slot="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -176,6 +187,7 @@ export function DownloadIcon() {
   )
 }
 
+/** CopyIcon — documented for Open MAGO Kit API/type reference. */
 export function CopyIcon() {
   return (
     <svg data-slot="button-icon" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -184,6 +196,7 @@ export function CopyIcon() {
   )
 }
 
+/** CheckIcon — documented for Open MAGO Kit API/type reference. */
 export function CheckIcon() {
   return (
     <svg data-slot="button-icon" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">

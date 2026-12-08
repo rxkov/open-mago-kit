@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/scrollback.surface.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Retained streaming append logic for direct-mode scrollback.
 //
 // Static text entries are rendered through `scrollback.writer.tsx`. Retained
@@ -88,6 +94,7 @@ function staticBody(commit: StreamCommit, body: RunEntryBody, spaced: number): R
   }
 }
 
+/** RunScrollbackStream — documented for Open MAGO Kit API/type reference. */
 export class RunScrollbackStream {
   private tail: StreamCommit | undefined
   private rendered: StreamCommit | undefined

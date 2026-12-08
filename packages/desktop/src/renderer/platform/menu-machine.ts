@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/platform/menu-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type MenuCommandHandler = (id: string) => void
 
 /**
@@ -10,27 +16,32 @@ export type MenuRouterState =
   | { readonly status: "bound"; readonly handler: MenuCommandHandler }
   | { readonly status: "unbound" }
 
+/** MenuRouterEvent — documented for Open MAGO Kit API/type reference. */
 export type MenuRouterEvent =
   | { readonly type: "command.received"; readonly id: string }
   | { readonly type: "bound"; readonly handler: MenuCommandHandler }
   /** Names the handler its owner bound, so a cleanup that runs after another owner bound changes nothing. */
   | { readonly type: "unbound"; readonly handler: MenuCommandHandler }
 
+/** MenuRouterCommand — documented for Open MAGO Kit API/type reference. */
 export type MenuRouterCommand = {
   readonly type: "trigger"
   readonly handler: MenuCommandHandler
   readonly ids: readonly string[]
 }
 
+/** MenuRouterTransition — documented for Open MAGO Kit API/type reference. */
 export type MenuRouterTransition = {
   readonly state: MenuRouterState
   readonly commands: readonly MenuRouterCommand[]
 }
 
+/** createMenuRouterState — documented for Open MAGO Kit API/type reference. */
 export function createMenuRouterState(): MenuRouterState {
   return { status: "starting", queued: [] }
 }
 
+/** transitionMenuRouter — documented for Open MAGO Kit API/type reference. */
 export function transitionMenuRouter(state: MenuRouterState, event: MenuRouterEvent): MenuRouterTransition {
   if (event.type === "command.received") {
     if (state.status === "starting")

@@ -1,11 +1,19 @@
+/**
+ * @file packages/core/src/image/photon-worker.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { parentPort } from "node:worker_threads"
 import type { Limits } from "../image.js"
 import { PhotonNormalize } from "./photon-normalize.js"
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = {
   readonly content: PhotonNormalize.Content
   readonly limits: Readonly<Limits>
 }
+/** Reply — documented for Open MAGO Kit API/type reference. */
 export type Reply = { readonly _tag: "Ready" } | { readonly _tag: "Done"; readonly result: PhotonNormalize.Result }
 
 const port = parentPort

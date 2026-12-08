@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade/game-frame.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./game-frame.css"
 import { createSignal, onCleanup, onMount, Show } from "solid-js"
 import { gameUrl, publicGameUrl, type Game } from "./games"

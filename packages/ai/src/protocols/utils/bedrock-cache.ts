@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/utils/bedrock-cache.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { CacheTTL, type CacheHint, type LLMRequest } from "../../schema/index.js"
 import { newBreakpoints, take } from "./cache.js"
@@ -5,12 +11,14 @@ import { newBreakpoints, take } from "./cache.js"
 // Bedrock cache markers are positional: emit a `cachePoint` block immediately
 // after the content the caller wants treated as a cacheable prefix. Bedrock
 // accepts an optional `ttl` such as "5m" or "1h" on cachePoint.
+/** CachePointBlock — documented for Open MAGO Kit API/type reference. */
 export const CachePointBlock = Schema.Struct({
   cachePoint: Schema.Struct({
     type: Schema.tag("default"),
     ttl: Schema.optional(CacheTTL),
   }),
 })
+/** CachePointBlock — documented for Open MAGO Kit API/type reference. */
 export type CachePointBlock = Schema.Schema.Type<typeof CachePointBlock>
 
 const LEGACY_CLAUDE = ["anthropic.claude-instant", "anthropic.claude-v1", "anthropic.claude-v2", "anthropic.claude-3-"]
@@ -26,8 +34,10 @@ const CLAUDE_5M = [
 ]
 
 // Callers share the four-breakpoint budget across system, messages, and tools.
+/** BEDROCK_BREAKPOINT_CAP — documented for Open MAGO Kit API/type reference. */
 export const BEDROCK_BREAKPOINT_CAP = 4
 
+/** breakpoints — documented for Open MAGO Kit API/type reference. */
 export const breakpoints = (model: LLMRequest["model"]) => {
   // Substring matching also handles regional prefixes and model-bearing ARNs.
   const short = CLAUDE_5M.some((id) => model.id.includes(id))
@@ -42,8 +52,10 @@ export const breakpoints = (model: LLMRequest["model"]) => {
     ttl1h: !short,
   }
 }
+/** Breakpoints — documented for Open MAGO Kit API/type reference. */
 export type Breakpoints = ReturnType<typeof breakpoints>
 
+/** block — documented for Open MAGO Kit API/type reference. */
 export const block = (breakpoints: Breakpoints, cache: CacheHint | undefined): CachePointBlock | undefined => {
   if (!breakpoints.supported) return undefined
   if (cache?.type !== "ephemeral" && cache?.type !== "persistent") return undefined

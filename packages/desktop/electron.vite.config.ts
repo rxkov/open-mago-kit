@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/electron.vite.config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "node:path"
 import { defineConfig } from "electron-vite"
 import type { Plugin } from "vite"

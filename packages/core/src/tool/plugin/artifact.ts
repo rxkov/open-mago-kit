@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/artifact.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ArtifactTools from "./artifact.js"
 
 import { ToolFailure } from "@opencode/ai/effect"
@@ -9,6 +15,7 @@ import { Config } from "../../config.js"
 import { ConfigEntryObserver } from "../../config/plugin/entry-observer.js"
 import { Flag } from "../../flag.js"
 
+/** CreateToolInput — documented for Open MAGO Kit API/type reference. */
 export const CreateToolInput = Schema.Struct({
   title: Schema.String.annotate({ description: "Human-readable artifact title." }),
   files: Schema.Record(Schema.String, Schema.String).annotate({
@@ -22,10 +29,12 @@ export const CreateToolInput = Schema.Struct({
   }),
 })
 
+/** ReadToolInput — documented for Open MAGO Kit API/type reference. */
 export const ReadToolInput = Schema.Struct({
   id: Artifact.ID.annotate({ description: "Artifact ID (art_...) to read." }),
 })
 
+/** UpdateToolInput — documented for Open MAGO Kit API/type reference. */
 export const UpdateToolInput = Schema.Struct({
   id: Artifact.ID.annotate({ description: "Artifact ID (art_...) to update." }),
   title: Schema.String.pipe(optional).annotate({ description: "Updated title, or omit to keep the current title." }),
@@ -35,6 +44,7 @@ export const UpdateToolInput = Schema.Struct({
   entry: Schema.String.pipe(optional).annotate({ description: "Updated entry file path." }),
 })
 
+/** DeleteToolInput — documented for Open MAGO Kit API/type reference. */
 export const DeleteToolInput = Schema.Struct({
   id: Artifact.ID.annotate({ description: "Artifact ID (art_...) to delete." }),
 })
@@ -44,6 +54,7 @@ const DeleteToolOutput = Schema.Struct({
   deleted: Schema.Boolean,
 })
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.artifact",
   effect: Effect.fn("ArtifactTools.Plugin")(function* (ctx: Context) {

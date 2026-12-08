@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/openai-context-caps.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { define } from "@opencode/plugin/effect/plugin"
 import { Effect } from "effect"
 import { Integration } from "../../integration.js"
@@ -15,6 +21,7 @@ const methodIDs = new Set(["chatgpt-browser", "chatgpt-headless", "chatgpt-token
 const legacyInput = 272_000
 const currentInput = 500_000
 
+/** OpenAIContextCapsPlugin — documented for Open MAGO Kit API/type reference. */
 export const OpenAIContextCapsPlugin = define({
   id: "opencode.provider.openai-context-caps",
   effect: Effect.fn(function* (ctx) {

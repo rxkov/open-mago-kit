@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.5/login-method.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `auth login <integration>` with several methods: the method select, then Escape at the key prompt.
 import { definePty } from "../../pty/run"
 import { integrationRoutes, sink } from "./fixture"

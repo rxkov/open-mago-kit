@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/U.3-prompt.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixtures for DialogPrompt (packages/tui/src/ui/dialog-prompt.tsx): crates/ui/tests/all/dialogs.rs. With a
 // value and an action, empty with its placeholder, and busy.

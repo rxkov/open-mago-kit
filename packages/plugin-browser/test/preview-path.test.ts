@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin-browser/test/preview-path.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { previewPath, remotePath, workspacePrefix } from "../src/preview-path.js"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/acp/permission.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PermissionOption, SessionUpdate } from "@agentclientprotocol/sdk"
 import type { OpenCodeClient, OpenCodeEvent } from "@opencode/client/effect"
 import { FileDiff } from "@opencode/schema/file-diff"
@@ -44,6 +50,7 @@ const options: PermissionOption[] = [
 
 const decodeFiles = Schema.decodeUnknownOption(Schema.Array(FileDiff.Info))
 
+/** ask — documented for Open MAGO Kit API/type reference. */
 export const ask = Effect.fnUntraced(function* (input: Input) {
   const toolName = input.tool?.name ?? input.event.data.action
   const toolInput = input.tool?.input ?? input.event.data.metadata ?? {}
@@ -73,6 +80,7 @@ export const ask = Effect.fnUntraced(function* (input: Input) {
   return selected === "once" || selected === "always" ? selected : "reject"
 })
 
+/** respond — documented for Open MAGO Kit API/type reference. */
 export function respond(input: Input, decision: Permission.Reply) {
   return input.client.permission.reply({ sessionID: input.sessionID, requestID: input.event.data.id, decision }).pipe(
     Effect.catchTag("PermissionNotFoundError", () => Effect.void),
@@ -80,6 +88,7 @@ export function respond(input: Input, decision: Permission.Reply) {
   )
 }
 
+/** withCompletedDiffs — documented for Open MAGO Kit API/type reference. */
 export const withCompletedDiffs = Effect.fnUntraced(function* (
   update: SessionUpdate,
   source: DiffSource | undefined,

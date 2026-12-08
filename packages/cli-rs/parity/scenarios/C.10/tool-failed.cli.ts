@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/tool-failed.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A failed shell tool with output: the output as a block, the failure line, then the error.
 import { defineCli } from "../../cli/run"
 import { event, server, textStep } from "./fixture"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/script/src/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { $ } from "bun"
 import semver from "semver"
 import path from "path"
@@ -57,6 +63,7 @@ const team = [
   ...bot,
 ]
 
+/** Script — documented for Open MAGO Kit API/type reference. */
 export const Script = {
   get channel() {
     return CHANNEL

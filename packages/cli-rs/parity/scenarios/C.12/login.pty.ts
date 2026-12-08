@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.12/login.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `acp --login` (AC02): runs `auth login` with no target. The command finds the registered fake service
 // (C.8's sandbox registration, so no real service or account is touched), opens the integration picker,
 // and connects Acme through its external method with the form answers. URL opens go to C.5's sink.

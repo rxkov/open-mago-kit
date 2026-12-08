@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/scroll-view.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show } from "solid-js"
 import { ScrollView, type ScrollViewProps } from "./scroll-view"
 
@@ -55,14 +61,20 @@ export default {
   },
 }
 
+/** Vertical — documented for Open MAGO Kit API/type reference. */
 export const Vertical = {}
 
+/** Horizontal — documented for Open MAGO Kit API/type reference. */
 export const Horizontal = { args: { orientation: "horizontal", rows: 12 } }
 
+/** BothAxes — documented for Open MAGO Kit API/type reference. */
 export const BothAxes = { args: { orientation: "both" } }
 
+/** Fits — documented for Open MAGO Kit API/type reference. */
 export const Fits = { args: { rows: 3 } }
 
+/** ScrollOnly — documented for Open MAGO Kit API/type reference. */
 export const ScrollOnly = { args: { thumbVisibility: "scroll" } }
 
+/** RightToLeft — documented for Open MAGO Kit API/type reference. */
 export const RightToLeft = { args: { orientation: "both", rtl: true } }

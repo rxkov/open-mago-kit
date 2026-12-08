@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/scroll-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   INITIAL_REVIEW_SCROLL_STATE,

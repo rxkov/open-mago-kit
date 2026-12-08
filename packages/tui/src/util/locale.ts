@@ -1,14 +1,23 @@
+/**
+ * @file packages/tui/src/util/locale.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { stringWidth } from "./string-width"
 
+/** titlecase — documented for Open MAGO Kit API/type reference. */
 export function titlecase(str: string) {
   return str.replace(/\b\w/g, (c) => c.toUpperCase())
 }
 
+/** time — documented for Open MAGO Kit API/type reference. */
 export function time(input: number): string {
   const date = new Date(input)
   return date.toLocaleTimeString(undefined, { timeStyle: "short" })
 }
 
+/** datetime — documented for Open MAGO Kit API/type reference. */
 export function datetime(input: number): string {
   const date = new Date(input)
   const localTime = time(input)
@@ -16,6 +25,7 @@ export function datetime(input: number): string {
   return `${localTime} · ${localDate}`
 }
 
+/** number — documented for Open MAGO Kit API/type reference. */
 export function number(num: number): string {
   // 999950+ would round to "1000.0K"
   if (num >= 999950) {
@@ -26,8 +36,10 @@ export function number(num: number): string {
   return num.toString()
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { duration } from "@opencode/util/duration"
 
+/** truncate — documented for Open MAGO Kit API/type reference. */
 export function truncate(str: string, len: number): string {
   if (str.length <= len) return str
   return str.slice(0, len - 1) + "…"
@@ -35,10 +47,12 @@ export function truncate(str: string, len: number): string {
 
 const graphemeSegmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" })
 
+/** graphemes — documented for Open MAGO Kit API/type reference. */
 export function graphemes(str: string) {
   return Array.from(graphemeSegmenter.segment(str), (item) => item.segment)
 }
 
+/** takeWidth — documented for Open MAGO Kit API/type reference. */
 export function takeWidth(str: string, width: number) {
   if (width <= 0) return ""
   if (stringWidth(str) <= width) return str
@@ -54,6 +68,7 @@ export function takeWidth(str: string, width: number) {
   return result.join("")
 }
 
+/** truncateWidth — documented for Open MAGO Kit API/type reference. */
 export function truncateWidth(str: string, width: number): string {
   if (width <= 0) return ""
   if (stringWidth(str) <= width) return str
@@ -61,11 +76,13 @@ export function truncateWidth(str: string, width: number): string {
   return takeWidth(str, width - 1) + "…"
 }
 
+/** truncateLeft — documented for Open MAGO Kit API/type reference. */
 export function truncateLeft(str: string, len: number): string {
   if (str.length <= len) return str
   return "…" + str.slice(-(len - 1))
 }
 
+/** truncateMiddle — documented for Open MAGO Kit API/type reference. */
 export function truncateMiddle(str: string, maxLength: number = 35): string {
   if (maxLength <= 0) return ""
   if (str.length <= maxLength) return str

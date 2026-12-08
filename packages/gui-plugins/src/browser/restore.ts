@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/restore.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Browser } from "@opencode/plugin-browser/rpc"
 import { Schema } from "effect"
 import type { BuiltinMainStorage, MainStoreFrom } from "@opencode/plugin/gui/builtin"

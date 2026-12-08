@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/crates/plugin/src/pipe/compat/paths.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Compare canonical paths for containment. On Windows, account for verbatim prefixes, short names and case-
 // insensitive drive letters.
 import nodePath from "node:path"

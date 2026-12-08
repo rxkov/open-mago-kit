@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/github-copilot/models.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { CopilotModels } from "@opencode/core/github-copilot/models"
 import { Effect } from "effect"

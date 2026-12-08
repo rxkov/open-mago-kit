@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/config/agent.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigAgent from "./agent.js"
 
 import { Effect, Schema } from "effect"
@@ -6,8 +12,10 @@ import { optional, PositiveInt } from "../schema.js"
 import { ConfigModel } from "./model.js"
 import { ConfigProvider } from "./provider.js"
 
+/** Color — documented for Open MAGO Kit API/type reference. */
 export const Color = Schema.String.check(Schema.isPattern(/^#[0-9a-fA-F]{6}$/u))
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export class Info extends Schema.Class<Info>("Config.Agent")({
   model: ConfigModel.Selection.pipe(optional),
   request: ConfigProvider.Request.pipe(optional),

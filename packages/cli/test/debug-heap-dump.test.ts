@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/debug-heap-dump.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import fs from "node:fs/promises"
 import path from "node:path"

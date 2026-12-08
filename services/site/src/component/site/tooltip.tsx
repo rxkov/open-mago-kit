@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/tooltip.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./tooltip.css"
 import { onCleanup, onMount } from "solid-js"
 import { startTooltips } from "./tooltips"

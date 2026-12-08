@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/ui/src/typography/text-shimmer/text-shimmer.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-component="text-shimmer"] {
   --text-shimmer-step: 45ms;
   --text-shimmer-duration: 1200ms;

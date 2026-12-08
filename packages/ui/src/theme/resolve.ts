@@ -1,6 +1,13 @@
+/**
+ * @file packages/ui/src/theme/resolve.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ColorValue, HexColor, ResolvedTheme, ThemeVariant } from "./types"
 import { blend, generateNeutralScale, generateScale, hexToOklch, hexToRgb, shift, withAlpha } from "./color"
 
+/** resolveThemeVariant — documented for Open MAGO Kit API/type reference. */
 export function resolveThemeVariant(variant: ThemeVariant, isDark: boolean): ResolvedTheme {
   const colors = getColors(variant)
   const { overrides = {} } = variant
@@ -554,6 +561,7 @@ function getHex(value: ColorValue | undefined): HexColor | undefined {
   return value as HexColor
 }
 
+/** themeToCss — documented for Open MAGO Kit API/type reference. */
 export function themeToCss(tokens: ResolvedTheme): string {
   return Object.entries(tokens)
     .map(([key, value]) => `--${key}: ${value};`)

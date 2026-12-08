@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/message/paced-text-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const TEXT_RENDER_PACE_MS = 24
 
 /** A live backlog up to this many characters shows at once; a larger one reveals in paced slices. */
@@ -15,19 +21,24 @@ export type PacedTextState =
   | { readonly status: "pacing"; readonly shown: string; readonly target: string; readonly attempt: number }
   | { readonly status: "disposed" }
 
+/** PacedTextEvent — documented for Open MAGO Kit API/type reference. */
 export type PacedTextEvent =
   | { readonly type: "sync"; readonly text: string; readonly live: boolean }
   | { readonly type: "tick"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** DISPOSED_PACED_TEXT_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_PACED_TEXT_STATE: PacedTextState = Object.freeze({ status: "disposed" })
 
+/** DISPOSED_PACED_TEXT_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_PACED_TEXT_EVENT: PacedTextEvent = Object.freeze({ type: "disposed" })
 
+/** createPacedTextState — documented for Open MAGO Kit API/type reference. */
 export function createPacedTextState(text: string): PacedTextState {
   return { status: "synced", shown: text, attempts: 0 }
 }
 
+/** transitionPacedText — documented for Open MAGO Kit API/type reference. */
 export function transitionPacedText(state: PacedTextState, event: PacedTextEvent): PacedTextState {
   if (state.status === "disposed") return state
 

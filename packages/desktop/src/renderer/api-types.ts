@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/api-types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { DesktopMenuAction, DesktopZoomLevel } from "@opencode/app/desktop-menu"
 import type { DesktopNativeBundle } from "@opencode/app/i18n/desktop-native"
 import type { StorageSnapshot } from "../shared/ipc-transport"
@@ -14,6 +20,7 @@ import type {
   TitlebarTheme,
 } from "../shared/ipc-contract"
 
+/** ElectronAPI — documented for Open MAGO Kit API/type reference. */
 export type ElectronAPI = {
   awaitInitialization(): Promise<ServerReadyData>
   reconnectService(signal?: AbortSignal): Promise<ServerReadyData>

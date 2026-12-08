@@ -1,9 +1,17 @@
+/**
+ * @file packages/cli-rs/parity/sim/proxy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The recording proxy: forwards a client's HTTP requests to the simulated server, streams the responses (the event
 // stream included), and logs every request for P-REQ.
 import { Option, Schema } from "effect"
 
+/** Logged — documented for Open MAGO Kit API/type reference. */
 export type Logged = { method: string; path: string; query: Record<string, string[]>; body?: unknown; status?: number }
 
+/** startProxy — documented for Open MAGO Kit API/type reference. */
 export function startProxy(upstream: string) {
   const log: Logged[] = []
   const server = Bun.serve({

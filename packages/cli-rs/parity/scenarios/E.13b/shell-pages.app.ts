@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.13b/shell-pages.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The server pages shell output at UTF-8 boundaries (#63984). The running shell wrote 65,535 bytes of ASCII, then
 // `😀 end` and two of the three bytes of `€`. The first page stops before the emoji rather than cut it at 65,536
 // bytes, the second starts with it, and the third answers nothing and keeps its cursor before `€`: the dialog waits

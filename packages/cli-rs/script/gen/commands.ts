@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/gen/commands.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Records the CLI command tree, including metadata not visible in help output.
 import { Effect, Exit, Option } from "effect"
 import { GlobalFlag } from "effect/cli"

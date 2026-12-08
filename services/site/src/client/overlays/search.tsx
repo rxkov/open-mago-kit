@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/overlays/search.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Router } from "@solidjs/router"
 import { LanguageProvider } from "~/context/language"
 import { I18nProvider } from "~/context/i18n"

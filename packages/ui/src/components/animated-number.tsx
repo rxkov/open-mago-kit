@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/animated-number.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, createEffect, createMemo, createSignal, on, onCleanup, untrack } from "solid-js"
 import { prefersReducedMotion } from "../motion/reduced"
 import {
@@ -77,6 +83,7 @@ function Digit(props: { value: number; direction: 1 | -1 }) {
   )
 }
 
+/** AnimatedNumber — documented for Open MAGO Kit API/type reference. */
 export function AnimatedNumber(props: { value: number; class?: string }) {
   const target = createMemo(() => {
     if (!Number.isFinite(props.value)) return 0

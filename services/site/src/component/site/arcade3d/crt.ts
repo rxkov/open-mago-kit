@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade3d/crt.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   CanvasTexture,
   HalfFloatType,
@@ -27,6 +33,7 @@ import {
 
 export type Crt = ReturnType<typeof createCrt>
 
+/** createCrt — documented for Open MAGO Kit API/type reference. */
 export function createCrt(
   renderer: WebGLRenderer,
   options: { width: number; height: number; size: number; room: Texture; glare: Vector3; reduced: boolean },

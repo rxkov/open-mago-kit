@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/font-content.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { blocks } from "~/lib/markdown"
 
 /**
@@ -14,8 +20,11 @@ export const glyphs = {
   d: { shadow: "M18 30H6V18H18V30Z", ink: "M18 12H6V30H18V12ZM24 36H0V6H18V0H24V36Z" },
 } as const
 
+/** Letter — documented for Open MAGO Kit API/type reference. */
 export type Letter = keyof typeof glyphs
+/** letters — documented for Open MAGO Kit API/type reference. */
 export const letters = Object.keys(glyphs) as Letter[]
+/** isLetter — documented for Open MAGO Kit API/type reference. */
 export const isLetter = (value: string): value is Letter => Object.hasOwn(glyphs, value)
 
 /**
@@ -31,6 +40,7 @@ export const modules: Record<Letter, string[]> = {
   d: ["...#", "####", "#..#", "#++#", "#++#", "####", "...."],
 }
 
+/** glyphNames — documented for Open MAGO Kit API/type reference. */
 export const glyphNames: Record<Letter, string> = {
   o: "Latin small letter o",
   p: "Latin small letter p",
@@ -126,7 +136,9 @@ export const words = [
 
 /** One module is 6 cell units, and one cell unit is 20 font units: a module is 120 of 1,000. */
 export const unitsPerModule = 120
+/** cellToFont — documented for Open MAGO Kit API/type reference. */
 export const cellToFont = (x: number, y: number) => [60 + x * 20, (36 - y) * 20] as const
+/** unicode — documented for Open MAGO Kit API/type reference. */
 export const unicode = (letter: Letter) => `U+${letter.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0")}`
 
 /** The ink outline's contours: one list of corner points per closed path. */

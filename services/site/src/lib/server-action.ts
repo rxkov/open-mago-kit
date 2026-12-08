@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/server-action.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function sanitizeServerActionRequest(request: Request) {
   const requestUrl = new URL(request.url)
   if (requestUrl.pathname !== "/_server") return request

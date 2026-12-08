@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/font/cover-title.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { onCleanup, onMount } from "solid-js"
 import { buildOrder, cells, contours, type Letter } from "~/lib/font-content"
 import { prefersReducedMotion } from "./plate"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/errors/error.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TextField } from "@opencode/ui/text-field"
 import type { captureException } from "@sentry/solid"
 import { Logo } from "@opencode/ui/logo"
@@ -267,6 +273,7 @@ interface ErrorPageProps {
   error: unknown
 }
 
+/** ErrorPage — documented for Open MAGO Kit API/type reference. */
 export const ErrorPage: Component<ErrorPageProps> = (props) => {
   const platform = usePlatform()
   const language = useLanguage()

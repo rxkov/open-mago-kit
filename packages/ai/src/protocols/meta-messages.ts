@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/meta-messages.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { Protocol } from "../route/protocol.js"
 import { CacheTTL, type LLMRequest } from "../schema/index.js"
@@ -58,6 +64,7 @@ const fromRequest = Effect.fn("MetaMessages.fromRequest")(function* (request: LL
   }
 })
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = Protocol.make({
   id: "meta-messages",
   body: { schema: Body, from: fromRequest },

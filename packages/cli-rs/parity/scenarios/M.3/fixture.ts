@@ -1,12 +1,20 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.3/fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // M.2's `ses_mini` server with the requests M.3's footer views answer: pending permissions and forms listed when
 // mini opens the session, the replies they send, and the inbox changes the pending-prompt panel makes. Each write
 // pushes the event the real server sends once it took effect.
 import type { Logged, Options, Route } from "../../lib/fake-server"
 import { event, server as base } from "../M.2/fixture"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { config, event, leave, opened } from "../M.2/fixture"
 
 // A shell call waiting for permission; its tool input lives in message `msg_tool`.
+/** shellPermission — documented for Open MAGO Kit API/type reference. */
 export const shellPermission = {
   id: "per_shell",
   sessionID: "ses_mini",
@@ -17,6 +25,7 @@ export const shellPermission = {
 }
 
 // A request that saves nothing, so it offers no "Always allow".
+/** fetchPermission — documented for Open MAGO Kit API/type reference. */
 export const fetchPermission = {
   id: "per_fetch",
   sessionID: "ses_mini",
@@ -25,6 +34,7 @@ export const fetchPermission = {
   metadata: { url: "https://example.com" },
 }
 
+/** deployForm — documented for Open MAGO Kit API/type reference. */
 export const deployForm = {
   id: "frm_deploy",
   sessionID: "ses_mini",
@@ -44,6 +54,7 @@ export const deployForm = {
   ],
 }
 
+/** nameForm — documented for Open MAGO Kit API/type reference. */
 export const nameForm = {
   id: "frm_name",
   sessionID: "ses_mini",
@@ -78,6 +89,7 @@ type Script = Parameters<typeof base>[0] & {
 
 const last = (entry: Logged) => entry.path.split("/").at(-1) ?? ""
 
+/** server — documented for Open MAGO Kit API/type reference. */
 export function server(script: Script = {}): Options {
   const options = base(script)
   const routes: Route[] = [

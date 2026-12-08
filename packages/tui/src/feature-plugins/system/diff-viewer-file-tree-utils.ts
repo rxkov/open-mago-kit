@@ -1,8 +1,15 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/diff-viewer-file-tree-utils.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type FileTreeItem = {
   readonly file: string
   readonly status?: "added" | "deleted" | "modified"
 }
 
+/** FileTreeNode — documented for Open MAGO Kit API/type reference. */
 export type FileTreeNode = {
   readonly id: number
   readonly name: string
@@ -13,11 +20,13 @@ export type FileTreeNode = {
   readonly fileIndex?: number
 }
 
+/** FileTree — documented for Open MAGO Kit API/type reference. */
 export type FileTree = {
   readonly roots: number[]
   readonly nodes: FileTreeNode[]
 }
 
+/** FileTreeRow — documented for Open MAGO Kit API/type reference. */
 export type FileTreeRow = {
   readonly id: number
   readonly depth: number
@@ -26,6 +35,7 @@ export type FileTreeRow = {
   readonly fileIndex?: number
 }
 
+/** buildFileTree — documented for Open MAGO Kit API/type reference. */
 export function buildFileTree(files: readonly FileTreeItem[]): FileTree {
   const roots: number[] = []
   const nodes: FileTreeNode[] = []
@@ -68,6 +78,7 @@ export function buildFileTree(files: readonly FileTreeItem[]): FileTree {
   return tree
 }
 
+/** flattenFileTree — documented for Open MAGO Kit API/type reference. */
 export function flattenFileTree(tree: FileTree, expanded?: ReadonlySet<number>): FileTreeRow[] {
   const rows: FileTreeRow[] = []
   const visit = (id: number, depth: number) => {
@@ -105,6 +116,7 @@ function collapsedFileTreeDirectoryChain(tree: FileTree, id: number): FileTreeNo
   return [node, ...collapsedFileTreeDirectoryChain(tree, child.id)]
 }
 
+/** compareFileTreeNodes — documented for Open MAGO Kit API/type reference. */
 export function compareFileTreeNodes(tree: FileTree, left: number, right: number) {
   const leftNode = tree.nodes[left]!
   const rightNode = tree.nodes[right]!
@@ -114,6 +126,7 @@ export function compareFileTreeNodes(tree: FileTree, left: number, right: number
   return left - right
 }
 
+/** fileTreeFileSelection — documented for Open MAGO Kit API/type reference. */
 export function fileTreeFileSelection(tree: FileTree, fileIndex: number) {
   const node = tree.nodes.find((item) => item.kind === "file" && item.fileIndex === fileIndex)
   if (!node) return undefined
@@ -122,6 +135,7 @@ export function fileTreeFileSelection(tree: FileTree, fileIndex: number) {
   }
 }
 
+/** singlePatchFileIndex — documented for Open MAGO Kit API/type reference. */
 export function singlePatchFileIndex(
   selected: number | undefined,
   current: number | undefined,
@@ -130,14 +144,17 @@ export function singlePatchFileIndex(
   return selected ?? current ?? first
 }
 
+/** orderedPatchFileIndexes — documented for Open MAGO Kit API/type reference. */
 export function orderedPatchFileIndexes(rows: readonly FileTreeRow[]) {
   return rows.flatMap((row) => (row.fileIndex === undefined ? [] : [row.fileIndex]))
 }
 
+/** showDiffViewerFileTree — documented for Open MAGO Kit API/type reference. */
 export function showDiffViewerFileTree(showFileTree: boolean, fileCount: number) {
   return showFileTree && fileCount > 0
 }
 
+/** movePatchFileIndex — documented for Open MAGO Kit API/type reference. */
 export function movePatchFileIndex(fileIndexes: readonly number[], current: number | undefined, offset: number) {
   if (fileIndexes.length === 0) return undefined
   const index = current === undefined ? -1 : fileIndexes.indexOf(current)
@@ -145,10 +162,12 @@ export function movePatchFileIndex(fileIndexes: readonly number[], current: numb
   return fileIndexes[Math.max(0, Math.min(fileIndexes.length - 1, index + offset))]
 }
 
+/** allExpandedFileTreeDirectories — documented for Open MAGO Kit API/type reference. */
 export function allExpandedFileTreeDirectories(tree: FileTree) {
   return new Set(tree.nodes.filter((node) => node.kind === "directory").map((node) => node.id))
 }
 
+/** toggleFileTreeDirectory — documented for Open MAGO Kit API/type reference. */
 export function toggleFileTreeDirectory(tree: FileTree, expanded: ReadonlySet<number>, selected: number | undefined) {
   if (selected === undefined || tree.nodes[selected]?.kind !== "directory") return expanded
   const next = new Set(expanded)

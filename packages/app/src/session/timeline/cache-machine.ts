@@ -1,4 +1,10 @@
 /**
+ * @file packages/app/src/session/timeline/cache-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * One kept session view. Session retention evicts the transcripts of closed sessions, and a detached view would still
  * hold the old transcript and its DOM, so a view whose transcript once loaded and is empty now goes once it is not
  * selected, whichever happened first. `hadTranscript`: a view that never had one, such as a new empty session, stays.
@@ -8,6 +14,7 @@ export type TimelineCacheEntryState =
   | { readonly status: "detached"; readonly hadTranscript: boolean }
   | { readonly status: "evicted" }
 
+/** TimelineCacheEntryEvent — documented for Open MAGO Kit API/type reference. */
 export type TimelineCacheEntryEvent = {
   readonly type: "synced"
   readonly selected: boolean
@@ -16,6 +23,7 @@ export type TimelineCacheEntryEvent = {
 
 const EVICTED: TimelineCacheEntryState = Object.freeze({ status: "evicted" })
 
+/** createTimelineCacheEntryState — documented for Open MAGO Kit API/type reference. */
 export function createTimelineCacheEntryState(input: {
   selected: boolean
   hasTranscript: boolean
@@ -23,6 +31,7 @@ export function createTimelineCacheEntryState(input: {
   return { status: input.selected ? "selected" : "detached", hadTranscript: input.hasTranscript }
 }
 
+/** transitionTimelineCacheEntry — documented for Open MAGO Kit API/type reference. */
 export function transitionTimelineCacheEntry(
   state: TimelineCacheEntryState,
   event: TimelineCacheEntryEvent,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { cp, lstat, readFile, realpath, rename, rm, stat } from "node:fs/promises"
 import { generateKeyPairSync } from "node:crypto"
 import { tmpdir } from "node:os"
@@ -62,6 +68,7 @@ const StoredExtension = Schema.Struct({
 
 type StoredExtension = typeof StoredExtension.Type
 
+/** Profile — documented for Open MAGO Kit API/type reference. */
 export type Profile = Awaited<ReturnType<typeof createBrowserProfile>>
 
 /**

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/footer.form.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { measureEditText, type BoxRenderable, type ScrollBoxRenderable, type TextareaRenderable } from "@opentui/core"
 import { useKeyboard, useRenderer, useTerminalDimensions } from "@opentui/solid"
@@ -36,6 +42,7 @@ import type { RunFooterTheme } from "./theme"
 import type { FormCancel, FormReply, MiniFormRequest } from "./types"
 import { stringWidth } from "../util/string-width"
 
+/** RunFormBody — documented for Open MAGO Kit API/type reference. */
 export function RunFormBody(props: {
   request: MiniFormRequest
   theme: RunFooterTheme

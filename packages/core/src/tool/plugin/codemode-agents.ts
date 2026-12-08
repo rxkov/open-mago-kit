@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/codemode-agents.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /// <reference path="../../markdown.d.ts" />
 
 export * as CodeModeAgentsPlugin from "./codemode-agents.js"
@@ -29,9 +35,11 @@ export const OUTPUT_TOOL = CodeModeAgents.OUTPUT_TOOL
 const DEFAULT_AGENT = "general"
 const LLM_ATTEMPTS = 3
 
+/** SkillDescription — documented for Open MAGO Kit API/type reference. */
 export const SkillDescription =
   "Read before writing a Code Mode script that calls agent() or llm(): the full API, schemas, limits, and patterns for fanning work out, verifying it and combining the results."
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.codemode-agents",
   effect: Effect.fn("CodeModeAgentsPlugin")(function* (ctx: Context) {

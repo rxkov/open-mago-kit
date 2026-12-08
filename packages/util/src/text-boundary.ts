@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/text-boundary.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as TextBoundary from "./text-boundary.js"
 
 /**

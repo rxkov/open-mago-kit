@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/workspaces/projects.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show, createEffect, createMemo, type Component, type JSX } from "solid-js"
 import { Key } from "@solid-primitives/keyed"
 import { createStore } from "solid-js/store"
@@ -18,6 +24,7 @@ import "@/settings/search.css"
 import "@/settings/settings.css"
 import "./project.css"
 
+/** SettingsProjects — documented for Open MAGO Kit API/type reference. */
 export const SettingsProjects: Component<{
   server: ServerConnection.Any
   active: boolean

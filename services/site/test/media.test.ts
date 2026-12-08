@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/media.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { mediaBase, mediaUrl } from "../src/lib/media"
 

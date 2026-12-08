@@ -1,17 +1,29 @@
+/**
+ * @file packages/tui/src/ui/layout.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const SESSION_SIDEBAR_WIDTH = 42
+/** SESSION_TABS_COMPACT_WIDTH — documented for Open MAGO Kit API/type reference. */
 export const SESSION_TABS_COMPACT_WIDTH = 5
+/** SESSION_TABS_COMPACT_BREAKPOINT — documented for Open MAGO Kit API/type reference. */
 export const SESSION_TABS_COMPACT_BREAKPOINT = 12
+/** SESSION_SIDEBAR_MAX_WIDTH — documented for Open MAGO Kit API/type reference. */
 export const SESSION_SIDEBAR_MAX_WIDTH = 72
 const SESSION_CONTENT_MIN_WIDTH = 44
 const SESSION_CONTENT_PREFERRED_WIDTH = 64
 // Like vertical tabs, a docked panel fits when the session keeps its preferred width beside a minimum-width pane.
 // Narrower, panels take over the screen.
+/** SESSION_PANEL_SPLIT_MIN_WIDTH — documented for Open MAGO Kit API/type reference. */
 export const SESSION_PANEL_SPLIT_MIN_WIDTH = SESSION_CONTENT_PREFERRED_WIDTH + SESSION_CONTENT_MIN_WIDTH
 
+/** sessionTabsFitVertically — documented for Open MAGO Kit API/type reference. */
 export function sessionTabsFitVertically(total: number, width = SESSION_SIDEBAR_WIDTH) {
   return total >= width + SESSION_CONTENT_PREFERRED_WIDTH
 }
 
+/** clampSessionTabsWidth — documented for Open MAGO Kit API/type reference. */
 export function clampSessionTabsWidth(width: number, total: number) {
   return Math.max(
     SESSION_TABS_COMPACT_WIDTH,
@@ -19,6 +31,7 @@ export function clampSessionTabsWidth(width: number, total: number) {
   )
 }
 
+/** clampSessionPaneWidth — documented for Open MAGO Kit API/type reference. */
 export function clampSessionPaneWidth(width: number, total: number) {
   const half = Math.max(1, Math.floor(total / 2))
   // Preserve the equal split when there is not enough room for both pane minima.

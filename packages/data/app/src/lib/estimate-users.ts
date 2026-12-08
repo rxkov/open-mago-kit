@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/lib/estimate-users.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 const DAY_MS = 86_400_000
 // The daily and weekly counts fit any churn equally well, so it is fixed: a regular is still around the next day
 // with this chance. Lower values give a higher estimate.
@@ -10,6 +16,7 @@ type Week = { week: string; users: number }
 // added up without counting returning users again. Each adopter is active on the day they first use the model; a share
 // of them are regulars who come back on a later day with some chance, the rest never return. The two are fitted so
 // the days reproduce every week's count, and the estimate is the adopters from launch on. The last day may be partial.
+/** estimateUsersSinceLaunch — documented for Open MAGO Kit API/type reference. */
 export function estimateUsersSinceLaunch(input: { daily: Day[]; weekly: Week[]; firstSeen: string; launch: string }) {
   const weeks = input.weekly.filter((week) => isoAfter(week.week, 6) >= input.launch)
   const fallback = weeks.reduce((sum, week) => sum + week.users, 0)

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/el.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "Εναλλαγή γραμμής εντοπισμού σφαλμάτων",
   providerAriaLabel: "Διαγνωστικά απόδοσης παρόχου",

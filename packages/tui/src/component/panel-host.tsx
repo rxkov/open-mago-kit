@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/panel-host.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { BoxRenderable } from "@opentui/core"
 import { onCleanup, onMount } from "solid-js"
 import { usePanel, type PanelTarget } from "../context/panel"
@@ -5,6 +11,7 @@ import { InteractivityProvider } from "../context/interactivity"
 import { useTheme } from "../context/theme"
 import { Slot } from "../plugin/render"
 
+/** PanelHost — documented for Open MAGO Kit API/type reference. */
 export function PanelHost(props: {
   panel: PanelTarget
   width: number

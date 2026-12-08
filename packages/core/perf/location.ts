@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/perf/location.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The Location service graph, loaded and kept the way a server keeps one per directory a client opens.
 // strobe's script host loads this module once per block and calls its exports (perf/location.bench.ts).
 // Everything runs against a temporary home: its own global folders and database, no filesystem
@@ -68,6 +74,7 @@ const run = <A, E>(effect: Effect.Effect<A, E, LocationServiceMap.Service | Mode
 // The variant's own checkout: a real project with its config, git and instructions.
 const ref = Location.Ref.make({ directory: AbsolutePath.make(process.cwd()) })
 
+/** load — documented for Open MAGO Kit API/type reference. */
 export const load = () =>
   run(
     Effect.gen(function* () {
@@ -76,6 +83,7 @@ export const load = () =>
     }),
   )
 
+/** invalidate — documented for Open MAGO Kit API/type reference. */
 export const invalidate = () =>
   run(
     Effect.gen(function* () {
@@ -98,6 +106,7 @@ const population = Effect.gen(function* () {
 
 // One more full Location graph for a new directory, with its plugins active and its read models
 // materialized.
+/** keepLocation — documented for Open MAGO Kit API/type reference. */
 export const keepLocation = () =>
   run(
     Effect.gen(function* () {
@@ -115,6 +124,7 @@ export const keepLocation = () =>
 
 // One more models.dev source plugin against its own Provider, Model and Integration states: the
 // shared definitions and per-instance materialization without the rest of a Location graph.
+/** keepPlugin — documented for Open MAGO Kit API/type reference. */
 export const keepPlugin = () =>
   run(
     Effect.gen(function* () {

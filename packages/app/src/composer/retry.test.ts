@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/retry.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { SessionMessage } from "@opencode/schema/session-message"
 import { claimRetry, retryFingerprint, type ComposerRetryPayload } from "./retry"

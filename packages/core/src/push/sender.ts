@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/push/sender.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PushSender from "./sender.js"
 
 import { Context, Effect, Layer, Option, Schema, Scope } from "effect"
@@ -27,6 +33,7 @@ export interface Field {
   readonly options?: ReadonlyArray<Choice>
 }
 
+/** Data — documented for Open MAGO Kit API/type reference. */
 export interface Data {
   readonly requestID?: string
   readonly formID?: string
@@ -62,6 +69,7 @@ export interface Data {
   readonly truncated?: true
 }
 
+/** Notification — documented for Open MAGO Kit API/type reference. */
 export interface Notification {
   /** What a later `clear` names: the permission request, the form, or the session for a finished turn. */
   readonly id: string
@@ -78,6 +86,7 @@ export interface Notification {
   readonly attention: boolean
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /** Sends to every phone that wants it, in the background. */
   readonly send: (notification: Notification) => Effect.Effect<void>
@@ -87,6 +96,7 @@ export interface Interface {
   readonly clearSession: (sessionID: string, time: number) => Effect.Effect<void>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/PushSender") {}
 
 const maxMessageBytes = 2600
@@ -206,6 +216,7 @@ export const message = (notification: Notification) => {
   })
 }
 
+/** level — documented for Open MAGO Kit API/type reference. */
 export const level = (device: PushList.Stored, sessions: Record<string, Push.Bell>, sessionID: string) =>
   device.sessions[sessionID]?.level ?? sessions[sessionID]?.level ?? device.settings.default
 
@@ -316,4 +327,5 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [PushList.node, KV.node, httpClient] })

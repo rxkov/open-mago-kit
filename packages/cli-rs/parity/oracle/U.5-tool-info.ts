@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/oracle/U.5-tool-info.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-ORACLE for U.5: runs a corpus of tool parts, built with the TUI's own `canonicalToolPart` fixture, through
 // `toolInlineInfo`, and the tool display helpers over a few inputs each. Writes parity/fixtures/U.5/tool-info.json;
 // crates/ui/tests/all/tool_info_oracle.rs feeds the same parts to the Rust port and compares.

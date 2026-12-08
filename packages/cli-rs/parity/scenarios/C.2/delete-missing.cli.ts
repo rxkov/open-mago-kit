@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.2/delete-missing.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Deleting an unknown session: the declared error's message, exit 1.
 import { defineCli } from "../../cli/run"
 

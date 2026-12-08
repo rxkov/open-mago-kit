@@ -1,5 +1,12 @@
+/**
+ * @file packages/ui/src/forms/typeahead/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const TYPEAHEAD_REQUEST_TIMEOUT_MS = 15_000
 
+/** TypeaheadInitial — documented for Open MAGO Kit API/type reference. */
 export type TypeaheadInitial<T> = { readonly items: T[]; readonly failed?: boolean }
 
 type TypeaheadLive<T> = {
@@ -28,6 +35,7 @@ export type TypeaheadState<T> =
   | (TypeaheadLive<T> & { readonly status: "debouncing" | "loading"; readonly attempt: number })
   | { readonly status: "disposed" }
 
+/** TypeaheadEvent — documented for Open MAGO Kit API/type reference. */
 export type TypeaheadEvent<T> =
   | { readonly type: "initial.synced"; readonly initial: TypeaheadInitial<T> | undefined }
   | {
@@ -49,6 +57,7 @@ export type TypeaheadEffect =
   | { readonly type: "debounce"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "request"; readonly attempt: number; readonly query: string }
 
+/** TypeaheadTransition — documented for Open MAGO Kit API/type reference. */
 export type TypeaheadTransition<T> = {
   readonly state: TypeaheadState<T>
   readonly effects: readonly TypeaheadEffect[]
@@ -64,6 +73,7 @@ const DISPOSED = Object.freeze({ status: "disposed" as const })
 
 const EMPTY: never[] = []
 
+/** createTypeaheadState — documented for Open MAGO Kit API/type reference. */
 export function createTypeaheadState<T>(initial: TypeaheadInitial<T> | undefined): TypeaheadTransition<T> {
   const live = {
     input: "",
@@ -84,6 +94,7 @@ export function createTypeaheadState<T>(initial: TypeaheadInitial<T> | undefined
   }
 }
 
+/** transitionTypeahead — documented for Open MAGO Kit API/type reference. */
 export function transitionTypeahead<T>(state: TypeaheadState<T>, event: TypeaheadEvent<T>): TypeaheadTransition<T> {
   if (state.status === "disposed") return { state, effects: NONE }
 
@@ -136,30 +147,37 @@ export function transitionTypeahead<T>(state: TypeaheadState<T>, event: Typeahea
   }
 }
 
+/** selectTypeaheadInput — documented for Open MAGO Kit API/type reference. */
 export function selectTypeaheadInput<T>(state: TypeaheadState<T>) {
   return state.status === "disposed" ? "" : state.input
 }
 
+/** selectTypeaheadPending — documented for Open MAGO Kit API/type reference. */
 export function selectTypeaheadPending<T>(state: TypeaheadState<T>) {
   return state.status === "debouncing" || state.status === "loading"
 }
 
+/** selectTypeaheadFailed — documented for Open MAGO Kit API/type reference. */
 export function selectTypeaheadFailed<T>(state: TypeaheadState<T>) {
   return state.status === "failed"
 }
 
+/** selectTypeaheadItems — documented for Open MAGO Kit API/type reference. */
 export function selectTypeaheadItems<T>(state: TypeaheadState<T>): T[] {
   return state.status === "disposed" ? EMPTY : state.shown
 }
 
+/** selectTypeaheadStale — documented for Open MAGO Kit API/type reference. */
 export function selectTypeaheadStale<T>(state: TypeaheadState<T>) {
   return state.status !== "disposed" && state.stale
 }
 
+/** selectTypeaheadAnimateHeight — documented for Open MAGO Kit API/type reference. */
 export function selectTypeaheadAnimateHeight<T>(state: TypeaheadState<T>) {
   return state.status !== "disposed" && state.searched && state.shown.length > 0
 }
 
+/** selectTypeaheadAnswered — documented for Open MAGO Kit API/type reference. */
 export function selectTypeaheadAnswered<T>(state: TypeaheadState<T>) {
   return state.status !== "disposed" && state.answered
 }

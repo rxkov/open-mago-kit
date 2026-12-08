@@ -1,8 +1,15 @@
+/**
+ * @file packages/httpapi-codegen/test/generated-consumer.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Stream } from "effect"
 import { HttpClient } from "effect/http"
 import { ClientError, OpenCode } from "./generated"
 import { Missing } from "./fixture"
 
+/** program — documented for Open MAGO Kit API/type reference. */
 export const program = OpenCode.make().pipe(
   Effect.map((client) => {
     const health = client.session.health()
@@ -32,4 +39,5 @@ export const program = OpenCode.make().pipe(
   }),
 )
 
+/** requiresHttpClient — documented for Open MAGO Kit API/type reference. */
 export const requiresHttpClient: Effect.Effect<unknown, never, HttpClient.HttpClient> = program

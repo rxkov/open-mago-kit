@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/products-arrows.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./products-arrows.css"
 import { onCleanup, onMount } from "solid-js"
 import { useI18n } from "~/context/i18n"

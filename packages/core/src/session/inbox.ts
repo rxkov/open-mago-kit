@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/inbox.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionInbox from "./inbox.js"
 
 import { and, asc, eq, or } from "drizzle-orm"
@@ -32,6 +38,7 @@ import { SessionHistory } from "./history.js"
 
 type DatabaseService = Database.Interface["db"]
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export {
   Compaction,
   CompactionPayload,
@@ -68,6 +75,7 @@ const decodeMove = Schema.decodeUnknownSync(MovePayload)
 const encodeMove = Schema.encodeSync(MovePayload)
 type PendingRef = { readonly id: SessionMessage.ID; readonly sessionID: SessionSchema.ID }
 
+/** LifecycleConflict — documented for Open MAGO Kit API/type reference. */
 export class LifecycleConflict extends Schema.TaggedError<LifecycleConflict>()("SessionInbox.LifecycleConflict", {
   id: SessionMessage.ID,
 }) {}
@@ -111,6 +119,7 @@ const fromRow = (row: typeof SessionInboxTable.$inferSelect): Info => {
   throw new LifecycleConflict({ id: base.id })
 }
 
+/** find — documented for Open MAGO Kit API/type reference. */
 export const find = Effect.fn("SessionInbox.find")(function* (db: DatabaseService, id: SessionMessage.ID) {
   const row = yield* db.select().from(SessionInboxTable).where(eq(SessionInboxTable.id, id)).get().pipe(Effect.orDie)
   if (row === undefined) return undefined
@@ -160,10 +169,13 @@ const promotedFromMessage = Effect.fn("SessionInbox.promotedFromMessage")(functi
     })
 })
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export type Interface = Effect.Success<ReturnType<typeof make>>
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/SessionInbox") {}
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = Effect.fn("SessionInbox.make")(function* () {
   const database = yield* Database.Service
   const db = database.db
@@ -311,10 +323,13 @@ export const make = Effect.fn("SessionInbox.make")(function* () {
   }
 })
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(Service, make())
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [Database.node, Bus.node] })
 
+/** projectAdmitted — documented for Open MAGO Kit API/type reference. */
 export const projectAdmitted = Effect.fn("SessionInbox.projectAdmitted")(function* (
   db: DatabaseService,
   request: {
@@ -394,6 +409,7 @@ const delivered = (row: typeof SessionInboxTable.$inferSelect): Delivered => {
   return { id: row.id, type: row.type }
 }
 
+/** projectCancelled — documented for Open MAGO Kit API/type reference. */
 export const projectCancelled = Effect.fn("SessionInbox.projectCancelled")(function* (
   db: DatabaseService,
   input: PendingRef,
@@ -434,6 +450,7 @@ const projectDelivery = Effect.fn("SessionInbox.projectDelivery")(function* (
   if (!updated) return yield* Effect.die(new LifecycleConflict({ id: input.id }))
 })
 
+/** projectDeliveryChanged — documented for Open MAGO Kit API/type reference. */
 export const projectDeliveryChanged = Effect.fn("SessionInbox.projectDeliveryChanged")(
   (db: DatabaseService, input: PendingRef & { readonly delivery: Delivery }) =>
     projectDelivery(db, {
@@ -452,6 +469,7 @@ const listRows = (db: DatabaseService, sessionID: SessionSchema.ID) =>
     .all()
     .pipe(Effect.orDie)
 
+/** list — documented for Open MAGO Kit API/type reference. */
 export const list = Effect.fn("SessionInbox.list")(function* (db: DatabaseService, sessionID: SessionSchema.ID) {
   return (yield* SessionBlob.hydrateInbox(db, yield* listRows(db, sessionID))).map(fromRow)
 })
@@ -476,6 +494,7 @@ export const listWithRefs = Effect.fn("SessionInbox.listWithRefs")(function* (
   })
 })
 
+/** moveIDs — documented for Open MAGO Kit API/type reference. */
 export const moveIDs = Effect.fn("SessionInbox.moveIDs")(function* (db: DatabaseService, sessionID: SessionSchema.ID) {
   return yield* db
     .select({ id: SessionInboxTable.id })
@@ -486,6 +505,7 @@ export const moveIDs = Effect.fn("SessionInbox.moveIDs")(function* (db: Database
     .pipe(Effect.orDie)
 })
 
+/** nextPromotable — documented for Open MAGO Kit API/type reference. */
 export const nextPromotable = Effect.fn("SessionInbox.nextPromotable")(function* (
   db: DatabaseService,
   sessionID: SessionSchema.ID,
@@ -516,6 +536,7 @@ const promotion = (row: typeof SessionInboxTable.$inferSelect): Promotion =>
 /** Which pending rows count: "input" means any item in either delivery mode. */
 export type Scope = "input" | Delivery
 
+/** has — documented for Open MAGO Kit API/type reference. */
 export const has = Effect.fn("SessionInbox.has")(function* (
   db: DatabaseService,
   sessionID: SessionSchema.ID,

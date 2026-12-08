@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.14/btw.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `/btw` (F03): the side question goes to `session.generate` with the instructions, and the answer opens in a
 // large dialog as Markdown. The answer is held until the pending checkpoint has seen the `/btw` spinner under the
 // prompt; once the dialog closes, the spinner is gone.

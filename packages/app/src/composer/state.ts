@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/state.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { batch, getOwner, onCleanup, untrack, type Accessor } from "solid-js"
 import { createStore, unwrap, type SetStoreFunction } from "solid-js/store"
 import { Persist, persisted } from "@/runtime/persistence/storage"
@@ -17,8 +23,10 @@ import {
   type PromptModel,
 } from "./schema"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { DEFAULT_PROMPT } from "./schema"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type {
   AgentPart,
   ComposerStore,
@@ -39,6 +47,7 @@ export type {
   TextPart,
 } from "./schema"
 
+/** PromptScope — documented for Open MAGO Kit API/type reference. */
 export type PromptScope = { draftID: string } | { dir: string; id?: string }
 
 type InitialPrompt = {
@@ -46,6 +55,7 @@ type InitialPrompt = {
   model?: PromptModel
 }
 
+/** isCommentItem — documented for Open MAGO Kit API/type reference. */
 export function isCommentItem(item: ContextItem | (ContextItem & { key: string })) {
   return item.type === "note" || item.type === "quote" || !!item.comment?.trim()
 }
@@ -91,6 +101,7 @@ function initialComposerStore(initial?: InitialPrompt): ComposerStore {
 }
 
 // Named because `capture` returns the value itself: declaration emit cannot serialize the inferred cyclic type.
+/** ComposerStateValue — documented for Open MAGO Kit API/type reference. */
 export interface ComposerStateValue {
   readonly store: [Accessor<ComposerStore>, SetStoreFunction<ComposerStore>]
   readonly current: () => Prompt
@@ -238,6 +249,7 @@ function createPersistedComposer(
   return { ready, ...createComposerStateValue(store, setStore) }
 }
 
+/** createComposerState — documented for Open MAGO Kit API/type reference. */
 export function createComposerState(
   serverScope: ServerScope,
   scope: PromptScope,
@@ -247,12 +259,15 @@ export function createComposerState(
   return createPersistedComposer(composerTarget(serverScope, scope), initial, platform)
 }
 
+/** createDraftComposerState — documented for Open MAGO Kit API/type reference. */
 export function createDraftComposerState(draftID: string, initial?: InitialPrompt) {
   return createPersistedComposer(Persist.prompt(Persist.draft(draftID, "prompt")), initial)
 }
 
+/** ComposerState — documented for Open MAGO Kit API/type reference. */
 export type ComposerState = ReturnType<typeof createComposerState>
 
+/** createComposerReady — documented for Open MAGO Kit API/type reference. */
 export function createComposerReady(session: Accessor<ComposerState>) {
   // SAFETY: defineProperty returns the same function, now carrying the promise getter defined here.
   return Object.defineProperty(() => session().ready(), "promise", {
@@ -260,6 +275,7 @@ export function createComposerReady(session: Accessor<ComposerState>) {
   }) as (() => boolean) & { readonly promise: Promise<unknown> | undefined }
 }
 
+/** createMemoryComposerState — documented for Open MAGO Kit API/type reference. */
 export function createMemoryComposerState(initial?: InitialPrompt) {
   const [store, setStore] = createStore<ComposerStore>(initialComposerStore(initial))
   const ready = Object.assign(() => true, { promise: Promise.resolve(true) })

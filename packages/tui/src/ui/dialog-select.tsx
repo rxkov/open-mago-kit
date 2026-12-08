@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/ui/dialog-select.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { CliRenderEvents, InputRenderable, RGBA, ScrollBoxRenderable, TextAttributes } from "@opentui/core"
 import { Keymap, type KeymapCommand } from "../context/keymap"
 import { useTheme } from "../context/theme"
@@ -23,6 +29,7 @@ import { getScrollAcceleration } from "../util/scroll"
 import { useConfig, useCursorStyle, useNewDesigns } from "../config"
 import { moveSelection, reconcileSelection } from "./select-controller"
 
+/** DialogSelectProps — documented for Open MAGO Kit API/type reference. */
 export interface DialogSelectProps<T> {
   title: string
   titleView?: JSX.Element
@@ -95,6 +102,7 @@ type DialogSelectAction<T> =
       onTrigger: () => void
     })
 
+/** DialogSelectOption — documented for Open MAGO Kit API/type reference. */
 export interface DialogSelectOption<T = any> {
   title: string
   titleView?: JSX.Element
@@ -126,11 +134,13 @@ export interface DialogSelectOption<T = any> {
   onSelect?: (ctx: DialogContext) => void
 }
 
+/** dialogSelectContentWidth — documented for Open MAGO Kit API/type reference. */
 export function dialogSelectContentWidth(dialogWidth: number) {
   // Scroll padding, row padding, the gutter, title padding, and the separating gap.
   return dialogWidth - DIALOG_LIST_INSET * 2 - 4
 }
 
+/** DialogSelectRef — documented for Open MAGO Kit API/type reference. */
 export type DialogSelectRef<T> = {
   filter: string
   filtered: DialogSelectOption<T>[]
@@ -139,6 +149,7 @@ export type DialogSelectRef<T> = {
   moveTo(value: T): void
 }
 
+/** DialogSelect — documented for Open MAGO Kit API/type reference. */
 export function DialogSelect<T>(props: DialogSelectProps<T>) {
   type Action = NonNullable<DialogSelectProps<T>["actions"]>[number]
   type FooterHint = NonNullable<DialogSelectProps<T>["footerHints"]>[number]

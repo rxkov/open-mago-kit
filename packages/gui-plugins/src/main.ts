@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/main.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { compose } from "@opencode/plugin/gui/host"
 import context from "./context"
 import btw from "./btw"

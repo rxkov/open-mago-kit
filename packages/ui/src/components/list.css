@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/ui/src/components/list.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 @property --bottom-fade {
   syntax: "<length>";
   inherits: false;

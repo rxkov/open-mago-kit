@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.9/machine-invalid.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `machine add` with a name the server rejects (400 `invalid_name`), and another 400 that keeps the server's message.
 import { defineCli } from "../../cli/run"
 import type { Logged } from "../../lib/fake-server"

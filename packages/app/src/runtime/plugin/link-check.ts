@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/link-check.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createComputed, getOwner, onCleanup, untrack, type Accessor } from "solid-js"
 import {
   createLinkCheckState,

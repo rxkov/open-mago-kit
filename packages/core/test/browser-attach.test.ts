@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/browser-attach.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Context, Deferred, Effect, Fiber, Layer, Stream } from "effect"
 import { Browser } from "@opencode/plugin-browser/rpc"

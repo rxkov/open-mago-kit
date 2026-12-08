@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.9/pair.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `pair` against the registered service: links for every server URL, a QR code of the reachable ones, and the
 // SSH hint on stderr because the service listens on a loopback address.
 import { defineCli } from "../../cli/run"

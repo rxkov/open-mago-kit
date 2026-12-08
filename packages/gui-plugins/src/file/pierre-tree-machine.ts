@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/pierre-tree-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ChangeKind } from "@opencode/plugin/gui/review"
 import type { FileNode } from "@opencode/plugin/gui"
 import {
@@ -24,10 +30,12 @@ export type PierreTreeScroll =
   | { readonly status: "idle"; readonly scrolledPath: string; readonly issued: number }
   | { readonly status: "pending"; readonly path: string; readonly attempt: number }
 
+/** PierreTreeBatchOp — documented for Open MAGO Kit API/type reference. */
 export type PierreTreeBatchOp =
   | { readonly type: "add"; readonly path: string }
   | { readonly type: "remove"; readonly path: string; readonly recursive: boolean }
 
+/** PierreTreeStatusPatch — documented for Open MAGO Kit API/type reference. */
 export type PierreTreeStatusPatch = {
   readonly remove: readonly string[]
   readonly set: ReadonlyArray<{ readonly path: string; readonly status: TreeGitStatus }>
@@ -72,6 +80,7 @@ export type PierreTreeState =
     })
   | { readonly status: "disposed" }
 
+/** PierreTreeInput — documented for Open MAGO Kit API/type reference. */
 export type PierreTreeInput =
   | { readonly mode: "live"; readonly root: string; readonly model: LiveTreeInput }
   | {
@@ -81,6 +90,7 @@ export type PierreTreeInput =
       readonly labels: ReadonlyMap<string, string> | undefined
     }
 
+/** PierreTreeEvent — documented for Open MAGO Kit API/type reference. */
 export type PierreTreeEvent =
   /** The props and workspace tree as they are now; the first one after the host element exists mounts the tree. */
   | {
@@ -97,6 +107,7 @@ export type PierreTreeEvent =
   | { readonly type: "scroll.flushed"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** PierreTreeEffect — documented for Open MAGO Kit API/type reference. */
 export type PierreTreeEffect =
   /** Replaces any previous tree with a new one built for `mode`. */
   | {
@@ -126,6 +137,7 @@ export type PierreTreeEffect =
   | { readonly type: "schedule-scroll"; readonly path: string; readonly attempt: number }
   | { readonly type: "cleanup" }
 
+/** PierreTreeTransition — documented for Open MAGO Kit API/type reference. */
 export type PierreTreeTransition = { readonly state: PierreTreeState; readonly effects: readonly PierreTreeEffect[] }
 
 type Live = Extract<PierreTreeState, { status: "live" }>
@@ -136,10 +148,12 @@ type Synced = Extract<PierreTreeEvent, { type: "synced" }>
 
 const NONE: readonly PierreTreeEffect[] = []
 
+/** createPierreTreeState — documented for Open MAGO Kit API/type reference. */
 export function createPierreTreeState(): PierreTreeState {
   return { status: "unmounted" }
 }
 
+/** transitionPierreTree — documented for Open MAGO Kit API/type reference. */
 export function transitionPierreTree(state: PierreTreeState, event: PierreTreeEvent): PierreTreeTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -213,6 +227,7 @@ export function runPierreTreeSync(
   }
 }
 
+/** isPierreTreeMounted — documented for Open MAGO Kit API/type reference. */
 export function isPierreTreeMounted(state: PierreTreeState) {
   return state.status === "live" || state.status === "allowed"
 }
@@ -228,6 +243,7 @@ export function pierreTreeOriginalPath(state: PierreTreeState, rawPath: string) 
   return norm
 }
 
+/** pierreTreeFileNode — documented for Open MAGO Kit API/type reference. */
 export function pierreTreeFileNode(state: PierreTreeState, rawPath: string): FileNode {
   const norm = normalizeFileTreeV2Path(rawPath)
   const existing = state.status === "live" ? state.model.nodesByPath.get(norm) : undefined
@@ -238,6 +254,7 @@ export function pierreTreeFileNode(state: PierreTreeState, rawPath: string): Fil
   return { name: norm.split("/").at(-1) || norm, path: original, absolute: original, type: "file", ignored: false }
 }
 
+/** pierreTreeRowDecoration — documented for Open MAGO Kit API/type reference. */
 export function pierreTreeRowDecoration(state: PierreTreeState, row: { readonly kind: string; readonly path: string }) {
   if (state.status !== "allowed" || row.kind !== "directory") return null
   const label = state.labels?.get(normalizeFileTreeV2Path(row.path))
@@ -253,6 +270,7 @@ export function pierreTreeCompareOrder(state: PierreTreeState, a: string, b: str
   return (order.get(normalizeFileTreeV2Path(a)) ?? 0) - (order.get(normalizeFileTreeV2Path(b)) ?? 0)
 }
 
+/** needsPierreTreeWiden — documented for Open MAGO Kit API/type reference. */
 export function needsPierreTreeWiden(state: PierreTreeState, width: number) {
   return (state.status === "live" || state.status === "allowed") && width > state.widest
 }

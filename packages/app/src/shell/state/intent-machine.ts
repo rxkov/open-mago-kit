@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/state/intent-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { LayoutRoute } from "./layout"
 import type { SessionPane, SessionPaneTarget } from "./session-tabs"
 
@@ -22,8 +28,10 @@ export type NavigationIntent =
       readonly entered: boolean
     }
 
+/** PaneTargetEntry — documented for Open MAGO Kit API/type reference. */
 export type PaneTargetEntry = SessionPaneTarget & { readonly attempt: number }
 
+/** LayoutIntentState — documented for Open MAGO Kit API/type reference. */
 export type LayoutIntentState =
   | {
       readonly status: "active"
@@ -33,6 +41,7 @@ export type LayoutIntentState =
     }
   | { readonly status: "disposed" }
 
+/** LayoutIntentEvent — documented for Open MAGO Kit API/type reference. */
 export type LayoutIntentEvent =
   | { readonly type: "home-search.requested"; readonly currentRoute: LayoutRoute }
   | { readonly type: "draft-search.requested"; readonly draftID: string; readonly currentRoute: LayoutRoute }
@@ -51,6 +60,7 @@ export type LayoutIntentEvent =
   | { readonly type: "sessions.pruned"; readonly keys: readonly string[] }
   | { readonly type: "disposed" }
 
+/** LayoutIntentEffect — documented for Open MAGO Kit API/type reference. */
 export type LayoutIntentEffect =
   | { readonly type: "nav-timer.start"; readonly attempt: number; readonly timeoutMs: number }
   | { readonly type: "nav-timer.clear" }
@@ -62,11 +72,13 @@ export type LayoutIntentEffect =
     }
   | { readonly type: "pane-timer.clear"; readonly sessions: readonly string[] }
 
+/** LayoutIntentTransition — documented for Open MAGO Kit API/type reference. */
 export type LayoutIntentTransition = {
   readonly state: LayoutIntentState
   readonly effects: readonly LayoutIntentEffect[]
 }
 
+/** createLayoutIntentState — documented for Open MAGO Kit API/type reference. */
 export const createLayoutIntentState = (): LayoutIntentState => ({
   status: "active",
   nextAttempt: 1,
@@ -80,6 +92,7 @@ const NO_EFFECTS: readonly LayoutIntentEffect[] = []
 
 const CLEAR_NAV: readonly LayoutIntentEffect[] = [{ type: "nav-timer.clear" }]
 
+/** transitionLayoutIntent — documented for Open MAGO Kit API/type reference. */
 export function transitionLayoutIntent(state: LayoutIntentState, event: LayoutIntentEvent): LayoutIntentTransition {
   if (state.status === "disposed") return { state, effects: NO_EFFECTS }
 
@@ -182,6 +195,7 @@ export function transitionLayoutIntent(state: LayoutIntentState, event: LayoutIn
   }
 }
 
+/** navigationPending — documented for Open MAGO Kit API/type reference. */
 export const navigationPending = (state: LayoutIntentState) =>
   state.status === "active" && state.navigation.kind !== "none"
 
@@ -199,6 +213,7 @@ export function selectNavigationIntent(
   return navigation
 }
 
+/** selectPaneTarget — documented for Open MAGO Kit API/type reference. */
 export function selectPaneTarget(state: LayoutIntentState, session: string) {
   return state.status === "active" ? state.paneTargets[session] : undefined
 }

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/legal/pattern.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /*
  * Generative cover patterns for the printed legal documents.
  *
@@ -8,13 +14,18 @@
  */
 
 export const primitives = ["dots", "squares", "lines", "crosses", "circles", "arcs"] as const
+/** layouts — documented for Open MAGO Kit API/type reference. */
 export const layouts = ["grid", "radial", "spiral", "rings", "phyllotaxis"] as const
+/** axes — documented for Open MAGO Kit API/type reference. */
 export const axes = ["row", "column", "diagonal", "distance", "angle", "index", "noise"] as const
+/** orients — documented for Open MAGO Kit API/type reference. */
 export const orients = ["fixed", "tangent", "radial"] as const
 
 /** Where an emitter's elements come from: a point of the logo, its outline, or the mark's own cells. */
 export const emitOrigins = ["centre", "top-left", "bottom-right", "outline", "cells"] as const
+/** distributions — documented for Open MAGO Kit API/type reference. */
 export const distributions = ["rays", "ripples", "spiral", "fan", "flow", "warpgrid", "echoes"] as const
+/** eases — documented for Open MAGO Kit API/type reference. */
 export const eases = ["linear", "ease", "in", "out", "exp", "step"] as const
 /** Shape sequences an emitter morphs through between `morphFrom` and `morphTo`. */
 export const morphs = [
@@ -27,18 +38,30 @@ export const morphs = [
   "dot-line",
 ] as const
 
+/** Primitive — documented for Open MAGO Kit API/type reference. */
 export type Primitive = (typeof primitives)[number]
+/** Layout — documented for Open MAGO Kit API/type reference. */
 export type Layout = (typeof layouts)[number]
+/** Axis — documented for Open MAGO Kit API/type reference. */
 export type Axis = (typeof axes)[number]
+/** Orient — documented for Open MAGO Kit API/type reference. */
 export type Orient = (typeof orients)[number]
+/** EmitOrigin — documented for Open MAGO Kit API/type reference. */
 export type EmitOrigin = (typeof emitOrigins)[number]
+/** Distribution — documented for Open MAGO Kit API/type reference. */
 export type Distribution = (typeof distributions)[number]
+/** Ease — documented for Open MAGO Kit API/type reference. */
 export type Ease = (typeof eases)[number]
+/** Morph — documented for Open MAGO Kit API/type reference. */
 export type Morph = (typeof morphs)[number]
+/** Box — documented for Open MAGO Kit API/type reference. */
 export type Box = { x: number; y: number; w: number; h: number }
+/** logoFits — documented for Open MAGO Kit API/type reference. */
 export const logoFits = ["none", "size", "pixel", "pitch"] as const
+/** LogoFit — documented for Open MAGO Kit API/type reference. */
 export type LogoFit = (typeof logoFits)[number]
 
+/** PatternParams — documented for Open MAGO Kit API/type reference. */
 export type PatternParams = {
   version: 1
   /** "pattern" fills the field with a layout; "emitter" radiates elements out of the cover logo. */
@@ -215,6 +238,7 @@ export const textX = 15
 /** The most elements one render draws; denser settings are cut off. */
 export const maxElements = 40000
 
+/** defaults — documented for Open MAGO Kit API/type reference. */
 export const defaults: PatternParams = {
   version: 1,
   mode: "pattern",
@@ -293,6 +317,7 @@ export const defaults: PatternParams = {
 
 const preset = (name: string, params: Partial<PatternParams>) => ({ name, params: { ...defaults, ...params } })
 
+/** presets — documented for Open MAGO Kit API/type reference. */
 export const presets = [
   // The site's c3 grid: 53 × 48 squares, the outer ones 0.8875mm from the sheet's sides and top, the last row ending at 189.3125mm.
   preset("OpenCode grid", { field: { x: 0, y: 0, w: 210.2, h: 189.3125 }, count: 53, cy: 93.1 / 189.3125 }),

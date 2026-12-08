@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/context/editor.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { onCleanup, onMount } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Option, Schema, SchemaGetter } from "effect"
@@ -93,8 +99,11 @@ const decodeEditorMention = Schema.decodeUnknownOption(EditorMentionSchema)
 const decodeEditorServerInfo = Schema.decodeUnknownOption(EditorServerInfoSchema)
 
 type JsonRpcMessage = Schema.Schema.Type<typeof JsonRpcMessageSchema>
+/** EditorSelection — documented for Open MAGO Kit API/type reference. */
 export type EditorSelection = Schema.Schema.Type<typeof EditorSelectionSchema>
+/** EditorMention — documented for Open MAGO Kit API/type reference. */
 export type EditorMention = Schema.Schema.Type<typeof EditorMentionSchema>
+/** EditorLabelState — documented for Open MAGO Kit API/type reference. */
 export type EditorLabelState = "pending" | "sent" | "none"
 type EditorServerInfo = Schema.Schema.Type<typeof EditorServerInfoSchema>
 
@@ -104,11 +113,13 @@ type EditorConnection = {
   source: string
 }
 
+/** EditorIntegration — documented for Open MAGO Kit API/type reference. */
 export type EditorIntegration = Readonly<{
   connection?(directory: string): EditorConnection | undefined
   selection?(directory: string): Promise<unknown>
 }>
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useEditorContext, provider: EditorContextProvider } = createSimpleContext({
   name: "EditorContext",
   init: (props: { integration?: EditorIntegration; WebSocketImpl?: typeof WebSocket }) => {
@@ -373,6 +384,7 @@ function resolveEditorConnection(
   return discover?.(directory)
 }
 
+/** editorSelectionKey — documented for Open MAGO Kit API/type reference. */
 export function editorSelectionKey(selection: EditorSelection | undefined) {
   if (!selection) return ""
   return [

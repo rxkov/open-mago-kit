@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/state/style.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { RGBA } from "@opentui/core"
 import { drawStateDiagramGrid } from "./drawing.js"

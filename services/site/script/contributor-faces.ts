@@ -1,3 +1,9 @@
+/**
+ * @file services/site/script/contributor-faces.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Builds a contact sheet of the top contributors' avatars, for reviewing which ones are photos of a
 // human face (src/lib/contributor-faces.ts).
 //

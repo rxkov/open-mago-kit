@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/composer.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show, createEffect, createMemo, on, onMount, type JSX } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { ModelSelection } from "@/providers/models/selection"
@@ -407,8 +413,10 @@ export default {
   render: (args: FlowArgs) => <ComposerStory {...args} />,
 }
 
+/** EmptyDraft — documented for Open MAGO Kit API/type reference. */
 export const EmptyDraft = {}
 
+/** PromptHistory — documented for Open MAGO Kit API/type reference. */
 export const PromptHistory = {
   args: { many: false },
   render: (args: FlowArgs) => (
@@ -418,10 +426,13 @@ export const PromptHistory = {
   ),
 }
 
+/** TextDraft — documented for Open MAGO Kit API/type reference. */
 export const TextDraft = { args: { prompt: text("Explain this change") } }
 
+/** MultilineDraft — documented for Open MAGO Kit API/type reference. */
 export const MultilineDraft = { args: { prompt: text("Review the implementation\nThen run the focused tests") } }
 
+/** MixedAttachments — documented for Open MAGO Kit API/type reference. */
 export const MixedAttachments = {
   render: (args: FlowArgs) => (
     <ComposerStory
@@ -468,6 +479,7 @@ export const MixedAttachments = {
   ),
 }
 
+/** BrowserElementComment — documented for Open MAGO Kit API/type reference. */
 export const BrowserElementComment = {
   render: (args: FlowArgs) => (
     <ComposerStory
@@ -497,12 +509,16 @@ export const BrowserElementComment = {
   ),
 }
 
+/** ModelAndVariant — documented for Open MAGO Kit API/type reference. */
 export const ModelAndVariant = { args: { prompt: text("Compare both variants") } }
 
+/** SlashSuggestions — documented for Open MAGO Kit API/type reference. */
 export const SlashSuggestions = { args: { suggestions: "command" } }
 
+/** ContextSuggestions — documented for Open MAGO Kit API/type reference. */
 export const ContextSuggestions = { args: { suggestions: "context" } }
 
+/** SlowFileSearch — documented for Open MAGO Kit API/type reference. */
 export const SlowFileSearch = { render: (args: FlowArgs) => <ComposerStory {...args} fileSearch /> }
 
 function ConstrainedCommandSuggestionsStory(props: FlowArgs) {
@@ -516,11 +532,13 @@ function ConstrainedCommandSuggestionsStory(props: FlowArgs) {
   )
 }
 
+/** ConstrainedCommandSuggestions — documented for Open MAGO Kit API/type reference. */
 export const ConstrainedCommandSuggestions = {
   args: { suggestions: "command" },
   render: (args: FlowArgs) => <ConstrainedCommandSuggestionsStory {...args} />,
 }
 
+/** DetachedCommandSuggestionBoundary — documented for Open MAGO Kit API/type reference. */
 export const DetachedCommandSuggestionBoundary = {
   args: { suggestions: "command" },
   render: (args: FlowArgs) => {
@@ -530,27 +548,35 @@ export const DetachedCommandSuggestionBoundary = {
   },
 }
 
+/** RunningAndStopping — documented for Open MAGO Kit API/type reference. */
 export const RunningAndStopping = { args: { working: true, stopping: true, label: "Session is running" } }
 
+/** SteeringFollowUp — documented for Open MAGO Kit API/type reference. */
 export const SteeringFollowUp = { args: { prompt: text("Use this correction at the next boundary"), working: true } }
 
+/** FailedSubmissionRestoration — documented for Open MAGO Kit API/type reference. */
 export const FailedSubmissionRestoration = { args: { prompt: text("Preserve this draft on failure"), failure: true } }
 
+/** Sending — documented for Open MAGO Kit API/type reference. */
 export const Sending = { args: { prompt: text("Run the focused tests"), sending: true } }
 
+/** NewSessionFirstPrompt — documented for Open MAGO Kit API/type reference. */
 export const NewSessionFirstPrompt = {
   args: { prompt: text("Create the Session and implement the change"), label: "New Session draft" },
 }
 
+/** ActiveSessionFollowUp — documented for Open MAGO Kit API/type reference. */
 export const ActiveSessionFollowUp = {
   args: { prompt: text("Now add focused coverage"), label: "Active Session follow-up" },
 }
 
+/** RightToLeft — documented for Open MAGO Kit API/type reference. */
 export const RightToLeft = {
   globals: { direction: "rtl" },
   args: { prompt: text("راجع src/app.tsx ثم شغّل bun test") },
 }
 
+/** NarrowLayout — documented for Open MAGO Kit API/type reference. */
 export const NarrowLayout = {
   parameters: { viewport: { defaultViewport: "mobile1" } },
   args: { prompt: text("Verify the narrow Composer") },
@@ -561,6 +587,7 @@ export const NarrowLayout = {
   ),
 }
 
+/** ToolbarOverflow — documented for Open MAGO Kit API/type reference. */
 export const ToolbarOverflow = {
   args: { alternate: "queue", working: true, prompt: text("Keep all controls reachable when the toolbar overflows") },
   render: (args: FlowArgs) => (
@@ -570,6 +597,7 @@ export const ToolbarOverflow = {
   ),
 }
 
+/** DemoFirstClassSkillIDs — documented for Open MAGO Kit API/type reference. */
 export const DemoFirstClassSkillIDs = {
   name: "Demo: First-class skill IDs",
   args: { suggestions: "context", label: "Select a skill from the context menu" },
@@ -583,6 +611,7 @@ export const DemoFirstClassSkillIDs = {
   ),
 }
 
+/** DemoStructuredCustomCommand — documented for Open MAGO Kit API/type reference. */
 export const DemoStructuredCustomCommand = {
   name: "Demo: Structured custom command",
   render: (args: FlowArgs) => (
@@ -613,22 +642,26 @@ export const DemoStructuredCustomCommand = {
   ),
 }
 
+/** DemoPendingInboxHydration — documented for Open MAGO Kit API/type reference. */
 export const DemoPendingInboxHydration = {
   name: "Demo: Pending inbox hydration",
   render: () => <PendingInboxDemo />,
 }
 
+/** DemoServerOwnedExecutionStatus — documented for Open MAGO Kit API/type reference. */
 export const DemoServerOwnedExecutionStatus = {
   name: "Demo: Server-owned execution status",
   render: () => <ServerStatusDemo />,
 }
 
+/** DemoDurableSelectionPrecedence — documented for Open MAGO Kit API/type reference. */
 export const DemoDurableSelectionPrecedence = {
   name: "Demo: Durable selection precedence",
   args: { label: "Composer is ready", prompt: text("Continue with the resolved Session selection") },
   render: (args: FlowArgs) => <SelectionPrecedenceDemo {...args} />,
 }
 
+/** DemoContinueOnStop — documented for Open MAGO Kit API/type reference. */
 export const DemoContinueOnStop = {
   name: "Demo: Continue on Stop",
   args: { working: true, stopping: true, label: "Session execution is running" },

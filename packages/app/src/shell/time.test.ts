@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/time.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, expect, setSystemTime, test } from "bun:test"
 import { getRelativeTime } from "./time"
 

@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/component/site/sheet-motion.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * A bottom sheet's behaviour, on the markup sheet.tsx renders: a drag handle over the content, a
  * medium and a large detent, and dismissal by dragging or flicking down, a backdrop tap or Escape.
  * Focus moves into it (to the current row, else the first) and back to the trigger on close. No Solid

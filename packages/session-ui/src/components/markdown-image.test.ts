@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-image.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { GlobalRegistrator } from "@happy-dom/global-registrator"
 import { afterAll, afterEach, beforeAll, describe, expect, jest, test } from "bun:test"
 import { createMarkdownImages, localImagePath, localLinkPath } from "./markdown-image"

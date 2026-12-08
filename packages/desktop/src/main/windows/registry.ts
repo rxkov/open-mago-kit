@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/windows/registry.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Predicate, type Schema } from "effect"
 
 /** The valid ids in the persisted window list. The early window and the registry must agree on them. */
@@ -9,6 +15,7 @@ export function persistedWindowIDs(value: Schema.Json | undefined) {
 
 // Tracks open windows and the persisted window id list used to restore
 // windows (and their per-window persisted state) across app launches.
+/** createWindowRegistry — documented for Open MAGO Kit API/type reference. */
 export function createWindowRegistry<W>(persistence: {
   read: () => Schema.Json | undefined
   write: (ids: string[]) => void

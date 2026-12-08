@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.20/reload.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `location.reload` (T19), bound to F5 here (TS and Rust list it in the palette too, but the two palettes do
 // not list the same commands yet): it posts `/api/location/reload`, then the "Configuration reloaded" toast
 // replaces "Reloading configuration…" (`app.tsx:1104-1119`).

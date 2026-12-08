@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/sidebar-sessions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { OpenCodeEvent } from "@opencode/client/promise"
 import { mergeHomeSessionIndex } from "@/home/sessions/index"
 
@@ -17,6 +23,7 @@ const activityTypes = [
   "session.revert.committed",
 ] as const satisfies OpenCodeEvent["type"][]
 
+/** isSidebarSessionActivity — documented for Open MAGO Kit API/type reference. */
 export function isSidebarSessionActivity(
   event: OpenCodeEvent,
 ): event is Extract<OpenCodeEvent, { type: (typeof activityTypes)[number] }> {
@@ -26,4 +33,5 @@ export function isSidebarSessionActivity(
 // Loading a tab refreshes its metadata, not its place in the project list. A newer idle marker means a run ended
 // after the index was fetched, which is the one server change that may move the session. Recency overrides are
 // applied afterward by the shared desktop data layer, which owns send promotion.
+/** mergeSidebarSessions — documented for Open MAGO Kit API/type reference. */
 export const mergeSidebarSessions = mergeHomeSessionIndex

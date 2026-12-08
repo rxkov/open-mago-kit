@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/shared/type-alias-resolution.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ESTree } from "@oxlint/plugins";
 
 import { lexicalTypeParameterNames } from "./lexical-type-parameters.ts";
@@ -18,12 +24,14 @@ type Substitution = {
 
 type Substitutions = ReadonlyMap<string, Substitution>;
 
+/** TypeAliasEnvironment — documented for Open MAGO Kit API/type reference. */
 export type TypeAliasEnvironment = {
 	readonly aliases: readonly ESTree.TSTypeAliasDeclaration[];
 	readonly bindingsByName: ReadonlyMap<string, readonly TypeBinding[]>;
 	readonly visitorKeys: VisitorKeys;
 };
 
+/** ResolvedTypeMatcher — documented for Open MAGO Kit API/type reference. */
 export type ResolvedTypeMatcher = (
 	type: ESTree.TSType,
 	matches: (child: ESTree.TSType) => boolean,

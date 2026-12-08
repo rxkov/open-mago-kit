@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/sidebar-pins.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { batch, createEffect, createMemo, onCleanup, Show, startTransition } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -42,6 +48,7 @@ const PinsState = Persistence.struct({
   pins: Persistence.array(Schema.String),
 })
 
+/** SessionPins — documented for Open MAGO Kit API/type reference. */
 export type SessionPins = ReturnType<typeof createSessionPins>
 
 /** The ordered pinned sessions, local to this desktop. Two routes to the same endpoint pin one session. */
@@ -91,6 +98,7 @@ export function createSessionPins() {
   }
 }
 
+/** PinMuteMenuItems — documented for Open MAGO Kit API/type reference. */
 export function PinMuteMenuItems(props: { pins: SessionPins; server: string; sessionID: string }) {
   const language = useLanguage()
 
@@ -299,6 +307,7 @@ export function createPinnedSessions(input: {
   }
 }
 
+/** SidebarSectionLabel — documented for Open MAGO Kit API/type reference. */
 export function SidebarSectionLabel(props: { id?: string; label: string; class?: string }) {
   return (
     <div
@@ -310,6 +319,7 @@ export function SidebarSectionLabel(props: { id?: string; label: string; class?:
   )
 }
 
+/** PinnedSessionRow — documented for Open MAGO Kit API/type reference. */
 export function PinnedSessionRow(props: {
   item: PinnedItem
   index: number

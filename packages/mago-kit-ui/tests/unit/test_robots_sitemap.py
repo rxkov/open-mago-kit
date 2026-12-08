@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_robots_sitemap.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.robots_sitemap import fetch_robots_sitemap
 
 

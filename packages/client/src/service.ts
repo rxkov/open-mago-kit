@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/src/service.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Connection details for a local OpenCode service. */
 export type Endpoint = {
   /** Base URL of the service. */

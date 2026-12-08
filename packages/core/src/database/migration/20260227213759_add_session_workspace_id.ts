@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/migration/20260227213759_add_session_workspace_id.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import type { DatabaseMigration } from "../migration.js"
 

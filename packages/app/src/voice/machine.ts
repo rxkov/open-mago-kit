@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/src/voice/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ToolCall, VoiceEvent } from "./protocol"
 
+/** MAX_ROUNDS — documented for Open MAGO Kit API/type reference. */
 export const MAX_ROUNDS = 50
 
 /** How long the delegator has to finish a response, from the delegation or from the tool outputs that resume it. */
@@ -13,8 +20,10 @@ export const TIMED_OUT = JSON.stringify({
   error: "Tool request timed out. Do not claim it succeeded or resend an uncertain admission.",
 })
 
+/** ToolOutput — documented for Open MAGO Kit API/type reference. */
 export type ToolOutput = { call_id: string; output: string }
 
+/** DelegationPhase — documented for Open MAGO Kit API/type reference. */
 export type DelegationPhase =
   /**
    * Waiting for the delegator's response to finish, collecting the function calls it makes. `requestID` is the
@@ -24,6 +33,7 @@ export type DelegationPhase =
   /** Running the previous response's function calls locally, in order; Live waits for an output for each. */
   | { type: "running"; attempt: number; outputs: readonly ToolOutput[]; pending: readonly string[] }
 
+/** Delegation — documented for Open MAGO Kit API/type reference. */
 export type Delegation = {
   id: string
   /** The session tools default to; open_session moves it. */
@@ -35,6 +45,7 @@ export type Delegation = {
   phase: DelegationPhase
 }
 
+/** VoiceDelegationState — documented for Open MAGO Kit API/type reference. */
 export type VoiceDelegationState = {
   /** The last attempt ID. Each phase takes a new one, so a late timer or round for an earlier phase is ignored. */
   seq: number
@@ -46,11 +57,13 @@ export type VoiceDelegationState = {
 
 const outcomes = ["completed", "failed", "incomplete", "cancelled"] as const
 
+/** ResponseOutcome — documented for Open MAGO Kit API/type reference. */
 export type ResponseOutcome = (typeof outcomes)[number]
 
 /** Response events name their delegation, or leave `delegationID` empty when Live does not know it. */
 type Routed = { delegationID?: string | null; responseID?: string }
 
+/** VoiceDelegationEvent — documented for Open MAGO Kit API/type reference. */
 export type VoiceDelegationEvent =
   | { type: "delegation.created"; id: string; sessionID: string; transcript: string[] }
   | ({ type: "response.created" } & Routed)
@@ -64,6 +77,7 @@ export type VoiceDelegationEvent =
   | { type: "request.rejected"; requestID: string }
   | { type: "call.reset" }
 
+/** VoiceDelegationEffect — documented for Open MAGO Kit API/type reference. */
 export type VoiceDelegationEffect =
   /** Replaces the delegation's timer; when it fires, dispatch `delegation.timeout` with this attempt. */
   | { type: "deadline"; id: string; attempt: number; ms: number }
@@ -82,15 +96,18 @@ export type VoiceDelegationEffect =
   /** Clears the delegation's timer and tools. An answered transcript is spent; a discarded one is offered again. */
   | { type: "finish"; id: string; outcome: "answered" | "discarded" }
 
+/** VoiceDelegationTransition — documented for Open MAGO Kit API/type reference. */
 export type VoiceDelegationTransition = {
   state: VoiceDelegationState
   effects: VoiceDelegationEffect[]
 }
 
+/** createVoiceDelegationState — documented for Open MAGO Kit API/type reference. */
 export function createVoiceDelegationState(): VoiceDelegationState {
   return { seq: 0, delegations: [], finished: [] }
 }
 
+/** hasDelegation — documented for Open MAGO Kit API/type reference. */
 export function hasDelegation(state: VoiceDelegationState, id: string) {
   return state.delegations.some((delegation) => delegation.id === id)
 }
@@ -100,6 +117,7 @@ export function delegating(state: VoiceDelegationState) {
   return state.delegations.length > 0
 }
 
+/** transitionVoiceDelegation — documented for Open MAGO Kit API/type reference. */
 export function transitionVoiceDelegation(
   state: VoiceDelegationState,
   event: VoiceDelegationEvent,

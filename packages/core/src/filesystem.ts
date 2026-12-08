@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/filesystem.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as FileSystem from "./filesystem.js"
 
 import path from "node:path"
@@ -9,22 +15,27 @@ import { Environment } from "./environment/index.js"
 import { FileSystemSearch } from "./filesystem/search.js"
 import { Location } from "./location.js"
 import { AbsolutePath, PositiveInt, RelativePath } from "./schema.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Entry, Match, Submatch } from "@opencode/schema/filesystem"
 
+/** ReadInput — documented for Open MAGO Kit API/type reference. */
 export interface ReadInput {
   readonly path: RelativePath
 }
 
+/** WriteInput — documented for Open MAGO Kit API/type reference. */
 export interface WriteInput {
   /** Absolute, or relative to the location directory. */
   readonly path: string
   readonly data: Uint8Array
 }
 
+/** NotFoundError — documented for Open MAGO Kit API/type reference. */
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()("FileSystem.NotFoundError", {
   path: RelativePath,
 }) {}
 
+/** DirectoryNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class DirectoryNotFoundError extends Schema.TaggedError<DirectoryNotFoundError>()(
   "FileSystem.DirectoryNotFoundError",
   {
@@ -37,6 +48,7 @@ export class DirectoryNotFoundError extends Schema.TaggedError<DirectoryNotFound
   }
 }
 
+/** DirectoryAccessDeniedError — documented for Open MAGO Kit API/type reference. */
 export class DirectoryAccessDeniedError extends Schema.TaggedError<DirectoryAccessDeniedError>()(
   "FileSystem.DirectoryAccessDeniedError",
   {
@@ -49,6 +61,7 @@ export class DirectoryAccessDeniedError extends Schema.TaggedError<DirectoryAcce
   }
 }
 
+/** Content — documented for Open MAGO Kit API/type reference. */
 export const Content = Schema.Struct({
   uri: Schema.String,
   name: Schema.String.pipe(Schema.optional),
@@ -56,18 +69,24 @@ export const Content = Schema.Struct({
   encoding: Schema.Literals(["utf8", "base64"]),
   mime: Schema.String,
 }).annotate({ identifier: "FileSystem.Content" })
+/** Content — documented for Open MAGO Kit API/type reference. */
 export type Content = typeof Content.Type
 
+/** ListInput — documented for Open MAGO Kit API/type reference. */
 export interface ListInput {
   readonly path?: string
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { FindInput, Write }
 
+/** DEFAULT_SEARCH_LIMIT — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_SEARCH_LIMIT = 100
+/** DEFAULT_SEARCH_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_SEARCH_TIMEOUT_MS = 30_000
 const REMOTE_CHUNK_BYTES = 4 * 1024 * 1024
 
+/** GlobInput — documented for Open MAGO Kit API/type reference. */
 export class GlobInput extends Schema.Class<GlobInput>("FileSystem.GlobInput")({
   pattern: Schema.String,
   path: Schema.optionalKey(RelativePath),
@@ -75,6 +94,7 @@ export class GlobInput extends Schema.Class<GlobInput>("FileSystem.GlobInput")({
   limit: Schema.optionalKey(PositiveInt),
 }) {}
 
+/** GrepInput — documented for Open MAGO Kit API/type reference. */
 export class GrepInput extends Schema.Class<GrepInput>("FileSystem.GrepInput")({
   pattern: Schema.String,
   path: Schema.optionalKey(RelativePath),
@@ -84,8 +104,10 @@ export class GrepInput extends Schema.Class<GrepInput>("FileSystem.GrepInput")({
   limit: Schema.optionalKey(PositiveInt),
 }) {}
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = FileSystem.Event
 
+/** File — documented for Open MAGO Kit API/type reference. */
 export interface File {
   readonly mime: string
   readonly size: number
@@ -96,6 +118,7 @@ export interface File {
   }) => Stream.Stream<Uint8Array, PlatformError.PlatformError>
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly read: (input: ReadInput) => Effect.Effect<File, NotFoundError>
   /** Fails with `NotFoundError` when the path is missing or is not a directory. */
@@ -105,6 +128,7 @@ export interface Interface {
   readonly write: (input: WriteInput) => Effect.Effect<Write>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/FileSystem") {}
 
 const mapMissing = <A>(
@@ -263,6 +287,7 @@ const baseLayer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer: baseLayer,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-worker.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, expect, jest, test } from "bun:test"
 import {
   createMarkdownWorkerClient,

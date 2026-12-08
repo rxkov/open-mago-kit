@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/worker-rpc.fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { serveWorker, Transfer, type Method } from "./worker-rpc"
 
 // The worker end of `worker-rpc.test.ts`, run in a Bun worker.

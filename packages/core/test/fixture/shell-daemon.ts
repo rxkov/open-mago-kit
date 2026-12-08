@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/shell-daemon.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "node:path"
 import { Context, Effect, Exit, Layer, Scope } from "effect"
 import { ChildProcessSpawner } from "effect/process"
@@ -18,6 +24,7 @@ import { fakeDaemon } from "./persistent-pty-daemon"
 import { tmpdirScoped } from "./tmpdir"
 
 // One fake daemon and data directory shared by every Location (and server) a test builds.
+/** daemonShells — documented for Open MAGO Kit API/type reference. */
 export const daemonShells = Effect.fn(function* () {
   const daemon = yield* fakeDaemon()
   const data = (yield* tmpdirScoped()).path
@@ -112,6 +119,7 @@ export const daemonShells = Effect.fn(function* () {
 })
 
 // Polls in real time until `check` holds: the fake daemon answers over a socket, which the test clock does not drive.
+/** until — documented for Open MAGO Kit API/type reference. */
 export const until = (check: (() => boolean) | Effect.Effect<boolean>) =>
   Effect.gen(function* () {
     for (let attempt = 0; attempt < 2_000; attempt++) {

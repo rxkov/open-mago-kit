@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/openai-images.recorded.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Effect, Stream } from "effect"
 import { ai, ImageEvent, Media } from "../../src/effect.js"

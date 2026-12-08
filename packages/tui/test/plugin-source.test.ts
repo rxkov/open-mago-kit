@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/plugin-source.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { createRequire } from "node:module"
 import path from "node:path"
@@ -129,6 +135,7 @@ test("shared runtime and ordinary package identities survive plugin generations"
       `import { createSignal } from "solid-js"
       import { Plugin } from "@opencode/plugin/tui"
       import value from "example"
+      /** label — documented for Open MAGO Kit API/type reference. */
       export { createSignal, Plugin, value }; export const label = ${JSON.stringify(label)}`,
     )
     const loaded = (await sources.read(entry.href)).module

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/models/details.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
 import type { IconName } from "@opencode/ui/icons/catalog"
@@ -20,6 +26,7 @@ const inputIcons: Record<Input, IconName> = {
   video: "outline-video",
 }
 
+/** ModelDetails — documented for Open MAGO Kit API/type reference. */
 export function ModelDetails(props: {
   model: ModelInfo
   provider: string

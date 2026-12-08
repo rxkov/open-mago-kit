@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file script/pack.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import { Script } from "@opencode/script"
 import { $ } from "bun"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/route/framing.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Stream } from "effect"
 import { makeParser } from "effect/encoding/Sse"
 import { AIError, InvalidProviderOutputError } from "../schema/index.js"
@@ -94,6 +100,7 @@ export const sseEvents = (events: ReadonlySet<string>): Definition<string> => ({
   frame: (bytes) => sseFraming(bytes, events),
 })
 
+/** lines — documented for Open MAGO Kit API/type reference. */
 export const lines: Definition<string> = {
   id: "lines",
   frame: (bytes) =>
@@ -104,6 +111,7 @@ export const lines: Definition<string> = {
     ),
 }
 
+/** document — documented for Open MAGO Kit API/type reference. */
 export const document: Definition<string> = {
   id: "document",
   frame: (bytes) => Stream.fromEffect(Stream.mkString(bytes.pipe(Stream.decodeText()))),

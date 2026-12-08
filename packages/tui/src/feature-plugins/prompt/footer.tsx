@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/prompt/footer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/plugin/tui"
 import { createMemo, createSignal, Match, Show, Switch } from "solid-js"
 import { contextUsage, formatContextUsage } from "../../util/session"
@@ -13,6 +19,7 @@ const money = new Intl.NumberFormat("en-US", {
   currency: "USD",
 })
 
+/** PromptFooter — documented for Open MAGO Kit API/type reference. */
 export function PromptFooter(props: {
   context: Plugin.Context
   sessionID?: string

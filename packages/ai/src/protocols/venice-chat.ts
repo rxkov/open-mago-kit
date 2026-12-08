@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/venice-chat.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { Protocol } from "../route/protocol.js"
 import {
@@ -17,6 +23,7 @@ import { OpenResponsesOptions } from "./utils/open-responses-options.js"
 // Public options and request body
 // ---------------------------------------------------------------------------
 
+/** ReasoningEffort — documented for Open MAGO Kit API/type reference. */
 export type ReasoningEffort = OpenResponsesOptions.ReasoningEffort
 
 const Parameters = Schema.Struct({
@@ -57,6 +64,7 @@ const Options = Schema.Struct({
   responseFormat: Schema.optional(JsonObject),
   user: Schema.optional(Schema.String),
 })
+/** OptionsInput — documented for Open MAGO Kit API/type reference. */
 export type OptionsInput = typeof Options.Type
 
 const ToolCall = Schema.Struct({
@@ -329,12 +337,15 @@ const onHalt = Effect.fn("VeniceChat.onHalt")(function* (state: State) {
   })
 })
 
+/** compatibility — documented for Open MAGO Kit API/type reference. */
 export const compatibility = {
   maxTokensField: "max_completion_tokens",
 } satisfies LanguageModelCompatibility
 
+/** capabilities — documented for Open MAGO Kit API/type reference. */
 export const capabilities = { promptCacheKey: true } satisfies Capabilities
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = Protocol.make({
   id: "venice-chat",
   body: { schema: Body, from: fromRequest },

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/links.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { config } from "~/config"
 import { deviceOrder, productPages } from "./product-data"
 import { docsUrl } from "~/lib/docs"
@@ -102,6 +108,7 @@ export function siteLinks(t: Translate, route: (path: string) => string) {
 // `stage: shipped` and a public repo). A category line sits under each name, like an app store.
 // The description and icon (public/apps) are for /product. Browse has a page on this site, so its
 // href is a path (see appLink); the others are other sites.
+/** anomalyApps — documented for Open MAGO Kit API/type reference. */
 export const anomalyApps = [
   {
     id: "browse",

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/font-film/section.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./section.css"
 import { createEffect, createSignal, For, onCleanup, onMount } from "solid-js"
 import { designCopy } from "~/component/site/design-copy"

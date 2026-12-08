@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/provider-catalog.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { createMemo, createRoot } from "solid-js"
 import { createStore } from "solid-js/store"

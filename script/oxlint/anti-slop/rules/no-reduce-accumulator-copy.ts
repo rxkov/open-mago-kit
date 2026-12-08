@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/rules/no-reduce-accumulator-copy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineRule } from "@oxlint/plugins";
 import type { ESTree, SourceCode, Variable } from "@oxlint/plugins";
 

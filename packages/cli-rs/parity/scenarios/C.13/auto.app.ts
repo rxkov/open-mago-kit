@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.13/auto.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `--auto` (C01): the home prompt's metadata row says `auto` after the agent.
 import { defineApp, HOME_PLACEHOLDER } from "../../lib/app"
 import { catalog } from "./catalog"

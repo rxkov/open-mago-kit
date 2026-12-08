@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/model.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { produce, reconcile, unwrap } from "solid-js/store"
 import { createEffect, createMemo } from "solid-js"
 import { createMediaQuery } from "@solid-primitives/media"
@@ -9,39 +15,55 @@ import { Persistence } from "@/runtime/persistence/schema"
 import { usePlatform } from "@/runtime/platform/platform"
 import { ScopedKey, type ServerScope } from "@/runtime/server/scope"
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = typeof settingsSchema.Type
 
+/** WorkspaceDefaultDestination — documented for Open MAGO Kit API/type reference. */
 export type WorkspaceDefaultDestination = Settings["workspaces"]["defaultDestination"]
 
+/** WorkspaceLastUsed — documented for Open MAGO Kit API/type reference. */
 export type WorkspaceLastUsed = Settings["workspaces"]["lastUsed"][string]
 
+/** FollowUpBehavior — documented for Open MAGO Kit API/type reference. */
 export type FollowUpBehavior = Settings["general"]["followUpBehavior"]
 
+/** QuestionSubmitKey — documented for Open MAGO Kit API/type reference. */
 export type QuestionSubmitKey = Settings["general"]["questionSubmitKey"]
 
+/** BackgroundActivity — documented for Open MAGO Kit API/type reference. */
 export type BackgroundActivity = Settings["general"]["backgroundActivity"]
 
+/** TimelineWidth — documented for Open MAGO Kit API/type reference. */
 export type TimelineWidth = Settings["general"]["timelineWidth"]
 
+/** SidebarOrganize — documented for Open MAGO Kit API/type reference. */
 export type SidebarOrganize = Exclude<Settings["general"]["sidebarOrganize"], "projects">
 
+/** TabLayout — documented for Open MAGO Kit API/type reference. */
 export type TabLayout = Settings["appearance"]["tabLayout"]
 
+/** ReduceMotion — documented for Open MAGO Kit API/type reference. */
 export type ReduceMotion = Settings["appearance"]["reduceMotion"]
 
+/** NotificationSettings — documented for Open MAGO Kit API/type reference. */
 export type NotificationSettings = Settings["notifications"]
 
+/** SoundSettings — documented for Open MAGO Kit API/type reference. */
 export type SoundSettings = Settings["sounds"]
 
 // Names a project for per-project settings: project IDs are only unique within one server.
+/** projectSettingsKey — documented for Open MAGO Kit API/type reference. */
 export function projectSettingsKey(scope: ServerScope, projectID: string | undefined) {
   return projectID ? ScopedKey.from(scope, projectID) : undefined
 }
 
+/** monoDefault — documented for Open MAGO Kit API/type reference. */
 export const monoDefault = "IBM Plex Mono"
 
+/** sansDefault — documented for Open MAGO Kit API/type reference. */
 export const sansDefault = "Inter"
 
+/** terminalDefault — documented for Open MAGO Kit API/type reference. */
 export const terminalDefault = "JetBrainsMono Nerd Font Mono"
 
 const monoFallback =
@@ -76,26 +98,32 @@ function stack(font: string | undefined, base: string) {
   return `${family(value)}, ${base}`
 }
 
+/** monoInput — documented for Open MAGO Kit API/type reference. */
 export function monoInput(font: string | undefined) {
   return input(font)
 }
 
+/** sansInput — documented for Open MAGO Kit API/type reference. */
 export function sansInput(font: string | undefined) {
   return input(font)
 }
 
+/** monoFontFamily — documented for Open MAGO Kit API/type reference. */
 export function monoFontFamily(font: string | undefined) {
   return stack(font, monoBase)
 }
 
+/** sansFontFamily — documented for Open MAGO Kit API/type reference. */
 export function sansFontFamily(font: string | undefined) {
   return stack(font, sansBase)
 }
 
+/** terminalInput — documented for Open MAGO Kit API/type reference. */
 export function terminalInput(font: string | undefined) {
   return input(font)
 }
 
+/** terminalFontFamily — documented for Open MAGO Kit API/type reference. */
 export function terminalFontFamily(font: string | undefined) {
   return stack(font, terminalBase)
 }
@@ -206,6 +234,7 @@ const soundsSchema = Persistence.struct({
   interfaceEnabled: Schema.optional(Schema.Boolean),
 })
 
+/** settingsSchema — documented for Open MAGO Kit API/type reference. */
 export const settingsSchema = Persistence.struct({
   general: generalSchema,
   // Owned by the details plugin, which copies it out once; kept so settings rewrites cannot drop it first.
@@ -265,6 +294,7 @@ function legacyTimelineActivity(value: boolean | "hidden" | "compact" | "full" |
   } as const
 }
 
+/** settingsPersistence — documented for Open MAGO Kit API/type reference. */
 export const settingsPersistence = Persistence.migrate(
   settingsSchema,
   Persistence.legacy({
@@ -317,6 +347,7 @@ export const settingsPersistence = Persistence.migrate(
   ),
 )
 
+/** defaultSettings — documented for Open MAGO Kit API/type reference. */
 export const defaultSettings: Settings = {
   general: {
     timelineDetail: { ...timelinePresets[2].value },
@@ -370,6 +401,7 @@ export function resolveSidebarOrganize(
   return value && options.includes(value) ? value : "list"
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useSettings, provider: SettingsProvider } = createSimpleContext({
   name: "Settings",
   gate: false,

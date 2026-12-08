@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/effect/rules/no-manual-tagged-construction.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineRule } from "@oxlint/plugins";
 
 import {
@@ -6,6 +12,7 @@ import {
 	propertyName,
 } from "../shared/tagged-values.ts";
 
+/** noManualTaggedConstructionRule — documented for Open MAGO Kit API/type reference. */
 export const noManualTaggedConstructionRule = defineRule({
 	meta: {
 		type: "problem",

@@ -1,12 +1,20 @@
+/**
+ * @file packages/ui/src/components/progress.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Progress as Kobalte } from "@kobalte/core/progress"
 import { Show, splitProps } from "solid-js"
 import type { ComponentProps, ParentProps } from "solid-js"
 
+/** ProgressProps — documented for Open MAGO Kit API/type reference. */
 export interface ProgressProps extends ParentProps<ComponentProps<typeof Kobalte>> {
   hideLabel?: boolean
   showValueLabel?: boolean
 }
 
+/** Progress — documented for Open MAGO Kit API/type reference. */
 export function Progress(props: ProgressProps) {
   const [local, others] = splitProps(props, ["children", "class", "classList", "hideLabel", "showValueLabel"])
 

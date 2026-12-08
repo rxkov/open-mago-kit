@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.6/add-bad-url.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineCli } from "../../cli/run"
 
 // `mcp add` with a URL that does not parse fails.

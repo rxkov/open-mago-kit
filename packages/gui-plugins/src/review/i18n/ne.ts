@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/ne.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "समीक्षा गर्नुहोस्",
   "tab.count.one": "{{count}} फाइल परिवर्तन भयो",

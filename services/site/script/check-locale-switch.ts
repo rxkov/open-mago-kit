@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file services/site/script/check-locale-switch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Checks that switching the language client-side (the picker's dropdown on a desktop, its sheet on a
 // phone, then back and forward) relabels everything: the sidebar nav, the footer, html lang and dir,
 // and the title match what the server renders for that language. Also checks that a nav label

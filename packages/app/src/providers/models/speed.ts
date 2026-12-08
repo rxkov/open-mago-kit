@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/models/speed.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 type Speed = { readonly id: string; readonly faster: boolean }
 
 /** A model's speeds in order: the slower ones, its standard speed (no name), then the faster ones. */

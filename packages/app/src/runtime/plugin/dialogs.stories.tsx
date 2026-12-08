@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/dialogs.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { onMount } from "solid-js"
@@ -59,8 +65,11 @@ export default {
   render: (args: Args) => <PluginSelectStory {...args} />,
 }
 
+/** Default — documented for Open MAGO Kit API/type reference. */
 export const Default = {}
 
+/** TitlesOnly — documented for Open MAGO Kit API/type reference. */
 export const TitlesOnly = { args: { grouped: false, descriptions: false } }
 
+/** NoDestinations — documented for Open MAGO Kit API/type reference. */
 export const NoDestinations = { args: { optionCount: 0 } }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/focus.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const focusTerminalById = (id: string) => {
   const wrapper = document.getElementById(`terminal-wrapper-${id}`)
   const terminal = wrapper?.querySelector('[data-component="terminal"]')

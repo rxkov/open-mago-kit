@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/move.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionMove from "./move.js"
 
 import type { Session } from "@opencode/schema/session"
@@ -23,21 +29,25 @@ import { SessionProjector } from "./projector.js"
 import { SessionRunner } from "./runner/index.js"
 import { SessionStore } from "./store.js"
 
+/** DestinationNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class DestinationNotFoundError extends Schema.TaggedError<DestinationNotFoundError>()(
   "Session.DestinationNotFoundError",
   { directory: AbsolutePath },
 ) {}
 
+/** DestinationNotDirectoryError — documented for Open MAGO Kit API/type reference. */
 export class DestinationNotDirectoryError extends Schema.TaggedError<DestinationNotDirectoryError>()(
   "Session.DestinationNotDirectoryError",
   { directory: AbsolutePath },
 ) {}
 
+/** DestinationUnavailableError — documented for Open MAGO Kit API/type reference. */
 export class DestinationUnavailableError extends Schema.TaggedError<DestinationUnavailableError>()(
   "Session.DestinationUnavailableError",
   { directory: AbsolutePath },
 ) {}
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly move: (input: {
     sessionID: Session.ID
@@ -50,6 +60,7 @@ export interface Interface {
   >
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/SessionMove") {}
 
 const layer = Layer.effect(
@@ -180,6 +191,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({
   service: Service,
   layer,

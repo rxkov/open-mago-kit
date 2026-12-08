@@ -1,3 +1,9 @@
+/**
+ * @file packages/codemode/src/codemode/scan.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { AnyNode, BlockStatement, ModuleDeclaration, Pattern, Program, Statement } from "acorn"
 import { Result } from "effect"
 import type { Diagnostic } from "./codemode.js"

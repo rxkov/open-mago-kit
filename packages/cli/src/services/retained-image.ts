@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/services/retained-image.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as RetainedImage from "./retained-image"
 
 import { Effect, FileSystem } from "effect"

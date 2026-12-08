@@ -1,10 +1,18 @@
+/**
+ * @file packages/tui/src/plugin/discovery.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { readdir, stat } from "node:fs/promises"
 import path from "node:path"
 import { localSource } from "@opencode/plugin/source"
 import { isMissingPath, localProjectDirectory, projectConfigDirectories } from "../util/config-directories"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { localSource }
 
+/** localPluginDirectories — documented for Open MAGO Kit API/type reference. */
 export async function localPluginDirectories(cwd: string, configDirectory: string) {
   const projectDirectory = await localProjectDirectory(cwd)
   const projectConfig = path.join(projectDirectory, ".opencode")
@@ -21,6 +29,7 @@ export async function localPluginDirectories(cwd: string, configDirectory: strin
   return directories.filter((_, index) => exists[index]).map((directory) => path.join(directory, "plugins"))
 }
 
+/** discoverPluginTargets — documented for Open MAGO Kit API/type reference. */
 export async function discoverPluginTargets(directories: string[]) {
   return (
     await Promise.all(
@@ -52,6 +61,7 @@ export async function discoverPluginTargets(directories: string[]) {
   ).flat()
 }
 
+/** mergePluginTargets — documented for Open MAGO Kit API/type reference. */
 export function mergePluginTargets<const Target extends { readonly entry: string | { readonly package: string } }>(
   targets: readonly Target[],
   directory: string,

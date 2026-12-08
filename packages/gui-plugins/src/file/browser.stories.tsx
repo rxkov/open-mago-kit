@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/browser.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { lazy, Show, Suspense } from "solid-js"
 import type { CommentDelivery } from "../../../stories/mocks/gui-plugins/workspace-panel"
 
@@ -32,16 +38,22 @@ export default {
   ),
 }
 
+/** Workspace — documented for Open MAGO Kit API/type reference. */
 export const Workspace = {}
 
+/** ChooseFile — documented for Open MAGO Kit API/type reference. */
 export const ChooseFile = { args: { initialFile: "Open file" } }
 
+/** Source — documented for Open MAGO Kit API/type reference. */
 export const Source = { args: { initialFile: "src/status.ts" } }
 
+/** TablePreview — documented for Open MAGO Kit API/type reference. */
 export const TablePreview = { args: { initialFile: "docs/checks.csv" } }
 
+/** ProtectedDocument — documented for Open MAGO Kit API/type reference. */
 export const ProtectedDocument = { args: { initialFile: "docs/protected.docx" } }
 
+/** MissingFile — documented for Open MAGO Kit API/type reference. */
 export const MissingFile = { args: { initialFile: "removed.ts" } }
 
 /** The session is idle: a line comment's Mod+Enter reads "Send comment". */

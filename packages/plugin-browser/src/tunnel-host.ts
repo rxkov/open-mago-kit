@@ -1,12 +1,22 @@
+/**
+ * @file packages/plugin-browser/src/tunnel-host.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as BrowserTunnelHost from "./tunnel-host.js"
 
 import type { Location } from "@opencode/schema/location"
 import type { Session } from "@opencode/schema/session"
 import { Context, type Effect } from "effect"
 
+/** STREAM_CAPABILITY — documented for Open MAGO Kit API/type reference. */
 export const STREAM_CAPABILITY = "tunnel.ws.v1" as const
+/** BROWSER_TUNNEL_PATH — documented for Open MAGO Kit API/type reference. */
 export const BROWSER_TUNNEL_PATH = "/api/experimental/browser/tunnel" as const
+/** CLOSE_ATTACHMENT_CLOSED — documented for Open MAGO Kit API/type reference. */
 export const CLOSE_ATTACHMENT_CLOSED = 4001
+/** CLOSE_ATTACHMENT_REPLACED — documented for Open MAGO Kit API/type reference. */
 export const CLOSE_ATTACHMENT_REPLACED = 4002
 
 /** Minimal binary WebSocket transport handed from the server upgrade handler to the browser attachment. */
@@ -23,6 +33,7 @@ export interface BinarySocket {
   onPong?(listener: () => void): () => void
 }
 
+/** TicketBinding — documented for Open MAGO Kit API/type reference. */
 export interface TicketBinding {
   readonly location: Location.Ref
   readonly sessionID: Session.ID
@@ -32,6 +43,7 @@ export interface TicketBinding {
   readonly onUpgrade: (socket: BinarySocket) => Effect.Effect<void>
 }
 
+/** IssuedTicket — documented for Open MAGO Kit API/type reference. */
 export interface IssuedTicket {
   readonly ticket: string
   readonly expiresIn: number
@@ -56,6 +68,7 @@ export const Reference = Context.Reference<Interface | undefined>("@opencode/Bro
   defaultValue: () => undefined,
 })
 
+/** GlobalLimits — documented for Open MAGO Kit API/type reference. */
 export interface GlobalLimits {
   readonly maxStreams: number
   readonly maxPendingConnects: number
@@ -68,6 +81,7 @@ export interface GlobalLimits {
   releaseBytes(bytes: number): void
 }
 
+/** createGlobalLimits — documented for Open MAGO Kit API/type reference. */
 export function createGlobalLimits(
   input: {
     readonly maxStreams?: number
@@ -115,4 +129,5 @@ export function createGlobalLimits(
   }
 }
 
+/** defaultGlobalLimits — documented for Open MAGO Kit API/type reference. */
 export const defaultGlobalLimits = createGlobalLimits()

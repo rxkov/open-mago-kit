@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/shared/reflect-method.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { resolveVariable } from "./scope.ts";
 
 import type { ESTree, SourceCode } from "@oxlint/plugins";

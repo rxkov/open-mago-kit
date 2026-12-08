@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/lib/tool.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Agent } from "@opencode/core/agent"
 import { CodeModeCatalog } from "@opencode/core/codemode/catalog"
 import { Config } from "@opencode/core/config"
@@ -15,6 +21,7 @@ import { host } from "../plugin/host"
 import { imagePassthrough } from "./image"
 import { permissionLayer } from "./permission"
 
+/** toolIdentity — documented for Open MAGO Kit API/type reference. */
 export const toolIdentity = {
   agent: Agent.ID.make("build"),
   messageID: SessionMessage.ID.make("msg_tool_test"),
@@ -29,14 +36,17 @@ export const toolNodeReplacements = (
   Permission.node.replace(permission),
 ]
 
+/** toolDefinitions — documented for Open MAGO Kit API/type reference. */
 export const toolDefinitions = (registry: Tool.Interface, permissions?: Permission.Ruleset) =>
   registry
     .snapshot(permissions ? PermissionPolicy.fromRules(permissions) : undefined)
     .pipe(Effect.map((toolSet) => toolSet.definitions))
 
+/** codeModeListings — documented for Open MAGO Kit API/type reference. */
 export const codeModeListings = (catalog: CodeModeCatalog.Inventory) =>
   CodeModeCatalog.summarize(catalog, { budget: Infinity }).namespaces.flatMap((namespace) => namespace.entries)
 
+/** waitForTool — documented for Open MAGO Kit API/type reference. */
 export function waitForTool(registry: Tool.Interface, name: string, remaining = 1000): Effect.Effect<void, Error> {
   return Effect.gen(function* () {
     if ((yield* toolDefinitions(registry)).some((tool) => tool.name === name)) return
@@ -80,6 +90,7 @@ export const registerToolPlugin = <R>(
     yield* plugin.effect(context)
   })
 
+/** ToolExecution — documented for Open MAGO Kit API/type reference. */
 export interface ToolExecution {
   readonly status: "completed" | "error"
   readonly output?: any
@@ -88,6 +99,7 @@ export interface ToolExecution {
   readonly error?: SessionError.Error
 }
 
+/** executeTool — documented for Open MAGO Kit API/type reference. */
 export const executeTool = (
   registry: Tool.Interface,
   input: Parameters<Tool.Snapshot["execute"]>[0],

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/storybook/session-location-missing.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Plugin } from "@opencode/plugin/tui"
 import { useTerminalDimensions } from "@opentui/solid"
 import { TextAttributes } from "@opentui/core"
@@ -73,6 +79,7 @@ function SessionLocationMissingStory(props: { context: Plugin.Context }) {
   )
 }
 
+/** sessionLocationMissingStory — documented for Open MAGO Kit API/type reference. */
 export const sessionLocationMissingStory: Story = {
   id: "session-location-missing",
   title: "Missing session directory",

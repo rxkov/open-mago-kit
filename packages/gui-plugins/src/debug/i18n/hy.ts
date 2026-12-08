@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/hy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "Միացնել կամ անջատել վրիպազերծման վահանակը",
   providerAriaLabel: "Մատակարարի արդյունավետության ախտորոշում",

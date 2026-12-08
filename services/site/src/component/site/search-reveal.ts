@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/search-reveal.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SearchItem } from "./search-index"
 
 // Where a search result goes on its page (search-palette.tsx), with no framework code, so the pages
@@ -85,6 +91,7 @@ function forget() {
   } catch {}
 }
 
+/** trim — documented for Open MAGO Kit API/type reference. */
 export function trim(path: string) {
   return path.length > 1 ? path.replace(/\/$/, "") : path
 }

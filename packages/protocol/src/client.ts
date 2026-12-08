@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { LocationNotFoundError, InvalidRequestError, SessionNotFoundError } from "./errors.js"
 import { makeDefaultApi } from "./api.js"
 import type { Api } from "./api.js"
@@ -25,6 +31,7 @@ type ClientApiShape = Api<
   typeof EventGroup
 >
 
+/** ClientApi — documented for Open MAGO Kit API/type reference. */
 export const ClientApi: ClientApiShape = makeDefaultApi({
   locationMiddleware: LocationMiddleware,
   // The real server uses a form-specific middleware with an undocumented `global` sentinel branch.
@@ -33,6 +40,7 @@ export const ClientApi: ClientApiShape = makeDefaultApi({
   sessionLocationMiddleware: SessionLocationMiddleware,
 })
 
+/** groupNames — documented for Open MAGO Kit API/type reference. */
 export const groupNames = {
   "server.server": "server",
   "server.debug": "debug",
@@ -72,11 +80,13 @@ export const groupNames = {
 // Experimental routes carry no compatibility promise, so the generated clients nest them under
 // `client.experimental` instead of beside stable methods. The URL decides rather than the OpenAPI
 // id, because the URL is what callers depend on and an id can miss its `experimental.` prefix.
+/** clientNamespace — documented for Open MAGO Kit API/type reference. */
 export const clientNamespace = (endpoint: { readonly path: string }) =>
   endpoint.path === "/api/experimental" || endpoint.path.startsWith("/api/experimental/") ? "experimental" : undefined
 
 // The client paths that shipped before experimental methods moved under `client.experimental`. Each keeps a
 // deprecated alias until the next minor. Frozen: endpoints added since never had another path.
+/** deprecatedClientPaths — documented for Open MAGO Kit API/type reference. */
 export const deprecatedClientPaths = new Set([
   "config.update",
   "file.unwatch",
@@ -106,6 +116,7 @@ export const deprecatedClientPaths = new Set([
   "voice.session",
 ])
 
+/** promiseOmitEndpoints — documented for Open MAGO Kit API/type reference. */
 export const promiseOmitEndpoints = new Set([
   "pty.connect",
   "persistentPty.connect",
@@ -113,6 +124,7 @@ export const promiseOmitEndpoints = new Set([
   "machine.link",
   "generate.textLegacy",
 ])
+/** effectOmitEndpoints — documented for Open MAGO Kit API/type reference. */
 export const effectOmitEndpoints = new Set([
   "fs.read",
   "fs.write",

@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/src/workspaces/files/path.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function stripFileProtocol(input: string) {
   if (!input.startsWith("file://")) return input
 
   return input.slice("file://".length)
 }
 
+/** stripQueryAndHash — documented for Open MAGO Kit API/type reference. */
 export function stripQueryAndHash(input: string) {
   const hashIndex = input.indexOf("#")
   const queryIndex = input.indexOf("?")
@@ -19,6 +26,7 @@ export function stripQueryAndHash(input: string) {
   return input
 }
 
+/** unquoteGitPath — documented for Open MAGO Kit API/type reference. */
 export function unquoteGitPath(input: string) {
   if (!input.startsWith('"')) return input
 
@@ -80,6 +88,7 @@ export function unquoteGitPath(input: string) {
   return new TextDecoder().decode(new Uint8Array(bytes))
 }
 
+/** decodeFilePath — documented for Open MAGO Kit API/type reference. */
 export function decodeFilePath(input: string) {
   try {
     return decodeURIComponent(input)
@@ -88,6 +97,7 @@ export function decodeFilePath(input: string) {
   }
 }
 
+/** createPathHelpers — documented for Open MAGO Kit API/type reference. */
 export function createPathHelpers(scope: () => string, home: () => string = () => "") {
   const normalize = (input: string) => {
     const root = scope()

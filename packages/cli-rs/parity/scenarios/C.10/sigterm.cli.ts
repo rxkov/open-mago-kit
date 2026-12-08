@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/sigterm.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // An open, silent stdin (spawn's default stdio) does not hold the run once a message is given, and SIGTERM
 // interrupts the session and exits with 143.
 import { defineCli } from "../../cli/run"

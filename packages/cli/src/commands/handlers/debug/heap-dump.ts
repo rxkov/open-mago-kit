@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/debug/heap-dump.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ClientError, OpenCode } from "@opencode/client"
 import { Service } from "@opencode/client/effect/service"
 import { Effect, Option, Predicate } from "effect"

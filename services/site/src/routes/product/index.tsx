@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/routes/product/index.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./index.css"
 import "~/component/site/hero-title.css"
 import { titleCells } from "~/component/site/hero-title"
@@ -27,6 +33,7 @@ import { useArea } from "~/i18n/content"
 import { extensionsSource } from "~/i18n/content/areas/extensions"
 import { siteSettings } from "~/component/site/settings"
 
+/** Product — documented for Open MAGO Kit API/type reference. */
 export default function Product() {
   const language = useLanguage()
   const i18n = useI18n()

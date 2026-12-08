@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/deep-links/deep-links.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, onCleanup, untrack } from "solid-js"
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"

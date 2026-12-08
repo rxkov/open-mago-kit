@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/tool-shell.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import fs from "fs/promises"
 import { realpathSync, watch } from "node:fs"
 import os from "os"

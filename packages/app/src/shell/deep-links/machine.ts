@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/src/shell/deep-links/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `opencode://` links opened with the desktop app. Both open on the app's own server, the one on this computer:
 // - `open-project?directory=<folder>` opens the folder as a project, in a new session.
 // - `new-session?directory=<folder>&prompt=<text>` does the same with the prompt typed in, not sent.
 // Each link shows its folder and opens once the user accepts. Links are asked about one at a time, in the order they came.
 // A link accepted before that server can open projects (one that started the app) waits for it.
 
+/** DeepLink — documented for Open MAGO Kit API/type reference. */
 export type DeepLink =
   | { readonly type: "open-project"; readonly directory: string }
   | { readonly type: "new-session"; readonly directory: string; readonly prompt: string | undefined }
@@ -21,8 +28,10 @@ type DeepLinkServer =
   | { readonly status: "waiting"; readonly accepted: readonly DeepLink[] }
   | { readonly status: "ready" }
 
+/** DeepLinkState — documented for Open MAGO Kit API/type reference. */
 export type DeepLinkState = { readonly confirm: DeepLinkConfirm; readonly server: DeepLinkServer }
 
+/** DeepLinkEvent — documented for Open MAGO Kit API/type reference. */
 export type DeepLinkEvent =
   | { readonly type: "links.received"; readonly urls: readonly string[] }
   | { readonly type: "link.accepted"; readonly attempt: number }
@@ -30,18 +39,22 @@ export type DeepLinkEvent =
   | { readonly type: "server.ready" }
   | { readonly type: "server.lost" }
 
+/** DeepLinkEffect — documented for Open MAGO Kit API/type reference. */
 export type DeepLinkEffect =
   | { readonly type: "ask"; readonly attempt: number; readonly link: DeepLink }
   | { readonly type: "open"; readonly link: DeepLink }
 
+/** DeepLinkTransition — documented for Open MAGO Kit API/type reference. */
 export type DeepLinkTransition = { readonly state: DeepLinkState; readonly effects: readonly DeepLinkEffect[] }
 
 const WAITING: DeepLinkServer = { status: "waiting", accepted: [] }
 
 const READY: DeepLinkServer = { status: "ready" }
 
+/** INITIAL_DEEP_LINK_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_DEEP_LINK_STATE: DeepLinkState = { confirm: { status: "idle", attempt: 0 }, server: WAITING }
 
+/** transitionDeepLinks — documented for Open MAGO Kit API/type reference. */
 export function transitionDeepLinks(state: DeepLinkState, event: DeepLinkEvent): DeepLinkTransition {
   if (event.type === "links.received") {
     const links = event.urls.flatMap((url) => parseDeepLink(url) ?? [])
@@ -84,6 +97,7 @@ export function transitionDeepLinks(state: DeepLinkState, event: DeepLinkEvent):
   return { state: { ...state, server: WAITING }, effects: [] }
 }
 
+/** parseDeepLink — documented for Open MAGO Kit API/type reference. */
 export function parseDeepLink(value: string): DeepLink | undefined {
   if (!URL.canParse(value)) return
   const url = new URL(value)

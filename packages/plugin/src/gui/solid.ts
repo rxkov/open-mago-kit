@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/gui/solid.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createComponent, useContext, type Accessor, type Component } from "solid-js"
 import type { Context, SetupContext } from "./context.js"
 import type { Declarations } from "./declarations.js"

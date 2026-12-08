@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/machine-iroh.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { NodeHttpServer } from "@effect/platform-node"
 import { OpenCode } from "@opencode/client"

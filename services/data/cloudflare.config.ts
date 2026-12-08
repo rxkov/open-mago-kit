@@ -1,3 +1,9 @@
+/**
+ * @file services/data/cloudflare.config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { bindings, defineConfig, triggers } from "cf/config"
 import { LOCALES } from "../../packages/data/app/src/lib/language"
 import { ogWorkerName } from "./og.config"

@@ -1,4 +1,10 @@
 /**
+ * @file packages/session-ui/src/timeline-next/nested-rail.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * The line beside nested content. Its ends follow what the content shows: the top of its first
  * text, or of a card, down to the bottom of its last. Rows pad their text differently, so a fixed inset would fall short
  * on one side and run long on the other. The strip it sits in closes the row it hangs from.
@@ -12,6 +18,7 @@ const cards = '[data-component="bash-output"], [data-slot="accordion-item"], [da
 // The strip left of nested content, as wide as the content's indent.
 const strip = 14
 
+/** trackNestedRails — documented for Open MAGO Kit API/type reference. */
 export function trackNestedRails(root: HTMLElement) {
   let frame: number | undefined
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/session-rename-dialog-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long the dialog waits for a save before it gives control back. The request itself keeps running. */
 export const SESSION_RENAME_SAVE_TIMEOUT_MS = 15_000
 
@@ -24,6 +30,7 @@ export type SessionRenameDialogState =
   | { readonly status: "closed"; readonly issued: number }
   | { readonly status: "disposed"; readonly issued: number }
 
+/** SessionRenameDialogEvent — documented for Open MAGO Kit API/type reference. */
 export type SessionRenameDialogEvent =
   | { readonly type: "input.focused" }
   | { readonly type: "input.changed"; readonly value: string }
@@ -34,6 +41,7 @@ export type SessionRenameDialogEvent =
   | { readonly type: "save.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** SessionRenameDialogEffect — documented for Open MAGO Kit API/type reference. */
 export type SessionRenameDialogEffect =
   | { readonly type: "input.select" }
   | { readonly type: "input.focus" }
@@ -42,17 +50,20 @@ export type SessionRenameDialogEffect =
   | { readonly type: "dialog.close" }
   | { readonly type: "toast.failed"; readonly error: unknown }
 
+/** SessionRenameDialogTransition — documented for Open MAGO Kit API/type reference. */
 export type SessionRenameDialogTransition = {
   readonly state: SessionRenameDialogState
   readonly effects: readonly SessionRenameDialogEffect[]
 }
 
+/** createSessionRenameDialogState — documented for Open MAGO Kit API/type reference. */
 export function createSessionRenameDialogState(initial: string): SessionRenameDialogState {
   return { status: "editing", issued: 0, initial, draft: initial, selected: false }
 }
 
 const NONE: readonly SessionRenameDialogEffect[] = []
 
+/** transitionSessionRenameDialog — documented for Open MAGO Kit API/type reference. */
 export function transitionSessionRenameDialog(
   state: SessionRenameDialogState,
   event: SessionRenameDialogEvent,
@@ -115,6 +126,7 @@ export function transitionSessionRenameDialog(
   }
 }
 
+/** selectSessionRenameDialogView — documented for Open MAGO Kit API/type reference. */
 export function selectSessionRenameDialogView(state: SessionRenameDialogState) {
   const draft = state.status === "editing" || state.status === "saving" ? state.draft : ""
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/script/recording-cost-report.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import * as fs from "node:fs/promises"
 import * as path from "node:path"
 

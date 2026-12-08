@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/navigation/tabs/tabs.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, For } from "solid-js"
 import { Tabs, type TabsProps } from "./tabs"
 
@@ -42,6 +48,7 @@ function StoryTabs(props: TabsProps) {
   return <Tabs {...props} value={value()} onChange={setValue} />
 }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export const Settings = {
   args: {
     variant: "settings",
@@ -96,6 +103,7 @@ export const Settings = {
   ),
 }
 
+/** Normal — documented for Open MAGO Kit API/type reference. */
 export const Normal = {
   args: {
     variant: "line",
@@ -167,6 +175,7 @@ function closableTabs(initialTabs: StoryTab[]) {
   }
 }
 
+/** Pill — documented for Open MAGO Kit API/type reference. */
 export const Pill = {
   args: {
     variant: "pill",
@@ -180,6 +189,7 @@ export const Pill = {
   ]),
 }
 
+/** Closable — documented for Open MAGO Kit API/type reference. */
 export const Closable = {
   args: {
     variant: "panel",

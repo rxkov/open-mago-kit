@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/placement-reactivity.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { SessionMessageInfo } from "@opencode/client/promise"
 import { createRoot, createSignal } from "solid-js"

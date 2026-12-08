@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/open-mago-kit/dashboard.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ComponentTheme } from "../../theme/component"
 import { TextAttributes, type RGBA } from "@opentui/core"
 import { useTerminalDimensions } from "@opentui/solid"
@@ -11,6 +17,7 @@ import {
   magoToolIds,
 } from "./catalog"
 
+/** MagoKitDashboardData — documented for Open MAGO Kit API/type reference. */
 export type MagoKitDashboardData = {
   readonly surfaces: readonly string[]
   readonly commands: readonly string[]
@@ -22,6 +29,7 @@ export type MagoKitDashboardData = {
   readonly server: string
 }
 
+/** dashboardData — documented for Open MAGO Kit API/type reference. */
 export function dashboardData(server: string): MagoKitDashboardData {
   return {
     surfaces: magoSurfaceSlugs,
@@ -57,6 +65,7 @@ function preview(items: readonly string[], limit: number) {
   return hidden > 0 ? `${visible.join(" · ")} +${hidden} ещё` : visible.join(" · ")
 }
 
+/** MagoKitDashboard — documented for Open MAGO Kit API/type reference. */
 export function MagoKitDashboard(props: { theme: ComponentTheme; data: MagoKitDashboardData }) {
   const dimensions = useTerminalDimensions()
   const width = () => Math.min(60, Math.max(32, dimensions().width - 2))

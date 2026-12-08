@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/menu-scroll.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, For } from "solid-js"
 import { Button } from "@opencode/ui/button"
 import { MenuScroll } from "./menu-scroll"
@@ -66,8 +72,11 @@ export default {
   },
 }
 
+/** Overflow — documented for Open MAGO Kit API/type reference. */
 export const Overflow = {}
 
+/** Fits — documented for Open MAGO Kit API/type reference. */
 export const Fits = { args: { rows: 3 } }
 
+/** RightToLeft — documented for Open MAGO Kit API/type reference. */
 export const RightToLeft = { args: { rtl: true } }

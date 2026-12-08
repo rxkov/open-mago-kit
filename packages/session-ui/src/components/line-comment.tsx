@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/line-comment.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { getDirectory, getFilename } from "@opencode/util/path"
 import {
   createComputed,
@@ -31,6 +37,7 @@ import { useI18n } from "@opencode/ui/context/i18n"
 
 installLineCommentStyles()
 
+/** LineCommentVariant — documented for Open MAGO Kit API/type reference. */
 export type LineCommentVariant = "default" | "editor"
 
 function InlineGlyph(props: { icon: "comment" | "plus" }) {
@@ -52,6 +59,7 @@ function InlineGlyph(props: { icon: "comment" | "plus" }) {
   )
 }
 
+/** LineCommentAnchorProps — documented for Open MAGO Kit API/type reference. */
 export type LineCommentAnchorProps = {
   id?: string
   top?: number
@@ -69,6 +77,7 @@ export type LineCommentAnchorProps = {
   children?: JSX.Element
 }
 
+/** LineCommentAnchor — documented for Open MAGO Kit API/type reference. */
 export const LineCommentAnchor = (props: LineCommentAnchorProps) => {
   const hidden = () => !props.inline && props.top === undefined
   const variant = () => props.variant ?? "default"
@@ -149,12 +158,14 @@ export const LineCommentAnchor = (props: LineCommentAnchorProps) => {
   )
 }
 
+/** LineCommentProps — documented for Open MAGO Kit API/type reference. */
 export type LineCommentProps = Omit<LineCommentAnchorProps, "children" | "variant"> & {
   comment: JSX.Element
   selection: JSX.Element
   actions?: JSX.Element
 }
 
+/** LineComment — documented for Open MAGO Kit API/type reference. */
 export const LineComment = (props: LineCommentProps) => {
   const i18n = useI18n()
   const [split, rest] = splitProps(props, ["comment", "selection", "actions"])
@@ -178,6 +189,7 @@ export const LineComment = (props: LineCommentProps) => {
   )
 }
 
+/** LineCommentEditorProps — documented for Open MAGO Kit API/type reference. */
 export type LineCommentEditorProps = Omit<LineCommentAnchorProps, "children" | "open" | "variant" | "onClick"> & {
   value: string
   selection: JSX.Element
@@ -194,6 +206,7 @@ export type LineCommentEditorProps = Omit<LineCommentAnchorProps, "children" | "
   }
 }
 
+/** LineCommentEditor — documented for Open MAGO Kit API/type reference. */
 export const LineCommentEditor = (props: LineCommentEditorProps) => {
   const i18n = useI18n()
 

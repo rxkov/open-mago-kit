@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/connect/mcp-sign-in.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show } from "solid-js"
 import { Button } from "@opencode/ui/button"
 import { Dialog, DialogBody, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"

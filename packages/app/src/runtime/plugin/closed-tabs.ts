@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/closed-tabs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import { createStore } from "solid-js/store"
 import { createEventListener } from "@solid-primitives/event-listener"
@@ -64,6 +70,7 @@ export function createClosedTabs(store: ClosedTabsStore = memoryStore()) {
   }
 }
 
+/** ClosedTabs — documented for Open MAGO Kit API/type reference. */
 export type ClosedTabs = ReturnType<typeof createClosedTabs>
 
 /** How a closing tab lists, or nothing when its panel says it cannot come back. Transient tabs list only when asked. */
@@ -93,6 +100,7 @@ function memoryStore(): ClosedTabsStore {
   }
 }
 
+/** ClosedTabsModifier — documented for Open MAGO Kit API/type reference. */
 export type ClosedTabsModifier = "alt" | "shift" | "ctrl" | "meta"
 
 /**

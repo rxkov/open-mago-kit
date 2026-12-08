@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/fixture/app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createTestRenderer, type TestRendererSetup } from "@opentui/core/testing"
 import { Effect, FileSystem } from "effect"
 import path from "node:path"
@@ -7,6 +13,7 @@ import type { Config } from "../../src/config"
 import { tmpdir } from "./fixture"
 import { createEventStream, createFetch, type FetchHandler } from "./tui-client"
 
+/** createAppFixture — documented for Open MAGO Kit API/type reference. */
 export async function createAppFixture(
   input: {
     width?: number

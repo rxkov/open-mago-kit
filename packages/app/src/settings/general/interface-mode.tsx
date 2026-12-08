@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/general/interface-mode.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show, createUniqueId } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
 import { Select } from "@opencode/ui/select"
@@ -12,6 +18,7 @@ const modes = [
   { id: "inbox", layout: "inbox" },
 ] as const satisfies { id: string; layout: TabLayout }[]
 
+/** InterfaceModeSetting — documented for Open MAGO Kit API/type reference. */
 export function InterfaceModeSetting() {
   const language = useLanguage()
   const settings = useSettings()

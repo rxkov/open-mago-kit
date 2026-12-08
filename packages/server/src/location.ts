@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/location.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { FileSystem } from "@opencode/core/filesystem"
 import { Location } from "@opencode/core/location"
 import { LocationServiceMap } from "@opencode/core/location-services"
@@ -9,13 +15,16 @@ import { HttpServerRequest } from "effect/http"
 import { HttpApiMiddleware } from "effect/http-api"
 import { missingSession } from "./handlers/session-error"
 
+/** LocationServices — documented for Open MAGO Kit API/type reference. */
 export type LocationServices = Layer.Success<ReturnType<(typeof LocationServiceMap.Service)["get"]>>
 
+/** LocationMiddleware — documented for Open MAGO Kit API/type reference. */
 export class LocationMiddleware extends HttpApiMiddleware.Service<LocationMiddleware, { provides: LocationServices }>()(
   "@opencode/HttpApiLocation",
   { error: [LocationNotFoundError] },
 ) {}
 
+/** locationErrors — documented for Open MAGO Kit API/type reference. */
 export function locationErrors<A, E, R>(effect: Effect.Effect<A, E, R>) {
   return effect.pipe(
     Effect.catchIf(
@@ -32,6 +41,7 @@ export function locationErrors<A, E, R>(effect: Effect.Effect<A, E, R>) {
   )
 }
 
+/** response — documented for Open MAGO Kit API/type reference. */
 export function response<A, E, R>(data: Effect.Effect<A, E, R>) {
   return Effect.gen(function* () {
     const location = yield* Location.Service
@@ -47,6 +57,7 @@ export function response<A, E, R>(data: Effect.Effect<A, E, R>) {
 
 const decodeSessionID = Schema.decodeUnknownEffect(Session.ID)
 
+/** sessionInfo — documented for Open MAGO Kit API/type reference. */
 export const sessionInfo = Effect.fnUntraced(function* (sessions: Session.Interface, sessionID: unknown) {
   const id = yield* decodeSessionID(sessionID).pipe(
     Effect.mapError(() => new InvalidRequestError({ message: "Invalid session ID", field: "sessionID" })),
@@ -54,6 +65,7 @@ export const sessionInfo = Effect.fnUntraced(function* (sessions: Session.Interf
   return yield* sessions.get(id).pipe(Effect.catchTag("Session.NotFoundError", missingSession))
 })
 
+/** requestRef — documented for Open MAGO Kit API/type reference. */
 export function requestRef(request: HttpServerRequest.HttpServerRequest): Location.Ref {
   const query = new URL(request.url, "http://localhost").searchParams
   const directory =
@@ -72,6 +84,7 @@ function decode(input: string) {
   }
 }
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   LocationMiddleware,
   Effect.gen(function* () {

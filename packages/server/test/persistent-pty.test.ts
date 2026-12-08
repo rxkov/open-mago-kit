@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/persistent-pty.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { existsSync } from "node:fs"
 import fs from "node:fs/promises"
 import os from "node:os"

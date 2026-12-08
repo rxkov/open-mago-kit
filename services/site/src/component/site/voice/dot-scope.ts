@@ -1,9 +1,16 @@
+/**
+ * @file services/site/src/component/site/voice/dot-scope.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Hex's recording indicator, Dot scope (anomalyco/hex `src/rune_hud/dot_scope/scope.rs` and
 // `src/rune_hud.wgsl`): a plate of dots lit by a braided pair of oscilloscope traces that follow the
 // voice. The 240 Hz simulation, the auto level and the beam are ported from the Rust; the plate is
 // drawn with Canvas 2D instead of the WGSL fragment. Hex has one voice; here the assistant's reply
 // drives the same braid in Hex's "processing" blue, and thinking is Hex's Flow look.
 
+/** ScopeStage — documented for Open MAGO Kit API/type reference. */
 export type ScopeStage = "recording" | "speaking" | "processing" | "done" | "failed"
 
 const STEP = 1 / 240
@@ -25,6 +32,7 @@ const FLOW_SPACING = 0.7
 const CARRIER_REST = 0.14
 
 // `Tuning::default()`, the prototype's values.
+/** scopeTuning — documented for Open MAGO Kit API/type reference. */
 export const scopeTuning = {
   columns: 43,
   rows: 9,

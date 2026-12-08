@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/panel.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { createSignal, For, Show } from "solid-js"
 import { usePlugin } from "@opencode/plugin/gui"
@@ -115,19 +121,26 @@ export default {
   render: (props: BrowserArgs) => <BrowserStory {...props} />,
 }
 
+/** Page — documented for Open MAGO Kit API/type reference. */
 export const Page = { args: { scenario: "Page" } }
 
+/** Empty — documented for Open MAGO Kit API/type reference. */
 export const Empty = { args: { scenario: "Empty" } }
 
+/** RecentPages — documented for Open MAGO Kit API/type reference. */
 export const RecentPages = { args: { scenario: "Recent" } }
 
 // A history as an import from another browser leaves it: type in the address field, for example "rune" or "gith".
+/** ImportedHistory — documented for Open MAGO Kit API/type reference. */
 export const ImportedHistory = { args: { scenario: "History" } }
 
+/** Loading — documented for Open MAGO Kit API/type reference. */
 export const Loading = { args: { scenario: "Loading" } }
 
+/** LoadFailed — documented for Open MAGO Kit API/type reference. */
 export const LoadFailed = { args: { scenario: "Failed" } }
 
+/** Suspended — documented for Open MAGO Kit API/type reference. */
 export const Suspended = { args: { scenario: "Suspended" } }
 
 // Comments: press Comment on part of the page in the bar, pick Save changes, type, then hover the check button. Enter

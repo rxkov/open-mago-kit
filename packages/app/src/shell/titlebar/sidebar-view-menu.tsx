@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/sidebar-view-menu.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show, type JSX } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
 import { IconButton } from "@opencode/ui/icon-button"
@@ -18,6 +24,7 @@ import {
 
 type Option = { value: string; label: string }
 
+/** SidebarViewMenu — documented for Open MAGO Kit API/type reference. */
 export function SidebarViewMenu(props: {
   state: SidebarViewState
   servers: { key: string; label: string }[]

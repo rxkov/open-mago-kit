@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/pair-panel.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useI18n } from "~/context/i18n"
 import { Marked } from "./marked"
 import "./pair-panel.css"

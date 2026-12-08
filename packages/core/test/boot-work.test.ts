@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/boot-work.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Counts the work a cold Location boot and one session turn do, so a speedup can't silently regress:
 // catalog lookups per step (#58601), Azure model edits per model rebuild (#58600) and git spawns (#58602).
 // These are exact counts, not timings. Changing one is fine when the change is intended; update the expected

@@ -1,9 +1,16 @@
+/**
+ * @file packages/ui/src/motion/solid.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, onCleanup } from "solid-js"
 import { frameLoop } from "./loop"
 import { observeReducedMotion, prefersReducedMotion } from "./reduced"
 import { Spring } from "./spring"
 import type { DurationOptions, SpringOptions } from "./spring"
 
+/** springStyle — documented for Open MAGO Kit API/type reference. */
 export function springStyle<K extends string>(
   ref: () => HTMLElement | undefined,
   targets: () => Record<K, number>,
@@ -93,6 +100,7 @@ export function springStyle<K extends string>(
   })
 }
 
+/** slidingHighlight — documented for Open MAGO Kit API/type reference. */
 export function slidingHighlight(options: {
   container: () => HTMLElement | undefined
   highlight: () => HTMLElement | undefined
@@ -283,6 +291,7 @@ export function widthMorph(options: {
   })
 }
 
+/** numberTween — documented for Open MAGO Kit API/type reference. */
 export function numberTween(options: {
   ref: () => HTMLElement | undefined
   value: () => number

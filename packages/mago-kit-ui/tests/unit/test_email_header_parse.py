@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_email_header_parse.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from forensics.email_header_parse import parse_email_headers
 
 

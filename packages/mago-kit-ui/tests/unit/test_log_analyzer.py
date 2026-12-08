@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_log_analyzer.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from pathlib import Path
 
 from defense.log_analyzer import analyze_log_file

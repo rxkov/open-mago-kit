@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/disclosure.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createComputed, createMemo, createSignal, on, onCleanup, onMount, untrack } from "solid-js"
 import {
   createDisclosureState,

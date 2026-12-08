@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/component-tests/file-tool.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story("keeps grouped file choices when the Used group reopens", async ({ mount }) => {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/tab-load-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { SessionInfo } from "@opencode/client/promise"
 import { ServerKey } from "@/runtime/server/persistence"

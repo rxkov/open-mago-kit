@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.9/machine-empty.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `machine list` with no machines, and `machine remove` of a name the server does not know.
 import { defineCli } from "../../cli/run"
 import { env, info, register, script } from "../C.8/fixture"

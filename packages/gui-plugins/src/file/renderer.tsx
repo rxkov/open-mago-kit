@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/renderer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   batch,
   createMemo,

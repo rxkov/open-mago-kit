@@ -1,16 +1,28 @@
+/**
+ * @file packages/app/src/shell/titlebar/inbox-branch-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Branch lookups each run git on the server, so load them a few at a time.
+/** BRANCH_BATCH — documented for Open MAGO Kit API/type reference. */
 export const BRANCH_BATCH = 4
 
 // A lookup that never settles frees its slot after this long, so one hung server cannot stall the rest.
+/** BRANCH_LOAD_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const BRANCH_LOAD_TIMEOUT_MS = 15_000
 
+/** BRANCH_RETRY_DELAY_MS — documented for Open MAGO Kit API/type reference. */
 export const BRANCH_RETRY_DELAY_MS = 1_000
 
+/** BRANCH_RETRY_MAX_DELAY_MS — documented for Open MAGO Kit API/type reference. */
 export const BRANCH_RETRY_MAX_DELAY_MS = 4_000
 
 // Retries after the first failed lookup, before the location rests as failed until its server reconnects.
+/** BRANCH_RETRY_LIMIT — documented for Open MAGO Kit API/type reference. */
 export const BRANCH_RETRY_LIMIT = 2
 
+/** InboxBranchTarget — documented for Open MAGO Kit API/type reference. */
 export type InboxBranchTarget = {
   readonly key: string
   readonly server: string
@@ -38,6 +50,7 @@ export type InboxBranchEntry =
   | { readonly phase: "ok"; readonly server: string }
   | { readonly phase: "failed"; readonly server: string }
 
+/** InboxBranchState — documented for Open MAGO Kit API/type reference. */
 export type InboxBranchState =
   | {
       readonly status: "active"
@@ -48,6 +61,7 @@ export type InboxBranchState =
     }
   | { readonly status: "disposed" }
 
+/** InboxBranchEvent — documented for Open MAGO Kit API/type reference. */
 export type InboxBranchEvent =
   | { readonly type: "enqueue"; readonly targets: readonly InboxBranchTarget[] }
   | { readonly type: "load.succeeded"; readonly key: string; readonly attempt: number }
@@ -57,12 +71,14 @@ export type InboxBranchEvent =
   | { readonly type: "connections.changed"; readonly connected: readonly string[] }
   | { readonly type: "disposed" }
 
+/** InboxBranchEffect — documented for Open MAGO Kit API/type reference. */
 export type InboxBranchEffect =
   | { readonly type: "load.start"; readonly key: string; readonly attempt: number; readonly timeoutMs: number }
   | { readonly type: "retry.schedule"; readonly key: string; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "timer.clear"; readonly attempt: number }
   | { readonly type: "timers.clear" }
 
+/** InboxBranchTransition — documented for Open MAGO Kit API/type reference. */
 export type InboxBranchTransition = {
   readonly state: InboxBranchState
   readonly effects: readonly InboxBranchEffect[]
@@ -72,6 +88,7 @@ type ActiveState = Extract<InboxBranchState, { status: "active" }>
 
 const NONE: readonly InboxBranchEffect[] = Object.freeze([])
 
+/** INITIAL_INBOX_BRANCH_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_INBOX_BRANCH_STATE: InboxBranchState = Object.freeze({
   status: "active",
   issued: 0,
@@ -82,10 +99,12 @@ export const INITIAL_INBOX_BRANCH_STATE: InboxBranchState = Object.freeze({
 
 const DISPOSED_INBOX_BRANCH_STATE: InboxBranchState = Object.freeze({ status: "disposed" })
 
+/** branchRetryDelay — documented for Open MAGO Kit API/type reference. */
 export function branchRetryDelay(failures: number) {
   return Math.min(BRANCH_RETRY_DELAY_MS * 2 ** (failures - 1), BRANCH_RETRY_MAX_DELAY_MS)
 }
 
+/** transitionInboxBranch — documented for Open MAGO Kit API/type reference. */
 export function transitionInboxBranch(state: InboxBranchState, event: InboxBranchEvent): InboxBranchTransition {
   if (state.status === "disposed") return { state, effects: NONE }
 

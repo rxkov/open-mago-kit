@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/alibaba.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Struct } from "effect"
 import type { ProviderPackage } from "../provider-package.js"
 import { AlibabaChat } from "../protocols/alibaba-chat.js"
@@ -20,8 +26,10 @@ import {
   type RequestOptions,
 } from "../schema/index.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("alibaba")
 
+/** Region — documented for Open MAGO Kit API/type reference. */
 export type Region =
   | "ap-southeast-1"
   | "cn-beijing"
@@ -30,9 +38,13 @@ export type Region =
   | "eu-central-1"
   | "ap-northeast-1"
   | (string & {})
+/** ChatOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type ChatOptionsInput = AlibabaChat.OptionsInput
+/** MessagesOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type MessagesOptionsInput = AlibabaMessages.OptionsInput
+/** ResponsesOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type ResponsesOptionsInput = AlibabaResponses.OptionsInput
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { AlibabaImageOptions } from "../protocols/alibaba-images.js"
 
 type Location = AtLeastOne<{
@@ -41,11 +53,13 @@ type Location = AtLeastOne<{
   readonly baseURL: string
 }> & { readonly workspaceID?: string }
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = Location &
   Omit<RequestOptions, "providerOptions"> &
   ProviderAuthOption<"optional"> & {
     readonly providerOptions?: ChatOptionsInput | MessagesOptionsInput | ResponsesOptionsInput
   }
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings<Options = ChatOptionsInput> = Location &
   ProviderPackage.Settings &
   Options & {
@@ -84,8 +98,10 @@ const responsesRoute = Route.make({
   framing: Framing.sse,
 })
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [chatRoute, messagesRoute, responsesRoute]
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config) => {
   const { apiKey: _key, auth: _auth, region, workspaceID, baseURL, ...rest } = input
   const host =
@@ -131,22 +147,31 @@ export const configure = (input: Config) => {
   return { id, model: chat, chat, messages, responses, image, embedding, configure }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = { id, configure }
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, ChatOptionsInput> = (id, input) => configure(config(input)).chat(id)
+/** messagesModel — documented for Open MAGO Kit API/type reference. */
 export const messagesModel: ProviderPackage.Model<Settings<MessagesOptionsInput>, MessagesOptionsInput> = (id, input) =>
   configure(config(input)).messages(id)
+/** responsesModel — documented for Open MAGO Kit API/type reference. */
 export const responsesModel: ProviderPackage.Model<Settings<ResponsesOptionsInput>, ResponsesOptionsInput> = (
   id,
   input,
 ) => configure(config(input)).responses(id)
+/** chat — documented for Open MAGO Kit API/type reference. */
 export const chat = model
+/** messages — documented for Open MAGO Kit API/type reference. */
 export const messages = messagesModel
+/** responses — documented for Open MAGO Kit API/type reference. */
 export const responses = responsesModel
+/** imageModel — documented for Open MAGO Kit API/type reference. */
 export const imageModel = (id: string, settings: Settings) => {
   const input = config(settings)
   return configure(input).image(id, input.providerOptions)
 }
+/** embeddingModel — documented for Open MAGO Kit API/type reference. */
 export const embeddingModel = (id: string, settings: Settings) => {
   const input = config(settings)
   return configure(input).embedding(id, input.providerOptions)
@@ -161,8 +186,11 @@ function config(input: Settings<Config["providerOptions"]>) {
   }
 }
 
+/** webSearch — documented for Open MAGO Kit API/type reference. */
 export const webSearch = () => hostedTool("web_search", "Search the web with Alibaba's hosted search tool.")
+/** webExtractor — documented for Open MAGO Kit API/type reference. */
 export const webExtractor = () => hostedTool("web_extractor", "Extract web page content with Alibaba's hosted tool.")
+/** codeInterpreter — documented for Open MAGO Kit API/type reference. */
 export const codeInterpreter = () => hostedTool("code_interpreter", "Execute code with Alibaba's hosted interpreter.")
 
 function hostedTool(type: "web_search" | "web_extractor" | "code_interpreter", description: string) {

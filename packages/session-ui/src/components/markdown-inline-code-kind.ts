@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-inline-code-kind.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { parsePathLineSuffix } from "@opencode/util/path"
 
 // Common files with no extension. Anything else needs a `.` or `/` to look like a file.

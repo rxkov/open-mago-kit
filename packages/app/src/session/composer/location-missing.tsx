@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/location-missing.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { DockShell, DockTray } from "@opencode/ui/dock-surface"
@@ -20,6 +26,7 @@ import {
 } from "./location-missing-machine"
 import "./location-missing.css"
 
+/** SessionLocationMissing — documented for Open MAGO Kit API/type reference. */
 export function SessionLocationMissing(props: { sessionID: string; projectID: string; directory: string }) {
   const language = useLanguage()
   const server = useServer()

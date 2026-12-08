@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider/claude-agent/claude/sync.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import type { LanguageModelV3Prompt } from "@ai-sdk/provider"
 import { Effect } from "effect"

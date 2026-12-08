@@ -1,14 +1,22 @@
+/**
+ * @file packages/cli-rs/parity/cli/client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // How P-CLI and P-PTY start the two clients: the TS CLI from source and the Rust `opencode-native`, each
 // in a fresh home with its own XDG roots, so neither reads or writes the user's config, state, or service.
 
 import { mkdir, mkdtemp } from "node:fs/promises"
 import path from "node:path"
 
+/** Side — documented for Open MAGO Kit API/type reference. */
 export type Side = "ts" | "rs"
 
 const rs = path.resolve(import.meta.dir, "../..")
 const cli = path.resolve(rs, "../cli")
 
+/** parseSides — documented for Open MAGO Kit API/type reference. */
 export function parseSides(value: string | undefined): [Side, Side] {
   const sides = (value ?? "ts,rs").split(",")
   if (sides.length !== 2 || !sides.every((side): side is Side => side === "ts" || side === "rs"))
@@ -19,6 +27,7 @@ export function parseSides(value: string | undefined): [Side, Side] {
 // `bun run src/index.ts` as `packages/cli`'s `dev` script runs it, from the scenario's working
 // directory. The bunfig preload (`packages/cli/bunfig.toml`) would resolve from that directory, so it
 // is passed resolved; `--no-install` keeps Bun from auto-installing anything it cannot resolve.
+/** command — documented for Open MAGO Kit API/type reference. */
 export function command(side: Side, args: string[]) {
   if (side === "ts")
     return [
@@ -33,6 +42,7 @@ export function command(side: Side, args: string[]) {
 
 // Builds the debug `opencode-native` (and the other debug binaries scenarios run) once per run, unless
 // OPENCODE_RS_BIN names a binary.
+/** buildRust — documented for Open MAGO Kit API/type reference. */
 export async function buildRust(sides: Side[]) {
   if (!sides.includes("rs") || process.env.OPENCODE_RS_BIN) return
   // The package script `cargo` runs first: OpenTUI's native library for the pin, when it is missing.
@@ -44,6 +54,7 @@ export async function buildRust(sides: Side[]) {
   if ((await proc.exited) !== 0) throw new Error("cargo build -p opencode-cli failed")
 }
 
+/** Sandbox — documented for Open MAGO Kit API/type reference. */
 export type Sandbox = { root: string; cwd: string; env: Record<string, string> }
 
 // A temporary root with `home`, the XDG roots, `tmp`, and `work` (the working directory). The
@@ -58,6 +69,7 @@ export type Sandbox = { root: string; cwd: string; env: Record<string, string> }
 // removal still walking it) deleted live clients' working directory mid-run (C.15/enum and
 // D131/plugins, 20261122-004827: the wizard's second instance failed `current_dir`, and TS died on
 // `process.cwd` while it loaded).
+/** sandbox — documented for Open MAGO Kit API/type reference. */
 export async function sandbox(env: Record<string, string> = {}): Promise<Sandbox> {
   const parent = process.env.PARITY_SANDBOX_DIR ?? "/tmp"
   await mkdir(parent, { recursive: true })
@@ -98,15 +110,18 @@ export async function sandbox(env: Record<string, string> = {}): Promise<Sandbox
 }
 
 // `$SERVER` in the arguments becomes the fake server's URL; without it, `--server <url>` goes last.
+/** withServer — documented for Open MAGO Kit API/type reference. */
 export function withServer(args: string[], url: string | undefined) {
   if (url === undefined) return args
   if (args.includes("$SERVER")) return args.map((arg) => (arg === "$SERVER" ? url : arg))
   return [...args, "--server", url]
 }
 
+/** Context — documented for Open MAGO Kit API/type reference. */
 export type Context = { server?: string; root: string }
 
 // Plan 7.5: the values that differ between runs or between the clients for no user-visible reason.
+/** normalize — documented for Open MAGO Kit API/type reference. */
 export function normalize(text: string, context: Context) {
   return [
     ...(context.server ? [[context.server, "<server>"] as const] : []),
@@ -120,9 +135,11 @@ export function normalize(text: string, context: Context) {
   ].reduce((current, [pattern, replacement]) => current.replaceAll(pattern, replacement), text)
 }
 
+/** nameOf — documented for Open MAGO Kit API/type reference. */
 export function nameOf(file: string) {
   const relative = path.relative(path.join(rs, "parity/scenarios"), file)
   return (relative.startsWith("..") ? path.basename(file) : relative).replace(/\.(cli|pty)\.ts$/, "")
 }
 
+/** parityRoot — documented for Open MAGO Kit API/type reference. */
 export const parityRoot = path.join(rs, "parity")

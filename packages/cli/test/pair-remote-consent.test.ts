@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/pair-remote-consent.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeFileSystem } from "@effect/platform-node"
 import { Global } from "@opencode/util/global"
 import { afterEach, beforeEach, expect, test } from "bun:test"

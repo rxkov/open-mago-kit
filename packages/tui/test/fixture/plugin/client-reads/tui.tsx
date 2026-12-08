@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/fixture/plugin/client-reads/tui.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/plugin/tui"
 
 // Reads messages through the plugin client, whose files must stay inline bytes.

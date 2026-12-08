@@ -1,9 +1,16 @@
+/**
+ * @file packages/core/src/filesystem/watcher-binding.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createRequire } from "node:module"
 
 declare const OPENCODE_LIBC: string | undefined
 
 // Lazy: on workerd import.meta.url is undefined and the watcher is never
 // loaded, so createRequire must not run at module scope.
+/** load — documented for Open MAGO Kit API/type reference. */
 export default function load() {
   const require = createRequire(import.meta.url)
   const libc = typeof OPENCODE_LIBC === "undefined" ? undefined : OPENCODE_LIBC

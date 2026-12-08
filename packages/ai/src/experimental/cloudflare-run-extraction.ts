@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/experimental/cloudflare-run-extraction.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { ExtractionAnswers, ExtractionModel, ExtractionResponse, type ExtractionRequest } from "./extraction.js"
 import { JsonObject, ProviderShared } from "../protocols/shared.js"
@@ -109,4 +115,5 @@ export const model = (input: MediaRoute.ModelInput) =>
     }),
   })
 
+/** CloudflareRunExtraction — documented for Open MAGO Kit API/type reference. */
 export const CloudflareRunExtraction = { protocol, model } as const

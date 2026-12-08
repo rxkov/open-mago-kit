@@ -1,5 +1,11 @@
 #!/usr/bin/env bun
 /**
+ * @file packages/server/script/workerd-probe.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Bundle probe for the workerd profile: verifies the full module graph behind
  * src/workerd.ts resolves under the `workerd` condition without any `bun:`
  * builtins. `node:` builtins stay external (workerd provides them through

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/grow.fixture.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createStore } from "solid-js/store"
 import { render } from "solid-js/web"
 import { Grow } from "../src/session/composer/spring-height"
@@ -39,4 +45,5 @@ export const setGrow = (patch: { when?: boolean; instant?: boolean }) => setStat
 /** Detaches the fixture the way an inactive session tab detaches its timeline, with every effect still alive. */
 export const detach = () => host.remove()
 
+/** attach — documented for Open MAGO Kit API/type reference. */
 export const attach = () => document.body.appendChild(host)

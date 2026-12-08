@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/util/locale.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Locale } from "../../src/util/locale"
 

@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_error_disclosure.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.error_disclosure import audit_error_disclosure
 
 

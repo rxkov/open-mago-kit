@@ -1,8 +1,15 @@
+/**
+ * @file packages/util/src/patch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Patch from "./patch.js"
 
 import { Result, Schema } from "effect"
 import { Bom } from "./bom.js"
 
+/** BoundaryError — documented for Open MAGO Kit API/type reference. */
 export class BoundaryError extends Schema.TaggedError<BoundaryError>()("Patch.BoundaryError", {
   boundary: Schema.Literals(["first", "last"]),
 }) {
@@ -11,6 +18,7 @@ export class BoundaryError extends Schema.TaggedError<BoundaryError>()("Patch.Bo
   }
 }
 
+/** InvalidHunkError — documented for Open MAGO Kit API/type reference. */
 export class InvalidHunkError extends Schema.TaggedError<InvalidHunkError>()("Patch.InvalidHunkError", {
   line: Schema.String,
   lineNumber: Schema.Number,
@@ -22,8 +30,10 @@ export class InvalidHunkError extends Schema.TaggedError<InvalidHunkError>()("Pa
   }
 }
 
+/** ParseError — documented for Open MAGO Kit API/type reference. */
 export type ParseError = BoundaryError | InvalidHunkError
 
+/** Hunk — documented for Open MAGO Kit API/type reference. */
 export type Hunk =
   | { readonly type: "add"; readonly path: string; readonly contents: string }
   | { readonly type: "delete"; readonly path: string }
@@ -34,6 +44,7 @@ export type Hunk =
       readonly chunks: ReadonlyArray<UpdateFileChunk>
     }
 
+/** UpdateFileChunk — documented for Open MAGO Kit API/type reference. */
 export interface UpdateFileChunk {
   readonly oldLines: ReadonlyArray<string>
   readonly newLines: ReadonlyArray<string>
@@ -41,11 +52,13 @@ export interface UpdateFileChunk {
   readonly endOfFile?: boolean
 }
 
+/** FileUpdate — documented for Open MAGO Kit API/type reference. */
 export interface FileUpdate {
   readonly content: string
   readonly bom: boolean
 }
 
+/** parse — documented for Open MAGO Kit API/type reference. */
 export function parse(patchText: string): Result.Result<ReadonlyArray<Hunk>, ParseError> {
   const lines = stripHeredoc(patchText.trim())
     .split("\n")
@@ -125,6 +138,7 @@ export function parse(patchText: string): Result.Result<ReadonlyArray<Hunk>, Par
   return Result.succeed(hunks)
 }
 
+/** derive — documented for Open MAGO Kit API/type reference. */
 export function derive(path: string, chunks: ReadonlyArray<UpdateFileChunk>, original: string): FileUpdate {
   const source = Bom.split(original)
   const lines = source.text.split("\n")
@@ -136,6 +150,7 @@ export function derive(path: string, chunks: ReadonlyArray<UpdateFileChunk>, ori
   return { content: next.text, bom: source.bom || next.bom }
 }
 
+/** joinBom — documented for Open MAGO Kit API/type reference. */
 export function joinBom(text: string, bom: boolean) {
   return Bom.join(text, bom)
 }

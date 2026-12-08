@@ -1,8 +1,15 @@
+/**
+ * @file packages/ui/src/forms/checkbox/checkbox.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Control, Description, ErrorMessage, Indicator, Input, Label, Root } from "@kobalte/core/checkbox"
 import { Match, Show, Switch, splitProps } from "solid-js"
 import type { ComponentProps, JSX, ParentProps } from "solid-js"
 import "./checkbox-compact.css"
 
+/** CheckboxProps — documented for Open MAGO Kit API/type reference. */
 export interface CheckboxProps extends ParentProps<ComponentProps<typeof Root>> {
   /** `compact` is the design system checkbox; `standard` keeps the legacy look. */
   appearance?: "standard" | "compact"
@@ -18,6 +25,7 @@ export interface CheckboxProps extends ParentProps<ComponentProps<typeof Root>> 
   icon?: JSX.Element
 }
 
+/** Checkbox — documented for Open MAGO Kit API/type reference. */
 export function Checkbox(props: CheckboxProps) {
   const [local, others] = splitProps(props, [
     "children",

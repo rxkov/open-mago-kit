@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/navigation-turn.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { navigationTurn, replacementNavigation } from "./navigation-turn"
 import { createDocumentState, transitionDocument } from "./page-machine"

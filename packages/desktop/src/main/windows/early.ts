@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/windows/early.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { randomUUID } from "node:crypto"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -26,6 +32,7 @@ import {
   type WindowState,
 } from "./window-state"
 
+/** EarlyWindow — documented for Open MAGO Kit API/type reference. */
 export type EarlyWindow = {
   readonly id: string
   readonly win: BrowserWindow
@@ -76,6 +83,7 @@ const displays = {
 // main process has loaded. The frame options mirror windowAppearance(); the persisted background
 // colour stands in for the theme until the renderer applies it, so the window is on screen while the
 // bundle, the layers and the renderer boot. restoreWindows() adopts it through restoreEarlyWindow().
+/** createEarlyWindow — documented for Open MAGO Kit API/type reference. */
 export function createEarlyWindow() {
   const id = persistedWindowIDs(getStore().get(WINDOW_IDS_KEY))[0] ?? randomUUID()
   const root = path.dirname(fileURLToPath(import.meta.url))

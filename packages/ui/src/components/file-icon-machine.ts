@@ -1,5 +1,12 @@
+/**
+ * @file packages/ui/src/components/file-icon-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { IconName } from "./file-icons/types"
 
+/** FILE_ICON_LOAD_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const FILE_ICON_LOAD_TIMEOUT_MS = 10_000
 
 /** Bundled with the component, so they are always in the sprite and stand in for an icon that failed to load. */
@@ -11,17 +18,20 @@ export type FallbackIconName = "Document" | "Folder" | "FolderOpen"
  */
 export type FileIconSymbolState = { readonly status: "unrequested" | "loading" | "failed" | "ready" }
 
+/** FileIconSymbolEvent — documented for Open MAGO Kit API/type reference. */
 export type FileIconSymbolEvent =
   | { readonly type: "requested" }
   | { readonly type: "load.succeeded"; readonly svg: string }
   | { readonly type: "load.failed" }
   | { readonly type: "load.timed-out" }
 
+/** FileIconSymbolEffect — documented for Open MAGO Kit API/type reference. */
 export type FileIconSymbolEffect =
   | { readonly type: "load" }
   | { readonly type: "insert-symbol"; readonly svg: string }
   | { readonly type: "cancel-timeout" }
 
+/** FileIconSymbolTransition — documented for Open MAGO Kit API/type reference. */
 export type FileIconSymbolTransition = {
   readonly state: FileIconSymbolState
   readonly effects: readonly FileIconSymbolEffect[]
@@ -35,10 +45,13 @@ const FAILED: FileIconSymbolState = Object.freeze({ status: "failed" })
 
 const READY: FileIconSymbolState = Object.freeze({ status: "ready" })
 
+/** INITIAL_FILE_ICON_SYMBOL_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_FILE_ICON_SYMBOL_STATE = UNREQUESTED
 
+/** READY_FILE_ICON_SYMBOL_STATE — documented for Open MAGO Kit API/type reference. */
 export const READY_FILE_ICON_SYMBOL_STATE = READY
 
+/** FILE_ICON_REQUESTED — documented for Open MAGO Kit API/type reference. */
 export const FILE_ICON_REQUESTED: FileIconSymbolEvent = Object.freeze({ type: "requested" })
 
 const NONE: readonly FileIconSymbolEffect[] = Object.freeze([])
@@ -47,6 +60,7 @@ const LOAD: readonly FileIconSymbolEffect[] = Object.freeze([{ type: "load" }])
 
 const CANCEL: readonly FileIconSymbolEffect[] = Object.freeze([{ type: "cancel-timeout" }])
 
+/** transitionFileIconSymbol — documented for Open MAGO Kit API/type reference. */
 export function transitionFileIconSymbol(
   state: FileIconSymbolState,
   event: FileIconSymbolEvent,
@@ -66,6 +80,7 @@ export function transitionFileIconSymbol(
   return { state, effects: NONE }
 }
 
+/** chooseFallbackIconName — documented for Open MAGO Kit API/type reference. */
 export function chooseFallbackIconName(type: "directory" | "file", expanded: boolean): FallbackIconName {
   if (type === "file") return "Document"
 

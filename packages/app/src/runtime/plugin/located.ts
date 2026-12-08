@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/located.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { batch, createEffect, createMemo, createSignal, getOwner, onCleanup, untrack } from "solid-js"
 import type { SessionRef } from "@opencode/plugin/gui"
 import { same } from "@/runtime/persistence/equality"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.p/confirm-escape.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Escape cancels; Clack's alias also flips the answer that the cancelled frame shows.
 import { definePty } from "../../pty/run"
 import { demo, press } from "./demo"

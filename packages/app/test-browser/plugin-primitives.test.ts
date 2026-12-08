@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/plugin-primitives.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, jest, test } from "bun:test"
 import { batch, createComponent, createRoot, createSignal, onCleanup, type Accessor } from "solid-js"
 import { Schema } from "effect"

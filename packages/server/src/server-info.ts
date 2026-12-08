@@ -1,7 +1,14 @@
+/**
+ * @file packages/server/src/server-info.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Context, Layer } from "effect"
 import { networkInterfaces } from "node:os"
 import type { ServerOptions } from "./options"
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<
   Service,
   {
@@ -11,10 +18,12 @@ export class Service extends Context.Service<
   }
 >()("@opencode/server/ServerInfo") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export function layer(urls: () => ReadonlyArray<string>, tmp: string, app: ServerOptions["app"] = {}) {
   return Layer.succeed(Service, Service.of({ urls, app, paths: { tmp } }))
 }
 
+/** connectionURLs — documented for Open MAGO Kit API/type reference. */
 export function connectionURLs(value: string, requestedHostname?: string) {
   const url = new URL(value)
   const hostname = requestedHostname ?? url.hostname

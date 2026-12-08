@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/services/update-preflight.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // Split-footer status shown while a freshly launched CLI replaces a
 // version-mismatched background service before the TUI attaches.
@@ -27,6 +33,7 @@ const stageFloor = 480
 const transitionDuration = 420
 const completionHold = 650
 
+/** Handle — documented for Open MAGO Kit API/type reference. */
 export type Handle = {
   readonly begin: (from?: string) => boolean
   readonly loading: () => void
@@ -35,6 +42,7 @@ export type Handle = {
   readonly close: () => Promise<void>
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = (): Handle => {
   let session: Promise<Session | undefined> | undefined
   return {

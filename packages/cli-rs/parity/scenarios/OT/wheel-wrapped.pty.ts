@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/OT/wheel-wrapped.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // One long paragraph wraps past the prompt's height, and the wheel steps up over it. The view scrolls through the
 // rows and the cursor moves up with them, so `Q` lands mid-paragraph (OpenTUI #2076, on both sides since 0.9.4).
 import { definePty } from "../../pty/run"

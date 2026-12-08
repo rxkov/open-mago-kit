@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/sv.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "Granskning",
   "tab.count.one": "{{count}} fil ändrad",

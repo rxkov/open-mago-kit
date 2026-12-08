@@ -1,10 +1,18 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/websec.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Badge } from "@opencode/ui/badge"
 import { Button } from "@opencode/ui/button"
 import { TextInput } from "@opencode/ui/text-input"
 import { createSignal, For, Match, Show, Switch } from "solid-js"
 
+/** WebSecScreen — documented for Open MAGO Kit API/type reference. */
 export type WebSecScreen = "intercept" | "history" | "repeater" | "sitemap" | "scanner" | "fuzzer"
 
+/** WebSecRequest — documented for Open MAGO Kit API/type reference. */
 export type WebSecRequest = {
   id: string
   method: string
@@ -28,6 +36,7 @@ export type WebSecRequest = {
   }
 }
 
+/** WebSecFinding — documented for Open MAGO Kit API/type reference. */
 export type WebSecFinding = {
   id: string
   severity: "critical" | "high" | "medium" | "low" | "info"
@@ -36,12 +45,16 @@ export type WebSecFinding = {
   tool: string
 }
 
+/** WebSecTranslate — documented for Open MAGO Kit API/type reference. */
 export type WebSecTranslate = (key: string, vars?: Record<string, string>) => string
 
+/** WebSecPlural — documented for Open MAGO Kit API/type reference. */
 export type WebSecPlural = (key: string, count: number, vars?: Record<string, string>) => string
 
+/** WebSecAvailability — documented for Open MAGO Kit API/type reference. */
 export type WebSecAvailability = { status: "active" | "inactive" | "pending" }
 
+/** WebSecProps — documented for Open MAGO Kit API/type reference. */
 export type WebSecProps = {
   t: WebSecTranslate
   plural?: WebSecPlural
@@ -72,6 +85,7 @@ export type WebSecProps = {
 
 const screens: readonly WebSecScreen[] = ["intercept", "history", "repeater", "sitemap", "scanner", "fuzzer"]
 
+/** WebSecWorkbench — documented for Open MAGO Kit API/type reference. */
 export function WebSecWorkbench(props: WebSecProps) {
   const [screen, setScreen] = createSignal<WebSecScreen>(props.screen ?? "history")
   const [selectedId, setSelectedId] = createSignal(props.requests[0]?.id ?? "")

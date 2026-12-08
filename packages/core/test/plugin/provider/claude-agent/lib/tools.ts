@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider/claude-agent/lib/tools.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as TestTools from "./tools"
 
 import type {
@@ -13,6 +19,7 @@ import type { ClaudeAgentLanguageModel } from "@opencode/core/plugin/provider/cl
 import { RequestKind } from "@opencode/core/plugin/provider/claude-agent/language-model/request-kind"
 import { TestSessions } from "./sessions"
 
+/** tools — documented for Open MAGO Kit API/type reference. */
 export const tools: LanguageModelV3FunctionTool[] = [
   {
     type: "function",
@@ -38,11 +45,13 @@ export const tools: LanguageModelV3FunctionTool[] = [
   },
 ]
 
+/** prompt — documented for Open MAGO Kit API/type reference. */
 export const prompt = () =>
   TestSessions.prompt(
     "Call lookup twice in a single response, once with key a and once with key b. After both results, call confirm with those two markers. Then reply only with the final marker returned by confirm.",
   )
 
+/** step — documented for Open MAGO Kit API/type reference. */
 export const step = Effect.fn(function* (
   model: ClaudeAgentLanguageModel.Model,
   prompt: LanguageModelV3Prompt,
@@ -64,6 +73,7 @@ export const step = Effect.fn(function* (
   return parts
 })
 
+/** append — documented for Open MAGO Kit API/type reference. */
 export function append(
   prompt: LanguageModelV3Prompt,
   parts: readonly LanguageModelV3StreamPart[],
@@ -90,6 +100,7 @@ export function append(
   if (outputs.length) prompt.push({ role: "tool", content: outputs })
 }
 
+/** output — documented for Open MAGO Kit API/type reference. */
 export function output(name: string, input: any): LanguageModelV3ToolResultPart["output"] {
   return { type: "text", value: name === "confirm" ? "COPPER-OTTER" : input.key === "a" ? "LILAC-HERON" : "LEMON-IBIS" }
 }

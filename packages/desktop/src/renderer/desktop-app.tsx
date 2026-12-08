@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/desktop-app.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /// <reference path="./env.d.ts" />
 
 // Load the complete preload contract before App's optional browser bridge declaration.
@@ -52,6 +58,7 @@ const offline = { url: "http://127.0.0.1:0" }
 
 const MigrationStatus = lazy(() => import("./migration-status").then((module) => ({ default: module.MigrationStatus })))
 
+/** DesktopApp — documented for Open MAGO Kit API/type reference. */
 export function DesktopApp(props: { api: ElectronAPI; version: string }) {
   const windowState = { id: props.api.getWindowID(), version: props.version }
   const initialUrl = getLastActiveUrl(windowState.id)

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/effect/layer-node/layer-node-types.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { test } from "bun:test"
 import { Context, Effect, Layer } from "effect"
 import { LayerNode } from "@opencode/util/effect/layer-node"

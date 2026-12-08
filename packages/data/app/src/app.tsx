@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/app.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { MetaProvider, Title } from "@solidjs/meta"
 import { Router } from "@solidjs/router"
 import { FileRoutes } from "@solidjs/start/router"
@@ -13,6 +19,7 @@ function AppMeta() {
   return <Title>{i18n.t("app.title")}</Title>
 }
 
+/** App — documented for Open MAGO Kit API/type reference. */
 export default function App() {
   return (
     <Router

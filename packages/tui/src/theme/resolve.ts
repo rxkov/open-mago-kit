@@ -1,7 +1,14 @@
+/**
+ * @file packages/tui/src/theme/resolve.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA } from "@opentui/core"
 import { ansiToRgba } from "./color"
 import type { ColorValue, Theme, ThemeColor, ThemeV1Json } from "./v1"
 
+/** resolveThemeColors — documented for Open MAGO Kit API/type reference. */
 export function resolveThemeColors(
   theme: ThemeV1Json,
   mode: "dark" | "light",

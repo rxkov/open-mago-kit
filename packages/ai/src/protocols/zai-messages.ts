@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/zai-messages.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { Protocol } from "../route/protocol.js"
 import type { LLMRequest } from "../schema/index.js"
@@ -9,6 +15,7 @@ const Options = Schema.Struct({
   effort: Schema.optional(OpenResponsesOptions.ReasoningEffort),
   thinking: Schema.optional(Schema.Struct({ type: ProviderShared.knownString<"enabled" | "adaptive" | "disabled">() })),
 })
+/** OptionsInput — documented for Open MAGO Kit API/type reference. */
 export type OptionsInput = typeof Options.Type
 const Body = Schema.Struct({
   ...AnthropicMessages.AnthropicMessagesBody.fields,
@@ -25,6 +32,7 @@ const fromRequest = Effect.fn("ZAIMessages.fromRequest")(function* (request: LLM
   return { ...body, thinking: options.thinking }
 })
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = Protocol.make({
   id: "zai-messages",
   body: { schema: Body, from: fromRequest },

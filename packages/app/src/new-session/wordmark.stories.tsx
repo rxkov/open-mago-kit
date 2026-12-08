@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/wordmark.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show, createSignal, untrack } from "solid-js"
 import { NewSessionBrickBreaker } from "./brick-breaker"
 import { NewSessionPinBoard } from "./pin-board"
@@ -102,8 +108,11 @@ function Panel(props: Args) {
   )
 }
 
+/** Flat — documented for Open MAGO Kit API/type reference. */
 export const Flat = {}
 
+/** PinBoard — documented for Open MAGO Kit API/type reference. */
 export const PinBoard = { args: { mode: "pin board" } }
 
+/** BrickBreaker — documented for Open MAGO Kit API/type reference. */
 export const BrickBreaker = { args: { mode: "brick breaker" } }

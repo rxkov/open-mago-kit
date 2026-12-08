@@ -1,3 +1,9 @@
+/**
+ * @file sdks/vscode/eslint.config.mjs
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import typescriptEslint from "@typescript-eslint/eslint-plugin"
 import tsParser from "@typescript-eslint/parser"
 

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/extension-page.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./product-page.css"
 import { Meta, Title } from "@solidjs/meta"
 import { useNavigate } from "@solidjs/router"

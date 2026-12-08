@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.13b/composer.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The composer (V20, DLG18): Down on the empty prompt opens the Subagents tab with the running subagents of the
 // session's family; Down moves, Ctrl+A shows the inactive ones, Enter opens a subagent, whose session shows the
 // composer instead of a prompt, and Escape goes back to the parent. Right goes to the Shell tab, Enter opens the shell

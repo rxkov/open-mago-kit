@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/goal/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/plugin/gui"
 import en from "./i18n/en"
 import active from "./icons/active.svg?raw"

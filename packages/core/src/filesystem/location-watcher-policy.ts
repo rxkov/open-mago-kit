@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/filesystem/location-watcher-policy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as LocationWatcherPolicy from "./location-watcher-policy.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -8,11 +14,13 @@ type Data = {
   ignore: string[]
 }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export type Editor = {
   add: (ignore: readonly string[]) => void
   list: () => readonly string[]
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   readonly current: () => readonly string[]
   readonly observe: (
@@ -20,6 +28,7 @@ export interface Interface extends State.Transformable<Editor> {
   ) => Effect.Effect<State.Registration, never, Scope.Scope>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/LocationWatcherPolicy") {}
 
 const layer = Layer.effect(
@@ -61,4 +70,5 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({ service: Service, layer, deps: [] })

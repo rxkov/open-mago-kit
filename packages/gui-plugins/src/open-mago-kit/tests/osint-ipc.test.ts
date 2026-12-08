@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/tests/osint-ipc.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { createOsintService } from "@open-mago-kit/mago-kit/osint/service"
 import { OsintIpc } from "../contract"

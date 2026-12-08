@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/kv.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as KV from "./kv.js"
 
 import { and, asc, eq, gt, gte, lt } from "drizzle-orm"
@@ -6,24 +12,29 @@ import { Database } from "./database/database.js"
 import { makeGlobalNode } from "@opencode/util/effect/app-node"
 import { KVTable } from "./kv/sql.js"
 
+/** Value — documented for Open MAGO Kit API/type reference. */
 export type Value = Schema.Json
 
+/** Entry — documented for Open MAGO Kit API/type reference. */
 export interface Entry {
   readonly key: string
   readonly value: Value
 }
 
+/** ScanOptions — documented for Open MAGO Kit API/type reference. */
 export interface ScanOptions {
   readonly prefix: string
   readonly after?: string
   readonly limit?: number
 }
 
+/** ScanResult — documented for Open MAGO Kit API/type reference. */
 export interface ScanResult {
   readonly entries: readonly Entry[]
   readonly next?: string
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly get: (key: string) => Effect.Effect<Value | undefined>
   readonly set: (key: string, value: Value) => Effect.Effect<void>
@@ -31,6 +42,7 @@ export interface Interface {
   readonly scan: (options: ScanOptions) => Effect.Effect<ScanResult>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/KV") {}
 
 const layer = Layer.effect(
@@ -89,4 +101,5 @@ function prefixEnd(prefix: string) {
   return `${points.slice(0, index).join("")}${String.fromCodePoint(points[index].codePointAt(0)! + 1)}`
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [Database.node] })

@@ -1,6 +1,13 @@
+/**
+ * @file packages/cli/src/commands/handlers/debug/redact.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Redact only the debug output; the resolved configuration must remain usable by providers.
 const secretName = /(?:api.?key|secret|password|token$|authorization$|cookie$|credential|private.?key)/i
 
+/** redactConfig — documented for Open MAGO Kit API/type reference. */
 export function redactConfig(value: unknown, headers = false): unknown {
   if (Array.isArray(value)) return value.map((item) => redactConfig(item, headers))
   if (value === null || typeof value !== "object") return value

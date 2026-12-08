@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/source.bun.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createRequire } from "node:module"
 import { readFileSync } from "node:fs"
 import path from "node:path"
@@ -9,6 +15,7 @@ import { missingPackageTarget } from "./source.package.js"
 
 let generation = Date.now()
 
+/** prepareSource — documented for Open MAGO Kit API/type reference. */
 export async function prepareSource(entrypoint: string, track: (file: string, directory?: boolean) => void) {
   const root = fileURLToPath(entrypoint)
   const files = new Set<string>()

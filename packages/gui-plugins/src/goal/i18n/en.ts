@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/goal/i18n/en.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   active: "Following goal",
   paused: "Goal paused",

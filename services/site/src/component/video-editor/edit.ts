@@ -1,13 +1,26 @@
+/**
+ * @file services/site/src/component/video-editor/edit.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The shot-list format shared with the render pipelines (product-videos/<pipeline>/edits/*.json, see EDITOR.md),
 // the engine's interface (product-videos/editor/engine.mjs, loaded at runtime) and the pure edit operations.
 
+/** Cam — documented for Open MAGO Kit API/type reference. */
 export type Cam = { cx: number; cy: number; s: number; rx: number; ry: number; rz: number }
+/** DriftCam — documented for Open MAGO Kit API/type reference. */
 export type DriftCam = { cx: number; cy: number; w: number; rx?: number; ry?: number; rz?: number; persp?: number }
+/** Pin — documented for Open MAGO Kit API/type reference. */
 export type Pin = { t: number; cx: number; cy: number; w?: number }
+/** Glide — documented for Open MAGO Kit API/type reference. */
 export type Glide = { t: number; dx?: number; dy?: number; zoom?: number; w?: number }
+/** Transition — documented for Open MAGO Kit API/type reference. */
 export type Transition = { type: "cut" } | { type: "dissolve"; frames: number } | { type: "glide" }
+/** Dof — documented for Open MAGO Kit API/type reference. */
 export type Dof = { a: number; b: number; blur: number }
 
+/** Shot — documented for Open MAGO Kit API/type reference. */
 export type Shot = {
   id: string
   note?: string
@@ -23,8 +36,10 @@ export type Shot = {
   blur?: boolean
 }
 
+/** Source — documented for Open MAGO Kit API/type reference. */
 export type Source = { dir: string; w: number; h: number; frames: number; fps?: number; pad?: number; blank?: number[] }
 
+/** Edit — documented for Open MAGO Kit API/type reference. */
 export type Edit = {
   version: number
   pipeline: string
@@ -44,10 +59,15 @@ export type Edit = {
   shots: Shot[]
 }
 
+/** EngineCam — documented for Open MAGO Kit API/type reference. */
 export type EngineCam = Cam & { persp: number }
+/** Box — documented for Open MAGO Kit API/type reference. */
 export type Box = { x: number; y: number; w: number; h: number }
+/** Check — documented for Open MAGO Kit API/type reference. */
 export type Check = { shot: number; level: "warn" | "info"; text: string }
+/** Frame — documented for Open MAGO Kit API/type reference. */
 export type Frame = { method: "renderMulti" | "render"; arg: unknown; samples: number; shot: number }
+/** Plan — documented for Open MAGO Kit API/type reference. */
 export type Plan = {
   total: number
   count: number
@@ -57,6 +77,7 @@ export type Plan = {
   srcTime(i: number, local: number): number
   indexAt(t: number): number
 }
+/** Engine — documented for Open MAGO Kit API/type reference. */
 export type Engine = {
   FPS: number
   plan(edit: Edit, style: string, options: { url: (key: string, index: number) => string; blur?: boolean }): Plan
@@ -70,6 +91,7 @@ export type Engine = {
 
 const PROPS = ["cx", "cy", "s", "rx", "ry", "rz"] as const
 const round = (value: number, digits = 3) => Math.round(value * 10 ** digits) / 10 ** digits
+/** camOf — documented for Open MAGO Kit API/type reference. */
 export const camOf = (cam: EngineCam): Cam =>
   Object.fromEntries(PROPS.map((prop) => [prop, round(cam[prop], prop === "s" ? 4 : 2)])) as Cam
 
@@ -99,8 +121,10 @@ export function speedOf(edit: Edit, shot: Shot) {
   return (last[1] - first[1]) / unitRate(edit, shot) / Math.max(1e-6, last[0] - first[0])
 }
 
+/** durationOf — documented for Open MAGO Kit API/type reference. */
 export const durationOf = (shot: Shot) => shot.time.at(-1)?.[0] ?? 0
 
+/** moveShot — documented for Open MAGO Kit API/type reference. */
 export function moveShot(shots: Shot[], from: number, to: number) {
   const list = shots.slice()
   const [item] = list.splice(from, 1)
@@ -108,6 +132,7 @@ export function moveShot(shots: Shot[], from: number, to: number) {
   return list
 }
 
+/** uniqueId — documented for Open MAGO Kit API/type reference. */
 export function uniqueId(shots: Shot[], base: string) {
   const stem = base.replace(/\d+$/, "")
   const taken = new Set(shots.map((shot) => shot.id))

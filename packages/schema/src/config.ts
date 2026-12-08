@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Config from "./config.js"
 
 import { Schema } from "effect"
@@ -23,6 +29,7 @@ import { ConfigWatcher } from "./config/watcher.js"
 import { ConfigWarming } from "./config/warming.js"
 import { ConfigWorktree } from "./config/worktree.js"
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export class Info extends Schema.Class<Info>("Config.Info")({
   $schema: optional(Schema.String).annotate({
     description: "JSON schema reference for configuration validation",
@@ -120,25 +127,31 @@ export class Info extends Schema.Class<Info>("Config.Info")({
   experimental: ConfigExperimental.Info.pipe(optional),
 }) {}
 
+/** Patch — documented for Open MAGO Kit API/type reference. */
 export const Patch = Schema.Struct({
   shell: Schema.NullOr(Schema.String),
 }).annotate({ identifier: "Config.Patch" })
+/** Patch — documented for Open MAGO Kit API/type reference. */
 export interface Patch extends Schema.Schema.Type<typeof Patch> {}
 
+/** Document — documented for Open MAGO Kit API/type reference. */
 export class Document extends Schema.Class<Document>("Config.Document")({
   type: Schema.Literal("document"),
   path: AbsolutePath.pipe(optional),
   info: Info,
 }) {}
 
+/** Directory — documented for Open MAGO Kit API/type reference. */
 export class Directory extends Schema.Class<Directory>("Config.Directory")({
   type: Schema.Literal("directory"),
   path: AbsolutePath,
 }) {}
 
+/** Entry — documented for Open MAGO Kit API/type reference. */
 export const Entry = Schema.Union([Document, Directory]).annotate({
   identifier: "Config.Entry",
 })
+/** Entry — documented for Open MAGO Kit API/type reference. */
 export type Entry = typeof Entry.Type
 
 const Updated = ephemeral({
@@ -146,4 +159,5 @@ const Updated = ephemeral({
   schema: {},
 })
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = { Updated, Definitions: inventory(Updated) }

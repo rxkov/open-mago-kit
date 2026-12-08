@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/voice/composer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { motionTuning } from "@opencode/ui/motion-tuning"
 import { Button } from "@opencode/ui/button"
 import { Icon } from "@opencode/ui/icon"
@@ -44,6 +50,7 @@ const PanelState = Persistence.struct({
   expanded: Schema.Boolean,
 })
 
+/** VoiceComposer — documented for Open MAGO Kit API/type reference. */
 export function VoiceComposer(props: ParentProps<{ session: SessionInfo | undefined }>) {
   const voice = useVoice()
   const server = useServer()

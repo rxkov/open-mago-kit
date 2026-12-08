@@ -1,5 +1,12 @@
+/**
+ * @file packages/data/core/src/database/schema.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { bigint, char, datetime, decimal, index, int, mysqlTable, uniqueIndex, varchar } from "drizzle-orm/mysql-core"
 
+/** modelStat — documented for Open MAGO Kit API/type reference. */
 export const modelStat = mysqlTable(
   "model_stat",
   {
@@ -29,6 +36,7 @@ export const modelStat = mysqlTable(
   ],
 )
 
+/** providerStat — documented for Open MAGO Kit API/type reference. */
 export const providerStat = mysqlTable(
   "provider_stat",
   {
@@ -71,6 +79,7 @@ export const providerStat = mysqlTable(
   ],
 )
 
+/** geoStat — documented for Open MAGO Kit API/type reference. */
 export const geoStat = mysqlTable(
   "geo_stat",
   {
@@ -117,6 +126,7 @@ export const geoStat = mysqlTable(
   ],
 )
 
+/** modelRetention — documented for Open MAGO Kit API/type reference. */
 export const modelRetention = mysqlTable(
   "model_retention",
   {

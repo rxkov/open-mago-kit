@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/view.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, Match, on, onCleanup, Switch, untrack } from "solid-js"
 import { Dynamic } from "solid-js/web"
 import { makeEventListener } from "@solid-primitives/event-listener"
@@ -236,6 +242,7 @@ function createScrollSync(input: {
   }
 }
 
+/** SessionFileView — documented for Open MAGO Kit API/type reference. */
 export function SessionFileView(props: { session: MountedSession; screen: SessionScreen; id: string }) {
   const ctx = usePlugin()
   const mac = /(Mac|iPhone|iPad)/.test(navigator.platform)

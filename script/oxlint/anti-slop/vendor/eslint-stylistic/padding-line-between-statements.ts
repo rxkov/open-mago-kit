@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/vendor/eslint-stylistic/padding-line-between-statements.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Vendored from ESLint Stylistic; see UPSTREAM.md and LICENSE in this directory.
 import type { ESTree, Context as RuleContext, SourceCode, Token as SyntaxToken, Comment, CreateRule, Location } from '@oxlint/plugins'
 type ASTNode = ESTree.Node

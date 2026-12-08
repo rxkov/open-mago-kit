@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/mini/verbosity.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { resolveMiniSettings } from "../../src/mini/runtime.boot"
 import {

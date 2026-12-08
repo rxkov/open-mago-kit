@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/debug.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { LocationServiceMap } from "@opencode/core/location-service-map"
 import { InvalidRequestError, UnknownError } from "@opencode/protocol/errors"
 import { Global } from "@opencode/util/global"
@@ -8,6 +14,7 @@ import path from "node:path"
 import { Api } from "../api"
 import { requestRef } from "../location"
 
+/** DebugHandler — documented for Open MAGO Kit API/type reference. */
 export const DebugHandler = HttpApiBuilder.group(Api, "server.debug", (handlers) =>
   Effect.gen(function* () {
     const global = yield* Global.Service

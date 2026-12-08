@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/worktree.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Worktree } from "@opencode/schema/worktree"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/http-api"
@@ -6,6 +12,7 @@ import { ProjectNotFoundError } from "../errors.js"
 
 const root = "/api/worktree"
 
+/** WorktreeError — documented for Open MAGO Kit API/type reference. */
 export class WorktreeError extends Schema.TaggedError<WorktreeError>()(
   "WorktreeError",
   {
@@ -18,6 +25,7 @@ export class WorktreeError extends Schema.TaggedError<WorktreeError>()(
   { httpApiStatus: 400 },
 ) {}
 
+/** WorktreeGroup — documented for Open MAGO Kit API/type reference. */
 export const WorktreeGroup = HttpApiGroup.make("server.worktree")
   .add(
     HttpApiEndpoint.get("worktree.list", root, {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/recent-sessions.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { isSessionNotFoundError, type SessionInfo } from "@opencode/client/promise"
 import { Accessibility, Feedback, PointerActivationConstraints } from "@dnd-kit/dom"
 import { RestrictToVerticalAxis } from "@dnd-kit/abstract/modifiers"
@@ -1249,6 +1255,7 @@ function SectionHeader(props: { id: string; label: string }) {
   )
 }
 
+/** RecentSessionTabProps — documented for Open MAGO Kit API/type reference. */
 export type RecentSessionTabProps = {
   item: () => RecentSession
   selected: () => boolean
@@ -1299,6 +1306,7 @@ function PinnedSessionRow(props: RecentSessionTabProps & { index: () => number }
 }
 
 // Renders the session as the side tabs do, from the same status, with the Recent menu and no close actions.
+/** RecentSessionTab — documented for Open MAGO Kit API/type reference. */
 export function RecentSessionTab(props: RecentSessionTabProps & { dragging?: boolean }) {
   const global = useGlobal()
   const language = useLanguage()
@@ -1394,6 +1402,7 @@ export function RecentSessionTab(props: RecentSessionTabProps & { dragging?: boo
   )
 }
 
+/** DeleteSessionDialog — documented for Open MAGO Kit API/type reference. */
 export function DeleteSessionDialog(props: { title: string | undefined; onConfirm: () => void }) {
   const language = useLanguage()
   const dialog = useDialog()

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/components-lab/motion.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { motionTuning } from "@opencode/ui/motion-tuning"
 import { sameMotion, storyMotion } from "./motion"

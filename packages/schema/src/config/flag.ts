@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/config/flag.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigFlag from "./flag.js"
 
 /** The `OPENCODE_FLAGS` entry that enables all flags except opt-in-only flags, as in `all,-media_blob`. */
@@ -33,11 +39,13 @@ export const registry = {
   browser_stream_tunnel:
     "Stream remote desktop browser TCP traffic over one prewarmed, ticket-authenticated binary WebSocket per live browser attachment instead of per-chunk RPC.",
 } as const satisfies Record<string, string>
+/** Key — documented for Open MAGO Kit API/type reference. */
 export type Key = keyof typeof registry
 
 /** Flags the server reports to clients at `GET /api/experimental/flag`, so they can adapt their UI. */
 export const ui: readonly Key[] = ["full_codemode"]
 
+/** optInOnly — documented for Open MAGO Kit API/type reference. */
 export const optInOnly: ReadonlySet<Key> = new Set(["todo", "opencode_api"])
 
 /** Flags that stay off outside local and dev builds, whatever `OPENCODE_FLAGS` or config say. */

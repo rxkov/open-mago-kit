@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_form_extract.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.form_extract import extract_forms
 
 

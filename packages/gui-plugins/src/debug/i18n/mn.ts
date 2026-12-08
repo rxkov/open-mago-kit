@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/mn.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "Дибагийн мөрийг сэлгэх",
   providerAriaLabel: "Үйлчилгээ үзүүлэгчийн гүйцэтгэлийн оношилгоо",

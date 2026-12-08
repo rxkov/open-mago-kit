@@ -1,13 +1,22 @@
+/**
+ * @file packages/desktop/src/main/storage/draft-gc-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Orphans left by an earlier session are collected once the window is up rather than before it: the scan walks every
 // stored document.
+/** STARTUP_COLLECT_DELAY_MS — documented for Open MAGO Kit API/type reference. */
 export const STARTUP_COLLECT_DELAY_MS = 10_000
 
 // Editing a large paste retires one text chunk per save, so orphans accumulate while the app runs.
+/** COLLECT_INTERVAL_MS — documented for Open MAGO Kit API/type reference. */
 export const COLLECT_INTERVAL_MS = 60_000
 
 // A blob stays collectable-proof for this long after its last upload or document reference. The renderer reuses a
 // cached chunk id without uploading for far less than this (see draftChunkCacheTtl), so a reference it publishes
 // always points at a retained blob.
+/** BLOB_GRACE_MS — documented for Open MAGO Kit API/type reference. */
 export const BLOB_GRACE_MS = 15 * 60_000
 
 /**
@@ -21,6 +30,7 @@ export type DraftGcState =
   | { readonly status: "collecting"; readonly attempt: number }
   | { readonly status: "closed" }
 
+/** DraftGcEvent — documented for Open MAGO Kit API/type reference. */
 export type DraftGcEvent =
   | { readonly type: "blob.uploaded"; readonly at: number }
   | { readonly type: "documents.written"; readonly at: number }
@@ -35,6 +45,7 @@ export type DraftGcEvent =
   | { readonly type: "collect.failed"; readonly attempt: number; readonly at: number; readonly error: unknown }
   | { readonly type: "close.requested" }
 
+/** DraftGcCommand — documented for Open MAGO Kit API/type reference. */
 export type DraftGcCommand =
   /** Replaces the armed timer, if any. */
   | { readonly type: "start-timer"; readonly attempt: number; readonly delayMs: number }
@@ -43,12 +54,15 @@ export type DraftGcCommand =
   | { readonly type: "collect"; readonly attempt: number; readonly at: number; readonly before: number }
   | { readonly type: "report-error"; readonly error: unknown }
 
+/** DraftGcTransition — documented for Open MAGO Kit API/type reference. */
 export type DraftGcTransition = { readonly state: DraftGcState; readonly commands: readonly DraftGcCommand[] }
 
+/** initialDraftGcTransition — documented for Open MAGO Kit API/type reference. */
 export function initialDraftGcTransition(openAt: number, startupDelayMs: number): DraftGcTransition {
   return schedule(0, openAt, openAt + startupDelayMs, openAt)
 }
 
+/** transitionDraftGc — documented for Open MAGO Kit API/type reference. */
 export function transitionDraftGc(state: DraftGcState, event: DraftGcEvent): DraftGcTransition {
   if (state.status === "closed") return unchanged(state)
 

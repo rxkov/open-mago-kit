@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/km.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "ពិនិត្យ",
   "tab.count.one": "ឯកសារ {{count}} បានផ្លាស់ប្តូរ",

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/device-preview.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, lazy, onCleanup, onMount, Show, Suspense } from "solid-js"
 import { devicePreviewFrame, devicePreviewOpenEvent, inDevicePreview } from "~/lib/platform"
 
@@ -9,6 +15,7 @@ import { devicePreviewFrame, devicePreviewOpenEvent, inDevicePreview } from "~/l
  */
 
 export { devicePreviewFrame, devicePreviewOpenEvent, inDevicePreview }
+/** devicePreviewAvailable — documented for Open MAGO Kit API/type reference. */
 export const devicePreviewAvailable = () => !inDevicePreview()
 
 // Open state for this tab, so a reload (or a hot update of the site) keeps the preview open.
@@ -16,6 +23,7 @@ const openKey = "opencode-site-device-preview-open"
 
 const DevicePreviewPanel = lazy(() => import("./device-preview-panel"))
 
+/** DevicePreview — documented for Open MAGO Kit API/type reference. */
 export default function DevicePreview() {
   const [open, setOpen] = createSignal(false)
   let opener: HTMLElement | undefined

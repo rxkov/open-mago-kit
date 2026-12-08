@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/limits-graph.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./limits-graph.css"
 import { For, Show, createMemo, createSignal, createUniqueId, onCleanup, onMount } from "solid-js"
 import { useI18n } from "~/context/i18n"
@@ -12,6 +18,7 @@ const position = (requests: number) =>
     : 100
 const ticks = [100, 1000, 10000, 40000]
 
+/** LimitsGraph — documented for Open MAGO Kit API/type reference. */
 export function LimitsGraph(props: { href: string }) {
   const i18n = useI18n()
   const language = useLanguage()

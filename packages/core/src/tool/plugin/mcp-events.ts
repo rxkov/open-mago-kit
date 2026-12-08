@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/mcp-events.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as McpEventTools from "./mcp-events.js"
 
 import { ToolFailure } from "@opencode/ai/effect"
@@ -21,6 +27,7 @@ const EventType = Schema.Struct({
   ),
 })
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tools.mcp-events",
   effect: Effect.fn("McpEventTools.Plugin")(function* (ctx: Context) {

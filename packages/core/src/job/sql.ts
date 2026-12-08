@@ -1,9 +1,16 @@
+/**
+ * @file packages/core/src/job/sql.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { index, sqliteTable, text } from "drizzle-orm/sqlite-core"
 import { Timestamps } from "../database/schema.sql.js"
 import type { Job } from "../job.js"
 import type { SessionMessage } from "../session/message.js"
 import type { SessionSchema } from "../session/schema.js"
 
+/** JobTable — documented for Open MAGO Kit API/type reference. */
 export const JobTable = sqliteTable(
   "job",
   {

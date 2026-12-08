@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/workerd.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ServerWorkerd from "./workerd"
 
 import { Context, Effect, Layer } from "effect"
@@ -58,6 +64,7 @@ export interface Options {
   readonly fetch?: ServerOptions["fetch"]
 }
 
+/** Handler — documented for Open MAGO Kit API/type reference. */
 export interface Handler {
   (request: Request): Promise<Response>
   /** Suspends any workspaces past their idle threshold; call from the Durable Object's `alarm()` method. */
@@ -88,6 +95,7 @@ export const create = Effect.fn("ServerWorkerd.create")(function* (options: Opti
   return handler
 })
 
+/** serverOptions — documented for Open MAGO Kit API/type reference. */
 export function serverOptions(options: Options): ServerOptions {
   return {
     app: options.app,

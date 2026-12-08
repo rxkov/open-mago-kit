@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/stories/compare.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageInfo } from "@opencode/client/promise"
 import { For, Show, createEffect, createMemo, on, onCleanup, onMount, type JSX } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -63,6 +69,7 @@ const sessions = [...Object.keys(scenarios), ...exported.map((session) => sessio
 
 const presetIDs = timelinePresets.map((preset) => preset.id)
 
+/** Compare — documented for Open MAGO Kit API/type reference. */
 export const Compare = {
   args: {
     session: sessions[0]!,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/requests/question-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { FormInfo } from "@opencode/client/promise"
 import {

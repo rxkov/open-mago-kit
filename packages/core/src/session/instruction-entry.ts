@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/instruction-entry.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as InstructionEntry from "./instruction-entry.js"
 
 import { and, asc, eq, isNotNull, isNull, ne, or } from "drizzle-orm"
@@ -9,18 +15,27 @@ import { Instructions } from "../instructions/index.js"
 import { SessionSchema } from "./schema.js"
 import { InstructionEntryTable } from "./sql.js"
 
+/** Key — documented for Open MAGO Kit API/type reference. */
 export const Key = InstructionEntry.Key
+/** Key — documented for Open MAGO Kit API/type reference. */
 export type Key = typeof Key.Type
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = InstructionEntry.Info
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = typeof Info.Type
+/** Snapshot — documented for Open MAGO Kit API/type reference. */
 export const Snapshot = InstructionEntry.Snapshot
+/** Snapshot — documented for Open MAGO Kit API/type reference. */
 export type Snapshot = typeof Snapshot.Type
+/** MaxValueBytes — documented for Open MAGO Kit API/type reference. */
 export const MaxValueBytes = InstructionEntry.MaxValueBytes
+/** ValueTooLargeError — documented for Open MAGO Kit API/type reference. */
 export const ValueTooLargeError = InstructionEntry.ValueTooLargeError
 
 type DatabaseService = Database.Interface["db"]
 const InsertBatchSize = 10
 
+/** snapshot — documented for Open MAGO Kit API/type reference. */
 export const snapshot = Effect.fn("InstructionEntry.snapshot")(function* (
   db: DatabaseService,
   sessionID: SessionSchema.ID,
@@ -47,6 +62,7 @@ const rows = Effect.fnUntraced(function* (db: DatabaseService, sessionID: Sessio
     .pipe(Effect.orDie)
 })
 
+/** initialize — documented for Open MAGO Kit API/type reference. */
 export const initialize = Effect.fn("InstructionEntry.initialize")(function* (
   db: DatabaseService,
   sessionID: SessionSchema.ID,
@@ -75,6 +91,7 @@ export const initialize = Effect.fn("InstructionEntry.initialize")(function* (
   )
 })
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly list: (sessionID: SessionSchema.ID) => Effect.Effect<ReadonlyArray<Info>>
   readonly put: (input: {
@@ -87,6 +104,7 @@ export interface Interface {
   readonly load: (sessionID: SessionSchema.ID) => Effect.Effect<Instructions.List>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/InstructionEntry") {}
 
 const renderValue = (value: Schema.Json) => (typeof value === "string" ? value : JSON.stringify(value, null, 2))
@@ -168,4 +186,5 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [Database.node] })

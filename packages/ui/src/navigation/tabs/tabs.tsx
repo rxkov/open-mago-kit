@@ -1,18 +1,28 @@
+/**
+ * @file packages/ui/src/navigation/tabs/tabs.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Content, List, Root, Trigger } from "@kobalte/core/tabs"
 import { createContext, Show, splitProps, useContext, type JSX } from "solid-js"
 import type { Component, ComponentProps, ParentProps } from "solid-js"
 import { useI18n } from "../../context/i18n"
 import "./tabs-current.css"
 
+/** TabsVariant — documented for Open MAGO Kit API/type reference. */
 export type TabsVariant = "panel" | "underline" | "surface" | "line" | "pill" | "settings"
 
+/** TabsProps — documented for Open MAGO Kit API/type reference. */
 export interface TabsProps extends ComponentProps<typeof Root> {
   variant?: TabsVariant
   orientation?: "horizontal" | "vertical"
 }
 
+/** TabsListProps — documented for Open MAGO Kit API/type reference. */
 export interface TabsListProps extends ComponentProps<typeof List> {}
 
+/** TabsTriggerProps — documented for Open MAGO Kit API/type reference. */
 export interface TabsTriggerProps extends ComponentProps<typeof Trigger> {
   classes?: { button?: string }
   closeButton?: JSX.Element
@@ -21,8 +31,10 @@ export interface TabsTriggerProps extends ComponentProps<typeof Trigger> {
   subtext?: JSX.Element | string
 }
 
+/** TabsCloseButtonProps — documented for Open MAGO Kit API/type reference. */
 export interface TabsCloseButtonProps extends ComponentProps<"button"> {}
 
+/** TabsContentProps — documented for Open MAGO Kit API/type reference. */
 export interface TabsContentProps extends ComponentProps<typeof Content> {}
 
 const TabsContext = createContext<{ current: () => boolean }>({ current: () => false })
@@ -203,6 +215,7 @@ const TabsSectionTitle: Component<ParentProps> = (props) => {
   return <div data-slot={ctx.current() ? "tabs-v2-section-title" : "tabs-section-title"}>{props.children}</div>
 }
 
+/** Tabs — documented for Open MAGO Kit API/type reference. */
 export const Tabs = Object.assign(TabsRoot, {
   List: TabsList,
   Trigger: TabsTrigger,

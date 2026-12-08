@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/websearch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ClaudeWebSearchProvider from "./websearch.js"
 
 import type { Context } from "@opencode/plugin/effect/plugin"
@@ -9,6 +15,7 @@ import { ClaudeWebSearch } from "./claude/websearch.js"
 import { ClaudeProvider } from "./provider.js"
 
 // Never made the default: users pick it in their config
+/** register — documented for Open MAGO Kit API/type reference. */
 export const register = Effect.fn("ClaudeWebSearchProvider.register")(function* (ctx: Context, io: ClaudeIO.Interface) {
   const state = { connected: (yield* ctx.integration.connection.active(ClaudeProvider.ID)) !== undefined }
 

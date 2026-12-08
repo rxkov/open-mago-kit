@@ -1,7 +1,14 @@
+/**
+ * @file packages/app/src/settings/pages.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { IconProps } from "@opencode/ui/icon"
 import type { useLanguage } from "@/runtime/i18n/language"
 import type { SettingsRootTab } from "./surface"
 
+/** pageIcons — documented for Open MAGO Kit API/type reference. */
 export const pageIcons = {
   general: "sliders",
   appearance: "appearance",
@@ -17,6 +24,7 @@ export const pageIcons = {
   about: "info",
 } as const satisfies Record<SettingsRootTab, IconProps["name"]>
 
+/** pageLabels — documented for Open MAGO Kit API/type reference. */
 export const pageLabels = {
   general: "settings.tab.preferences",
   appearance: "settings.general.section.appearance",

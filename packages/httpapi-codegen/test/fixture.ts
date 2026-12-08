@@ -1,10 +1,18 @@
+/**
+ * @file packages/httpapi-codegen/test/fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { HttpApi, HttpApiEndpoint, HttpApiGroup, HttpApiSchema } from "effect/http-api"
 
+/** Missing — documented for Open MAGO Kit API/type reference. */
 export class Missing extends Schema.TaggedError<Missing>()("Missing", {
   message: Schema.String,
 }) {}
 
+/** Api — documented for Open MAGO Kit API/type reference. */
 export const Api = HttpApi.make("fixture")
   .add(
     HttpApiGroup.make("session")

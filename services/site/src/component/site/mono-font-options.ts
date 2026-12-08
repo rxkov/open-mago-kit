@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/mono-font-options.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import { monoFontsBuiltIn } from "./mono-fonts"
 import { siteSettings } from "./settings"
@@ -21,6 +27,7 @@ export function installedMonoFonts() {
 /** Every choice, the site's fonts first: what Design mode cycles through. */
 export const monoFontOptions = () => [...monoFontsBuiltIn, ...installedMonoFonts()]
 
+/** monoFontLabel — documented for Open MAGO Kit API/type reference. */
 export const monoFontLabel = (family: string) =>
   (monoFontsBuiltIn as readonly string[]).includes(family) ? family : `Local: ${family}`
 

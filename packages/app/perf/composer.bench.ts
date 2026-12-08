@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/perf/composer.bench.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The composer with a lot in it: a 44,000-character saved draft, and a long prompt history with screenshots. At
 // 1440×900.
 import { bench, web } from "@hona/strobe"

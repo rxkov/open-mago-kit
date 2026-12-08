@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/storage/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as DesktopStorage from "./index"
 
 import { app, BrowserWindow } from "electron"
@@ -10,10 +16,13 @@ import { importLegacyStores } from "./legacy"
 import { createStateStore } from "./state"
 import { readEnableState } from "../plugin/enable-state"
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export type Interface = ReturnType<typeof make>
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("opencode/desktop/DesktopStorage") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -61,6 +70,7 @@ export const layer = Layer.effect(
 // The file keeps its historical name; renaming it would mean moving the drafts it already holds.
 // SAFETY: this observer only reports caught write failures; it never interprets them as stored values.
 // oxlint-disable-next-line anti-slop/no-unknown-parameters -- see SAFETY above
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make(filename: string, onError?: (error: unknown) => void) {
   const database = openDatabase(filename)
   const state = createStateStore(database.db, { onError })

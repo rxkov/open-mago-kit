@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/user-message-fold.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant, SessionMessageInfo, SessionMessageUser } from "@opencode/client/promise"
 import { createMemo } from "solid-js"
 import type { SessionDocument } from "../document"
@@ -17,6 +23,7 @@ export default {
   render: (args: { width: number; turn: string }) => <LongUserMessages {...args} />,
 }
 
+/** Thread — documented for Open MAGO Kit API/type reference. */
 export const Thread = {}
 
 function LongUserMessages(props: { width: number; turn: string }) {

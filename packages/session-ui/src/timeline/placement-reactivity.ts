@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/placement-reactivity.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageInfo, SessionStatus } from "@opencode/client/promise"
 import { createRoot } from "solid-js"
 import { createStore, produce } from "solid-js/store"
@@ -28,6 +34,7 @@ const source = (): SessionMessageInfo[] => [
   },
 ]
 
+/** projectionRuns — documented for Open MAGO Kit API/type reference. */
 export function projectionRuns(
   build: (messages: () => SessionMessageInfo[], status: () => SessionStatus) => () => TimelineRow.TimelineRow[],
 ) {

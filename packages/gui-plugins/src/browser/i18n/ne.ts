@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/i18n/ne.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.open": "ब्राउजर खोल्नुहोस्",
   "command.reload": "ब्राउजर पृष्ठ पुन: लोड गर्नुहोस्",

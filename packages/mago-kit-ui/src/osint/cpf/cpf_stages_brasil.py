@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""
+Module: packages/mago-kit-ui/src/osint/cpf/cpf_stages_brasil.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from osint.cpf.cpf_services import (
     BRASIL_API_BASE,
     BRASIL_IO_BASE,

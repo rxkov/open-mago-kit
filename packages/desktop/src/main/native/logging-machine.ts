@@ -1,10 +1,18 @@
+/**
+ * @file packages/desktop/src/main/native/logging-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const NETLOG_TIMEOUT_MS = 5_000
 
+/** EXPORT_ARCHIVE_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const EXPORT_ARCHIVE_TIMEOUT_MS = 60_000
 
 /** Settles one `exportDebug` caller. */
 export type ExportReply = { readonly resolve: (output: string) => void; readonly reject: (error: Error) => void }
 
+/** NetLogMode — documented for Open MAGO Kit API/type reference. */
 export type NetLogMode = "start" | "restart"
 
 /**
@@ -41,6 +49,7 @@ export type LoggingState =
     }
   | { readonly status: "disposed" }
 
+/** LoggingEvent — documented for Open MAGO Kit API/type reference. */
 export type LoggingEvent =
   | { readonly type: "network.requested" }
   | { readonly type: "export.requested"; readonly reply: ExportReply }
@@ -54,6 +63,7 @@ export type LoggingEvent =
   | { readonly type: "archive.failed"; readonly attempt: number; readonly error: Error }
   | { readonly type: "disposed" }
 
+/** LoggingCommand — documented for Open MAGO Kit API/type reference. */
 export type LoggingCommand =
   | { readonly type: "start-netlog"; readonly attempt: number; readonly mode: NetLogMode }
   | { readonly type: "stop-netlog"; readonly attempt: number }
@@ -61,14 +71,18 @@ export type LoggingCommand =
   | { readonly type: "resolve-export"; readonly replies: readonly ExportReply[]; readonly output: string }
   | { readonly type: "reject-export"; readonly replies: readonly ExportReply[]; readonly error: Error }
 
+/** LoggingTransition — documented for Open MAGO Kit API/type reference. */
 export type LoggingTransition = { readonly state: LoggingState; readonly commands: readonly LoggingCommand[] }
 
+/** DISPOSED_ERROR — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_ERROR = new Error("Desktop logging is disposed")
 
+/** initialLoggingState — documented for Open MAGO Kit API/type reference. */
 export function initialLoggingState(): LoggingState {
   return { status: "idle", attempt: 0, netLog: "off", netLogPath: undefined }
 }
 
+/** transitionLogging — documented for Open MAGO Kit API/type reference. */
 export function transitionLogging(state: LoggingState, event: LoggingEvent): LoggingTransition {
   if (state.status === "disposed") {
     if (event.type === "export.requested")

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/history/page.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Pages the history keeps, and the most one import brings: the most used and most recent. */
 export const MAX_PAGES = 50_000
 

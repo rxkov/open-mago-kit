@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/list.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { SessionApi, SessionInfo, SessionListInput } from "@opencode/client/promise"
 import { listAllSessions } from "./list"

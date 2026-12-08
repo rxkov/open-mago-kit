@@ -1,4 +1,11 @@
+/**
+ * @file packages/util/src/binary.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export namespace Binary {
+  /** search — documented for Open MAGO Kit API/type reference. */
   export function search<T>(array: T[], id: string, compare: (item: T) => string) {
     let left = 0
     let right = array.length - 1
@@ -13,6 +20,7 @@ export namespace Binary {
     return { found: false, index: left }
   }
 
+  /** insert — documented for Open MAGO Kit API/type reference. */
   export function insert<T>(array: T[], item: T, compare: (item: T) => string) {
     const id = compare(item)
     let left = 0

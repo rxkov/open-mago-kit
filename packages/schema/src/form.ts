@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/form.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Form from "./form.js"
 
 import { Schema } from "effect"
@@ -10,19 +16,25 @@ const IDSchema = Schema.String.check(Schema.isStartingWith("frm_")).pipe(
   Schema.annotate({ identifier: "Form.ID" }),
 )
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = IDSchema.pipe(
   statics((schema: typeof IDSchema) => ({ create: (id?: string) => schema.make(id ?? "frm_" + ascending()) })),
 )
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = typeof ID.Type
 
+/** Metadata — documented for Open MAGO Kit API/type reference. */
 export const Metadata = Schema.Record(Schema.String, Schema.Unknown).annotate({ identifier: "Form.Metadata" })
+/** Metadata — documented for Open MAGO Kit API/type reference. */
 export type Metadata = typeof Metadata.Type
 
+/** Option — documented for Open MAGO Kit API/type reference. */
 export const Option = Schema.Struct({
   value: Schema.String,
   label: Schema.String,
   description: Schema.String.pipe(optional),
 }).annotate({ identifier: "Form.Option" })
+/** Option — documented for Open MAGO Kit API/type reference. */
 export interface Option extends Schema.Schema.Type<typeof Option> {}
 
 // One visibility condition on a field. A field's `when` is a list of conditions that must all
@@ -32,11 +44,13 @@ export interface Option extends Schema.Schema.Type<typeof Option> {}
 // - An unanswered referenced field makes the condition false for both ops.
 // - `key` must reference a field defined earlier in the form's field list.
 // Inactive fields are neither required nor answerable.
+/** When — documented for Open MAGO Kit API/type reference. */
 export const When = Schema.Struct({
   key: Schema.String,
   op: Schema.Literals(["eq", "neq"]),
   value: Schema.Union([Schema.String, Schema.Number, Schema.Boolean]),
 }).annotate({ identifier: "Form.When" })
+/** When — documented for Open MAGO Kit API/type reference. */
 export interface When extends Schema.Schema.Type<typeof When> {}
 
 const FieldBase = {
@@ -50,6 +64,7 @@ const FieldBase = {
   when: Schema.Array(When).pipe(optional),
 }
 
+/** StringField — documented for Open MAGO Kit API/type reference. */
 export const StringField = Schema.Struct({
   ...FieldBase,
   type: Schema.Literal("string"),
@@ -62,8 +77,10 @@ export const StringField = Schema.Struct({
   options: Schema.Array(Option).pipe(optional),
   custom: Schema.Boolean.pipe(optional),
 }).annotate({ identifier: "Form.StringField" })
+/** StringField — documented for Open MAGO Kit API/type reference. */
 export interface StringField extends Schema.Schema.Type<typeof StringField> {}
 
+/** NumberField — documented for Open MAGO Kit API/type reference. */
 export const NumberField = Schema.Struct({
   ...FieldBase,
   type: Schema.Literal("number"),
@@ -71,8 +88,10 @@ export const NumberField = Schema.Struct({
   maximum: Schema.Number.pipe(optional),
   default: Schema.Number.pipe(optional),
 }).annotate({ identifier: "Form.NumberField" })
+/** NumberField — documented for Open MAGO Kit API/type reference. */
 export interface NumberField extends Schema.Schema.Type<typeof NumberField> {}
 
+/** IntegerField — documented for Open MAGO Kit API/type reference. */
 export const IntegerField = Schema.Struct({
   ...FieldBase,
   type: Schema.Literal("integer"),
@@ -80,15 +99,19 @@ export const IntegerField = Schema.Struct({
   maximum: Schema.Number.pipe(optional),
   default: Schema.Number.pipe(optional),
 }).annotate({ identifier: "Form.IntegerField" })
+/** IntegerField — documented for Open MAGO Kit API/type reference. */
 export interface IntegerField extends Schema.Schema.Type<typeof IntegerField> {}
 
+/** BooleanField — documented for Open MAGO Kit API/type reference. */
 export const BooleanField = Schema.Struct({
   ...FieldBase,
   type: Schema.Literal("boolean"),
   default: Schema.Boolean.pipe(optional),
 }).annotate({ identifier: "Form.BooleanField" })
+/** BooleanField — documented for Open MAGO Kit API/type reference. */
 export interface BooleanField extends Schema.Schema.Type<typeof BooleanField> {}
 
+/** MultiselectField — documented for Open MAGO Kit API/type reference. */
 export const MultiselectField = Schema.Struct({
   ...FieldBase,
   type: Schema.Literal("multiselect"),
@@ -98,8 +121,10 @@ export const MultiselectField = Schema.Struct({
   custom: Schema.Boolean.pipe(optional),
   default: Schema.Array(Schema.String).pipe(optional),
 }).annotate({ identifier: "Form.MultiselectField" })
+/** MultiselectField — documented for Open MAGO Kit API/type reference. */
 export interface MultiselectField extends Schema.Schema.Type<typeof MultiselectField> {}
 
+/** ExternalField — documented for Open MAGO Kit API/type reference. */
 export const ExternalField = Schema.Struct({
   key: Schema.String,
   type: Schema.Literal("external"),
@@ -107,8 +132,10 @@ export const ExternalField = Schema.Struct({
   title: Schema.String.pipe(optional),
   description: Schema.String.pipe(optional),
 }).annotate({ identifier: "Form.ExternalField" })
+/** ExternalField — documented for Open MAGO Kit API/type reference. */
 export interface ExternalField extends Schema.Schema.Type<typeof ExternalField> {}
 
+/** Field — documented for Open MAGO Kit API/type reference. */
 export const Field = Schema.Union([
   StringField,
   NumberField,
@@ -117,9 +144,12 @@ export const Field = Schema.Union([
   MultiselectField,
   ExternalField,
 ]).pipe(Schema.toTaggedUnion("type"), Schema.annotate({ identifier: "Form.Field" }))
+/** Field — documented for Open MAGO Kit API/type reference. */
 export type Field = StringField | NumberField | IntegerField | BooleanField | MultiselectField | ExternalField
 
+/** Fields — documented for Open MAGO Kit API/type reference. */
 export const Fields = Schema.NonEmptyArray(Field).annotate({ identifier: "Form.Fields" })
+/** Fields — documented for Open MAGO Kit API/type reference. */
 export type Fields = typeof Fields.Type
 
 const InfoBase = {
@@ -133,22 +163,29 @@ const InfoBase = {
   metadata: Metadata.pipe(optional),
 }
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Schema.Struct({
   ...InfoBase,
   fields: Fields,
 }).annotate({ identifier: "Form.Info" })
+/** Info — documented for Open MAGO Kit API/type reference. */
 export interface Info extends Schema.Schema.Type<typeof Info> {}
 
+/** Value — documented for Open MAGO Kit API/type reference. */
 export const Value = Schema.Union([Schema.String, Schema.Number, Schema.Boolean, Schema.Array(Schema.String)]).annotate(
   {
     identifier: "Form.Value",
   },
 )
+/** Value — documented for Open MAGO Kit API/type reference. */
 export type Value = typeof Value.Type
 
+/** Answer — documented for Open MAGO Kit API/type reference. */
 export const Answer = Schema.Record(Schema.String, Value).annotate({ identifier: "Form.Answer" })
+/** Answer — documented for Open MAGO Kit API/type reference. */
 export type Answer = typeof Answer.Type
 
+/** State — documented for Open MAGO Kit API/type reference. */
 export const State = Schema.Union([
   Schema.Struct({ status: Schema.Literal("pending") }),
   Schema.Struct({ status: Schema.Literal("answered"), answer: Answer }),
@@ -157,21 +194,27 @@ export const State = Schema.Union([
 ])
   .pipe(Schema.toTaggedUnion("status"))
   .annotate({ identifier: "Form.State" })
+/** State — documented for Open MAGO Kit API/type reference. */
 export type State = typeof State.Type
 
+/** Detail — documented for Open MAGO Kit API/type reference. */
 export const Detail = Schema.Struct({
   ...Info.fields,
   state: State,
 }).annotate({ identifier: "Form.Detail" })
+/** Detail — documented for Open MAGO Kit API/type reference. */
 export interface Detail extends Schema.Schema.Type<typeof Detail> {}
 
+/** Reply — documented for Open MAGO Kit API/type reference. */
 export const Reply = Schema.Struct({
   answer: Answer,
 }).annotate({ identifier: "Form.Reply" })
+/** Reply — documented for Open MAGO Kit API/type reference. */
 export interface Reply extends Schema.Schema.Type<typeof Reply> {}
 
 const Created = ephemeral({ type: "form.created", schema: { form: Info } })
 const Replied = ephemeral({ type: "form.replied", schema: { id: ID, sessionID: Schema.String, answer: Answer } })
 const Cancelled = ephemeral({ type: "form.cancelled", schema: { id: ID, sessionID: Schema.String } })
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = { Created, Replied, Cancelled, Definitions: inventory(Created, Replied, Cancelled) }

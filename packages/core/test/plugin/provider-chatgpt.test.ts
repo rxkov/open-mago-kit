@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider-chatgpt.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Money } from "@opencode/schema/money"
 import { Agent } from "@opencode/schema/agent"
 import { Session } from "@opencode/core/session"

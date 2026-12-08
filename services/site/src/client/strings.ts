@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/strings.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Key } from "~/i18n"
 
 /**

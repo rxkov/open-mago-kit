@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/util/presentation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { logo } from "../logo"
 
 const reset = "\x1b[0m"
@@ -23,9 +29,11 @@ function wordmark(pad = "") {
   })
 }
 
+/** SessionEpilogue — documented for Open MAGO Kit API/type reference. */
 export type SessionEpilogue = { readonly title: string; readonly sessionID?: string }
 
 // Printed after the TUI closes.
+/** epilogue — documented for Open MAGO Kit API/type reference. */
 export function epilogue(input: { readonly session?: SessionEpilogue; readonly updatedVersion?: string }) {
   if (!input.session && !input.updatedVersion) return
   const row = (label: string, value: string) => `  ${dim}${label.padEnd(10, " ")}${reset}${bold}${value}${reset}`

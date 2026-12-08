@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/routes/compare/index.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Meta, Title } from "@solidjs/meta"
 import { ProviderIcon } from "@opencode/ui/provider-icon"
 import { createAsync } from "@solidjs/router"
@@ -59,6 +65,7 @@ const categoryTemplates = [
 
 type CompareSlot = "first" | "second"
 
+/** ModelCompareIndex — documented for Open MAGO Kit API/type reference. */
 export default function ModelCompareIndex() {
   const i18n = useI18n()
   const language = useLanguage()

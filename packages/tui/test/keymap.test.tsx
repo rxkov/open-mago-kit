@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/keymap.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import type { KeymapCommand } from "@opencode/plugin/tui/context"
 import { useKeymap } from "@opentui/keymap/solid"

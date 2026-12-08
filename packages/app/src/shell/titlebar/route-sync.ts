@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/route-sync.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, onCleanup, untrack } from "solid-js"
 import { useLayout } from "@/shell/state/layout"
 import { useGlobal } from "@/runtime/server/runtime"

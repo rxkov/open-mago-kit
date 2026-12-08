@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/variant.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Model } from "@opencode/core/model"
 import { Provider } from "@opencode/core/provider"

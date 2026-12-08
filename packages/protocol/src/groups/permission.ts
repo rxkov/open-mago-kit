@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/permission.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Agent } from "@opencode/schema/agent"
 import { Location } from "@opencode/schema/location"
 import { Permission } from "@opencode/schema/permission"
@@ -15,6 +21,7 @@ import {
 } from "../errors.js"
 import { LocationQuery, locationQueryOpenApi } from "./location.js"
 
+/** makePermissionGroup — documented for Open MAGO Kit API/type reference. */
 export const makePermissionGroup = <
   LocationId extends HttpApiMiddleware.AnyId,
   LocationService,

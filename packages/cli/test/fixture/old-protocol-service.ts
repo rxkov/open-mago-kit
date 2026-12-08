@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/fixture/old-protocol-service.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { mkdir, rename, rm } from "node:fs/promises"
 import path from "node:path"
 

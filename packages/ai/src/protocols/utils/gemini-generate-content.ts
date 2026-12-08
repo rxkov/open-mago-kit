@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/utils/gemini-generate-content.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema, type Stream } from "effect"
 import type { Tool } from "@opencode/schema/tool"
 import { Media } from "../../media.js"
@@ -16,6 +22,7 @@ import { MediaInput } from "./media-input.js"
 
 const PROVIDER = ProviderID.make("google")
 
+/** SafetySetting — documented for Open MAGO Kit API/type reference. */
 export const SafetySetting = Schema.Struct({
   category: knownString<
     | "HARM_CATEGORY_UNSPECIFIED"
@@ -42,6 +49,7 @@ const UsageMetadata = Schema.Struct({
 })
 type UsageMetadata = Schema.Schema.Type<typeof UsageMetadata>
 
+/** chunk — documented for Open MAGO Kit API/type reference. */
 export const chunk = <const Part extends Schema.Top>(part: Part) =>
   Schema.Struct({
     candidates: Schema.optional(
@@ -71,6 +79,7 @@ interface Chunk {
   readonly responseId?: string
 }
 
+/** Metadata — documented for Open MAGO Kit API/type reference. */
 export interface Metadata {
   readonly usage?: UsageMetadata
   readonly finishReason?: string
@@ -78,6 +87,7 @@ export interface Metadata {
   readonly responseId?: string
 }
 
+/** track — documented for Open MAGO Kit API/type reference. */
 export const track = <State extends Metadata>(state: State, chunk: Chunk): State => ({
   ...state,
   usage: chunk.usageMetadata ?? state.usage,
@@ -86,6 +96,7 @@ export const track = <State extends Metadata>(state: State, chunk: Chunk): State
   responseId: chunk.responseId ?? state.responseId,
 })
 
+/** blocked — documented for Open MAGO Kit API/type reference. */
 export const blocked = (name: string, chunk: Chunk, frame: string) => {
   const feedback = chunk.promptFeedback
   if (feedback?.blockReason === undefined) return undefined
@@ -125,6 +136,7 @@ export const withheld = (name: string, chunk: Chunk, frame: string) => {
   })
 }
 
+/** usage — documented for Open MAGO Kit API/type reference. */
 export const usage = (usage: UsageMetadata | undefined): MediaUsage | undefined =>
   usage === undefined
     ? undefined
@@ -135,22 +147,27 @@ export const usage = (usage: UsageMetadata | undefined): MediaUsage | undefined 
         details: { google: usage },
       })
 
+/** providerMetadata — documented for Open MAGO Kit API/type reference. */
 export const providerMetadata = (state: Metadata): ProviderMetadata => ({
   google: { finishReason: state.finishReason, modelVersion: state.modelVersion, responseId: state.responseId },
 })
 
+/** path — documented for Open MAGO Kit API/type reference. */
 export const path = (model: string, mode: MediaProtocol.Mode) =>
   mode === "stream" ? `/models/${model}:streamGenerateContent?alt=sse` : `/models/${model}:generateContent`
 
 // `generateContent` answers with one document shaped exactly like a streamed chunk, so it is a single frame.
+/** frames — documented for Open MAGO Kit API/type reference. */
 export const frames = (bytes: Stream.Stream<Uint8Array, AIError>, mode: MediaProtocol.Mode) =>
   mode === "stream" ? Framing.sse.frame(bytes) : Framing.document.frame(bytes)
 
+/** toolMedia — documented for Open MAGO Kit API/type reference. */
 export const toolMedia = (item: Tool.FileContent) =>
   item.mime.startsWith("video/") && item.uri.startsWith("gs://")
     ? Media.ref(PROVIDER, item.uri, item.mime)
     : ProviderShared.toolFileMedia(item).media
 
+/** mediaPart — documented for Open MAGO Kit API/type reference. */
 export const mediaPart = (
   route: string,
   asset: Media.Asset,

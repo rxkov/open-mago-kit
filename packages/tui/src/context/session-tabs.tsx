@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/context/session-tabs.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, on, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useKeyboard, useRenderer } from "@opentui/solid"
@@ -42,6 +48,7 @@ type PersistedState = {
   cwd: Record<string, TabsState>
 }
 
+/** ScrollAnchor — documented for Open MAGO Kit API/type reference. */
 export type ScrollAnchor = {
   target: AnchorTarget
   screenY: number
@@ -54,6 +61,7 @@ const TAB_PREFETCH_DELAY = 300
 const VIEW_RETRY_DELAY = 250
 const VIEW_RETRY_MAX_DELAY = 5_000
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useSessionTabs, provider: SessionTabsProvider } = createSimpleContext({
   name: "SessionTabs",
   init: () => {

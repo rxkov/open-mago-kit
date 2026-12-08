@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/service-load-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long one MCP, plugins or skills list load may run before it gives up. */
 export const SERVICE_LOAD_TIMEOUT_MS = 15_000
 
@@ -47,6 +53,7 @@ export type ServiceLoadState<T> =
   | { readonly status: "error"; readonly issued: number; readonly shown: boolean; readonly source: ServiceStore }
   | { readonly status: "disposed" }
 
+/** ServiceLoadEvent — documented for Open MAGO Kit API/type reference. */
 export type ServiceLoadEvent<T> =
   /**
    * The inputs changed: whether the list is `shown`, the server's data store (`source`), and the list that store
@@ -71,12 +78,14 @@ export type ServiceLoadEvent<T> =
   | { readonly type: "load.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** ServiceLoadEffect — documented for Open MAGO Kit API/type reference. */
 export type ServiceLoadEffect =
   /** Starts the attempt's controller and timeout, then loads. */
   | { readonly type: "run"; readonly attempt: number; readonly timeoutMs: number }
   /** Ends the attempt's controller and timeout. */
   | { readonly type: "abort"; readonly attempt: number }
 
+/** ServiceLoadTransition — documented for Open MAGO Kit API/type reference. */
 export type ServiceLoadTransition<T> = {
   readonly state: ServiceLoadState<T>
   readonly effects: readonly ServiceLoadEffect[]
@@ -88,12 +97,14 @@ export type ServiceLoadView<T> =
   | { readonly status: "ready"; readonly busy: boolean; readonly value: T }
   | { readonly status: "error"; readonly busy: false; readonly value: undefined }
 
+/** initialServiceLoadState — documented for Open MAGO Kit API/type reference. */
 export function initialServiceLoadState<T>(): ServiceLoadState<T> {
   return { status: "idle", issued: 0, shown: false, source: undefined }
 }
 
 const NONE: readonly ServiceLoadEffect[] = []
 
+/** transitionServiceLoad — documented for Open MAGO Kit API/type reference. */
 export function transitionServiceLoad<T>(
   state: ServiceLoadState<T>,
   event: ServiceLoadEvent<T>,
@@ -144,6 +155,7 @@ export function transitionServiceLoad<T>(
   }
 }
 
+/** serviceLoadView — documented for Open MAGO Kit API/type reference. */
 export function serviceLoadView<T>(state: ServiceLoadState<T>): ServiceLoadView<T> {
   if (state.status === "ready") return { status: "ready", busy: false, value: state.value }
 

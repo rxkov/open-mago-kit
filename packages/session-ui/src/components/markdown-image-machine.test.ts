@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-image-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import {
   DISPOSED_MARKDOWN_IMAGES_STATE,

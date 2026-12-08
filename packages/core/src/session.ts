@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Session from "./session.js"
 export * from "./session/schema.js"
 
@@ -81,9 +87,12 @@ import { InstructionEntry } from "./session/instruction-entry.js"
 //   - by subpath
 // - by workspace (home is special)
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { ListAnchor, ListCursor }
 
+/** ListInput — documented for Open MAGO Kit API/type reference. */
 export const ListInput = SessionStore.ListInput
+/** ListInput — documented for Open MAGO Kit API/type reference. */
 export type ListInput = SessionStore.ListInput
 
 const DefaultListLimit = 50
@@ -108,6 +117,7 @@ type ForkInput = {
   before?: SessionMessage.ID
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export {
   AttachmentError,
   BusyError,
@@ -124,9 +134,12 @@ export {
 }
 type InboxItemRef = { readonly sessionID: SessionSchema.ID; readonly inboxID: SessionMessage.ID }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { DestinationNotFoundError, DestinationNotDirectoryError, DestinationUnavailableError }
+/** export — documented for Open MAGO Kit API/type reference. */
 export { TurnRangeError }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /** A cursor carries the filters of the request that produced it, so filters passed with a cursor are ignored. */
   readonly list: (input?: ListFilter & { readonly limit?: number; readonly cursor?: ListCursor }) => Effect.Effect<
@@ -274,6 +287,7 @@ export interface Interface {
   }
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Session") {}
 
 const layer = Layer.effect(
@@ -578,6 +592,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node: LayerNode.Provider<Service, never, typeof Node.tags.values.global> = Node.makeGlobalNode({
   service: Service,
   layer,

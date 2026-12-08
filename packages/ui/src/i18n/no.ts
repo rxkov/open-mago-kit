@@ -1,7 +1,14 @@
+/**
+ * @file packages/ui/src/i18n/no.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { dict as en } from "./en"
 
 type Keys = keyof typeof en
 
+/** dict — documented for Open MAGO Kit API/type reference. */
 export const dict: Record<Keys, string> = {
   "ui.common.fileCount.one": "{{count}} fil",
   "ui.common.fileCount.other": "{{count}} filer",

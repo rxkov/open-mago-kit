@@ -1,8 +1,15 @@
+/**
+ * @file packages/gui-plugins/src/browser/lighthouse.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { WebContents } from "electron"
 import { EventEmitter } from "node:events"
 import type { BrowserFiles } from "./files"
 import type { Cdp } from "./cdp"
 
+/** audit — documented for Open MAGO Kit API/type reference. */
 export async function audit(contents: WebContents, files: BrowserFiles, cdp: Cdp, resources: readonly string[]) {
   const { snapshot, generateReport } = await import("lighthouse")
   const info = (await contents.debugger.sendCommand("Target.getTargetInfo")) as { targetInfo: { targetId: string } }

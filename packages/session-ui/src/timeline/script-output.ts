@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/script-output.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant, SessionMessageInfo } from "@opencode/client/promise"
 import { Predicate } from "effect"
 import { TimelineRow } from "./timeline-row"
@@ -17,6 +23,7 @@ export type ScriptOutputLayout = {
   outputAfter: ReadonlyMap<string, Tool>
 }
 
+/** scriptOutputLayout — documented for Open MAGO Kit API/type reference. */
 export function scriptOutputLayout(
   rows: readonly TimelineRow.TimelineRow[],
   messageByID: ReadonlyMap<string, SessionMessageInfo>,

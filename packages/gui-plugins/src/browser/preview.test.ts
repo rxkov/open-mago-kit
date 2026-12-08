@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/preview.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { previewAddress, previewFile, previewResource, reloadAddress } from "./preview"
 import { refusal } from "./policy"

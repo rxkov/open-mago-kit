@@ -1,7 +1,14 @@
+/**
+ * @file packages/core/src/plugin/provider/openrouter.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { Model } from "../../model.js"
 import { define } from "@opencode/plugin/effect/plugin"
 
+/** OpenRouterPlugin — documented for Open MAGO Kit API/type reference. */
 export const OpenRouterPlugin = define({
   id: "opencode.provider.openrouter",
   effect: Effect.fn(function* (ctx) {

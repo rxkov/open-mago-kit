@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/main.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { app, contentTracing, screen, type BrowserWindow } from "electron"
 import { Schema } from "effect"
 import { appendFile, mkdir, readFile, stat, writeFile } from "node:fs/promises"

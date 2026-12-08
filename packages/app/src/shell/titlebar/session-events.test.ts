@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/session-events.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { ServerConnection } from "@/runtime/server/registry"
 import { readSessionTabsRemovedDetail, SESSION_TABS_REMOVED_EVENT } from "./session-events"

@@ -1,6 +1,13 @@
+/**
+ * @file packages/tui/src/routes/session/anchors.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Renderable } from "@opentui/core"
 import type { PartRef, SessionEntry, SessionNode } from "./grouping/session"
 
+/** AnchorTarget — documented for Open MAGO Kit API/type reference. */
 export type AnchorTarget = { type: "part"; ref: PartRef } | { type: "group"; groupID: string }
 
 type Anchor = {
@@ -8,6 +15,7 @@ type Anchor = {
   node: Pick<Renderable, "y" | "height" | "isDestroyed">
 }
 
+/** anchorKey — documented for Open MAGO Kit API/type reference. */
 export function anchorKey(target: AnchorTarget) {
   return target.type === "part"
     ? JSON.stringify(["part", target.ref.messageID, target.ref.partID])
@@ -22,6 +30,7 @@ export function entryRef(entry: SessionEntry): PartRef | undefined {
   if (entry.type === "message") return { messageID: entry.messageID, partID: "message" }
 }
 
+/** groupID — documented for Open MAGO Kit API/type reference. */
 export function groupID(node: Extract<SessionNode, { type: "group" }>, level: number) {
   const ref = firstRef(node.children)
   return ref && JSON.stringify([ref.messageID, ref.partID, node.kind, level])
@@ -34,6 +43,7 @@ function firstRef(nodes: readonly SessionNode[]): PartRef | undefined {
   }
 }
 
+/** containsAnchor — documented for Open MAGO Kit API/type reference. */
 export function containsAnchor(
   node: SessionEntry | Extract<SessionNode, { type: "group" }>,
   target: AnchorTarget,

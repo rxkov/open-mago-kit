@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/startup/deep-links.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { ElectronAPI } from "../api-types"
 import { onDeepLinks, startDeepLinks } from "./deep-links"

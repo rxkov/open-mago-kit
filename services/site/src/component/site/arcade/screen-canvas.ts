@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade/screen-canvas.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { loadPixelLogo, pixelLogo } from "./pixel-logo"
 import { bootDuration, bootFrame } from "./boot"
 import { games } from "./games"
@@ -13,6 +19,7 @@ import { drawPixelText, pixelWidth } from "./pixel-font"
 
 export type CanvasScreenState = "404" | "glitch" | "boot" | "start" | "select"
 
+/** CanvasScreenOptions — documented for Open MAGO Kit API/type reference. */
 export type CanvasScreenOptions = {
   state: CanvasScreenState
   /** Milliseconds since the state began (drives the glitch, the boot log and the blinking). */
@@ -25,9 +32,11 @@ export type CanvasScreenOptions = {
   reduced?: boolean
 }
 
+/** phosphor — documented for Open MAGO Kit API/type reference. */
 export const phosphor = "#5aa2ff"
 // The screen's base type size as a share of its height (arcade.css --type: 3.2cqh).
 const base = 0.032
+/** phosphorHot — documented for Open MAGO Kit API/type reference. */
 export const phosphorHot = "#d6e8ff"
 const glowColor = "rgba(10, 102, 255, 0.85)"
 /** Length of the glitch that turns the 404 off, in ms. */

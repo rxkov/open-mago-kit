@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/open-responses-channel.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema, Stream } from "effect"
 import { Headers } from "effect/http"
 import { Framing } from "../route/framing.js"
@@ -20,6 +26,7 @@ const WebSocketResponseCreate = Schema.StructWithRest(Schema.Struct({ type: Sche
 ])
 const decodeMessage = ProviderShared.validateWith(Schema.decodeUnknownEffect(WebSocketResponseCreate))
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export interface Options {
   readonly id: string
   readonly name: string
@@ -30,6 +37,7 @@ export interface Options {
   readonly continuation?: OpenResponsesContinuation.Shape
 }
 
+/** Prepared — documented for Open MAGO Kit API/type reference. */
 export interface Prepared {
   readonly http: HttpTransport.HttpPrepared<string>
   readonly channel?: {
@@ -117,6 +125,7 @@ const observer = (options: Options) => {
   })
 }
 
+/** transport — documented for Open MAGO Kit API/type reference. */
 export const transport = <Body>(options: Options): Transport<Body, Prepared, string> => {
   const http = HttpTransport.sseJson.with<Body>()
   return {
@@ -195,4 +204,5 @@ export const transport = <Body>(options: Options): Transport<Body, Prepared, str
   }
 }
 
+/** OpenResponsesChannel — documented for Open MAGO Kit API/type reference. */
 export const OpenResponsesChannel = { transport } as const

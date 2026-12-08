@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider-opencode-watches.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import type { Plugin as PluginContext } from "@opencode/plugin/effect"
 import { DateTime, Effect, Layer } from "effect"

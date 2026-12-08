@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/message-file.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { PromptFileAttachment } from "@opencode/client/promise"
 import { attached, typeLabel } from "./message-file"

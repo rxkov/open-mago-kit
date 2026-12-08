@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/dv.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "ހުރިހާ ފައިލްއެކެވެ",
   "tab.notFound": "ފައިލް ނުފެނޭ: ⁨{{name}}⁩",

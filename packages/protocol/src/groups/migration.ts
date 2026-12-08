@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/migration.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api"
 
@@ -7,12 +13,14 @@ const V1MigrationProgress = Schema.Struct({
   denominator: Schema.optional(Schema.Int.check(Schema.isGreaterThanOrEqualTo(0))),
 })
 
+/** V1MigrationStatus — documented for Open MAGO Kit API/type reference. */
 export const V1MigrationStatus = Schema.Union([
   Schema.Struct({ status: Schema.Literals(["required", "completed"]) }),
   Schema.Struct({ status: Schema.Literal("running"), progress: V1MigrationProgress }),
   Schema.Struct({ status: Schema.Literal("error"), error: Schema.String }),
 ])
 
+/** MigrationGroup — documented for Open MAGO Kit API/type reference. */
 export const MigrationGroup = HttpApiGroup.make("server.migration")
   .add(
     HttpApiEndpoint.get("migration.v1.status", "/api/experimental/migration/v1", {

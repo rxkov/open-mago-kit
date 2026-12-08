@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/files/hex.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { execFile } from "node:child_process"
 import { readFile, stat } from "node:fs/promises"
 import path from "node:path"
@@ -5,6 +11,7 @@ import { promisify } from "node:util"
 
 const uninstallKey = String.raw`HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\{6ED48C92-5177-41F4-B8D6-37B7B02CFDF4}_is1`
 
+/** hexPaths — documented for Open MAGO Kit API/type reference. */
 export function hexPaths(platform: NodeJS.Platform, home: string, env: NodeJS.ProcessEnv) {
   if (platform === "win32") {
     const roaming = env.APPDATA || path.win32.join(home, "AppData/Roaming")
@@ -44,6 +51,7 @@ export function hexPaths(platform: NodeJS.Platform, home: string, env: NodeJS.Pr
 
 const metadata = (file: string) => stat(file).catch(() => undefined)
 
+/** detectHex — documented for Open MAGO Kit API/type reference. */
 export async function detectHex(paths: ReturnType<typeof hexPaths>) {
   if (await metadata(path.join(paths.support, "local-api.json"))) return true
 

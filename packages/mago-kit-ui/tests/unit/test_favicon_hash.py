@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_favicon_hash.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 import hashlib
 
 from web.favicon_hash import favicon_hash, mmh3_32

@@ -1,9 +1,16 @@
+/**
+ * @file packages/desktop/src/main/ipc-handlers/files.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { FileRpcs } from "../../shared/ipc-rpc"
 import { DesktopFiles, openExternalURL } from "../files"
 import { IpcPortHandoff } from "../ipc-transport"
 import { sender } from "./context"
 
+/** fileHandlers — documented for Open MAGO Kit API/type reference. */
 export const fileHandlers = FileRpcs.toLayer(
   Effect.gen(function* () {
     const files = yield* DesktopFiles.Service

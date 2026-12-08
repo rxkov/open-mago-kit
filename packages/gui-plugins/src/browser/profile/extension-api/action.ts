@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/action.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { extensionLabel } from "./label"
 import electron, { type BrowserWindow, type Extension } from "electron"
@@ -17,8 +23,10 @@ export type ActionValues = {
   readonly enabled?: boolean
 }
 
+/** ActionState — documented for Open MAGO Kit API/type reference. */
 export type ActionState = { readonly all: ActionValues; readonly tabs: ReadonlyMap<number, ActionValues> }
 
+/** initialAction — documented for Open MAGO Kit API/type reference. */
 export const initialAction: ActionState = { all: {}, tabs: new Map() }
 
 /** Sets values for every tab, or for `tab` alone. */

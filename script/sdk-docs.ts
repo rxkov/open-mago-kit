@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file script/sdk-docs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The GUI plugin SDK is learned from editor hovers and the guide, so both are checked. Fails, naming each file and
 // line, when in `packages/plugin/src/gui`:
 // - an exported declaration, an interface member, a field of an object type (an option, a result, a union member), or

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/theme/v2/resolve.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // @refresh reload
 
 import { ensureContrast, hexToOklch, hueDistance, oklchToHexExact, shift, withAlpha } from "../color"
@@ -10,6 +16,7 @@ const V2_GREY_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 11
 
 const V2_STEPS = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200] as const
 
+/** ResolvedV2ThemeModes — documented for Open MAGO Kit API/type reference. */
 export interface ResolvedV2ThemeModes {
   light: ResolvedV2Theme
   dark: ResolvedV2Theme
@@ -374,6 +381,7 @@ function v1CodeAndDiffBridge(variant: ThemeVariant, primitives: ResolvedV2Theme,
   return tokens
 }
 
+/** resolveThemeVariantV2 — documented for Open MAGO Kit API/type reference. */
 export function resolveThemeVariantV2(variant: ThemeVariant, isDark: boolean): ResolvedV2Theme {
   const primitives = generateV2Primitives(variant, isDark)
   const semantics = mapV2Semantics(isDark)
@@ -384,6 +392,7 @@ export function resolveThemeVariantV2(variant: ThemeVariant, isDark: boolean): R
   return mergeV2Tokens(primitives, semantics, dynamic, foreground, bridge, variant.v2Overrides ?? {})
 }
 
+/** resolveThemeV2 — documented for Open MAGO Kit API/type reference. */
 export function resolveThemeV2(theme: DesktopTheme): ResolvedV2ThemeModes {
   return {
     light: resolveThemeVariantV2(theme.light, false),
@@ -391,6 +400,7 @@ export function resolveThemeV2(theme: DesktopTheme): ResolvedV2ThemeModes {
   }
 }
 
+/** themeV2ToCss — documented for Open MAGO Kit API/type reference. */
 export function themeV2ToCss(tokens: ResolvedV2Theme): string {
   return Object.entries(tokens)
     .map(([key, value]) => `--${key}: ${value};`)

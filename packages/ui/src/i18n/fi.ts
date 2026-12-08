@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/i18n/fi.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const dict = {
   "ui.common.fileCount.one": "{{count}} tiedosto",
   "ui.common.fileCount.other": "{{count}} tiedostoa",

@@ -1,8 +1,15 @@
+/**
+ * @file packages/tui/src/component/model-options.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ModelInfo } from "@opencode/client"
 import { For, Show } from "solid-js"
 import { useTheme } from "../context/theme"
 import { modelPreferenceKey } from "../model-preference"
 
+/** prioritizeFavorites — documented for Open MAGO Kit API/type reference. */
 export function prioritizeFavorites<T extends { value: { providerID: string; modelID: string } }>(
   options: T[],
   favorites: Set<string>,
@@ -14,6 +21,7 @@ export function prioritizeFavorites<T extends { value: { providerID: string; mod
 
 // The server owns model order (`Model.available()`: preferred free models first when signed out, newest first
 // otherwise). This only applies the picker's grouping and keeps the server's order for everything else.
+/** sortModelOptions — documented for Open MAGO Kit API/type reference. */
 export function sortModelOptions<
   T extends {
     providerID?: string
@@ -35,6 +43,7 @@ export function sortModelOptions<
   })
 }
 
+/** isFreeModel — documented for Open MAGO Kit API/type reference. */
 export function isFreeModel(model: { cost: ReadonlyArray<{ input: number }> }) {
   return model.cost.length > 0 && model.cost.every((cost) => cost.input === 0)
 }

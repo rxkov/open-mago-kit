@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/session-interrupt.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionInterruptTool from "./session-interrupt.js"
 
 import { ToolFailure } from "@opencode/ai/effect"
@@ -10,10 +16,12 @@ import { Job } from "../../job.js"
 import { Session } from "../../session.js"
 import { toolFailure } from "../runtime.js"
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = Schema.Struct({
   sessionID: Session.ID.annotate({ description: "The session to interrupt." }),
 })
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.session-interrupt",
   effect: Effect.fn("SessionInterruptTool.Plugin")(function* (ctx: Context) {

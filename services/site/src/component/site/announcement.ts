@@ -1,6 +1,13 @@
+/**
+ * @file services/site/src/component/site/announcement.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The home page's "New" bar: one message per recent feature, each linking to the changelog release
 // (or product page) that has it. Checked against the v2.2.0–v2.2.5 release notes on 2026-11-03.
 // Design mode offers them as copy options (home.announcement); the first is the default.
+/** announcements — documented for Open MAGO Kit API/type reference. */
 export const announcements = [
   // v2.2.0: "Create, install and share Desktop plugins (experimental)".
   { text: "Create, install and share desktop plugins.", link: "See what's new in 2.2", href: "/changelog/v2.2.0" },

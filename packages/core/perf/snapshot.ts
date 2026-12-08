@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/perf/snapshot.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Snapshot capture, listing, diff, restore and packing against generated repositories, and a scripted
 // agent session with snapshots on or off. strobe's script host loads this module once per block and
 // calls its exports (perf/snapshot.bench.ts, perf/session.bench.ts). Each operation returns how many
@@ -98,6 +104,7 @@ export async function prepare(fixture: string) {
   await capture()
 }
 
+/** capture — documented for Open MAGO Kit API/type reference. */
 export const capture = () =>
   counted(() =>
     snapshot((s) =>
@@ -136,10 +143,13 @@ export async function mark() {
   state.before = await snapshot((s) => s.capture())
 }
 
+/** files — documented for Open MAGO Kit API/type reference. */
 export const files = () => counted(() => snapshot((s) => s.files({ from: state.before!, to: state.after! })))
 
+/** diff — documented for Open MAGO Kit API/type reference. */
 export const diff = () => counted(() => snapshot((s) => s.diff({ from: state.before!, to: state.after! })))
 
+/** restore — documented for Open MAGO Kit API/type reference. */
 export const restore = () =>
   counted(() =>
     snapshot((s) =>

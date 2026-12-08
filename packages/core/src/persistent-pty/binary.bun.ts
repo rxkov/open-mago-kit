@@ -1,10 +1,18 @@
+/**
+ * @file packages/core/src/persistent-pty/binary.bun.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createHash } from "node:crypto"
 import { chmod, lstat, mkdir, open, readFile, rename, rm } from "node:fs/promises"
 import path from "node:path"
 import asset from "./pty-binding.js"
 
+/** available — documented for Open MAGO Kit API/type reference. */
 export const available = true
 
+/** resolveBinary — documented for Open MAGO Kit API/type reference. */
 export async function resolveBinary(bin: string) {
   if (process.env.OPENCODE_PTY_BIN) return process.env.OPENCODE_PTY_BIN
   if (!asset) return "opencode-pty"

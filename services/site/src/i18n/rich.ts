@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/i18n/rich.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Inline, RichText } from "~/lib/markdown"
 
 /**

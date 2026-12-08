@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/elevenlabs-transcription.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import type { HttpClientResponse } from "effect/http"
 import { MediaProtocol } from "../route/media-protocol.js"
@@ -14,13 +20,16 @@ const route = MediaProtocol.identity({
   name: "ElevenLabs Transcription",
   provider: "elevenlabs",
 })
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.elevenlabs.io"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/v1/speech-to-text"
 
 // ---------------------------------------------------------------------------
 // 1. Public model input
 // ---------------------------------------------------------------------------
 
+/** ElevenLabsTranscriptionOptions — documented for Open MAGO Kit API/type reference. */
 export type ElevenLabsTranscriptionOptions = {
   readonly tag_audio_events?: boolean
   readonly timestamps_granularity?: OpenString<"none" | "word" | "character">
@@ -37,6 +46,7 @@ export type ElevenLabsTranscriptionOptions = {
   readonly entity_redaction_mode?: OpenString<"redacted" | "entity_type" | "enumerated_entity_type">
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = TranscriptionRequest<TranscriptionModel<ElevenLabsTranscriptionOptions>>
 
 // ---------------------------------------------------------------------------
@@ -193,18 +203,21 @@ const decodeResponse = Effect.fn("ElevenLabsTranscription.decodeResponse")(funct
 // 7. Protocol and route
 // ---------------------------------------------------------------------------
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = MediaProtocol.inline<Request, TranscriptionResponse>(route, {
   unsupported: ["prompt"],
   body: { from: fromRequest },
   response: { decode: decodeResponse },
 })
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = (input: MediaRoute.ModelInput) =>
   TranscriptionModel.fromRoute<ElevenLabsTranscriptionOptions>(
     { protocol, baseURL: DEFAULT_BASE_URL, path: PATH },
     input,
   )
 
+/** ElevenLabsTranscription — documented for Open MAGO Kit API/type reference. */
 export const ElevenLabsTranscription = {
   protocol,
   model,

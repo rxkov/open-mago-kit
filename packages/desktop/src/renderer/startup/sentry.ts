@@ -1,9 +1,17 @@
+/**
+ * @file packages/desktop/src/renderer/startup/sentry.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import pkg from "../../../package.json"
 
+/** desktopVersion — documented for Open MAGO Kit API/type reference. */
 export function desktopVersion() {
   return import.meta.env.OPENCODE_VERSION ?? pkg.version
 }
 
+/** initializeSentry — documented for Open MAGO Kit API/type reference. */
 export async function initializeSentry(version: string) {
   if (!import.meta.env.VITE_SENTRY_DSN) return
   const { init } = await import("@sentry/solid")

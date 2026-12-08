@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/gui/registries.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { JSX } from "solid-js"
 import type { AppIconName } from "./icon-name.js"
 import { Registry, type PluginIconName } from "./core.js"

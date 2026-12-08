@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/migrate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { migrate } from "drizzle-orm/planetscale-serverless/migrator"
 import { Config, ConfigProvider, Effect } from "effect"
 import { DrizzleClient, layer } from "./database"

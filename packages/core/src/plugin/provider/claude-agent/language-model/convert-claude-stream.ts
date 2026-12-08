@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/language-model/convert-claude-stream.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConvertClaudeStream from "./convert-claude-stream.js"
 
 import type { LanguageModelV3FunctionTool, LanguageModelV3StreamPart } from "@ai-sdk/provider"
@@ -7,6 +13,7 @@ import { ClaudeUsage } from "./usage.js"
 import { ToolNames } from "../tools/names.js"
 import { ClaudeAgentError } from "./claude-agent-error.js"
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make(tools: readonly LanguageModelV3FunctionTool[]) {
   const usage = ClaudeUsage.make()
   const failure = ClaudeAgentError.make()

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/message/prompt-message.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, For, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { SessionMessageUser } from "@opencode/client/promise"
@@ -18,6 +24,7 @@ export default {
   argTypes: { status: { options: statuses } },
 }
 
+/** Pending — documented for Open MAGO Kit API/type reference. */
 export const Pending = {
   render: (args: Args) => {
     const [state, setState] = createStore({ ...args, failures: 0 })
@@ -142,8 +149,11 @@ export const Pending = {
   },
 }
 
+/** SendingAttachment — documented for Open MAGO Kit API/type reference. */
 export const SendingAttachment = { ...Pending, args: { status: "sending", text: false } }
 
+/** DeliveredVoice — documented for Open MAGO Kit API/type reference. */
 export const DeliveredVoice = { ...Pending, args: { status: "delivered", voice: true } }
 
+/** StrandedSteer — documented for Open MAGO Kit API/type reference. */
 export const StrandedSteer = { ...Pending, args: { status: "stranded", grouped: true } }

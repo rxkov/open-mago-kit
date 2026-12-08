@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/slide-fonts.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PresentationHandle, SlideDisplayList } from "@betteroffice/pptx"
 import type { BundledFontFace } from "@betteroffice/fonts"
 import { loadFace, presentationFace, scriptFace } from "./fonts"

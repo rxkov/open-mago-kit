@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/machine/driver.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
 import { posix } from "node:path"
 import { Cause, Deferred, Effect, PlatformError, Queue, Redacted, Schema, Sink, Stream } from "effect"
@@ -21,12 +27,14 @@ const START_GRACE = "15 seconds"
 /** The worker refuses a stdin write larger than 64 KiB. */
 const MAX_STDIN_CHUNK_SIZE = 64 * 1024
 
+/** NotSent — documented for Open MAGO Kit API/type reference. */
 export class NotSent extends Schema.TaggedError<NotSent>()("Machine.NotSent", { machine: Environment.ID }) {
   override get message() {
     return `${this.machine} is offline, command not sent`
   }
 }
 
+/** Unknown — documented for Open MAGO Kit API/type reference. */
 export class Unknown extends Schema.TaggedError<Unknown>()("Machine.Unknown", { machine: Environment.ID }) {
   override get message() {
     return `Lost connection to ${this.machine}. The command may or may not have started.`
@@ -58,6 +66,7 @@ export class PeerFailed extends Schema.TaggedError<PeerFailed>()("Machine.PeerFa
 /** A peer request as the home asks for it, before it is given a `req`. */
 export type PeerRequest<M = PeerCall> = M extends unknown ? Omit<M, "req"> : never
 
+/** ConnectionInfo — documented for Open MAGO Kit API/type reference. */
 export const ConnectionInfo = Schema.Struct({
   kind: Schema.Literals(["websocket", "iroh"]),
   path: Schema.optionalKey(Schema.Literals(["direct", "relayed"])),
@@ -75,6 +84,7 @@ export interface Connection {
   readonly messages: Stream.Stream<Exclude<FromWorker, Hello>>
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly environment: Environment.Interface
   /**

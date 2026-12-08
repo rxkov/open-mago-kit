@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/worktree.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `-w=feature --title "" --archived`: a worktree of the project, a new session in it titled after the
 // message, archived before the prompt.
 import { defineCli } from "../../cli/run"

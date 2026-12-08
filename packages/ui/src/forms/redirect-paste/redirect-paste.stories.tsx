@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/forms/redirect-paste/redirect-paste.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, on, Show } from "solid-js"
 import { Button } from "@opencode/ui/button"
 import { RedirectPasteForm, type RedirectPasteError } from "./redirect-paste"
@@ -88,14 +94,20 @@ export default {
   argTypes: { phase: { control: "select", options: ["editing", "required", "rejected", "submitting", "accepted"] } },
 }
 
+/** Empty — documented for Open MAGO Kit API/type reference. */
 export const Empty = {}
 
+/** ReadyToSubmit — documented for Open MAGO Kit API/type reference. */
 export const ReadyToSubmit = { args: { value: callback } }
 
+/** Required — documented for Open MAGO Kit API/type reference. */
 export const Required = { args: { phase: "required" } }
 
+/** Rejected — documented for Open MAGO Kit API/type reference. */
 export const Rejected = { args: { value: callback, phase: "rejected" } }
 
+/** Submitting — documented for Open MAGO Kit API/type reference. */
 export const Submitting = { args: { value: callback, phase: "submitting" } }
 
+/** Locked — documented for Open MAGO Kit API/type reference. */
 export const Locked = { args: { value: callback, phase: "accepted" } }

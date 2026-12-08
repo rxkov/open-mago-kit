@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.1/resume.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `mini -s ses_mini`: the session's history is replayed into the scrollback above the footer, then Ctrl+C twice
 // leaves split mode. The footer itself is M.2's and M.3's, so the rows below the transcript are masked.
 import { definePty } from "../../pty/run"

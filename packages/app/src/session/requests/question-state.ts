@@ -1,11 +1,19 @@
+/**
+ * @file packages/app/src/session/requests/question-state.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { QuestionCacheSnapshot } from "./question-machine"
 
+/** QUESTION_CACHE_LIMIT — documented for Open MAGO Kit API/type reference. */
 export const QUESTION_CACHE_LIMIT = 100
 
 // Drafts of questions whose dock unmounted unanswered, newest last. Forms answered or cancelled while their dock is
 // away never come back to read theirs, so the oldest give way past the limit.
 const drafts = new Map<string, QuestionCacheSnapshot>()
 
+/** questionCache — documented for Open MAGO Kit API/type reference. */
 export const questionCache = {
   get: (key: string) => drafts.get(key),
   set(key: string, snapshot: QuestionCacheSnapshot) {

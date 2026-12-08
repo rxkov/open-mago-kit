@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/ipc.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Ipc from "./ipc"
 
 import { app, BrowserWindow, MessageChannelMain, powerMonitor } from "electron"
@@ -39,12 +45,14 @@ const handlers = Layer.mergeAll(
   pluginHandlers,
 )
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = RpcServer.layer(DesktopRpcs, { disableFatalDefects: true }).pipe(
   Layer.provide(handlers),
   Layer.provideMerge(IpcServerProtocolLive),
   Layer.provideMerge(services),
 )
 
+/** registerIpcHandlers — documented for Open MAGO Kit API/type reference. */
 export const registerIpcHandlers = Effect.gen(function* () {
   const handoff = yield* IpcPortHandoff
   const lifecycle = yield* ApplicationLifecycle.Service

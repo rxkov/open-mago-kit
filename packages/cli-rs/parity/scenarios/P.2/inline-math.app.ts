@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/P.2/inline-math.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Markdown math in an assistant message: inline `$…$` and `\(…\)`, display `$$…$$` and `\[…\]`, a `latex` fence,
 // and dollars that are not math. TS draws only the fence as math and the rest as text; Rust draws the math too
 // (`parity/deviations/P2-latex-inline.md`). The fence and the dollars that are not math are equal.

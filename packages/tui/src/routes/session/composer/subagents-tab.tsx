@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/composer/subagents-tab.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, For, Show, createEffect, onMount, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
 import { TextAttributes, ScrollBoxRenderable } from "@opentui/core"
@@ -25,6 +31,7 @@ interface SubagentEntry {
   prefix: string
 }
 
+/** SubagentsTab — documented for Open MAGO Kit API/type reference. */
 export function SubagentsTab(props: { sessionID: string }) {
   const renderer = useRenderer()
   const route = useRouteData("session")

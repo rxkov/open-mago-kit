@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/tool-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { tmpdir } from "node:os"
 import { randomBytes } from "node:crypto"

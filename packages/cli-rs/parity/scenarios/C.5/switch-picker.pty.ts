@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.5/switch-picker.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `auth switch` on a terminal: typing filters the integrations, then the only account is chosen.
 import { definePty } from "../../pty/run"
 import { credentialWrites, integrationRoutes, sink } from "./fixture"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/gui/internal.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The window host's internals that the public SDK's helpers read. `gui/host` re-exports them for the hosts; the
 // public `@opencode/plugin/gui` does not.
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/history/ipc.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { Ipc } from "@opencode/plugin/gui"
 
@@ -12,6 +18,7 @@ const Page = Schema.Struct({ url: address, title: Schema.String.check(Schema.isM
  */
 export const HistoryPage = Schema.Struct({ url: Schema.String, title: Schema.String, score: Schema.Finite })
 
+/** HistoryPage — documented for Open MAGO Kit API/type reference. */
 export type HistoryPage = typeof HistoryPage.Type
 
 /**

@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""
+Module: packages/mago-kit-ui/src/osint/cpf/cpf_lookup.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 
 FISCAL_REGIONS = {
     0: "RS",

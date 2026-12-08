@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-clipboard.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { sessionReferenceRange } from "./markdown-session-links"
 
 // Chromium's default copy inlines computed styles, so text copied from a dark theme pastes as light text on the
@@ -70,6 +76,7 @@ function hasProtocol(value: string, protocols: Set<string>) {
   return URL.canParse(value) && protocols.has(new URL(value).protocol)
 }
 
+/** markdownClipboardHtml — documented for Open MAGO Kit API/type reference. */
 export function markdownClipboardHtml(root: Element, range: Range) {
   const selection = sessionReferenceRange(range)
 

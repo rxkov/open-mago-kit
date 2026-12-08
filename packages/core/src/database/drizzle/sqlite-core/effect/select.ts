@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/drizzle/sqlite-core/effect/select.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /* oxlint-disable */
 import type * as Effect from "effect/Effect"
 import type { CacheConfig } from "drizzle-orm/cache/core/types"
@@ -29,6 +35,7 @@ import { type Assume, getTableColumns } from "drizzle-orm/utils"
 import { getViewSelectedFieldsRuntime, orderSelectedFields } from "../../internal/drizzle-utils.js"
 import type { SQLiteEffectPreparedQuery, SQLiteEffectSession } from "./session.js"
 
+/** SQLiteEffectSelectPrepare — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectSelectPrepare<
   T extends AnySQLiteEffectSelect,
   TEffectHKT extends QueryEffectHKTBase = QueryEffectHKTBase,
@@ -45,6 +52,7 @@ export type SQLiteEffectSelectPrepare<
 >
 
 // Explicit variance prevents comparisons from recursively scanning Drizzle's conditional select types.
+/** SQLiteEffectSelectBuilder — documented for Open MAGO Kit API/type reference. */
 export class SQLiteEffectSelectBuilder<
   out TSelection extends SelectedFields | undefined,
   out TRunResult,
@@ -135,6 +143,7 @@ export class SQLiteEffectSelectBuilder<
   }
 }
 
+/** SQLiteEffectSelectHKT — documented for Open MAGO Kit API/type reference. */
 export interface SQLiteEffectSelectHKT<TEffectHKT extends QueryEffectHKTBase = QueryEffectHKTBase>
   extends SQLiteSelectHKTBase {
   _type: SQLiteEffectSelectBase<
@@ -151,6 +160,7 @@ export interface SQLiteEffectSelectHKT<TEffectHKT extends QueryEffectHKTBase = Q
   >
 }
 
+/** SQLiteEffectSelectBase — documented for Open MAGO Kit API/type reference. */
 export interface SQLiteEffectSelectBase<
   out TTableName extends string | undefined,
   out TRunResult,
@@ -178,6 +188,7 @@ export interface SQLiteEffectSelectBase<
     >,
     Effect.Effect<TResult, TEffectHKT["error"], TEffectHKT["context"]> {}
 
+/** SQLiteEffectSelectBase — documented for Open MAGO Kit API/type reference. */
 export class SQLiteEffectSelectBase<
     out TTableName extends string | undefined,
     out TRunResult,
@@ -275,4 +286,5 @@ export class SQLiteEffectSelectBase<
 
 applyEffectWrapper(SQLiteEffectSelectBase)
 
+/** AnySQLiteEffectSelect — documented for Open MAGO Kit API/type reference. */
 export type AnySQLiteEffectSelect = SQLiteEffectSelectBase<any, any, any, any, any, any, any, any, any, any>

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/connection.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Browser } from "@opencode/plugin-browser/rpc"
 import type { IpcClient } from "@opencode/plugin/gui"
 import type { ExperimentalBrowserTab } from "@opencode/plugin/gui/browser"
@@ -6,14 +12,19 @@ import type { BrowserPane, FindAction, PaneEvent, PromptAnswer, Viewport } from 
 
 type Client = IpcClient<(typeof BrowserPane)["spec"]>
 
+/** InspectEvent — documented for Open MAGO Kit API/type reference. */
 export type InspectEvent = Extract<PaneEvent, { type: "inspect" }>
 
+/** PageEvent — documented for Open MAGO Kit API/type reference. */
 export type PageEvent = Extract<PaneEvent, { type: "page" }>
 
+/** ShortcutEvent — documented for Open MAGO Kit API/type reference. */
 export type ShortcutEvent = Extract<PaneEvent, { type: "shortcut" }>
 
+/** Zoom — documented for Open MAGO Kit API/type reference. */
 export type Zoom = "in" | "out" | "reset"
 
+/** Registration — documented for Open MAGO Kit API/type reference. */
 export type Registration = {
   readonly binding: string
   /** Creates a restored tab's page, which then reports its embed. */
@@ -39,6 +50,7 @@ export type Registration = {
 
 // One binding of a session's pane with main. It holds no lifecycle state: the model's machine decides what each
 // answer means. Nothing reaches the callbacks once the binding is closed.
+/** openBinding — documented for Open MAGO Kit API/type reference. */
 export function openBinding(input: {
   client: Client
   listen: (binding: string, listener: (event: PaneEvent) => void) => () => void
@@ -117,6 +129,7 @@ export function openBinding(input: {
 }
 
 // The bridge rejects with code "unavailable" while the pane's main plugin is not running.
+/** unavailable — documented for Open MAGO Kit API/type reference. */
 export function unavailable(cause: unknown) {
   return cause instanceof Error && "code" in cause && cause.code === "unavailable"
 }

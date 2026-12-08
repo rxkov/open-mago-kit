@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/domain/home.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { ModelStatMetric } from "./model"
 import type { RetentionMetricRow } from "./home"

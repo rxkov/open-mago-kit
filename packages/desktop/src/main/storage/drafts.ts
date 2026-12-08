@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/storage/drafts.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createHash } from "node:crypto"
 import { eq, sql } from "drizzle-orm"
 import type { Database } from "./database"
@@ -11,6 +17,7 @@ import {
 import { blobs, document } from "./schema"
 import { createWriteBehind } from "./write-behind"
 
+/** DraftStore — documented for Open MAGO Kit API/type reference. */
 export type DraftStore = ReturnType<typeof createDraftStore>
 
 // Every blob id a document references: image parts `{ blob: { id } }` and text chunk lists
@@ -25,6 +32,7 @@ const referenced = (value: string) => sql`
   WHERE node.key = 'blob' AND node.type = 'object' AND json_type(node.value, '$.ids') = 'array'
 `
 
+/** createDraftStore — documented for Open MAGO Kit API/type reference. */
 export function createDraftStore(
   db: Database,
   input: { collectDelay?: number; onError?: (cause: unknown) => void } = {},

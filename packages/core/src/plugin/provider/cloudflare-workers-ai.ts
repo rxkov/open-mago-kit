@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/cloudflare-workers-ai.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { define } from "@opencode/plugin/effect/plugin"
 import { Form } from "@opencode/schema/form"
@@ -7,6 +13,7 @@ import { credentialSettings, metadataSettings } from "./credential-settings.js"
 
 const providerID = Provider.ID.make("cloudflare-workers-ai")
 
+/** CloudflareWorkersAIPlugin — documented for Open MAGO Kit API/type reference. */
 export const CloudflareWorkersAIPlugin = define({
   id: "opencode.provider.cloudflare.workers.ai",
   effect: Effect.fn(function* (ctx) {

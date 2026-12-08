@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/wsl/servers.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { spawn, type ChildProcess } from "node:child_process"
 import type { WslServerConfig } from "./contract"

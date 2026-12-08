@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/persistence/persist.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { AsyncStorage, PersistenceSyncAPI, SyncStorage } from "@solid-primitives/storage"
 import { batch, createMemo, createSignal, getOwner, onCleanup, untrack } from "solid-js"
 import { reconcile, type SetStoreFunction, type Store } from "solid-js/store"
@@ -34,6 +40,7 @@ if (typeof document !== "undefined") {
 // call. The setter only marks the store dirty; serialization happens once per save window, once
 // per owner cleanup, and when the page hides. Mirrors VS Code's Memento. The lifecycle is the
 // pure machine in persist-machine.ts; this driver owns the timer, storage calls and broadcasts.
+/** persistStore — documented for Open MAGO Kit API/type reference. */
 export function persistStore<T extends object>(input: {
   store: Store<T>
   setStore: SetStoreFunction<T>

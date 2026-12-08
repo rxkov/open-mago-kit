@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/module.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Command, type Registry } from "@opencode/plugin/gui"
 import { pluginDefinition } from "./module"

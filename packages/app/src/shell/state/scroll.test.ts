@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/state/scroll.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test, vi } from "bun:test"
 import { createScrollPersistence, type SessionScroll } from "./scroll"
 

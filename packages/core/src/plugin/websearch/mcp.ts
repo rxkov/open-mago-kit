@@ -1,11 +1,19 @@
+/**
+ * @file packages/core/src/plugin/websearch/mcp.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as WebSearchMcp from "./mcp.js"
 
 import { Duration, Effect, Schema } from "effect"
 import { HttpClient, HttpClientRequest } from "effect/http"
 import { collectBoundedResponseBody } from "../../tool/http-body.js"
 
+/** MAX_RESPONSE_BYTES — documented for Open MAGO Kit API/type reference. */
 export const MAX_RESPONSE_BYTES = 256 * 1024
 
+/** parseResponse — documented for Open MAGO Kit API/type reference. */
 export const parseResponse = <F extends Schema.Struct.Fields>(body: string, result: Schema.Struct<F>) => {
   const decode = Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Struct({ result })))
   const parse = (payload: string) => {
@@ -25,6 +33,7 @@ export const parseResponse = <F extends Schema.Struct.Fields>(body: string, resu
   })
 }
 
+/** call — documented for Open MAGO Kit API/type reference. */
 export const call = <F extends Schema.Struct.Fields, R extends Schema.Struct.Fields>(
   http: HttpClient.HttpClient,
   url: string,

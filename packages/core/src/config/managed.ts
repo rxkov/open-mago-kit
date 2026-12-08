@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/managed.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigManaged from "./managed.js"
 
 import { Config } from "@opencode/schema/config"

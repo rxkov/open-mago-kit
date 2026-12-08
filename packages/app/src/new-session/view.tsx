@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/view.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Tooltip } from "@opencode/ui/tooltip"
 import { Icon } from "@opencode/ui/icon"
 import { Keybind } from "@opencode/ui/keybind"
@@ -49,10 +55,12 @@ import {
   type WordmarkEvent,
 } from "./wordmark-machine"
 
+/** WorkspaceOnboardingSchema — documented for Open MAGO Kit API/type reference. */
 export const WorkspaceOnboardingSchema = Persistence.struct({
   used: Schema.Boolean,
 })
 
+/** NewSessionView — documented for Open MAGO Kit API/type reference. */
 export function NewSessionView(props: {
   composer: ComposerModel
   project: PromptProjectController

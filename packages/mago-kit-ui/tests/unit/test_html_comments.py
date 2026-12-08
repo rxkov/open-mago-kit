@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_html_comments.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.html_comments import extract_comments
 
 

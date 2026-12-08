@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/global-sync/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DIR_IDLE_TTL_MS, MAX_DIR_STORES } from "./types"
 import type { DirectoryKey } from "./utils"
 
@@ -8,8 +14,10 @@ export type DirectoryEntry = {
   readonly lastAccessAt: number
 }
 
+/** DirectoryCacheState — documented for Open MAGO Kit API/type reference. */
 export type DirectoryCacheState = ReadonlyMap<DirectoryKey, DirectoryEntry>
 
+/** DirectoryCacheEvent — documented for Open MAGO Kit API/type reference. */
 export type DirectoryCacheEvent =
   | {
       readonly type: "accessed"
@@ -21,19 +29,23 @@ export type DirectoryCacheEvent =
     }
   | { readonly type: "released"; readonly key: DirectoryKey; readonly at: number }
 
+/** DirectoryCacheEffect — documented for Open MAGO Kit API/type reference. */
 export type DirectoryCacheEffect =
   | { readonly type: "create"; readonly key: DirectoryKey; readonly directory: string }
   | { readonly type: "evict"; readonly key: DirectoryKey }
 
+/** DirectoryCacheTransition — documented for Open MAGO Kit API/type reference. */
 export type DirectoryCacheTransition = {
   readonly state: DirectoryCacheState
   readonly effects: readonly DirectoryCacheEffect[]
 }
 
+/** createDirectoryCacheState — documented for Open MAGO Kit API/type reference. */
 export function createDirectoryCacheState(): DirectoryCacheState {
   return new Map()
 }
 
+/** transitionDirectoryCache — documented for Open MAGO Kit API/type reference. */
 export function transitionDirectoryCache(
   state: DirectoryCacheState,
   event: DirectoryCacheEvent,

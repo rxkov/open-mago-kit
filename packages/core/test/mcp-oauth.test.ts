@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/mcp-oauth.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterAll, describe, expect, test } from "bun:test"
 import { OAuthError, UnauthorizedError, type AuthProvider } from "@modelcontextprotocol/client"
 import path from "path"

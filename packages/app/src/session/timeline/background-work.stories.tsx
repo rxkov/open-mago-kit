@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/background-work.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { BackgroundMoveHint } from "./message-timeline"
 
 export default {
@@ -13,6 +19,7 @@ export default {
   },
 }
 
+/** InlineMoveHint — documented for Open MAGO Kit API/type reference. */
 export const InlineMoveHint = {
   render: (args: { keybind: string }) => (
     <div class="flex w-[696px] max-w-full flex-col items-start gap-4">

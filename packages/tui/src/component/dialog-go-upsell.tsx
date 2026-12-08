@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-go-upsell.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA, TextAttributes, type Renderable } from "@opentui/core"
 import { useTerminalDimensions } from "@opentui/solid"
 import type { FormAnswer, IntegrationOauthConnectOutput, IntegrationOAuthMethod } from "@opencode/client"
@@ -20,6 +26,7 @@ import { credentialConnections } from "./dialog-integration"
 import { DialogModel } from "./dialog-model"
 import "./go-upsell-art"
 
+/** GO_URL — documented for Open MAGO Kit API/type reference. */
 export const GO_URL = "https://opencode.ai/go"
 const ACTIONS = ["don't show again", "dismiss", "subscribe"] as const
 type Action = (typeof ACTIONS)[number]
@@ -32,10 +39,12 @@ function trackConnect(task: Promise<void>) {
   inflightConnect = inflightConnect.then(() => next)
 }
 
+/** waitForGoUpsellConnect — documented for Open MAGO Kit API/type reference. */
 export function waitForGoUpsellConnect() {
   return inflightConnect
 }
 
+/** DialogGoUpsell — documented for Open MAGO Kit API/type reference. */
 export function DialogGoUpsell(props: {
   reset?: string
   canContinue?: () => boolean

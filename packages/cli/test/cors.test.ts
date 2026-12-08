@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/cors.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeServices } from "@effect/platform-node"
 import { Global } from "@opencode/util/global"
 import { expect, test } from "bun:test"

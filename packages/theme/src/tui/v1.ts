@@ -1,5 +1,12 @@
+/**
+ * @file packages/theme/src/tui/v1.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { RGBA } from "@opentui/core"
 
+/** Theme — documented for Open MAGO Kit API/type reference. */
 export type Theme = {
   readonly primary: RGBA
   readonly secondary: RGBA
@@ -57,14 +64,20 @@ export type Theme = {
   _hasSelectedListItemText: boolean
 }
 
+/** ThemeColor — documented for Open MAGO Kit API/type reference. */
 export type ThemeColor = Exclude<keyof Theme, "thinkingOpacity" | "_hasSelectedListItemText">
+/** HexColor — documented for Open MAGO Kit API/type reference. */
 export type HexColor = `#${string}`
+/** RefName — documented for Open MAGO Kit API/type reference. */
 export type RefName = string
+/** Variant — documented for Open MAGO Kit API/type reference. */
 export type Variant = {
   dark: HexColor | RefName
   light: HexColor | RefName
 }
+/** ColorValue — documented for Open MAGO Kit API/type reference. */
 export type ColorValue = HexColor | RefName | Variant | RGBA | number
+/** ThemeV1Json — documented for Open MAGO Kit API/type reference. */
 export type ThemeV1Json = {
   $schema?: string
   defs?: Record<string, HexColor | RefName>

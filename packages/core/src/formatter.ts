@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/formatter.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Formatter from "./formatter.js"
 
 import { Context, Effect, Layer } from "effect"
@@ -14,15 +20,18 @@ type Data = {
   formatters: Info[]
 }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export type Editor = {
   set: (formatter: Info) => void
   remove: (name: string) => void
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   readonly file: (target: FileAccess.Target) => Effect.Effect<boolean>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/v2/Formatter") {}
 
 const layer = Layer.effect(
@@ -101,6 +110,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

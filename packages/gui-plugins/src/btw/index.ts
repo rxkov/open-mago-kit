@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/btw/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { Plugin, Store } from "@opencode/plugin/gui"
 import en from "./i18n/en"

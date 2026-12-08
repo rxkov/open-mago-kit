@@ -1,8 +1,15 @@
+/**
+ * @file packages/app/src/home/projects/region.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { HomeProjectsController } from "./controller"
 import { HomeProjectsView } from "./view"
 import type { HomeScrollController } from "../scroll"
 import { useSettings } from "@/settings/model"
 
+/** HomeProjects — documented for Open MAGO Kit API/type reference. */
 export function HomeProjects(props: {
   projects: HomeProjectsController
   scroll?: HomeScrollController

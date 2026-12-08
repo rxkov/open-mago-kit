@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/open-mago-kit/index.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/plugin/tui"
 import { createSignal, Show } from "solid-js"
 import { MagoKitDashboard, dashboardData } from "./dashboard"

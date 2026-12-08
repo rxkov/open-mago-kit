@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/footer.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // RunFooter -- the mutable control surface for direct interactive mode.
 //
 // In the split-footer architecture, scrollback is immutable (append-only)
@@ -107,6 +113,7 @@ type RunFooterOptions = {
   subscribeThemeSignal: (listener: () => void) => () => void
 }
 
+/** resolveRunAgent — documented for Open MAGO Kit API/type reference. */
 export function resolveRunAgent(agents: RunAgent[], current: string | undefined) {
   const selectable = agents.filter((agent) => agent.mode !== "subagent" && !agent.hidden)
   if (current === undefined) return selectable.at(0)
@@ -160,6 +167,7 @@ function eventPatch(next: FooterEvent): FooterPatch | undefined {
   return undefined
 }
 
+/** RunFooter — documented for Open MAGO Kit API/type reference. */
 export class RunFooter implements FooterApi {
   private closed = false
   private destroyed = false

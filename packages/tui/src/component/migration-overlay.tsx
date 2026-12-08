@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/migration-overlay.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, onCleanup, onMount, Show } from "solid-js"
 import { useClient } from "../context/client"
 import { useTheme } from "../context/theme"
@@ -8,6 +14,7 @@ import { Spinner } from "./spinner"
 
 type Progress = { label: string; numerator?: number; denominator?: number }
 
+/** MigrationOverlay — documented for Open MAGO Kit API/type reference. */
 export function MigrationOverlay() {
   const client = useClient()
   const toast = useToast()

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.4/tools.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `mini.tools: show` with shell output: the replayed history draws its tool calls (read, glob, todos, a failed
 // command), and a live turn streams a shell call's output and an edit's diff.
 import { definePty } from "../../pty/run"

@@ -1,4 +1,9 @@
 /*
+ * Styles: packages/ui/src/components/text-strikethrough.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
+/*
  * TextStrikethrough — spring-animated strikethrough line
  *
  * Draws a line-through from left to right using clip-path on a

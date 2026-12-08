@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/ipc-handlers/storage.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { BrowserWindow } from "electron"
 import { Effect } from "effect"
 import { StorageRpcs } from "../../shared/ipc-rpc"
@@ -6,6 +12,7 @@ import { emitIpcEvent } from "../ipc-events"
 import { IpcPortHandoff } from "../ipc-transport"
 import { DesktopStorage } from "../storage"
 
+/** storageHandlers — documented for Open MAGO Kit API/type reference. */
 export const storageHandlers = StorageRpcs.toLayer(
   Effect.gen(function* () {
     const storage = yield* DesktopStorage.Service

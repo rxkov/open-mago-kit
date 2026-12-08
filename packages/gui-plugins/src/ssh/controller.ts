@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/ssh/controller.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeSocketServer } from "@effect/platform-node"
 import {
   Cause,

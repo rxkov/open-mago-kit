@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/github-copilot.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { IntegrationOAuthMethodRegistration } from "@opencode/plugin/effect/integration"
 import type { SessionRequestKind, SessionTitle } from "@opencode/plugin/effect/session"
 import { isRecord } from "@opencode/util/record"
@@ -163,6 +169,7 @@ const oauth = (app: App.Info) =>
       }),
   }) satisfies IntegrationOAuthMethodRegistration
 
+/** GithubCopilotPlugin — documented for Open MAGO Kit API/type reference. */
 export const GithubCopilotPlugin = define({
   id: "opencode.provider.github.copilot",
   effect: Effect.fn(function* (ctx) {
@@ -468,6 +475,7 @@ function baseURL(enterprise?: string) {
 
 // GitHub reports Copilot access on /copilot_internal/user; OAuth itself succeeds
 // for any GitHub account, so this is the only signal that the account can chat.
+/** copilotEntitlementError — documented for Open MAGO Kit API/type reference. */
 export function copilotEntitlementError(user: { chat_enabled?: boolean; can_signup_for_limited?: boolean }) {
   if (user.chat_enabled !== false) return
   if (user.can_signup_for_limited)
@@ -475,6 +483,7 @@ export function copilotEntitlementError(user: { chat_enabled?: boolean; can_sign
   return "This GitHub account does not have GitHub Copilot access. It needs an active Copilot subscription or a seat assigned by an organization."
 }
 
+/** copilotBaseURL — documented for Open MAGO Kit API/type reference. */
 export function copilotBaseURL(metadata?: Readonly<Record<string, unknown>>) {
   const endpoint = metadata?.apiEndpoint
   if (typeof endpoint === "string" && endpoint) return endpoint
@@ -505,6 +514,7 @@ type Fetch = (input: Parameters<typeof fetch>[0], init?: RequestInit) => Promise
 
 // Matches the Copilot client: gpt-4o-mini is the "small utility" model; when an account
 // lacks it the request falls through to the regular title path instead of another guess.
+/** utilityTitleModels — documented for Open MAGO Kit API/type reference. */
 export const utilityTitleModels = ["gpt-4o-mini"]
 
 const UtilityCompletion = Schema.Struct({
@@ -520,6 +530,7 @@ const decodeUtilityCompletion = Schema.decodeUnknownEffect(Schema.fromJsonString
 // /chat/completions. Utility titles are Copilot-specific, stateless, non-streaming, and
 // free, so a small request here costs less than a core seam. Trade-offs: no session
 // usage record for the title step (the call bills nothing) and no `http.*` hook visibility.
+/** utilityTitle — documented for Open MAGO Kit API/type reference. */
 export function utilityTitle(
   input: { baseURL: string; token: string; model: string; app: App.Info; fetch?: Fetch },
   request: Pick<SessionTitle, "sessionID" | "system" | "messages" | "options">,
@@ -585,6 +596,7 @@ function applyHeaders(headers: Headers, token: string | undefined, app: App.Info
 
 // Mirrors the Copilot client's X-Interaction-Type vocabulary: the agent loop is the default,
 // nested sessions are subagents, and title/compaction are the two utility overrides.
+/** interactionType — documented for Open MAGO Kit API/type reference. */
 export function interactionType(kind: SessionRequestKind, child: boolean) {
   if (kind === "title") return "conversation-background"
   if (kind === "compaction") return "conversation-compaction"

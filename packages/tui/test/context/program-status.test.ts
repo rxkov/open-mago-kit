@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/context/program-status.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { ProgramStatus } from "@opentui/core"
 import { createRoot, createSignal } from "solid-js"

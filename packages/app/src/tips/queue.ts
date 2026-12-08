@@ -1,11 +1,20 @@
+/**
+ * @file packages/app/src/tips/queue.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { useLanguage } from "@/runtime/i18n/language"
 
+/** TIP_INTERVAL_MS — documented for Open MAGO Kit API/type reference. */
 export const TIP_INTERVAL_MS = 24 * 60 * 60 * 1000
 
+/** FIRST_TIP_DELAY_MS — documented for Open MAGO Kit API/type reference. */
 export const FIRST_TIP_DELAY_MS = 60 * 60 * 1000
 
 type Text = Parameters<ReturnType<typeof useLanguage>["t"]>[0]
 
+/** Tip — documented for Open MAGO Kit API/type reference. */
 export type Tip = {
   id: string
   title: Text
@@ -16,6 +25,7 @@ export type Tip = {
   end?: number
 }
 
+/** TipHistory — documented for Open MAGO Kit API/type reference. */
 export type TipHistory = {
   current: string
   shownAt: number

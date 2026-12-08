@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/platform/notifications.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, test } from "bun:test"
 import { createDesktopNotify } from "./notifications"
 

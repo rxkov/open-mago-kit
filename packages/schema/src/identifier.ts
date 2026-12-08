@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/identifier.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Identifier from "./identifier.js"
 
 const length = 26
@@ -5,14 +11,17 @@ const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
 let lastTimestamp = 0
 let counter = 0
 
+/** ascending — documented for Open MAGO Kit API/type reference. */
 export function ascending() {
   return create(false)
 }
 
+/** descending — documented for Open MAGO Kit API/type reference. */
 export function descending() {
   return create(true)
 }
 
+/** create — documented for Open MAGO Kit API/type reference. */
 export function create(descending: boolean, timestamp = Date.now()) {
   if (timestamp !== lastTimestamp) {
     lastTimestamp = timestamp

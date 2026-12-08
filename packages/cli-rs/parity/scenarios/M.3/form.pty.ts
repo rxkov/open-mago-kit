@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.3/form.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Two forms wait when mini opens the session. The first takes Yes, then the second option, and its review submits
 // the answers; Escape dismisses the second. Both answer 204, and the server's `form.replied` and `form.cancelled`
 // take the forms away.

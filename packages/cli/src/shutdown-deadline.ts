@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/shutdown-deadline.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Teardown } from "@opencode/util/teardown"
 import { Duration, Effect } from "effect"
 

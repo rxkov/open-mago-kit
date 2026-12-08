@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/goal/machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Schema } from "effect"
 import { Goal } from "@opencode/schema/goal"

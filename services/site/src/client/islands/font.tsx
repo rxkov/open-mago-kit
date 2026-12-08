@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/islands/font.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Component } from "solid-js"
 import { Analysis, Kerning, Performance } from "~/component/font/analysis"
 import { Construction, Timeline } from "~/component/font/construction"

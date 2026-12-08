@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/pierre/selection-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SelectedLineRange } from "@pierre/diffs"
 import type { DiffSelectionSide } from "./diff-selection"
 import { isSingleLineSelection } from "./selection-bridge"
@@ -22,6 +28,7 @@ export type FileSelectionState =
   | (Shared & { readonly status: "tapping"; readonly line: number; readonly side: DiffSelectionSide | undefined })
   | { readonly status: "disposed" }
 
+/** FileSelectionEvent — documented for Open MAGO Kit API/type reference. */
 export type FileSelectionEvent =
   | {
       readonly type: "pointer.down"
@@ -41,6 +48,7 @@ export type FileSelectionEvent =
   | { readonly type: "selection.disabled" }
   | { readonly type: "disposed" }
 
+/** FileSelectionEffect — documented for Open MAGO Kit API/type reference. */
 export type FileSelectionEffect =
   | { readonly type: "apply-selection"; readonly range: SelectedLineRange | null }
   | { readonly type: "notify-line-selected"; readonly range: SelectedLineRange | null }
@@ -50,6 +58,7 @@ export type FileSelectionEffect =
       readonly fromNumberDrag: boolean
     }
 
+/** FileSelectionTransition — documented for Open MAGO Kit API/type reference. */
 export type FileSelectionTransition = {
   readonly state: FileSelectionState
   readonly effects: readonly FileSelectionEffect[]
@@ -57,14 +66,18 @@ export type FileSelectionTransition = {
 
 type Active = Exclude<FileSelectionState, { status: "disposed" }>
 
+/** NO_SELECTION_EFFECTS — documented for Open MAGO Kit API/type reference. */
 export const NO_SELECTION_EFFECTS: readonly FileSelectionEffect[] = Object.freeze([])
 
+/** DISPOSED_FILE_SELECTION_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_FILE_SELECTION_STATE: FileSelectionState = Object.freeze({ status: "disposed" })
 
+/** createFileSelectionState — documented for Open MAGO Kit API/type reference. */
 export function createFileSelectionState(): FileSelectionState {
   return { status: "idle", selected: null, attempt: 0 }
 }
 
+/** transitionFileSelection — documented for Open MAGO Kit API/type reference. */
 export function transitionFileSelection(state: FileSelectionState, event: FileSelectionEvent): FileSelectionTransition {
   if (state.status === "disposed") return { state, effects: NO_SELECTION_EFFECTS }
 
@@ -184,6 +197,7 @@ function idle(state: Active, selected: SelectedLineRange | null, attempt: number
   return { status: "idle", selected, attempt }
 }
 
+/** selectSelectedRange — documented for Open MAGO Kit API/type reference. */
 export function selectSelectedRange(state: FileSelectionState) {
   return state.status === "disposed" ? null : state.selected
 }

@@ -1,12 +1,23 @@
+/**
+ * @file packages/ui/src/components/mago-workbench.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show, createMemo, createSignal } from "solid-js"
 import type { JSX } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
 
+/** MagoMode — documented for Open MAGO Kit API/type reference. */
 export type MagoMode = "passive" | "active"
+/** MagoRunState — documented for Open MAGO Kit API/type reference. */
 export type MagoRunState = "queued" | "running" | "completed" | "failed" | "cancelled" | "denied"
+/** MagoSeverity — documented for Open MAGO Kit API/type reference. */
 export type MagoSeverity = "critical" | "high" | "medium" | "low" | "info"
+/** MagoRisk — documented for Open MAGO Kit API/type reference. */
 export type MagoRisk = "low" | "medium" | "high"
 
+/** MagoToolMeta — documented for Open MAGO Kit API/type reference. */
 export type MagoToolMeta = {
   name: string
   label: string
@@ -18,6 +29,7 @@ export type MagoToolMeta = {
   estimatedDurationSec?: number
 }
 
+/** MagoRun — documented for Open MAGO Kit API/type reference. */
 export type MagoRun = {
   id: string
   tool: string
@@ -29,6 +41,7 @@ export type MagoRun = {
   error?: string
 }
 
+/** MagoFinding — documented for Open MAGO Kit API/type reference. */
 export type MagoFinding = {
   id: string
   severity: MagoSeverity
@@ -41,6 +54,7 @@ export type MagoFinding = {
   raw?: unknown
 }
 
+/** MagoWorkbenchProps — documented for Open MAGO Kit API/type reference. */
 export type MagoWorkbenchProps = {
   tools: MagoToolMeta[]
   runs?: MagoRun[]
@@ -124,6 +138,7 @@ function Pill(props: { tone?: "neutral" | "info" | "success" | "warning" | "dang
   )
 }
 
+/** MagoWorkbench — documented for Open MAGO Kit API/type reference. */
 export function MagoWorkbench(props: MagoWorkbenchProps) {
   const [query, setQuery] = createSignal("")
   const [cat, setCat] = createSignal<(typeof CATEGORIES)[number]>("all")

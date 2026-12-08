@@ -1,4 +1,10 @@
 #!/usr/bin/env node
+/**
+ * @file packages/cli/bin/opencode.cjs
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 const childProcess = require("child_process")
 const fs = require("fs")

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/updater/i18n/pa.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "status.label": "اپ ڈیٹ کرو",
   "action.checkNow": "ہن چیک کرو",

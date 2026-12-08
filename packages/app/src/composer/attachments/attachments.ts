@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/attachments/attachments.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { onCleanup, onMount } from "solid-js"
 import { makeEventListener } from "@solid-primitives/event-listener"
 import { createBlobReference } from "@/runtime/persistence/drafts"
@@ -16,6 +22,7 @@ type PromptTarget = {
   set: (prompt: ComposerPrompt, cursor?: number) => void
 }
 
+/** ComposerAttachmentConfig — documented for Open MAGO Kit API/type reference. */
 export type ComposerAttachmentConfig = {
   picker?: (
     options: { defaultPath?: string; multiple?: boolean; accept?: string[] },
@@ -35,6 +42,7 @@ export type ComposerAttachmentConfig = {
   store?: (file: File) => Promise<{ id: string; url: string }>
 }
 
+/** createComposerAttachments — documented for Open MAGO Kit API/type reference. */
 export function createComposerAttachments(
   input: ComposerAttachmentConfig & {
     capture: () => PromptTarget

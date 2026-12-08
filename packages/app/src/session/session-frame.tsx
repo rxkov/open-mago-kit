@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/src/session/session-frame.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ParentProps } from "solid-js"
 
+/** SessionRouteFrame — documented for Open MAGO Kit API/type reference. */
 export function SessionRouteFrame(props: ParentProps<{ padded?: boolean }>) {
   return (
     <div
@@ -14,6 +21,7 @@ export function SessionRouteFrame(props: ParentProps<{ padded?: boolean }>) {
   )
 }
 
+/** SessionPanelFrame — documented for Open MAGO Kit API/type reference. */
 export function SessionPanelFrame(props: ParentProps<{ raised?: boolean }>) {
   return (
     <div

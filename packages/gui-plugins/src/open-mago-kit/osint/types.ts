@@ -1,17 +1,30 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/osint/types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type OsintScreen = "overview" | "catalog" | "run" | "findings" | "graph" | "history"
 
+/** OsintMode — documented for Open MAGO Kit API/type reference. */
 export type OsintMode = "passive" | "active"
 
+/** OsintSource — documented for Open MAGO Kit API/type reference. */
 export type OsintSource = "mago-intel" | "spy" | "native"
 
+/** OsintStatus — documented for Open MAGO Kit API/type reference. */
 export type OsintStatus = "ready" | "declared" | "experimental"
 
+/** OsintRisk — documented for Open MAGO Kit API/type reference. */
 export type OsintRisk = "low" | "medium" | "high"
 
+/** OsintSeverity — documented for Open MAGO Kit API/type reference. */
 export type OsintSeverity = "critical" | "high" | "medium" | "low" | "info"
 
+/** OsintRunState — documented for Open MAGO Kit API/type reference. */
 export type OsintRunState = "queued" | "running" | "completed" | "failed" | "cancelled"
 
+/** OsintTargetType — documented for Open MAGO Kit API/type reference. */
 export type OsintTargetType =
   | "domain"
   | "ip"
@@ -30,6 +43,7 @@ export type OsintTargetType =
   | "wallet"
   | "asn"
 
+/** OsintCategory — documented for Open MAGO Kit API/type reference. */
 export type OsintCategory =
   | "domain"
   | "network"
@@ -43,6 +57,7 @@ export type OsintCategory =
   | "media"
   | "business"
 
+/** OsintModule — documented for Open MAGO Kit API/type reference. */
 export type OsintModule = {
   id: string
   name: string
@@ -58,6 +73,7 @@ export type OsintModule = {
   status: OsintStatus
 }
 
+/** OsintFinding — documented for Open MAGO Kit API/type reference. */
 export type OsintFinding = {
   id: string
   severity: OsintSeverity
@@ -72,6 +88,7 @@ export type OsintFinding = {
   pivots: readonly string[]
 }
 
+/** OsintRun — documented for Open MAGO Kit API/type reference. */
 export type OsintRun = {
   id: string
   target: string
@@ -87,6 +104,7 @@ export type OsintRun = {
   source: OsintSource
 }
 
+/** OsintGraphNode — documented for Open MAGO Kit API/type reference. */
 export type OsintGraphNode = {
   id: string
   label: string
@@ -94,17 +112,20 @@ export type OsintGraphNode = {
   severity?: OsintSeverity
 }
 
+/** OsintGraphEdge — documented for Open MAGO Kit API/type reference. */
 export type OsintGraphEdge = {
   from: string
   to: string
   label: string
 }
 
+/** OsintGraph — documented for Open MAGO Kit API/type reference. */
 export type OsintGraph = {
   nodes: readonly OsintGraphNode[]
   edges: readonly OsintGraphEdge[]
 }
 
+/** OsintStats — documented for Open MAGO Kit API/type reference. */
 export type OsintStats = {
   modules: number
   activeRuns: number
@@ -113,12 +134,14 @@ export type OsintStats = {
   coverage: number
 }
 
+/** OsintProfileSignal — documented for Open MAGO Kit API/type reference. */
 export type OsintProfileSignal = {
   label: string
   value: string
   risk: OsintRisk
 }
 
+/** OsintProfile — documented for Open MAGO Kit API/type reference. */
 export type OsintProfile = {
   target: string
   targetType: OsintTargetType
@@ -126,6 +149,7 @@ export type OsintProfile = {
   signals: readonly OsintProfileSignal[]
 }
 
+/** OsintContextNote — documented for Open MAGO Kit API/type reference. */
 export type OsintContextNote = {
   id: string
   title: string
@@ -134,6 +158,7 @@ export type OsintContextNote = {
   createdAt: string
 }
 
+/** OsintWorkbenchProps — documented for Open MAGO Kit API/type reference. */
 export type OsintWorkbenchProps = {
   t: (key: string, vars?: Record<string, string>) => string
   screen?: OsintScreen

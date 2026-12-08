@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/regression/menu-scrollbars.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test, type Locator, type Page } from "@playwright/test"
 import { openPaletteWorkspace, paletteSession } from "../utils/command-palette"
 import { openSettings } from "../utils/workspace"

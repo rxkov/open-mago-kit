@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/tabs/project-sessions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { startTransition } from "solid-js"
 import type { SessionInfo } from "@opencode/client/promise"
 import { useGlobal, type ServerCtx } from "@/runtime/server/runtime"
@@ -5,6 +11,7 @@ import { ServerConnection } from "@/runtime/server/registry"
 import { useTabs, type Tab } from "./tabs"
 
 // A linked worktree can live outside the project's root directory.
+/** tabProjectDirectory — documented for Open MAGO Kit API/type reference. */
 export function tabProjectDirectory(ctx: ServerCtx | undefined, tab: Tab, cached?: string, routedID?: string) {
   const session =
     tab.type === "session" ? ctx?.data.session.get(routedID ?? tab.routeSessionId ?? tab.sessionId) : undefined
@@ -21,6 +28,7 @@ export function tabProjectDirectory(ctx: ServerCtx | undefined, tab: Tab, cached
   )
 }
 
+/** createProjectSessionActions — documented for Open MAGO Kit API/type reference. */
 export function createProjectSessionActions() {
   const global = useGlobal()
 

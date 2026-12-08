@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/store-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Mutable } from "@opencode/plugin/gui"
 
 /** A `Persisted` write, kept as data while it waits. */
@@ -14,12 +20,14 @@ export type StoreLoadState<T> =
   | { readonly status: "failed" }
   | { readonly status: "disposed" }
 
+/** StoreLoadEvent — documented for Open MAGO Kit API/type reference. */
 export type StoreLoadEvent<T> =
   | { readonly type: "write"; readonly write: StoreWrite<T> }
   | { readonly type: "loaded" }
   | { readonly type: "failed"; readonly cause: unknown }
   | { readonly type: "disposed" }
 
+/** StoreLoadEffect — documented for Open MAGO Kit API/type reference. */
 export type StoreLoadEffect<T> =
   /**
    * `hydrated`: the writes that waited for the read. Each applies on its own, so an invalid one cannot keep the rest
@@ -29,6 +37,7 @@ export type StoreLoadEffect<T> =
   /** Settles the load as failed; `log` reports a real failure rather than a disposal. */
   | { readonly type: "reject"; readonly cause: unknown; readonly log: boolean }
 
+/** StoreLoadTransition — documented for Open MAGO Kit API/type reference. */
 export type StoreLoadTransition<T> = {
   readonly state: StoreLoadState<T>
   readonly effects: readonly StoreLoadEffect<T>[]
@@ -39,6 +48,7 @@ export function createStoreLoadState<T>(async: boolean): StoreLoadState<T> {
   return async ? { status: "loading", queue: [] } : { status: "ready" }
 }
 
+/** transitionStoreLoad — documented for Open MAGO Kit API/type reference. */
 export function transitionStoreLoad<T>(state: StoreLoadState<T>, event: StoreLoadEvent<T>): StoreLoadTransition<T> {
   if (state.status === "disposed") return step(state)
 
@@ -76,27 +86,32 @@ export type DeferredStoreState<H, T> =
   | { readonly status: "open"; readonly handle: H }
   | { readonly status: "disposed" }
 
+/** DeferredStoreEvent — documented for Open MAGO Kit API/type reference. */
 export type DeferredStoreEvent<H, T> =
   /** The store currently open, if any. */
   | { readonly type: "sync"; readonly handle: H | undefined }
   | { readonly type: "write"; readonly write: StoreWrite<T> }
   | { readonly type: "disposed" }
 
+/** DeferredStoreEffect — documented for Open MAGO Kit API/type reference. */
 export type DeferredStoreEffect<H, T> =
   /** The writes that waited: each applies on its own, in order. */
   | { readonly type: "handover"; readonly handle: H; readonly writes: readonly StoreWrite<T>[] }
   /** A write to the open store, which throws to its caller. */
   | { readonly type: "forward"; readonly handle: H; readonly write: StoreWrite<T> }
 
+/** DeferredStoreTransition — documented for Open MAGO Kit API/type reference. */
 export type DeferredStoreTransition<H, T> = {
   readonly state: DeferredStoreState<H, T>
   readonly effects: readonly DeferredStoreEffect<H, T>[]
 }
 
+/** createDeferredStoreState — documented for Open MAGO Kit API/type reference. */
 export function createDeferredStoreState<H, T>(): DeferredStoreState<H, T> {
   return { status: "pending", queue: [] }
 }
 
+/** transitionDeferredStore — documented for Open MAGO Kit API/type reference. */
 export function transitionDeferredStore<H, T>(
   state: DeferredStoreState<H, T>,
   event: DeferredStoreEvent<H, T>,

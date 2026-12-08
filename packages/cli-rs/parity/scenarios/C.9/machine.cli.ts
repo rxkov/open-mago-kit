@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.9/machine.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `machine` against the registered service: `add` prints only the join string off a terminal and sends the server's
 // URLs as link addresses, reachable ones first (or the `--url` given alone); `list` aligns its columns and says how
 // each connected machine connects; `remove` confirms; the bare group prints its help.

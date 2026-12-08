@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/mini.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Context, Effect, FileSystem, Option } from "effect"
 import { Commands } from "../commands"
 import { Runtime } from "../../framework/runtime"

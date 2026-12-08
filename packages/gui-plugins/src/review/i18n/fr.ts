@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/fr.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "Revue",
   "tab.count.one": "{{count}} fichier modifié",

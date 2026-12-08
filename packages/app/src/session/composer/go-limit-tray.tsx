@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/go-limit-tray.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, on, onCleanup, Show } from "solid-js"
 import { Option, Schema } from "effect"
 import type { SessionStepFailed } from "@opencode/client/promise"
@@ -37,6 +43,7 @@ function goLimit(locale: string, event: SessionStepFailed): GoLimit {
 
 // A tray that grows out from under the composer, like the queue panel, when an OpenCode Go subscriber reaches a usage
 // limit: when Go is back, and how to keep going now.
+/** SessionGoLimitTray — documented for Open MAGO Kit API/type reference. */
 export function SessionGoLimitTray(props: {
   sessionID: string | undefined
   selection: () => ModelSelection | undefined

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/animated-presence.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, onCleanup, untrack, type Accessor } from "solid-js"
 import {
   createAnimatedPresenceState,
@@ -9,6 +15,7 @@ import {
 } from "./presence-machine"
 import { createPresence } from "./presence"
 
+/** createAnimatedPresence — documented for Open MAGO Kit API/type reference. */
 export function createAnimatedPresence<T>(
   value: Accessor<T | undefined>,
   element: Accessor<HTMLElement | null>,

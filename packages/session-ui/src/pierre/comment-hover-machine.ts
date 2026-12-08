@@ -1,5 +1,12 @@
+/**
+ * @file packages/session-ui/src/pierre/comment-hover-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type HoverCommentSide = "additions" | "deletions"
 
+/** HoverCommentLine — documented for Open MAGO Kit API/type reference. */
 export type HoverCommentLine = {
   readonly lineNumber: number
   readonly side?: HoverCommentSide
@@ -24,12 +31,16 @@ export type HoverCommentSync = {
   side: HoverCommentSide | undefined
 }
 
+/** HoverCommentEvent — documented for Open MAGO Kit API/type reference. */
 export type HoverCommentEvent = Readonly<HoverCommentSync> | { readonly type: "disposed" }
 
+/** INITIAL_HOVER_COMMENT_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_HOVER_COMMENT_STATE: HoverCommentState = Object.freeze({ status: "tracking", line: undefined })
 
+/** DISPOSED_HOVER_COMMENT_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_HOVER_COMMENT_STATE: HoverCommentState = Object.freeze({ status: "disposed" })
 
+/** transitionHoverComment — documented for Open MAGO Kit API/type reference. */
 export function transitionHoverComment(state: HoverCommentState, event: HoverCommentEvent): HoverCommentState {
   if (state.status === "disposed") return state
 
@@ -48,6 +59,7 @@ export function selectHoverActive(state: HoverCommentState) {
   return state.status !== "disposed"
 }
 
+/** selectHoverLine — documented for Open MAGO Kit API/type reference. */
 export function selectHoverLine(state: HoverCommentState) {
   return state.status === "disposed" ? undefined : state.line
 }

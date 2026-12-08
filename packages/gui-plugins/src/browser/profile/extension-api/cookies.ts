@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/cookies.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import type { Cookie, Extension, Session } from "electron"
 import { cookieURL, PROBE_COOKIE } from "../cookie"

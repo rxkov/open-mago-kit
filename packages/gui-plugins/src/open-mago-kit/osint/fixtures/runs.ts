@@ -1,5 +1,12 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/osint/fixtures/runs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { OsintRun } from "../types"
 
+/** osintRuns — documented for Open MAGO Kit API/type reference. */
 export const osintRuns: readonly OsintRun[] = [
   { id: "RUN-1042", target: "mago.team", targetType: "domain", module: "dns_deep", category: "domain", mode: "passive", state: "completed", startedAt: "2026-05-15T09:03:10Z", durationMs: 8420, findings: 1, message: "DNS records collected; 1 security warning.", source: "mago-intel" },
   { id: "RUN-1043", target: "mago.team", targetType: "domain", module: "cert_transparency", category: "domain", mode: "passive", state: "completed", startedAt: "2026-05-15T09:05:40Z", durationMs: 12100, findings: 2, message: "CT logs parsed; 2 new SANs.", source: "spy" },

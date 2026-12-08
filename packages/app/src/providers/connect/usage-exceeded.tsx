@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/connect/usage-exceeded.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { usePlatform } from "@/runtime/platform/platform"
 import { useLanguage } from "@/runtime/i18n/language"
 import { Button } from "@opencode/ui/button"
@@ -5,6 +11,7 @@ import { useDialog } from "@opencode/ui/context/dialog"
 import { Dialog, DialogBody, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
 import { children, JSX } from "solid-js"
 
+/** DialogGoUpsellProps — documented for Open MAGO Kit API/type reference. */
 export type DialogGoUpsellProps = {
   title: string
   description: JSX.Element
@@ -15,6 +22,7 @@ export type DialogGoUpsellProps = {
   onClose?: (dontShowAgain?: boolean) => void
 }
 
+/** DialogUsageExceeded — documented for Open MAGO Kit API/type reference. */
 export function DialogUsageExceeded(props: DialogGoUpsellProps) {
   const dialog = useDialog()
   const language = useLanguage()

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.4/mono-keyboard.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `/settings` switches Mono on at runtime: mono turns the Kitty keyboard off (`onMonoChange`), as the keyboard
 // sequences show. Core 0.9.4 queries the flags once more after it pushes them (parity/deviations/OT094-kitty-requery.md).
 import { definePty } from "../../pty/run"

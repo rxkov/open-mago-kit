@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/routes/embed/[section].tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Link, Meta, Title } from "@solidjs/meta"
 import { createAsync, query, useLocation, useParams } from "@solidjs/router"
 import { createEffect, createMemo, createSignal, onCleanup, onMount, Show } from "solid-js"

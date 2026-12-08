@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/updater/platform.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { execFile } from "node:child_process"
 import { promisify } from "node:util"
 import { app, autoUpdater } from "electron"
@@ -13,6 +19,7 @@ const restartTimeout = 10_000
 
 const unpackTimeout = 120_000
 
+/** DesktopPlatform — documented for Open MAGO Kit API/type reference. */
 export type DesktopPlatform = Platform & {
   /** Updates whether a downloaded update installs automatically when the app quits. */
   readonly setInstallOnQuit: (enabled: boolean) => void
@@ -20,6 +27,7 @@ export type DesktopPlatform = Platform & {
   readonly isPendingQuitInstall: () => boolean
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = Effect.fn("Updater.platform")(function* (
   channel: string,
   options: {

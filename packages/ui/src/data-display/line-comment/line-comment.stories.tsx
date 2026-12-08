@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/data-display/line-comment/line-comment.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, Show } from "solid-js"
 import { LineCommentEditor, LineComment, LineCommentOverflowIcon, type LineCommentEditorProps } from "./line-comment"
 import { Menu } from "../../navigation/menu/menu"
@@ -34,6 +40,7 @@ export default {
   },
 }
 
+/** Display — documented for Open MAGO Kit API/type reference. */
 export const Display = {
   args: { comment: "Consider guarding against empty arrays.", selection: "", actions: true, clickable: false },
   render: (args: { comment: string; selection: string; actions: boolean; clickable: boolean }) => {
@@ -76,11 +83,13 @@ export const Display = {
   },
 }
 
+/** DisplayWithoutActions — documented for Open MAGO Kit API/type reference. */
 export const DisplayWithoutActions = {
   args: { ...Display.args, actions: false },
   render: Display.render,
 }
 
+/** DisplayMultiline — documented for Open MAGO Kit API/type reference. */
 export const DisplayMultiline = {
   args: {
     ...DisplayWithoutActions.args,
@@ -116,6 +125,7 @@ const editor = {
   popover: false,
 }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export const Editor = {
   args: editor,
   argTypes: {
@@ -206,6 +216,7 @@ export const Editor = {
   },
 }
 
+/** EditorFilled — documented for Open MAGO Kit API/type reference. */
 export const EditorFilled = {
   args: { ...editor, autofocus: false, value: "Use a sentinel or early return when the list is empty." },
   render: Editor.render,
@@ -255,6 +266,7 @@ export const EditorCompactEmptySteer = {
   render: Editor.render,
 }
 
+/** EditorCompactSubmitting — documented for Open MAGO Kit API/type reference. */
 export const EditorCompactSubmitting = {
   args: { ...EditorCompactSteer.args, submitting: true },
   render: Editor.render,
@@ -266,16 +278,19 @@ export const EditorDefaultSend = {
   render: Editor.render,
 }
 
+/** EditorDefaultSteer — documented for Open MAGO Kit API/type reference. */
 export const EditorDefaultSteer = {
   args: { ...EditorDefaultSend.args, delivery: "steer" },
   render: Editor.render,
 }
 
+/** EditorDefaultQueue — documented for Open MAGO Kit API/type reference. */
 export const EditorDefaultQueue = {
   args: { ...EditorDefaultSend.args, delivery: "queue" },
   render: Editor.render,
 }
 
+/** EditorDefaultSendUnavailable — documented for Open MAGO Kit API/type reference. */
 export const EditorDefaultSendUnavailable = {
   args: { ...EditorDefaultSteer.args, sendUnavailable: true },
   render: Editor.render,

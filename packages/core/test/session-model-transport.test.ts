@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/session-model-transport.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { AIError, HttpContext, InvalidRequestError, TransportError } from "@opencode/ai/effect"
 import type {

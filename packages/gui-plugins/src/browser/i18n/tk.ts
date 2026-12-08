@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/i18n/tk.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.open": "Brauzeri açyň",
   "command.reload": "Brauzer sahypasyny täzeden ýükläň",

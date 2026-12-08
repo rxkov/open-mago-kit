@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/lib/websearch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as TestWebSearch from "./websearch"
 
 import { Context, Deferred, Effect, Layer } from "effect"
@@ -9,6 +15,7 @@ import { KV } from "@opencode/core/kv"
 import { WebSearch } from "@opencode/core/websearch"
 import type { Session } from "@opencode/schema/session"
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends WebSearch.Interface {
   readonly queries: readonly WebSearch.Input[]
   readonly sessionIDs: readonly (Session.ID | undefined)[]
@@ -16,8 +23,10 @@ export interface Interface extends WebSearch.Interface {
   readonly wait: (count: number) => Effect.Effect<void>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("test/WebSearch") {}
 
+/** httpError — documented for Open MAGO Kit API/type reference. */
 export function httpError(status = 429, retryAfter?: string, url = "https://search.example.com") {
   const request = HttpClientRequest.post(url)
   return new HttpClientError.HttpClientError({
@@ -33,6 +42,7 @@ export function httpError(status = 429, retryAfter?: string, url = "https://sear
 
 // No providers are installed: tests register local executors through transform.
 // The normal Bus and KV implementations use the default in-memory database.
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effectContext(
   Effect.gen(function* () {
     const context = yield* Layer.build(AppNodeBuilder.build(LayerNode.group([WebSearch.node, Bus.node, KV.node])))

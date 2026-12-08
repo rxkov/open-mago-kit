@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/P.2/fence-margin.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The rows around the built-in LaTeX and Mermaid fences in the transcript: a paragraph then a formula, a formula then
 // a paragraph, two formulas in a row, a list then a diagram, and a diagram that ends the text. TS's renderers set one
 // row of top margin on top of Core 0.9.4's row between blocks, so TS has two blank rows above each fence that follows

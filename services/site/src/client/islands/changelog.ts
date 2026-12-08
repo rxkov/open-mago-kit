@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/islands/changelog.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { carouselDrag, revealChosenFilter, timelineRail } from "~/component/site/changelog-motion"
 import { inlineKey } from "~/lib/direction"
 import { $, $$, reducedMotion, t, target } from "../dom"

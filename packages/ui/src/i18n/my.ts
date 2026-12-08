@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/i18n/my.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const dict = {
   "ui.sessionReview.title": "စက်ရှင် အပြောင်းအလဲများ",
   "ui.sessionReview.title.git": "Git အပြောင်းအလဲများ",

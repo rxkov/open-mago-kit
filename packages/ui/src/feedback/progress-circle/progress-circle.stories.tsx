@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/feedback/progress-circle/progress-circle.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For } from "solid-js"
 import { ProgressCircle, type ProgressCircleProps } from "./progress-circle"
 
@@ -16,8 +22,10 @@ export default {
   },
 }
 
+/** Playground — documented for Open MAGO Kit API/type reference. */
 export const Playground = {}
 
+/** Progress — documented for Open MAGO Kit API/type reference. */
 export const Progress = {
   args: { percentage: 50 },
   render: (props: ProgressCircleProps) => (
@@ -29,6 +37,7 @@ export const Progress = {
   ),
 }
 
+/** Sizes — documented for Open MAGO Kit API/type reference. */
 export const Sizes = {
   render: (props: ProgressCircleProps) => (
     <div style={{ display: "flex", gap: "16px", "align-items": "center" }}>
@@ -39,6 +48,7 @@ export const Sizes = {
   ),
 }
 
+/** Indicator — documented for Open MAGO Kit API/type reference. */
 export const Indicator = {
   args: { appearance: "indicator" },
   render: (props: ProgressCircleProps) => (

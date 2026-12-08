@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/panel-motion.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { batch, createEffect, createMemo, createSignal, on, onCleanup, untrack, type Accessor } from "solid-js"
 import { ease, frameLoop, prefersReducedMotion, Spring, type DurationOptions } from "@opencode/ui/motion"
 import { motionTimeScale } from "@opencode/ui/motion-tuning"
@@ -23,6 +29,7 @@ const [flights, setFlights] = createSignal(0)
 // panel grows.
 const [resizing, setResizing] = createSignal(false)
 
+/** panelsMoving — documented for Open MAGO Kit API/type reference. */
 export const panelsMoving = () => flights() > 0 || resizing()
 
 /** Pass to a resize handle's `onDraggingChange` when its drag moves a panel that can hold a native view. */

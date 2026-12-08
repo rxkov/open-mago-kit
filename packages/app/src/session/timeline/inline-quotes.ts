@@ -1,4 +1,11 @@
+/**
+ * @file packages/app/src/session/timeline/inline-quotes.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Inline quotes in user messages ship to local and dev builds first; beta and prod keep the comment cards until the
 // layout is tried in a release.
+/** inlineQuotes — documented for Open MAGO Kit API/type reference. */
 export const inlineQuotes =
   import.meta.env.DEV || ["local", "dev"].includes(import.meta.env.VITE_OPENCODE_CHANNEL ?? "")

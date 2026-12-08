@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.9/pair-loopback.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `pair` when every URL is a loopback address: no QR code. The expiry rounds to whole minutes.
 import { defineCli } from "../../cli/run"
 import { env, info, masked, register } from "../C.8/fixture"

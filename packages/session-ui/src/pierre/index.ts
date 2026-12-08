@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/pierre/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   DiffLineAnnotation,
   FileContents,
@@ -14,8 +20,10 @@ import quoteHighlightStyles from "../components/quote-highlight.css?inline"
 registerCustomTheme(OpenCodeTheme.name, () => Promise.resolve(OpenCodeTheme), "zed")
 
 // Viewers and worker pools must agree: the pool's options win whenever it renders.
+/** highlightOptions — documented for Open MAGO Kit API/type reference. */
 export const highlightOptions = { theme: OpenCodeTheme.name, preferredHighlighter: "highlights" } as const
 
+/** DiffProps — documented for Open MAGO Kit API/type reference. */
 export type DiffProps<T = {}> = FileDiffOptions<T, undefined> & {
   before: FileContents
   after: FileContents
@@ -311,6 +319,7 @@ ${quoteHighlightStyles}
 
 `
 
+/** createDefaultOptions — documented for Open MAGO Kit API/type reference. */
 export function createDefaultOptions<T>(style: FileDiffOptions<T, undefined>["diffStyle"]) {
   return {
     ...highlightOptions,
@@ -331,6 +340,7 @@ export function createDefaultOptions<T>(style: FileDiffOptions<T, undefined>["di
   } as const
 }
 
+/** styleVariables — documented for Open MAGO Kit API/type reference. */
 export const styleVariables = {
   "--diffs-font-family": "var(--font-family-mono)",
   "--diffs-font-size": "var(--font-size-small)",

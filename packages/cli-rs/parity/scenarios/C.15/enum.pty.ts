@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.15/enum.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `session list --wizard`: an integer flag (a non-number beeps, a number is kept) and a choice flag.
 import { definePty } from "../../pty/run"
 import { list, location, sessions } from "../C.2/fixture"

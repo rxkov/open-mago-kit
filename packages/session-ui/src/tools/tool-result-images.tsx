@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/tools/tool-result-images.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useDialog } from "@opencode/ui/context/dialog"
 import { useI18n } from "@opencode/ui/context/i18n"
 import { Icon } from "@opencode/ui/icon"
@@ -9,6 +15,7 @@ import { createAttachmentMedia } from "../message/attachment-media"
 import { resolveToolImageTarget } from "../message/attachment-media-machine"
 import type { currentToolImages } from "../message/current-tool-state"
 
+/** ToolImage — documented for Open MAGO Kit API/type reference. */
 export type ToolImage = ReturnType<typeof currentToolImages>[number]
 
 /**

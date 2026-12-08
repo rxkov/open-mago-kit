@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/plugins/luau-hello/tui.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The Luau quick start's TypeScript twin: `/hello` shows a toast, and a muted line closes the home
 // footer. parity/scenarios/P.luau/hello.pty.ts installs this file beside the Luau plugin
 // (`crates/plugin/examples/luau/hello`) in one `plugins` directory: TS loads `tui.tsx`, Rust with

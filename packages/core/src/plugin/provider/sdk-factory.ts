@@ -1,7 +1,14 @@
+/**
+ * @file packages/core/src/plugin/provider/sdk-factory.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { Npm } from "@opencode/util/npm"
 import { importModule, resolveModule } from "@opencode/util/runtime-import"
 
+/** loadSDKFactory — documented for Open MAGO Kit API/type reference. */
 export const loadSDKFactory = Effect.fnUntraced(function* (npm: Npm.Interface, packageName: string) {
   const installedPath = packageName.startsWith("file://")
     ? packageName

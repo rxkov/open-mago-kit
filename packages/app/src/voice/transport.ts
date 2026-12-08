@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/voice/transport.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { OpenCodeClient } from "@opencode/client/promise"
 import { uuid } from "@opencode/util/uuid"
 import { decodeEvent, type VoiceEvent } from "./protocol"
@@ -14,6 +20,7 @@ import {
   type VoiceTransportEvent,
 } from "./transport-machine"
 
+/** VoiceFailure — documented for Open MAGO Kit API/type reference. */
 export class VoiceFailure extends Error {
   constructor(readonly reason: VoiceJoinFailure | "dropped") {
     super(reason)

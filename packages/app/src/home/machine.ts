@@ -1,13 +1,21 @@
+/**
+ * @file packages/app/src/home/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ServerConnection } from "@/runtime/server/registry"
 import { toggleHomeProjectSelection } from "@/shell/layout/helpers"
 import type { HomeProjectSelection } from "@/shell/state/layout"
 import { pathKey } from "@/workspaces/path-key"
 
+/** HomeProjectItem — documented for Open MAGO Kit API/type reference. */
 export type HomeProjectItem = {
   readonly id: string
   readonly worktree: string
 }
 
+/** HomeServerSnapshot — documented for Open MAGO Kit API/type reference. */
 export type HomeServerSnapshot = {
   readonly key: ServerConnection.Key
   readonly failed: boolean
@@ -17,6 +25,7 @@ export type HomeServerSnapshot = {
   readonly usedProjects: readonly HomeProjectItem[]
 }
 
+/** HomeEnvSnapshot — documented for Open MAGO Kit API/type reference. */
 export type HomeEnvSnapshot = {
   /** The stored layout, the stored servers and the servers plugins contribute have all loaded. */
   readonly hydrated: boolean
@@ -69,6 +78,7 @@ export type HomeSelectionState =
     })
   | { readonly status: "disposed" }
 
+/** HomeSelectionEvent — documented for Open MAGO Kit API/type reference. */
 export type HomeSelectionEvent =
   | { readonly type: "env.synced"; readonly env: HomeEnvSnapshot }
   | { readonly type: "server.focused"; readonly server: ServerConnection.Key }
@@ -78,6 +88,7 @@ export type HomeSelectionEvent =
   | { readonly type: "worktrees.listed"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** HomeSelectionEffect — documented for Open MAGO Kit API/type reference. */
 export type HomeSelectionEffect =
   | { readonly type: "selection.persist"; readonly selection: HomeProjectSelection }
   | {
@@ -94,6 +105,7 @@ export type HomeSelectionEffect =
     }
   | { readonly type: "worktrees.refresh"; readonly server: ServerConnection.Key; readonly projectID: string }
 
+/** HomeSelectionTransition — documented for Open MAGO Kit API/type reference. */
 export type HomeSelectionTransition = {
   readonly state: HomeSelectionState
   readonly effects: readonly HomeSelectionEffect[]
@@ -107,6 +119,7 @@ const DISPOSED: HomeSelectionState = Object.freeze({ status: "disposed" })
 
 const NONE: readonly HomeSelectionEffect[] = Object.freeze([])
 
+/** INITIAL_HOME_SELECTION_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_HOME_SELECTION_STATE: HomeSelectionState = Object.freeze({
   status: "hydrating",
   issued: 0,
@@ -117,6 +130,7 @@ export const INITIAL_HOME_SELECTION_STATE: HomeSelectionState = Object.freeze({
   override: undefined,
 })
 
+/** transitionHomeSelection — documented for Open MAGO Kit API/type reference. */
 export function transitionHomeSelection(state: HomeSelectionState, event: HomeSelectionEvent): HomeSelectionTransition {
   if (state.status === "disposed") return { state, effects: NONE }
 
@@ -182,6 +196,7 @@ export function selectHomeSelection(state: HomeSelectionState): HomeProjectSelec
   return { server: entry.key, directory: findProject(entry, target.directory)?.worktree ?? target.directory }
 }
 
+/** sameHomeSelection — documented for Open MAGO Kit API/type reference. */
 export function sameHomeSelection(a: HomeProjectSelection | undefined, b: HomeProjectSelection | undefined) {
   return a?.server === b?.server && a?.directory === b?.directory
 }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/electron-history.fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
 import electron from "electron"

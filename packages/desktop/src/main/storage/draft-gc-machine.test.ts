@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/storage/draft-gc-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   BLOB_GRACE_MS,

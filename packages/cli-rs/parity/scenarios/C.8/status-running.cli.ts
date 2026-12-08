@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.8/status-running.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `service status` of a registered service that answers: its URL.
 import { defineCli } from "../../cli/run"
 import { env, info, only, register } from "./fixture"

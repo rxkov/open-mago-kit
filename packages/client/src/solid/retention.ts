@@ -1,6 +1,13 @@
+/**
+ * @file packages/client/src/solid/retention.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, untrack, type Accessor } from "solid-js"
 import type { Data } from "./data"
 
+/** createSessionRetention — documented for Open MAGO Kit API/type reference. */
 export function createSessionRetention(input: {
   session: Pick<Data["session"], "list" | "root" | "evict"> & {
     message?: Pick<Data["session"]["message"], "list">

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/permission/policy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PermissionPolicy from "./policy.js"
 
 import type { Permission } from "@opencode/schema/permission"
@@ -19,6 +25,7 @@ export function isUniversalPattern(pattern: string): boolean {
   return /^\*+(?: \*)?$/.test(pattern)
 }
 
+/** Deny — documented for Open MAGO Kit API/type reference. */
 export interface Deny {
   readonly action: string
   readonly resource: string
@@ -36,12 +43,14 @@ export type Policy =
   | { readonly _tag: "restrict"; readonly base: Policy; readonly denies: ReadonlyArray<Deny> }
   | { readonly _tag: "fallback"; readonly base: Policy; readonly secondary: Policy }
 
+/** empty — documented for Open MAGO Kit API/type reference. */
 export const empty: Policy = { _tag: "rules", rules: [] }
 
 function isEmpty(policy: Policy): boolean {
   return policy._tag === "rules" && policy.rules.length === 0
 }
 
+/** fromRules — documented for Open MAGO Kit API/type reference. */
 export function fromRules(...rulesets: Permission.Ruleset[]): Policy {
   return { _tag: "rules", rules: rulesets.flat() }
 }
@@ -100,6 +109,7 @@ function evaluateRule(policy: Policy, action: string, resource: string): Permiss
   }
 }
 
+/** evaluate — documented for Open MAGO Kit API/type reference. */
 export function evaluate(policy: Policy, action: string, resource: string): Permission.Rule {
   return evaluateRule(policy, action, resource) ?? { action, resource: "*", effect: "ask" }
 }

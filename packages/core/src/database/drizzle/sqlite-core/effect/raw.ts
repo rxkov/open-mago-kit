@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/drizzle/sqlite-core/effect/raw.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /* oxlint-disable */
 import type * as Effect from "effect/Effect"
 import { applyEffectWrapper, type QueryEffectHKTBase } from "drizzle-orm/effect-core/query-effect"
@@ -9,11 +15,13 @@ import type { SQLiteDialect } from "drizzle-orm/sqlite-core/dialect"
 
 type SQLiteEffectRawAction = "all" | "get" | "values" | "run"
 
+/** SQLiteEffectRaw — documented for Open MAGO Kit API/type reference. */
 export interface SQLiteEffectRaw<TResult, TEffectHKT extends QueryEffectHKTBase = QueryEffectHKTBase>
   extends Effect.Effect<TResult, TEffectHKT["error"], TEffectHKT["context"]>,
     RunnableQuery<TResult, "sqlite">,
     SQLWrapper {}
 
+/** SQLiteEffectRaw — documented for Open MAGO Kit API/type reference. */
 export class SQLiteEffectRaw<TResult, TEffectHKT extends QueryEffectHKTBase = QueryEffectHKTBase>
   implements RunnableQuery<TResult, "sqlite">, SQLWrapper, PreparedQuery
 {

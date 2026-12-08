@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/ro.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "Afișează sau ascunde bara de depanare",
   providerAriaLabel: "Diagnosticarea performanței furnizorului",

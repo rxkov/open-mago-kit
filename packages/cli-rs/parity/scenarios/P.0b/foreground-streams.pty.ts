@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/P.0b/foreground-streams.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A plugin's program in the foreground has the terminal on all three standard streams, so its stderr shows and a
 // program that asks `isatty` takes the interactive path; input it leaves unread is
 // dropped and does not reach the composer once the TUI is back. Rust only.

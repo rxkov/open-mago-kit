@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_xxe_probe.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.xxe_probe import CANARY, probe_xxe
 
 

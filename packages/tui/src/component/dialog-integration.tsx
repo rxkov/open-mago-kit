@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-integration.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ScrollBoxRenderable, TextareaRenderable } from "@opentui/core"
 import { useTerminalDimensions } from "@opentui/solid"
 import type {
@@ -67,6 +73,7 @@ const SUBMIT = Symbol("submit")
 const OAUTH_CODE = /[A-Z0-9]{4}-[A-Z0-9]{4,5}/
 
 // OpenCode Go connects through OpenCode, so it's only listed for people who already saved a Go key.
+/** integrationOptions — documented for Open MAGO Kit API/type reference. */
 export function integrationOptions(list: IntegrationInfo[]) {
   return list
     .filter((integration) => integration.id !== "opencode-go" || credentialConnections(integration).length > 0)
@@ -78,12 +85,14 @@ export function integrationOptions(list: IntegrationInfo[]) {
     )
 }
 
+/** connectMethods — documented for Open MAGO Kit API/type reference. */
 export function connectMethods(integration: IntegrationInfo): ConnectMethod[] {
   return integration.methods
     .filter((method): method is ConnectMethod => method.type !== "env")
     .toSorted((a, b) => Number(a.type === "key") - Number(b.type === "key"))
 }
 
+/** credentialConnections — documented for Open MAGO Kit API/type reference. */
 export function credentialConnections(integration: IntegrationInfo) {
   return integration.connections.filter(
     (connection): connection is Extract<ConnectionInfo, { type: "credential" }> => connection.type === "credential",
@@ -91,6 +100,7 @@ export function credentialConnections(integration: IntegrationInfo) {
 }
 
 // A count keeps several long labels from squeezing the integration name off the row.
+/** connectionSummary — documented for Open MAGO Kit API/type reference. */
 export function connectionSummary(integration: IntegrationInfo) {
   const connections = integration.connections
   if (connections.length > 1) return `${connections.length} connections`
@@ -99,6 +109,7 @@ export function connectionSummary(integration: IntegrationInfo) {
   return connection.type === "credential" ? connection.label : `$${connection.name}`
 }
 
+/** DialogIntegration — documented for Open MAGO Kit API/type reference. */
 export function DialogIntegration(
   props: { onConnected?: OnIntegrationConnected; integrationID?: string; autoConnect?: boolean } = {},
 ) {

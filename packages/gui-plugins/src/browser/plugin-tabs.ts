@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/plugin-tabs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Browser } from "@opencode/plugin-browser/rpc"
 import { PluginTabHandle } from "./ipc"
 

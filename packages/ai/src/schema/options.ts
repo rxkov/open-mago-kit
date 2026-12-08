@@ -1,11 +1,20 @@
+/**
+ * @file packages/ai/src/schema/options.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { ModelID, ProviderID } from "./ids.js"
 import type { AnyRoute, CompactionOperations } from "../route/client.js"
 import { isRecord } from "../utils/record.js"
 
+/** JsonSchema — documented for Open MAGO Kit API/type reference. */
 export const JsonSchema = Schema.Record(Schema.String, Schema.Unknown)
+/** JsonSchema — documented for Open MAGO Kit API/type reference. */
 export type JsonSchema = Schema.Schema.Type<typeof JsonSchema>
 
+/** mergeJsonRecords — documented for Open MAGO Kit API/type reference. */
 export const mergeJsonRecords = (
   ...items: ReadonlyArray<Record<string, unknown> | undefined>
 ): Record<string, unknown> | undefined => {
@@ -36,20 +45,26 @@ const mergeStringRecords = (
   return Object.keys(result).length === 0 ? undefined : result
 }
 
+/** ProviderOptions — documented for Open MAGO Kit API/type reference. */
 export const ProviderOptions = Schema.Record(Schema.String, Schema.Unknown)
+/** ProviderOptions — documented for Open MAGO Kit API/type reference. */
 export type ProviderOptions = Schema.Schema.Type<typeof ProviderOptions>
 
+/** ProviderMetadata — documented for Open MAGO Kit API/type reference. */
 export const ProviderMetadata = Schema.Record(Schema.String, Schema.Record(Schema.String, Schema.Unknown)).annotate({
   identifier: "LLM.ProviderMetadata",
 })
+/** ProviderMetadata — documented for Open MAGO Kit API/type reference. */
 export type ProviderMetadata = Schema.Schema.Type<typeof ProviderMetadata>
 
+/** mergeProviderOptions — documented for Open MAGO Kit API/type reference. */
 export const mergeProviderOptions = (
   ...items: ReadonlyArray<ProviderOptions | undefined>
 ): ProviderOptions | undefined => mergeJsonRecords(...items)
 
 /** Milliseconds for an HTTP timeout, or `false` to disable it. */
 export const HttpTimeout = Schema.Union([Schema.Number.check(Schema.isGreaterThan(0)), Schema.Literal(false)])
+/** HttpTimeout — documented for Open MAGO Kit API/type reference. */
 export type HttpTimeout = Schema.Schema.Type<typeof HttpTimeout>
 
 /** Applied to `timeout.headers` when a request leaves it unset. */
@@ -63,6 +78,7 @@ export const DEFAULT_CHUNK_TIMEOUT_MS = 900_000
 
 /** `Content-Encoding` for JSON request bodies; `none` sends plain JSON. */
 export const RequestEncoding = Schema.Literals(["zstd", "gzip", "none"])
+/** RequestEncoding — documented for Open MAGO Kit API/type reference. */
 export type RequestEncoding = Schema.Schema.Type<typeof RequestEncoding>
 
 /** Rare wire-level overrides. */
@@ -113,6 +129,7 @@ export interface BaseRequest<Model, Options = ProviderOptions> extends Transport
   readonly fetch?: typeof globalThis.fetch
 }
 
+/** timeoutConfig — documented for Open MAGO Kit API/type reference. */
 export const timeoutConfig = (timeout: RequestTimeout | undefined): TimeoutConfig =>
   typeof timeout === "object" ? timeout : { total: timeout }
 
@@ -191,8 +208,11 @@ export const mergeRequestOptions = (
 /** Provider-defined string enum: known values for autocomplete, any string accepted. */
 export type OpenString<Known extends string> = Known | (string & {})
 
+/** ReasoningEfforts — documented for Open MAGO Kit API/type reference. */
 export const ReasoningEfforts = ["none", "minimal", "low", "medium", "high", "xhigh", "max"] as const
+/** ReasoningEffort — documented for Open MAGO Kit API/type reference. */
 export type ReasoningEffort = OpenString<(typeof ReasoningEfforts)[number]>
+/** ReasoningEffort — documented for Open MAGO Kit API/type reference. */
 export const ReasoningEffort = Schema.declare<ReasoningEffort>(
   (value): value is ReasoningEffort => typeof value === "string",
   { title: "ReasoningEffort" },
@@ -200,16 +220,22 @@ export const ReasoningEffort = Schema.declare<ReasoningEffort>(
 
 /** Tool schema sanitizer for a model family. `none` opts out of the protocol and model-name defaults. */
 export const LanguageModelSanitizerCompatibility = Schema.Literals(["gemini", "moonshot", "none"])
+/** LanguageModelSanitizerCompatibility — documented for Open MAGO Kit API/type reference. */
 export type LanguageModelSanitizerCompatibility = Schema.Schema.Type<typeof LanguageModelSanitizerCompatibility>
 
+/** LanguageModelMaxTokensFieldCompatibility — documented for Open MAGO Kit API/type reference. */
 export const LanguageModelMaxTokensFieldCompatibility = Schema.Literals(["max_completion_tokens", "max_tokens"])
+/** LanguageModelMaxTokensFieldCompatibility — documented for Open MAGO Kit API/type reference. */
 export type LanguageModelMaxTokensFieldCompatibility = Schema.Schema.Type<
   typeof LanguageModelMaxTokensFieldCompatibility
 >
 
+/** LanguageModelCacheFormatCompatibility — documented for Open MAGO Kit API/type reference. */
 export const LanguageModelCacheFormatCompatibility = Schema.Literals(["anthropic", "alibaba"])
+/** LanguageModelCacheFormatCompatibility — documented for Open MAGO Kit API/type reference. */
 export type LanguageModelCacheFormatCompatibility = Schema.Schema.Type<typeof LanguageModelCacheFormatCompatibility>
 
+/** LanguageModelCompatibility — documented for Open MAGO Kit API/type reference. */
 export class LanguageModelCompatibility extends Schema.Class<LanguageModelCompatibility>(
   "LLM.LanguageModelCompatibility",
 )({
@@ -229,6 +255,7 @@ export class LanguageModelCompatibility extends Schema.Class<LanguageModelCompat
 }) {}
 
 export namespace LanguageModelCompatibility {
+  /** Input — documented for Open MAGO Kit API/type reference. */
   export type Input = LanguageModelCompatibility | ConstructorParameters<typeof LanguageModelCompatibility>[0]
 
   /** Normalize model/upstream compatibility metadata without projecting requests. */
@@ -302,6 +329,7 @@ export interface Capabilities {
   readonly serviceTier?: ReadonlyArray<OpenString<"flex" | "priority" | "fast" | "ultrafast" | "standby">>
 }
 
+/** LanguageModel — documented for Open MAGO Kit API/type reference. */
 export class LanguageModel<
   Options extends ProviderOptions = ProviderOptions,
   Compact extends CompactionOperations | undefined = CompactionOperations | undefined,
@@ -375,6 +403,7 @@ export class LanguageModel<
 }
 
 export namespace LanguageModel {
+  /** ConstructorInput — documented for Open MAGO Kit API/type reference. */
   export type ConstructorInput<Compact extends CompactionOperations | undefined = CompactionOperations | undefined> = {
     readonly id: ModelID
     readonly provider: ProviderID
@@ -384,6 +413,7 @@ export namespace LanguageModel {
     readonly compatibility?: LanguageModelCompatibility
   }
 
+  /** Input — documented for Open MAGO Kit API/type reference. */
   export type Input<Compact extends CompactionOperations | undefined = CompactionOperations | undefined> = Omit<
     ConstructorInput<Compact>,
     "id" | "provider" | "compatibility"
@@ -394,22 +424,28 @@ export namespace LanguageModel {
   }
 }
 
+/** LanguageModelInput — documented for Open MAGO Kit API/type reference. */
 export type LanguageModelInput = LanguageModel.Input
 
+/** LanguageModelProviderOptions — documented for Open MAGO Kit API/type reference. */
 export type LanguageModelProviderOptions<SelectedModel> =
   SelectedModel extends LanguageModel<infer Options> ? Options : never
 
+/** LanguageModelSchema — documented for Open MAGO Kit API/type reference. */
 export const LanguageModelSchema = Schema.declare((value): value is LanguageModel => value instanceof LanguageModel, {
   expected: "LLM.LanguageModel",
 })
 
 // Provider cache lifetime such as "5m", "30m", "1h" or "24h", in models.dev's duration format. It is sent as given;
 // each provider accepts its own set, and omitting it keeps the provider default.
+/** CacheTTL — documented for Open MAGO Kit API/type reference. */
 export const CacheTTL = Schema.TemplateLiteral([Schema.Number, Schema.Literals(["ms", "s", "m", "h", "d"])]).check(
   Schema.isPattern(/^\d+(ms|s|m|h|d)$/),
 )
+/** CacheTTL — documented for Open MAGO Kit API/type reference. */
 export type CacheTTL = typeof CacheTTL.Type
 
+/** CacheHint — documented for Open MAGO Kit API/type reference. */
 export class CacheHint extends Schema.Class<CacheHint>("LLM.CacheHint")({
   type: Schema.Literals(["ephemeral", "persistent"]),
   ttl: Schema.optional(CacheTTL),
@@ -427,6 +463,7 @@ export class CacheHint extends Schema.Class<CacheHint>("LLM.CacheHint")({
 // object form to choose placements exactly; an object with only `ttl` keeps
 // the automatic placements and sets their lifetime. Routes without inline
 // markers send `ttl` as a request-level cache option where one exists.
+/** CachePolicyObject — documented for Open MAGO Kit API/type reference. */
 export const CachePolicyObject = Schema.Struct({
   tools: Schema.optional(Schema.Boolean),
   system: Schema.optional(Schema.Boolean),
@@ -439,7 +476,10 @@ export const CachePolicyObject = Schema.Struct({
   ),
   ttl: Schema.optional(CacheTTL),
 })
+/** CachePolicyObject — documented for Open MAGO Kit API/type reference. */
 export type CachePolicyObject = Schema.Schema.Type<typeof CachePolicyObject>
 
+/** CachePolicy — documented for Open MAGO Kit API/type reference. */
 export const CachePolicy = Schema.Union([Schema.Literal("auto"), Schema.Literal("none"), CachePolicyObject])
+/** CachePolicy — documented for Open MAGO Kit API/type reference. */
 export type CachePolicy = Schema.Schema.Type<typeof CachePolicy>

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/websearch.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { beforeEach, describe, expect } from "bun:test"
 import { Effect } from "effect"
 import { Integration } from "@opencode/core/integration"

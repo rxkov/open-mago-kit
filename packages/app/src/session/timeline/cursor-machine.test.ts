@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/cursor-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   CLEAR_WITHOUT_HASH_EVENT,

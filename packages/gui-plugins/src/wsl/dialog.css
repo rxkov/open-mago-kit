@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/gui-plugins/src/wsl/dialog.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-component="dialog-v2"].settings-wsl-dialog [data-slot="dialog-content"] {
   align-items: stretch;
   overflow: hidden;

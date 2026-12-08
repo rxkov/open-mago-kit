@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_lockfile_inventory.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 import json
 
 from supplychain.lockfile_inventory import load_inventory

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/timeline-row.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   PromptAttachment,
   SessionMessageAssistant,
@@ -49,6 +55,7 @@ export default {
   },
 }
 
+/** AgentThinking — documented for Open MAGO Kit API/type reference. */
 export const AgentThinking = {
   args: { mode: "compact", reasoning: "heading", tool: false, text: "" },
   argTypes: {
@@ -60,6 +67,7 @@ export const AgentThinking = {
   ),
 }
 
+/** StreamingReasoningAndText — documented for Open MAGO Kit API/type reference. */
 export const StreamingReasoningAndText = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -71,6 +79,7 @@ export const StreamingReasoningAndText = {
   ),
 }
 
+/** ResponseSpeed — documented for Open MAGO Kit API/type reference. */
 export const ResponseSpeed = {
   args: { measured: true, steered: false },
   render: (args: { measured: boolean; steered: boolean }) => (
@@ -320,6 +329,7 @@ function RetryAndRecoverStory() {
 
 const RetryAndRecover = { render: () => <RetryAndRecoverStory /> }
 
+/** ProviderRetry — documented for Open MAGO Kit API/type reference. */
 export const ProviderRetry = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -453,6 +463,7 @@ function CompactSessionStory() {
 
 const CompactSession = { render: () => <CompactSessionStory /> }
 
+/** CompactionInProgress — documented for Open MAGO Kit API/type reference. */
 export const CompactionInProgress = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -464,6 +475,7 @@ export const CompactionInProgress = {
   ),
 }
 
+/** CompactionAndContinuation — documented for Open MAGO Kit API/type reference. */
 export const CompactionAndContinuation = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -475,6 +487,7 @@ export const CompactionAndContinuation = {
   ),
 }
 
+/** CompactionManual — documented for Open MAGO Kit API/type reference. */
 export const CompactionManual = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -541,6 +554,7 @@ function CompactionReplayStory(props: { duration: number }) {
 // `instant` arrives finished, as when started and ended land in one flush; `quick` ends inside the 400 ms grace.
 const replayDurations = { instant: 0, quick: 150, short: 1_200, long: 20_000 }
 
+/** CompactionReplay — documented for Open MAGO Kit API/type reference. */
 export const CompactionReplay = {
   args: { run: "long" },
   argTypes: { run: { control: "select", options: Object.keys(replayDurations) } },
@@ -550,6 +564,7 @@ export const CompactionReplay = {
   ),
 }
 
+/** CompactionFailed — documented for Open MAGO Kit API/type reference. */
 export const CompactionFailed = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -561,6 +576,7 @@ export const CompactionFailed = {
   ),
 }
 
+/** CompactionCancelled — documented for Open MAGO Kit API/type reference. */
 export const CompactionCancelled = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -572,6 +588,7 @@ export const CompactionCancelled = {
   ),
 }
 
+/** AnsweredQuestionAndDeclinedCommand — documented for Open MAGO Kit API/type reference. */
 export const AnsweredQuestionAndDeclinedCommand = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -584,6 +601,7 @@ export const AnsweredQuestionAndDeclinedCommand = {
   ),
 }
 
+/** RevertBoundary — documented for Open MAGO Kit API/type reference. */
 export const RevertBoundary = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -595,6 +613,7 @@ export const RevertBoundary = {
   ),
 }
 
+/** PromptWithAttachments — documented for Open MAGO Kit API/type reference. */
 export const PromptWithAttachments = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -607,6 +626,7 @@ export const PromptWithAttachments = {
   ),
 }
 
+/** QuoteAttachments — documented for Open MAGO Kit API/type reference. */
 export const QuoteAttachments = {
   render: () => (
     <div
@@ -632,6 +652,7 @@ export const QuoteAttachments = {
   ),
 }
 
+/** NoteAttachments — documented for Open MAGO Kit API/type reference. */
 export const NoteAttachments = {
   render: () => {
     const [state, setState] = createStore({ selected: "None" })
@@ -680,6 +701,7 @@ export const NoteAttachments = {
   },
 }
 
+/** VoiceMessages — documented for Open MAGO Kit API/type reference. */
 export const VoiceMessages = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -692,6 +714,7 @@ export const VoiceMessages = {
   ),
 }
 
+/** MixedDirectionRtl — documented for Open MAGO Kit API/type reference. */
 export const MixedDirectionRtl = {
   globals: { direction: "rtl" },
   render: () => (
@@ -1026,6 +1049,7 @@ export const PromptRuns = {
   },
 }
 
+/** Conversation — documented for Open MAGO Kit API/type reference. */
 export const Conversation = {
   args: { ...AgentThinking.args, scenario: "notices" },
   argTypes: {
@@ -1046,6 +1070,7 @@ export const Conversation = {
   ),
 }
 
+/** InstructionsUpdatedSingle — documented for Open MAGO Kit API/type reference. */
 export const InstructionsUpdatedSingle = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -1057,6 +1082,7 @@ export const InstructionsUpdatedSingle = {
   ),
 }
 
+/** InstructionsUpdatedMultiple — documented for Open MAGO Kit API/type reference. */
 export const InstructionsUpdatedMultiple = {
   render: () => (
     <CurrentSessionTimelineStory

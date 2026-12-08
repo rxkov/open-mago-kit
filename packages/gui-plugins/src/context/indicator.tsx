@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/context/indicator.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show, createMemo, type ComponentProps, type JSX } from "solid-js"
 import { ProgressCircle } from "@opencode/ui/progress-circle"
 import { Button } from "@opencode/ui/button"
@@ -8,6 +14,7 @@ import { lastAssistantWithUsage } from "@opencode/client/solid"
 import { usePlugin, type MountedSession } from "@opencode/plugin/gui"
 import { catalogModel, syncCatalog } from "./catalog"
 
+/** SessionContextUsage — documented for Open MAGO Kit API/type reference. */
 export function SessionContextUsage(props: {
   session: MountedSession
   /** False while the session's view is detached; it loads nothing until selected again. */

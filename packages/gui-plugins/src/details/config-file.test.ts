@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/config-file.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { globalConfigDirectory, serviceConfigFile } from "./config-file"
 

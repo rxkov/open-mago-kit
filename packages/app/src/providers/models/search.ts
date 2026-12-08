@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/models/search.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 const normalizeModelSearch = (value: string) =>
   value
     .toLowerCase()
@@ -7,6 +13,7 @@ const normalizeModelSearch = (value: string) =>
 
 const compactModelSearch = (value: string) => normalizeModelSearch(value).replaceAll(" ", "")
 
+/** matchesModelSearch — documented for Open MAGO Kit API/type reference. */
 export const matchesModelSearch = (query: string, values: string[]) => {
   const search = normalizeModelSearch(query)
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/wsl/renderer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { showToast } from "@opencode/ui/toast"
 import { createSignal, lazy, onCleanup, Suspense, untrack } from "solid-js"
 import { MenuItem, Server, Style, type ServerEntry, type ServerState, type Plugin } from "@opencode/plugin/gui"

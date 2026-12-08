@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/H.3/title.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The TUI on home against an empty server sets the title to "OpenCode" (`packages/tui/src/app.tsx:644`)
 // and resets it when it exits. The server answers the TUI's startup reads with the TUI test defaults.
 // Both sides run (E.1 sets the title in Rust). Only the OSC log is compared: the home's cells are P-APP's

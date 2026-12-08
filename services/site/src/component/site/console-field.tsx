@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/console-field.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, on, onCleanup, onMount } from "solid-js"
 import { consoleDots } from "./console-dots"
 

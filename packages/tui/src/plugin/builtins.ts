@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/plugin/builtins.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import MagoKitDashboard from "../feature-plugins/open-mago-kit"
 import HomeFooter from "../feature-plugins/home/footer"
 import PromptBtw from "../feature-plugins/prompt/btw"
@@ -15,6 +21,7 @@ import Stats from "../feature-plugins/system/stats"
 import Latex from "@opencode/latex/plugin"
 import Merman from "@opencode/merman/plugin"
 
+/** builtins — documented for Open MAGO Kit API/type reference. */
 export const builtins = [
   MagoKitDashboard,
   HomeFooter,

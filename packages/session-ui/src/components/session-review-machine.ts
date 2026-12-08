@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/session-review-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const MAX_DIFF_CHANGED_LINES = 500
 
 /** Diffs mount once they come within this many pixels of the scroll viewport. */
@@ -22,6 +28,7 @@ export type SessionReviewState =
     }
   | { readonly status: "disposed" }
 
+/** SessionReviewEvent — documented for Open MAGO Kit API/type reference. */
 export type SessionReviewEvent =
   | { readonly type: "props.synced"; readonly files: readonly string[]; readonly open: readonly string[] | undefined }
   /** The user expanded or collapsed files. */
@@ -33,22 +40,28 @@ export type SessionReviewEvent =
   | { readonly type: "force.requested"; readonly file: string }
   | { readonly type: "disposed" }
 
+/** SessionReviewEffect — documented for Open MAGO Kit API/type reference. */
 export type SessionReviewEffect =
   | { readonly type: "notify-open"; readonly files: readonly string[] }
   | { readonly type: "schedule-measure" }
   | { readonly type: "cancel-measure" }
 
+/** SessionReviewTransition — documented for Open MAGO Kit API/type reference. */
 export type SessionReviewTransition = {
   readonly state: SessionReviewState
   readonly effects: readonly SessionReviewEffect[]
 }
 
+/** SessionReviewFileBody — documented for Open MAGO Kit API/type reference. */
 export type SessionReviewFileBody = "collapsed" | "placeholder" | "too-large" | "mounted"
 
+/** MEASURE_REQUESTED_EVENT — documented for Open MAGO Kit API/type reference. */
 export const MEASURE_REQUESTED_EVENT: SessionReviewEvent = Object.freeze({ type: "measure.requested" })
 
+/** DISPOSED_SESSION_REVIEW_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_SESSION_REVIEW_EVENT: SessionReviewEvent = Object.freeze({ type: "disposed" })
 
+/** DISPOSED_SESSION_REVIEW_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_SESSION_REVIEW_STATE: SessionReviewState = Object.freeze({ status: "disposed" })
 
 const NO_EFFECTS: readonly SessionReviewEffect[] = Object.freeze([])
@@ -61,6 +74,7 @@ const EMPTY_FILES: readonly string[] = Object.freeze([])
 
 const EMPTY_SET: ReadonlySet<string> = new Set()
 
+/** createSessionReviewState — documented for Open MAGO Kit API/type reference. */
 export function createSessionReviewState(
   files: readonly string[],
   open: readonly string[] | undefined,
@@ -79,6 +93,7 @@ export function createSessionReviewState(
   }
 }
 
+/** transitionSessionReview — documented for Open MAGO Kit API/type reference. */
 export function transitionSessionReview(state: SessionReviewState, event: SessionReviewEvent): SessionReviewTransition {
   if (state.status === "disposed") return { state, effects: NO_EFFECTS }
 
@@ -140,14 +155,17 @@ export function transitionSessionReview(state: SessionReviewState, event: Sessio
   }
 }
 
+/** selectSessionReviewOpen — documented for Open MAGO Kit API/type reference. */
 export function selectSessionReviewOpen(state: SessionReviewState) {
   return state.status === "active" ? state.open : EMPTY_FILES
 }
 
+/** selectSessionReviewExpanded — documented for Open MAGO Kit API/type reference. */
 export function selectSessionReviewExpanded(state: SessionReviewState, file: string, canRender: boolean) {
   return state.status === "active" && canRender && state.openSet.has(file)
 }
 
+/** selectSessionReviewFileBody — documented for Open MAGO Kit API/type reference. */
 export function selectSessionReviewFileBody(
   state: SessionReviewState,
   input: {

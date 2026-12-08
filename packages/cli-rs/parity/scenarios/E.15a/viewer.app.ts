@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.15a/viewer.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The diff viewer (F15) over a repository fixture: `/diff` docks the viewer beside the session (compact, unified),
 // `]` jumps to a hunk, `n` to the next file, `m` marks it reviewed, `f` goes full screen with the file tree and the
 // split view, `v` switches to unified, `s` shows one file, `b` hides the tree, and `q` closes the viewer.

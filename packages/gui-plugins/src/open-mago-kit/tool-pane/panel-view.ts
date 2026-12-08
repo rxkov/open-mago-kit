@@ -1,16 +1,26 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/tool-pane/panel-view.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type ToolPaneEvent, type ToolPaneEventInput, validateToolPaneEvent } from "./contract"
 import { redactToolPaneLog, type ToolPaneRedactedLog } from "./stream"
 
+/** ToolPaneReloadStatus — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneReloadStatus = "pending" | "active" | "inactive"
 
+/** ToolPanePanelStatus — documented for Open MAGO Kit API/type reference. */
 export type ToolPanePanelStatus = "disabled" | "unavailable" | "idle" | "streaming" | "failed"
 
+/** ToolPaneLogLine — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneLogLine = {
   event_id: string
   level: "debug" | "info" | "warn" | "error"
   source: string
 } & ToolPaneRedactedLog
 
+/** ToolPaneArtifactRef — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneArtifactRef = {
   artifact_id: string
   relative_path: string
@@ -18,6 +28,7 @@ export type ToolPaneArtifactRef = {
   byte_count: number
 }
 
+/** ToolPanePanelView — documented for Open MAGO Kit API/type reference. */
 export type ToolPanePanelView = {
   status: ToolPanePanelStatus
   reloadAvailable: boolean
@@ -29,6 +40,7 @@ export type ToolPanePanelView = {
   artifacts: readonly ToolPaneArtifactRef[]
 }
 
+/** toolPaneEventsFromInput — documented for Open MAGO Kit API/type reference. */
 export function toolPaneEventsFromInput<Input>(events: readonly Input[]): readonly ToolPaneEvent[] {
   return events.flatMap((event) => {
     if (!isToolPaneEventInput(event)) return []
@@ -41,6 +53,7 @@ export function toolPaneEventsFromInput<Input>(events: readonly Input[]): readon
   })
 }
 
+/** toolPanePanelView — documented for Open MAGO Kit API/type reference. */
 export function toolPanePanelView(input: {
   enabled: boolean
   reloadStatus: ToolPaneReloadStatus

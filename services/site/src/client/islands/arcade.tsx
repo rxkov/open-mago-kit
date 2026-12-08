@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/islands/arcade.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { MetaProvider } from "@solidjs/meta"
 import { Router } from "@solidjs/router"
 import { Arcade404 } from "~/component/site/arcade/arcade"

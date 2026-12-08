@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/funnel-config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // What the funnel tracker (lib/funnel.ts) needs to know about the site and the docs, loaded with it. Surfaces and
 // targets are analytics keys: rename one only together with the reports that read it.
 import { fromPathname, LOCALES, strip, tag } from "./language"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/image.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema, Stream } from "effect"
 import { ProgressEvent, type AwaitOptions, type Reason, type Status } from "./generation.js"
 import { Media } from "./media.js"
@@ -17,10 +23,13 @@ import { ImageClient, Service } from "./image-client.js"
 // Model
 // ---------------------------------------------------------------------------
 
+/** ImageOptions — documented for Open MAGO Kit API/type reference. */
 export type ImageOptions = MediaModel.Options
 
+/** ImageRoute — documented for Open MAGO Kit API/type reference. */
 export type ImageRoute = MediaRoute.AnyRoute<ImageRequest, ImageEvent, ImageResponse>
 
+/** ImageModel — documented for Open MAGO Kit API/type reference. */
 export class ImageModel<Options extends ImageOptions = ImageOptions> extends MediaModel<ImageRoute, Options> {
   declare protected readonly _ImageModel: void
 
@@ -54,6 +63,7 @@ export class ImageModel<Options extends ImageOptions = ImageOptions> extends Med
   }
 }
 
+/** ImageModelSchema — documented for Open MAGO Kit API/type reference. */
 export const ImageModelSchema = Schema.declare((value): value is ImageModel => value instanceof ImageModel, {
   expected: "Image.Model",
 })
@@ -62,7 +72,9 @@ export const ImageModelSchema = Schema.declare((value): value is ImageModel => v
 // Request
 // ---------------------------------------------------------------------------
 
+/** ImageAspectRatio — documented for Open MAGO Kit API/type reference. */
 export type ImageAspectRatio = Media.AspectRatio
+/** ImageAspectRatio — documented for Open MAGO Kit API/type reference. */
 export const ImageAspectRatio = Media.AspectRatio
 
 /** Size tier: `1K` is about as many pixels as 1024×1024 at the requested aspect, `2K` as 2048×2048. */
@@ -89,6 +101,7 @@ export interface ImageRequest<Model extends ImageModel = ImageModel>
   readonly resolution?: ImageResolution
 }
 
+/** ImageModelOptions — documented for Open MAGO Kit API/type reference. */
 export type ImageModelOptions<Model> = Model extends ImageModel<infer Options> ? Options : never
 
 /** Input accepted by `ai.image.request`, `generate`, `stream` and `start`. An `ImageRequest` is also a valid input. */
@@ -111,6 +124,7 @@ export interface ImageJob {
   readonly id: string
 }
 
+/** ImageStatus — documented for Open MAGO Kit API/type reference. */
 export interface ImageStatus {
   readonly status: Status
   /** Set when `status` is `error`. */
@@ -119,6 +133,7 @@ export interface ImageStatus {
   readonly progress?: number
 }
 
+/** ImageResponse — documented for Open MAGO Kit API/type reference. */
 export class ImageResponse extends Schema.Class<ImageResponse>("Image.Response")({
   images: Schema.Array(Media.AssetSchema),
   usage: Schema.optional(MediaUsage),
@@ -132,12 +147,14 @@ export const ImagePartialEvent = Schema.Struct({
   image: Media.AssetSchema,
 }).annotate({ identifier: "Image.Event.Partial" })
 
+/** ImageOutputEvent — documented for Open MAGO Kit API/type reference. */
 export const ImageOutputEvent = Schema.Struct({
   type: Schema.tag("image"),
   index: Schema.Number,
   image: Media.AssetSchema,
 }).annotate({ identifier: "Image.Event.Image" })
 
+/** ImageFinishEvent — documented for Open MAGO Kit API/type reference. */
 export const ImageFinishEvent = Schema.Struct({
   type: Schema.tag("finish"),
   usage: Schema.optional(MediaUsage),
@@ -147,6 +164,7 @@ export const ImageFinishEvent = Schema.Struct({
 const imageEventTagged = Schema.Union([ProgressEvent, ImagePartialEvent, ImageOutputEvent, ImageFinishEvent]).pipe(
   Schema.toTaggedUnion("type"),
 )
+/** ImageEvent — documented for Open MAGO Kit API/type reference. */
 export const ImageEvent = Object.assign(imageEventTagged, {
   is: {
     generationProgress: imageEventTagged.guards["generation-progress"],
@@ -155,6 +173,7 @@ export const ImageEvent = Object.assign(imageEventTagged, {
     finish: imageEventTagged.guards.finish,
   },
 })
+/** ImageEvent — documented for Open MAGO Kit API/type reference. */
 export type ImageEvent = Schema.Schema.Type<typeof imageEventTagged>
 
 const collectResponse = (events: ReadonlyArray<ImageEvent>): Effect.Effect<ImageResponse> => {
@@ -189,18 +208,22 @@ const requestEffect = (input: ImageRequestInput) =>
     return normalized
   })
 
+/** generate — documented for Open MAGO Kit API/type reference. */
 export function generate<const Model extends ImageModel>(
   input: ImageRequestInput<Model>,
   options?: AwaitOptions,
 ): Effect.Effect<ImageResponse, AIError, Service>
+/** generate — documented for Open MAGO Kit API/type reference. */
 export function generate(input: ImageRequestInput, options?: AwaitOptions) {
   return requestEffect(input).pipe(Effect.flatMap((request) => ImageClient.generate(request, options)))
 }
 
+/** stream — documented for Open MAGO Kit API/type reference. */
 export function stream<const Model extends ImageModel>(
   input: ImageRequestInput<Model>,
   options?: AwaitOptions,
 ): Stream.Stream<ImageEvent, AIError, Service>
+/** stream — documented for Open MAGO Kit API/type reference. */
 export function stream(input: ImageRequestInput, options?: AwaitOptions) {
   return Stream.unwrap(requestEffect(input).pipe(Effect.map((request) => ImageClient.stream(request, options))))
 }
@@ -209,6 +232,7 @@ export function stream(input: ImageRequestInput, options?: AwaitOptions) {
 export function start<const Model extends ImageModel>(
   input: ImageRequestInput<Model>,
 ): Effect.Effect<ImageJob, AIError, Service>
+/** start — documented for Open MAGO Kit API/type reference. */
 export function start(input: ImageRequestInput) {
   return requestEffect(input).pipe(Effect.flatMap((request) => ImageClient.start(request)))
 }
@@ -225,6 +249,7 @@ export const result = (model: ImageModel, id: string): Effect.Effect<ImageRespon
 export const cancel = (model: ImageModel, id: string): Effect.Effect<void, AIError, Service> =>
   ImageClient.cancel(model, id)
 
+/** Image — documented for Open MAGO Kit API/type reference. */
 export const Image = {
   request,
   generate,

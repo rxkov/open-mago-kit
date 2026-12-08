@@ -1,7 +1,14 @@
+/**
+ * @file packages/core/src/plugin/provider/llmgateway.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { define } from "@opencode/plugin/effect/plugin"
 import { Integration } from "../../integration.js"
 
+/** LLMGatewayPlugin — documented for Open MAGO Kit API/type reference. */
 export const LLMGatewayPlugin = define({
   id: "opencode.provider.llmgateway",
   effect: Effect.fn(function* (ctx) {

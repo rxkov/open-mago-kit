@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_vuln_match.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 import json
 
 from supplychain.vuln_match import load_inventory, match_vulns

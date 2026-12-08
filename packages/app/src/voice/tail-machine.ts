@@ -1,7 +1,15 @@
+/**
+ * @file packages/app/src/voice/tail-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const UTTERANCE_MERGE_WINDOW = 1_500
 
+/** MAX_UTTERANCES — documented for Open MAGO Kit API/type reference. */
 export const MAX_UTTERANCES = 60
 
+/** TranscriptRole — documented for Open MAGO Kit API/type reference. */
 export type TranscriptRole = "user" | "assistant"
 
 /** How much of an utterance the delegator has heard; `sent` is the revision it last heard. */
@@ -10,6 +18,7 @@ export type UtteranceDelivery =
   | { readonly status: "sent"; readonly revision: number }
   | { readonly status: "revised"; readonly revision: number; readonly sent: number }
 
+/** TranscriptUtterance — documented for Open MAGO Kit API/type reference. */
 export type TranscriptUtterance = {
   readonly id: number
   readonly role: TranscriptRole
@@ -24,12 +33,14 @@ export type TranscriptReservation = {
   readonly lines: readonly string[]
 }
 
+/** TranscriptTailState — documented for Open MAGO Kit API/type reference. */
 export type TranscriptTailState = {
   readonly nextID: number
   readonly entries: readonly TranscriptUtterance[]
   readonly reservations: ReadonlyMap<string, TranscriptReservation>
 }
 
+/** TranscriptTailEvent — documented for Open MAGO Kit API/type reference. */
 export type TranscriptTailEvent =
   | { readonly type: "utterance.appended"; readonly role: TranscriptRole; readonly delta: string; readonly at: number }
   | { readonly type: "delegation.captured"; readonly id: string }
@@ -37,12 +48,14 @@ export type TranscriptTailEvent =
   | { readonly type: "delegation.released"; readonly id: string }
   | { readonly type: "reservations.cleared" }
 
+/** createTranscriptTailState — documented for Open MAGO Kit API/type reference. */
 export function createTranscriptTailState(): TranscriptTailState {
   return { nextID: 0, entries: [], reservations: new Map() }
 }
 
 // Live sends transcript deltas, not finalized messages. Keep one utterance across adjacent deltas,
 // and reserve its revision while a delegation runs.
+/** transitionTranscriptTail — documented for Open MAGO Kit API/type reference. */
 export function transitionTranscriptTail(state: TranscriptTailState, event: TranscriptTailEvent): TranscriptTailState {
   if (event.type === "utterance.appended") return appended(state, event)
 
@@ -98,6 +111,7 @@ export function transcriptLines(state: TranscriptTailState) {
     .slice(-2000)
 }
 
+/** capturedLines — documented for Open MAGO Kit API/type reference. */
 export function capturedLines(state: TranscriptTailState, id: string) {
   return state.reservations.get(id)?.lines ?? []
 }

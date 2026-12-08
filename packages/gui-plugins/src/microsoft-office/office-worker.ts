@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/office-worker.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, onCleanup, untrack } from "solid-js"
 import { createKeyed } from "@opencode/plugin/gui"
 import {

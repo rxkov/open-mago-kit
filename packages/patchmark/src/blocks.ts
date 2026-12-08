@@ -1,3 +1,9 @@
+/**
+ * @file packages/patchmark/src/blocks.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // CommonMark 0.31.2 block parser: a line-by-line port of commonmark.js `blocks.js`, extended with GFM tables and
 // OpenCode's `$$`/`$` display-math blocks. The parser is persistent: complete lines are incorporated once, and the
 // streaming tail is produced by forking only the open spine (the open last-child chain) of the tree.
@@ -5,6 +11,7 @@ import { unescapeString } from "./entities"
 import { CLOSETAG, OPENTAG, parseReference, type RefMap } from "./inline"
 import type { TableAlign } from "./types"
 
+/** BlockType — documented for Open MAGO Kit API/type reference. */
 export type BlockType =
   | "document"
   | "block_quote"
@@ -18,6 +25,7 @@ export type BlockType =
   | "table"
   | "math_block"
 
+/** ListData — documented for Open MAGO Kit API/type reference. */
 export interface ListData {
   type: "bullet" | "ordered"
   tight: boolean
@@ -28,6 +36,7 @@ export interface ListData {
   markerOffset: number
 }
 
+/** TableMemo — documented for Open MAGO Kit API/type reference. */
 export interface TableMemo {
   version: number
   headers: unknown[] | null
@@ -37,6 +46,7 @@ export interface TableMemo {
   unresolved: Set<string>
 }
 
+/** ListMemo — documented for Open MAGO Kit API/type reference. */
 export interface ListMemo {
   version: number
   items: unknown[]
@@ -49,6 +59,7 @@ export interface ListMemo {
 const EMPTY_ALIGN: TableAlign[] = []
 const EMPTY_STRINGS: string[] = []
 
+/** BNode — documented for Open MAGO Kit API/type reference. */
 export class BNode {
   type: BlockType
   parent: BNode | null = null
@@ -238,6 +249,7 @@ function parseAlign(delimiterRow: string): TableAlign[] {
   })
 }
 
+/** ParserOptions — documented for Open MAGO Kit API/type reference. */
 export interface ParserOptions {
   gfm: boolean
   math: boolean
@@ -245,6 +257,7 @@ export interface ParserOptions {
 
 type Continue = 0 | 1 | 2
 
+/** BlockParser — documented for Open MAGO Kit API/type reference. */
 export class BlockParser {
   doc: BNode
   tip: BNode

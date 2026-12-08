@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/meta.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ProviderPackage } from "../provider-package.js"
 import { OpenAIChat } from "../protocols/openai-chat.js"
 import { AnthropicMessages } from "../protocols/anthropic-messages.js"
@@ -12,17 +18,22 @@ import { ProviderID, ToolDefinition, type ModelID, type OpenString, type Request
 import type { OpenResponsesProviderOptionsInput } from "./open-responses-options.js"
 import { bearerRouteDefaults, toConfig } from "./settings.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("meta")
 const baseURL = "https://api.meta.ai/v1"
 
+/** ProviderOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type ProviderOptionsInput = OpenResponsesProviderOptionsInput &
   Pick<AnthropicMessages.OptionsInput, "thinking" | "effort">
+/** MessagesOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type MessagesOptionsInput = Pick<
   AnthropicMessages.OptionsInput,
   "thinking" | "effort" | "outputConfig" | "output_config" | "serviceTier" | "service_tier" | "metadata"
 > & { readonly [key: string]: unknown }
+/** ImageOptions — documented for Open MAGO Kit API/type reference. */
 export type ImageOptions = MetaImages.ImageOptions
 
+/** WebSearchOptions — documented for Open MAGO Kit API/type reference. */
 export interface WebSearchOptions {
   readonly searchContextSize?: "low" | "medium" | "high" | (string & {})
   readonly userLocation?: {
@@ -33,6 +44,7 @@ export interface WebSearchOptions {
   }
 }
 
+/** webSearch — documented for Open MAGO Kit API/type reference. */
 export const webSearch = (options: WebSearchOptions = {}) =>
   ToolDefinition.make({
     name: "web_search",
@@ -48,6 +60,7 @@ export const webSearch = (options: WebSearchOptions = {}) =>
     },
   })
 
+/** ImageGenerationOptions — documented for Open MAGO Kit API/type reference. */
 export interface ImageGenerationOptions {
   readonly size?: string
   readonly outputFormat?: OpenString<"webp" | "png" | "jpeg">
@@ -57,6 +70,7 @@ export interface ImageGenerationOptions {
   readonly enableShell?: boolean
 }
 
+/** imageGeneration — documented for Open MAGO Kit API/type reference. */
 export const imageGeneration = (options: ImageGenerationOptions = {}) =>
   ToolDefinition.make({
     name: "image_generation",
@@ -75,12 +89,14 @@ export const imageGeneration = (options: ImageGenerationOptions = {}) =>
     },
   })
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = Omit<RequestOptions, "providerOptions"> &
   ProviderAuthOption<"optional"> & {
     readonly baseURL?: string
     readonly providerOptions?: ProviderOptionsInput
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = ProviderPackage.Settings &
   ProviderOptionsInput & {
     readonly apiKey?: string | false
@@ -117,8 +133,10 @@ const messagesRoute = Route.make({
   options: { providerOptions: { thinking: { type: "adaptive", display: "omitted" } } },
 })
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [responsesRoute, chatRoute, messagesRoute]
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   const options = bearerRouteDefaults(input, "META_API_KEY", baseURL)
   const configuredResponses = responsesRoute.with(options)
@@ -141,21 +159,30 @@ export const configure = (input: Config = {}) => {
   return { id, model: responses, responses, chat, messages, image, configure }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = configure()
+/** responses — documented for Open MAGO Kit API/type reference. */
 export const responses = provider.responses
+/** chat — documented for Open MAGO Kit API/type reference. */
 export const chat = provider.chat
+/** messages — documented for Open MAGO Kit API/type reference. */
 export const messages = provider.messages
+/** image — documented for Open MAGO Kit API/type reference. */
 export const image = provider.image
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, OpenResponsesProviderOptionsInput> = (modelID, settings) =>
   configure(toConfig(settings)).responses(modelID)
 
+/** chatModel — documented for Open MAGO Kit API/type reference. */
 export const chatModel: ProviderPackage.Model<Settings, OpenResponsesProviderOptionsInput> = (modelID, settings) =>
   configure(toConfig(settings)).chat(modelID)
 
+/** messagesModel — documented for Open MAGO Kit API/type reference. */
 export const messagesModel: ProviderPackage.Model<Settings, MessagesOptionsInput> = (modelID, settings) =>
   configure(toConfig(settings)).messages(modelID)
 
+/** imageModel — documented for Open MAGO Kit API/type reference. */
 export const imageModel = (modelID: string, settings?: Settings) => configure(toConfig(settings)).image(modelID)
 
 export * as Meta from "./meta.js"

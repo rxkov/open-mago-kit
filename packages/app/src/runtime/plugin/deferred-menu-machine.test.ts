@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/deferred-menu-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   createDeferredMenuState,

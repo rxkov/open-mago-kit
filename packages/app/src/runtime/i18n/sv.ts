@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/i18n/sv.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const dict = {
   "common.color.orange": "orange",
   "common.color.yellow": "gul",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/execution/subagent-report.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SubagentReport from "./subagent-report.js"
 
 import { Automation } from "@opencode/schema/automation"
@@ -10,16 +16,19 @@ import type { SessionSchema } from "../schema.js"
 import type { SessionStore } from "../store.js"
 import { SubagentCompletion } from "../subagent-completion.js"
 
+/** Outcome — documented for Open MAGO Kit API/type reference. */
 export type Outcome =
   | { readonly type: "succeeded" }
   | { readonly type: "failed"; readonly error: { readonly message: string } }
   | { readonly type: "interrupted"; readonly reason: "user" | "shutdown" }
 
+/** Period — documented for Open MAGO Kit API/type reference. */
 export type Period = {
   readonly startedSeq: number
   readonly boundGeneration?: number
 }
 
+/** Deps — documented for Open MAGO Kit API/type reference. */
 export type Deps = {
   readonly store: Pick<SessionStore.Interface, "get" | "lastAssistantAfter" | "release">
   readonly jobs: Job.Interface
@@ -42,6 +51,7 @@ type PostCommit =
   | { readonly type: "cleanup"; readonly notificationID: SessionMessage.ID }
   | { readonly type: "deliver"; readonly report: Job.SubagentOutboxReport }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = (deps: Deps) => {
   const periods = new Map<SessionSchema.ID, Period>()
 

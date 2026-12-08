@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/docs-lockup.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./docs-lockup.css"
 import { For } from "solid-js"
 import { useI18n } from "~/context/i18n"
@@ -5,11 +11,13 @@ import type { I18n } from "~/context/i18n-context"
 import { docsProducts } from "~/lib/docs-content"
 import { docsUrl, v1DocsUrl } from "~/lib/docs"
 
+/** docsVersions — documented for Open MAGO Kit API/type reference. */
 export const docsVersions = [
   { id: "latest", label: "V2", meta: "(latest)" },
   { id: "v1", label: "V1" },
 ] as const
 
+/** DocsVersion — documented for Open MAGO Kit API/type reference. */
 export type DocsVersion = (typeof docsVersions)[number]["id"]
 
 /** A docs section's name in the page's language: "Docs" and "Build" translate, the product names don't. */

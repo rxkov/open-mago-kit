@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/formatter/builtins.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { ChildProcess } from "effect/process"
 import { isRecord } from "@opencode/util/record"
@@ -6,6 +12,7 @@ import { Npm } from "@opencode/util/npm"
 import { AppProcess } from "@opencode/util/process"
 import { which } from "../util/which.js"
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export interface Info {
   readonly name: string
   readonly environment?: Record<string, string>
@@ -13,6 +20,7 @@ export interface Info {
   readonly enabled: Effect.Effect<string[] | false>
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make(input: {
   readonly directory: string
   readonly worktree: string

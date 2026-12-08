@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/sessions/records.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 import type { LocalProject } from "@/shell/state/layout"
 import { displayName } from "@opencode/ui/project-avatar"
@@ -5,16 +11,19 @@ import { compareSessionTime } from "@/shell/layout/helpers"
 import { pathKey } from "@/workspaces/path-key"
 import { getFilename } from "@opencode/util/path"
 
+/** HomeSessionRecord — documented for Open MAGO Kit API/type reference. */
 export type HomeSessionRecord = {
   session: SessionInfo
   project: LocalProject
   projectName: string
 }
 
+/** homeSessionLocation — documented for Open MAGO Kit API/type reference. */
 export function homeSessionLocation(directory: string, branch?: string) {
   return { worktree: getFilename(directory) || directory, branch }
 }
 
+/** buildHomeSessionRecords — documented for Open MAGO Kit API/type reference. */
 export function buildHomeSessionRecords(input: {
   sessions: () => SessionInfo[]
   projectDirectories: () => string[] | undefined
@@ -43,6 +52,7 @@ export function buildHomeSessionRecords(input: {
 
 // Worktree inventories load on demand, so a worktree session may not match any directory yet;
 // the session's project ID still identifies its added project.
+/** homeProjectForSession — documented for Open MAGO Kit API/type reference. */
 export function homeProjectForSession<T extends { id?: string; worktree: string; sandboxes?: readonly string[] }>(
   session: SessionInfo,
   projects: readonly T[],

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/wsl/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   WslDistroProbe,
   WslInstalledDistro,
@@ -30,6 +36,7 @@ export type WslDistro =
 /** WSL itself: probing the runtime, listing distros or installing WSL, one at a time. */
 export type WslHost = { readonly status: "idle" } | { readonly status: "busy"; readonly attempt: string }
 
+/** WslHostJob — documented for Open MAGO Kit API/type reference. */
 export type WslHostJob = "probe-runtime" | "refresh-distros" | "install-wsl"
 
 type Data = {
@@ -124,12 +131,14 @@ export type WslMachineEvent =
     }
   | { readonly type: "cli.checked"; readonly distro: string; readonly check: WslOpencodeCheck }
 
+/** WslFailure — documented for Open MAGO Kit API/type reference. */
 export type WslFailure =
   | { readonly kind: "busy"; readonly distro: string }
   | { readonly kind: "already-added"; readonly distro: string }
   | { readonly kind: "unavailable" }
   | { readonly kind: "error"; readonly message: string }
 
+/** WslMachineEffect — documented for Open MAGO Kit API/type reference. */
 export type WslMachineEffect =
   | { readonly type: "host"; readonly attempt: string; readonly job: WslHostJob }
   | { readonly type: "probe-distro"; readonly distro: string; readonly attempt: string }
@@ -150,6 +159,7 @@ export type WslMachineEffect =
   | { readonly type: "resolve"; readonly attempt: string }
   | { readonly type: "reject"; readonly attempt: string; readonly failure: WslFailure }
 
+/** WslMachineTransition — documented for Open MAGO Kit API/type reference. */
 export type WslMachineTransition = {
   readonly state: WslMachineState
   readonly effects: readonly WslMachineEffect[]
@@ -165,6 +175,7 @@ function idleDistro(): WslDistro {
   return { status: "idle", server: stoppedServer() }
 }
 
+/** createWslMachineState — documented for Open MAGO Kit API/type reference. */
 export function createWslMachineState(configured: readonly WslServerConfig[]): WslMachineState {
   return {
     status: "open",
@@ -180,6 +191,7 @@ export function createWslMachineState(configured: readonly WslServerConfig[]): W
   }
 }
 
+/** transitionWslMachine — documented for Open MAGO Kit API/type reference. */
 export function transitionWslMachine(state: WslMachineState, event: WslMachineEvent): WslMachineTransition {
   if (state.status === "closed") return closed(state, event)
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/websearch-request.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, test } from "bun:test"
 import type { FormCreated, FormReplyInput, OpenCodeEvent } from "@opencode/client/promise"
 import { createEffect, createRoot } from "solid-js"

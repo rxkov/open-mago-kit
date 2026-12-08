@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_admin_discover.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.admin_discover import discover_admin
 
 

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/font/passports.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Index } from "solid-js"
 import {
   cellToFont,

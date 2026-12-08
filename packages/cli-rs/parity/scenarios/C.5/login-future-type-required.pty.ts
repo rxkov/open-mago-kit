@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.5/login-future-type-required.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `auth login` for a required form field of a type this client does not know: the text prompt refuses an
 // empty answer, then Escape cancels.
 import { definePty } from "../../pty/run"

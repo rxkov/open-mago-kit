@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/servers/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PluginServer } from "@/runtime/plugin/servers"
 import type { ServerHealth } from "@/runtime/server/health-machine"
 import type { ServerConnection } from "@/runtime/server/registry"
@@ -20,6 +26,7 @@ export type SettingsServerAvailability =
       readonly connection?: ServerConnection.Any
     }
 
+/** ServerAvailabilityInput — documented for Open MAGO Kit API/type reference. */
 export type ServerAvailabilityInput = {
   readonly connection?: ServerConnection.Any
   readonly source?: PluginServer
@@ -33,6 +40,7 @@ export type ServerRetryState =
   | { readonly status: "idle"; readonly server: ServerConnection.Key; readonly attempt: number }
   | { readonly status: "retrying"; readonly server: ServerConnection.Key; readonly attempt: number }
 
+/** ServerRetryEvent — documented for Open MAGO Kit API/type reference. */
 export type ServerRetryEvent =
   | { readonly type: "server.synced"; readonly server: ServerConnection.Key }
   | { readonly type: "retry.clicked" }
@@ -40,10 +48,12 @@ export type ServerRetryEvent =
   | { readonly type: "retry.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** ServerRetryEffect — documented for Open MAGO Kit API/type reference. */
 export type ServerRetryEffect =
   | { readonly type: "retry.run"; readonly attempt: number; readonly timeoutMs: number }
   | { readonly type: "timeout.cancel" }
 
+/** ServerRetryTransition — documented for Open MAGO Kit API/type reference. */
 export type ServerRetryTransition = {
   readonly state: ServerRetryState
   readonly effects: readonly ServerRetryEffect[]
@@ -51,6 +61,7 @@ export type ServerRetryTransition = {
 
 type Stage = "stopped" | "starting" | "auth" | "failed" | "incompatible"
 
+/** resolveServerAvailability — documented for Open MAGO Kit API/type reference. */
 export function resolveServerAvailability(input: ServerAvailabilityInput): SettingsServerAvailability {
   // A listed plugin server's status already shows a sign-in in progress as starting, and a ready entry without an
   // endpoint as failed; the plugin entry speaks only for servers that are not listed yet.
@@ -104,6 +115,7 @@ export function selectSettingsServerHealth(availability: SettingsServerAvailabil
   return { type: availability.reason === "offline" ? "unreachable" : availability.reason }
 }
 
+/** isSettingsServerUnreachable — documented for Open MAGO Kit API/type reference. */
 export function isSettingsServerUnreachable(availability: SettingsServerAvailability) {
   return availability.status === "unreachable" || availability.status === "unauthorized"
 }
@@ -115,10 +127,12 @@ export function unauthorizedHttpServer(availability: SettingsServerAvailability)
     : undefined
 }
 
+/** createServerRetryState — documented for Open MAGO Kit API/type reference. */
 export function createServerRetryState(server: ServerConnection.Key): ServerRetryState {
   return { status: "idle", server, attempt: 0 }
 }
 
+/** transitionServerRetry — documented for Open MAGO Kit API/type reference. */
 export function transitionServerRetry(state: ServerRetryState, event: ServerRetryEvent): ServerRetryTransition {
   if (event.type === "server.synced") {
     if (event.server === state.server) return unchanged(state)
@@ -149,6 +163,7 @@ export function transitionServerRetry(state: ServerRetryState, event: ServerRetr
   return { state: idle(state), effects: event.type === "retry.settled" ? CANCEL : NO_EFFECTS }
 }
 
+/** isServerRetrying — documented for Open MAGO Kit API/type reference. */
 export function isServerRetrying(state: ServerRetryState) {
   return state.status === "retrying"
 }

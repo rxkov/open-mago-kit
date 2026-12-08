@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/embedding.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { EmbeddingClient, Service, type Execute } from "./embedding-client.js"
 import { Media } from "./media.js"
@@ -18,6 +24,7 @@ import {
 
 /** One value to embed: text, or a media asset for hosts that embed images, audio or documents. */
 export const EmbeddingValue = Schema.Union([Schema.String, Media.AssetSchema])
+/** EmbeddingValue — documented for Open MAGO Kit API/type reference. */
 export type EmbeddingValue = Schema.Schema.Type<typeof EmbeddingValue>
 
 /** A string is always text; media is an `Asset` or plain bytes or a URL, normalized with `Media.make`. */
@@ -33,6 +40,7 @@ export type EmbeddingInputType = "query" | "document"
 // Model
 // ---------------------------------------------------------------------------
 
+/** EmbeddingOptions — documented for Open MAGO Kit API/type reference. */
 export type EmbeddingOptions = Record<string, unknown>
 
 /** What an embedding model's route does; `EmbeddingRoute.make(...).model(...)` builds one from a protocol. */
@@ -44,6 +52,7 @@ export interface EmbeddingModelRoute<Options extends EmbeddingOptions = Embeddin
   ): Effect.Effect<EmbeddingResponse, AIError>
 }
 
+/** EmbeddingModel — documented for Open MAGO Kit API/type reference. */
 export class EmbeddingModel<Options extends EmbeddingOptions = EmbeddingOptions> {
   declare protected readonly _Options: Options
   readonly id: ModelID
@@ -72,6 +81,7 @@ export class EmbeddingModel<Options extends EmbeddingOptions = EmbeddingOptions>
 }
 
 export namespace EmbeddingModel {
+  /** Input — documented for Open MAGO Kit API/type reference. */
   export interface Input<Options extends EmbeddingOptions = EmbeddingOptions> {
     readonly id: ModelID
     readonly provider: ProviderID
@@ -80,6 +90,7 @@ export namespace EmbeddingModel {
     readonly providerOptions?: ProviderOptions
   }
 
+  /** MakeInput — documented for Open MAGO Kit API/type reference. */
   export interface MakeInput<Options extends EmbeddingOptions = EmbeddingOptions>
     extends Omit<Input<Options>, "id" | "provider"> {
     readonly id: string | ModelID
@@ -87,11 +98,13 @@ export namespace EmbeddingModel {
   }
 }
 
+/** EmbeddingModelSchema — documented for Open MAGO Kit API/type reference. */
 export const EmbeddingModelSchema = Schema.declare(
   (value): value is EmbeddingModel => value instanceof EmbeddingModel,
   { expected: "Embedding.Model" },
 )
 
+/** EmbeddingModelOptions — documented for Open MAGO Kit API/type reference. */
 export type EmbeddingModelOptions<Model> = Model extends EmbeddingModel<infer Options> ? Options : never
 
 // ---------------------------------------------------------------------------
@@ -130,6 +143,7 @@ export class EmbeddingUsage extends Schema.Class<EmbeddingUsage>("Embedding.Usag
   inputTokens: Schema.optional(Schema.Number),
 }) {}
 
+/** EmbeddingResponse — documented for Open MAGO Kit API/type reference. */
 export class EmbeddingResponse extends Schema.Class<EmbeddingResponse>("Embedding.Response")({
   /** One vector per value, in value order. */
   embeddings: Schema.Array(Schema.Array(Schema.Number)),
@@ -151,6 +165,7 @@ export const request = <const Model extends EmbeddingModel>(
 
 const validate = Schema.decodeUnknownSync(EmbeddingRequestSchema)
 
+/** generate — documented for Open MAGO Kit API/type reference. */
 export function generate<const Model extends EmbeddingModel>(
   input: EmbeddingRequestInput<Model>,
 ): Effect.Effect<EmbeddingResponse, AIError, Service> {
@@ -161,6 +176,7 @@ export function generate<const Model extends EmbeddingModel>(
   }).pipe(Effect.flatMap(EmbeddingClient.generate))
 }
 
+/** Embedding — documented for Open MAGO Kit API/type reference. */
 export const Embedding = {
   request,
   generate,

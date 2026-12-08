@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/i18n/cs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.category": "Terminál",
   "command.toggle": "Přepínací terminál",

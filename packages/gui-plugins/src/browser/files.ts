@@ -1,11 +1,19 @@
+/**
+ * @file packages/gui-plugins/src/browser/files.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Browser } from "@opencode/plugin-browser/rpc"
 import { mkdir, readFile, stat, writeFile, rm } from "node:fs/promises"
 import { mkdirSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 
+/** BrowserFiles — documented for Open MAGO Kit API/type reference. */
 export type BrowserFiles = ReturnType<typeof createBrowserFiles>
 
+/** createBrowserFiles — documented for Open MAGO Kit API/type reference. */
 export function createBrowserFiles(source: () => readonly string[]) {
   const directory = path.join(tmpdir(), `opencode-browser-client-${crypto.randomUUID()}`)
 

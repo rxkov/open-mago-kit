@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/mcp-skill.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as McpSkillPlugin from "./mcp-skill.js"
 
 import { define } from "@opencode/plugin/effect/plugin"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/i18n/ko.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const dict = {
   "command.category.suggested": "추천",
   "command.category.view": "보기",

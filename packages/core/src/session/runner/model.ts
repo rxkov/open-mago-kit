@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/runner/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionRunnerModel from "./model.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -11,6 +17,7 @@ import { ModelResolver } from "../../model-resolver.js"
 import { PluginHooks } from "../../plugin/hooks.js"
 import { SessionSchema } from "../schema.js"
 
+/** ModelNotSelectedError — documented for Open MAGO Kit API/type reference. */
 export class ModelNotSelectedError extends Schema.TaggedError<ModelNotSelectedError>()(
   "SessionRunnerModel.ModelNotSelectedError",
   { sessionID: SessionSchema.ID },
@@ -20,6 +27,7 @@ export class ModelNotSelectedError extends Schema.TaggedError<ModelNotSelectedEr
   }
 }
 
+/** ModelUnavailableError — documented for Open MAGO Kit API/type reference. */
 export class ModelUnavailableError extends Schema.TaggedError<ModelUnavailableError>()(
   "SessionRunnerModel.ModelUnavailableError",
   { providerID: Provider.ID, modelID: Model.ID },
@@ -32,9 +40,12 @@ export class ModelUnavailableError extends Schema.TaggedError<ModelUnavailableEr
     return `Model unavailable: ${this.providerID}/${this.modelID}`
   }
 }
+/** Error — documented for Open MAGO Kit API/type reference. */
 export type Error = ModelNotSelectedError | ModelUnavailableError | ModelResolver.Error
+/** Resolved — documented for Open MAGO Kit API/type reference. */
 export type Resolved = ModelResolver.Resolved
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly select: (
     session: SessionSchema.Info,
@@ -51,6 +62,7 @@ export interface Interface {
   ) => Effect.Effect<Resolved, Error>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/SessionRunnerModel") {}
 
 /** Builds a Resolved whose catalog identity mirrors the route model. Test or embedding seam. */
@@ -131,6 +143,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

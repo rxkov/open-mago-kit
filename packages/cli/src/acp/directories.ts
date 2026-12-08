@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/acp/directories.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { isAbsolute, join, resolve } from "node:path"
 import { isDeepStrictEqual } from "node:util"
 import type { OpenCodeClient } from "@opencode/client/effect"
@@ -13,6 +19,7 @@ const key = "opencode.acp.additionalDirectories"
 const decodeStored = Schema.decodeUnknownOption(Schema.Array(Schema.String))
 
 // Permission resources treat `*` and `?` as wildcards.
+/** parse — documented for Open MAGO Kit API/type reference. */
 export const parse = Effect.fnUntraced(function* (cwd: string, directories: readonly string[] = []) {
   yield* parseCwd(cwd)
   const invalid = directories.find((directory) => !isAbsolute(directory) || /[*?]/.test(directory))
@@ -23,21 +30,25 @@ export const parse = Effect.fnUntraced(function* (cwd: string, directories: read
   )
 })
 
+/** parseCwd — documented for Open MAGO Kit API/type reference. */
 export const parseCwd = Effect.fnUntraced(function* (cwd: string) {
   if (!isAbsolute(cwd))
     return yield* new ACPError.InvalidRequestError({ message: `cwd must be an absolute path: ${cwd}`, field: "cwd" })
   return AbsolutePath.make(cwd)
 })
 
+/** grant — documented for Open MAGO Kit API/type reference. */
 export function grant(directories: readonly string[]) {
   if (directories.length === 0) return {}
   return { permissions: rules(directories), metadata: { [key]: [...directories] } }
 }
 
+/** list — documented for Open MAGO Kit API/type reference. */
 export function list(session: Pick<Session.Info, "metadata">) {
   return [...Option.getOrElse(decodeStored(session.metadata?.[key]), () => [])]
 }
 
+/** activate — documented for Open MAGO Kit API/type reference. */
 export const activate = Effect.fnUntraced(function* (
   client: OpenCodeClient,
   session: Session.Info,

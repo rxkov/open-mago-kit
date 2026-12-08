@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/media-client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type Context, Effect, Layer, Stream } from "effect"
 import { resultEvents, type AwaitOptions, type Generation, type Observation } from "./generation.js"
 import { RequestExecutor } from "./route/executor.js"
@@ -17,6 +23,7 @@ export interface Interface<Req extends RoutedRequest<Req, Event, Response>, Even
   readonly resume: (model: Req["model"], token: unknown) => Effect.Effect<Generation<Response>, AIError>
 }
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export interface Input<Event, Response> {
   readonly modality: string
   /** A completed response expanded into the streaming event shape. */

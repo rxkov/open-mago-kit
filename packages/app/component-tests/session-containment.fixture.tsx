@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/session-containment.fixture.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, Show } from "solid-js"
 import { render } from "solid-js/web"
 import type { SessionMessageAssistantText, SessionMessageAssistantTool } from "@opencode/client/promise"
@@ -13,6 +19,7 @@ const [pending, setPending] = createSignal(true)
 
 // The complete session workspace with a pending tool permission, and one authored message in its history: as the
 // assistant's text, or as the output of a tool whose renderer shows Markdown.
+/** mountContainment — documented for Open MAGO Kit API/type reference. */
 export function mountContainment(markup: string, delivery: "text" | "tool") {
   const host = document.createElement("div")
   host.dataset.testid = "containment-fixture"

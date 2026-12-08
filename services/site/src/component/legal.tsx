@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/legal.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { A } from "@solidjs/router"
 import { createSignal, onMount } from "solid-js"
 import { LanguagePicker } from "~/component/language-picker"
@@ -5,6 +11,7 @@ import { useI18n } from "~/context/i18n"
 import { useLanguage } from "~/context/language"
 import "./legal.css"
 
+/** Legal — documented for Open MAGO Kit API/type reference. */
 export function Legal() {
   const i18n = useI18n()
   const language = useLanguage()

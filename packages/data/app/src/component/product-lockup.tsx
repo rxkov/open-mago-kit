@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/component/product-lockup.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./product-lockup.css"
 import "@opencode/nav-menus/nav-menus.css"
 import { installNavMenus } from "@opencode/nav-menus"

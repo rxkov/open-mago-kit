@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/presence.fixture.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show, createSignal } from "solid-js"
 import { createStore } from "solid-js/store"
 import { render } from "solid-js/web"
@@ -56,4 +62,5 @@ export function mountPresence() {
   }, host)
 }
 
+/** setPresence — documented for Open MAGO Kit API/type reference. */
 export const setPresence = (patch: { hint?: string; lane?: Lane; active?: boolean }) => setState(patch)

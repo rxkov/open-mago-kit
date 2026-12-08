@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/updater/web-driver.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { CHECK_TIMEOUT_MS, initialWebUpdate, transitionWebUpdate } from "./web-machine"
 import type { WebUpdateEffect, WebUpdateEvent, WebUpdateState, WebWorker } from "./web-machine"
 
@@ -17,10 +23,12 @@ type Current = {
   timers: { check?: ReturnType<typeof setTimeout>; apply?: ReturnType<typeof setTimeout> }
 }
 
+/** WebUpdateReport — documented for Open MAGO Kit API/type reference. */
 export type WebUpdateReport =
   | { readonly result: "up-to-date" }
   | { readonly result: "failed"; readonly message: string }
 
+/** WebUpdaterOptions — documented for Open MAGO Kit API/type reference. */
 export type WebUpdaterOptions = {
   /** The state changed. */
   readonly changed: (state: WebUpdateState) => void

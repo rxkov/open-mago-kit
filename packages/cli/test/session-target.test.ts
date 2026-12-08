@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/session-target.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, mock, spyOn, test } from "bun:test"
 import path from "node:path"
 import { OpenCode, type LocationGetOutput, type ModelRef, type SessionInfo } from "@opencode/client/promise"

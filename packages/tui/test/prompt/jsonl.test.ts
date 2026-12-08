@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/prompt/jsonl.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { MAX_FRECENCY_ENTRIES, parseFrecency } from "../../src/prompt/frecency"
 import { MAX_STASH_ENTRIES, parsePromptStash } from "../../src/prompt/stash"

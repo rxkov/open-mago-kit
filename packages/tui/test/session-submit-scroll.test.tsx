@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/session-submit-scroll.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { type Renderable, ScrollBoxRenderable } from "@opentui/core"
 import { createAppFixture } from "./fixture/app"

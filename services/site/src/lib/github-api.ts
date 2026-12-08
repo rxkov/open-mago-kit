@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/github-api.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Server-side GitHub API calls for the site (the changelog's releases). The Worker holds no GitHub
 // token: calls are unauthenticated (60 an hour per IP), so callers cache for 15 minutes in memory
 // and at the edge (lib/edge-cache.ts) and fall back to the build-time snapshot

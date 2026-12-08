@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/modal.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { HttpClient } from "effect/http"
 import { define } from "@opencode/plugin/effect/plugin"
@@ -11,6 +17,7 @@ import { ProviderRefresh } from "./refresh.js"
 
 const providerID = Provider.ID.make("modal")
 
+/** ModalPlugin — documented for Open MAGO Kit API/type reference. */
 export const ModalPlugin = define({
   id: "opencode.provider.modal",
   effect: Effect.fn(function* (ctx) {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/session-diff.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { parseDiffFromFile, parsePatchFiles, processFile, type FileDiffMetadata } from "@pierre/diffs"
 import { checksum } from "@opencode/util/encode"
 import type { FileDiffInfo } from "@opencode/client/promise"
@@ -15,8 +21,10 @@ type LegacyDiff = {
 
 type ReviewDiff = (PresentationFileDiff & { file: string }) | FileDiffInfo | LegacyDiff
 
+/** DiffSource — documented for Open MAGO Kit API/type reference. */
 export type DiffSource = Pick<LegacyDiff, "file" | "patch" | "before" | "after">
 
+/** ViewDiff — documented for Open MAGO Kit API/type reference. */
 export type ViewDiff = {
   file: string
   additions: number
@@ -37,6 +45,7 @@ export function resolveFileDiff(diff: DiffSource, context = hunkContext) {
   return fileDiffFromContent(diff.file, diff.before ?? "", diff.after ?? "")
 }
 
+/** normalize — documented for Open MAGO Kit API/type reference. */
 export function normalize(diff: ReviewDiff, context?: number): ViewDiff {
   return {
     file: diff.file,
@@ -47,6 +56,7 @@ export function normalize(diff: ReviewDiff, context?: number): ViewDiff {
   }
 }
 
+/** text — documented for Open MAGO Kit API/type reference. */
 export function text(diff: ViewDiff, side: "deletions" | "additions") {
   if (side === "deletions") return diff.fileDiff.deletionLines.join("")
 
@@ -88,6 +98,7 @@ function cachedFileDiff(key: string, parse: () => FileDiffMetadata) {
   return value
 }
 
+/** completePatchContents — documented for Open MAGO Kit API/type reference. */
 export function completePatchContents(patch: string) {
   const complete = completePatch(patch)
 

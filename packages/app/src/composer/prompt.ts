@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/prompt.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileAttachmentPart, ImageAttachmentPart, PathAttachmentPart, Prompt } from "@/composer/state"
 import { createLegacyBlobReference } from "@/runtime/persistence/drafts"
 import type { PromptAttachment, SessionMessageUser } from "@opencode/client/promise"
@@ -63,6 +69,7 @@ function selectionFromFileUrl(url: string): Extract<Inline, { type: "file" }>["s
 }
 
 // A user message or a pending inbox item: the materialized transcript row shares the inbox payload's shape.
+/** PromptSource — documented for Open MAGO Kit API/type reference. */
 export type PromptSource = Omit<
   Pick<SessionMessageUser, "id" | "text" | "files" | "agents" | "skills" | "metadata">,
   "files"
@@ -73,6 +80,7 @@ export type PromptSource = Omit<
 // Restores the composer content that produced a prompt, losing nothing it carried. File references
 // without a mention return as context through extractPromptContext; unmentioned agents and skills
 // return as trailing mentions, and inline files as attachments.
+/** extractPromptFromMessage — documented for Open MAGO Kit API/type reference. */
 export function extractPromptFromMessage(
   message: PromptSource,
   opts?: { directory?: string; attachmentName?: string; sessionTitle?: (id: string) => string | undefined },

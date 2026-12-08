@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/ssh/dialog.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query"
@@ -305,44 +311,62 @@ function Open(props: { initial?: string }) {
 
 export default { title: "App/Dialogs/SSH", id: "app-dialog-ssh" }
 
+/** Host — documented for Open MAGO Kit API/type reference. */
 export const Host = { render: () => <Fixture /> }
 
+/** Connecting — documented for Open MAGO Kit API/type reference. */
 export const Connecting = { render: () => <Fixture initial="connecting" /> }
 
+/** KeyOnly — documented for Open MAGO Kit API/type reference. */
 export const KeyOnly = { render: () => <Fixture prompts={[]} connectionDelay={1500} /> }
 
+/** Password — documented for Open MAGO Kit API/type reference. */
 export const Password = { render: () => <Fixture initial="challenge" prompts={["password", "otp"]} /> }
 
+/** SlowPassword — documented for Open MAGO Kit API/type reference. */
 export const SlowPassword = {
   render: () => <Fixture initial="challenge" prompts={["password", "otp"]} responseDelay={5000} />,
 }
 
+/** KeyPassphraseRejected — documented for Open MAGO Kit API/type reference. */
 export const KeyPassphraseRejected = {
   render: () => <Fixture initial="challenge" prompts={["passphrase", "password", "otp"]} responseDelay={700} />,
 }
 
+/** VerificationCode — documented for Open MAGO Kit API/type reference. */
 export const VerificationCode = { render: () => <Fixture initial="challenge" prompts={["otp"]} /> }
 
+/** Confirmation — documented for Open MAGO Kit API/type reference. */
 export const Confirmation = { render: () => <Fixture initial="challenge" /> }
 
+/** Failure — documented for Open MAGO Kit API/type reference. */
 export const Failure = { render: () => <Fixture initial="failure" /> }
 
+/** AuthenticationFailureRetry — documented for Open MAGO Kit API/type reference. */
 export const AuthenticationFailureRetry = { render: () => <Fixture prompts={["password"]} rejectPassword /> }
 
+/** IncompatibleHost — documented for Open MAGO Kit API/type reference. */
 export const IncompatibleHost = { render: () => <Fixture incompatible prompts={[]} connectionDelay={1500} /> }
 
+/** FailedUpdate — documented for Open MAGO Kit API/type reference. */
 export const FailedUpdate = { render: () => <Fixture incompatible="failed-update" connectionDelay={1500} /> }
 
+/** StillIncompatibleAfterUpdate — documented for Open MAGO Kit API/type reference. */
 export const StillIncompatibleAfterUpdate = {
   render: () => <Fixture incompatible="version-mismatch" connectionDelay={1500} />,
 }
 
+/** AuthenticationRequired — documented for Open MAGO Kit API/type reference. */
 export const AuthenticationRequired = { render: () => <Fixture initial="required" /> }
 
+/** SettingsReconnect — documented for Open MAGO Kit API/type reference. */
 export const SettingsReconnect = { render: () => <Fixture initial="required" settings connectionDelay={200} /> }
 
+/** IncompatibleSession — documented for Open MAGO Kit API/type reference. */
 export const IncompatibleSession = { render: () => <Fixture initial="required" session incompatible /> }
 
+/** InactiveSession — documented for Open MAGO Kit API/type reference. */
 export const InactiveSession = { render: () => <Fixture initial="required" session connectionDelay={3000} /> }
 
+/** KeyReconnect — documented for Open MAGO Kit API/type reference. */
 export const KeyReconnect = { render: () => <Fixture initial="required" session prompts={[]} connectionDelay={3000} /> }

@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_iac_scan.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from defense.iac_scan import scan_path, scan_text
 
 

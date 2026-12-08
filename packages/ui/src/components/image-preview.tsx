@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/image-preview.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Dialog as Kobalte, useDialogContext } from "@kobalte/core/dialog"
 import { makeEventListener } from "@solid-primitives/event-listener"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
@@ -56,6 +62,7 @@ import {
   type PreviewZoomEvent,
 } from "./image-zoom-machine"
 
+/** ImagePreviewProps — documented for Open MAGO Kit API/type reference. */
 export interface ImagePreviewProps {
   src: string
   alt?: string
@@ -87,6 +94,7 @@ const SETTLED: PreviewFlightEvent = Object.freeze({ type: "motion.settled" })
 // Previews closing at once, such as one still flying home under the next, share the body's closing mark.
 let closingPreviews = 0
 
+/** ImagePreview — documented for Open MAGO Kit API/type reference. */
 export function ImagePreview(props: ImagePreviewProps) {
   const i18n = useI18n()
   const dialog = useDialogContext()

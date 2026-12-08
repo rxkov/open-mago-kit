@@ -1,4 +1,10 @@
 /**
+ * @file packages/core/script/snapshot-parity.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Differential corpus for the snapshot engine. Run the same file from two worktrees
  * and compare the JSON: tree IDs, changed-file lists, diffs, and post-restore
  * worktree digests must be byte-identical.

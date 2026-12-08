@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/request-queue.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { createRequestQueue } from "./request-queue"
 import type { RequestStallSnapshot } from "./request-queue-machine"

@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file packages/codemode/script/pack.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import { $ } from "bun"
 import { mkdtemp, rm } from "node:fs/promises"

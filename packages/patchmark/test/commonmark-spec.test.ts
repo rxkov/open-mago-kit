@@ -1,3 +1,9 @@
+/**
+ * @file packages/patchmark/test/commonmark-spec.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { describe, expect, test } from "bun:test"

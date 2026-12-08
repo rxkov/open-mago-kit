@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/connect/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   FormAnswer,
   IntegrationCommandConnectOutput,
@@ -14,12 +20,16 @@ import {
   type ProviderFormInput,
 } from "./form-machine"
 
+/** ProviderConnectMethod — documented for Open MAGO Kit API/type reference. */
 export type ProviderConnectMethod = Exclude<IntegrationMethod, { type: "env" }>
 
+/** ProviderAuthorization — documented for Open MAGO Kit API/type reference. */
 export type ProviderAuthorization = IntegrationOauthConnectOutput["data"]
 
+/** ProviderCommandAttempt — documented for Open MAGO Kit API/type reference. */
 export type ProviderCommandAttempt = IntegrationCommandConnectOutput["data"]
 
+/** ProviderCatalog — documented for Open MAGO Kit API/type reference. */
 export type ProviderCatalog = {
   readonly integration?: IntegrationInfo
   readonly methods: ReadonlyArray<ProviderConnectMethod>
@@ -55,6 +65,7 @@ export type ProviderTypedSignIn = Extract<ProviderSignIn, { kind: "key" | "code"
 /** A sign-in that finishes outside the dialog while the dialog polls the server. */
 export type ProviderPolledSignIn = Extract<ProviderSignIn, { kind: "browser" | "command" }>
 
+/** ProviderEntryError — documented for Open MAGO Kit API/type reference. */
 export type ProviderEntryError = { readonly type: "required" } | { readonly type: "rejected"; readonly message: string }
 
 /** The pasted redirect URL of a browser sign-in. The browser's own callback still completes the sign-in meanwhile. */
@@ -65,6 +76,7 @@ export type ProviderPaste =
   /** The server took the URL and finishes the sign-in; polling reports how it ends. */
   | { readonly status: "accepted"; readonly value: string }
 
+/** ProviderRetry — documented for Open MAGO Kit API/type reference. */
 export type ProviderRetry =
   | { readonly type: "start" }
   | { readonly type: "poll"; readonly signIn: Extract<ProviderSignIn, { kind: "browser" }> }
@@ -78,6 +90,7 @@ type Selection = {
   readonly answer?: FormAnswer
 }
 
+/** ProviderConnectState — documented for Open MAGO Kit API/type reference. */
 export type ProviderConnectState =
   | { readonly status: "loading"; readonly attempt: number }
   | { readonly status: "choosing"; readonly attempt: number; readonly catalog: ProviderCatalog }
@@ -95,6 +108,7 @@ export type ProviderConnectState =
   | (Selection & { readonly status: "failed"; readonly error: string; readonly retry: ProviderRetry })
   | { readonly status: "disposed" }
 
+/** ProviderPollOutcome — documented for Open MAGO Kit API/type reference. */
 export type ProviderPollOutcome =
   | { readonly status: "pending"; readonly output?: string }
   | { readonly status: "complete" }
@@ -103,6 +117,7 @@ export type ProviderPollOutcome =
   /** The status request failed; the attempt may still be open on the server. */
   | { readonly status: "unreachable"; readonly error: string }
 
+/** ProviderConnectEvent — documented for Open MAGO Kit API/type reference. */
 export type ProviderConnectEvent =
   | {
       readonly type: "integration.loaded"
@@ -142,6 +157,7 @@ export type ProviderConnectEvent =
   | { readonly type: "back" }
   | { readonly type: "disposed" }
 
+/** ProviderConnectEffect — documented for Open MAGO Kit API/type reference. */
 export type ProviderConnectEffect =
   | { readonly type: "load"; readonly attempt: number }
   | {
@@ -179,22 +195,26 @@ export type ProviderConnectEffect =
   | { readonly type: "sync" }
   | { readonly type: "complete"; readonly method: ProviderConnectMethod }
 
+/** ProviderConnectTransition — documented for Open MAGO Kit API/type reference. */
 export type ProviderConnectTransition = {
   readonly state: ProviderConnectState
   readonly effects: ReadonlyArray<ProviderConnectEffect>
 }
 
 // Same order as the TUI: browser and command sign-ins first, API keys last.
+/** connectMethods — documented for Open MAGO Kit API/type reference. */
 export function connectMethods(integration: IntegrationInfo) {
   return integration.methods
     .filter((method): method is ProviderConnectMethod => method.type !== "env")
     .toSorted((a, b) => Number(a.type === "key") - Number(b.type === "key"))
 }
 
+/** startProviderConnect — documented for Open MAGO Kit API/type reference. */
 export function startProviderConnect(): ProviderConnectTransition {
   return { state: { status: "loading", attempt: 0 }, effects: [{ type: "load", attempt: 0 }] }
 }
 
+/** transitionProviderConnect — documented for Open MAGO Kit API/type reference. */
 export function transitionProviderConnect(
   state: ProviderConnectState,
   event: ProviderConnectEvent,
@@ -326,6 +346,7 @@ export function transitionProviderConnect(
   return select(state.catalog, state.methodIndex, state.attempt + 1, state.answer ?? {})
 }
 
+/** ProviderConnectScreen — documented for Open MAGO Kit API/type reference. */
 export type ProviderConnectScreen =
   | "busy"
   | "methods"
@@ -337,6 +358,7 @@ export type ProviderConnectScreen =
   | "browser"
   | "command"
 
+/** selectProviderConnectView — documented for Open MAGO Kit API/type reference. */
 export function selectProviderConnectView(state: ProviderConnectState) {
   const catalog = "catalog" in state ? state.catalog : undefined
   const methodIndex = "methodIndex" in state ? state.methodIndex : undefined
@@ -370,6 +392,7 @@ export function selectProviderConnectView(state: ProviderConnectState) {
   }
 }
 
+/** ProviderConnectView — documented for Open MAGO Kit API/type reference. */
 export type ProviderConnectView = ReturnType<typeof selectProviderConnectView>
 
 function screen(state: ProviderConnectState): ProviderConnectScreen {

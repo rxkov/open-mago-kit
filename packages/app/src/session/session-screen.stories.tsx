@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/session-screen.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   activePermissionRequest,
   activeQuestionRequest,
@@ -63,16 +69,19 @@ export default {
   },
 }
 
+/** ImplementAndVerifyLight — documented for Open MAGO Kit API/type reference. */
 export const ImplementAndVerifyLight = {
   globals: { theme: "light" },
   render: implementAndVerify,
 }
 
+/** ImplementAndVerifyDark — documented for Open MAGO Kit API/type reference. */
 export const ImplementAndVerifyDark = {
   globals: { theme: "dark" },
   render: implementAndVerify,
 }
 
+/** WorkFromAttachments — documented for Open MAGO Kit API/type reference. */
 export const WorkFromAttachments = {
   render: () => (
     <SessionPreview
@@ -84,6 +93,7 @@ export const WorkFromAttachments = {
   ),
 }
 
+/** LongRunningSession — documented for Open MAGO Kit API/type reference. */
 export const LongRunningSession = {
   render: () => (
     <SessionPreview
@@ -95,6 +105,7 @@ export const LongRunningSession = {
   ),
 }
 
+/** MixedDirectionRtl — documented for Open MAGO Kit API/type reference. */
 export const MixedDirectionRtl = {
   globals: { theme: "dark", direction: "rtl" },
   render: () => (
@@ -107,20 +118,24 @@ export const MixedDirectionRtl = {
   ),
 }
 
+/** EmptySession — documented for Open MAGO Kit API/type reference. */
 export const EmptySession = {
   render: () => <SessionPreview title="New Session" description={description} document={emptySessionDocument} />,
 }
 
+/** StreamingSession — documented for Open MAGO Kit API/type reference. */
 export const StreamingSession = {
   render: () => (
     <SessionPreview title="Stream the Session response" description={description} document={streamingDocument} />
   ),
 }
 
+/** EditThenShellTest — documented for Open MAGO Kit API/type reference. */
 export const EditThenShellTest = {
   render: implementAndVerify,
 }
 
+/** PermissionRequest — documented for Open MAGO Kit API/type reference. */
 export const PermissionRequest = {
   render: () => (
     <SessionPreview
@@ -132,6 +147,7 @@ export const PermissionRequest = {
   ),
 }
 
+/** QuestionRequest — documented for Open MAGO Kit API/type reference. */
 export const QuestionRequest = {
   render: () => (
     <SessionPreview
@@ -143,6 +159,7 @@ export const QuestionRequest = {
   ),
 }
 
+/** QuestionAnswerCounts — documented for Open MAGO Kit API/type reference. */
 export const QuestionAnswerCounts = {
   render: () => (
     <SessionPreview
@@ -166,6 +183,7 @@ export const QuestionAnswerCounts = {
   ),
 }
 
+/** QuestionMultiSelect — documented for Open MAGO Kit API/type reference. */
 export const QuestionMultiSelect = {
   render: () => (
     <SessionPreview
@@ -177,6 +195,7 @@ export const QuestionMultiSelect = {
   ),
 }
 
+/** McpElicitationRequest — documented for Open MAGO Kit API/type reference. */
 export const McpElicitationRequest = {
   render: () => (
     <SessionPreview
@@ -220,6 +239,7 @@ export const McpElicitationRequest = {
   ),
 }
 
+/** McpUrlElicitationRequest — documented for Open MAGO Kit API/type reference. */
 export const McpUrlElicitationRequest = {
   render: () => (
     <SessionPreview
@@ -240,6 +260,7 @@ export const McpUrlElicitationRequest = {
   ),
 }
 
+/** WebSearchRequest — documented for Open MAGO Kit API/type reference. */
 export const WebSearchRequest = {
   render: () => (
     <SessionPreview
@@ -260,12 +281,14 @@ export const WebSearchRequest = {
   ),
 }
 
+/** RetryAndInterruption — documented for Open MAGO Kit API/type reference. */
 export const RetryAndInterruption = {
   render: () => (
     <SessionPreview title="Recover the interrupted run" description={description} document={retryAfterInterruption} />
   ),
 }
 
+/** ReviewPlusTerminal — documented for Open MAGO Kit API/type reference. */
 export const ReviewPlusTerminal = {
   render: () => (
     <SessionPreview
@@ -277,6 +300,7 @@ export const ReviewPlusTerminal = {
   ),
 }
 
+/** ChildSession — documented for Open MAGO Kit API/type reference. */
 export const ChildSession = {
   render: () => (
     <SessionPreview
@@ -293,6 +317,7 @@ export const ChildSession = {
   ),
 }
 
+/** ChildSessionNoOutcome — documented for Open MAGO Kit API/type reference. */
 export const ChildSessionNoOutcome = {
   render: () => (
     <SessionPreview
@@ -325,18 +350,22 @@ function finishedChild(title: string, status: Exclude<SubagentStatus, "running">
   )
 }
 
+/** ChildSessionDone — documented for Open MAGO Kit API/type reference. */
 export const ChildSessionDone = {
   render: () => finishedChild("Inspect a finished child Session", "succeeded"),
 }
 
+/** ChildSessionFailed — documented for Open MAGO Kit API/type reference. */
 export const ChildSessionFailed = {
   render: () => finishedChild("Inspect a failed child Session", "failed"),
 }
 
+/** ChildSessionInterrupted — documented for Open MAGO Kit API/type reference. */
 export const ChildSessionInterrupted = {
   render: () => finishedChild("Inspect an interrupted child Session", "interrupted"),
 }
 
+/** MobileLayout — documented for Open MAGO Kit API/type reference. */
 export const MobileLayout = {
   globals: { viewport: { value: "mobile1", isRotated: false } },
   parameters: { viewport: { defaultViewport: "mobile1" } },
@@ -349,6 +378,7 @@ export const MobileLayout = {
   ),
 }
 
+/** NarrowLayout — documented for Open MAGO Kit API/type reference. */
 export const NarrowLayout = {
   globals: { viewport: { value: "tablet", isRotated: false } },
   parameters: { viewport: { defaultViewport: "tablet" } },

@@ -1,8 +1,15 @@
+/**
+ * @file packages/tui/src/component/dialog-worktree-name.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Slug } from "@opencode/util/slug"
 import { useNewDesigns } from "../config"
 import { type DialogContext } from "../ui/dialog"
 import { DialogPrompt } from "../ui/dialog-prompt"
 
+/** DialogWorktreeName — documented for Open MAGO Kit API/type reference. */
 export function DialogWorktreeName(props: { onConfirm: (name: string) => void }) {
   const newDesigns = useNewDesigns()
   return (

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/subagent.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SubagentTool from "./subagent.js"
 
 import { ToolFailure } from "@opencode/ai/effect"
@@ -14,6 +20,7 @@ import { SessionSchema } from "../../session/schema.js"
 import { SubagentDepth } from "../../session/subagent-depth.js"
 import { SubagentJob } from "../../session/subagent-job.js"
 
+/** name — documented for Open MAGO Kit API/type reference. */
 export const name = "subagent"
 
 const backgroundResult = (sessionID: SessionSchema.ID) => ({
@@ -27,6 +34,7 @@ const backgroundResult = (sessionID: SessionSchema.ID) => ({
   ].join("\n"),
 })
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = Schema.Struct({
   agent: Schema.String.annotate({
     description:
@@ -43,11 +51,13 @@ export const Input = Schema.Struct({
   }),
 })
 
+/** Output — documented for Open MAGO Kit API/type reference. */
 export const Output = Schema.Struct({
   sessionID: SessionSchema.ID,
   status: Schema.Literal("running"),
   output: Schema.String,
 })
+/** description — documented for Open MAGO Kit API/type reference. */
 export const description = [
   "Spawns an agent in a child session to work on the specified task.",
   'Subagents always run in the background: the call returns immediately with a sessionID, and you receive a `<background-result kind="subagent">` message each time the child goes idle, including after later work.',
@@ -56,6 +66,7 @@ export const description = [
   "Pass the returned sessionID to continue that specific child conversation. A follow-up to a running child joins its current run.",
 ].join("\n")
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.subagent",
   effect: Effect.fn("SubagentTool.Plugin")(function* (ctx: Context) {

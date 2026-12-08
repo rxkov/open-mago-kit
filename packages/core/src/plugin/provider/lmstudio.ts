@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/lmstudio.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { createLocalProviderPlugin } from "./local.js"
 
@@ -22,6 +28,7 @@ const RemoteModel = Schema.Struct({
 
 const Response = Schema.Struct({ models: Schema.Array(RemoteModel) })
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = createLocalProviderPlugin({
   id: "opencode.provider.lmstudio",
   providerID: "lmstudio",
@@ -49,4 +56,5 @@ export const make = createLocalProviderPlugin({
   }),
 })
 
+/** LMStudioPlugin — documented for Open MAGO Kit API/type reference. */
 export const LMStudioPlugin = make()

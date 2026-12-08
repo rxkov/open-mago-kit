@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/tips/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMediaQuery } from "@solid-primitives/media"
 import { showToast, toaster } from "@opencode/ui/toast"
 import { Schema } from "effect"
@@ -20,6 +26,7 @@ const History = Persistence.struct({
   firstSeen: Persistence.fallback(Schema.Finite, () => 0),
 })
 
+/** createTipToasts — documented for Open MAGO Kit API/type reference. */
 export function createTipToasts() {
   const global = useGlobal()
   const servers = useServers()

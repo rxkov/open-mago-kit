@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/minimax-video.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Duration, Effect, Schema } from "effect"
 import type { HttpClientResponse } from "effect/http"
 import { Media } from "../media.js"
@@ -16,10 +22,15 @@ const hailuoRoute = MediaProtocol.identity({
 })
 /** The API host without a version: H3 is served under `/v2` and Hailuo under `/v1`. */
 export const DEFAULT_BASE_URL = "https://api.minimax.io"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/v2/video_generation"
+/** STATUS_PATH — documented for Open MAGO Kit API/type reference. */
 export const STATUS_PATH = "/v2/query/video_generation"
+/** HAILUO_PATH — documented for Open MAGO Kit API/type reference. */
 export const HAILUO_PATH = "/v1/video_generation"
+/** HAILUO_STATUS_PATH — documented for Open MAGO Kit API/type reference. */
 export const HAILUO_STATUS_PATH = "/v1/query/video_generation"
+/** FILE_PATH — documented for Open MAGO Kit API/type reference. */
 export const FILE_PATH = "/v1/files/retrieve"
 const DOWNLOAD_RETENTION = Duration.hours(1)
 
@@ -40,6 +51,7 @@ export type MiniMaxVideoOptions = {
   readonly callback_url?: string
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = VideoRequest<VideoModel<MiniMaxVideoOptions>>
 
 // ---------------------------------------------------------------------------
@@ -48,6 +60,7 @@ export type Request = VideoRequest<VideoModel<MiniMaxVideoOptions>>
 
 /** The provider's job ID; it is all a later status, result or cancel call needs. */
 export const Token = Schema.String
+/** Token — documented for Open MAGO Kit API/type reference. */
 export type Token = Schema.Schema.Type<typeof Token>
 
 const BaseResp = optionalNull(
@@ -362,6 +375,7 @@ const decodeHailuoResult = Effect.fn("MiniMaxHailuoVideo.decodeResult")(function
 // 7. Protocol and route
 // ---------------------------------------------------------------------------
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = MediaProtocol.queued<Request, VideoResponse, Token>(route, {
   token: Token,
   start: { body: { from: fromRequest }, decode: decodeStart },
@@ -373,6 +387,7 @@ export const protocol = MediaProtocol.queued<Request, VideoResponse, Token>(rout
 
 const hailuoStatusPath = (token: Token) => `${HAILUO_STATUS_PATH}?task_id=${encodeURIComponent(token)}`
 
+/** hailuoProtocol — documented for Open MAGO Kit API/type reference. */
 export const hailuoProtocol = MediaProtocol.queued<Request, VideoResponse, Token>(hailuoRoute, {
   token: Token,
   start: { body: { from: hailuoFromRequest }, decode: decodeHailuoStart },
@@ -397,6 +412,7 @@ const isHailuo = (modelID: string) => /^(minimax-hailuo-|[tis]2v-01|video-01)/i.
 /** Picks the API by model family: Hailuo and `*-01` models use v1, everything else v2. */
 export const model = (input: MediaRoute.ModelInput) => (isHailuo(input.id) ? hailuoModel(input) : h3Model(input))
 
+/** MiniMaxVideo — documented for Open MAGO Kit API/type reference. */
 export const MiniMaxVideo = {
   protocol,
   hailuoProtocol,

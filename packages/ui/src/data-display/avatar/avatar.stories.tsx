@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/data-display/avatar/avatar.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For } from "solid-js"
 import image from "../../assets/favicon/apple-touch-icon.png"
 import { Avatar, type AvatarProps } from "./avatar"
@@ -33,10 +39,13 @@ export default {
   render: Preview,
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {}
 
+/** WithImage — documented for Open MAGO Kit API/type reference. */
 export const WithImage = { args: { src: image } }
 
+/** Sizes — documented for Open MAGO Kit API/type reference. */
 export const Sizes = {
   render: (args: AvatarProps) => (
     <div class="flex items-center gap-3">
@@ -45,4 +54,5 @@ export const Sizes = {
   ),
 }
 
+/** OrgVariant — documented for Open MAGO Kit API/type reference. */
 export const OrgVariant = { args: { kind: "org" }, render: Sizes.render }

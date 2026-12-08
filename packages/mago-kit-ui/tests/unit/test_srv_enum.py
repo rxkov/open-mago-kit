@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_srv_enum.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from types import SimpleNamespace
 
 from recon.srv_enum import enum_srv

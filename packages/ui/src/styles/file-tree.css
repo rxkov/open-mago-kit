@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/ui/src/styles/file-tree.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 @property --file-tree-v2-row-overlay {
   syntax: "<color>";
   inherits: true;

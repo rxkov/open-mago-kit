@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/requests/session-elicitation-dock.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Match, Show, Switch as Branch } from "solid-js"
 import { Option, Schema } from "effect"
 import type { FormInfo, FormStringField, LocationRef } from "@opencode/client/promise"
@@ -24,6 +30,7 @@ const inputTypes = { email: "email", uri: "url", date: "text", "date-time": "tex
   string
 >
 
+/** SessionElicitationDock — documented for Open MAGO Kit API/type reference. */
 export function SessionElicitationDock(props: {
   request: FormInfo & { location?: LocationRef }
   onSubmit: () => void

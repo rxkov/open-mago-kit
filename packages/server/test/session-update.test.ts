@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/session-update.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Session } from "@opencode/schema/session"
 import { Effect, Schema } from "effect"

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/logo-variants.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import logoTransparentLight from "../../asset/brand/opencode-logo-transparent-light.svg?no-inline"
 import logoTransparentDark from "../../asset/brand/opencode-logo-transparent-dark.svg?no-inline"
 import logoSolidLight from "../../asset/brand/opencode-logo-solid-light.svg?no-inline"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/session-reference-menu.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show } from "solid-js"
 import { Portal } from "solid-js/web"
 import { Menu } from "@opencode/ui/menu"
@@ -7,8 +13,10 @@ import { usePlatform } from "@/runtime/platform/platform"
 import { useData } from "@/runtime/server/current"
 import { showToast } from "@/shell/notifications/toast"
 
+/** SessionReferenceMenuTarget — documented for Open MAGO Kit API/type reference. */
 export type SessionReferenceMenuTarget = { sessionID: string; x: number; y: number }
 
+/** SessionReferenceMenu — documented for Open MAGO Kit API/type reference. */
 export function SessionReferenceMenu(props: {
   target: SessionReferenceMenuTarget | undefined
   currentSessionID: string | undefined

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/websearch/firecrawl.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as WebSearchFirecrawl from "./firecrawl.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -7,6 +13,7 @@ import { App } from "../../app.js"
 import { WebSearchMcp } from "./mcp.js"
 import { WebSearchProvider } from "./provider.js"
 
+/** endpoint — documented for Open MAGO Kit API/type reference. */
 export const endpoint = "https://mcp.firecrawl.dev/v2/mcp"
 
 const McpInput = Schema.Struct({
@@ -34,6 +41,7 @@ const SearchResponse = Schema.fromJsonString(
 )
 const decodeSearchResponse = Schema.decodeUnknownOption(SearchResponse)
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define<HttpClient.HttpClient | Scope.Scope>({
   id: "opencode.websearch.firecrawl",
   effect: Effect.fn("WebSearchFirecrawl.Plugin")(function* (ctx) {

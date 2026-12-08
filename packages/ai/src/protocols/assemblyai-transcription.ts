@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/assemblyai-transcription.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import type { HttpClientResponse } from "effect/http"
 import { Media } from "../media.js"
@@ -9,14 +15,18 @@ import { ProviderShared, optionalNull } from "./shared.js"
 import { MediaInput } from "./utils/media-input.js"
 
 const route = MediaProtocol.identity({ id: "assemblyai-transcription", name: "AssemblyAI", provider: "assemblyai" })
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.assemblyai.com"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/v2/transcript"
+/** UPLOAD_PATH — documented for Open MAGO Kit API/type reference. */
 export const UPLOAD_PATH = "/v2/upload"
 
 // ---------------------------------------------------------------------------
 // 1. Public model input
 // ---------------------------------------------------------------------------
 
+/** AssemblyAITranscriptionOptions — documented for Open MAGO Kit API/type reference. */
 export type AssemblyAITranscriptionOptions = {
   readonly keyterms_prompt?: ReadonlyArray<string>
   readonly punctuate?: boolean
@@ -33,13 +43,16 @@ export type AssemblyAITranscriptionOptions = {
   readonly speech_models?: ReadonlyArray<OpenString<"universal-3-5-pro" | "universal-2">>
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = TranscriptionRequest<TranscriptionModel<AssemblyAITranscriptionOptions>>
 
 // ---------------------------------------------------------------------------
 // 2. Token and response schemas
 // ---------------------------------------------------------------------------
 
+/** Token — documented for Open MAGO Kit API/type reference. */
 export const Token = Schema.Struct({ transcriptID: Schema.String })
+/** Token — documented for Open MAGO Kit API/type reference. */
 export type Token = Schema.Schema.Type<typeof Token>
 
 const Upload = Schema.Struct({ upload_url: Schema.String })
@@ -190,6 +203,7 @@ const decodeResult = Effect.fn("AssemblyAITranscription.decodeResult")(function*
 
 const transcriptPath = (token: Token) => `${PATH}/${token.transcriptID}`
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = MediaProtocol.queued<Request, TranscriptionResponse, Token>(route, {
   token: Token,
   start: { prepare, body: { from: fromRequest }, decode: decodeStart },
@@ -197,12 +211,14 @@ export const protocol = MediaProtocol.queued<Request, TranscriptionResponse, Tok
   result: { path: transcriptPath, decode: decodeResult },
 })
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = (input: MediaRoute.ModelInput) =>
   TranscriptionModel.fromRoute<AssemblyAITranscriptionOptions, Token>(
     { protocol, baseURL: DEFAULT_BASE_URL, path: PATH },
     input,
   )
 
+/** AssemblyAITranscription — documented for Open MAGO Kit API/type reference. */
 export const AssemblyAITranscription = {
   protocol,
   model,

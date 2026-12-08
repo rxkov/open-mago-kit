@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/product-hero.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Link } from "@solidjs/meta"
 import { createEffect, createSignal, Index, on, onCleanup, onMount, Show } from "solid-js"
 import { useI18n } from "~/context/i18n"

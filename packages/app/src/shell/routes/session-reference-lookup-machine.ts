@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/routes/session-reference-lookup-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 
 /**
@@ -15,6 +21,7 @@ export type SessionReferenceLookupState =
 
 type SettledEntry = { readonly status: "settled" }
 
+/** SessionReferenceLookupEvent — documented for Open MAGO Kit API/type reference. */
 export type SessionReferenceLookupEvent =
   | { readonly type: "requested"; readonly sessionID: string }
   | { readonly type: "resolved"; readonly sessionID: string; readonly attempt: number; readonly session: SessionInfo }
@@ -24,11 +31,13 @@ export type SessionReferenceLookupEvent =
   | { readonly type: "server.changed" }
   | { readonly type: "disposed" }
 
+/** SessionReferenceLookupEffect — documented for Open MAGO Kit API/type reference. */
 export type SessionReferenceLookupEffect =
   | { readonly type: "fetch"; readonly sessionID: string; readonly attempt: number }
   | { readonly type: "remember"; readonly session: SessionInfo }
   | { readonly type: "abort-all" }
 
+/** SessionReferenceLookupTransition — documented for Open MAGO Kit API/type reference. */
 export type SessionReferenceLookupTransition = {
   readonly state: SessionReferenceLookupState
   readonly effects: readonly SessionReferenceLookupEffect[]
@@ -38,10 +47,12 @@ const NONE: readonly SessionReferenceLookupEffect[] = []
 
 const SETTLED: SettledEntry = Object.freeze({ status: "settled" })
 
+/** createSessionReferenceLookupState — documented for Open MAGO Kit API/type reference. */
 export function createSessionReferenceLookupState(): SessionReferenceLookupState {
   return { status: "active", attempt: 0, entries: new Map() }
 }
 
+/** transitionSessionReferenceLookup — documented for Open MAGO Kit API/type reference. */
 export function transitionSessionReferenceLookup(
   state: SessionReferenceLookupState,
   event: SessionReferenceLookupEvent,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/held-stdio.cjs
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 const { spawn } = require("node:child_process")
 const fs = require("node:fs")
 

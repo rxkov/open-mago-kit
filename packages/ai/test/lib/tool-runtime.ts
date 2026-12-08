@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/lib/tool-runtime.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Stream } from "effect"
 import { LLMClient } from "../../src/route.js"
 import {

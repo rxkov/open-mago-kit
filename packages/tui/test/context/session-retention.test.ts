@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/context/session-retention.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { OpenCodeEvent } from "@opencode/client"
 import { createData, createSessionRetention } from "@opencode/client/solid"

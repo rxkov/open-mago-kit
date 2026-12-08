@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/startup/initialization.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ElectronAPI } from "../api-types"
 
 type SidecarData = Awaited<ReturnType<ElectronAPI["awaitInitialization"]>>
@@ -12,10 +18,12 @@ export function localServerStartupError(cause: unknown) {
 
 // The main process adds Authorization to sidecar requests (`wireRendererHeaders`); the renderer never
 // holds the password, and its GETs carry only CORS-safelisted headers so they skip the preflight.
+/** sidecarHttp — documented for Open MAGO Kit API/type reference. */
 export function sidecarHttp(data: SidecarData) {
   return { url: data.url }
 }
 
+/** createSidecarResolver — documented for Open MAGO Kit API/type reference. */
 export function createSidecarResolver(input: {
   api: Pick<ElectronAPI, "reconnectService">
   current: () => SidecarData | undefined

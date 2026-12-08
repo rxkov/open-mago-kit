@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/experimental/realtime.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Clock, Effect, Redacted, Schema } from "effect"
 import { HttpClientRequest } from "effect/http"
 import { RequestExecutor } from "../route/executor.js"
@@ -8,18 +14,23 @@ const OPENAI_BASE_URL = "https://api.openai.com/v1"
 const XAI_BASE_URL = "https://api.x.ai/v1"
 const GOOGLE_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 
+/** RealtimeTransportInput — documented for Open MAGO Kit API/type reference. */
 export type RealtimeTransportInput =
   | { readonly type: "webrtc"; readonly sdp: string; readonly dcid?: number }
   | { readonly type: "websocket" }
 
+/** RealtimeTransportType — documented for Open MAGO Kit API/type reference. */
 export type RealtimeTransportType = RealtimeTransportInput["type"]
 
+/** RealtimeTransport — documented for Open MAGO Kit API/type reference. */
 export type RealtimeTransport =
   | { readonly type: "webrtc"; readonly sdp: string }
   | { readonly type: "websocket"; readonly url: string; readonly token: string; readonly expiresAt: number }
 
+/** RealtimeSession — documented for Open MAGO Kit API/type reference. */
 export type RealtimeSession = Readonly<Record<string, unknown>>
 
+/** RealtimeConnectInput — documented for Open MAGO Kit API/type reference. */
 export interface RealtimeConnectInput {
   readonly engine: RealtimeEngine
   readonly model: string
@@ -34,6 +45,7 @@ export interface RealtimeConnectInput {
 }
 
 // The voice APIs this package speaks, by provider and models.dev API. Which models they start comes from models.dev.
+/** engines — documented for Open MAGO Kit API/type reference. */
 export const engines = [
   { id: "openai-live", provider: "openai", api: "live", transports: ["webrtc"] },
   { id: "openai-realtime", provider: "openai", api: "realtime", transports: ["webrtc", "websocket"] },
@@ -41,8 +53,10 @@ export const engines = [
   { id: "gemini-live", provider: "google", api: "bidi-generate-content", transports: ["websocket"] },
 ] as const
 
+/** RealtimeEngine — documented for Open MAGO Kit API/type reference. */
 export type RealtimeEngine = (typeof engines)[number]
 
+/** connect — documented for Open MAGO Kit API/type reference. */
 export const connect = Effect.fn("Realtime.connect")(function* (input: RealtimeConnectInput) {
   const resolved = input.engine
   if (!resolved.transports.some((type) => type === input.transport.type))
@@ -125,6 +139,7 @@ export const connect = Effect.fn("Realtime.connect")(function* (input: RealtimeC
   }
 })
 
+/** Realtime — documented for Open MAGO Kit API/type reference. */
 export const Realtime = {
   engines,
   connect,

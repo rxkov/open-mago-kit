@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/legal/summaries.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { LegalNode } from "~/lib/legal"
 
 /**

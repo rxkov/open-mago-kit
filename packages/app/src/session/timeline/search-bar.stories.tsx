@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/search-bar.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageInfo } from "@opencode/client/promise"
 import type { SessionDocument } from "@opencode/session-ui/document"
 import { CurrentSessionProviders, emptySessionDocument, STORY_MODEL, STORY_TIME } from "@opencode/session-ui/storybook"
@@ -111,12 +117,17 @@ export default {
   render: (args: Args) => <FindStory {...args} />,
 }
 
+/** Matches — documented for Open MAGO Kit API/type reference. */
 export const Matches = {}
 
+/** NoMatches — documented for Open MAGO Kit API/type reference. */
 export const NoMatches = { args: { query: "waterfall" } }
 
+/** EmptyQuery — documented for Open MAGO Kit API/type reference. */
 export const EmptyQuery = { args: { query: "" } }
 
+/** EmptyTranscript — documented for Open MAGO Kit API/type reference. */
 export const EmptyTranscript = { args: { empty: true } }
 
+/** Closed — documented for Open MAGO Kit API/type reference. */
 export const Closed = { args: { open: false } }

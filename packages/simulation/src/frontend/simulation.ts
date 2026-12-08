@@ -1,3 +1,9 @@
+/**
+ * @file packages/simulation/src/frontend/simulation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createCliRenderer, type CliRendererConfig } from "@opentui/core"
 import { Config, Effect } from "effect"
 import { DriveManifest } from "../manifest"

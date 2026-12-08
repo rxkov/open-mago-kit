@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file packages/core/script/migration.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import fs from "fs/promises"
 import os from "os"
@@ -209,6 +215,7 @@ function renderRegistry(names: string[]) {
   return `import type { DatabaseMigration } from "./migration.js"
 ${names.map((name, index) => `import m${index.toString().padStart(2, "0")} from "./migration/${name}.js"`).join("\n")}
 
+/** migrations — documented for Open MAGO Kit API/type reference. */
 export const migrations = [
 ${names.map((_, index) => `  m${index.toString().padStart(2, "0")},`).join("\n")}
 ] satisfies DatabaseMigration.Migration[]

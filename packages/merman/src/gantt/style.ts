@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/gantt/style.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA } from "@opentui/core"
 import { blendColor, rgba, type DiagramRgb } from "../core/color/style.js"
 import type { GanttBaseCellStyle, GanttCellStyle } from "./types.js"
@@ -13,8 +19,10 @@ const DEFAULT_THEME_RGB = {
   milestone: [198, 160, 246],
 } as const satisfies Record<GanttBaseCellStyle, DiagramRgb>
 
+/** GanttStyleColors — documented for Open MAGO Kit API/type reference. */
 export type GanttStyleColors = Required<Record<GanttCellStyle, RGBA>>
 
+/** resolveGanttStyleColors — documented for Open MAGO Kit API/type reference. */
 export function resolveGanttStyleColors(
   colors: Partial<Record<GanttBaseCellStyle | "background", RGBA | undefined>> = {},
 ): GanttStyleColors {

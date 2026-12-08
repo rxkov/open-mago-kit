@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/filter-startup.fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { app, session, type Extension, type WebContents } from "electron"
 import assert from "node:assert/strict"
 import { mkdir, writeFile } from "node:fs/promises"

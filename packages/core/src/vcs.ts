@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/vcs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Vcs from "./vcs.js"
 
 import path from "path"
@@ -17,27 +23,33 @@ import { Bus } from "./bus.js"
 import { State } from "./state.js"
 import { emptyPatch, MAX_TOTAL_PATCH_BYTES, PATCH_CONTEXT_LINES } from "./vcs/patch.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Base, BranchList, FileStatus, Info, Mode, Untracked }
 
+/** DiffError — documented for Open MAGO Kit API/type reference. */
 export class DiffError extends Schema.TaggedError<DiffError>()("Vcs.DiffError", {
   message: Schema.String,
 }) {}
 
+/** InitializeError — documented for Open MAGO Kit API/type reference. */
 export class InitializeError extends Schema.TaggedError<InitializeError>()("Vcs.InitializeError", {
   kind: Schema.Literals(["missing", "conflict", "unknown", "unsupported", "failed"]),
 }) {}
 
+/** DiffOptions — documented for Open MAGO Kit API/type reference. */
 export interface DiffOptions {
   readonly context?: number
   readonly base?: string
   readonly untracked?: Untracked
 }
 
+/** BranchOptions — documented for Open MAGO Kit API/type reference. */
 export interface BranchOptions {
   readonly search?: string
   readonly limit?: number
 }
 
+/** Adapter — documented for Open MAGO Kit API/type reference. */
 export interface Adapter {
   readonly info: () => Effect.Effect<Info>
   readonly base?: () => Effect.Effect<Base | null, DiffError>
@@ -46,6 +58,7 @@ export interface Adapter {
   readonly diff: (mode: Mode, options?: DiffOptions) => Effect.Effect<FileDiff.Info[], DiffError>
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends Adapter, State.Transformable<VcsEditor> {
   readonly base: () => Effect.Effect<Base | null, DiffError>
   readonly initialize: (providerID: string) => Effect.Effect<void, InitializeError>
@@ -56,6 +69,7 @@ interface Data {
   selection?: string
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Vcs") {}
 
 const layer = Layer.effect(
@@ -274,6 +288,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer: layer,

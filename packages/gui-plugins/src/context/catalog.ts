@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/context/catalog.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { onCleanup, type Accessor } from "solid-js"
 import { isServiceUnavailableError } from "@opencode/client/promise"
 import { createKeyed, type MountedSession } from "@opencode/plugin/gui"

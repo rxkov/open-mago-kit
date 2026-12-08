@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/script/generate-openapi.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { OpenApi } from "effect/http-api"
 import { format } from "prettier"
 import { fileURLToPath } from "url"

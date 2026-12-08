@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/job.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Job } from "@opencode/core/job"
 import { Session } from "@opencode/core/session"
 import { SessionBackground } from "@opencode/core/session/background"

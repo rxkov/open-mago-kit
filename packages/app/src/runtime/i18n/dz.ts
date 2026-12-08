@@ -1,7 +1,14 @@
+/**
+ * @file packages/app/src/runtime/i18n/dz.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import en from "./en"
 
 type Keys = keyof typeof en
 
+/** dict — documented for Open MAGO Kit API/type reference. */
 export const dict = {
   "desktop.menu.app": "OpenCode",
   "desktop.menu.file": "ཡིག༌སྣོད",

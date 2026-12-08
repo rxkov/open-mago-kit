@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/instance.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as InstancePlugins from "./instance.js"
 
 import type { Plugin } from "@opencode/plugin/effect/plugin"
@@ -18,12 +24,15 @@ import type { Generation } from "../plugin.js"
  */
 export type List = readonly Plugin[]
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly all: () => readonly Generation[]
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/InstancePlugins") {}
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer: bound([]),
@@ -35,6 +44,7 @@ export const node = makeLocationNode({
 // is only correct because a bound list never changes after creation.
 // `source: "sdk"` means host-contributed; an instance list is the
 // per-instance form of the same channel.
+/** bound — documented for Open MAGO Kit API/type reference. */
 export function bound(plugins: List) {
   const duplicates = plugins.filter((plugin, index) => plugins.findIndex((other) => other.id === plugin.id) !== index)
   if (duplicates.length > 0) {

@@ -1,7 +1,14 @@
+/**
+ * @file packages/session-ui/src/components/markdown-stream.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMarkdownStream, type MarkdownBlock, type PatchmarkStream } from "@opencode/patchmark"
 import { isMathFence } from "@opencode/ui/context/marked-parser"
 import { completedProjection } from "./markdown-projection"
 
+/** Block — documented for Open MAGO Kit API/type reference. */
 export type Block = {
   raw: string
   src: string
@@ -10,6 +17,7 @@ export type Block = {
   complete?: boolean
 }
 
+/** Projection — documented for Open MAGO Kit API/type reference. */
 export type Projection = {
   text: string
   blocks: Block[]
@@ -72,10 +80,12 @@ function toBlock(block: MarkdownBlock): Block {
   return item
 }
 
+/** stream — documented for Open MAGO Kit API/type reference. */
 export function stream(text: string, live: boolean): Block[] {
   return project(undefined, text, live).blocks
 }
 
+/** project — documented for Open MAGO Kit API/type reference. */
 export function project(previous: Projection | undefined, text: string, live: boolean): Projection {
   if (!previous && !live) return completedProjection(text)
 

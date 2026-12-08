@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/prompt/directory-recents.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useStorage } from "../context/storage"
 
 type RecentDirectory = {
@@ -9,6 +15,7 @@ type PersistedState = {
   projects: Record<string, RecentDirectory[]>
 }
 
+/** useDirectoryRecents — documented for Open MAGO Kit API/type reference. */
 export function useDirectoryRecents() {
   const [store, updateStore] = useStorage().store<PersistedState>("directory-recents", {
     initial: { projects: {} },

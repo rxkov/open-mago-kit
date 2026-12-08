@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/push/watcher.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PushWatcher from "./watcher.js"
 
 import { Effect, Layer, Option, Schema, Stream } from "effect"
@@ -263,6 +269,7 @@ const layer = Layer.effectDiscard(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({
   name: "push-watcher",
   layer,

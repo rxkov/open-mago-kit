@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/pages-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long a resize has to settle before visible pages paint again at the new scale. */
 export const PAGES_SETTLE_DELAY_MS = 150
 
@@ -10,10 +16,13 @@ export const PAGES_SLICE_BUDGET_MS = 12
 /** The most rows one slice mounts. */
 export const PAGES_MAX_SLICE = 200
 
+/** PAGES_MIN_ZOOM — documented for Open MAGO Kit API/type reference. */
 export const PAGES_MIN_ZOOM = 0.25
 
+/** PAGES_MAX_ZOOM — documented for Open MAGO Kit API/type reference. */
 export const PAGES_MAX_ZOOM = 2
 
+/** PAGES_ZOOM_STEP — documented for Open MAGO Kit API/type reference. */
 export const PAGES_ZOOM_STEP = 1.25
 
 /** The column's inline padding until the first measurement reads it. */
@@ -44,6 +53,7 @@ export type PagesGrowth =
 /** A scroll to a page that cannot happen yet, and the page object it aimed at. */
 export type PendingPageScroll = { readonly index: number; readonly page: PageSize; readonly y: number }
 
+/** OfficePagesState — documented for Open MAGO Kit API/type reference. */
 export type OfficePagesState =
   | {
       readonly status: "active"
@@ -57,6 +67,7 @@ export type OfficePagesState =
     }
   | { readonly status: "disposed" }
 
+/** OfficePagesEvent — documented for Open MAGO Kit API/type reference. */
 export type OfficePagesEvent =
   | { readonly type: "pages.changed"; readonly pages: readonly PageSize[] }
   /** The scroller's size changed; `scrollRowMounted` tells whether the pending scroll's row is in the column. */
@@ -82,6 +93,7 @@ export type OfficePagesEvent =
   | { readonly type: "zoom.fit" }
   | { readonly type: "disposed" }
 
+/** OfficePagesEffect — documented for Open MAGO Kit API/type reference. */
 export type OfficePagesEffect =
   | { readonly type: "schedule-settle"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "cancel-settle" }
@@ -92,10 +104,12 @@ export type OfficePagesEffect =
   | { readonly type: "scroll-to"; readonly index: number; readonly topOffset: number }
   | { readonly type: "scroll-start-x" }
 
+/** OfficePagesTransition — documented for Open MAGO Kit API/type reference. */
 export type OfficePagesTransition = { readonly state: OfficePagesState; readonly effects: readonly OfficePagesEffect[] }
 
 type ActiveState = Extract<OfficePagesState, { status: "active" }>
 
+/** INITIAL_OFFICE_PAGES_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_OFFICE_PAGES_STATE: OfficePagesState = Object.freeze({
   status: "active",
   pages: Object.freeze([]),
@@ -119,6 +133,7 @@ const CANCEL_GROWTH: readonly OfficePagesEffect[] = [{ type: "cancel-growth" }]
 
 const SCROLL_START: readonly OfficePagesEffect[] = [{ type: "scroll-start-x" }]
 
+/** transitionOfficePages — documented for Open MAGO Kit API/type reference. */
 export function transitionOfficePages(state: OfficePagesState, event: OfficePagesEvent): OfficePagesTransition {
   if (state.status === "disposed") return { state, effects: NONE }
 
@@ -193,12 +208,14 @@ export function pagesSettledWidth(state: OfficePagesState) {
   return state.measure.status === "resizing" ? state.measure.settledWidth : state.measure.width
 }
 
+/** pagesGutter — documented for Open MAGO Kit API/type reference. */
 export function pagesGutter(state: OfficePagesState) {
   return state.status === "disposed" || state.measure.status === "unmeasured"
     ? PAGES_DEFAULT_GUTTER
     : state.measure.gutter
 }
 
+/** pagesZoom — documented for Open MAGO Kit API/type reference. */
 export function pagesZoom(state: OfficePagesState) {
   return state.status === "disposed" ? 1 : state.zoom
 }
@@ -218,14 +235,17 @@ export function pagesRasterScale(state: OfficePagesState, pageWidth: number) {
   return pageFit(pagesSettledWidth(state), pagesGutter(state), pagesZoom(state), pageWidth)
 }
 
+/** pagesControlsDisabled — documented for Open MAGO Kit API/type reference. */
 export function pagesControlsDisabled(state: OfficePagesState) {
   return state.status === "disposed" || state.measure.status === "unmeasured" || state.pages.length === 0
 }
 
+/** pagesZoomInDisabled — documented for Open MAGO Kit API/type reference. */
 export function pagesZoomInDisabled(state: OfficePagesState) {
   return pagesZoom(state) >= PAGES_MAX_ZOOM
 }
 
+/** pagesZoomOutDisabled — documented for Open MAGO Kit API/type reference. */
 export function pagesZoomOutDisabled(state: OfficePagesState) {
   return pagesZoom(state) <= PAGES_MIN_ZOOM
 }

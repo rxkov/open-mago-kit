@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/hooks/create-auto-scroll.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, on, onCleanup, untrack } from "solid-js"
 import { createStore } from "solid-js/store"
 import { createEventListener } from "@solid-primitives/event-listener"
@@ -13,6 +19,7 @@ import {
   type AutoScrollEvent,
 } from "./auto-scroll-machine"
 
+/** AutoScrollOptions — documented for Open MAGO Kit API/type reference. */
 export interface AutoScrollOptions {
   working: () => boolean
   onUserInteracted?: () => void
@@ -28,6 +35,7 @@ const FORCE_BOTTOM = { type: "scroll.bottom", force: true } as const
 
 const DISPOSE = { type: "disposed" } as const
 
+/** createAutoScroll — documented for Open MAGO Kit API/type reference. */
 export function createAutoScroll(options: AutoScrollOptions) {
   const [state, setState] = createSignal(createAutoScrollState(untrack(options.working)))
   const [refs, setRefs] = createStore<{ scroll?: HTMLElement; content?: HTMLElement }>({})

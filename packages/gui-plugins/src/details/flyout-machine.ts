@@ -1,6 +1,13 @@
+/**
+ * @file packages/gui-plugins/src/details/flyout-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long a pointer may rest inside the safe triangle before the row under it takes over. */
 export const AIM_TIMEOUT_MS = 100
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export type Service = "mcp" | "plugins" | "skills"
 
 /** Where the trigger row sits in the flyout's containing block, and the room around it in the viewport. */
@@ -37,6 +44,7 @@ export type FlyoutState =
     }
   | { readonly status: "disposed" }
 
+/** FlyoutEvent — documented for Open MAGO Kit API/type reference. */
 export type FlyoutEvent =
   /** The pointer entered a row: opens a closed flyout. `anchor` is undefined when the row could not be measured. */
   | {
@@ -74,6 +82,7 @@ export type FlyoutEvent =
   | { readonly type: "hidden" }
   | { readonly type: "disposed" }
 
+/** FlyoutEffect — documented for Open MAGO Kit API/type reference. */
 export type FlyoutEffect =
   /** Starts the aim timer again; it reports `aim.due` with the target row measured. */
   | { readonly type: "schedule-aim"; readonly attempt: number; readonly target: Service; readonly delayMs: number }
@@ -85,10 +94,12 @@ export type FlyoutEffect =
   /** Runs before the state commits, so focus leaves the list before it goes inert. */
   | { readonly type: "focus-row"; readonly service: Service }
 
+/** FlyoutTransition — documented for Open MAGO Kit API/type reference. */
 export type FlyoutTransition = { readonly state: FlyoutState; readonly effects: readonly FlyoutEffect[] }
 
 const NO_ANCHOR: FlyoutAnchor = { row: 0, above: 0, below: 0 }
 
+/** initialFlyoutState — documented for Open MAGO Kit API/type reference. */
 export const initialFlyoutState: FlyoutState = { status: "closed", pane: undefined, anchor: NO_ANCHOR, issued: 0 }
 
 const NONE: readonly FlyoutEffect[] = []
@@ -97,6 +108,7 @@ const CANCEL_AIM: readonly FlyoutEffect[] = [{ type: "cancel-aim" }]
 
 type Opened = Extract<FlyoutState, { status: "open" | "aiming" }>
 
+/** transitionFlyout — documented for Open MAGO Kit API/type reference. */
 export function transitionFlyout(state: FlyoutState, event: FlyoutEvent): FlyoutTransition {
   if (state.status === "disposed") return { state, effects: NONE }
 
@@ -151,10 +163,12 @@ export function flyoutPane(state: FlyoutState) {
   return state.status === "closed" ? state.pane : state.service
 }
 
+/** flyoutAnchor — documented for Open MAGO Kit API/type reference. */
 export function flyoutAnchor(state: FlyoutState) {
   return state.status === "disposed" ? NO_ANCHOR : state.anchor
 }
 
+/** sameAnchor — documented for Open MAGO Kit API/type reference. */
 export function sameAnchor(a: FlyoutAnchor, b: FlyoutAnchor) {
   return a.row === b.row && a.above === b.above && a.below === b.below
 }

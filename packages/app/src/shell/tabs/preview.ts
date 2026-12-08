@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/tabs/preview.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import type { SessionTab, Tab } from "./tabs"
 import {
@@ -8,6 +14,7 @@ import {
   type PreviewEvent,
 } from "./preview-machine"
 
+/** createSessionPreview — documented for Open MAGO Kit API/type reference. */
 export function createSessionPreview(options: {
   tabs: () => readonly Tab[]
   onKeep: (tab: SessionTab) => SessionTab

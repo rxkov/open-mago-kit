@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/lifecycle/onboarding.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { app } from "electron"
 import { Effect, Exit, FileSystem, Option, Path, Predicate } from "effect"
 import { scoped } from "../native/logging"
@@ -25,6 +31,7 @@ const dispatch = (event: MainOnboardingEvent) => {
   return next.commands
 }
 
+/** initializeFirstLaunchOnboarding — documented for Open MAGO Kit API/type reference. */
 export const initializeFirstLaunchOnboarding = Effect.fn("Onboarding.initialize")(function* (userDataPath: string) {
   const store = getStore()
   const current = store.get(FIRST_LAUNCH_ONBOARDING_COMPLETE_KEY)
@@ -56,6 +63,7 @@ export const initializeFirstLaunchOnboarding = Effect.fn("Onboarding.initialize"
   return complete
 })
 
+/** isFirstLaunchOnboardingPending — documented for Open MAGO Kit API/type reference. */
 export const isFirstLaunchOnboardingPending = Effect.fn("Onboarding.isPending")(function* () {
   const pending = selectOnboardingPending(onboarding.state)
   yield* scoped("onboarding", Effect.logInfo("first launch onboarding pending checked", { pending }))
@@ -63,6 +71,7 @@ export const isFirstLaunchOnboardingPending = Effect.fn("Onboarding.isPending")(
   return pending
 })
 
+/** finishFirstLaunchOnboarding — documented for Open MAGO Kit API/type reference. */
 export const finishFirstLaunchOnboarding = Effect.fn("Onboarding.finish")(function* (createDefaultProject: boolean) {
   const fs = yield* FileSystem.FileSystem
   const path = yield* Path.Path

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/files/view-cache.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createRoot } from "solid-js"
 import { produce } from "solid-js/store"
 import { Schema } from "effect"
@@ -19,6 +25,7 @@ const FileViewSchema = Persistence.struct({
   selectedLines: Persistence.optional(Schema.NullOr(SelectedLineRange)),
 })
 
+/** FileViewsSchema — documented for Open MAGO Kit API/type reference. */
 export const FileViewsSchema = Schema.Struct({
   file: Persistence.record(Persistence.fallback(FileViewSchema, () => ({}))),
 })
@@ -135,6 +142,7 @@ function createViewSession(scope: ServerScope, dir: string, id: string | undefin
   }
 }
 
+/** createFileViewCache — documented for Open MAGO Kit API/type reference. */
 export function createFileViewCache(scope: ServerScope) {
   const cache = createScopedCache(
     (key) => {

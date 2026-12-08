@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/src/settings/about/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const ABOUT_COPY_WRITE_TIMEOUT_MS = 5_000
 
+/** ABOUT_COPY_OPEN_MS — documented for Open MAGO Kit API/type reference. */
 export const ABOUT_COPY_OPEN_MS = 2_000
 
 /** Keeps "Copied" as the label while the tooltip plays its close animation after `forceOpen` clears. */
@@ -16,6 +23,7 @@ export type AboutCopyState =
   | { readonly status: "closing"; readonly issued: number; readonly attempt: number }
   | { readonly status: "disposed" }
 
+/** AboutCopyEvent — documented for Open MAGO Kit API/type reference. */
 export type AboutCopyEvent =
   | { readonly type: "copy.requested"; readonly text: string }
   | { readonly type: "copy.succeeded"; readonly attempt: number }
@@ -27,6 +35,7 @@ export type AboutCopyEvent =
   | { readonly type: "hidden" }
   | { readonly type: "disposed" }
 
+/** AboutCopyEffect — documented for Open MAGO Kit API/type reference. */
 export type AboutCopyEffect =
   | { readonly type: "clipboard.write"; readonly attempt: number; readonly text: string }
   /** One timer at a time: scheduling replaces the one pending. */
@@ -39,11 +48,13 @@ export type AboutCopyEffect =
   | { readonly type: "timer.clear" }
   | { readonly type: "toast.failed" }
 
+/** AboutCopyTransition — documented for Open MAGO Kit API/type reference. */
 export type AboutCopyTransition = {
   readonly state: AboutCopyState
   readonly effects: readonly AboutCopyEffect[]
 }
 
+/** INITIAL_ABOUT_COPY_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_ABOUT_COPY_STATE: AboutCopyState = Object.freeze({ status: "idle", issued: 0 })
 
 const DISPOSED: AboutCopyState = Object.freeze({ status: "disposed" })
@@ -52,6 +63,7 @@ const NONE: readonly AboutCopyEffect[] = Object.freeze([])
 
 const CLEAR: AboutCopyEffect = Object.freeze({ type: "timer.clear" })
 
+/** transitionAboutCopy — documented for Open MAGO Kit API/type reference. */
 export function transitionAboutCopy(state: AboutCopyState, event: AboutCopyEvent): AboutCopyTransition {
   if (state.status === "disposed") return { state, effects: NONE }
 
@@ -107,6 +119,7 @@ export function transitionAboutCopy(state: AboutCopyState, event: AboutCopyEvent
   return { state, effects: NONE }
 }
 
+/** selectAboutCopyView — documented for Open MAGO Kit API/type reference. */
 export function selectAboutCopyView(state: AboutCopyState) {
   const copied =
     state.status === "shown" || state.status === "closing" || (state.status === "copying" && state.copied)

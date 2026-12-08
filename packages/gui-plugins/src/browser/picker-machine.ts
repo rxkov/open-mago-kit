@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/picker-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PaneElement } from "./ipc"
 
 // The page's element picker and its highlights, folded from the window's requests and CDP's answers. Electron-free so
@@ -17,6 +23,7 @@ export const PICKER_TIMEOUT_MS = {
 /** A picked element: its backend node, the frame it is in, and the CDP session of that frame's target. */
 export type PickerTarget = { readonly backendID: number; readonly frameID: string; readonly sessionID?: string }
 
+/** PickerState — documented for Open MAGO Kit API/type reference. */
 export type PickerState =
   | { readonly status: "off"; readonly attempt: number }
   /** Overlay.setInspectMode is on its way; the window hears the picker is on only once it is. */
@@ -28,6 +35,7 @@ export type PickerState =
   | { readonly status: "flashing"; readonly attempt: number }
   | { readonly status: "closed" }
 
+/** PickerEvent — documented for Open MAGO Kit API/type reference. */
 export type PickerEvent =
   /** The window turns the picker on or off. */
   | { readonly type: "inspect.set"; readonly enabled: boolean }
@@ -61,6 +69,7 @@ export type PickerEvent =
 /** What the comment editor shows of a picked element, without its ref, which is handed out once the pick holds. */
 export type PickedElement = Omit<PaneElement, "ref">
 
+/** PickerEffect — documented for Open MAGO Kit API/type reference. */
 export type PickerEffect =
   | { readonly type: "arm"; readonly attempt: number }
   | { readonly type: "arm-frame"; readonly attempt: number; readonly sessionID: string }
@@ -73,10 +82,12 @@ export type PickerEffect =
   | { readonly type: "report"; readonly active: boolean }
   | { readonly type: "timer"; readonly phase: "arming" | "describing" | "flashing"; readonly attempt: number }
 
+/** PickerTransition — documented for Open MAGO Kit API/type reference. */
 export type PickerTransition = { readonly state: PickerState; readonly effects: readonly PickerEffect[] }
 
 type Open = Exclude<PickerState, { status: "closed" }>
 
+/** initialPickerState — documented for Open MAGO Kit API/type reference. */
 export const initialPickerState: PickerState = { status: "off", attempt: 0 }
 
 const CLOSED: PickerState = { status: "closed" }
@@ -89,6 +100,7 @@ const ON: PickerEffect = { type: "report", active: true }
 
 const OFF: PickerEffect = { type: "report", active: false }
 
+/** transitionPicker — documented for Open MAGO Kit API/type reference. */
 export function transitionPicker(state: PickerState, event: PickerEvent): PickerTransition {
   if (state.status === "closed") return unchanged(state)
 

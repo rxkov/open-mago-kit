@@ -1,10 +1,18 @@
+/**
+ * @file packages/cli/src/services/updater-action.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type Policy = "disable" | "notify" | "auto"
+/** Action — documented for Open MAGO Kit API/type reference. */
 export type Action = "none" | "notify" | "auto"
 
 const maximumComponent = "9007199254740991"
 const versionPattern =
   /^v?([0-9]+)\.([0-9]+)\.([0-9]+)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/
 
+/** action — documented for Open MAGO Kit API/type reference. */
 export function action(current: string, latest: string, policy: Policy): Action {
   if (policy === "disable") return "none"
   const currentVersion = parseReleaseVersion(current)
@@ -13,6 +21,7 @@ export function action(current: string, latest: string, policy: Policy): Action 
   return policy
 }
 
+/** parseReleaseVersion — documented for Open MAGO Kit API/type reference. */
 export function parseReleaseVersion(input: string) {
   if (input.length > 256) return
   const match = input.trim().match(versionPattern)

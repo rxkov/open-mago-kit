@@ -1,8 +1,15 @@
+/**
+ * @file packages/app/src/session/composer/spring-height-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Spring, type DurationOptions } from "@opencode/ui/motion"
 
 /** Faces present on mount rest immediately: a change this soon after mount swaps without a flight. */
 export const MORPH_MOUNT_GRACE_MS = 250
 
+/** FADE_CURVE — documented for Open MAGO Kit API/type reference. */
 export const FADE_CURVE: DurationOptions = Object.freeze({ duration: 0.15, bounce: 0 })
 
 // The springs inside a flight are mutable physics owned by the machine: a `frame` steps them and the pose fields in
@@ -38,8 +45,10 @@ export type MorphState<T extends { readonly key: string }> =
     }
   | { readonly status: "disposed" }
 
+/** MorphCurves — documented for Open MAGO Kit API/type reference. */
 export type MorphCurves = { readonly morph: DurationOptions; readonly fadeIn: DurationOptions }
 
+/** MorphEvent — documented for Open MAGO Kit API/type reference. */
 export type MorphEvent<T extends { readonly key: string }> =
   | {
       readonly type: "face.changed"
@@ -56,16 +65,21 @@ export type MorphEvent<T extends { readonly key: string }> =
   | { readonly type: "settle" }
   | { readonly type: "disposed" }
 
+/** SETTLE_MORPH_EVENT — documented for Open MAGO Kit API/type reference. */
 export const SETTLE_MORPH_EVENT = Object.freeze({ type: "settle" as const })
 
+/** DISPOSED_MORPH_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_MORPH_EVENT = Object.freeze({ type: "disposed" as const })
 
+/** DISPOSED_MORPH_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_MORPH_STATE = Object.freeze({ status: "disposed" as const })
 
+/** createMorphState — documented for Open MAGO Kit API/type reference. */
 export function createMorphState<T extends { readonly key: string }>(face: T): MorphState<T> {
   return { status: "resting", seq: 1, attempt: 0, face: createFace(1, face, 1) }
 }
 
+/** transitionMorph — documented for Open MAGO Kit API/type reference. */
 export function transitionMorph<T extends { readonly key: string }>(
   state: MorphState<T>,
   event: MorphEvent<T>,
@@ -249,20 +263,24 @@ export function morphActive<T extends { readonly key: string }>(state: MorphStat
   return state.status === "resting" ? state.face : state.entering
 }
 
+/** morphFaces — documented for Open MAGO Kit API/type reference. */
 export function morphFaces<T extends { readonly key: string }>(state: MorphState<T>): readonly MorphFace<T>[] {
   if (state.status === "disposed") return []
 
   return state.status === "resting" ? [state.face] : state.faces
 }
 
+/** morphFace — documented for Open MAGO Kit API/type reference. */
 export function morphFace<T extends { readonly key: string }>(state: MorphState<T>, id: number) {
   return findFace(morphFaces(state), id)
 }
 
+/** isMorphFaceLeaving — documented for Open MAGO Kit API/type reference. */
 export function isMorphFaceLeaving<T extends { readonly key: string }>(state: MorphState<T>, id: number) {
   return state.status === "flying" && state.entering.id !== id && !!findFace(state.faces, id)
 }
 
+/** hasInstantMorphFace — documented for Open MAGO Kit API/type reference. */
 export function hasInstantMorphFace<T extends { readonly key: string }>(
   state: MorphState<T>,
   instant: ((face: T) => boolean) | undefined,
@@ -295,6 +313,7 @@ export type GrowFlight = {
   hidden: number
 }
 
+/** GrowState — documented for Open MAGO Kit API/type reference. */
 export type GrowState =
   | { readonly status: "absent"; readonly attempt: number }
   | { readonly status: "present"; readonly attempt: number }
@@ -302,12 +321,14 @@ export type GrowState =
   | ({ readonly status: "closing" } & GrowFlight)
   | { readonly status: "disposed" }
 
+/** GrowCurves — documented for Open MAGO Kit API/type reference. */
 export type GrowCurves = {
   readonly open: DurationOptions
   readonly close: DurationOptions
   readonly fadeIn: DurationOptions
 }
 
+/** GrowEvent — documented for Open MAGO Kit API/type reference. */
 export type GrowEvent =
   | {
       readonly type: "sync"
@@ -335,16 +356,21 @@ export type GrowEvent =
   | { readonly type: "reduced" }
   | { readonly type: "disposed" }
 
+/** REDUCED_GROW_EVENT — documented for Open MAGO Kit API/type reference. */
 export const REDUCED_GROW_EVENT: GrowEvent = Object.freeze({ type: "reduced" })
 
+/** DISPOSED_GROW_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_GROW_EVENT: GrowEvent = Object.freeze({ type: "disposed" })
 
+/** DISPOSED_GROW_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_GROW_STATE: GrowState = Object.freeze({ status: "disposed" })
 
+/** createGrowState — documented for Open MAGO Kit API/type reference. */
 export function createGrowState(open: boolean): GrowState {
   return { status: open ? "present" : "absent", attempt: 0 }
 }
 
+/** transitionGrow — documented for Open MAGO Kit API/type reference. */
 export function transitionGrow(state: GrowState, event: GrowEvent): GrowState {
   if (state.status === "disposed") return state
 
@@ -460,14 +486,17 @@ function land(state: Extract<GrowState, { status: "opening" | "closing" }>): Gro
   return { status: state.status === "opening" ? "present" : "absent", attempt: state.attempt }
 }
 
+/** isGrowMoving — documented for Open MAGO Kit API/type reference. */
 export function isGrowMoving(state: GrowState): state is Extract<GrowState, { status: "opening" | "closing" }> {
   return state.status === "opening" || state.status === "closing"
 }
 
+/** isGrowMounted — documented for Open MAGO Kit API/type reference. */
 export function isGrowMounted(state: GrowState) {
   return state.status === "opening" || state.status === "present" || state.status === "closing"
 }
 
+/** isGrowInteractive — documented for Open MAGO Kit API/type reference. */
 export function isGrowInteractive(state: GrowState) {
   return state.status === "opening" || state.status === "present"
 }

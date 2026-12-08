@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file packages/cli/src/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import { ensurePluginRuntime } from "@opencode/plugin/runtime"
 import { NodeRuntime, NodeServices } from "@effect/platform-node"

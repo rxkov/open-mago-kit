@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/drizzle/sqlite-core/effect/count.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /* oxlint-disable */
 import type * as Effect from "effect/Effect"
 import { applyEffectWrapper, type QueryEffectHKTBase } from "drizzle-orm/effect-core/query-effect"
@@ -15,11 +21,13 @@ function buildSQLiteCount(source: SQLiteTable | SQLiteView | SQL | SQLWrapper, f
   return sql<number>`select count(*) from ${source}${sql.raw(" where ").if(filters)}${filters}`
 }
 
+/** SQLiteEffectCountBuilder — documented for Open MAGO Kit API/type reference. */
 export interface SQLiteEffectCountBuilder<TEffectHKT extends QueryEffectHKTBase = QueryEffectHKTBase>
   extends SQL<number>,
     SQLWrapper<number>,
     Effect.Effect<number, TEffectHKT["error"], TEffectHKT["context"]> {}
 
+/** SQLiteEffectCountBuilder — documented for Open MAGO Kit API/type reference. */
 export class SQLiteEffectCountBuilder<TEffectHKT extends QueryEffectHKTBase = QueryEffectHKTBase> extends SQL<number> {
   static override readonly [entityKind]: string = "SQLiteEffectCountBuilder"
 

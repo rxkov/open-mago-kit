@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/fixture/shutdown-hang.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeRuntime } from "@effect/platform-node"
 import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
 import { LayerNode } from "@opencode/util/effect/layer-node"

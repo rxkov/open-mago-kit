@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/gui/declarations.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Catalog, OS, StoreDeclaration } from "./core.js"
 
 /** The stores a plugin's GUI may declare. */

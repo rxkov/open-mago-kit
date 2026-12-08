@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_verb_tamper.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.verb_tamper import probe_verb_tamper
 
 

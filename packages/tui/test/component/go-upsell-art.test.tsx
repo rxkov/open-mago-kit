@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/component/go-upsell-art.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, spyOn, test } from "bun:test"
 /** @jsxImportSource @opentui/solid */
 import { OptimizedBuffer, RGBA } from "@opentui/core"

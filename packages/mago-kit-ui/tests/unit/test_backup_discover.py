@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_backup_discover.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.backup_discover import discover_backups
 
 

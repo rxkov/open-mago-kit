@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/gui/main.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { BrowserWindow, NativeImage, WebContentsView } from "electron"
 import type { Schema } from "effect"
 import {

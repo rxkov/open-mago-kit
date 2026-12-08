@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/H.2/session-open.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `-s ses_b` opens the session, and a streamed text delta extends the assistant reply (T01, V01, V03).
 import { assistant, defineApp, session, user } from "../../lib/app"
 

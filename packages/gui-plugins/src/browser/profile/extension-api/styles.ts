@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/styles.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { once } from "node:events"
 import { realpath } from "node:fs/promises"
 import type { Extension, WebFrameMain } from "electron"
@@ -39,6 +45,7 @@ function publicTop(top: string, appURL: string) {
   return url && /^https?:$/.test(url.protocol) && url.origin !== URL.parse(appURL)?.origin
 }
 
+/** createStyles — documented for Open MAGO Kit API/type reference. */
 export function createStyles(tabs: ExtensionTabs, manifest: Manifests, verifier: HandlePath) {
   const grants = new Map<number, Map<string, string>>()
   const owners = new Map<string, AbortController>()

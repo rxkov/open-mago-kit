@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/claude/claude-folder-worker.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { parentPort, workerData } from "node:worker_threads"
 import { ClaudeIO } from "./io.js"
 

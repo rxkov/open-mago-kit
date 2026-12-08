@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/runtime/platform/base-path.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** The path a build is served under, such as `/opencode`, without a trailing slash; empty at the root. */
 export const basePath = normalizeBasePath(import.meta.env.BASE_URL)
 
+/** normalizeBasePath — documented for Open MAGO Kit API/type reference. */
 export function normalizeBasePath(base: string | undefined) {
   const trimmed = (base ?? "").replace(/^\/+|\/+$/g, "")
 

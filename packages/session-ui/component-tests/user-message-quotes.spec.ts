@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/component-tests/user-message-quotes.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 // Each story renders a case twice: with comment cards (inlineQuotes off), then inline (on).

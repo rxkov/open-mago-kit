@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/rules/require-readable-spacing.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { CreateRule } from "@oxlint/plugins";
 
 import createPaddingLineRule from "../vendor/eslint-stylistic/padding-line-between-statements.ts";

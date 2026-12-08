@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/site-banner-script.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import { announcementCopy, announcements } from "./announcement"
 import { designCopy } from "./design-copy"
@@ -5,6 +11,7 @@ import { siteSettings } from "./settings"
 
 // The banner's message as it was dismissed with ×, kept apart from the Announcement setting so a
 // new message shows again. Read after hydration; bannerDismissScript applies it before first paint.
+/** dismissKey — documented for Open MAGO Kit API/type reference. */
 export const dismissKey = "opencode-announcement-dismissed"
 
 // The message the banner will show as a script expression: Design mode's choice, as designCopy picks
@@ -22,8 +29,10 @@ const shown = import.meta.env.DEV
 export const bannerDismissScript = `(()=>{try{const r=document.currentScript.parentElement;if(!r.hasAttribute("data-banner"))return;const d=localStorage.getItem(${JSON.stringify(dismissKey)});if(!d)return;const m=${shown};if(d===m)r.removeAttribute("data-banner")}catch{}})()`
 
 // The banner's state, which the page reads too (site.tsx) without loading the banner itself.
+/** export — documented for Open MAGO Kit API/type reference. */
 export const [dismissed, setDismissed] = createSignal<string>()
 
+/** message — documented for Open MAGO Kit API/type reference. */
 export const message = () => designCopy("home.announcement", announcementCopy(announcements[0]))
 
 /** On when the announcement is on in the "banner" style (the other styles are home only) and its message wasn't dismissed. */
@@ -32,7 +41,9 @@ export const bannerVisible = () =>
 
 // Whether the banner still covers the top of the screen (it scrolls away with the page), and its blue
 // as painted, which follows the theme and the blue settings.
+/** export — documented for Open MAGO Kit API/type reference. */
 export const [onTop, setOnTop] = createSignal(true)
+/** export — documented for Open MAGO Kit API/type reference. */
 export const [blue, setBlue] = createSignal<string>()
 
 /**

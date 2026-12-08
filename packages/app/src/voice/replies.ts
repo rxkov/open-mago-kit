@@ -1,9 +1,18 @@
+/**
+ * @file packages/app/src/voice/replies.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageInfo } from "@opencode/client/promise"
 
+/** SentPrompt — documented for Open MAGO Kit API/type reference. */
 export type SentPrompt = { sessionID: string; promptID: string; title: string; instruction: string }
 
+/** VoiceReply — documented for Open MAGO Kit API/type reference. */
 export type VoiceReply = SentPrompt & { messageID: string; text: string }
 
+/** ReplyWatch — documented for Open MAGO Kit API/type reference. */
 export class ReplyWatch {
   private prompts = new Map<string, SentPrompt>()
   private delivered = new Set<string>()

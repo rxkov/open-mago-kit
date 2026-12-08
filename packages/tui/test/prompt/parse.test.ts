@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/prompt/parse.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { parseFileLineRange, parseSlashHead, stripFileLineRange } from "../../src/prompt/parse"
 

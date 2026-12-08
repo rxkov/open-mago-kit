@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/data-display/project-avatar/project-icon-styles.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, For, on, onCleanup, onMount, Show, type JSX } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Icon as Glyph } from "../../icons/icon/icon"
@@ -140,10 +146,12 @@ export default {
   } satisfies Args,
 }
 
+/** Gallery — documented for Open MAGO Kit API/type reference. */
 export const Gallery = {
   render: (args: Args) => <GalleryView args={args} />,
 }
 
+/** ContactSheet — documented for Open MAGO Kit API/type reference. */
 export const ContactSheet = {
   render: (args: Args) => <ContactSheetView args={args} />,
 }

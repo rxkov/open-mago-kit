@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_strings_extract.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from forensics.strings_extract import extract_strings
 
 

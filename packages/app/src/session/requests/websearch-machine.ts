@@ -1,20 +1,33 @@
+/**
+ * @file packages/app/src/session/requests/websearch-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FormAnswer, FormInfo, FormOption, FormStringField } from "@opencode/client/promise"
 
+/** WEBSEARCH_PROVIDERS_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const WEBSEARCH_PROVIDERS_TIMEOUT_MS = 15_000
 
+/** WEBSEARCH_REPLY_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const WEBSEARCH_REPLY_TIMEOUT_MS = 15_000
 
+/** WEBSEARCH_HANDOFF_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const WEBSEARCH_HANDOFF_TIMEOUT_MS = 10_000
 
 // Answered form IDs stay hidden even when a stale form list brings them back; the oldest are forgotten first.
+/** WEBSEARCH_REPLIED_LIMIT — documented for Open MAGO Kit API/type reference. */
 export const WEBSEARCH_REPLIED_LIMIT = 256
 
 const EMPTY_OPTIONS: readonly FormOption[] = []
 
+/** WebSearchNotice — documented for Open MAGO Kit API/type reference. */
 export type WebSearchNotice = "submit-failed" | "option-unavailable"
 
+/** WebSearchReplyKind — documented for Open MAGO Kit API/type reference. */
 export type WebSearchReplyKind = "final" | "choose"
 
+/** WebSearchStep — documented for Open MAGO Kit API/type reference. */
 export type WebSearchStep =
   | { readonly type: "replying" }
   // The consent form's `choose` reply is in flight; a provider form may already have arrived.
@@ -37,6 +50,7 @@ type WebSearchBase = {
   readonly replied: readonly string[]
 }
 
+/** WebSearchState — documented for Open MAGO Kit API/type reference. */
 export type WebSearchState =
   | (WebSearchBase & { readonly status: "inactive"; readonly closing: WebSearchClosingView | undefined })
   | (WebSearchBase & { readonly status: "loading"; readonly form: FormInfo })
@@ -58,6 +72,7 @@ export type WebSearchState =
     })
   | { readonly status: "disposed" }
 
+/** WebSearchEvent — documented for Open MAGO Kit API/type reference. */
 export type WebSearchEvent =
   | { readonly type: "request.changed"; readonly form: FormInfo | undefined }
   | { readonly type: "owner.changed" }
@@ -82,6 +97,7 @@ export type WebSearchEvent =
   | { readonly type: "form.replied"; readonly id: string; readonly answer: FormAnswer }
   | { readonly type: "disposed" }
 
+/** WebSearchEffect — documented for Open MAGO Kit API/type reference. */
 export type WebSearchEffect =
   | {
       readonly type: "providers.load"
@@ -103,6 +119,7 @@ export type WebSearchEffect =
   | { readonly type: "handoff.wait"; readonly attempt: number; readonly timeoutMs: number }
   | { readonly type: "respond.finish" }
 
+/** WebSearchTransition — documented for Open MAGO Kit API/type reference. */
 export type WebSearchTransition = {
   readonly state: WebSearchState
   readonly effects: readonly WebSearchEffect[]
@@ -114,16 +131,19 @@ type Responding = Extract<WebSearchState, { status: "responding" }>
 
 type Shown = Extract<WebSearchState, { status: "loading" | "load-failed" | "idle" }>
 
+/** createWebSearchState — documented for Open MAGO Kit API/type reference. */
 export function createWebSearchState(connected: boolean): WebSearchState {
   return { status: "inactive", attempt: 0, connected, incoming: undefined, replied: [], closing: undefined }
 }
 
+/** webSearchProviderField — documented for Open MAGO Kit API/type reference. */
 export function webSearchProviderField(form: FormInfo) {
   return form.fields.find(
     (field): field is FormStringField => field.type === "string" && field.key === "provider" && !!field.options,
   )
 }
 
+/** transitionWebSearch — documented for Open MAGO Kit API/type reference. */
 export function transitionWebSearch(state: WebSearchState, event: WebSearchEvent): WebSearchTransition {
   if (state.status === "disposed") return same(state)
 
@@ -184,6 +204,7 @@ export function transitionWebSearch(state: WebSearchState, event: WebSearchEvent
   }
 }
 
+/** WebSearchView — documented for Open MAGO Kit API/type reference. */
 export type WebSearchView = {
   readonly request: FormInfo | undefined
   readonly specific: boolean
@@ -196,6 +217,7 @@ export type WebSearchView = {
   readonly sending: boolean
 }
 
+/** selectWebSearchView — documented for Open MAGO Kit API/type reference. */
 export function selectWebSearchView(state: WebSearchState): WebSearchView {
   const view = {
     request: undefined,
@@ -230,8 +252,10 @@ export function selectWebSearchView(state: WebSearchState): WebSearchView {
   }
 }
 
+/** WebSearchDockStatus — documented for Open MAGO Kit API/type reference. */
 export type WebSearchDockStatus = "loading" | "failed" | "loadFailed" | "empty" | "unavailable"
 
+/** selectWebSearchDockView — documented for Open MAGO Kit API/type reference. */
 export function selectWebSearchDockView(input: {
   readonly request: FormInfo | undefined
   readonly connected: boolean

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/components-lab/catalog.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /* oxlint-disable anti-slop/no-unsafe-dictionary-type -- CSF args are props each story owns; the lab forwards them */
 import { Schema } from "effect"
 import { choice, knob, text, toggle, type Field } from "knobs"
@@ -6,6 +12,7 @@ import type { Component, JSX } from "solid-js"
 // Storybook's CSF as the stories in this repository write it: a default meta and named stories with args.
 type StoryArg = string | number | boolean | null | undefined | object
 
+/** StoryArgs — documented for Open MAGO Kit API/type reference. */
 export type StoryArgs = { [key: string]: StoryArg }
 
 type StoryRender = (args: StoryArgs) => JSX.Element
@@ -27,11 +34,13 @@ type StoryObject = {
   parameters?: { layout?: string; motion?: readonly string[]; gridPreview?: () => JSX.Element }
 }
 
+/** StoryModule — documented for Open MAGO Kit API/type reference. */
 export type StoryModule = { [name: string]: StoryObject | StoryRender | string[] | undefined }
 
 /** One named story: a state of its component that the lab can switch to. */
 export type LabState = { name: string; args: StoryArgs; render?: StoryRender }
 
+/** LabEntry — documented for Open MAGO Kit API/type reference. */
 export type LabEntry = {
   file: string
   title: string
@@ -75,6 +84,7 @@ export async function loadLabCatalog(
 
 // A story file as the lab shows it. A module lists its exports alphabetically, so `source`, the file's text, gives the
 // order the author wrote the states in.
+/** labEntry — documented for Open MAGO Kit API/type reference. */
 export function labEntry(file: string, module: StoryModule, source: string): LabEntry {
   const meta = isStoryObject(module.default) ? module.default : {}
   const order = [...source.matchAll(/^export const (\w+)/gm)].map((match) => match[1])

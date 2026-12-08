@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/automation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Automation from "./automation.js"
 
 import { Duration, Option, Schema } from "effect"
@@ -7,6 +13,7 @@ import { ProjectID } from "./project-id.js"
 import { DateTimeUtcFromMillis, NonNegativeInt, optional, statics } from "./schema.js"
 import { SessionID } from "./session-id.js"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Schema.String.check(Schema.isStartingWith("aut_")).pipe(
   Schema.brand("Automation.ID"),
   Schema.annotate({ identifier: "Automation.ID" }),
@@ -14,6 +21,7 @@ export const ID = Schema.String.check(Schema.isStartingWith("aut_")).pipe(
     create: () => schema.make("aut_" + ascending()),
   })),
 )
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = typeof ID.Type
 
 const decodeDuration = Schema.decodeUnknownOption(Schema.DurationFromString)
@@ -41,28 +49,37 @@ export const At = Schema.Struct({
   }),
   ...zone,
 }).annotate({ identifier: "Automation.Trigger.At" })
+/** At — documented for Open MAGO Kit API/type reference. */
 export interface At extends Schema.Schema.Type<typeof At> {}
+/** Every — documented for Open MAGO Kit API/type reference. */
 export const Every = Schema.Struct({ type: Schema.tag("every"), every: DurationString, ...zone }).annotate({
   identifier: "Automation.Trigger.Every",
 })
+/** Every — documented for Open MAGO Kit API/type reference. */
 export interface Every extends Schema.Schema.Type<typeof Every> {}
+/** Cron — documented for Open MAGO Kit API/type reference. */
 export const Cron = Schema.Struct({ type: Schema.tag("cron"), cron: Schema.String, ...zone }).annotate({
   identifier: "Automation.Trigger.Cron",
 })
+/** Cron — documented for Open MAGO Kit API/type reference. */
 export interface Cron extends Schema.Schema.Type<typeof Cron> {}
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = Schema.Struct({
   type: Schema.tag("event"),
   server: Schema.NonEmptyString,
   event: Schema.NonEmptyString,
   args: Schema.Record(Schema.String, Schema.Json).pipe(optional),
 }).annotate({ identifier: "Automation.Trigger.Event" })
+/** Event — documented for Open MAGO Kit API/type reference. */
 export interface Event extends Schema.Schema.Type<typeof Event> {}
 
+/** Trigger — documented for Open MAGO Kit API/type reference. */
 export const Trigger = Schema.Union([At, Every, Cron, Event]).pipe(
   Schema.toTaggedUnion("type"),
   Schema.annotate({ identifier: "Automation.Trigger" }),
 )
+/** Trigger — documented for Open MAGO Kit API/type reference. */
 export type Trigger = typeof Trigger.Type
 
 /** Declares a variant field absent, so `{ session, subagent }` fails instead of silently dropping one. */
@@ -73,6 +90,7 @@ export const Target = Schema.Union([
   Schema.Struct({ session: SessionID, subagent: absent }),
   Schema.Struct({ subagent: Agent.ID, session: absent }),
 ]).annotate({ identifier: "Automation.Target" })
+/** Target — documented for Open MAGO Kit API/type reference. */
 export type Target = typeof Target.Type
 
 /** The child Session a `{ subagent }` run starts, derived from the run so a retry adopts it instead of starting another. */
@@ -81,9 +99,11 @@ export const runSessionID = (id: ID, run: number) => SessionID.make(`ses_${id}_$
 /** Whether a Session is a `{ subagent }` run's child, which finishes without reporting to or waking its parent. */
 export const isRunSession = (sessionID: SessionID) => sessionID.startsWith("ses_aut_")
 
+/** PromptAction — documented for Open MAGO Kit API/type reference. */
 export const PromptAction = Schema.Struct({ type: Schema.tag("prompt"), prompt: Schema.String, to: Target }).annotate({
   identifier: "Automation.Action.Prompt",
 })
+/** PromptAction — documented for Open MAGO Kit API/type reference. */
 export interface PromptAction extends Schema.Schema.Type<typeof PromptAction> {}
 
 /** Code can hand off one prompt, but cannot choose a Session by id. Reject unknown keys rather than dropping a target. */
@@ -95,8 +115,10 @@ export const CodeResult = Schema.Struct({
     to: Schema.Struct({ subagent: Agent.ID.check(Schema.isPattern(/\S/)) }).pipe(optional),
   }).pipe(optional),
 }).annotate({ identifier: "Automation.CodeResult" })
+/** CodeResult — documented for Open MAGO Kit API/type reference. */
 export interface CodeResult extends Schema.Schema.Type<typeof CodeResult> {}
 // Code Mode represents a program that returns nothing as JSON null.
+/** decodeCodeResult — documented for Open MAGO Kit API/type reference. */
 export const decodeCodeResult = Schema.decodeUnknownResult(Schema.NullOr(CodeResult), { onExcessProperty: "error" })
 
 /**
@@ -109,27 +131,37 @@ export const CodeAction = Schema.Struct({
   code: Schema.String,
   args: Schema.Json.pipe(optional),
 }).annotate({ identifier: "Automation.Action.Code" })
+/** CodeAction — documented for Open MAGO Kit API/type reference. */
 export interface CodeAction extends Schema.Schema.Type<typeof CodeAction> {}
 
 const shellFields = { type: Schema.tag("shell"), command: Schema.NonEmptyString }
 
+/** ShellAction — documented for Open MAGO Kit API/type reference. */
 export const ShellAction = Schema.Struct(shellFields).annotate({ identifier: "Automation.Action.Shell" })
+/** ShellAction — documented for Open MAGO Kit API/type reference. */
 export interface ShellAction extends Schema.Schema.Type<typeof ShellAction> {}
 
+/** Action — documented for Open MAGO Kit API/type reference. */
 export const Action = Schema.Union([PromptAction, CodeAction, ShellAction]).pipe(
   Schema.toTaggedUnion("type"),
   Schema.annotate({ identifier: "Automation.Action" }),
 )
+/** Action — documented for Open MAGO Kit API/type reference. */
 export type Action = typeof Action.Type
 
+/** Status — documented for Open MAGO Kit API/type reference. */
 export const Status = Schema.Literals(["active", "paused", "done"]).annotate({ identifier: "Automation.Status" })
+/** Status — documented for Open MAGO Kit API/type reference. */
 export type Status = typeof Status.Type
 
+/** Outcome — documented for Open MAGO Kit API/type reference. */
 export const Outcome = Schema.Literals(["fired", "late", "skipped", "disabled", "failed", "expired"]).annotate({
   identifier: "Automation.Outcome",
 })
+/** Outcome — documented for Open MAGO Kit API/type reference. */
 export type Outcome = typeof Outcome.Type
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Schema.Struct({
   id: ID,
   name: Schema.String,
@@ -150,8 +182,10 @@ export const Info = Schema.Struct({
   state: Schema.Json.pipe(optional),
   time: Schema.Struct({ created: DateTimeUtcFromMillis, updated: DateTimeUtcFromMillis }),
 }).annotate({ identifier: "Automation.Info" })
+/** Info — documented for Open MAGO Kit API/type reference. */
 export interface Info extends Schema.Schema.Type<typeof Info> {}
 
+/** PromptActionInput — documented for Open MAGO Kit API/type reference. */
 export const PromptActionInput = Schema.Struct({
   type: Schema.tag("prompt"),
   prompt: Schema.String.check(Schema.isMinLength(1)).annotate({
@@ -162,8 +196,10 @@ export const PromptActionInput = Schema.Struct({
       'Where the prompt goes: { session: "ses_..." }, or { subagent: "<agent>" } to start a new child of the creating Session with that agent each run. Defaults to the creating Session.',
   }),
 }).annotate({ identifier: "Automation.PromptActionInput" })
+/** PromptActionInput — documented for Open MAGO Kit API/type reference. */
 export interface PromptActionInput extends Schema.Schema.Type<typeof PromptActionInput> {}
 
+/** CodeActionInput — documented for Open MAGO Kit API/type reference. */
 export const CodeActionInput = Schema.Struct({
   type: Schema.tag("code"),
   code: Schema.String.check(Schema.isMinLength(1)).annotate({
@@ -180,20 +216,25 @@ export const CodeActionInput = Schema.Struct({
   }),
   args: Schema.Json.pipe(optional).annotate({ description: "JSON passed to every run as input.args." }),
 }).annotate({ identifier: "Automation.CodeActionInput" })
+/** CodeActionInput — documented for Open MAGO Kit API/type reference. */
 export interface CodeActionInput extends Schema.Schema.Type<typeof CodeActionInput> {}
 
+/** ShellActionInput — documented for Open MAGO Kit API/type reference. */
 export const ShellActionInput = Schema.Struct({
   ...shellFields,
   command: shellFields.command.annotate({
     description: "The fixed shell command to run on each trigger without a model.",
   }),
 }).annotate({ identifier: "Automation.ShellActionInput" })
+/** ShellActionInput — documented for Open MAGO Kit API/type reference. */
 export interface ShellActionInput extends Schema.Schema.Type<typeof ShellActionInput> {}
 
+/** ActionInput — documented for Open MAGO Kit API/type reference. */
 export const ActionInput = Schema.Union([PromptActionInput, CodeActionInput, ShellActionInput]).pipe(
   Schema.toTaggedUnion("type"),
   Schema.annotate({ identifier: "Automation.ActionInput" }),
 )
+/** ActionInput — documented for Open MAGO Kit API/type reference. */
 export type ActionInput = typeof ActionInput.Type
 
 /** An automation as callers describe it: a name, when it runs, what it does, and when it stops. */
@@ -211,8 +252,10 @@ export const Request = Schema.Struct({
     description: 'When it stops for good: an instant, a wall-clock time in tz, or "in 8 hours".',
   }),
 }).annotate({ identifier: "Automation.Request" })
+/** Request — documented for Open MAGO Kit API/type reference. */
 export interface Request extends Schema.Schema.Type<typeof Request> {}
 
+/** CreateInput — documented for Open MAGO Kit API/type reference. */
 export const CreateInput = Schema.Struct({
   // A creating Session supplies the directory, default recipient, and authority for code or child actions.
   sessionID: SessionID.pipe(optional),
@@ -221,4 +264,5 @@ export const CreateInput = Schema.Struct({
   }).pipe(optional),
   ...Request.fields,
 }).annotate({ identifier: "Automation.CreateInput" })
+/** CreateInput — documented for Open MAGO Kit API/type reference. */
 export interface CreateInput extends Schema.Schema.Type<typeof CreateInput> {}

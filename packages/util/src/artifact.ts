@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/artifact.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How the app shows a file, from its extension. */
 export type ArtifactKind =
   | "image"
@@ -75,10 +81,12 @@ function artifactExtension(path: string) {
   return name.slice(index + 1).toLowerCase()
 }
 
+/** artifactMime — documented for Open MAGO Kit API/type reference. */
 export function artifactMime(path: string) {
   return mimes.get(artifactExtension(path))
 }
 
+/** artifactKind — documented for Open MAGO Kit API/type reference. */
 export function artifactKind(path: string): ArtifactKind {
   const mime = artifactMime(path)
   if (!mime) return "text"

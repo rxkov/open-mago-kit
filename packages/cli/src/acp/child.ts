@@ -1,8 +1,17 @@
+/**
+ * @file packages/cli/src/acp/child.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionUpdate } from "@agentclientprotocol/sdk"
 
+/** UpdateMethod — documented for Open MAGO Kit API/type reference. */
 export const UpdateMethod = "opencode/session/child_update"
+/** MetaKey — documented for Open MAGO Kit API/type reference. */
 export const MetaKey = "opencode/child-session"
 
+/** Session — documented for Open MAGO Kit API/type reference. */
 export type Session = {
   readonly id: string
   readonly parentID: string
@@ -10,6 +19,7 @@ export type Session = {
   readonly title?: string
 }
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export type Event =
   | { readonly type: "update"; readonly update: SessionUpdate }
   | {
@@ -18,6 +28,7 @@ export type Event =
       readonly error?: { readonly type: string; readonly message: string }
     }
 
+/** Update — documented for Open MAGO Kit API/type reference. */
 export type Update = {
   readonly rootSessionId: string
   readonly childSessionId: string
@@ -26,6 +37,7 @@ export type Update = {
   readonly title?: string
 } & Event
 
+/** update — documented for Open MAGO Kit API/type reference. */
 export function update(rootSessionID: string, child: Session, event: Event): Update {
   return {
     rootSessionId: rootSessionID,
@@ -37,6 +49,7 @@ export function update(rootSessionID: string, child: Session, event: Event): Upd
   }
 }
 
+/** project — documented for Open MAGO Kit API/type reference. */
 export function project(sessionUpdate: SessionUpdate, child: Session) {
   const projected = { ...sessionUpdate }
   projected._meta = { ...projected._meta, ...meta(child) }
@@ -47,6 +60,7 @@ export function project(sessionUpdate: SessionUpdate, child: Session) {
   return projected
 }
 
+/** meta — documented for Open MAGO Kit API/type reference. */
 export function meta(child: Session) {
   return {
     [MetaKey]: {
@@ -58,10 +72,12 @@ export function meta(child: Session) {
   }
 }
 
+/** toolCallID — documented for Open MAGO Kit API/type reference. */
 export function toolCallID(child: Session | undefined, id: string) {
   return child ? `${child.id}:${id}` : id
 }
 
+/** prefixTitle — documented for Open MAGO Kit API/type reference. */
 export function prefixTitle(child: Session | undefined, value: string) {
   return child?.title ? `${child.title}: ${value}` : value
 }

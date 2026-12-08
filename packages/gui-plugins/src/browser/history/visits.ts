@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/history/visits.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 
 /** A page the browser showed, newest first in the window's list of the last pages. */
@@ -10,10 +16,13 @@ export const Visit = Schema.Struct({
   icon: Schema.optionalKey(Schema.String),
 })
 
+/** Visit — documented for Open MAGO Kit API/type reference. */
 export type Visit = typeof Visit.Type
 
+/** History — documented for Open MAGO Kit API/type reference. */
 export const History = Schema.Struct({ visits: Schema.Array(Visit) })
 
+/** History — documented for Open MAGO Kit API/type reference. */
 export type History = typeof History.Type
 
 /**

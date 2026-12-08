@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/gen/accents.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Writes crates/ui/src/fuzzy/accents.rs: what fuzzysort's `remove_accents` makes of each character it changes, from
 // this runtime's Unicode data. It decomposes Latin letters (NFD) and drops the marks U+0300 to U+036F. Marks are not
 // Latin, so a run of Latin letters decomposes letter by letter. Sorted by character for a binary search.

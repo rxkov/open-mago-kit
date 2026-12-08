@@ -1,4 +1,10 @@
 /**
+ * @file packages/ai/test/lib/sse.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Helpers for building deterministic SSE bodies in tests.
  *
  * Inline template-literal SSE strings are hard to write and review when chunks
@@ -10,6 +16,7 @@ export const sseEvents = (...chunks: ReadonlyArray<unknown>): string =>
 
 const formatChunk = (chunk: unknown) => `data: ${typeof chunk === "string" ? chunk : JSON.stringify(chunk)}\n\n`
 
+/** sseNamedEvent — documented for Open MAGO Kit API/type reference. */
 export const sseNamedEvent = (event: string, data: unknown): string =>
   `event: ${event}\ndata: ${typeof data === "string" ? data : JSON.stringify(data)}`
 

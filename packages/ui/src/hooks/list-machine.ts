@@ -1,10 +1,18 @@
+/**
+ * @file packages/ui/src/hooks/list-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import fuzzysort from "fuzzysort"
 
 /** How long an async `items(query)` may run before the list reports it failed rather than loading forever. */
 export const LIST_LOAD_TIMEOUT_MS = 15_000
 
+/** ListGroup — documented for Open MAGO Kit API/type reference. */
 export type ListGroup<T> = { category: string; items: T[] }
 
+/** ListConfig — documented for Open MAGO Kit API/type reference. */
 export type ListConfig<T> = {
   readonly key: (item: T) => string
   readonly filterKeys?: string[]
@@ -40,6 +48,7 @@ export type ListState<T> =
 
 type LiveListState<T> = Exclude<ListState<T>, { readonly status: "disposed" }>
 
+/** ListKeyDown — documented for Open MAGO Kit API/type reference. */
 export type ListKeyDown = {
   readonly type: "key.down"
   readonly key: string
@@ -54,6 +63,7 @@ export type ListKeyDown = {
   readonly claimed: boolean
 }
 
+/** ListEvent — documented for Open MAGO Kit API/type reference. */
 export type ListEvent<T> =
   | { readonly type: "query.change"; readonly value: string; readonly force?: boolean }
   | { readonly type: "filter.controlled"; readonly value: string }
@@ -69,6 +79,7 @@ export type ListEvent<T> =
   | { readonly type: "disposed" }
   | ListKeyDown
 
+/** ListEffect — documented for Open MAGO Kit API/type reference. */
 export type ListEffect<T> =
   | { readonly type: "load"; readonly attempt: number; readonly query: string }
   /** Stops the settled or abandoned attempt's timeout. */
@@ -76,17 +87,20 @@ export type ListEffect<T> =
   | { readonly type: "notify.filter"; readonly value: string }
   | { readonly type: "select"; readonly item: T; readonly index: number }
 
+/** ListEmptyState — documented for Open MAGO Kit API/type reference. */
 export type ListEmptyState =
   | { readonly type: "loading" }
   | { readonly type: "failed" }
   | { readonly type: "empty"; readonly query: string }
 
+/** ListTransition — documented for Open MAGO Kit API/type reference. */
 export type ListTransition<T> = {
   readonly state: ListState<T>
   readonly effects: ListEffect<T>[]
   readonly handled: boolean
 }
 
+/** createListState — documented for Open MAGO Kit API/type reference. */
 export function createListState<T>(filter?: string): ListState<T> {
   return {
     status: "ready",
@@ -99,6 +113,7 @@ export function createListState<T>(filter?: string): ListState<T> {
   }
 }
 
+/** transitionList — documented for Open MAGO Kit API/type reference. */
 export function transitionList<T>(state: ListState<T>, event: ListEvent<T>, config: ListConfig<T>): ListTransition<T> {
   if (state.status === "disposed") return unchanged(state)
 
@@ -178,10 +193,12 @@ export function transitionList<T>(state: ListState<T>, event: ListEvent<T>, conf
   return keyDown(state, event)
 }
 
+/** selectListLoading — documented for Open MAGO Kit API/type reference. */
 export function selectListLoading<T>(state: ListState<T>) {
   return state.status === "loading"
 }
 
+/** selectListFailed — documented for Open MAGO Kit API/type reference. */
 export function selectListFailed<T>(state: ListState<T>) {
   return state.status === "failed"
 }
@@ -215,6 +232,7 @@ export function listScrollTarget<T>(
   return { type: "item", key }
 }
 
+/** groupItems — documented for Open MAGO Kit API/type reference. */
 export function groupItems<T>(items: T[], config: Pick<ListConfig<T>, "groupBy" | "sortBy" | "sortGroupsBy">) {
   // A plain object keeps the group order of `Object.entries`, where numeric-looking categories sort first.
   const byCategory: Record<string, T[]> = {}

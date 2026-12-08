@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/tui/diff-viewer.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { afterAll, expect, test } from "bun:test"
 import { once } from "node:events"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/files/artifact.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { artifactKind, artifactMime, type ArtifactKind } from "@opencode/util/artifact"
 import type { FileContent } from "@opencode/plugin/gui"
 
@@ -57,6 +63,7 @@ function isBinaryBytes(bytes: Uint8Array) {
 /** Media above this stays a placeholder so the in-memory file cache stays bounded. */
 export const MAX_MEDIA_BYTES = 256 * 1024 * 1024
 
+/** fileContentFromBytes — documented for Open MAGO Kit API/type reference. */
 export function fileContentFromBytes(path: string, bytes: Uint8Array): FileContent {
   const kind = artifactKind(path)
   const mimeType = artifactMime(path)

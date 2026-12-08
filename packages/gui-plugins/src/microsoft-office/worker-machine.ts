@@ -1,4 +1,10 @@
 /**
+ * @file packages/gui-plugins/src/microsoft-office/worker-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * How long a worker may take to open a file before the viewer gives up and the file view shows its binary placeholder.
  * Generous, because a large workbook parses for seconds on a slow machine; it only bounds an engine that hangs.
  */
@@ -19,6 +25,7 @@ export type WorkerState<T> =
   | { readonly status: "failed"; readonly attempt: number }
   | { readonly status: "disposed" }
 
+/** WorkerEvent — documented for Open MAGO Kit API/type reference. */
 export type WorkerEvent<T> =
   /** The view received new bytes: a newly opened or reloaded file. */
   | { readonly type: "bytes.changed"; readonly bytes: Uint8Array }
@@ -36,6 +43,7 @@ export type WorkerEvent<T> =
   | { readonly type: "worker.crashed"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** WorkerEffect — documented for Open MAGO Kit API/type reference. */
 export type WorkerEffect =
   /** Starts the attempt's worker and open timeout, and opens the bytes in it. */
   | { readonly type: "open-worker"; readonly attempt: number; readonly bytes: Uint8Array; readonly timeoutMs: number }
@@ -45,10 +53,12 @@ export type WorkerEffect =
   | { readonly type: "report-details"; readonly details: readonly string[] }
   | { readonly type: "report-error" }
 
+/** WorkerTransition — documented for Open MAGO Kit API/type reference. */
 export type WorkerTransition<T> = { readonly state: WorkerState<T>; readonly effects: readonly WorkerEffect[] }
 
 const NONE: readonly WorkerEffect[] = []
 
+/** transitionWorker — documented for Open MAGO Kit API/type reference. */
 export function transitionWorker<T>(state: WorkerState<T>, event: WorkerEvent<T>): WorkerTransition<T> {
   if (state.status === "disposed") return { state, effects: NONE }
 

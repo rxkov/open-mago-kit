@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/xai-video.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import type { HttpClientResponse } from "effect/http"
 import { Media } from "../media.js"
@@ -8,10 +14,15 @@ import { VideoModel, VideoResponse, seconds, type VideoRequest } from "../video.
 import { ProviderShared, optionalNull } from "./shared.js"
 
 const route = MediaProtocol.identity({ id: "xai-video", name: "xAI Video", provider: "xai" })
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.x.ai/v1"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/videos/generations"
+/** EDIT_PATH — documented for Open MAGO Kit API/type reference. */
 export const EDIT_PATH = "/videos/edits"
+/** EXTEND_PATH — documented for Open MAGO Kit API/type reference. */
 export const EXTEND_PATH = "/videos/extensions"
+/** STATUS_PATH — documented for Open MAGO Kit API/type reference. */
 export const STATUS_PATH = "/videos"
 
 // ---------------------------------------------------------------------------
@@ -29,6 +40,7 @@ export type XAIVideoOptions = {
   readonly reference_audios?: ReadonlyArray<{ readonly voice_id: string }>
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = VideoRequest<VideoModel<XAIVideoOptions>>
 
 // ---------------------------------------------------------------------------
@@ -37,6 +49,7 @@ export type Request = VideoRequest<VideoModel<XAIVideoOptions>>
 
 /** The provider's job ID; it is all a later status, result or cancel call needs. */
 export const Token = Schema.String
+/** Token — documented for Open MAGO Kit API/type reference. */
 export type Token = Schema.Schema.Type<typeof Token>
 
 const StartResponse = Schema.Struct({ request_id: Schema.String })
@@ -202,6 +215,7 @@ const decodeResult = Effect.fn("XAIVideo.decodeResult")(function* (
 
 const statusPath = (token: Token) => `${STATUS_PATH}/${encodeURIComponent(token)}`
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = MediaProtocol.queued<Request, VideoResponse, Token>(route, {
   token: Token,
   start: { body: { from: fromRequest }, decode: decodeStart },
@@ -216,6 +230,7 @@ const startPath = (request: Request) => {
   return PATH
 }
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = (input: MediaRoute.ModelInput) =>
   VideoModel.fromRoute<XAIVideoOptions>(
     {
@@ -226,6 +241,7 @@ export const model = (input: MediaRoute.ModelInput) =>
     input,
   )
 
+/** XAIVideo — documented for Open MAGO Kit API/type reference. */
 export const XAIVideo = {
   protocol,
   model,

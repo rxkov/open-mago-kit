@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/header.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import logoLight from "../asset/logo-ornate-light.svg"
 import logoDark from "../asset/logo-ornate-dark.svg"
 import copyLogoLight from "../asset/lander/logo-light.svg"
@@ -36,6 +42,7 @@ const fetchSvgContent = async (svgPath: string): Promise<string> => {
   }
 }
 
+/** Header — documented for Open MAGO Kit API/type reference. */
 export function Header(props: { zen?: boolean; go?: boolean; hideGetStarted?: boolean }) {
   const navigate = useNavigate()
   const i18n = useI18n()

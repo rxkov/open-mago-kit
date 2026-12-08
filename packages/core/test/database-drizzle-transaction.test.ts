@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/database-drizzle-transaction.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "node:path"
 import { Database } from "bun:sqlite"
 import { expect } from "bun:test"

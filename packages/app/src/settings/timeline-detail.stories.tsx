@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/timeline-detail.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Button } from "@opencode/ui/button"
@@ -49,6 +55,8 @@ function Preview(props: { preset: string }) {
   )
 }
 
+/** Interactive — documented for Open MAGO Kit API/type reference. */
 export const Interactive = {}
 
+/** Custom — documented for Open MAGO Kit API/type reference. */
 export const Custom = { args: { preset: "custom" } }

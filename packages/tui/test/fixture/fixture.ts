@@ -1,10 +1,18 @@
+/**
+ * @file packages/tui/test/fixture/fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { mkdir, mkdtemp, realpath, rm, symlink } from "node:fs/promises"
 import path from "node:path"
 import os from "node:os"
 import type { ThemeSource } from "../../src/context/theme"
 
+/** emptyThemeSource — documented for Open MAGO Kit API/type reference. */
 export const emptyThemeSource: ThemeSource = { discover: () => Promise.resolve({}) }
 
+/** tmpdir — documented for Open MAGO Kit API/type reference. */
 export async function tmpdir() {
   const directory = await realpath(await mkdtemp(path.join(os.tmpdir(), "opencode-tui-test-")))
   return {
@@ -16,6 +24,7 @@ export async function tmpdir() {
 }
 
 // Copies a plugin from fixture/plugin into a temporary directory that resolves this package's dependencies.
+/** copyPlugin — documented for Open MAGO Kit API/type reference. */
 export async function copyPlugin(name: string) {
   const root = await tmpdir()
   const directory = path.join(root.path, name)

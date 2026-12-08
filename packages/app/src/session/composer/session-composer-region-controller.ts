@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/session/composer/session-composer-region-controller.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Accessor } from "solid-js"
 import type { SessionRequestModel } from "../requests/model"
 
+/** createSessionComposerRegionController — documented for Open MAGO Kit API/type reference. */
 export function createSessionComposerRegionController(input: {
   state: SessionRequestModel
   parentID: Accessor<string | undefined>
@@ -25,4 +32,5 @@ export function createSessionComposerRegionController(input: {
   }
 }
 
+/** SessionComposerRegionController — documented for Open MAGO Kit API/type reference. */
 export type SessionComposerRegionController = ReturnType<typeof createSessionComposerRegionController>

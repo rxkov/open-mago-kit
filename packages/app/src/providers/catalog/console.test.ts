@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/catalog/console.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { consoleProviderGroup, consoleProviderName } from "./console"
 

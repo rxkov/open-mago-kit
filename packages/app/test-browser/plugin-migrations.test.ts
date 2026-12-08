@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/plugin-migrations.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { BuiltinPanel, type BuiltinStoreDeclaration } from "@opencode/plugin/gui/builtin"

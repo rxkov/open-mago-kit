@@ -1,3 +1,9 @@
+/**
+ * @file packages/mago-kit/tool-pane/publish-client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { ToolPaneContractError, type ToolPaneEvent } from "./contract"
 
@@ -11,12 +17,15 @@ type SidecarCommand = {
   readonly args: readonly string[]
 }
 
+/** ToolPanePublishResult — documented for Open MAGO Kit API/type reference. */
 export type ToolPanePublishResult = typeof PublishOutput.Type
 
+/** ToolPanePublishClient — documented for Open MAGO Kit API/type reference. */
 export type ToolPanePublishClient = {
   readonly publish: (events: readonly ToolPaneEvent[], signal?: AbortSignal) => Promise<ToolPanePublishResult>
 }
 
+/** createSidecarToolPanePublishClient — documented for Open MAGO Kit API/type reference. */
 export function createSidecarToolPanePublishClient(): ToolPanePublishClient {
   return {
     publish: async (events, signal) => {

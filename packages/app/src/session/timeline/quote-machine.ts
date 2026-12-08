@@ -1,8 +1,16 @@
+/**
+ * @file packages/app/src/session/timeline/quote-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { TimelineSelection } from "./quote-text"
 
 // A new selection waits this long without changing before the toolbar reads it.
+/** QUOTE_SETTLE_MS — documented for Open MAGO Kit API/type reference. */
 export const QUOTE_SETTLE_MS = 150
 
+/** QuoteRect — documented for Open MAGO Kit API/type reference. */
 export type QuoteRect = {
   readonly top: number
   readonly bottom: number
@@ -10,11 +18,13 @@ export type QuoteRect = {
   readonly right: number
 }
 
+/** QuoteExtent — documented for Open MAGO Kit API/type reference. */
 export type QuoteExtent = QuoteRect & {
   readonly short: boolean
   readonly backward: boolean
 }
 
+/** QuoteHorizontal — documented for Open MAGO Kit API/type reference. */
 export type QuoteHorizontal = {
   readonly left: number
   readonly right: number
@@ -27,6 +37,7 @@ export type QuotePlacement = {
   readonly extent: QuoteExtent | undefined
 }
 
+/** ActiveQuote — documented for Open MAGO Kit API/type reference. */
 export type ActiveQuote = {
   readonly text: string
   readonly truncated: boolean
@@ -70,6 +81,7 @@ export type QuoteState =
       readonly range: Range
     }
 
+/** QuoteEvent — documented for Open MAGO Kit API/type reference. */
 export type QuoteEvent =
   /** `collapsed`: nothing is selected as the press starts. */
   | { readonly type: "pointer.down"; readonly collapsed: boolean; readonly clearRange?: Range }
@@ -89,6 +101,7 @@ export type QuoteEvent =
   | { readonly type: "reset" }
   | { readonly type: "disposed" }
 
+/** QuoteEffect — documented for Open MAGO Kit API/type reference. */
 export type QuoteEffect =
   | { readonly type: "press.watch" }
   | { readonly type: "press.unwatch" }
@@ -105,22 +118,29 @@ export type QuoteEffect =
   | { readonly type: "selection.clearIfSame"; readonly range: Range }
   | { readonly type: "focus.root" }
 
+/** QuoteTransition — documented for Open MAGO Kit API/type reference. */
 export type QuoteTransition = {
   readonly state: QuoteState
   readonly effects: readonly QuoteEffect[]
 }
 
 // Shared events for the frequent dispatches, so scrolling and resizing allocate nothing.
+/** VIEWPORT_MOVED_QUOTE_EVENT — documented for Open MAGO Kit API/type reference. */
 export const VIEWPORT_MOVED_QUOTE_EVENT: QuoteEvent = Object.freeze({ type: "viewport.moved" })
 
+/** ROOT_RESIZED_QUOTE_EVENT — documented for Open MAGO Kit API/type reference. */
 export const ROOT_RESIZED_QUOTE_EVENT: QuoteEvent = Object.freeze({ type: "root.resized" })
 
+/** SELECTION_CHANGED_QUOTE_EVENT — documented for Open MAGO Kit API/type reference. */
 export const SELECTION_CHANGED_QUOTE_EVENT: QuoteEvent = Object.freeze({ type: "selection.changed", collapsed: false })
 
+/** SELECTION_CLEARED_QUOTE_EVENT — documented for Open MAGO Kit API/type reference. */
 export const SELECTION_CLEARED_QUOTE_EVENT: QuoteEvent = Object.freeze({ type: "selection.changed", collapsed: true })
 
+/** RESET_QUOTE_EVENT — documented for Open MAGO Kit API/type reference. */
 export const RESET_QUOTE_EVENT: QuoteEvent = Object.freeze({ type: "reset" })
 
+/** DISPOSED_QUOTE_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_QUOTE_EVENT: QuoteEvent = Object.freeze({ type: "disposed" })
 
 const NO_EFFECTS: readonly QuoteEffect[] = Object.freeze([])
@@ -141,10 +161,12 @@ const QUOTE_READ: QuoteEffect = Object.freeze({ type: "quote.read" })
 
 const FOCUS_ROOT: QuoteEffect = Object.freeze({ type: "focus.root" })
 
+/** createQuoteState — documented for Open MAGO Kit API/type reference. */
 export function createQuoteState(): QuoteState {
   return { status: "idle", attempt: 0, pressing: false }
 }
 
+/** transitionQuote — documented for Open MAGO Kit API/type reference. */
 export function transitionQuote(state: QuoteState, event: QuoteEvent): QuoteTransition {
   if (event.type === "reset" || event.type === "disposed") {
     if (state.status === "idle" && !state.pressing && state.settle === undefined) return unchanged(state)
@@ -288,6 +310,7 @@ export function transitionQuote(state: QuoteState, event: QuoteEvent): QuoteTran
   }
 }
 
+/** activeQuote — documented for Open MAGO Kit API/type reference. */
 export function activeQuote(state: QuoteState) {
   return state.status === "shown" ? state.quote : undefined
 }
@@ -304,14 +327,17 @@ export function quoteToolbarView(state: QuoteState) {
   }
 }
 
+/** isQuotePressing — documented for Open MAGO Kit API/type reference. */
 export function isQuotePressing(state: QuoteState) {
   return state.pressing
 }
 
+/** canScheduleQuotePlace — documented for Open MAGO Kit API/type reference. */
 export function canScheduleQuotePlace(state: QuoteState) {
   return state.status === "shown" && state.place === undefined
 }
 
+/** canScheduleQuoteReflow — documented for Open MAGO Kit API/type reference. */
 export function canScheduleQuoteReflow(state: QuoteState) {
   return state.status === "shown" && state.reflow === undefined && !state.pressing
 }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/bedrock-converse-cache.recorded.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
 import { ai, CacheHint } from "../../src/effect.js"

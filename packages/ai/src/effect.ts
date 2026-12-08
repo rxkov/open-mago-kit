@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/effect.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Decision } from "./decision.js"
 import { Embedding } from "./embedding.js"
 import { Image } from "./image.js"
@@ -26,19 +32,34 @@ export const ai = {
   },
 } as const
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { AIClient } from "./ai-client.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { LLMClient } from "./route/client.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { ImageClient } from "./image-client.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { VideoClient } from "./video-client.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Auth } from "./route/auth.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { ProviderPackage } from "./provider-package.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { LLMClientService } from "./route/client.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { DecisionClient } from "./decision-client.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { DecisionRoute } from "./route/decision.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { EmbeddingClient } from "./embedding-client.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { EmbeddingRoute } from "./route/embedding.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Generation } from "./generation.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { ToolFailure, emptyInputJsonSchema, toDefinitions, tool } from "./tool.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { ToolRuntime } from "./tool-runtime.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { ToolSettlement } from "./tool-runtime.js"
 export * from "./public.js"

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/language.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { LOCALE_HEADER, localized, pageLocale, route } from "../src/lib/language"
 

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/carousel-arrows.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./carousel-arrows.css"
 
 /**

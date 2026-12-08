@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/process/process.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import fs from "fs/promises"
 import { randomUUID } from "node:crypto"

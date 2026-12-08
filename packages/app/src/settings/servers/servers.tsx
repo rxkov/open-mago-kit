@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/servers/servers.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { createMemo, For, Show, type Component } from "solid-js"

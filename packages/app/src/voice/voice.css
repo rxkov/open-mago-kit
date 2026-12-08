@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/app/src/voice/voice.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 .voice-call-action {
   display: flex;
   justify-content: flex-end;

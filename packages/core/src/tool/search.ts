@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/search.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ToolSearch from "./search.js"
 
 import { ToolFailure } from "@opencode/ai/effect"
@@ -11,6 +17,7 @@ export const available = (environment: Environment.Interface) =>
     ? Effect.void
     : Effect.fail(new ToolFailure({ message: `Search is not available on ${environment.id} yet.` }))
 
+/** pathType — documented for Open MAGO Kit API/type reference. */
 export const pathType = (files: Environment.Files, absolute: string, display: string) =>
   Environment.typeFollowing(files, absolute).pipe(
     Effect.catchTag("Environment.NotFound", () =>
@@ -19,6 +26,7 @@ export const pathType = (files: Environment.Files, absolute: string, display: st
   )
 
 // Fetches one result past the limit so truncation can be reported without a second search.
+/** bounded — documented for Open MAGO Kit API/type reference. */
 export const bounded = <A, E, R>(limit: number, search: (limit: number) => Effect.Effect<readonly A[], E, R>) =>
   search(limit + 1).pipe(
     Effect.timeoutOrElse({

@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/blob.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { BlobStore } from "@opencode/schema/blob-store"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiSchema, OpenApi } from "effect/http-api"

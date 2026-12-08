@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/native/jump-list.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, expect, test } from "bun:test"
 import { DESKTOP_NATIVE_ENGLISH } from "@opencode/app/i18n/desktop-native"
 import { jumpList, jumpTask } from "./jump-list"

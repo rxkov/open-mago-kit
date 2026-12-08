@@ -1,3 +1,9 @@
+/**
+ * @file packages/stories/src/plugin.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createResource, onCleanup, type JSX } from "solid-js"
 import { pluginIconName, type Entry } from "@opencode/plugin/gui/host"
 import { pluralCategory } from "@opencode/ui/context/i18n"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/updater/i18n/bn.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "status.label": "আপডেট",
   "action.checkNow": "এখন পরীক্ষা করুন",

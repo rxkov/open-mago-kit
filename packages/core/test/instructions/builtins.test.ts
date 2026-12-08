@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/instructions/builtins.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import os from "os"
 import { Effect, Layer } from "effect"

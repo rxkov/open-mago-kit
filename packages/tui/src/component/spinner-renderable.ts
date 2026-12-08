@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/spinner-renderable.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   parseColor,
   Renderable,
@@ -11,6 +17,7 @@ import { extend } from "@opentui/solid"
 import { stringWidth } from "../util/string-width"
 import { SPINNER_FRAMES } from "./spinner-frames"
 
+/** ColorGenerator — documented for Open MAGO Kit API/type reference. */
 export type ColorGenerator = (
   frameIndex: number,
   charIndex: number,
@@ -30,6 +37,7 @@ const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" })
 
 // Not live: a live node keeps the renderer running, so renderer.idle(), which mini and the CLI await, never resolves.
 // The renderer's shared animation clock ticks it instead, on frames it shares with other animations, while it is drawn.
+/** SpinnerRenderable — documented for Open MAGO Kit API/type reference. */
 export class SpinnerRenderable extends Renderable {
   private frameTexts: string[] = []
   private glyphs: { char: string; width: number }[][] = []

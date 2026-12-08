@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.2/import-declared.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A declared error from the import (400 with a message): TS reads the raw response, so it fails with the status
 // text, not the message. Only the first stderr line is compared; the rest is a JavaScript stack trace.
 import { defineCli } from "../../cli/run"

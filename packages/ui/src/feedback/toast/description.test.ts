@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/feedback/toast/description.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { boundToastDescription, toastDescriptionLimit } from "./description"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/core/drawing.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { BorderChars } from "@opentui/core"
 import { DiagramCanvas } from "./canvas.js"

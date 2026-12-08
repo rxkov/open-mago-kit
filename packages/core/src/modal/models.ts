@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/modal/models.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ModalModels from "./models.js"
 
 import { Money } from "@opencode/schema/money"
@@ -47,12 +53,15 @@ const decodeModel = Schema.decodeUnknownOption(RemoteModel)
 
 type RemoteModel = typeof RemoteModel.Type
 
+/** get — documented for Open MAGO Kit API/type reference. */
 export function get(http: HttpClient.HttpClient, baseURL: string, apiKey: string, existing: readonly Model.Info[]) {
   return load(http, baseURL, apiKey).pipe(Effect.map((remote) => derive(baseURL, remote, existing)))
 }
 
+/** Snapshot — documented for Open MAGO Kit API/type reference. */
 export type Snapshot = readonly RemoteModel[]
 
+/** load — documented for Open MAGO Kit API/type reference. */
 export const load = Effect.fn("ModalModels.load")(function* (
   http: HttpClient.HttpClient,
   baseURL: string,

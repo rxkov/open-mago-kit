@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/providers/accounts.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { IntegrationInfo } from "@opencode/client/promise"
 import { activeProviderAccount, providerAccounts } from "./accounts"

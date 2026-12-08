@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/terminal-key-event.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function terminalKeyInput(event: KeyboardEvent) {
   if (!event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
 
@@ -9,6 +15,7 @@ export function terminalKeyInput(event: KeyboardEvent) {
 // ghostty-web sends the raw character to the PTY for Command chords, so consume them here.
 // Returning true makes ghostty-web preventDefault, so physical KeyV/KeyC are left alone
 // (whatever character the layout gives them, e.g. RTL) so native paste and copy still run.
+/** consumeTerminalMetaKey — documented for Open MAGO Kit API/type reference. */
 export function consumeTerminalMetaKey(
   event: KeyboardEvent,
   options?: {

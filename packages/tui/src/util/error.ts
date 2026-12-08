@@ -1,7 +1,14 @@
+/**
+ * @file packages/tui/src/util/error.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { isRecord } from "./record"
 
 type ConfigIssue = { message: string; path: string[] }
 
+/** cliErrorMessage — documented for Open MAGO Kit API/type reference. */
 export function cliErrorMessage(input: unknown): string | undefined {
   if (input instanceof Error && isRecord(input.cause) && "body" in input.cause) {
     const formatted = cliErrorMessage(input.cause.body)
@@ -90,6 +97,7 @@ function field(input: Record<string, unknown>, key: string) {
   return typeof input[key] === "string" ? input[key] : undefined
 }
 
+/** errorFormat — documented for Open MAGO Kit API/type reference. */
 export function errorFormat(error: unknown): string {
   if (error instanceof Error) {
     return error.stack ?? `${error.name}: ${error.message}`
@@ -118,6 +126,7 @@ export function errorFormat(error: unknown): string {
   return String(error)
 }
 
+/** errorMessage — documented for Open MAGO Kit API/type reference. */
 export function errorMessage(error: unknown): string {
   if (error instanceof Error) {
     if (error.message) return error.message

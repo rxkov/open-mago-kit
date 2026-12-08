@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.1/epilogue.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The exit epilogue (G14): `-s ses_b` opens the session, Ctrl+C quits, and the terminal shows the wordmark, the
 // session title, and the command that continues it (`util/presentation.ts`). Both sides name themselves
 // "opencode" (OPENCODE_CLI_NAME).

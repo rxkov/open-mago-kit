@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/event-feed.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Agent } from "@opencode/core/agent"
 import { Bus } from "@opencode/core/bus"

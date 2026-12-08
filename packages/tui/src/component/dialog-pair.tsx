@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-pair.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TextAttributes } from "@opentui/core"
 import { useTerminalDimensions } from "@opentui/solid"
 import { createMemo, createResource, createSignal, For, Show } from "solid-js"
@@ -8,6 +14,7 @@ import { DialogHeader, DialogLayout, useDialog } from "../ui/dialog"
 import { Link } from "../ui/link"
 import { errorMessage } from "../util/error"
 
+/** DialogPair — documented for Open MAGO Kit API/type reference. */
 export function DialogPair() {
   const client = useClient()
   const dialog = useDialog()

@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/src/servers/connect/browser.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { serverAddress } from "./pairing"
 
+/** isMixedContent — documented for Open MAGO Kit API/type reference. */
 export function isMixedContent(page: string, address: string) {
   if (new URL(page).protocol !== "https:") return false
   const normalized = serverAddress(address)

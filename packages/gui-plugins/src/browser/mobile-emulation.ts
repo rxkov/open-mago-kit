@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/mobile-emulation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Protocol } from "devtools-protocol"
 import type { Cdp } from "./cdp"
 import type { Viewport } from "./ipc"

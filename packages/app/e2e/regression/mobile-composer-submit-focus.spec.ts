@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/regression/mobile-composer-submit-focus.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test, type Page } from "@playwright/test"
 import { fixture, installStressSessionTabs } from "../utils/session-fixture"
 import { sessionHref } from "../utils/app"

@@ -1,6 +1,13 @@
+/**
+ * @file packages/tui/src/theme/system.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA, type TerminalColors } from "@opentui/core"
 import { ansiToRgba, tint } from "./color"
 
+/** terminalMode — documented for Open MAGO Kit API/type reference. */
 export function terminalMode(colors: TerminalColors): "dark" | "light" | undefined {
   const bg = colors.defaultBackground
   if (!bg) return
@@ -8,6 +15,7 @@ export function terminalMode(colors: TerminalColors): "dark" | "light" | undefin
   return 0.299 * r + 0.587 * g + 0.114 * b > 0.5 ? "light" : "dark"
 }
 
+/** generateSystem — documented for Open MAGO Kit API/type reference. */
 export function generateSystem(colors: TerminalColors, mode: "dark" | "light") {
   const bg = RGBA.fromHex(colors.defaultBackground ?? colors.palette[0]!)
   const fg = RGBA.fromHex(colors.defaultForeground ?? colors.palette[7]!)

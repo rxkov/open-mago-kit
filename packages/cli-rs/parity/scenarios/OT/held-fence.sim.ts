@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/OT/held-fence.sim.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A reply streams a LaTeX fence whose first line renders, then math that does not and the closing fence without its
 // line ending, and pauses there. Both clients hold the closer's line, so the fence still streams and keeps the formula
 // (TS since #63989, on Core's engine; `parity/deviations/OT2049-markdown-engine.md` has the history). Once more text

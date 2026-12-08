@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/tui/diff-viewer-file-tree.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { describe, expect, test } from "bun:test"
 import { testRender } from "@opentui/solid"

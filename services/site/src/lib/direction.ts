@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/direction.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** True when the element lays out right to left (the `dir` it inherits, or a CSS `direction`). */
 export function isRtl(element: Element) {
   return getComputedStyle(element).direction === "rtl"

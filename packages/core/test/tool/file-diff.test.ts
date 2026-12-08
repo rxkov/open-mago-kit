@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/tool/file-diff.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { createTwoFilesPatch, diffLines } from "diff"
 import { fileDiff } from "../../src/tool/plugin/file-diff"

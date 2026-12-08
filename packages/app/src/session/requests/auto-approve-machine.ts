@@ -1,18 +1,28 @@
+/**
+ * @file packages/app/src/session/requests/auto-approve-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const AUTO_APPROVE_RETRY_LIMIT = 2
 
+/** AUTO_APPROVE_RETRY_DELAY_MS — documented for Open MAGO Kit API/type reference. */
 export const AUTO_APPROVE_RETRY_DELAY_MS = 1000
 
 // A reply hides its request from the dock while it runs, so one that never answers gives up on this attempt instead.
 // Retrying is safe: the server answers a request it already settled with not found, which the data layer counts as
 // replied.
+/** AUTO_APPROVE_REPLY_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const AUTO_APPROVE_REPLY_TIMEOUT_MS = 15_000
 
 // One sweep lists active sessions and then every location's requests through the shared request queue, so it gets
 // more time than one reply before it counts as failed and retries.
+/** AUTO_APPROVE_SWEEP_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const AUTO_APPROVE_SWEEP_TIMEOUT_MS = 30_000
 
 // One permission request's auto-approve lifecycle. `runId` names one approval cycle and `attempt` one reply within
 // it, so a reply or timer from a cancelled or resolved cycle can never move a later one.
+/** AutoApproveState — documented for Open MAGO Kit API/type reference. */
 export type AutoApproveState =
   | { readonly status: "pending" }
   | {
@@ -32,6 +42,7 @@ export type AutoApproveState =
   | { readonly status: "replied" }
   | { readonly status: "gave-up"; readonly projectID: string | undefined }
 
+/** AutoApproveEvent — documented for Open MAGO Kit API/type reference. */
 export type AutoApproveEvent =
   | {
       readonly type: "approve"
@@ -46,6 +57,7 @@ export type AutoApproveEvent =
   | { readonly type: "cancel" }
   | { readonly type: "resolved" }
 
+/** AutoApproveEffect — documented for Open MAGO Kit API/type reference. */
 export type AutoApproveEffect =
   | {
       readonly type: "reply"
@@ -59,13 +71,16 @@ export type AutoApproveEffect =
   | { readonly type: "schedule-retry"; readonly runId: string; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "cancel-retry" }
 
+/** AutoApproveTransition — documented for Open MAGO Kit API/type reference. */
 export type AutoApproveTransition = {
   readonly state: AutoApproveState
   readonly effects: readonly AutoApproveEffect[]
 }
 
+/** INITIAL_AUTO_APPROVE_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_AUTO_APPROVE_STATE: AutoApproveState = { status: "pending" }
 
+/** transitionAutoApprove — documented for Open MAGO Kit API/type reference. */
 export function transitionAutoApprove(state: AutoApproveState, event: AutoApproveEvent): AutoApproveTransition {
   // A request nobody tried to approve has nothing to settle when another client answers it.
   if (event.type === "resolved") {
@@ -118,6 +133,7 @@ export function transitionAutoApprove(state: AutoApproveState, event: AutoApprov
 
 // Whether a pending request waits on the user, so the permission dock shows it and every badge counts it.
 // Auto-approve hides it only while a cycle can still answer it.
+/** needsUser — documented for Open MAGO Kit API/type reference. */
 export function needsUser(state: AutoApproveState, autoApprove: boolean) {
   if (state.status === "replied") return false
 
@@ -128,11 +144,13 @@ export function needsUser(state: AutoApproveState, autoApprove: boolean) {
 
 // The connect sweep of one server: it finds requests asked while this client was disconnected, or before auto-approve
 // turned on. A finished and an exhausted sweep both rest in `idle`; nothing tells them apart until the next start.
+/** AutoApproveSweepState — documented for Open MAGO Kit API/type reference. */
 export type AutoApproveSweepState =
   | { readonly status: "idle" }
   | { readonly status: "sweeping"; readonly runId: string; readonly attempt: number }
   | { readonly status: "waiting-retry"; readonly runId: string; readonly attempt: number }
 
+/** AutoApproveSweepEvent — documented for Open MAGO Kit API/type reference. */
 export type AutoApproveSweepEvent =
   | { readonly type: "sweep.start"; readonly runId: string }
   | { readonly type: "sweep.succeeded"; readonly runId: string; readonly attempt: number }
@@ -141,6 +159,7 @@ export type AutoApproveSweepEvent =
   | { readonly type: "sweep.retry-due"; readonly runId: string; readonly attempt: number }
   | { readonly type: "sweep.cancel" }
 
+/** AutoApproveSweepEffect — documented for Open MAGO Kit API/type reference. */
 export type AutoApproveSweepEffect =
   | { readonly type: "sweep.run"; readonly runId: string; readonly attempt: number; readonly timeoutMs: number }
   // Stops the current sweep's requests and its timeout.
@@ -153,13 +172,16 @@ export type AutoApproveSweepEffect =
     }
   | { readonly type: "sweep.cancel-retry" }
 
+/** AutoApproveSweepTransition — documented for Open MAGO Kit API/type reference. */
 export type AutoApproveSweepTransition = {
   readonly state: AutoApproveSweepState
   readonly effects: readonly AutoApproveSweepEffect[]
 }
 
+/** INITIAL_AUTO_APPROVE_SWEEP_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_AUTO_APPROVE_SWEEP_STATE: AutoApproveSweepState = Object.freeze({ status: "idle" })
 
+/** transitionAutoApproveSweep — documented for Open MAGO Kit API/type reference. */
 export function transitionAutoApproveSweep(
   state: AutoApproveSweepState,
   event: AutoApproveSweepEvent,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/acp/connection.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   methods,
   type AgentApp,
@@ -13,10 +19,12 @@ import {
 } from "@agentclientprotocol/sdk"
 import { Context, Deferred, Effect } from "effect"
 
+/** Responded — documented for Open MAGO Kit API/type reference. */
 export const Responded = Context.Reference<Effect.Effect<void>>("@opencode/cli/acp/Connection/Responded", {
   defaultValue: () => Effect.void,
 })
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly sessionUpdate: (params: SessionNotification) => Effect.Effect<void, RequestError>
   readonly requestPermission: (
@@ -29,6 +37,7 @@ export interface Interface {
   readonly responded: (requestId: JsonRpcId) => Effect.Effect<void>
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make(app: AgentApp, stream: Stream) {
   const responses = new Map<JsonRpcId, Deferred.Deferred<void>>()
   const writer = stream.writable.getWriter()

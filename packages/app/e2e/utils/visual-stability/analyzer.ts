@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/e2e/utils/visual-stability/analyzer.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { VisualInvariant, VisualPlan } from "./invariant"
 import type { VisualObservation, VisualStabilityTrace } from "./model"
 
+/** analyzeVisualObservations — documented for Open MAGO Kit API/type reference. */
 export function analyzeVisualObservations<RegionName extends string>(
   observations: readonly VisualObservation<RegionName>[],
   plan: VisualPlan<RegionName>,
@@ -207,6 +214,7 @@ export function analyzeVisualObservations<RegionName extends string>(
   return [...new Set(issues)]
 }
 
+/** analyzeVisualTraceByMarker — documented for Open MAGO Kit API/type reference. */
 export function analyzeVisualTraceByMarker<RegionName extends string>(
   trace: VisualStabilityTrace<RegionName>,
   plan: VisualPlan<RegionName>,

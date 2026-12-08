@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/app/src/index.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 @import "@opencode/ui/styles/tailwind";
 @import "@opencode/session-ui/styles";
 @import "@opencode/ui/styles/tokens";

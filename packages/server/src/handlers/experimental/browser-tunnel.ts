@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/experimental/browser-tunnel.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeHttpServerRequest } from "@effect/platform-node"
 import { type WebSocket, WebSocketServer } from "@effect/platform-node-shared/NodeWS"
 import { BrowserTunnelGateway } from "@opencode/core/experimental/browser-tunnel"

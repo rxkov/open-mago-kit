@@ -1,7 +1,15 @@
+/**
+ * @file packages/session-ui/src/pierre/diff-selection.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type SelectedLineRange } from "@pierre/diffs"
 
+/** DiffSelectionSide — documented for Open MAGO Kit API/type reference. */
 export type DiffSelectionSide = "additions" | "deletions"
 
+/** findDiffSide — documented for Open MAGO Kit API/type reference. */
 export function findDiffSide(node: HTMLElement): DiffSelectionSide {
   const line = node.closest("[data-line], [data-alt-line]")
 
@@ -20,6 +28,7 @@ export function findDiffSide(node: HTMLElement): DiffSelectionSide {
   return code.hasAttribute("data-deletions") ? "deletions" : "additions"
 }
 
+/** diffLineIndex — documented for Open MAGO Kit API/type reference. */
 export function diffLineIndex(split: boolean, node: HTMLElement) {
   const raw = node.dataset.lineIndex
 
@@ -39,6 +48,7 @@ export function diffLineIndex(split: boolean, node: HTMLElement) {
   return values[0]
 }
 
+/** diffRowIndex — documented for Open MAGO Kit API/type reference. */
 export function diffRowIndex(root: ShadowRoot, split: boolean, line: number, side: DiffSelectionSide | undefined) {
   const rows = Array.from(root.querySelectorAll(`[data-line="${line}"], [data-alt-line="${line}"]`)).filter(
     (node): node is HTMLElement => node instanceof HTMLElement,
@@ -55,6 +65,7 @@ export function diffRowIndex(root: ShadowRoot, split: boolean, line: number, sid
   }
 }
 
+/** fixDiffSelection — documented for Open MAGO Kit API/type reference. */
 export function fixDiffSelection(root: ShadowRoot | undefined, range: SelectedLineRange | null) {
   if (!range) return range
 

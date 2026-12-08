@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.8/get-password-new.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `service get password` with no config creates a private 43-character credential and keeps it.
 import { defineCli } from "../../cli/run"
 import { command } from "../../cli/client"

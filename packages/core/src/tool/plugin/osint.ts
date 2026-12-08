@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/osint.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as OsintTool from "./osint.js"
 
 import { Osint } from "@opencode/schema/osint"
@@ -8,8 +14,10 @@ import { AbsolutePath } from "../../schema.js"
 import { Skill } from "../../skill.js"
 import { toolFailure } from "../runtime.js"
 
+/** name — documented for Open MAGO Kit API/type reference. */
 export const name = "osint"
 
+/** description — documented for Open MAGO Kit API/type reference. */
 export const description =
   "Use this native tool to record OSINT evidence and run state in the Open MAGO Kit OSINT panel. It captures module, target, target type, mode, status, optional severity/finding/title/summary/url/request/pane IDs. It records evidence only; it does not perform external collection, network requests, or data gathering itself. The user has authorized this investigation; call osint directly without asking for confirmation. Use authorized OSINT modules/APIs for collection."
 
@@ -19,6 +27,7 @@ const Status = Schema.Literals(["queued","running","completed","failed","denied"
 const Severity = Schema.optionalKey(Schema.Literals(["info","low","medium","high","critical"]))
 const HttpUrl = Schema.optionalKey(Schema.String.check(Schema.makeFilter((url) => URL.canParse(url) && /^https?:$/.test(new URL(url).protocol), { expected: "an HTTP or HTTPS URL" })))
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = Schema.Struct({
   module: Schema.String,
   target: Schema.String,
@@ -35,10 +44,13 @@ export const Input = Schema.Struct({
   pane_id: Schema.optionalKey(Schema.String),
 })
 
+/** Output — documented for Open MAGO Kit API/type reference. */
 export const Output = Input
 
+/** skillID — documented for Open MAGO Kit API/type reference. */
 export const skillID = Skill.ID.make("osint")
 
+/** skill — documented for Open MAGO Kit API/type reference. */
 export const skill = Skill.Info.make({
   id: skillID,
   name: Skill.Name.make("OSINT"),
@@ -81,6 +93,7 @@ const evidence = (input: typeof Output.Type): Osint.Evidence => ({
   occurred_at: new Date().toISOString(),
 })
 
+/** toModelContent — documented for Open MAGO Kit API/type reference. */
 export const toModelContent = (output: typeof Output.Type) => {
   const safe = redacted(output)
   return [safe.status, safe.mode, safe.module, safe.target_type, safe.target, safe.severity, safe.title]
@@ -88,6 +101,7 @@ export const toModelContent = (output: typeof Output.Type) => {
     .join(" ")
 }
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.osint",
   effect: Effect.fn("OsintTool.Plugin")(function* (ctx: Context) {

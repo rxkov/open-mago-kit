@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/tui/composer-keymap.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { testRender } from "@opentui/solid"
 import { afterAll, expect, test } from "bun:test"

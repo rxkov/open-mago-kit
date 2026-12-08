@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/pdf.recorded.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Effect, Schema, Stream } from "effect"
 import { ai, type LanguageModel, LLMResponse, Media, Message, ToolDefinition } from "../../src/effect.js"

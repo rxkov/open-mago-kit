@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/version.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Option, Schema } from "effect"
 
 declare const OPENCODE_VERSION: string
@@ -19,10 +25,12 @@ const highlights =
       )
     : []
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export {
   version as OPENCODE_VERSION,
   channel as OPENCODE_CHANNEL,
   artifact as OPENCODE_ARTIFACT,
   highlights as OPENCODE_HIGHLIGHTS,
 }
+/** OPENCODE_LOCAL — documented for Open MAGO Kit API/type reference. */
 export const OPENCODE_LOCAL = channel === "local"

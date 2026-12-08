@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/login-alias.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeServices } from "@effect/platform-node"
 import { expect, test } from "bun:test"
 import { Console, Effect, Option, Stdio } from "effect"

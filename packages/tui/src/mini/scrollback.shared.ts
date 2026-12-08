@@ -1,7 +1,14 @@
+/**
+ * @file packages/tui/src/mini/scrollback.shared.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { SyntaxStyle, TextAttributes, type ColorInput, type NativeResourceOwner } from "@opentui/core"
 import { type RunEntryTheme, type RunTheme } from "./theme"
 import type { StreamCommit } from "./types"
 
+/** entrySyntax — documented for Open MAGO Kit API/type reference. */
 export function entrySyntax(theme: RunTheme, owner: NativeResourceOwner): SyntaxStyle {
   return SyntaxStyle.fromStyles(theme.block.syntax?.getAllStyles() ?? {}, owner)
 }
@@ -10,6 +17,7 @@ function entryFailed(commit: StreamCommit): boolean {
   return commit.kind === "tool" && (commit.toolState === "error" || commit.part?.state.status === "error")
 }
 
+/** entryLook — documented for Open MAGO Kit API/type reference. */
 export function entryLook(commit: StreamCommit, theme: RunEntryTheme): { fg: ColorInput; attrs?: number } {
   if (commit.kind === "user") {
     return {
@@ -61,6 +69,7 @@ export function entryLook(commit: StreamCommit, theme: RunEntryTheme): { fg: Col
   return { fg: theme.system.body }
 }
 
+/** entryColor — documented for Open MAGO Kit API/type reference. */
 export function entryColor(commit: StreamCommit, theme: RunTheme): ColorInput {
   if (commit.kind === "assistant") {
     return theme.entry.assistant.body

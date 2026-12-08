@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.2/mention.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `@` lists subagents, then the file search's results; Tab picks one as a mention part, and Enter sends it in the
 // prompt's `agents` and `files`.
 import { definePty } from "../../pty/run"

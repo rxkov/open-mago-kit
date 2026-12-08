@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/services/port-owner.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { AppProcess } from "@opencode/util/process"
 import { Effect } from "effect"
 import { ChildProcess } from "effect/process"
@@ -7,6 +13,7 @@ export * as PortOwner from "./port-owner"
 
 // Best effort: names the process listening on a TCP port so a failed bind can say who holds it.
 // Windows has no cheap equivalent of lsof, so it keeps the generic message.
+/** describe — documented for Open MAGO Kit API/type reference. */
 export const describe = Effect.fnUntraced(function* (port: number, hostname?: string) {
   if (process.platform === "win32") return undefined
   const appProcess = yield* AppProcess.Service

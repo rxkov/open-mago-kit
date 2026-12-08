@@ -1,3 +1,9 @@
+/**
+ * @file packages/mago-kit/tool-pane/events-client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { ToolPaneContractError } from "./contract"
 
@@ -11,10 +17,12 @@ type SidecarCommand = {
   readonly args: readonly string[]
 }
 
+/** ToolPaneEventsClient — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneEventsClient = {
   readonly reload: (signal?: AbortSignal) => Promise<readonly unknown[]>
 }
 
+/** createSidecarToolPaneEventsClient — documented for Open MAGO Kit API/type reference. */
 export function createSidecarToolPaneEventsClient(): ToolPaneEventsClient {
   return {
     reload: async (signal) => {

@@ -1,3 +1,9 @@
+/**
+ * @file sdks/vscode/esbuild.js
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 const esbuild = require("esbuild")
 
 const production = process.argv.includes("--production")

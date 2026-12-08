@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.15/api.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `api --wizard`: a text flag, a repeatable flag (a count, then each value), a skipped key=value flag, and the
 // variadic positional (a count, then each word). Runs the request against the fake server.
 import { definePty } from "../../pty/run"

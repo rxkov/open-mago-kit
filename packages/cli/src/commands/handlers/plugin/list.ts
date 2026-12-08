@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/plugin/list.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { EOL } from "node:os"
 import path from "node:path"
 import { Effect } from "effect"
@@ -52,6 +58,7 @@ export default Runtime.handler(
   }),
 )
 
+/** format — documented for Open MAGO Kit API/type reference. */
 export function format(
   plugins: readonly PluginInfo[],
   tui: ReadonlyArray<{ readonly target: string; readonly version?: string }>,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/pierre/virtualizer.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type VirtualFileMetrics, Virtualizer } from "@pierre/diffs"
 
 type Target = {
@@ -15,8 +21,10 @@ const cache = new WeakMap<Document | HTMLElement, Entry>()
 
 // Pierre keeps the viewport plus 1,000px of overscan on each side (about 100 rows) mounted; measured, windowing
 // breaks even on main-thread render time near 200 lines and wins on DOM size and render time beyond it.
+/** virtualizeLineThreshold — documented for Open MAGO Kit API/type reference. */
 export const virtualizeLineThreshold = 200
 
+/** virtualMetrics — documented for Open MAGO Kit API/type reference. */
 export const virtualMetrics: Partial<VirtualFileMetrics> = {
   lineHeight: 24,
   hunkSeparatorHeight: 24,
@@ -73,6 +81,7 @@ function target(container: HTMLElement): Target | undefined {
   }
 }
 
+/** acquireVirtualizer — documented for Open MAGO Kit API/type reference. */
 export function acquireVirtualizer(container: HTMLElement) {
   const resolved = target(container)
 

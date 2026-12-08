@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/util/error-details.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { errorDetails } from "../../src/util/error-details"
 

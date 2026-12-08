@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/component/site/press-icons.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Icons for the logo fan's Press item, on the same 16px grid as the Brand item's ruler: 1.25px
  * strokes centred on .625 / .375 lines so the edges land on whole pixels, square corners. Shapes
  * marked `fill` are solid blocks. Settings › Press icon (Design mode on the logo) picks one.
@@ -69,4 +75,5 @@ export const pressIcons = {
   },
 } satisfies Record<string, { label: string; shapes: { d: string; fill?: boolean }[] }>
 
+/** PressIconName — documented for Open MAGO Kit API/type reference. */
 export type PressIconName = keyof typeof pressIcons

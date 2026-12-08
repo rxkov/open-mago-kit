@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/utils/session-fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Page } from "@playwright/test"
 import type { JsonValue, SessionMessageAssistant, SessionMessageInfo } from "@opencode/client/promise"
 import { base64Encode } from "@opencode/util/encode"
@@ -333,6 +339,7 @@ const messages: Record<string, SessionMessageInfo[]> = {
   [childID]: childMessages,
 }
 
+/** fixture — documented for Open MAGO Kit API/type reference. */
 export const fixture = {
   directory,
   serverKey: SERVER,
@@ -415,8 +422,10 @@ export const fixture = {
   },
 }
 
+/** pageMessages — documented for Open MAGO Kit API/type reference. */
 export const pageMessages = pageMessagesFrom(fixture.messages)
 
+/** installTimelineSettings — documented for Open MAGO Kit API/type reference. */
 export async function installTimelineSettings(page: Page) {
   await page.addInitScript(() => {
     localStorage.setItem(
@@ -433,6 +442,7 @@ export async function installTimelineSettings(page: Page) {
 }
 
 // Each call serves its own copies of the sessions, so creates and renames never leak into other tests.
+/** mockStressTimeline — documented for Open MAGO Kit API/type reference. */
 export function mockStressTimeline(page: Page, input: Partial<MockServerConfig> = {}) {
   return mockOpenCodeServer(page, {
     sessions: fixture.sessions.map((item) => ({ ...item })),
@@ -445,6 +455,7 @@ export function mockStressTimeline(page: Page, input: Partial<MockServerConfig> 
 }
 
 // Rewritten on every page load, unlike `seed`.
+/** installStressSessionTabs — documented for Open MAGO Kit API/type reference. */
 export async function installStressSessionTabs(page: Page, input?: { draftID?: string; sessionIDs?: string[] }) {
   await page.addInitScript(
     ({ directory, sessionIDs, dirBase64, server, draftID }) => {

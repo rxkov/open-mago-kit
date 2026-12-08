@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/acp/error.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { ACPError } from "../../src/acp/error"
 import { delivered, rpcError, startSession, textDelta, type Wire } from "./wire-fixture"

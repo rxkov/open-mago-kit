@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/script/copy-metainfo.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { resolveChannel } from "./utils"
 
 const arg = process.argv[2]

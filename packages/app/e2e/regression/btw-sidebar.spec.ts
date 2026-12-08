@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/regression/btw-sidebar.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "@playwright/test"
 import { sessionHref } from "../utils/app"
 import { openSession } from "../utils/workspace"

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade3d/tuning.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal } from "solid-js"
 import { createStore, reconcile, unwrap } from "solid-js/store"
 import { z } from "zod"
@@ -19,6 +25,7 @@ const range = (label: string, min: number, max: number, step: number, value: num
   unit,
 })
 
+/** controls — documented for Open MAGO Kit API/type reference. */
 export const controls = {
   moon: {
     title: "Moonlight",
@@ -113,8 +120,11 @@ export const controls = {
   },
 } as const
 
+/** Group — documented for Open MAGO Kit API/type reference. */
 export type Group = keyof typeof controls
+/** qualities — documented for Open MAGO Kit API/type reference. */
 export const qualities = ["auto", "high", "medium", "low"] as const
+/** QualitySetting — documented for Open MAGO Kit API/type reference. */
 export type QualitySetting = (typeof qualities)[number]
 
 type Values = { [G in Group]: { [K in keyof (typeof controls)[G]["items"]]: number } } & { quality: QualitySetting }
@@ -129,8 +139,10 @@ const defaults = () =>
   ]) as Values
 
 const [tuning, setTuning] = createStore<Values>(defaults())
+/** export — documented for Open MAGO Kit API/type reference. */
 export { tuning }
 const [fps, setFps] = createSignal(0)
+/** export — documented for Open MAGO Kit API/type reference. */
 export { fps, setFps }
 
 /** Merge saved values over the defaults; anything missing or out of range falls back. */
@@ -175,14 +187,17 @@ export function followTuning() {
   })
 }
 
+/** setTuningValue — documented for Open MAGO Kit API/type reference. */
 export function setTuningValue(group: Group, key: string, value: number) {
   setSiteSetting("arcade3d", { ...unwrap(tuning), [group]: { ...unwrap(tuning)[group], [key]: value } })
 }
 
+/** setQualitySetting — documented for Open MAGO Kit API/type reference. */
 export function setQualitySetting(value: QualitySetting) {
   setSiteSetting("arcade3d", { ...unwrap(tuning), quality: value })
 }
 
+/** resetTuning — documented for Open MAGO Kit API/type reference. */
 export function resetTuning() {
   setSiteSetting("arcade3d", {})
 }

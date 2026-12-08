@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/updater/i18n/ko.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "status.label": "업데이트",
   "action.checkNow": "지금 확인",

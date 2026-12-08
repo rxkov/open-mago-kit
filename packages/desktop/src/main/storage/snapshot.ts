@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/storage/snapshot.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { app, ipcMain, type WebContents } from "electron"
 import { WindowSnapshotChannel, type WindowSnapshot } from "../../shared/ipc-transport"
 import { isRendererUrl } from "../windows/scheme"
@@ -10,6 +16,7 @@ type Provider = (names: ReadonlyArray<string>) => WindowSnapshot
 
 let provider: Provider = (names) => readWindowSnapshot(app.getPath("userData"), names)
 
+/** setStorageSnapshotProvider — documented for Open MAGO Kit API/type reference. */
 export function setStorageSnapshotProvider(next: Provider) {
   provider = next
 }
@@ -18,6 +25,7 @@ export function setStorageSnapshotProvider(next: Provider) {
 // until its document can receive them.
 let observer: ((sender: WebContents) => void) | undefined
 
+/** setStorageSnapshotObserver — documented for Open MAGO Kit API/type reference. */
 export function setStorageSnapshotObserver(next: (sender: WebContents) => void) {
   observer = next
 
@@ -26,6 +34,7 @@ export function setStorageSnapshotObserver(next: (sender: WebContents) => void) 
   }
 }
 
+/** registerStorageSnapshotHandler — documented for Open MAGO Kit API/type reference. */
 export function registerStorageSnapshotHandler() {
   // SAFETY: Electron delivers untrusted IPC arguments; accept only an array whose every element is a string here.
   // oxlint-disable-next-line anti-slop/no-unknown-parameters -- see SAFETY above

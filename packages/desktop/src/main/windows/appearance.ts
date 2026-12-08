@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/windows/appearance.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { app, BrowserWindow, nativeImage, nativeTheme } from "electron"
 import type { DesktopZoomLevel } from "@opencode/app/desktop-menu"
 import type { Path } from "effect"
@@ -24,6 +30,7 @@ const minZoomLevel = 0.2
 
 let backgroundColor: string | undefined
 
+/** windowAppearance — documented for Open MAGO Kit API/type reference. */
 export function windowAppearance(path: Path.Path, paths: DesktopPaths.Resolved) {
   return {
     title: "Open MAGO Kit",
@@ -39,6 +46,7 @@ export function windowAppearance(path: Path.Path, paths: DesktopPaths.Resolved) 
   }
 }
 
+/** setDockIcon — documented for Open MAGO Kit API/type reference. */
 export function setDockIcon(path: Path.Path, paths: DesktopPaths.Resolved) {
   if (process.platform !== "darwin") return
   const icon = nativeImage.createFromPath(path.join(iconsDir(path, paths), "dock.png"))
@@ -46,6 +54,7 @@ export function setDockIcon(path: Path.Path, paths: DesktopPaths.Resolved) {
   if (!icon.isEmpty()) app.dock?.setIcon(icon)
 }
 
+/** setBackgroundColor — documented for Open MAGO Kit API/type reference. */
 export function setBackgroundColor(color: string) {
   // The renderer reports its theme background on every boot; electron-store rewrites and fsyncs the
   // settings file on each set, so only persist a change.
@@ -58,10 +67,12 @@ export function setBackgroundColor(color: string) {
   })
 }
 
+/** getBackgroundColor — documented for Open MAGO Kit API/type reference. */
 export function getBackgroundColor() {
   return backgroundColor ?? savedBackgroundColor()
 }
 
+/** setTitlebar — documented for Open MAGO Kit API/type reference. */
 export function setTitlebar(win: BrowserWindow, theme: Partial<TitlebarTheme> = {}) {
   titlebarThemes.set(win, theme)
 
@@ -73,16 +84,19 @@ export function setTitlebar(win: BrowserWindow, theme: Partial<TitlebarTheme> = 
   updateTitlebar(win)
 }
 
+/** setTrafficLightsPosition — documented for Open MAGO Kit API/type reference. */
 export function setTrafficLightsPosition(win: BrowserWindow, position: { x: number; y: number }) {
   if (process.platform !== "darwin") return
   win.setWindowButtonPosition({ x: Math.round(position.x), y: Math.round(position.y) })
 }
 
+/** updateTitlebar — documented for Open MAGO Kit API/type reference. */
 export function updateTitlebar(win: BrowserWindow) {
   if (process.platform !== "win32") return
   win.setTitleBarOverlay(overlay(titlebarThemes.get(win), win.webContents.getZoomFactor()))
 }
 
+/** setPinchZoomEnabled — documented for Open MAGO Kit API/type reference. */
 export function setPinchZoomEnabled(enabled: boolean) {
   getStore().set(PINCH_ZOOM_ENABLED_KEY, enabled)
   BrowserWindow.getAllWindows().forEach((win) => {
@@ -94,11 +108,13 @@ export function setPinchZoomEnabled(enabled: boolean) {
   })
 }
 
+/** getPinchZoomEnabled — documented for Open MAGO Kit API/type reference. */
 export function getPinchZoomEnabled() {
   return getStore().get(PINCH_ZOOM_ENABLED_KEY) === true
 }
 
 // Saves the level and applies it to every window. A pinch zooms one window without saving.
+/** setZoomLevel — documented for Open MAGO Kit API/type reference. */
 export function setZoomLevel(level: DesktopZoomLevel) {
   if (storedZoomLevel() !== level) getStore().set(ZOOM_LEVEL_KEY, level)
   BrowserWindow.getAllWindows().forEach((win) => {
@@ -107,6 +123,7 @@ export function setZoomLevel(level: DesktopZoomLevel) {
   })
 }
 
+/** wireZoom — documented for Open MAGO Kit API/type reference. */
 export function wireZoom(win: BrowserWindow) {
   pinchZoomEnabled.set(win, getPinchZoomEnabled())
   win.webContents.setZoomFactor(storedZoomLevel())
@@ -127,6 +144,7 @@ export function wireZoom(win: BrowserWindow) {
   })
 }
 
+/** wireFullscreen — documented for Open MAGO Kit API/type reference. */
 export function wireFullscreen(win: BrowserWindow) {
   const send = (fullscreen: boolean) => {
     if (win.isDestroyed() || win.webContents.isDestroyed()) return
@@ -137,6 +155,7 @@ export function wireFullscreen(win: BrowserWindow) {
   win.on("leave-full-screen", () => send(false))
 }
 
+/** wireFocus — documented for Open MAGO Kit API/type reference. */
 export function wireFocus(win: BrowserWindow) {
   const send = (focused: boolean) => {
     if (win.isDestroyed() || win.webContents.isDestroyed()) return

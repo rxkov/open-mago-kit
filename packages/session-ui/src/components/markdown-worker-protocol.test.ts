@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-worker-protocol.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import {
   applyMarkdownWorkerResponse,

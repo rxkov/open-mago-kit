@@ -1,8 +1,16 @@
+/**
+ * @file packages/app/src/composer/editor/mention-search-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ComposerSuggestion } from "../types"
 
+/** MENTION_FILE_DEBOUNCE_MS — documented for Open MAGO Kit API/type reference. */
 export const MENTION_FILE_DEBOUNCE_MS = 150
 
 // A search that never answers settles as empty, so the menu cannot wait on it forever.
+/** MENTION_SEARCH_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const MENTION_SEARCH_TIMEOUT_MS = 10_000
 
 /**
@@ -43,6 +51,7 @@ export type MentionSearchState =
     }
   | { readonly status: "disposed" }
 
+/** MentionSearchEvent — documented for Open MAGO Kit API/type reference. */
 export type MentionSearchEvent =
   | { readonly type: "context.changed"; readonly query: string; readonly hasSessions: boolean }
   | { readonly type: "context.closed" }
@@ -62,11 +71,13 @@ export type MentionSearchEffect =
   | { readonly type: "session.search"; readonly attempt: number; readonly word: string; readonly timeoutMs: number }
   | { readonly type: "session.abort"; readonly attempt: number }
 
+/** MentionSearchTransition — documented for Open MAGO Kit API/type reference. */
 export type MentionSearchTransition = {
   readonly state: MentionSearchState
   readonly effects: readonly MentionSearchEffect[]
 }
 
+/** INITIAL_MENTION_SEARCH_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_MENTION_SEARCH_STATE: MentionSearchState = Object.freeze({ status: "closed", issued: 0 })
 
 const DISPOSED: MentionSearchState = Object.freeze({ status: "disposed" })
@@ -79,6 +90,7 @@ const NO_EFFECTS: readonly MentionSearchEffect[] = Object.freeze([])
 
 const NO_SUGGESTIONS: readonly ComposerSuggestion[] = Object.freeze([])
 
+/** transitionMentionSearch — documented for Open MAGO Kit API/type reference. */
 export function transitionMentionSearch(state: MentionSearchState, event: MentionSearchEvent): MentionSearchTransition {
   if (state.status === "disposed") return stay(state)
 

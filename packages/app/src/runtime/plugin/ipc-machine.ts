@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/ipc-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type IpcChannel =
   /** Only main's availability broadcasts arrived; no window code asked for a client yet. */
   | { readonly status: "unsubscribed"; readonly available: boolean; readonly generation: number }
@@ -18,12 +24,14 @@ export type IpcChannel =
   /** The subscribe request failed or timed out; the next availability broadcast subscribes again. */
   | { readonly status: "failed"; readonly generation: number }
 
+/** IpcState — documented for Open MAGO Kit API/type reference. */
 export type IpcState = {
   readonly status: "running" | "disposed"
   readonly issued: number
   readonly channels: Readonly<Record<string, IpcChannel>>
 }
 
+/** IpcEvent — documented for Open MAGO Kit API/type reference. */
 export type IpcEvent =
   /** Window code asked for the Ipc's client. */
   | { readonly type: "subscribe"; readonly id: string }
@@ -42,18 +50,22 @@ export type IpcEvent =
   | { readonly type: "state"; readonly id: string; readonly value: unknown }
   | { readonly type: "disposed" }
 
+/** IpcEffect — documented for Open MAGO Kit API/type reference. */
 export type IpcEffect =
   | { readonly type: "subscribe"; readonly id: string; readonly attempt: number }
   | { readonly type: "timer.start"; readonly id: string; readonly attempt: number }
   | { readonly type: "timer.stop"; readonly id: string }
   | { readonly type: "log"; readonly id: string; readonly cause: unknown }
 
+/** IpcTransition — documented for Open MAGO Kit API/type reference. */
 export type IpcTransition = { readonly state: IpcState; readonly effects: readonly IpcEffect[] }
 
+/** createIpcState — documented for Open MAGO Kit API/type reference. */
 export function createIpcState(): IpcState {
   return { status: "running", issued: 0, channels: {} }
 }
 
+/** transitionIpc — documented for Open MAGO Kit API/type reference. */
 export function transitionIpc(state: IpcState, event: IpcEvent): IpcTransition {
   if (state.status === "disposed") return step(state)
 
@@ -131,6 +143,7 @@ export function selectIpcAvailable(state: IpcState, id: string) {
   return channel?.status === "available" || (channel?.status === "subscribing" && channel.available)
 }
 
+/** selectIpcValue — documented for Open MAGO Kit API/type reference. */
 export function selectIpcValue(state: IpcState, id: string) {
   const channel = state.channels[id]
 
@@ -146,6 +159,7 @@ export function selectIpcGeneration(state: IpcState, id: string) {
   return state.channels[id]?.generation ?? 0
 }
 
+/** selectIpcFailed — documented for Open MAGO Kit API/type reference. */
 export function selectIpcFailed(state: IpcState, id: string) {
   return state.channels[id]?.status === "failed"
 }

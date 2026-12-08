@@ -1,9 +1,16 @@
+/**
+ * @file packages/plugin/src/promise/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ModelApi } from "@opencode/client/promise/api"
 import type { Model } from "@opencode/schema/model"
 import type { Types } from "effect"
 import type { ProviderRecord } from "./provider.js"
 import type { Transform } from "./registration.js"
 
+/** ModelEditor — documented for Open MAGO Kit API/type reference. */
 export interface ModelEditor {
   /** Candidates from available providers, including models disabled by earlier transforms. */
   list(providerID?: string): readonly Types.DeepMutable<Model.Info>[]
@@ -22,6 +29,7 @@ export interface ModelEditor {
   }
 }
 
+/** ModelDomain — documented for Open MAGO Kit API/type reference. */
 export interface ModelDomain extends ModelApi {
   readonly transform: Transform<ModelEditor>
   readonly reload: () => Promise<void>

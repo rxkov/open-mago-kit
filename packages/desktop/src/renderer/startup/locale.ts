@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/startup/locale.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { loadLocaleDict, normalizeLocale, type Locale, type Platform } from "@opencode/app/desktop"
 import { storedLocaleValue } from "./locale-value"
 
@@ -7,6 +13,7 @@ import { storedLocaleValue } from "./locale-value"
 // itself, so a stale copy costs one visible switch, not a wrong language.
 const cacheKey = "opencode.desktop.language"
 
+/** preloadStoredLocale — documented for Open MAGO Kit API/type reference. */
 export async function preloadStoredLocale(platform: Platform) {
   const fresh = Promise.resolve(platform.storage?.("opencode.global.dat").getItem("language")).then(
     (raw) => {
@@ -27,6 +34,7 @@ export async function preloadStoredLocale(platform: Platform) {
   return locale
 }
 
+/** storedLocale — documented for Open MAGO Kit API/type reference. */
 export function storedLocale(raw: string | null | undefined): Locale | undefined {
   const locale = storedLocaleValue(raw)
 

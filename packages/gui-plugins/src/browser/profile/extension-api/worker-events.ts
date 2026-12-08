@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/worker-events.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { once } from "node:events"
 import type { ServiceWorkerMain, Session, WebContents } from "electron"
 import { eventPage } from "./event-page"

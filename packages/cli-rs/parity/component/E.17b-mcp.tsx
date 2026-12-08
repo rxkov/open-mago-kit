@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/E.17b-mcp.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixtures for the MCP servers dialog (packages/tui/src/component/dialog-mcp.tsx) and the skills
 // dialog (component/dialog-skill.tsx). crates/tui/tests/all/mcp.rs mounts the Rust TUI over the same responses

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/drag.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { pathToFileUrl } from "./path"
 
 const buildDragImage = (target: HTMLElement) => {

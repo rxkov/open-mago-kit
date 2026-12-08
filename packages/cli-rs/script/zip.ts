@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/zip.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { inflateRawSync } from "node:zlib"
 
 /** The files of a flat zip (stored or deflated), by name, read from its central directory; `fail` gets what is wrong. */

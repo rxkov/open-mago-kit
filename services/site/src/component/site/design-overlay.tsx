@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/design-overlay.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js"
 import {
   cardEasings,

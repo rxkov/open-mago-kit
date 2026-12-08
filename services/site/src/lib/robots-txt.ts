@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/robots-txt.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 // /robots.txt: a machine interface around the agent message, served by src/middleware.ts. The
 // rules are plain, and everything else is a "#" comment. The numbers in the comments are computed

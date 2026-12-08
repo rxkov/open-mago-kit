@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/perf/docks.bench.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The composer giving way to request docks and back, under a 20-turn session: a permission request morphs the
 // composer into its dock, an MCP elicitation grows in above it and closes, and the answered permission morphs back
 // to the composer. Every frame of the four flights steps the docks' springs and writes their styles.

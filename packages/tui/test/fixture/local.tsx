@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/fixture/local.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { testRender } from "@opentui/solid"
 import type { AgentInfo, ModelInfo, SessionInfo } from "@opencode/client"
 import path from "node:path"
@@ -19,6 +25,7 @@ import { createApi, createEventStream, createFetch, directory, json, type FetchH
 import { TestTuiContexts } from "./tui-environment"
 import { createTuiResolvedConfig } from "./tui-runtime"
 
+/** renderLocal — documented for Open MAGO Kit API/type reference. */
 export async function renderLocal(
   input: {
     models?: ModelInfo[]
@@ -115,6 +122,7 @@ async function waitForModel(ready: () => boolean) {
   }
 }
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export function model(id: string, variants: string[] = []): ModelInfo {
   return {
     id,
@@ -131,6 +139,7 @@ export function model(id: string, variants: string[] = []): ModelInfo {
   }
 }
 
+/** agent — documented for Open MAGO Kit API/type reference. */
 export function agent(id: string, selected?: AgentInfo["model"]): AgentInfo {
   return {
     id,
@@ -143,6 +152,7 @@ export function agent(id: string, selected?: AgentInfo["model"]): AgentInfo {
   }
 }
 
+/** session — documented for Open MAGO Kit API/type reference. */
 export function session(id: string, selected?: SessionInfo["model"], agent = "build"): SessionInfo {
   return {
     id,

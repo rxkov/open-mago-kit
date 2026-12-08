@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/ru.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "Все файлы",
   "tab.notFound": "Файл не найден: {{name}}",

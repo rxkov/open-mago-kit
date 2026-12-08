@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/windows/taskbar-progress.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, test } from "bun:test"
 import { selectTaskbarProgressMode, type TaskbarProgressMode } from "../../shared/ipc-contract"
 import { setTaskbarProgress } from "./taskbar-progress"

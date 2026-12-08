@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/products.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Marked } from "./marked"
 import "./products.css"
 import {
@@ -70,6 +76,7 @@ import { staticRender } from "~/lib/static-render"
 import { cardVideo } from "./card-video"
 import { markCard, onScreen, showHeroPoster, travel, type CardTiming } from "./card-morph"
 
+/** ProductSlug — documented for Open MAGO Kit API/type reference. */
 export { installs, products, sdkSnippet, type ProductSlug } from "./product-data"
 
 type Scroll = { y: number; x: number }
@@ -236,6 +243,7 @@ export function ProductCarouselSkeleton() {
   )
 }
 
+/** ProductCarousel — documented for Open MAGO Kit API/type reference. */
 export function ProductCarousel(props: {
   exclude?: ProductSlug
   header?: JSX.Element

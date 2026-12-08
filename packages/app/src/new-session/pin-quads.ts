@@ -1,10 +1,18 @@
+/**
+ * @file packages/app/src/new-session/pin-quads.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Draws a pin board layer as a list of filled parallelograms. With WebGL2 the whole list is at most two
 // instanced draws, so a frame costs about the same however many pins there are. A 2D canvas spends a
 // GPU draw call on most shapes, which kept weak machines busy. Without hardware WebGL2 it falls back to one 2D
 // path fill per run of same-coloured quads, as drawing straight to the canvas would.
 
+/** Rgba — documented for Open MAGO Kit API/type reference. */
 export type Rgba = readonly [number, number, number, number]
 
+/** Quads — documented for Open MAGO Kit API/type reference. */
 export type Quads = ReturnType<typeof createQuads>
 
 type Region = { x: number; y: number; w: number; h: number }
@@ -67,6 +75,7 @@ void main() {
   outColor = tint * (c.x * c.y);
 }`
 
+/** createQuads — documented for Open MAGO Kit API/type reference. */
 export function createQuads(canvas: HTMLCanvasElement, restored: () => void) {
   // Each quad's colour is also kept as given, for the 2D fallback.
   const tints: Rgba[] = []

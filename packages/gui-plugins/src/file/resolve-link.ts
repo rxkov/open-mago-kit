@@ -1,6 +1,13 @@
+/**
+ * @file packages/gui-plugins/src/file/resolve-link.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { parsePathLineSuffix } from "@opencode/util/path"
 import type { Files, LineRange } from "@opencode/plugin/gui"
 
+/** ParsedFileLink — documented for Open MAGO Kit API/type reference. */
 export type ParsedFileLink = {
   /** The normalized path: absolute, or relative with any leading `../` kept. */
   readonly path: string
@@ -24,6 +31,7 @@ export function parseFileLink(href: string): ParsedFileLink {
   return { path: normalizeRelativeSegments(extracted.path, isFileUrl), selection: extracted.selection }
 }
 
+/** isAbsoluteLink — documented for Open MAGO Kit API/type reference. */
 export function isAbsoluteLink(path: string) {
   return /^skill:\/\//i.test(path) || /^[a-z]:\//i.test(path) || path.startsWith("/") || /^~(?:\/|$)/.test(path)
 }

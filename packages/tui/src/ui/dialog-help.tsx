@@ -1,7 +1,14 @@
+/**
+ * @file packages/tui/src/ui/dialog-help.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Keymap } from "../context/keymap"
 import { useTheme } from "../context/theme"
 import { DialogHeader, DialogLayout, useDialog } from "./dialog"
 
+/** DialogHelp — documented for Open MAGO Kit API/type reference. */
 export function DialogHelp() {
   const dialog = useDialog()
   const theme = useTheme().surface("dialog")

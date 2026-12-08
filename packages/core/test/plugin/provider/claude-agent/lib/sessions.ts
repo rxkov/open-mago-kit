@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider/claude-agent/lib/sessions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as TestSessions from "./sessions"
 
 import type { LanguageModelV3Prompt, LanguageModelV3StreamPart } from "@ai-sdk/provider"
@@ -13,6 +19,7 @@ import type { SessionRecord } from "@opencode/core/plugin/provider/claude-agent/
 import { FakeClaude } from "./fake-claude"
 import { FakeIO } from "./fake-io"
 
+/** storage — documented for Open MAGO Kit API/type reference. */
 export function storage() {
   const data = new Map<string, unknown>()
   return {
@@ -33,6 +40,7 @@ export function storage() {
   }
 }
 
+/** prompt — documented for Open MAGO Kit API/type reference. */
 export function prompt(text: string): LanguageModelV3Prompt {
   return [
     { role: "system", content: "You are a concise test assistant." },
@@ -40,6 +48,7 @@ export function prompt(text: string): LanguageModelV3Prompt {
   ]
 }
 
+/** followup — documented for Open MAGO Kit API/type reference. */
 export function followup(text = "What was the marker? Reply only with it."): LanguageModelV3Prompt {
   return [
     ...prompt("Remember the marker COPPER-OTTER. Reply only with that marker."),
@@ -48,9 +57,11 @@ export function followup(text = "What was the marker? Reply only with it."): Lan
   ]
 }
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = (sessions: ClaudeSessions.Interface, settings?: Record<string, unknown>) =>
   build((request) => sessions.run(request), settings)
 
+/** rotating — documented for Open MAGO Kit API/type reference. */
 export const rotating = (accounts: ClaudeAccounts.Interface, settings?: Record<string, unknown>) => {
   const configDirs = ClaudeQueryOptions.configDirs(settings?.configDir)
   return build((request) => accounts.run(request, configDirs), settings)
@@ -68,6 +79,7 @@ const build = Effect.fn(function* (
   )
 })
 
+/** start — documented for Open MAGO Kit API/type reference. */
 export const start = Effect.fn(function* (
   claude: FakeClaude.Fake,
   saved = storage(),
@@ -91,6 +103,7 @@ export const start = Effect.fn(function* (
   return { registry, input, sessions, accounts, model: yield* rotating(accounts, settings), storage: saved }
 })
 
+/** stream — documented for Open MAGO Kit API/type reference. */
 export function stream(
   model: ClaudeAgentLanguageModel.Model,
   prompt: LanguageModelV3Prompt,
@@ -102,12 +115,14 @@ export function stream(
   )
 }
 
+/** collect — documented for Open MAGO Kit API/type reference. */
 export async function collect(stream: ReadableStream<LanguageModelV3StreamPart>) {
   const parts: LanguageModelV3StreamPart[] = []
   for await (const part of stream) parts.push(part)
   return parts
 }
 
+/** text — documented for Open MAGO Kit API/type reference. */
 export function text(parts: readonly LanguageModelV3StreamPart[]) {
   return parts
     .filter((part) => part.type === "text-delta")
@@ -115,6 +130,7 @@ export function text(parts: readonly LanguageModelV3StreamPart[]) {
     .join("")
 }
 
+/** reply — documented for Open MAGO Kit API/type reference. */
 export const reply = Effect.fn(function* (
   model: ClaudeAgentLanguageModel.Model,
   prompt: LanguageModelV3Prompt,

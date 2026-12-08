@@ -1,9 +1,17 @@
+/**
+ * @file packages/app/src/session/timeline/cursor-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { messageIdFromHash } from "../message-id-from-hash"
 import type { HistorySeekStatus } from "./history-machine"
 
 // Frames a seek waits for the target prompt's virtualized row to mount once the timeline is on screen.
+/** CURSOR_SEEK_LIMIT — documented for Open MAGO Kit API/type reference. */
 export const CURSOR_SEEK_LIMIT = 12
 
+/** CursorSeek — documented for Open MAGO Kit API/type reference. */
 export type CursorSeek = {
   readonly behavior: ScrollBehavior
   readonly retries: number
@@ -12,6 +20,7 @@ export type CursorSeek = {
 }
 
 // `attempt` advances on every change of target, apply or seek, so a frame or result from an earlier one is ignored.
+/** TimelineCursorState — documented for Open MAGO Kit API/type reference. */
 export type TimelineCursorState =
   /**
    * The route hash waits to apply: until the session's messages and the timeline are on screen, then for one frame
@@ -49,6 +58,7 @@ export type TimelineCursorState =
       readonly echo?: boolean
     }
 
+/** TimelineCursorEvent — documented for Open MAGO Kit API/type reference. */
 export type TimelineCursorEvent =
   | { readonly type: "session.changed" }
   /** The session's messages and the timeline are on screen (`view.ready`), or no longer are. */
@@ -90,6 +100,7 @@ export type TimelineCursorEvent =
   | { readonly type: "seek.missing"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** TimelineCursorEffect — documented for Open MAGO Kit API/type reference. */
 export type TimelineCursorEffect =
   /** Apply the route hash on the next frame. */
   | { readonly type: "apply.schedule"; readonly attempt: number }
@@ -118,6 +129,7 @@ export type TimelineCursorEffect =
     }
   | { readonly type: "seek.cancel" }
 
+/** TimelineCursorTransition — documented for Open MAGO Kit API/type reference. */
 export type TimelineCursorTransition = {
   readonly state: TimelineCursorState
   readonly effects: readonly TimelineCursorEffect[]
@@ -128,18 +140,25 @@ type Pending = Extract<TimelineCursorState, { readonly status: "pending" }>
 type Selected = Extract<TimelineCursorState, { readonly status: "selected" }>
 
 // Shared events for the frequent dispatches, so scrolling allocates nothing.
+/** SCROLL_MOVED_EVENT — documented for Open MAGO Kit API/type reference. */
 export const SCROLL_MOVED_EVENT: TimelineCursorEvent = Object.freeze({ type: "scroll.moved" })
 
+/** CLEAR_WITHOUT_HASH_EVENT — documented for Open MAGO Kit API/type reference. */
 export const CLEAR_WITHOUT_HASH_EVENT: TimelineCursorEvent = Object.freeze({ type: "clear", hash: "" })
 
+/** LATEST_ADVANCED_EVENT — documented for Open MAGO Kit API/type reference. */
 export const LATEST_ADVANCED_EVENT: TimelineCursorEvent = Object.freeze({ type: "latest.advanced" })
 
+/** SESSION_CHANGED_EVENT — documented for Open MAGO Kit API/type reference. */
 export const SESSION_CHANGED_EVENT: TimelineCursorEvent = Object.freeze({ type: "session.changed" })
 
+/** VIEW_READY_EVENT — documented for Open MAGO Kit API/type reference. */
 export const VIEW_READY_EVENT: TimelineCursorEvent = Object.freeze({ type: "view.ready" })
 
+/** VIEW_UNREADY_EVENT — documented for Open MAGO Kit API/type reference. */
 export const VIEW_UNREADY_EVENT: TimelineCursorEvent = Object.freeze({ type: "view.unready" })
 
+/** DISPOSED_CURSOR_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_CURSOR_EVENT: TimelineCursorEvent = Object.freeze({ type: "disposed" })
 
 const NO_EFFECTS: readonly TimelineCursorEffect[] = Object.freeze([])
@@ -156,10 +175,12 @@ const FOLLOW_DETACH: TimelineCursorEffect = Object.freeze({ type: "follow.detach
 
 const HASH_CLEAR: TimelineCursorEffect = Object.freeze({ type: "hash.clear" })
 
+/** createTimelineCursorState — documented for Open MAGO Kit API/type reference. */
 export function createTimelineCursorState(): TimelineCursorState {
   return { status: "applying", initial: true, scheduled: false, attempt: 0 }
 }
 
+/** transitionTimelineCursor — documented for Open MAGO Kit API/type reference. */
 export function transitionTimelineCursor(
   state: TimelineCursorState,
   event: TimelineCursorEvent,

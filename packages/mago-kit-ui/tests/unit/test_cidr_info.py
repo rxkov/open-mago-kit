@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_cidr_info.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from net.cidr_info import cidr_info
 
 

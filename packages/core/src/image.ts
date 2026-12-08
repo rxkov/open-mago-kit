@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/image.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Image from "./image.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -5,11 +11,13 @@ import { Context, Effect, Layer, Schema } from "effect"
 import { FileSystem } from "./filesystem.js"
 import { State } from "./state.js"
 
+/** ResizerUnavailableError — documented for Open MAGO Kit API/type reference. */
 export class ResizerUnavailableError extends Schema.TaggedError<ResizerUnavailableError>()(
   "Image.ResizerUnavailableError",
   {},
 ) {}
 
+/** DecodeError — documented for Open MAGO Kit API/type reference. */
 export class DecodeError extends Schema.TaggedError<DecodeError>()("Image.DecodeError", {
   resource: Schema.String,
 }) {
@@ -18,6 +26,7 @@ export class DecodeError extends Schema.TaggedError<DecodeError>()("Image.Decode
   }
 }
 
+/** SizeError — documented for Open MAGO Kit API/type reference. */
 export class SizeError extends Schema.TaggedError<SizeError>()("Image.SizeError", {
   resource: Schema.String,
   width: Schema.Number,
@@ -32,6 +41,7 @@ export class SizeError extends Schema.TaggedError<SizeError>()("Image.SizeError"
   }
 }
 
+/** Limits — documented for Open MAGO Kit API/type reference. */
 export type Limits = {
   autoResize: boolean
   maxWidth: number
@@ -39,10 +49,12 @@ export type Limits = {
   maxBase64Bytes: number
 }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export type Editor = {
   configure: (limits: Partial<Limits>) => void
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   readonly normalize: (
     resource: string,
@@ -53,6 +65,7 @@ export interface Interface extends State.Transformable<Editor> {
   >
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Image") {}
 
 const layer = Layer.effect(
@@ -92,4 +105,5 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({ service: Service, layer, deps: [] })

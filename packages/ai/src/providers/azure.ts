@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/azure.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Auth } from "../route/auth.js"
 import { AuthOptions, type AtLeastOne, type ProviderAuthOption } from "../route/auth-options.js"
 import type { Route, CompactionOperations } from "../route/client.js"
@@ -19,6 +25,7 @@ import * as OpenAIChat from "../protocols/openai-chat.js"
 import * as OpenAIResponses from "../protocols/openai-responses.js"
 import { withOpenAIOptions, type OpenAIProviderOptionsInput } from "./openai-options.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("azure")
 const routeAuth = Auth.remove("authorization")
 const RESPONSES_WEBSOCKET_ROTATE_AFTER_MS = 55 * 60 * 1000
@@ -27,6 +34,7 @@ const RESPONSES_WEBSOCKET_ROTATE_AFTER_MS = 55 * 60 * 1000
 // (helper builds the URL) or `baseURL` directly.
 type AzureURL = AtLeastOne<{ readonly resourceName: string; readonly baseURL: string }>
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = AzureURL &
   RequestOptions &
   ProviderAuthOption<"optional"> & {
@@ -36,6 +44,7 @@ export type Config = AzureURL &
     readonly providerOptions?: OpenAIProviderOptionsInput | AnthropicMessages.ProviderOptionsInput
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings<Options = OpenAIProviderOptionsInput> = ProviderPackage.Settings &
   Options &
   AzureURL & {
@@ -45,6 +54,7 @@ export type Settings<Options = OpenAIProviderOptionsInput> = ProviderPackage.Set
     readonly useDeploymentBasedUrls?: boolean
   }
 
+/** MessagesSettings — documented for Open MAGO Kit API/type reference. */
 export type MessagesSettings = Settings<AnthropicMessages.ProviderOptionsInput>
 
 const resourceBaseURL = (resourceName: string) => `https://${resourceName.trim()}.openai.azure.com/openai`
@@ -85,6 +95,7 @@ const chatRoute = OpenAIChat.route.with({
 // resource key as `x-api-key`; it rejects `api-key`.
 const messagesRoute = AnthropicMessages.route.with({ id: "azure-anthropic-messages", provider: id })
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [responsesRoute, chatRoute, messagesRoute]
 
 const defaults = (input: Config) => {
@@ -130,6 +141,7 @@ function endpoint(input: Config, modelID: string | ModelID) {
   return { baseURL: `${baseURL}/v1`, query }
 }
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config) => {
   const modelDefaults = defaults(input)
 
@@ -186,6 +198,7 @@ export const configure = (input: Config) => {
   }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = {
   id,
   configure,
@@ -216,25 +229,33 @@ const config = ({
   throw new ProviderConfigurationError({ provider: id, message: "Azure requires resourceName or baseURL" })
 }
 
+/** responsesModel — documented for Open MAGO Kit API/type reference. */
 export const responsesModel: ProviderPackage.Model<
   Settings,
   OpenAIProviderOptionsInput,
   typeof responsesRoute.compact
 > = (modelID, settings) => configure(config(settings)).responses(modelID)
+/** chatModel — documented for Open MAGO Kit API/type reference. */
 export const chatModel: ProviderPackage.Model<Settings, OpenAIProviderOptionsInput> = (modelID, settings) =>
   configure(config(settings)).chat(modelID)
+/** messagesModel — documented for Open MAGO Kit API/type reference. */
 export const messagesModel: ProviderPackage.Model<MessagesSettings, AnthropicMessages.ProviderOptionsInput> = (
   modelID,
   settings,
 ) => configure(config(settings)).messages(modelID)
+/** imageModel — documented for Open MAGO Kit API/type reference. */
 export const imageModel = (modelID: string, settings: Settings) => {
   const input = config(settings)
   return configure(input).image(modelID, input.providerOptions)
 }
+/** embeddingModel — documented for Open MAGO Kit API/type reference. */
 export const embeddingModel = (modelID: string, settings: Settings) => {
   const input = config(settings)
   return configure(input).embedding(modelID, input.providerOptions)
 }
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = responsesModel
+/** responses — documented for Open MAGO Kit API/type reference. */
 export const responses = responsesModel
+/** chat — documented for Open MAGO Kit API/type reference. */
 export const chat = chatModel

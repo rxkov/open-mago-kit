@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_binary_info_pe_sections.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 import struct
 
 from forensics.binary_info import _entropy, parse_pe

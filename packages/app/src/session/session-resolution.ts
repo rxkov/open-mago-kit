@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/session-resolution.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createComputed, createMemo, createSignal, on, onCleanup, untrack } from "solid-js"
 import {
   createSessionResolutionState,
@@ -24,6 +30,7 @@ type SessionStore<T> = {
 // created inside the router's navigation transition, and suspending that transition deadlocks the
 // URL commit and double-mounts the session header portals from the transition's shadow render.
 // `pending` names a new session whose creation another owner (the tab promotion) still runs.
+/** createSessionResolution — documented for Open MAGO Kit API/type reference. */
 export function createSessionResolution<T, P = never>(
   sessionID: () => string | undefined,
   sessions: () => SessionStore<T>,

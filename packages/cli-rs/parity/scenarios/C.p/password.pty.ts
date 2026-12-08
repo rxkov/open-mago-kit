@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.p/password.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Masked input with the cursor moved left, a required error, then submit.
 import { definePty } from "../../pty/run"
 import { demo, press } from "./demo"

@@ -1,8 +1,15 @@
+/**
+ * @file packages/protocol/src/groups/credential.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Credential } from "@opencode/schema/credential"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/http-api"
 import { ConflictError, InvalidRequestError } from "../errors.js"
 
+/** CredentialGroup — documented for Open MAGO Kit API/type reference. */
 export const CredentialGroup = HttpApiGroup.make("server.credential")
   .add(
     HttpApiEndpoint.get("credential.list", "/api/credential", {

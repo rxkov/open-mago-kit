@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/wsl/i18n/bn.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "server.add": "WSL সার্ভার যোগ করুন",
   "server.label": "WSL",

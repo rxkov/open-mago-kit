@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/overlays/hex-panel.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import HexPanel from "~/component/site/voice/hex-panel"
 import { swap } from "../solid"
 

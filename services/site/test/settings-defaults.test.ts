@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/settings-defaults.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { siteSettingsSchema } from "~/component/site/settings"
 import defaults from "~/component/site/settings-defaults.json"

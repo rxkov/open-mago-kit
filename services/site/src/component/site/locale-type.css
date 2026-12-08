@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/locale-type.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* Type for non-Latin locales: the CJK system fonts per language, Arabic and Thai titles, tracking,
    leading and line breaking. The Arabic and Thai faces are in style/script-fonts.css; the hero
    title's size for these scripts is in hero-title.ts. English pages match none of these rules. */

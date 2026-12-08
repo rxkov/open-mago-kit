@@ -1,20 +1,30 @@
+/**
+ * @file packages/cli/src/commands/handlers/auth/shared.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { OpenCode, type IntegrationInfo, type IntegrationMethod, type OpenCodeClient } from "@opencode/client"
 import { Service } from "@opencode/client/effect/service"
 import { ServerConnection } from "../../../services/server-connection"
 import { waitForPlugins } from "../../../services/plugin-startup"
 
+/** location — documented for Open MAGO Kit API/type reference. */
 export const location = { directory: process.cwd() }
 
+/** createClient — documented for Open MAGO Kit API/type reference. */
 export const createClient = Effect.fn("cli.auth.client")(function* (input: ServerConnection.Args = {}) {
   const server = yield* ServerConnection.resolve(input)
   return OpenCode.make({ baseUrl: server.endpoint.url, headers: Service.headers(server.endpoint) })
 })
 
+/** request — documented for Open MAGO Kit API/type reference. */
 export function request<A>(run: (signal: AbortSignal) => Promise<A>) {
   return Effect.tryPromise({ try: run, catch: (cause) => cause })
 }
 
+/** loadIntegrations — documented for Open MAGO Kit API/type reference. */
 export const loadIntegrations = Effect.fn("cli.auth.integrations")(function* (client: OpenCodeClient) {
   yield* waitForPlugins(client, location.directory)
   return yield* request((signal) => client.integration.list({ location }, { signal })).pipe(
@@ -24,6 +34,7 @@ export const loadIntegrations = Effect.fn("cli.auth.integrations")(function* (cl
   )
 })
 
+/** resolveIntegration — documented for Open MAGO Kit API/type reference. */
 export const resolveIntegration = Effect.fn("cli.auth.resolve-integration")(function* (
   integrations: IntegrationInfo[],
   target: string,
@@ -43,14 +54,17 @@ export const resolveIntegration = Effect.fn("cli.auth.resolve-integration")(func
   return yield* Effect.fail(new Error(`Integration not found: ${target}`))
 })
 
+/** ConnectMethod — documented for Open MAGO Kit API/type reference. */
 export type ConnectMethod = Exclude<IntegrationMethod, { type: "env" }>
 
+/** connectMethods — documented for Open MAGO Kit API/type reference. */
 export function connectMethods(integration: IntegrationInfo) {
   return integration.methods
     .filter((method): method is ConnectMethod => method.type !== "env")
     .toSorted((a, b) => Number(a.type === "key") - Number(b.type === "key"))
 }
 
+/** resolveMethod — documented for Open MAGO Kit API/type reference. */
 export const resolveMethod = Effect.fn("cli.auth.resolve-method")(function* (methods: ConnectMethod[], target: string) {
   const normalized = target.toLowerCase()
   const matches = methods.filter((method) => {

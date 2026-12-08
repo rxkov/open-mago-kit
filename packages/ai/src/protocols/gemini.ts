@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/gemini.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Option, Schema, Stream } from "effect"
 import { Tool } from "@opencode/schema/tool"
 import { Route } from "../route/client.js"
@@ -36,6 +42,7 @@ const CONTINUATION = "CONTINUATION"
 const SKIP_THOUGHT_SIGNATURE_VALIDATOR = "skip_thought_signature_validator"
 // Gemini 2.5 rejects a budget under the model's minimum: 512 on Flash-Lite, the highest, and 128 on Pro.
 const MIN_THINKING_BUDGET = 512
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 
 // Gemini 3 accepts media nested inside function responses; matched Gemini 2.5 variants reject it,
@@ -51,6 +58,7 @@ const omitsFunctionCallIds = (modelID: string) => {
 
 /** Caller-facing provider options; unknown keys are accepted and ignored. */
 export type OptionsInput = ProviderOptions & typeof Options.Encoded
+/** ProviderOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type ProviderOptionsInput = OptionsInput
 
 // =============================================================================
@@ -192,6 +200,7 @@ const GeminiBodyFields = {
   continuationToken: Schema.optional(Schema.String),
 }
 const GeminiBody = Schema.Struct(GeminiBodyFields)
+/** GeminiBody — documented for Open MAGO Kit API/type reference. */
 export type GeminiBody = Schema.Schema.Type<typeof GeminiBody>
 
 const GeminiUsage = Schema.Struct({
@@ -787,6 +796,7 @@ const decodeCheckpoint = Schema.decodeUnknownOption(GeminiCheckpoint)
 /** Marks where the transport starts another request for the same response; provider JSON can never match it. */
 class NextRequest {}
 
+/** Prepared — documented for Open MAGO Kit API/type reference. */
 export interface Prepared {
   readonly http: HttpTransport.HttpPrepared<string>
   readonly input: TransportPrepareInput<GeminiBody>
@@ -892,6 +902,7 @@ export const protocol = Protocol.make({
   },
 })
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export const route = Route.make({
   id: ADAPTER,
   provider: "google",

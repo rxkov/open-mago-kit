@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/i18n/am.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   title: "የክፍለ ጊዜ ዝርዝሮች",
   tooltip: "ማጠቃለያ",

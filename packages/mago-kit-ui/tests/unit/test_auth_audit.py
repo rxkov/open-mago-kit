@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_auth_audit.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.auth_audit import audit_auth
 
 

@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/component/site/arcade/flow.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * The arcade 404's flow, shared by every version of the page: where the visitor is, and what
  * Escape (or the touch Back control) does from there.
  */

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/connect/tip.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useDialog } from "@opencode/ui/context/dialog"
 import { Icon } from "@opencode/ui/icon"
 import { Tooltip } from "@opencode/ui/tooltip"
@@ -12,11 +18,13 @@ import { createPresence } from "@/runtime/presence"
 
 const dismissalDuration = 30 * 24 * 60 * 60 * 1000
 
+/** ProviderTipSchema — documented for Open MAGO Kit API/type reference. */
 export const ProviderTipSchema = Persistence.struct({
   dismissedAt: Schema.Finite,
 })
 
 // Undefined directory reads the server's default Location.
+/** createProviderTip — documented for Open MAGO Kit API/type reference. */
 export function createProviderTip(directory: Accessor<string | undefined>) {
   const providers = useProviders(directory)
 
@@ -33,6 +41,7 @@ export function createProviderTip(directory: Accessor<string | undefined>) {
   }
 }
 
+/** ProviderTip — documented for Open MAGO Kit API/type reference. */
 export function ProviderTip(props: {
   tip: ReturnType<typeof createProviderTip>
   selection?: ModelSelection

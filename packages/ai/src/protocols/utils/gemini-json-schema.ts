@@ -1,8 +1,15 @@
+/**
+ * @file packages/ai/src/protocols/utils/gemini-json-schema.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { JsonSchema } from "../../schema/index.js"
 import { isRecord } from "../../utils/record.js"
 
 // Gemini's `parametersJsonSchema` accepts standard JSON Schema, but rejects a few shapes that
 // published tool schemas commonly contain. Rewrite only those and send everything else unchanged.
+/** SCHEMA_MAPS — documented for Open MAGO Kit API/type reference. */
 export const SCHEMA_MAPS = new Set([
   "properties",
   "patternProperties",
@@ -11,8 +18,10 @@ export const SCHEMA_MAPS = new Set([
   "dependentSchemas",
   "dependencies",
 ])
+/** VALUES — documented for Open MAGO Kit API/type reference. */
 export const VALUES = new Set(["const", "default", "enum", "examples", "dependentRequired"])
 
+/** mapValues — documented for Open MAGO Kit API/type reference. */
 export const mapValues = (record: Record<string, unknown>, map: (value: unknown, key: string) => unknown) =>
   Object.fromEntries(Object.entries(record).map(([key, value]) => [key, map(value, key)]))
 
@@ -59,6 +68,7 @@ const cutLoops = (schema: unknown, target: string, safe: boolean): unknown => {
   })
 }
 
+/** normalize — documented for Open MAGO Kit API/type reference. */
 export const normalize = (schema: JsonSchema): JsonSchema => {
   const normalized = normalizeNode(schema)
   if (!isRecord(normalized)) return {}

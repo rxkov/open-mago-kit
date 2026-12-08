@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/instructions/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Instructions from "./index.js"
 
 import { createHash } from "crypto"
@@ -5,13 +11,21 @@ import { Instruction } from "@opencode/schema/instruction"
 import { Data, Effect, Option, Schema } from "effect"
 import { canonicalJson } from "../util/canonical-json.js"
 
+/** Key — documented for Open MAGO Kit API/type reference. */
 export const Key = Instruction.Key
+/** Key — documented for Open MAGO Kit API/type reference. */
 export type Key = Instruction.Key
+/** Hash — documented for Open MAGO Kit API/type reference. */
 export const Hash = Instruction.Hash
+/** Hash — documented for Open MAGO Kit API/type reference. */
 export type Hash = Instruction.Hash
+/** Values — documented for Open MAGO Kit API/type reference. */
 export const Values = Instruction.Values
+/** Values — documented for Open MAGO Kit API/type reference. */
 export type Values = Instruction.Values
+/** Delta — documented for Open MAGO Kit API/type reference. */
 export const Delta = Instruction.Delta
+/** Delta — documented for Open MAGO Kit API/type reference. */
 export type Delta = Instruction.Delta
 
 type NonValue = Data.TaggedEnum<{ Unavailable: {}; Removed: {} }>
@@ -19,10 +33,12 @@ const NonValue = Data.taggedEnum<NonValue>()
 
 /** The read failed temporarily; the stored value stands. */
 export const unavailable = NonValue.Unavailable()
+/** Unavailable — documented for Open MAGO Kit API/type reference. */
 export type Unavailable = typeof unavailable
 
 /** An observed absence: the source exists but its value is gone. */
 export const removed = NonValue.Removed()
+/** Removed — documented for Open MAGO Kit API/type reference. */
 export type Removed = typeof removed
 
 /**
@@ -56,16 +72,19 @@ export declare namespace Source {
 /** Ordered sources; identical values render identical bytes. */
 export type List = ReadonlyArray<Source>
 
+/** ReadResult — documented for Open MAGO Kit API/type reference. */
 export type ReadResult = ReadonlyArray<{
   readonly key: Key
   readonly value: Schema.Json | Unavailable | Removed
 }>
 
+/** Admission — documented for Open MAGO Kit API/type reference. */
 export interface Admission {
   readonly delta: Delta
   readonly blobs: Readonly<Record<string, Schema.Json>>
 }
 
+/** InitializationBlocked — documented for Open MAGO Kit API/type reference. */
 export class InitializationBlocked extends Schema.TaggedError<InitializationBlocked>()(
   "Instructions.InitializationBlocked",
   { keys: Schema.Array(Key) },
@@ -75,6 +94,7 @@ export class InitializationBlocked extends Schema.TaggedError<InitializationBloc
   }
 }
 
+/** DuplicateKeyError — documented for Open MAGO Kit API/type reference. */
 export class DuplicateKeyError extends Schema.TaggedError<DuplicateKeyError>()("Instructions.DuplicateKeyError", {
   key: Key,
 }) {
@@ -83,6 +103,7 @@ export class DuplicateKeyError extends Schema.TaggedError<DuplicateKeyError>()("
   }
 }
 
+/** empty — documented for Open MAGO Kit API/type reference. */
 export const empty: List = []
 
 /** Closes a typed definition into one `Source`, so differently typed sources compose. */
@@ -123,6 +144,7 @@ export function make<A>(source: Source.Definition<A>): List {
   ]
 }
 
+/** combine — documented for Open MAGO Kit API/type reference. */
 export function combine(values: ReadonlyArray<List>): List {
   const sources = values.flat()
   const keys = new Set<Key>()
@@ -133,6 +155,7 @@ export function combine(values: ReadonlyArray<List>): List {
   return sources
 }
 
+/** read — documented for Open MAGO Kit API/type reference. */
 export function read(value: List): Effect.Effect<ReadResult> {
   return Effect.forEach(
     value,
@@ -141,6 +164,7 @@ export function read(value: List): Effect.Effect<ReadResult> {
   )
 }
 
+/** diff — documented for Open MAGO Kit API/type reference. */
 export function diff(observed: ReadResult, previous?: Values): Effect.Effect<Admission, InitializationBlocked> {
   const blocked = previous ? [] : observed.flatMap((entry) => (isUnavailable(entry.value) ? [entry.key] : []))
   if (blocked.length > 0) return Effect.fail(new InitializationBlocked({ keys: blocked }))
@@ -166,6 +190,7 @@ export interface Rendered {
   readonly text: string
 }
 
+/** renderInitial — documented for Open MAGO Kit API/type reference. */
 export function renderInitial(value: List, values: Readonly<Record<string, Schema.Json>>): ReadonlyArray<Rendered> {
   return value.flatMap((source) => {
     if (!Object.hasOwn(values, source.key)) return []
@@ -179,6 +204,7 @@ export function join(rendered: ReadonlyArray<Rendered>) {
   return render(rendered.map((part) => part.text))
 }
 
+/** renderUpdate — documented for Open MAGO Kit API/type reference. */
 export function renderUpdate(
   value: List,
   previous: Readonly<Record<string, Schema.Json>>,
@@ -202,10 +228,12 @@ export function renderUpdate(
   )
 }
 
+/** hash — documented for Open MAGO Kit API/type reference. */
 export function hash(value: Schema.Json) {
   return Hash.make(createHash("sha256").update(canonicalJson(value)).digest("hex"))
 }
 
+/** applyHashDelta — documented for Open MAGO Kit API/type reference. */
 export function applyHashDelta(values: Values, delta: Delta): Values {
   const result: Record<string, Hash> = { ...values }
   for (const [key, value] of Object.entries(delta)) {
@@ -215,6 +243,7 @@ export function applyHashDelta(values: Values, delta: Delta): Values {
   return result
 }
 
+/** diffByKey — documented for Open MAGO Kit API/type reference. */
 export function diffByKey<A>(
   previous: ReadonlyArray<A>,
   current: ReadonlyArray<A>,

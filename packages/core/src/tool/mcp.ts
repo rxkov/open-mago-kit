@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/mcp.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as McpTool from "./mcp.js"
 
 import { ToolFailure } from "@opencode/ai/effect"
@@ -21,9 +27,11 @@ const decodeJson = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Unkno
  * Registry namespace and permission action names for MCP tools.
  */
 export const namespace = (server: string) => normalizedName({ name: server })
+/** name — documented for Open MAGO Kit API/type reference. */
 export const name = (server: string, tool: string) =>
   effectiveName({ name: tool, options: { namespace: namespace(server) } })
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /**
    * Wait for the initial MCP tool registration, give servers still connecting a bounded chance to
@@ -32,8 +40,10 @@ export interface Interface {
   readonly flush: Effect.Effect<void>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/McpTool") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -170,6 +180,7 @@ const toContent = Effect.fnUntraced(function* (part: Mcp.ToolResultContent, tool
   }
 })
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

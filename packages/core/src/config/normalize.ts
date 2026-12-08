@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/normalize.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigNormalize from "./normalize.js"
 
 import { isDeepStrictEqual } from "node:util"
@@ -27,12 +33,14 @@ import { ConfigProviderV1 } from "../v1/config/provider.js"
 import { ConfigMigrateV1 } from "../v1/config/migrate.js"
 import { PositiveInt } from "../schema.js"
 
+/** Diagnostic — documented for Open MAGO Kit API/type reference. */
 export interface Diagnostic {
   readonly kind: "conflict" | "invalid" | "removed" | "unsupported"
   readonly path: readonly string[]
   readonly message: string
 }
 
+/** Result — documented for Open MAGO Kit API/type reference. */
 export type Result =
   | {
       readonly type: "normalized"
@@ -54,6 +62,7 @@ const unsupportedProvider = ["id", "whitelist", "blacklist"] as const
 const unsupportedModel = ["release_date", "attachment", "reasoning", "temperature", "experimental"] as const
 const LegacyAutoupdate = Schema.Literals([true, false, "notify"])
 
+/** normalize — documented for Open MAGO Kit API/type reference. */
 export function normalize(input: unknown): Result {
   if (!isRecord(input))
     return {

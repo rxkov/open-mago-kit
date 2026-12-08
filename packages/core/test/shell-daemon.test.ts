@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/shell-daemon.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { existsSync, readdirSync, realpathSync } from "node:fs"
 import { appendFile, mkdir, rm, utimes, writeFile } from "node:fs/promises"

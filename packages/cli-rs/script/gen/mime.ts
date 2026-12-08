@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/gen/mime.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Generates the extension-to-MIME table used for `run -f` attachments.
 import { createRequire } from "node:module"
 

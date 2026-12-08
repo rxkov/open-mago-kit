@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/util/delayed-presence.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, jest, test } from "bun:test"
 import { createRoot, createSignal } from "solid-js"
 import { createDelayedPresence } from "../../src/util/delayed-presence"

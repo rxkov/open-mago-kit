@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/instructions/index.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Cause, Effect, Exit, Option, Schema } from "effect"
 import { Instructions } from "@opencode/core/instructions/index"

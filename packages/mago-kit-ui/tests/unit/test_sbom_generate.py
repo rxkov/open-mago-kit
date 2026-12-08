@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_sbom_generate.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from supplychain.sbom import generate_sbom
 
 

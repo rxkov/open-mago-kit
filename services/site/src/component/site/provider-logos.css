@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/provider-logos.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* Settings › Provider logos (provider-logos.tsx): monochrome provider marks in "What is OpenCode?".
    The marks are masks in the text colour, muted at rest; hover brings a mark to the ink and shows
    its name (the site's tooltip). */

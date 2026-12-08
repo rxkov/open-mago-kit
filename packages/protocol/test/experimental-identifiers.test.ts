@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/test/experimental-identifiers.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { OpenApi } from "effect/http-api"
 import { ClientApi } from "../src/client.js"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/extraction.recorded.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
 import { Extraction } from "../../src/experimental.js"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-solid.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, For, onMount } from "solid-js"
 import { createStore, reconcile } from "solid-js/store"
 import { Dynamic, render } from "solid-js/web"
@@ -15,6 +21,7 @@ type MarkdownNode =
   | { key: string; type: "math"; element: MathMLElement }
   | { key: string; type: "word"; text: string; animate?: true }
 
+/** createMarkdownRenderer — documented for Open MAGO Kit API/type reference. */
 export function createMarkdownRenderer(root: HTMLDivElement, source: ParentNode, words: boolean) {
   const [nodes, setNodes] = createStore(parseMarkdownNodes(source, words))
   let ready = false
@@ -70,6 +77,7 @@ function MarkdownDomNode(props: { node: MarkdownNode; animate: () => boolean }) 
   )
 }
 
+/** parseMarkdownNodes — documented for Open MAGO Kit API/type reference. */
 export function parseMarkdownNodes(source: ParentNode, words: boolean, animate = false) {
   return Array.from(source.childNodes).flatMap((node, index) => parseNode(node, `${index}`, words, animate))
 }

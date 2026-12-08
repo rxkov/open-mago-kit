@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/message-page-publication.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { createComputed, createRoot } from "solid-js"
 import { OpenCode } from "@opencode/client/promise"

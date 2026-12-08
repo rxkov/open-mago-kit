@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PersistentPtyInfo } from "@opencode/client"
 
 /**
@@ -76,6 +82,7 @@ export type State =
 /** Why a create ended without a terminal: an outdated server, a failed or timed-out request, or a cancel. */
 export type CreateFailure = "unsupported" | "failed" | "cancelled"
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export type Event =
   /** The model started following the server, its event stream connected again, or a restarted server replaced it. */
   | { readonly type: "server.connected" }
@@ -157,6 +164,7 @@ export type Event =
    */
   | { readonly type: "instance.stopped" }
 
+/** Command — documented for Open MAGO Kit API/type reference. */
 export type Command =
   | { readonly type: "check-capability"; readonly attempt: number }
   | { readonly type: "load-list"; readonly sessionID: string; readonly attempt: number }
@@ -190,6 +198,7 @@ export type Command =
   | { readonly type: "toast-close-failed"; readonly error: string }
   | { readonly type: "toast-rename-failed"; readonly kind: "unsupported" | "failed"; readonly error: string }
 
+/** Transition — documented for Open MAGO Kit API/type reference. */
 export type Transition = { readonly state: State; readonly commands: readonly Command[] }
 
 /** What a session's terminal panel shows. */
@@ -203,6 +212,7 @@ type Supported = Extract<State, { status: "supported" }>
 
 type Active = Extract<State, { status: "checking" | "supported" }>
 
+/** initialState — documented for Open MAGO Kit API/type reference. */
 export const initialState: State = { status: "unknown" }
 
 const LOADING: View = { type: "loading" }
@@ -211,6 +221,7 @@ const UNSUPPORTED: View = { type: "unsupported" }
 
 const NONE: readonly PersistentPtyInfo[] = []
 
+/** transition — documented for Open MAGO Kit API/type reference. */
 export function transition(state: State, event: Event): Transition {
   if (state.status === "unknown") return unknown(state, event)
 
@@ -234,6 +245,7 @@ export function serverAvailable(state: State) {
   return state.status !== "unsupported" && state.status !== "failed"
 }
 
+/** sessionView — documented for Open MAGO Kit API/type reference. */
 export function sessionView(state: State, sessionID: string): View {
   if (state.status === "unknown") return LOADING
 

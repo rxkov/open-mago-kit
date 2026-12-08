@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/session-cwd.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { eq } from "drizzle-orm"
 import { Effect, Fiber, Layer } from "effect"

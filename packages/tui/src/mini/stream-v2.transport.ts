@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/stream-v2.transport.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   EventSubscribeOutput,
   FormInfo,
@@ -60,6 +66,7 @@ type StreamInput = {
   contextLimit?: (model: NonNullable<RunInput["model"]>) => number | undefined
 }
 
+/** SessionTurnInput — documented for Open MAGO Kit API/type reference. */
 export type SessionTurnInput = {
   agent: string | undefined
   model: RunInput["model"]
@@ -70,11 +77,13 @@ export type SessionTurnInput = {
   signal?: AbortSignal
 }
 
+/** SessionResizeReplayInput — documented for Open MAGO Kit API/type reference. */
 export type SessionResizeReplayInput = {
   localRows: () => LocalReplayRow[]
   reset: () => Promise<void>
 }
 
+/** SessionTransport — documented for Open MAGO Kit API/type reference. */
 export type SessionTransport = {
   runPromptTurn(input: SessionTurnInput, admitted?: () => void): Promise<void>
   admitPromptTurn(input: SessionTurnInput, delivery: RunDelivery): Promise<void>
@@ -165,6 +174,7 @@ type State = {
   activeCompaction?: string
 }
 
+/** formatUnknownError — documented for Open MAGO Kit API/type reference. */
 export function formatUnknownError(error: unknown): string {
   if (typeof error === "string") return error
   if (error instanceof Error) return error.message || error.name
@@ -477,6 +487,7 @@ async function resolveSelectedModel(
   return { providerID: fallback.providerID, id: fallback.id, variant: next.variant }
 }
 
+/** createSessionTransport — documented for Open MAGO Kit API/type reference. */
 export async function createSessionTransport(input: StreamInput): Promise<SessionTransport> {
   const controller = new AbortController()
   let sdk = input.sdk

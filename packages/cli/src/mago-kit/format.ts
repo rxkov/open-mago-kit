@@ -1,7 +1,14 @@
+/**
+ * @file packages/cli/src/mago-kit/format.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { EOL } from "node:os"
 import { toolPaneEnvelopeRefs, type ToolPaneEvent } from "@open-mago-kit/mago-kit/tool-pane"
 import type { ToolPaneReplayDecision } from "@open-mago-kit/mago-kit/tool-pane/replay"
 
+/** formatToolPaneList — documented for Open MAGO Kit API/type reference. */
 export function formatToolPaneList(events: readonly ToolPaneEvent[]) {
   const rows = events.map((event) => {
     const refs = toolPaneEnvelopeRefs(event)
@@ -11,10 +18,12 @@ export function formatToolPaneList(events: readonly ToolPaneEvent[]) {
   return ["EVENT_ID  PANE_ID  SESSION_ID  AUDIT_ID  AUDIT_HASH", ...rows].join(EOL)
 }
 
+/** formatToolPanePublish — documented for Open MAGO Kit API/type reference. */
 export function formatToolPanePublish(events: readonly ToolPaneEvent[]) {
   return formatToolPaneList(events)
 }
 
+/** formatReplayDecision — documented for Open MAGO Kit API/type reference. */
 export function formatReplayDecision(decision: ToolPaneReplayDecision) {
   return [
     `request_id: ${decision.request_id}`,

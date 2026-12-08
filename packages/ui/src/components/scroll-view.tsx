@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/scroll-view.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   createEffect,
   createSignal,
@@ -34,8 +40,10 @@ import {
   type ScrollThumbState,
 } from "./scroll-view-machine"
 
+/** ScrollViewThumbVisibility — documented for Open MAGO Kit API/type reference. */
 export type ScrollViewThumbVisibility = "hover" | "scroll"
 
+/** ScrollViewProps — documented for Open MAGO Kit API/type reference. */
 export interface ScrollViewProps extends ComponentProps<"div"> {
   viewportRef?: (el: HTMLDivElement) => void
   orientation?: "vertical" | "horizontal" | "both"
@@ -56,6 +64,7 @@ export interface ScrollViewProps extends ComponentProps<"div"> {
   verticalScrollAdjustment?: number
 }
 
+/** scrollKey — documented for Open MAGO Kit API/type reference. */
 export const scrollKey = (event: Pick<KeyboardEvent, "key" | "altKey" | "ctrlKey" | "metaKey" | "shiftKey">) => {
   if (event.altKey || event.ctrlKey || event.metaKey) return
 
@@ -79,12 +88,14 @@ export const scrollKey = (event: Pick<KeyboardEvent, "key" | "altKey" | "ctrlKey
   }
 }
 
+/** canScrollKey — documented for Open MAGO Kit API/type reference. */
 export function canScrollKey(element: HTMLElement, key: NonNullable<ReturnType<typeof scrollKey>>) {
   const up = key === "up" || key === "page-up" || key === "home"
 
   return up ? element.scrollTop > 0 : element.scrollTop + element.clientHeight < element.scrollHeight
 }
 
+/** scrollKeyOwner — documented for Open MAGO Kit API/type reference. */
 export function scrollKeyOwner(
   root: HTMLElement,
   target: EventTarget | null,
@@ -100,6 +111,7 @@ export function scrollKeyOwner(
   return canScrollKey(owner, key) ? owner : root
 }
 
+/** isScrollKeyTarget — documented for Open MAGO Kit API/type reference. */
 export function isScrollKeyTarget(target: EventTarget | null, key: NonNullable<ReturnType<typeof scrollKey>>) {
   const element = target instanceof HTMLElement ? target : undefined
 
@@ -112,6 +124,7 @@ export function isScrollKeyTarget(target: EventTarget | null, key: NonNullable<R
   return true
 }
 
+/** scrollTopFromThumbPointer — documented for Open MAGO Kit API/type reference. */
 export function scrollTopFromThumbPointer(input: {
   pointer: number
   viewportTop: number
@@ -133,6 +146,7 @@ export function scrollTopFromThumbPointer(input: {
   })
 }
 
+/** scrollOffsetFromThumbPointer — documented for Open MAGO Kit API/type reference. */
 export function scrollOffsetFromThumbPointer(input: {
   pointer: number
   viewportStart: number

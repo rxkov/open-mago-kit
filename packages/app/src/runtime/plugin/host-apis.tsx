@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/host-apis.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   batch,
   createComputed,
@@ -512,8 +518,10 @@ export function createHostApis() {
   }
 }
 
+/** HostApis — documented for Open MAGO Kit API/type reference. */
 export type HostApis = ReturnType<typeof createHostApis>
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { PluginAttachmentProvider, usePluginAttachment } from "./attachment"
 
 /** Builds the session and layout attachment before readiness; its `attach` connects HostApis as the routes render. */

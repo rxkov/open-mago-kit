@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/shell-panel-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionActivityItem } from "./activity-chips"
 
 /** A Stop that has not settled by then counts as failed, so the button cannot stay disabled. */
@@ -6,6 +12,7 @@ export const SHELL_STOP_TIMEOUT_MS = 10_000
 /** How a shell that left the running list ended; past this it counts as stopped, so its panel cannot stay pending. */
 export const SHELL_END_TIMEOUT_MS = 5_000
 
+/** ShellEnd — documented for Open MAGO Kit API/type reference. */
 export type ShellEnd = {
   readonly status: "exited" | "timeout" | "killed"
   readonly exit?: number
@@ -13,6 +20,7 @@ export type ShellEnd = {
   readonly completed: number
 }
 
+/** ShellEndInfo — documented for Open MAGO Kit API/type reference. */
 export type ShellEndInfo = Omit<ShellEnd, "completed"> & { readonly completed?: number }
 
 /**
@@ -56,6 +64,7 @@ export type ShellPanelWork = {
   readonly scripts?: readonly SessionActivityItem[]
 }
 
+/** ShellPanelEvent — documented for Open MAGO Kit API/type reference. */
 export type ShellPanelEvent =
   | { readonly type: "work.synced"; readonly work: ShellPanelWork }
   | { readonly type: "menu.toggled"; readonly open: boolean; readonly work: ShellPanelWork }
@@ -93,6 +102,7 @@ export type ShellPanelEffect =
   | { readonly type: "focus.ended" }
   | { readonly type: "focus.cancel" }
 
+/** ShellPanelTransition — documented for Open MAGO Kit API/type reference. */
 export type ShellPanelTransition = {
   readonly state: ShellPanelState
   readonly effects: readonly ShellPanelEffect[]
@@ -117,6 +127,7 @@ export function createShellPanelState(input: { active: boolean }): ShellPanelSta
   return { status: "closed", issued: 0, focusAttempt: 0, enter: !input.active, stopping: NO_STOPS }
 }
 
+/** transitionShellPanel — documented for Open MAGO Kit API/type reference. */
 export function transitionShellPanel(state: ShellPanelState, event: ShellPanelEvent): ShellPanelTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -184,6 +195,7 @@ export function transitionShellPanel(state: ShellPanelState, event: ShellPanelEv
   return unchanged(state)
 }
 
+/** selectShellPanelView — documented for Open MAGO Kit API/type reference. */
 export function selectShellPanelView(state: ShellPanelState, work: ShellPanelWork) {
   const shell = state.status === "shell" ? state : undefined
   // A shell that ended while its panel is open still counts until the menu closes.

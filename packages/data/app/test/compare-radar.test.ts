@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/test/compare-radar.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { buildRadarAxes, resolveRadarScore } from "../src/routes/compare-radar"
 import type { ModelCatalogEntry } from "../src/routes/model-catalog"

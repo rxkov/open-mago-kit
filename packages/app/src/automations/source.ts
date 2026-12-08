@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/automations/source.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { AutomationInfo } from "@opencode/client/promise"
 import { createSimpleContext } from "@opencode/ui/context"
 import { useQueries } from "@tanstack/solid-query"
@@ -8,6 +14,7 @@ import { useSettings } from "@/settings/model"
 import { useLayout } from "@/shell/state/layout"
 import { useTabs } from "@/shell/tabs/tabs"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useAutomationSource, provider: AutomationSourceProvider } = createSimpleContext({
   name: "AutomationSource",
   init: () => {
@@ -136,4 +143,5 @@ export const { use: useAutomationSource, provider: AutomationSourceProvider } = 
   },
 })
 
+/** AutomationEntry — documented for Open MAGO Kit API/type reference. */
 export type AutomationEntry = ReturnType<ReturnType<typeof useAutomationSource>["entries"]>[number]

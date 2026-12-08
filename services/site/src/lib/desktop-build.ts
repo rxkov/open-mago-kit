@@ -1,9 +1,16 @@
+/**
+ * @file services/site/src/lib/desktop-build.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { DownloadPlatform } from "~/routes/download/types"
 import type { Platform } from "~/lib/user-agent"
 
 // The desktop builds' files, and which one this computer needs, with no framework code, so the
 // static pages' script finds the build too. lib/download.ts adds the visitor's OS.
 
+/** OS — documented for Open MAGO Kit API/type reference. */
 export type OS = "macOS" | "Windows" | "Linux" | null
 
 /** Phones and tablets can't install the desktop app. */

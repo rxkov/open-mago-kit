@@ -1,10 +1,20 @@
+/**
+ * @file packages/data/app/src/routes/model-catalog.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { STEALTH_MODELS, statModel } from "@opencode/data-core/domain/model-normalization"
 import { query } from "@solidjs/router"
 
+/** modelCatalogSourceUrl — documented for Open MAGO Kit API/type reference. */
 export const modelCatalogSourceUrl = "https://models.opencode.ai/catalog.json"
+/** modelCatalogPricingUrl — documented for Open MAGO Kit API/type reference. */
 export const modelCatalogPricingUrl = "https://models.opencode.ai/api.json"
+/** modelCatalogLabSourceUrl — documented for Open MAGO Kit API/type reference. */
 export const modelCatalogLabSourceUrl = "https://models.opencode.ai/labs"
 
+/** ModelCatalogCost — documented for Open MAGO Kit API/type reference. */
 export type ModelCatalogCost = {
   input: number
   output: number
@@ -12,6 +22,7 @@ export type ModelCatalogCost = {
   cacheWrite?: number
 }
 
+/** ModelCatalogEntry — documented for Open MAGO Kit API/type reference. */
 export type ModelCatalogEntry = {
   id: string
   lab: string
@@ -34,8 +45,10 @@ export type ModelCatalogEntry = {
   benchmarks: ModelCatalogBenchmark[]
 }
 
+/** ModelCatalogSpecs — documented for Open MAGO Kit API/type reference. */
 export type ModelCatalogSpecs = Pick<ModelCatalogEntry, "knowledge" | "releaseDate" | "limit" | "modalities">
 
+/** ModelCatalogBenchmark — documented for Open MAGO Kit API/type reference. */
 export type ModelCatalogBenchmark = {
   name: string
   score: number
@@ -47,6 +60,7 @@ export type ModelCatalogBenchmark = {
   source?: string
 }
 
+/** ModelCatalogLab — documented for Open MAGO Kit API/type reference. */
 export type ModelCatalogLab = {
   id: string
   name: string
@@ -54,6 +68,7 @@ export type ModelCatalogLab = {
   models: ModelCatalogEntry[]
 }
 
+/** ModelCatalog — documented for Open MAGO Kit API/type reference. */
 export type ModelCatalog = {
   models: ModelCatalogEntry[]
   aliases?: ModelCatalogEntry[]
@@ -68,6 +83,7 @@ let cachedCatalog: { expiresAt: number; value: ModelCatalog } | undefined
 
 // The catalog is about 11 MB of JSON to fetch and parse and rarely changes, so share it across requests.
 // Only the resolved catalog is shared: a Worker request cannot await I/O started by another request that has ended.
+/** loadModelCatalog — documented for Open MAGO Kit API/type reference. */
 export async function loadModelCatalog() {
   if (cachedCatalog && cachedCatalog.expiresAt > Date.now()) return cachedCatalog.value
   const value = await fetchModelCatalog()
@@ -85,11 +101,13 @@ async function fetchModelCatalog() {
   return buildModelCatalog(models, pricing, labs)
 }
 
+/** getModelCatalog — documented for Open MAGO Kit API/type reference. */
 export const getModelCatalog = query(async () => {
   "use server"
   return loadModelCatalog()
 }, "getModelCatalog")
 
+/** findModelCatalogEntry — documented for Open MAGO Kit API/type reference. */
 export function findModelCatalogEntry(catalog: ModelCatalog, model: string, lab?: string) {
   const canonicalModel = statModel(model, undefined)
   const normalizedId = lab
@@ -104,19 +122,23 @@ export function findModelCatalogEntry(catalog: ModelCatalog, model: string, lab?
   )
 }
 
+/** findModelCatalogLab — documented for Open MAGO Kit API/type reference. */
 export function findModelCatalogLab(catalog: ModelCatalog, lab: string) {
   const id = catalogLabSlug(lab)
   return catalog.labs.find((entry) => entry.id === id)
 }
 
+/** catalogModelPath — documented for Open MAGO Kit API/type reference. */
 export function catalogModelPath(entry: Pick<ModelCatalogEntry, "lab" | "slug">) {
   return `/data/${entry.lab}/${entry.slug}`
 }
 
+/** catalogLabPath — documented for Open MAGO Kit API/type reference. */
 export function catalogLabPath(lab: string) {
   return `/data/${catalogLabSlug(lab)}`
 }
 
+/** canonicalModelEntry — documented for Open MAGO Kit API/type reference. */
 export function canonicalModelEntry(catalog: ModelCatalog, model: string, lab: string) {
   const entry = findModelCatalogEntry(catalog, model, lab)
   // A catalog path is only canonical if it resolves back to the same entry, which rules out redirect loops.
@@ -124,12 +146,14 @@ export function canonicalModelEntry(catalog: ModelCatalog, model: string, lab: s
   return entry
 }
 
+/** modelPagePath — documented for Open MAGO Kit API/type reference. */
 export function modelPagePath(catalog: ModelCatalog, lab: string, model: string) {
   const entry = canonicalModelEntry(catalog, model, lab)
   if (entry) return catalogModelPath(entry)
   return `/data/${catalogSlug(lab)}/${catalogSlug(model)}`
 }
 
+/** formatCatalogLabName — documented for Open MAGO Kit API/type reference. */
 export function formatCatalogLabName(lab: string) {
   const known: Record<string, string> = {
     ai21: "AI21",
@@ -169,10 +193,12 @@ export function formatCatalogLabName(lab: string) {
   return known[catalogSlug(lab)] ?? lab.replace(/[-_]/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase())
 }
 
+/** isProviderlessLab — documented for Open MAGO Kit API/type reference. */
 export function isProviderlessLab(lab: string | undefined) {
   return !lab || catalogSlug(lab) === "unknown"
 }
 
+/** isKnownCatalogLab — documented for Open MAGO Kit API/type reference. */
 export function isKnownCatalogLab(lab: string | undefined, catalogLabs: readonly string[]) {
   if (!lab || isProviderlessLab(lab)) return false
   const id = catalogLabSlug(lab)
@@ -180,6 +206,7 @@ export function isKnownCatalogLab(lab: string | undefined, catalogLabs: readonly
   return catalogLabs.some((candidate) => candidate === id || catalogSlug(formatCatalogLabName(candidate)) === key)
 }
 
+/** catalogSlug — documented for Open MAGO Kit API/type reference. */
 export function catalogSlug(value: string) {
   return value
     .trim()
@@ -189,6 +216,7 @@ export function catalogSlug(value: string) {
     .replace(/-{2,}/g, "-")
 }
 
+/** buildModelCatalog — documented for Open MAGO Kit API/type reference. */
 export function buildModelCatalog(payload: unknown, pricingPayload?: unknown, labPayload?: unknown): ModelCatalog {
   const costs = readCatalogCosts(pricingPayload)
   const labDescriptions = readCatalogLabDescriptions(payload, pricingPayload, labPayload)

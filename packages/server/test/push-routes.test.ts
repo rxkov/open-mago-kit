@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/push-routes.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { createECDH } from "node:crypto"
 import { Effect } from "effect"

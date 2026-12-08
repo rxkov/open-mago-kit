@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/OT/extmark-wrapped-up.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A file mention long enough to wrap over three rows. Up from its end moves before the mention (OpenTUI #2104, on
 // both sides since 0.9.4). A typed key shows where the cursor is.
 import { definePty } from "../../pty/run"

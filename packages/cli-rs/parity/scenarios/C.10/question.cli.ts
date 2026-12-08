@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/question.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A question form is cancelled with a message, so the model continues; the run succeeds.
 import { defineCli } from "../../cli/run"
 import { event, server, textStep } from "./fixture"

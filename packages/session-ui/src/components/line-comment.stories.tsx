@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/line-comment.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal } from "solid-js"
 import { LineComment, LineCommentAnchor, LineCommentEditor } from "./line-comment"
 
@@ -41,6 +47,7 @@ export default {
   },
 }
 
+/** Default — documented for Open MAGO Kit API/type reference. */
 export const Default = {
   args: { open: true, comment: "Consider guarding against empty arrays.", selection: "L12-L13" },
   render: (args: { inline: boolean; open: boolean; comment: string; selection: string }) => {
@@ -76,6 +83,7 @@ export const Default = {
   },
 }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export const Editor = {
   args: { comment: "Add context for this change.", selection: "L40", mentions: false },
   render: (args: { inline: boolean; comment: string; selection: string; mentions: boolean }) => {
@@ -115,6 +123,7 @@ export const Editor = {
   },
 }
 
+/** AnchorOnly — documented for Open MAGO Kit API/type reference. */
 export const AnchorOnly = {
   args: { open: false, icon: "comment" },
   argTypes: { icon: { options: ["comment", "plus"] } },

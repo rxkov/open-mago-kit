@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/anchor-view.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, onCleanup, type Accessor } from "solid-js"
 import type { BoxRenderable } from "@opentui/core"
 import type { JSX } from "@opentui/solid"
@@ -5,6 +11,7 @@ import type { SessionEntry, SessionNode } from "./grouping/session"
 import { entryRef } from "./anchors"
 import { use } from "./render-context"
 
+/** visitEntries — documented for Open MAGO Kit API/type reference. */
 export function visitEntries(nodes: readonly SessionNode[], visit: (entry: SessionEntry) => void) {
   nodes.forEach((node) => {
     if (node.type === "entry") visit(node.entry)
@@ -12,6 +19,7 @@ export function visitEntries(nodes: readonly SessionNode[], visit: (entry: Sessi
   })
 }
 
+/** useEntryAnchor — documented for Open MAGO Kit API/type reference. */
 export function useEntryAnchor(props: {
   entry: Accessor<SessionEntry | undefined>
   node: Accessor<BoxRenderable | undefined>
@@ -26,6 +34,7 @@ export function useEntryAnchor(props: {
   })
 }
 
+/** EntryAnchor — documented for Open MAGO Kit API/type reference. */
 export function EntryAnchor(props: { entry: SessionEntry; children: JSX.Element; marginTop?: number }) {
   const [node, setNode] = createSignal<BoxRenderable>()
   useEntryAnchor({ entry: () => props.entry, node })
@@ -36,6 +45,7 @@ export function EntryAnchor(props: { entry: SessionEntry; children: JSX.Element;
   )
 }
 
+/** GroupAnchor — documented for Open MAGO Kit API/type reference. */
 export function GroupAnchor(props: { groupID: string | undefined; active: boolean; children: JSX.Element }) {
   const ctx = use()
   const [node, setNode] = createSignal<BoxRenderable>()

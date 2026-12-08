@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/providers/console-extensions.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { ConfigEntry } from "@opencode/client/promise"
 import { consoleMcpLinks, consoleMcps, consoleSkillLink, consoleWorkspace } from "./console-extensions"

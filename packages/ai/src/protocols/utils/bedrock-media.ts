@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/utils/bedrock-media.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { Base64 } from "effect/encoding"
 import type { MediaPart } from "../../schema/index.js"
@@ -5,22 +11,29 @@ import { ProviderShared } from "../shared.js"
 
 // Bedrock Converse accepts image `format` as the file extension and
 // `source.bytes` as base64 in the JSON wire format.
+/** ImageFormat — documented for Open MAGO Kit API/type reference. */
 export const ImageFormat = Schema.Literals(["png", "jpeg", "gif", "webp"])
+/** ImageFormat — documented for Open MAGO Kit API/type reference. */
 export type ImageFormat = Schema.Schema.Type<typeof ImageFormat>
 
+/** ImageBlock — documented for Open MAGO Kit API/type reference. */
 export const ImageBlock = Schema.Struct({
   image: Schema.Struct({
     format: ImageFormat,
     source: Schema.Struct({ bytes: Schema.String }),
   }),
 })
+/** ImageBlock — documented for Open MAGO Kit API/type reference. */
 export type ImageBlock = Schema.Schema.Type<typeof ImageBlock>
 
 // Bedrock document blocks require a user-facing name so the model can refer to
 // the uploaded document.
+/** DocumentFormat — documented for Open MAGO Kit API/type reference. */
 export const DocumentFormat = Schema.Literals(["pdf", "csv", "doc", "docx", "xls", "xlsx", "html", "txt", "md"])
+/** DocumentFormat — documented for Open MAGO Kit API/type reference. */
 export type DocumentFormat = Schema.Schema.Type<typeof DocumentFormat>
 
+/** DocumentBlock — documented for Open MAGO Kit API/type reference. */
 export const DocumentBlock = Schema.Struct({
   document: Schema.Struct({
     format: DocumentFormat,
@@ -28,6 +41,7 @@ export const DocumentBlock = Schema.Struct({
     source: Schema.Struct({ bytes: Schema.String }),
   }),
 })
+/** DocumentBlock — documented for Open MAGO Kit API/type reference. */
 export type DocumentBlock = Schema.Schema.Type<typeof DocumentBlock>
 
 const IMAGE_FORMATS = {
@@ -92,6 +106,7 @@ const mediaBase64 = Effect.fnUntraced(function* (part: MediaPart) {
 // document block. Image MIME types not in `IMAGE_FORMATS` (e.g. `image/svg+xml`)
 // get an image-specific error so the caller knows it's a format-support issue,
 // not a kind-detection issue.
+/** lower — documented for Open MAGO Kit API/type reference. */
 export const lower = Effect.fnUntraced(function* (part: MediaPart, documentNames: Set<string>) {
   const mime = part.media.mediaType.toLowerCase()
   const imageFormat = IMAGE_FORMATS[mime as keyof typeof IMAGE_FORMATS]

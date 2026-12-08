@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/cookie.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { browserUserAgent, chromiumTime, cookieDetails, parseCookieFile, type ImportedCookie } from "./cookie"
 

@@ -1,8 +1,15 @@
+/**
+ * @file packages/plugin/src/promise/vcs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { VcsApi } from "@opencode/client/promise/api"
 import type { FileDiff } from "@opencode/schema/file-diff"
 import type { Vcs } from "@opencode/schema/vcs"
 import type { Transform } from "./registration.js"
 
+/** VcsScope — documented for Open MAGO Kit API/type reference. */
 export interface VcsScope {
   readonly directory: string
   readonly worktree: string
@@ -10,11 +17,13 @@ export interface VcsScope {
   readonly store?: string
 }
 
+/** VcsBranchesInput — documented for Open MAGO Kit API/type reference. */
 export interface VcsBranchesInput extends VcsScope {
   readonly search?: string
   readonly limit?: number
 }
 
+/** VcsDiffInput — documented for Open MAGO Kit API/type reference. */
 export interface VcsDiffInput extends VcsScope {
   readonly mode: Vcs.Mode
   readonly base?: string
@@ -22,6 +31,7 @@ export interface VcsDiffInput extends VcsScope {
   readonly maxOutputBytes: number
 }
 
+/** VcsDefinition — documented for Open MAGO Kit API/type reference. */
 export interface VcsDefinition {
   readonly id: string
   readonly name: string
@@ -33,11 +43,13 @@ export interface VcsDefinition {
   readonly diff: (input: VcsDiffInput, context: { readonly signal: AbortSignal }) => Promise<readonly FileDiff.Info[]>
 }
 
+/** VcsDomain — documented for Open MAGO Kit API/type reference. */
 export interface VcsDomain extends Omit<VcsApi, "init"> {
   readonly transform: Transform<VcsEditor>
   readonly reload: () => Promise<void>
 }
 
+/** VcsEditor — documented for Open MAGO Kit API/type reference. */
 export interface VcsEditor {
   add(definition: VcsDefinition): void
   readonly default: {

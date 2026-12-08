@@ -1,3 +1,9 @@
+/**
+ * @file packages/stories/mocks/app/context/server-sdk.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useServer } from "@/runtime/server/current"
 import { ServerScope } from "@/runtime/server/scope"
 
@@ -60,6 +66,7 @@ const noopStream = {
   listen: () => () => undefined,
 }
 
+/** useServerSDK — documented for Open MAGO Kit API/type reference. */
 export function useServerSDK() {
   const server = useServer()
 

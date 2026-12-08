@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/i18n/content/paths.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // How page copy and its translations line up: which fields are never copy, and how list items are
 // matched. Shared by the merge (content/index.ts), the source (content/source.ts) and the checks.
 

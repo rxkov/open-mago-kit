@@ -1,2 +1,7 @@
+/*
+ * Styles: packages/ui/src/styles/tokens/index.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 @import "./colors.css";
 @import "./theme.css";

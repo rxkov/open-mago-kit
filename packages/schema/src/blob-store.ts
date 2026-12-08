@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/blob-store.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as BlobStore from "./blob-store.js"
 
 import { Schema } from "effect"
@@ -5,6 +11,7 @@ import { descending } from "./identifier.js"
 import { statics } from "./schema.js"
 
 // Strict, because the server names files after it.
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Schema.String.check(Schema.isPattern(/^blob_[0-9a-f]{12}[0-9A-Za-z]{14}$/u)).pipe(
   Schema.brand("Blob.ID"),
   Schema.annotate({
@@ -15,9 +22,12 @@ export const ID = Schema.String.check(Schema.isPattern(/^blob_[0-9a-f]{12}[0-9A-
     create: () => schema.make("blob_" + descending()),
   })),
 )
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = typeof ID.Type
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export interface Info extends Schema.Schema.Type<typeof Info> {}
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Schema.Struct({
   id: ID,
   mime: Schema.String,

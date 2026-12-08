@@ -1,15 +1,28 @@
+/**
+ * @file packages/core/src/aisdk-native.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as AISDKNative from "./aisdk-native.js"
 
 import { Effect, Option, Schema, Struct } from "effect"
 import { isRecord } from "@opencode/util/record"
 import type { Provider } from "./provider.js"
 
+/** AISDK_PREFIX — documented for Open MAGO Kit API/type reference. */
 export const AISDK_PREFIX = "aisdk:"
+/** isAISDK — documented for Open MAGO Kit API/type reference. */
 export const isAISDK = (value: string | undefined): value is string => value?.startsWith(AISDK_PREFIX) ?? false
+/** aisdk — documented for Open MAGO Kit API/type reference. */
 export const aisdk = (value: string) => (isAISDK(value) ? value : `${AISDK_PREFIX}${value}`)
+/** packageName — documented for Open MAGO Kit API/type reference. */
 export function packageName(value: string): string
+/** packageName — documented for Open MAGO Kit API/type reference. */
 export function packageName(value: undefined): undefined
+/** packageName — documented for Open MAGO Kit API/type reference. */
 export function packageName(value: string | undefined): string | undefined
+/** packageName — documented for Open MAGO Kit API/type reference. */
 export function packageName(value: string | undefined) {
   // Native provider entrypoints can persist in user configuration across the npm scope migration.
   if (value?.startsWith("@opencode-ai/ai/")) return value.replace("@opencode-ai/", "@opencode/")
@@ -21,6 +34,7 @@ type Json = Schema.Schema.Type<typeof Schema.Json>
 const JsonRecord = Schema.Record(Schema.String, Schema.Json)
 const decodeJsonRecord = Schema.decodeUnknownSync(JsonRecord)
 
+/** mergeOverlay — documented for Open MAGO Kit API/type reference. */
 export function mergeOverlay(
   base: Readonly<Record<string, unknown>> | undefined,
   overlay: Readonly<Record<string, unknown>> | undefined,
@@ -45,6 +59,7 @@ function mergeRecord(
   )
 }
 
+/** mergeHeaders — documented for Open MAGO Kit API/type reference. */
 export function mergeHeaders(
   base: Readonly<Record<string, string>> | undefined,
   overlay: Readonly<Record<string, string>> | undefined,
@@ -79,6 +94,7 @@ type Context = {
   readonly shape?: "responses" | "completions"
 }
 
+/** rewrite — documented for Open MAGO Kit API/type reference. */
 export function rewrite<ID extends string>(
   target: Target<ID>,
   input: Context & { readonly specifier: string | undefined; readonly builtins: ReadonlySet<string> },
@@ -176,6 +192,7 @@ const HOSTS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   "zhipuai-coding-plan": protocols("zai-coding-plan"),
 }
 
+/** native — documented for Open MAGO Kit API/type reference. */
 export function native(npm: string, context: Context & { readonly settings?: Provider.Settings }): string | undefined {
   const host = HOSTS[context.providerID]?.[npm]
   if (host) return host

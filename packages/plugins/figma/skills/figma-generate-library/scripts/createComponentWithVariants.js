@@ -1,4 +1,10 @@
 /**
+ * @file packages/plugins/figma/skills/figma-generate-library/scripts/createComponentWithVariants.js
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * createComponentWithVariants
  *
  * Creates a component set by generating all combinations of `variantAxes`,

@@ -1,10 +1,18 @@
+/**
+ * @file packages/tui/src/prompt/codec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { mediaHashFromUri, type PromptAttachment } from "@opencode/client"
 import type { Prompt, PromptInput } from "@opencode/schema"
 import { Skill } from "@opencode/schema/skill"
 import type { Types } from "effect"
 
+/** EditablePromptInput — documented for Open MAGO Kit API/type reference. */
 export type EditablePromptInput = Types.DeepMutable<PromptInput.Prompt>
 
+/** ProjectedPrompt — documented for Open MAGO Kit API/type reference. */
 export type ProjectedPrompt = Pick<Prompt, "text" | "agents"> & {
   readonly files?: ReadonlyArray<PromptAttachment>
   readonly skills?: ReadonlyArray<{ readonly id: string; readonly mention?: PromptInput.SkillAttachment["mention"] }>

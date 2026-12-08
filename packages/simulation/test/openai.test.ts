@@ -1,3 +1,9 @@
+/**
+ * @file packages/simulation/test/openai.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { DEFAULT_BASE_URL, PATH } from "@opencode/ai/protocols/openai-chat"
 import { Effect, Stream } from "effect"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/footer.menu.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { TextAttributes, type ColorInput } from "@opentui/core"
 import { useTerminalDimensions, type JSX } from "@opentui/solid"
@@ -7,9 +13,12 @@ import { Locale } from "../util/locale"
 import { stringWidth } from "../util/string-width"
 import { moveSelection, moveSelectionOffset, reconcileSelection, revealSelectionOffset } from "../ui/select-controller"
 
+/** FOOTER_MENU_ROWS — documented for Open MAGO Kit API/type reference. */
 export const FOOTER_MENU_ROWS = 8
+/** FOOTER_COMPACT_WIDTH — documented for Open MAGO Kit API/type reference. */
 export const FOOTER_COMPACT_WIDTH = 40
 
+/** footerMenuText — documented for Open MAGO Kit API/type reference. */
 export function footerMenuText(text: string, width: number, mono = false) {
   if (!mono) return Locale.truncateWidth(text, width)
   if (stringWidth(text) <= width) return text
@@ -17,6 +26,7 @@ export function footerMenuText(text: string, width: number, mono = false) {
   return Locale.takeWidth(text, width - suffix.length) + suffix
 }
 
+/** RunFooterMenuItem — documented for Open MAGO Kit API/type reference. */
 export type RunFooterMenuItem = {
   display: string
   icon?: (color: ColorInput) => JSX.Element
@@ -32,6 +42,7 @@ type RunFooterMenuRow =
   | { type: "item"; item: RunFooterMenuItem; index: number }
   | { type: "spacer" }
 
+/** createFooterMenuState — documented for Open MAGO Kit API/type reference. */
 export function createFooterMenuState(input: { count: Accessor<number>; limit?: number | Accessor<number> }) {
   const [selected, setSelected] = createSignal(0)
   const [offset, setOffset] = createSignal(0)
@@ -75,6 +86,7 @@ export function createFooterMenuState(input: { count: Accessor<number>; limit?: 
   }
 }
 
+/** RunFooterMenu — documented for Open MAGO Kit API/type reference. */
 export function RunFooterMenu(props: {
   theme: Accessor<RunFooterTheme>
   items: Accessor<RunFooterMenuItem[]>

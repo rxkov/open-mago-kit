@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/ms.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "Semua fail",
   "tab.notFound": "Fail tidak dijumpai: {{name}}",

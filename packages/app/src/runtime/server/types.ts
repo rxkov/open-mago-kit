@@ -1,11 +1,19 @@
+/**
+ * @file packages/app/src/runtime/server/types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /* oxlint-disable anti-slop/no-unsafe-dictionary-type -- option and settings bags are passed along as the server sends them */
 import type { ProjectListOutput, WorktreeDirectory } from "@opencode/client/promise"
 
+/** Project — documented for Open MAGO Kit API/type reference. */
 export type Project = Omit<ProjectListOutput[number], "canonical"> & {
   worktree: string
   worktrees: WorktreeDirectory[]
 }
 
+/** FileNode — documented for Open MAGO Kit API/type reference. */
 export type FileNode = {
   name: string
   path: string
@@ -14,6 +22,7 @@ export type FileNode = {
   ignored: boolean
 }
 
+/** Path — documented for Open MAGO Kit API/type reference. */
 export type Path = {
   home: string
   state: string
@@ -22,10 +31,13 @@ export type Path = {
   directory: string
 }
 
+/** VcsInfo — documented for Open MAGO Kit API/type reference. */
 export type VcsInfo = { branch?: string; default_branch?: string }
 
+/** LspStatus — documented for Open MAGO Kit API/type reference. */
 export type LspStatus = { id: string; name: string; root: string; status: "connected" | "error" }
 
+/** Agent — documented for Open MAGO Kit API/type reference. */
 export type Agent = {
   name: string
   description?: string
@@ -107,6 +119,7 @@ type Model = {
   speed?: { base: string; id: string; faster: boolean }
 }
 
+/** Provider — documented for Open MAGO Kit API/type reference. */
 export type Provider = {
   id: string
   canonical?: string
@@ -120,14 +133,17 @@ export type Provider = {
   models: Record<string, Model>
 }
 
+/** ProviderListResponse — documented for Open MAGO Kit API/type reference. */
 export type ProviderListResponse = {
   all: Map<string, Provider>
   default: Record<string, string>
   connected: string[]
 }
 
+/** ProviderAuthResponse — documented for Open MAGO Kit API/type reference. */
 export type ProviderAuthResponse = Record<string, unknown>
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = {
   model?: string
   small_model?: string

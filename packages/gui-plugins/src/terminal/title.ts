@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/title.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 const template = "Terminal {{number}}"
 
 // Default titles, including those of releases that created them in the interface language.
@@ -12,6 +18,7 @@ const numbered = [
   "終端機 {{number}}",
 ].map((text) => text.split("{{number}}"))
 
+/** defaultTitle — documented for Open MAGO Kit API/type reference. */
 export function defaultTitle(number: number) {
   return template.replace("{{number}}", String(number))
 }

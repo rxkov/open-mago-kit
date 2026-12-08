@@ -1,6 +1,13 @@
+/**
+ * @file services/site/src/lib/status.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { query } from "@solidjs/router"
 import { staleValue } from "~/lib/edge-cache"
 
+/** ServiceStatus — documented for Open MAGO Kit API/type reference. */
 export type ServiceStatus = "operational" | "degraded" | "outage" | "unknown"
 
 const rank: Record<ServiceStatus, number> = { unknown: 0, operational: 1, degraded: 2, outage: 3 }
@@ -9,6 +16,7 @@ const rank: Record<ServiceStatus, number> = { unknown: 0, operational: 1, degrad
 // footer shows it, so it is reused for a minute and refreshed in the background (lib/edge-cache.ts):
 // a render waits at most 300 ms, else the footer shows its usual placeholder bars. The docs' static
 // pages read the same bars from /status.json (routes/status.json.ts).
+/** bars — documented for Open MAGO Kit API/type reference. */
 export const bars = staleValue<ServiceStatus[]>({
   key: "status/bars",
   freshFor: 60_000,
@@ -30,6 +38,7 @@ export const bars = staleValue<ServiceStatus[]>({
   marksStandIn: false,
 })
 
+/** status — documented for Open MAGO Kit API/type reference. */
 export const status = query(async () => {
   "use server"
   return (await bars()).value

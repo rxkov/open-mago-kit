@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.3/dst.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `stats --year 2024` in America/New_York: local midnights on both ends, the zone name in the query, and a
 // calendar whose days do not drift across the DST changes.
 import { defineCli } from "../../cli/run"

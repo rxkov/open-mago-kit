@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/session-title-fallback.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionTitleFallback from "./session-title-fallback.js"
 
 const pattern = /^(New session|Child session) - \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/server-unavailable-panel.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { Icon } from "@opencode/ui/icon"
@@ -7,6 +13,7 @@ import { useServer } from "@/runtime/server/current"
 import { selectServerVersion } from "@/runtime/server/health-machine"
 import { type ServerConnection, useServers } from "@/runtime/server/registry"
 
+/** ServerUnavailablePanel — documented for Open MAGO Kit API/type reference. */
 export function ServerUnavailablePanel(props: { reason: "incompatible" | "unreachable"; onClose?: () => void }) {
   const language = useLanguage()
   const server = useServer()

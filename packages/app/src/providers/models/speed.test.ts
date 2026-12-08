@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/models/speed.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { cycleModelSpeed, orderedSpeeds } from "./speed"
 

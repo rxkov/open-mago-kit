@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/surface.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useLocation, useNavigate } from "@solidjs/router"
 import { batch, createEffect, createMemo, createSignal, on, onCleanup, untrack } from "solid-js"
 import { createSimpleContext } from "@opencode/ui/context"
@@ -34,6 +40,7 @@ import {
   type SettingsView,
 } from "./route"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type {
   SettingsPluginTab,
   SettingsHostView,
@@ -43,6 +50,7 @@ export type {
   SettingsView,
 } from "./route"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useSettingsSurface, provider: SettingsSurfaceProvider } = createSimpleContext({
   name: "SettingsSurface",
   gate: false,

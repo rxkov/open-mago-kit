@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/plugin/inventory.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { EOL } from "node:os"
 import { Cause, Effect, Exit } from "effect"
 import { OpenCode } from "@opencode/client"
@@ -6,6 +12,7 @@ import { Npm } from "@opencode/util/npm"
 import { Config } from "../../../config"
 import { ServerConnection } from "../../../services/server-connection"
 
+/** Item — documented for Open MAGO Kit API/type reference. */
 export interface Item {
   readonly runtime: "Server" | "TUI"
   readonly target: string
@@ -15,6 +22,7 @@ export interface Item {
   readonly error?: string
 }
 
+/** inspect — documented for Open MAGO Kit API/type reference. */
 export const inspect = Effect.fn("cli.plugin.inspect")(function* (selected?: string) {
   const { endpoint } = yield* ServerConnection.resolve()
   const client = OpenCode.make({ baseUrl: endpoint.url, headers: Service.headers(endpoint) })
@@ -80,10 +88,12 @@ export const inspect = Effect.fn("cli.plugin.inspect")(function* (selected?: str
   return { client, location, items }
 })
 
+/** displayVersion — documented for Open MAGO Kit API/type reference. */
 export function displayVersion(version: string) {
   return /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i.test(version) ? version.slice(0, 7) : version
 }
 
+/** format — documented for Open MAGO Kit API/type reference. */
 export function format(items: readonly Item[]) {
   return ["Server", "TUI"]
     .flatMap((runtime) => {

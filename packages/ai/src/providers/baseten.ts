@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/baseten.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import type { ProviderPackage } from "../provider-package.js"
 import { OpenAIChat } from "../protocols/openai-chat.js"
@@ -10,25 +16,30 @@ import { mergeTransport, ProviderID, type ModelID, type ProviderOptions, type Re
 import type { OpenAIProviderOptionsInput } from "./openai-options.js"
 import { bearerRouteDefaults, toConfig } from "./settings.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("baseten")
 const baseURL = "https://inference.baseten.co/v1"
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = Omit<RequestOptions, "providerOptions"> &
   ProviderAuthOption<"optional"> & {
     readonly baseURL?: string
     readonly providerOptions?: OpenAIProviderOptionsInput
   }
+/** BasetenDecisionOptions — documented for Open MAGO Kit API/type reference. */
 export interface BasetenDecisionOptions {
   readonly [key: string]: unknown
   readonly max_len?: number
 }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = ProviderPackage.Settings &
   OpenAIProviderOptionsInput & {
     readonly apiKey?: string | false
     readonly baseURL?: string
   }
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export const route = Route.make({
   id: "baseten-chat",
   provider: id,
@@ -38,6 +49,7 @@ export const route = Route.make({
   framing: OpenAIChat.framing,
 })
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [route]
 
 // Baseten reads media only as parts in a user message inside `state.messages`, not in any of the System One
@@ -53,6 +65,7 @@ const decisionProtocol = DecisionRoute.protocol({
   },
 })
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   const options = bearerRouteDefaults(input, "BASETEN_API_KEY", baseURL)
   const configured = route.with(options)
@@ -75,11 +88,15 @@ export const configure = (input: Config = {}) => {
   }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = configure()
+/** decision — documented for Open MAGO Kit API/type reference. */
 export const decision = provider.decision
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, OpenAIProviderOptionsInput> = (modelID, settings) =>
   configure(toConfig(settings)).model(modelID)
+/** decisionModel — documented for Open MAGO Kit API/type reference. */
 export const decisionModel = (modelID: string, settings?: Settings) => {
   const input = toConfig(settings)
   return configure(input).decision(modelID, input.providerOptions)

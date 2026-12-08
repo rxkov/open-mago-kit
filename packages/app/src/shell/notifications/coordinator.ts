@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/notifications/coordinator.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { onCleanup, untrack } from "solid-js"
 import { Predicate } from "effect"
 import { INITIAL_FOCUS_LOCK_STATE, transitionFocusLock, type FocusLockEvent } from "./focus-lock-machine"
@@ -8,6 +14,7 @@ const DELIVERY_LOCK = "opencode:notification-delivery"
 
 const MAX_CLAIMED = 500
 
+/** createNotificationCoordinator — documented for Open MAGO Kit API/type reference. */
 export function createNotificationCoordinator() {
   const locks = typeof navigator === "undefined" ? undefined : navigator.locks
 

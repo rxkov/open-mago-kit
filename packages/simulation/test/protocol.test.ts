@@ -1,3 +1,9 @@
+/**
+ * @file packages/simulation/test/protocol.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Effect, Schema } from "effect"
 import { Backend, Frontend, Handshake, JsonRpc } from "../src/protocol"

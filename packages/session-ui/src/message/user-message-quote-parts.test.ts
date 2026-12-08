@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/message/user-message-quote-parts.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { commentSegments, selectionLabel } from "./user-message-quote-parts"
 

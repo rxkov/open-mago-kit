@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.14/stats.sim.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-TUI version of `E.14/stats.app.ts`: `/stats` (F11) over the simulated server's own
 // `GET /api/experimental/session/stats` (never the user's service, whose stats endpoint crashes it), after one
 // session with two turns ran on it. The range and the activity calendar end today, so the server and both clients

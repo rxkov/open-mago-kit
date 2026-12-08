@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/provider.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ClaudeProvider from "./provider.js"
 
 import type { AccountInfo } from "@anthropic-ai/claude-agent-sdk"
@@ -10,7 +16,9 @@ import type { ClaudeProbe } from "./claude/probe.js"
 import { ClaudeQueryOptions } from "./claude/query-options.js"
 import type { ClaudeStatus } from "./claude/status.js"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Provider.ID.claudeAgent
+/** PACKAGE — documented for Open MAGO Kit API/type reference. */
 export const PACKAGE = "@opencode/claude-agent"
 
 // The model list we keep between starts, so opencode can list models without running `claude`
@@ -42,6 +50,7 @@ const PRICE_SOURCES: Partial<Record<NonNullable<AccountInfo["apiProvider"]>, Pro
   foundry: Provider.ID.azure,
 }
 
+/** register — documented for Open MAGO Kit API/type reference. */
 export const register = Effect.fn("ClaudeProvider.register")(function* (
   ctx: Context,
   status: ClaudeStatus.Interface,
@@ -98,6 +107,7 @@ export const register = Effect.fn("ClaudeProvider.register")(function* (
   }
 })
 
+/** connection — documented for Open MAGO Kit API/type reference. */
 export const connection = Effect.fn("ClaudeProvider.connection")(function* (ctx: Context) {
   const provider = yield* ctx.provider.get({ providerID: ID }).pipe(Effect.option)
   if (Option.isNone(provider)) return {}
@@ -105,6 +115,7 @@ export const connection = Effect.fn("ClaudeProvider.connection")(function* (ctx:
   return ClaudeQueryOptions.connectionEnv({ settings: info.settings, headers: info.headers, body: info.body })
 })
 
+/** configDirs — documented for Open MAGO Kit API/type reference. */
 export const configDirs = Effect.fn("ClaudeProvider.configDirs")(function* (ctx: Context) {
   const provider = yield* ctx.provider.get({ providerID: ID }).pipe(Effect.option)
   if (Option.isNone(provider)) return []

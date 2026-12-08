@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/prompt/attachment.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PromptInput } from "@opencode/schema"
 
 type PromptFile = PromptInput.FileAttachment
@@ -38,6 +44,7 @@ function deduplicateByIdentity<T>(
   })
 }
 
+/** deduplicatePromptImages — documented for Open MAGO Kit API/type reference. */
 export function deduplicatePromptImages(files: readonly PromptFile[] | undefined) {
   if (!files || files.length < 2) return files
   return deduplicateByIdentity(files, (file) =>
@@ -50,6 +57,7 @@ export function deduplicatePromptImages(files: readonly PromptFile[] | undefined
   )
 }
 
+/** preserveMentionlessPromptAttachments — documented for Open MAGO Kit API/type reference. */
 export function preserveMentionlessPromptAttachments(
   files: readonly PromptFile[] | undefined,
   mentioned: PromptFile[],
@@ -63,6 +71,7 @@ export function preserveMentionlessPromptAttachments(
   })
 }
 
+/** deduplicateVisibleImages — documented for Open MAGO Kit API/type reference. */
 export function deduplicateVisibleImages<T extends ProjectedFile>(files: readonly T[]) {
   return deduplicateByIdentity(files, (file) =>
     file.mime.startsWith("image/") && file.source.type === "inline" && file.mention?.text
@@ -74,6 +83,7 @@ export function deduplicateVisibleImages<T extends ProjectedFile>(files: readonl
   )
 }
 
+/** promptAttachmentLabel — documented for Open MAGO Kit API/type reference. */
 export function promptAttachmentLabel(files: readonly PromptFile[] | undefined, file: PromptFileIdentity) {
   const kind = attachmentKind(file.uri)
   if (!kind) throw new Error(`Unsupported inline attachment: ${file.uri}`)

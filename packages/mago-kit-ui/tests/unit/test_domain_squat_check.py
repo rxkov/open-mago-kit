@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_domain_squat_check.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from recon.domain_squat_check import check_domain_squat
 
 

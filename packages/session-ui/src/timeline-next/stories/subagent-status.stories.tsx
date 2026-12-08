@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/stories/subagent-status.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, type JSX } from "solid-js"
 import { CurrentSessionProviders } from "../../storybook/current-session-story"
 import { storyDocument } from "../../storybook/current-session-scenarios"
@@ -98,6 +104,7 @@ function Rows(props: { items: { label: string; event: TimelineEvent }[] }) {
   )
 }
 
+/** AllStates — documented for Open MAGO Kit API/type reference. */
 export const AllStates = {
   render: () => (
     <Timeline>
@@ -111,6 +118,7 @@ export const AllStates = {
   ),
 }
 
+/** Narrow — documented for Open MAGO Kit API/type reference. */
 export const Narrow = {
   render: () => (
     <div class="max-w-[360px]">

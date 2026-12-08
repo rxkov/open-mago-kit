@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/about/animated-wordmark.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, For, on, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
 import { prefersReducedMotion } from "@opencode/ui/motion"
@@ -6,6 +12,7 @@ const target = ["[", "m", "]", "m", "a", "g", "o"] as const
 
 const choices = ["[", "m", "]", "a", "g", "o"] as const
 
+/** AnimatedWordmark — documented for Open MAGO Kit API/type reference. */
 export function AnimatedWordmark(props: { active: boolean }) {
   const [state, setState] = createStore({ letters: [...target] })
   const timers = new Set<ReturnType<typeof setTimeout>>()

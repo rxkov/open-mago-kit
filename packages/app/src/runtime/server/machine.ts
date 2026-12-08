@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ServerProbeResult } from "./health-machine"
 import type { ServerConnection } from "./registry"
 
@@ -38,8 +44,10 @@ export type ServerControllerState<T> =
       readonly rejected: string
     }
 
+/** ServerControllersState — documented for Open MAGO Kit API/type reference. */
 export type ServerControllersState<T> = ReadonlyMap<ServerConnection.Key, ServerControllerState<T>>
 
+/** ServerControllersEvent — documented for Open MAGO Kit API/type reference. */
 export type ServerControllersEvent<T> =
   | {
       readonly type: "servers.synced"
@@ -64,6 +72,7 @@ export type ServerControllersEvent<T> =
     }
   | { readonly type: "disposed" }
 
+/** ServerControllersEffect — documented for Open MAGO Kit API/type reference. */
 export type ServerControllersEffect =
   | {
       readonly type: "create"
@@ -73,6 +82,7 @@ export type ServerControllersEffect =
     }
   | { readonly type: "dispose"; readonly dispose: () => void }
 
+/** ServerControllersTransition — documented for Open MAGO Kit API/type reference. */
 export type ServerControllersTransition<T> = {
   readonly state: ServerControllersState<T>
   readonly effects: readonly ServerControllersEffect[]
@@ -89,10 +99,12 @@ type ServerEffect =
 
 type ServerTransition<T> = { readonly state: ServerControllerState<T>; readonly effects: readonly ServerEffect[] }
 
+/** endpointCredentials — documented for Open MAGO Kit API/type reference. */
 export function endpointCredentials(http: ServerConnection.HttpBase) {
   return `${http.url}\n${http.password ?? ""}`
 }
 
+/** serverCredentials — documented for Open MAGO Kit API/type reference. */
 export function serverCredentials(conn: ServerConnection.Any): ServerCredentials {
   if (conn.type === "plugin")
     return { controller: "", auth: conn.status.type === "ready" ? endpointCredentials(conn.status.http) : undefined }
@@ -102,10 +114,12 @@ export function serverCredentials(conn: ServerConnection.Any): ServerCredentials
   return { controller: conn.type === "http" ? endpoint : "", auth: endpoint }
 }
 
+/** createServerControllersState — documented for Open MAGO Kit API/type reference. */
 export function createServerControllersState<T>(): ServerControllersState<T> {
   return new Map()
 }
 
+/** transitionServerControllers — documented for Open MAGO Kit API/type reference. */
 export function transitionServerControllers<T>(
   state: ServerControllersState<T>,
   event: ServerControllersEvent<T>,

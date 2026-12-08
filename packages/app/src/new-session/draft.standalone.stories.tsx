@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/draft.standalone.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, on, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { createComposerEditor } from "@/composer/editor/interaction"
@@ -199,16 +205,23 @@ export default {
   ),
 }
 
+/** MainCheckout — documented for Open MAGO Kit API/type reference. */
 export const MainCheckout = {}
 
+/** PreparedPrompt — documented for Open MAGO Kit API/type reference. */
 export const PreparedPrompt = { args: { prompt: "Review the recent changes to session search." } }
 
+/** ExistingWorktree — documented for Open MAGO Kit API/type reference. */
 export const ExistingWorktree = { args: { location: "existing worktree" } }
 
+/** NewWorktree — documented for Open MAGO Kit API/type reference. */
 export const NewWorktree = { args: { location: "new worktree" } }
 
+/** CheckoutLoading — documented for Open MAGO Kit API/type reference. */
 export const CheckoutLoading = { args: { location: "checkout loading" } }
 
+/** DetachedHead — documented for Open MAGO Kit API/type reference. */
 export const DetachedHead = { args: { location: "detached HEAD" } }
 
+/** NoProject — documented for Open MAGO Kit API/type reference. */
 export const NoProject = { args: { location: "no project" } }

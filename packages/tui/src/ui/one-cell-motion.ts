@@ -1,6 +1,13 @@
+/**
+ * @file packages/tui/src/ui/one-cell-motion.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { octantGlyph } from "./subcell"
 import type { Config } from "../config"
 
+/** OneCellMotion — documented for Open MAGO Kit API/type reference. */
 export type OneCellMotion = {
   frames: string[]
   interval: number
@@ -10,6 +17,7 @@ export type OneCellMotion = {
   pace?: { initial: number; final: number; after: number; duration: number }
 }
 
+/** oneCellFrame — documented for Open MAGO Kit API/type reference. */
 export function oneCellFrame(animation: OneCellMotion, elapsed: number) {
   const introDuration = animation.intro ? animation.intro.frames.length * animation.intro.interval : 0
   const intro = elapsed < introDuration
@@ -34,6 +42,7 @@ export function oneCellFrame(animation: OneCellMotion, elapsed: number) {
   }
 }
 
+/** SEED_WORK — documented for Open MAGO Kit API/type reference. */
 export const SEED_WORK: OneCellMotion = {
   frames: Array.from({ length: 40 }, () => "\u25aa"),
   interval: 40,
@@ -52,6 +61,7 @@ export const SEED_WORK: OneCellMotion = {
 const WORK_PACE = { initial: 1.2, final: 0.96, after: 30_000, duration: 30_000 }
 const lower = [2, 3, 5, 7, 6, 4]
 
+/** BLOCK_LOW_COMET — documented for Open MAGO Kit API/type reference. */
 export const BLOCK_LOW_COMET: OneCellMotion = {
   frames: lower.flatMap((point, index, path) => {
     const leading = (1 << point) | (1 << path[(index + 5) % 6]!)
@@ -62,18 +72,21 @@ export const BLOCK_LOW_COMET: OneCellMotion = {
   pace: WORK_PACE,
 }
 
+/** BLOCK_SOFT_SWEEP — documented for Open MAGO Kit API/type reference. */
 export const BLOCK_SOFT_SWEEP: OneCellMotion = {
   frames: [0x14, 0x14, 0x14, 0x1c, 0x3c, 0x38, 0x28, 0x28, 0x28, 0x38, 0x3c, 0x1c].map(octantGlyph),
   interval: 100,
   pace: WORK_PACE,
 }
 
+/** BLOCK_SOFT_SLIDE — documented for Open MAGO Kit API/type reference. */
 export const BLOCK_SOFT_SLIDE: OneCellMotion = {
   frames: [0x14, 0x14, 0x14, 0x14, 0x14, 0x28, 0x28, 0x28, 0x28, 0x28].map(octantGlyph),
   interval: 100,
   levels: [0.55, 0.85, 1, 0.85, 0.55, 0.55, 0.85, 1, 0.85, 0.55],
 }
 
+/** WORK_SPINNERS — documented for Open MAGO Kit API/type reference. */
 export const WORK_SPINNERS = {
   "block-soft-slide": BLOCK_SOFT_SLIDE,
   "block-soft-sweep": BLOCK_SOFT_SWEEP,
@@ -101,6 +114,7 @@ export const WORK_SPINNERS = {
   seed: SEED_WORK,
 } satisfies Record<Config.MiniWorkSpinner, OneCellMotion>
 
+/** SEED_LAUNCH — documented for Open MAGO Kit API/type reference. */
 export const SEED_LAUNCH: OneCellMotion = {
   frames: Array.from({ length: 21 }, (_, index) => (index < 10 ? "\u25ab" : "\u25aa")),
   interval: 40,
@@ -108,4 +122,5 @@ export const SEED_LAUNCH: OneCellMotion = {
   once: true,
 }
 
+/** SEED_MONO — documented for Open MAGO Kit API/type reference. */
 export const SEED_MONO: OneCellMotion = { frames: ["-", "\\", "|", "/"], interval: 120 }

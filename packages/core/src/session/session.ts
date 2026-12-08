@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/session.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Session from "./session.js"
 
 import { DateTime, Effect, Fiber, Scope } from "effect"
@@ -402,6 +408,7 @@ export const make = Effect.fn("Session.make")(function* () {
   return { forSession }
 })
 
+/** Handle — documented for Open MAGO Kit API/type reference. */
 export type Handle = ReturnType<Effect.Success<ReturnType<typeof make>>["forSession"]>
 
 // Mirrors the shell tool's in-memory preview safety limit.

@@ -1,49 +1,66 @@
+/**
+ * @file packages/cli/src/acp/error.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RequestError } from "@agentclientprotocol/sdk"
 import { Schema } from "effect"
 
+/** SessionNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class SessionNotFoundError extends Schema.TaggedError<SessionNotFoundError>()("ACPSessionNotFoundError", {
   sessionId: Schema.String,
 }) {}
 
+/** SessionDirectoryMismatchError — documented for Open MAGO Kit API/type reference. */
 export class SessionDirectoryMismatchError extends Schema.TaggedError<SessionDirectoryMismatchError>()(
   "ACPSessionDirectoryMismatchError",
   { sessionId: Schema.String, cwd: Schema.String, directory: Schema.String },
 ) {}
 
+/** InvalidConfigOptionError — documented for Open MAGO Kit API/type reference. */
 export class InvalidConfigOptionError extends Schema.TaggedError<InvalidConfigOptionError>()(
   "ACPInvalidConfigOptionError",
   { configId: Schema.String },
 ) {}
 
+/** InvalidModelError — documented for Open MAGO Kit API/type reference. */
 export class InvalidModelError extends Schema.TaggedError<InvalidModelError>()("ACPInvalidModelError", {
   modelId: Schema.String,
   providerId: Schema.optional(Schema.String),
 }) {}
 
+/** InvalidEffortError — documented for Open MAGO Kit API/type reference. */
 export class InvalidEffortError extends Schema.TaggedError<InvalidEffortError>()("ACPInvalidEffortError", {
   effort: Schema.String,
 }) {}
 
+/** InvalidModeError — documented for Open MAGO Kit API/type reference. */
 export class InvalidModeError extends Schema.TaggedError<InvalidModeError>()("ACPInvalidModeError", {
   mode: Schema.String,
 }) {}
 
+/** InvalidAdditionalDirectoryError — documented for Open MAGO Kit API/type reference. */
 export class InvalidAdditionalDirectoryError extends Schema.TaggedError<InvalidAdditionalDirectoryError>()(
   "ACPInvalidAdditionalDirectoryError",
   { directory: Schema.String },
 ) {}
 
+/** AuthRequiredError — documented for Open MAGO Kit API/type reference. */
 export class AuthRequiredError extends Schema.TaggedError<AuthRequiredError>()("ACPAuthRequiredError", {}) {}
 
+/** UnknownAuthMethodError — documented for Open MAGO Kit API/type reference. */
 export class UnknownAuthMethodError extends Schema.TaggedError<UnknownAuthMethodError>()("ACPUnknownAuthMethodError", {
   methodId: Schema.String,
 }) {}
 
+/** InvalidRequestError — documented for Open MAGO Kit API/type reference. */
 export class InvalidRequestError extends Schema.TaggedError<InvalidRequestError>()("ACPInvalidRequestError", {
   message: Schema.String,
   field: Schema.optional(Schema.String),
 }) {}
 
+/** ServiceFailureError — documented for Open MAGO Kit API/type reference. */
 export class ServiceFailureError extends Schema.TaggedError<ServiceFailureError>()("ACPServiceFailureError", {
   safeMessage: Schema.String,
   service: Schema.optional(Schema.String),
@@ -52,11 +69,13 @@ export class ServiceFailureError extends Schema.TaggedError<ServiceFailureError>
   retryAfterMs: Schema.optional(Schema.Number),
 }) {}
 
+/** ServerUnavailableError — documented for Open MAGO Kit API/type reference. */
 export class ServerUnavailableError extends Schema.TaggedError<ServerUnavailableError>()(
   "ACPServerUnavailableError",
   {},
 ) {}
 
+/** CatalogNotReadyError — documented for Open MAGO Kit API/type reference. */
 export class CatalogNotReadyError extends Schema.TaggedError<CatalogNotReadyError>()("ACPCatalogNotReadyError", {
   reason: Schema.Literals(["models", "agents"]),
 }) {
@@ -65,12 +84,15 @@ export class CatalogNotReadyError extends Schema.TaggedError<CatalogNotReadyErro
   }
 }
 
+/** CatalogLoadError — documented for Open MAGO Kit API/type reference. */
 export class CatalogLoadError extends Schema.TaggedError<CatalogLoadError>()("ACPCatalogLoadError", {
   cause: Schema.Defect(),
 }) {}
 
+/** CatalogError — documented for Open MAGO Kit API/type reference. */
 export type CatalogError = CatalogNotReadyError | CatalogLoadError
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export type Error =
   | SessionNotFoundError
   | SessionDirectoryMismatchError
@@ -85,8 +107,10 @@ export type Error =
   | ServiceFailureError
   | ServerUnavailableError
 
+/** Failure — documented for Open MAGO Kit API/type reference. */
 export type Failure = Error | RequestError | CatalogError
 
+/** toRequestError — documented for Open MAGO Kit API/type reference. */
 export function toRequestError(error: Error): RequestError {
   switch (error._tag) {
     case "ACPSessionNotFoundError":
@@ -135,6 +159,7 @@ export function toRequestError(error: Error): RequestError {
   return exhaustive
 }
 
+/** fromUnknown — documented for Open MAGO Kit API/type reference. */
 export function fromUnknown(error: unknown) {
   const errorName = error instanceof Error ? error.name : undefined
   return new ServiceFailureError({ safeMessage: "Internal service failure", errorName })

@@ -1,3 +1,9 @@
+/**
+ * @file packages/nav-menus/script/brand.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Writes src/brand.ts from the site's logo files (services/site/src/asset/brand), so the menu carries
 // them inline and works on any host: run `bun script/brand.ts` after the brand files change.
 const source = new URL("../../../services/site/src/asset/brand/", import.meta.url)

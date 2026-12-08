@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/process.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Context, Duration, Effect, Fiber, Layer, Schema, Stream } from "effect"
 import type { PlatformError } from "effect/PlatformError"
 import { ChildProcess } from "effect/process"
@@ -5,6 +11,7 @@ import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner"
 import { CrossSpawnSpawner } from "./cross-spawn-spawner.js"
 import { makeGlobalNode } from "./effect/app-node.js"
 
+/** AppProcessError — documented for Open MAGO Kit API/type reference. */
 export class AppProcessError extends Schema.TaggedError<AppProcessError>()("AppProcessError", {
   command: Schema.String,
   exitCode: Schema.optional(Schema.Number),
@@ -19,6 +26,7 @@ export class AppProcessError extends Schema.TaggedError<AppProcessError>()("AppP
   }
 }
 
+/** RunOptions — documented for Open MAGO Kit API/type reference. */
 export interface RunOptions {
   readonly combineOutput?: boolean
   readonly maxOutputBytes?: number
@@ -28,6 +36,7 @@ export interface RunOptions {
   readonly stdin?: string | Uint8Array | Stream.Stream<Uint8Array, PlatformError>
 }
 
+/** RunStreamOptions — documented for Open MAGO Kit API/type reference. */
 export interface RunStreamOptions {
   readonly signal?: AbortSignal
   readonly includeStderr?: boolean
@@ -35,6 +44,7 @@ export interface RunStreamOptions {
   readonly maxErrorBytes?: number
 }
 
+/** RunResult — documented for Open MAGO Kit API/type reference. */
 export interface RunResult {
   readonly command: string
   readonly exitCode: number
@@ -46,6 +56,7 @@ export interface RunResult {
   readonly stderrTruncated: boolean
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export type Interface = ChildProcessSpawner["Service"] & {
   readonly run: (command: ChildProcess.Command, options?: RunOptions) => Effect.Effect<RunResult, AppProcessError>
   readonly runStream: (
@@ -54,8 +65,10 @@ export type Interface = ChildProcessSpawner["Service"] & {
   ) => Stream.Stream<string, AppProcessError>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/AppProcess") {}
 
+/** requireSuccess — documented for Open MAGO Kit API/type reference. */
 export const requireSuccess = (result: RunResult): Effect.Effect<RunResult, AppProcessError> =>
   result.exitCode === 0
     ? Effect.succeed(result)
@@ -67,6 +80,7 @@ export const requireSuccess = (result: RunResult): Effect.Effect<RunResult, AppP
         }),
       )
 
+/** requireExitIn — documented for Open MAGO Kit API/type reference. */
 export const requireExitIn =
   (codes: ReadonlyArray<number>) =>
   (result: RunResult): Effect.Effect<RunResult, AppProcessError> =>
@@ -90,6 +104,7 @@ const describeCommand = (command: ChildProcess.Command): string => {
 const wrapError = (description: string, cause: unknown): AppProcessError =>
   cause instanceof AppProcessError ? cause : new AppProcessError({ command: description, cause })
 
+/** abortError — documented for Open MAGO Kit API/type reference. */
 export const abortError = (signal: AbortSignal): Error => {
   const reason = signal.reason
   if (reason instanceof Error) return reason
@@ -98,6 +113,7 @@ export const abortError = (signal: AbortSignal): Error => {
   return err
 }
 
+/** waitForAbort — documented for Open MAGO Kit API/type reference. */
 export const waitForAbort = (signal: AbortSignal) =>
   Effect.callback<never, Error>((resume) => {
     if (signal.aborted) {
@@ -118,6 +134,7 @@ const normalizeStdin = (
       ? Stream.make(input)
       : input
 
+/** collectStream — documented for Open MAGO Kit API/type reference. */
 export const collectStream = (stream: Stream.Stream<Uint8Array, PlatformError>, maxOutputBytes: number | undefined) =>
   Stream.runFold(
     stream,
@@ -265,6 +282,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer: layer, deps: [CrossSpawnSpawner.node] })
 
 export * as AppProcess from "./process.js"

@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/effect/rules/no-service-constructor-imports.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineRule } from "@oxlint/plugins";
 
 import type { ESTree } from "@oxlint/plugins";

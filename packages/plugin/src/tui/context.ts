@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/tui/context.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   AgentInfo,
   CommandInfo,
@@ -29,6 +35,7 @@ import type { CliRenderer, KeyEvent, MarkdownCodeBlockRenderer, Renderable } fro
 import type { JSX } from "@opentui/solid"
 import type { Store } from "solid-js/store"
 
+/** Storage — documented for Open MAGO Kit API/type reference. */
 export interface Storage {
   /**
    * Durable JSON state: persisted to disk, survives hot reloads and TUI
@@ -61,6 +68,7 @@ interface LocationCollection<Value> {
 
 type OpenCodeEventMap = { [Type in OpenCodeEvent["type"]]: Extract<OpenCodeEvent, { type: Type }> }
 
+/** Data — documented for Open MAGO Kit API/type reference. */
 export interface Data {
   readonly on: <Type extends OpenCodeEvent["type"]>(
     type: Type,
@@ -144,6 +152,7 @@ export interface Data {
   }
 }
 
+/** Route — documented for Open MAGO Kit API/type reference. */
 export type Route =
   | { readonly type: "home" }
   | { readonly type: "session"; readonly sessionID: string }
@@ -154,8 +163,10 @@ export type Route =
       readonly data?: Record<string, any>
     }
 
+/** Destination — documented for Open MAGO Kit API/type reference. */
 export type Destination = Route | Omit<Extract<Route, { readonly type: "plugin" }>, "id">
 
+/** Page — documented for Open MAGO Kit API/type reference. */
 export interface Page {
   readonly name: string
   readonly render: (input: { readonly data?: Record<string, any> }) => JSX.Element
@@ -167,6 +178,7 @@ type PromptFooterInput = {
   readonly showDetails: boolean
 }
 
+/** PanelPresentation — documented for Open MAGO Kit API/type reference. */
 export type PanelPresentation = "panel" | "fullscreen"
 
 /** Client-local state of the selected session panel. The host owns its layout and input scope. */
@@ -205,6 +217,7 @@ export interface SlotMap {
   readonly "sidebar.content": { readonly sessionID: string }
   readonly "sidebar.footer": { readonly sessionID: string }
 }
+/** SlotPath — documented for Open MAGO Kit API/type reference. */
 export type SlotPath = keyof SlotMap
 
 /**
@@ -266,13 +279,16 @@ export type SlotClaim<Path extends SlotPath = SlotPath> = Path extends SlotPath
     )
   : never
 
+/** App — documented for Open MAGO Kit API/type reference. */
 export interface App {
   readonly version: string
   readonly channel: string
 }
 
+/** ToastVariant — documented for Open MAGO Kit API/type reference. */
 export type ToastVariant = "info" | "success" | "warning" | "error"
 
+/** ToastOptions — documented for Open MAGO Kit API/type reference. */
 export interface ToastOptions {
   readonly title?: string
   readonly message: string
@@ -282,19 +298,24 @@ export interface ToastOptions {
   readonly sessionID?: string
 }
 
+/** Toast — documented for Open MAGO Kit API/type reference. */
 export interface Toast {
   show(options: ToastOptions): void
 }
 
+/** AttentionWhen — documented for Open MAGO Kit API/type reference. */
 export type AttentionWhen = "always" | "focused" | "blurred"
+/** AttentionSoundName — documented for Open MAGO Kit API/type reference. */
 export type AttentionSoundName = "default" | "question" | "permission" | "error" | "done" | "subagent_done"
 
+/** AttentionNotification — documented for Open MAGO Kit API/type reference. */
 export type AttentionNotification =
   | boolean
   | {
       readonly when?: AttentionWhen
     }
 
+/** AttentionSound — documented for Open MAGO Kit API/type reference. */
 export type AttentionSound =
   | boolean
   | {
@@ -303,6 +324,7 @@ export type AttentionSound =
       readonly when?: AttentionWhen
     }
 
+/** AttentionNotifyOptions — documented for Open MAGO Kit API/type reference. */
 export interface AttentionNotifyOptions {
   readonly title?: string
   readonly message: string
@@ -310,6 +332,7 @@ export interface AttentionNotifyOptions {
   readonly sound?: AttentionSound
 }
 
+/** AttentionNotifySkipReason — documented for Open MAGO Kit API/type reference. */
 export type AttentionNotifySkipReason =
   | "attention_disabled"
   | "empty_message"
@@ -318,6 +341,7 @@ export type AttentionNotifySkipReason =
   | "focus_unknown"
   | "renderer_destroyed"
 
+/** AttentionNotifyResult — documented for Open MAGO Kit API/type reference. */
 export interface AttentionNotifyResult {
   readonly ok: boolean
   readonly notification: boolean
@@ -325,22 +349,27 @@ export interface AttentionNotifyResult {
   readonly skipped?: AttentionNotifySkipReason
 }
 
+/** Attention — documented for Open MAGO Kit API/type reference. */
 export interface Attention {
   notify(options: AttentionNotifyOptions): Promise<AttentionNotifyResult>
 }
 
+/** DialogSize — documented for Open MAGO Kit API/type reference. */
 export type DialogSize = "medium" | "large" | "xlarge"
 
+/** DialogOptions — documented for Open MAGO Kit API/type reference. */
 export interface DialogOptions {
   readonly size?: DialogSize
   readonly centered?: boolean
 }
 
+/** DialogAlertOptions — documented for Open MAGO Kit API/type reference. */
 export interface DialogAlertOptions {
   readonly title: string
   readonly message: string
 }
 
+/** DialogConfirmOptions — documented for Open MAGO Kit API/type reference. */
 export interface DialogConfirmOptions {
   readonly title: string
   readonly message: string
@@ -350,6 +379,7 @@ export interface DialogConfirmOptions {
   }
 }
 
+/** DialogPromptOptions — documented for Open MAGO Kit API/type reference. */
 export interface DialogPromptOptions {
   readonly title: string
   readonly description?: string
@@ -357,6 +387,7 @@ export interface DialogPromptOptions {
   readonly value?: string
 }
 
+/** DialogSelectOption — documented for Open MAGO Kit API/type reference. */
 export interface DialogSelectOption<Value> {
   readonly title: string
   readonly value: Value
@@ -366,6 +397,7 @@ export interface DialogSelectOption<Value> {
   readonly disabled?: boolean
 }
 
+/** DialogSelectAction — documented for Open MAGO Kit API/type reference. */
 export type DialogSelectAction<Value> = {
   readonly bind: string
   readonly title: string
@@ -382,6 +414,7 @@ export type DialogSelectAction<Value> = {
     }
 )
 
+/** DialogSelectOptions — documented for Open MAGO Kit API/type reference. */
 export interface DialogSelectOptions<Value> {
   readonly title: string
   readonly placeholder?: string
@@ -396,6 +429,7 @@ export interface DialogSelectOptions<Value> {
   readonly actions?: readonly DialogSelectAction<Value>[]
 }
 
+/** Dialog — documented for Open MAGO Kit API/type reference. */
 export interface Dialog {
   /** Shows a dialog. */
   show(render: () => JSX.Element, onClose?: () => void): void
@@ -409,6 +443,7 @@ export interface Dialog {
   select<Value>(options: DialogSelectOptions<Value>): Promise<Value | undefined>
 }
 
+/** KeymapCommand — documented for Open MAGO Kit API/type reference. */
 export interface KeymapCommand {
   /** Stable command and config keybind identifier. Omit for an inline command. */
   readonly id?: string
@@ -437,6 +472,7 @@ export interface KeymapCommand {
   readonly run: (input?: string, event?: KeyEvent) => void | false | Promise<void>
 }
 
+/** KeymapLayer — documented for Open MAGO Kit API/type reference. */
 export interface KeymapLayer {
   /** Limits the layer to one OpenCode input mode. Use global to opt out; defaults to base. */
   readonly mode?: string
@@ -452,11 +488,13 @@ export interface KeymapLayer {
   readonly bindings?: readonly string[]
 }
 
+/** KeymapPending — documented for Open MAGO Kit API/type reference. */
 export interface KeymapPending {
   readonly key: string
   readonly token?: string
 }
 
+/** KeymapActive — documented for Open MAGO Kit API/type reference. */
 export interface KeymapActive {
   readonly key: string
   readonly title?: string
@@ -465,6 +503,7 @@ export interface KeymapActive {
   readonly continues: boolean
 }
 
+/** Keymap — documented for Open MAGO Kit API/type reference. */
 export interface Keymap {
   /**
    * Creates a reactive keymap layer. It is removed when the plugin deactivates, or earlier when the component or reactive
@@ -492,6 +531,7 @@ export interface Keymap {
   }
 }
 
+/** UI — documented for Open MAGO Kit API/type reference. */
 export interface UI {
   readonly dialog: Dialog
   readonly toast: Toast
@@ -546,6 +586,7 @@ export interface UI {
   readonly slot: (claim: SlotClaim) => () => void
 }
 
+/** Context — documented for Open MAGO Kit API/type reference. */
 export interface Context {
   readonly options: Readonly<Record<string, any>>
   readonly location: LocationRef | undefined

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/osint-native.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { OsintDropRequest, OsintRecord } from "@open-mago-kit/mago-kit/osint/contract"
 import type { OsintFinding, OsintRun } from "./osint/types"
 

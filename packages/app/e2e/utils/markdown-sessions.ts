@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/e2e/utils/markdown-sessions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageInfo } from "@opencode/client/promise"
 import { fixture } from "./session-fixture"
 
 // Two long sessions (source, target) of 200 exchanges each, ending in formatted markdown answers.
 const exchanges = 200
 
+/** messages — documented for Open MAGO Kit API/type reference. */
 export const messages: Record<string, SessionMessageInfo[]> = Object.fromEntries(
   [fixture.sourceID, fixture.targetID].map((sessionID) => [
     sessionID,
@@ -37,6 +44,7 @@ export const messages: Record<string, SessionMessageInfo[]> = Object.fromEntries
   ]),
 )
 
+/** expected — documented for Open MAGO Kit API/type reference. */
 export const expected = Object.fromEntries(
   [fixture.sourceID, fixture.targetID].map((sessionID) => [
     sessionID,
@@ -74,6 +82,7 @@ import { For, Show, createMemo } from "solid-js"
 
 type Row = { id: string; title: string; ready: boolean; height: number }
 
+/** SessionRows$ — documented for Open MAGO Kit API/type reference. */
 export function SessionRows${index}(props: { rows: Row[]; selected: string }) {
   const visible = createMemo(() => props.rows.filter((row) => row.ready))
   return (

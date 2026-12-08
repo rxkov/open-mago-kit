@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/spinner-radar.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Soft Radar, the activity spinner: a 5×5 dot grid whose lit head sweeps clockwise around each square ring, leaving a
 // fading trail, with the centre dot steady.
 //
@@ -21,6 +27,7 @@ export const radarLoop = 1.8
  */
 export const radarFps = 90
 
+/** radarFrameCount — documented for Open MAGO Kit API/type reference. */
 export const radarFrameCount = Math.round(radarLoop * radarFps)
 
 /** Resting opacity of an unlit dot. */
@@ -32,6 +39,7 @@ const fade = [1, 0.987, 0.934, 0.812, 0.599, 0.384, 0.238, 0.143, 0.081, 0.041, 
 /** The trail a dot leaves once the head has passed: [percent of the loop, level from 0 (dim) to 1 (lit)]. */
 const trail = [...fade.map((level, index) => [index * 4, round(0.55 * level)] as const), [100, 0] as const]
 
+/** RadarDot — documented for Open MAGO Kit API/type reference. */
 export type RadarDot = {
   x: number
   y: number

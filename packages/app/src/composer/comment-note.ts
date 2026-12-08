@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/comment-note.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageUser } from "@opencode/client/promise"
 import { Option, Schema } from "effect"
 import { Persistence } from "@/runtime/persistence/schema"
@@ -16,6 +22,7 @@ const PromptFileComment = Persistence.struct({
 
 type PromptFileComment = typeof PromptFileComment.Type
 
+/** PromptComment — documented for Open MAGO Kit API/type reference. */
 export type PromptComment = PromptFileComment | NoteComment | QuoteComment
 
 /** An attachment the model receives as a path on the server rather than inline bytes. */
@@ -25,6 +32,7 @@ export const PromptAttachmentReference = Persistence.struct({
   path: Schema.String,
 })
 
+/** PromptAttachmentReference — documented for Open MAGO Kit API/type reference. */
 export type PromptAttachmentReference = typeof PromptAttachmentReference.Type
 
 // Presentation metadata needs a comments list, which prompts from other clients lack; a malformed comment or
@@ -41,6 +49,7 @@ const decodePromptComment = Schema.decodeUnknownOption(
   Schema.Union([NoteComment, QuoteComment, LegacyBrowserNote, PromptFileComment]),
 )
 
+/** readPromptPresentation — documented for Open MAGO Kit API/type reference. */
 export function readPromptPresentation(metadata: SessionMessageUser["metadata"]) {
   return Option.getOrUndefined(
     Option.map(decodePromptPresentation(metadata), (presentation) => ({
@@ -51,6 +60,7 @@ export function readPromptPresentation(metadata: SessionMessageUser["metadata"])
   )
 }
 
+/** formatAttachmentReference — documented for Open MAGO Kit API/type reference. */
 export function formatAttachmentReference(input: PromptAttachmentReference) {
   return `Attached file: \`${input.path}\``
 }
@@ -88,6 +98,7 @@ export function commentContextItem(comment: PromptComment): ContextItem {
   }
 }
 
+/** formatCommentNote — documented for Open MAGO Kit API/type reference. */
 export function formatCommentNote(input: { path: string; selection?: FileSelection; comment: string }) {
   const start = input.selection ? Math.min(input.selection.startLine, input.selection.endLine) : undefined
   const end = input.selection ? Math.max(input.selection.startLine, input.selection.endLine) : undefined
@@ -102,6 +113,7 @@ export function formatCommentNote(input: { path: string; selection?: FileSelecti
   return `The user made the following comment regarding ${range} of ${input.path}: ${input.comment}`
 }
 
+/** parseCommentNote — documented for Open MAGO Kit API/type reference. */
 export function parseCommentNote(text: string) {
   const match = text.match(
     /^The user made the following comment regarding (this file|line (\d+)|lines (\d+) through (\d+)) of (.+?): ([\s\S]+)$/,

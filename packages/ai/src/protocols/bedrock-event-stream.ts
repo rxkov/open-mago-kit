@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/bedrock-event-stream.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { EventStreamCodec } from "@smithy/eventstream-codec"
 import { fromUtf8, toUtf8 } from "@smithy/util-utf8"
 import { Effect, Schema, Stream } from "effect"
@@ -23,7 +29,9 @@ interface FrameBufferState {
 
 const initialFrameBuffer: FrameBufferState = { buffer: new Uint8Array(0), offset: 0 }
 
+/** Frame — documented for Open MAGO Kit API/type reference. */
 export const Frame = Schema.StructWithRest(Schema.Struct({ rawBody: Schema.String }), [ProviderShared.JsonObject])
+/** Frame — documented for Open MAGO Kit API/type reference. */
 export type Frame = typeof Frame.Type
 
 type FrameInput = { readonly _tag: "Chunk"; readonly bytes: Uint8Array } | { readonly _tag: "End" }

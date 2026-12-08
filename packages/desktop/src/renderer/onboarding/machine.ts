@@ -1,4 +1,10 @@
 /**
+ * @file packages/desktop/src/renderer/onboarding/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * First-launch onboarding in one window: once its tabs are restored it tells main whether to create the default
  * project, adds that project, then opens a draft in it. Startup keeps the splash up for it, but the hydration timeout
  * can show the app first. From then on the run never navigates, and a failure is a toast rather than the error page.
@@ -13,6 +19,7 @@ export type OnboardingState =
 
 // `revealed` is whether startup already showed the app when the result arrived; `canOpenDraft` whether the window still
 // shows Home with no tabs, as nothing such as a deep link opened one meanwhile.
+/** OnboardingEvent — documented for Open MAGO Kit API/type reference. */
 export type OnboardingEvent<Tab> =
   | { readonly type: "tabs.hydrated"; readonly shouldTrigger: boolean }
   | { readonly type: "finish.succeeded"; readonly directory: string | null }
@@ -23,6 +30,7 @@ export type OnboardingEvent<Tab> =
   | { readonly type: "draft.failed"; readonly error: unknown; readonly revealed: boolean }
   | { readonly type: "disposed" }
 
+/** OnboardingEffect — documented for Open MAGO Kit API/type reference. */
 export type OnboardingEffect<Tab> =
   | { readonly type: "finish-onboarding"; readonly shouldTrigger: boolean }
   | { readonly type: "seed-project"; readonly directory: string }
@@ -34,6 +42,7 @@ export type OnboardingEffect<Tab> =
   | { readonly type: "fail-startup"; readonly error: unknown }
   | { readonly type: "show-error-toast"; readonly error: unknown }
 
+/** OnboardingTransition — documented for Open MAGO Kit API/type reference. */
 export type OnboardingTransition<Tab> = {
   readonly state: OnboardingState
   readonly effects: readonly OnboardingEffect<Tab>[]
@@ -43,11 +52,13 @@ const DONE: OnboardingState = Object.freeze({ status: "done" })
 
 const DISPOSED: OnboardingState = Object.freeze({ status: "disposed" })
 
+/** createOnboardingState — documented for Open MAGO Kit API/type reference. */
 export function createOnboardingState(pending: boolean): OnboardingState {
   return pending ? { status: "waiting" } : DONE
 }
 
 // The run only moves forward, one step at a time, so each result names the step it ends and is ignored in any other.
+/** transitionOnboarding — documented for Open MAGO Kit API/type reference. */
 export function transitionOnboarding<Tab>(
   state: OnboardingState,
   event: OnboardingEvent<Tab>,

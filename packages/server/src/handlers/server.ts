@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/server.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { hostname } from "node:os"
 import { Duration, Effect } from "effect"
 import { HttpServerRequest, HttpServerResponse } from "effect/http"
@@ -9,6 +15,7 @@ import { ServerAuth } from "../auth"
 import { ServerInfo } from "../server-info"
 import { ServerPairing } from "../pairing"
 
+/** ServerHandler — documented for Open MAGO Kit API/type reference. */
 export const ServerHandler = HttpApiBuilder.group(Api, "server.server", (handlers) =>
   Effect.gen(function* () {
     const pairing = yield* ServerPairing.Service

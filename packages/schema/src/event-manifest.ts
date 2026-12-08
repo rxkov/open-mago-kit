@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/event-manifest.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as EventManifest from "./event-manifest.js"
 
 import { Schema } from "effect"
@@ -73,6 +79,7 @@ const featureDefinitions = Event.inventory(
   ...Artifact.Event.Definitions,
 )
 
+/** ServerDefinitions — documented for Open MAGO Kit API/type reference. */
 export const ServerDefinitions = Event.inventory(
   ...foundationDefinitions,
   ...featureDefinitions,
@@ -85,10 +92,14 @@ export const ServerDefinitions = Event.inventory(
   McpEvent.ResourcesChanged,
   McpEvent.ExperimentalEvent,
 )
+/** Server — documented for Open MAGO Kit API/type reference. */
 export const Server = Event.latest(ServerDefinitions)
+/** ServerEvent — documented for Open MAGO Kit API/type reference. */
 export type ServerEvent = Schema.Schema.Type<(typeof ServerDefinitions)[number]>
+/** isServer — documented for Open MAGO Kit API/type reference. */
 export const isServer = (event: { readonly type: string }): event is ServerEvent => Server.has(event.type)
 
+/** Definitions — documented for Open MAGO Kit API/type reference. */
 export const Definitions = Event.inventory(
   ...foundationDefinitions,
   ...InstallationEvent.Definitions,
@@ -104,5 +115,7 @@ export const Definitions = Event.inventory(
   ...WorktreeEvent.Definitions,
   ...ServerEvent.Definitions,
 )
+/** Latest — documented for Open MAGO Kit API/type reference. */
 export const Latest = Event.latest(Definitions)
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Durable }

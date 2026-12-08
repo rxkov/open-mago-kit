@@ -1,3 +1,9 @@
+/**
+ * @file services/site/script/build.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Builds the site into the Build Output Specification tree (.cloudflare/output) for
 // `cf deploy --prebuilt --mode <mode>` (package.json deploy:dev and deploy:production): the
 // SolidStart server (Nitro's cloudflare-module preset, .output/server) as the Worker and

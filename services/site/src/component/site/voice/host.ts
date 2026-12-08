@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/voice/host.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type Component, createRoot, getOwner } from "solid-js"
 import { createComponent, insert } from "solid-js/web"
 import { voiceMode } from "./flag"
@@ -9,6 +15,7 @@ import { setVoicePhase } from "./state"
 // voice mode, microphone and all) into the new page instead of starting a new one.
 let host: HTMLDivElement | undefined
 
+/** adoptVoice — documented for Open MAGO Kit API/type reference. */
 export function adoptVoice(site: HTMLElement) {
   if (!host) {
     host = document.createElement("div")

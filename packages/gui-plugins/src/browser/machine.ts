@@ -1,10 +1,18 @@
+/**
+ * @file packages/gui-plugins/src/browser/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Browser } from "@opencode/plugin-browser/rpc"
 
 /** How long a registration waits for main's answer, above main's own 15 s attach timeout. */
 export const REGISTER_TIMEOUT_MS = 20_000
 
+/** RETRY_BASE_MS — documented for Open MAGO Kit API/type reference. */
 export const RETRY_BASE_MS = 1_000
 
+/** RETRY_MAX_MS — documented for Open MAGO Kit API/type reference. */
 export const RETRY_MAX_MS = 30_000
 
 /**
@@ -95,6 +103,7 @@ export type Failure = {
   readonly action: Browser.Action | undefined
 }
 
+/** Attachment — documented for Open MAGO Kit API/type reference. */
 export type Attachment = {
   readonly serverID: string
   readonly phase: Phase
@@ -167,6 +176,7 @@ export type State =
     }
   | { readonly status: "disposed" }
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export type Event =
   /** The person's prompt entered the session's inbox. Steers, compactions and synthetic items are not reported. */
   | { readonly type: "prompt.enqueued"; readonly sessionKey: string; readonly id: string; readonly delivery: "steer" | "queue" }
@@ -294,6 +304,7 @@ export type Event =
       readonly tabID: Browser.TabID
     }
 
+/** MachineEffect — documented for Open MAGO Kit API/type reference. */
 export type MachineEffect =
   | { readonly type: "present-file"; readonly sessionKey: string; readonly path: string; readonly select: boolean }
   /** Starts the time after which `held.expired` drops the kept show request. */
@@ -362,6 +373,7 @@ export type MachineEffect =
   | { readonly type: "detach"; readonly sessionKey: string }
   | { readonly type: "forget-tabs"; readonly sessionKey: string }
 
+/** Transition — documented for Open MAGO Kit API/type reference. */
 export type Transition = { readonly state: State; readonly effects: readonly MachineEffect[] }
 
 /** The fields of a session ref the selectors read. */
@@ -394,10 +406,12 @@ const noStrip = (): Strip => ({
   selected: undefined,
 })
 
+/** createInitialState — documented for Open MAGO Kit API/type reference. */
 export function createInitialState(ipc: Ipc): State {
   return { status: "open", ipc, issued: 0, sessions: {} }
 }
 
+/** transition — documented for Open MAGO Kit API/type reference. */
 export function transition(state: State, event: Event): Transition {
   if (state.status === "disposed") return { state, effects: [] }
 
@@ -417,6 +431,7 @@ export function transition(state: State, event: Event): Transition {
   return session(state, event.sessionKey, attachment, event)
 }
 
+/** sessionSupported — documented for Open MAGO Kit API/type reference. */
 export function sessionSupported(state: State, key: string) {
   const phase = attachmentOf(state, key)?.phase
 
@@ -506,10 +521,12 @@ export function sessionTabs(state: State, target: Target, open: readonly string[
   return phase.status === "blocked" && phase.reason !== "unsupported" ? [] : open
 }
 
+/** sessionBrowser — documented for Open MAGO Kit API/type reference. */
 export function sessionBrowser(state: State, sessionKey: string) {
   return attachmentOf(state, sessionKey)?.browser ?? null
 }
 
+/** sessionTab — documented for Open MAGO Kit API/type reference. */
 export function sessionTab(state: State, sessionKey: string, tabID: string) {
   return sessionBrowser(state, sessionKey)?.tabs.find((tab) => tab.id === tabID)
 }
@@ -519,10 +536,12 @@ export function tabUnnamed(state: State, sessionKey: string, tabID: string) {
   return attachmentOf(state, sessionKey)?.unnamed.some((id) => id === tabID) ?? false
 }
 
+/** unseenActivity — documented for Open MAGO Kit API/type reference. */
 export function unseenActivity(state: State, sessionKey: string, tabID: string) {
   return attachmentOf(state, sessionKey)?.unseen.some(id => id === tabID) ?? false
 }
 
+/** revealGuard — documented for Open MAGO Kit API/type reference. */
 export function revealGuard(state: State, sessionKey: string, tabID: string) {
   const reveal = attachmentOf(state, sessionKey)?.reveal
 
@@ -555,18 +574,22 @@ export function sessionAttaching(state: State, sessionKey: string, reachable: bo
   return reachable && !sessionSettled(state, sessionKey)
 }
 
+/** sessionSuspended — documented for Open MAGO Kit API/type reference. */
 export function sessionSuspended(state: State, sessionKey: string) {
   return attachmentOf(state, sessionKey)?.phase.status === "suspended"
 }
 
+/** sessionError — documented for Open MAGO Kit API/type reference. */
 export function sessionError(state: State, sessionKey: string) {
   return attachmentOf(state, sessionKey)?.failure?.code
 }
 
+/** sessionFailure — documented for Open MAGO Kit API/type reference. */
 export function sessionFailure(state: State, sessionKey: string) {
   return attachmentOf(state, sessionKey)?.failure
 }
 
+/** sessionEmbed — documented for Open MAGO Kit API/type reference. */
 export function sessionEmbed(state: State, sessionKey: string, tabID: string) {
   return attachmentOf(state, sessionKey)?.embeds[tabID]
 }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/timeline-detail.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story("maps grouped and collapsed switches to the timeline settings", async ({ mount }) => {

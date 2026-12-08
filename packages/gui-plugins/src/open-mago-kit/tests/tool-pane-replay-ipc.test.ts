@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/tests/tool-pane-replay-ipc.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { ToolPaneReplayRequest } from "@open-mago-kit/mago-kit/tool-pane/replay"
 import { ToolPaneIpc } from "../contract"

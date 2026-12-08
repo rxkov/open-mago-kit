@@ -1,3 +1,9 @@
+"""
+Module: services/site/script/opentui-mono.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 # Builds the site's OpenTUI Mono files from the docs' copies (src/docs/assets/fonts,
 # the same files as anomalyco/opentui packages/web/public/fonts). Two files per style, split by
 # unicode-range like Inter: "latin" (Latin, punctuation, arrows, shapes and box drawing, what the

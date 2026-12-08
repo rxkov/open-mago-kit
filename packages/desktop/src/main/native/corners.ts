@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/native/corners.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { nativeImage } from "electron"
 
 type Color = readonly [number, number, number, number]
@@ -5,6 +11,7 @@ type Color = readonly [number, number, number, number]
 // Native browser surfaces ignore a parent View's clip path. Cover only the
 // pixels outside the bottom arcs; never resize or style the page itself.
 // The card's ring sits just outside the arc, inside these masks, so draw it here.
+/** createCornerImages — documented for Open MAGO Kit API/type reference. */
 export function createCornerImages(
   color: Color,
   radius: number,

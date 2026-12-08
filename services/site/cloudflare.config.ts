@@ -1,3 +1,9 @@
+/**
+ * @file services/site/cloudflare.config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { bindings, defineConfig, triggers } from "cf/config"
 import { docsSets } from "./src/docs/config"
 

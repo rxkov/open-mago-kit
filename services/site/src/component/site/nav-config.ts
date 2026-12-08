@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/nav-config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { siteLinks } from "./links"
 
 // The primary nav's ordering and pre-paint rules, apart from nav-order.tsx (a component with its

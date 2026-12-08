@@ -1,22 +1,35 @@
+/**
+ * @file packages/core/src/vcs/patch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as VcsPatch from "./patch.js"
 
 import { formatPatch, structuredPatch } from "diff"
 
 // Effectively "full file" context; adapters use it when no context is requested.
+/** PATCH_CONTEXT_LINES — documented for Open MAGO Kit API/type reference. */
 export const PATCH_CONTEXT_LINES = 2_147_483_647
+/** MAX_PATCH_BYTES — documented for Open MAGO Kit API/type reference. */
 export const MAX_PATCH_BYTES = 10_000_000
+/** MAX_TOTAL_PATCH_BYTES — documented for Open MAGO Kit API/type reference. */
 export const MAX_TOTAL_PATCH_BYTES = 10_000_000
 
+/** Patch — documented for Open MAGO Kit API/type reference. */
 export interface Patch {
   readonly text: string
   readonly truncated: boolean
 }
 
+/** emptyPatch — documented for Open MAGO Kit API/type reference. */
 export const emptyPatch = (file: string) => formatPatch(structuredPatch(file, file, "", "", "", "", { context: 0 }))
 
+/** addPatch — documented for Open MAGO Kit API/type reference. */
 export const addPatch = (file: string, content: string) =>
   formatPatch(structuredPatch(file, file, "", content, "", "", { context: 0 }))
 
+/** deletePatch — documented for Open MAGO Kit API/type reference. */
 export const deletePatch = (file: string, content: string) =>
   formatPatch(structuredPatch(file, file, content, "", "", "", { context: 0 }))
 
@@ -76,6 +89,7 @@ const fileFromGitHeader = (header: string) => {
   return fileFromDiffPath(header.slice(separator + 1))
 }
 
+/** fileFromPatchChunk — documented for Open MAGO Kit API/type reference. */
 export const fileFromPatchChunk = (chunk: string) => {
   const next = /^\+\+\+ (.+)$/m.exec(chunk)?.[1]
   const before = /^--- (.+)$/m.exec(chunk)?.[1]

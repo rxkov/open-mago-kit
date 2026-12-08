@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/timeline/drawing.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DiagramCanvas } from "../core/canvas.js"
 import { splitDiagramLines } from "../core/text-lines.js"
 import { diagramTextWidth } from "../core/text.js"
@@ -16,6 +22,7 @@ const JOIN_WIDTH = TIMELINE_SECTION_FADE_STYLES.length
 const SPINE_OFFSET = JOIN_WIDTH + 1
 const EVENT_OFFSET = 3
 
+/** drawTimelineDiagramGrid — documented for Open MAGO Kit API/type reference. */
 export function drawTimelineDiagramGrid(
   diagram: TimelineDiagram,
   _options: TimelineDiagramRenderOptions = {},

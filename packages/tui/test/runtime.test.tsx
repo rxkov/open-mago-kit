@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/runtime.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { testRender } from "@opentui/solid"
 import { abbreviateHome } from "../src/runtime"

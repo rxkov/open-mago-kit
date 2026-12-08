@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_binary_info.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from forensics.binary_info import analyze_file
 
 

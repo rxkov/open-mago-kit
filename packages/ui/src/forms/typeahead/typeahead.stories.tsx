@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/forms/typeahead/typeahead.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, onMount, Show } from "solid-js"
 import { Typeahead } from "./typeahead"
 
@@ -100,14 +106,20 @@ export default {
   ),
 }
 
+/** Preloaded — documented for Open MAGO Kit API/type reference. */
 export const Preloaded = {}
 
+/** Loading — documented for Open MAGO Kit API/type reference. */
 export const Loading = { args: { source: "load on open", latencyMs: 2000 } }
 
+/** DelayedTyping — documented for Open MAGO Kit API/type reference. */
 export const DelayedTyping = { args: { query: "desk", debounceMs: 1000, latencyMs: 1500 } }
 
+/** StaleResults — documented for Open MAGO Kit API/type reference. */
 export const StaleResults = { args: { query: "release", latencyMs: 3000 } }
 
+/** Empty — documented for Open MAGO Kit API/type reference. */
 export const Empty = { args: { query: "no matches" } }
 
+/** FailAndRetry — documented for Open MAGO Kit API/type reference. */
 export const FailAndRetry = { args: { source: "fail once" } }

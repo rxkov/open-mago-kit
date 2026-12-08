@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/recent-view-menu.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, type JSX } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
 import { IconButton } from "@opencode/ui/icon-button"

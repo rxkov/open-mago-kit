@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/event.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Event } from "@opencode/schema/event"
 import { Effect, Stream } from "effect"
 import { HttpServerResponse } from "effect/http"
@@ -5,6 +11,7 @@ import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"
 import { EventFeed } from "../event-feed"
 
+/** EventHandler — documented for Open MAGO Kit API/type reference. */
 export const EventHandler = HttpApiBuilder.group(Api, "server.event", (handlers) =>
   Effect.gen(function* () {
     const feed = yield* EventFeed.Service

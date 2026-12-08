@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/workspaces/project-lsp.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { ConfigEntry } from "@opencode/client/promise"
 import { configuredLanguageServers } from "./project-lsp"

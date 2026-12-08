@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/composer/terminals-tab.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js"
 import { TextAttributes } from "@opentui/core"
 import { Keymap } from "../../../context/keymap"
@@ -6,6 +12,7 @@ import { useTheme } from "../../../context/theme"
 import { useToast } from "../../../ui/toast"
 import { useComposerTab } from "./context"
 
+/** TerminalsTab — documented for Open MAGO Kit API/type reference. */
 export function TerminalsTab(props: { sessionID: string; visibleTerminalID?: string }) {
   const composer = useComposerTab()
   const terminals = useSessionTerminals()

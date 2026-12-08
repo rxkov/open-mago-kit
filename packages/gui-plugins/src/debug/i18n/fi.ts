@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/fi.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "Näytä tai piilota virheenkorjauspalkki",
   providerAriaLabel: "Palveluntarjoajan suorituskyvyn diagnostiikka",

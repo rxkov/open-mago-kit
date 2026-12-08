@@ -1,4 +1,10 @@
 /**
+ * @file packages/app/src/composer/reload-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * `/reload`: one server-wide configuration reload at a time. The request queue already ends a reload whose server
  * stops answering, and the reply carries no body, so `reloading` always settles.
  */
@@ -6,11 +12,13 @@ export type ConfigReloadState =
   | { readonly status: "idle"; readonly issued: number }
   | { readonly status: "reloading"; readonly attempt: number }
 
+/** ConfigReloadEvent — documented for Open MAGO Kit API/type reference. */
 export type ConfigReloadEvent =
   | { readonly type: "reload.requested" }
   | { readonly type: "reload.succeeded"; readonly attempt: number }
   | { readonly type: "reload.failed"; readonly attempt: number; readonly cause: unknown }
 
+/** ConfigReloadEffect — documented for Open MAGO Kit API/type reference. */
 export type ConfigReloadEffect =
   | { readonly type: "reload.run"; readonly attempt: number }
   | { readonly type: "toast.pending.show" }
@@ -18,15 +26,18 @@ export type ConfigReloadEffect =
   | { readonly type: "toast.succeeded" }
   | { readonly type: "toast.failed"; readonly cause: unknown }
 
+/** ConfigReloadTransition — documented for Open MAGO Kit API/type reference. */
 export type ConfigReloadTransition = {
   readonly state: ConfigReloadState
   readonly effects: readonly ConfigReloadEffect[]
 }
 
+/** createConfigReloadState — documented for Open MAGO Kit API/type reference. */
 export function createConfigReloadState(): ConfigReloadState {
   return { status: "idle", issued: 0 }
 }
 
+/** transitionConfigReload — documented for Open MAGO Kit API/type reference. */
 export function transitionConfigReload(state: ConfigReloadState, event: ConfigReloadEvent): ConfigReloadTransition {
   if (event.type === "reload.requested") {
     // A second `/reload` while one runs joins it: the server is already rebuilding every location.

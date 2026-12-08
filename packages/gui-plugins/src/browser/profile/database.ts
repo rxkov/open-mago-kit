@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/database.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { randomUUID } from "node:crypto"
 import { copyFile, lstat, mkdir, readdir, rm, rmdir, unlink } from "node:fs/promises"
 import path from "node:path"

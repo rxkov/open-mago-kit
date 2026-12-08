@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/videos.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { moreProducts, type MoreSlug, type PageSlug, type ProductSlug } from "./product-data"
 import { siteSettings } from "./settings"
 
@@ -19,6 +25,7 @@ export const videoSets = Object.values(
   import.meta.glob<Manifest>("../../../public/product-videos/*/manifest.json", { eager: true, import: "default" }),
 ).toSorted((a, b) => a.id.localeCompare(b.id))
 
+/** videoSetIds — documented for Open MAGO Kit API/type reference. */
 export const videoSetIds = () => videoSets.map((set) => set.id)
 
 /**

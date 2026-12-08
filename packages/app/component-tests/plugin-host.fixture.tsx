@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/plugin-host.fixture.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PluginInfo, SessionMessageInfo } from "@opencode/client/promise"
 import { DialogProvider, useDialog } from "@opencode/ui/context/dialog"
 import { Icon } from "@opencode/ui/icon"
@@ -56,6 +62,7 @@ import { ExtensionPlugins } from "../src/runtime/plugin/extension-plugins"
 import { SessionPluginPills } from "../src/session/composer/plugin-pills"
 import { ui } from "../src/runtime/plugin/ui"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export {
   bindPlugin,
   usePlugin,
@@ -71,6 +78,7 @@ export {
   Theme,
 } from "@opencode/plugin/gui"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Schema }
 
 type PluginHost = ReturnType<typeof usePluginHost>
@@ -84,6 +92,7 @@ type Captured = { apis?: ReturnType<typeof createHostApis> }
 /** A value the fixture's storage holds as JSON. */
 type Json = string | number | boolean | null | readonly Json[] | { readonly [key: string]: Json }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { createComponent, createMemo, createRoot, createSignal, getOwner, onCleanup, runWithOwner, useDialog }
 
 const layout: BuiltinLayout = {

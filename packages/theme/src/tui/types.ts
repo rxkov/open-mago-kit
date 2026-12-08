@@ -1,3 +1,9 @@
+/**
+ * @file packages/theme/src/tui/types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { RGBA } from "@opentui/core"
 import type {
   ActionState,
@@ -10,18 +16,28 @@ import type {
   SyntaxToken,
 } from "./schema.js"
 
+/** ResolvedActionState — documented for Open MAGO Kit API/type reference. */
 export type ResolvedActionState = "base" | ActionState
+/** ResolvedFormfieldState — documented for Open MAGO Kit API/type reference. */
 export type ResolvedFormfieldState = ResolvedActionState
+/** HueScale — documented for Open MAGO Kit API/type reference. */
 export type HueScale = Readonly<Record<HueStep, RGBA>>
+/** Hue — documented for Open MAGO Kit API/type reference. */
 export type Hue = Readonly<Record<SemanticHue, HueScale>>
+/** HueSource — documented for Open MAGO Kit API/type reference. */
 export type HueSource = Readonly<{ hue: string; step: HueStep }>
+/** Categorical — documented for Open MAGO Kit API/type reference. */
 export type Categorical = readonly HueScale[]
+/** ActionStates — documented for Open MAGO Kit API/type reference. */
 export type ActionStates = Readonly<Partial<Record<ActionState, boolean>>>
+/** StatefulColor — documented for Open MAGO Kit API/type reference. */
 export type StatefulColor = Readonly<Record<ResolvedActionState, RGBA>> & {
   readonly state: (states: ActionStates) => RGBA
 }
+/** FormfieldColor — documented for Open MAGO Kit API/type reference. */
 export type FormfieldColor = StatefulColor
 
+/** ResolvedThemeTokens — documented for Open MAGO Kit API/type reference. */
 export type ResolvedThemeTokens = {
   readonly hue: Hue
   readonly categorical: Categorical
@@ -71,6 +87,7 @@ export type ResolvedThemeTokens = {
   readonly markdown: Readonly<Record<MarkdownToken, RGBA>>
 }
 
+/** ResolvedTheme — documented for Open MAGO Kit API/type reference. */
 export type ResolvedTheme = ResolvedThemeTokens & {
   /** The same theme re-resolved on a raised surface. Absolute: every view's surfaces are the base theme's. */
   readonly surface: (name: SurfaceName) => ResolvedTheme

@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/windows/state.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const destroyedWindowURL = "<destroyed>"
 
 type WebContentsURLState = {
@@ -10,6 +16,7 @@ type WindowURLState = {
   readonly webContents: WebContentsURLState
 }
 
+/** safeWebContentsURL — documented for Open MAGO Kit API/type reference. */
 export function safeWebContentsURL(webContents: WebContentsURLState) {
   try {
     if (webContents.isDestroyed()) return destroyedWindowURL
@@ -32,6 +39,7 @@ export function safeWebContentsOrigin(webContents: WebContentsURLState) {
   return url.protocol === "http:" || url.protocol === "https:" ? url.origin : url.protocol
 }
 
+/** safeWindowURL — documented for Open MAGO Kit API/type reference. */
 export function safeWindowURL(win: WindowURLState) {
   try {
     if (win.isDestroyed()) return destroyedWindowURL

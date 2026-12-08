@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/header/separator.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Slash } from "@opencode/ui/slash"
 
 /**

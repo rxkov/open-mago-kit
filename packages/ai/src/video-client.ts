@@ -1,8 +1,15 @@
+/**
+ * @file packages/ai/src/video-client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Context, Effect, Layer, Schema } from "effect"
 import { RequestExecutor } from "./route/executor.js"
 import { AIError, UnsupportedOperationError } from "./schema/index.js"
 import type { VideoJob, VideoModel, VideoRequest, VideoResponse, VideoStatus } from "./video.js"
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly start: (request: VideoRequest) => Effect.Effect<VideoJob, AIError>
   readonly status: (model: VideoModel, id: string) => Effect.Effect<VideoStatus, AIError>
@@ -10,13 +17,17 @@ export interface Interface {
   readonly cancel: (model: VideoModel, id: string) => Effect.Effect<void, AIError>
 }
 
+/** VideoClientService — documented for Open MAGO Kit API/type reference. */
 export class VideoClientService extends Context.Service<VideoClientService, Interface>()("@opencode/VideoClient") {}
+/** Service — documented for Open MAGO Kit API/type reference. */
 export const Service = VideoClientService
+/** Service — documented for Open MAGO Kit API/type reference. */
 export type Service = VideoClientService
 
 // A video route whose token isn't a string is a programmer defect, not a provider error.
 const decodeID = (token: unknown) => Schema.decodeUnknownEffect(Schema.String)(token).pipe(Effect.orDie)
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -56,6 +67,7 @@ export const layer = Layer.effect(
   }),
 )
 
+/** VideoClient — documented for Open MAGO Kit API/type reference. */
 export const VideoClient = {
   Service,
   layer,

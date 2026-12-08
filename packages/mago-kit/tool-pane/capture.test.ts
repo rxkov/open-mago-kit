@@ -1,3 +1,9 @@
+/**
+ * @file packages/mago-kit/tool-pane/capture.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Schema } from "effect"
 import { ToolPaneCaptureRequest, validateToolPaneCaptureDecision } from "./capture"

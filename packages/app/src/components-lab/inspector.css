@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/app/src/components-lab/inspector.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 .knobs-panel.knobs-inline[data-controls="components-lab"] {
   border-radius: 0;
 }

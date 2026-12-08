@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/memory-log.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { mkdir } from "node:fs/promises"
 import path from "node:path"
 import { app, webContents } from "electron"

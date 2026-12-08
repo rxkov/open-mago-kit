@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/context.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionContext from "./context.js"
 
 import { Model } from "../model.js"
@@ -41,6 +47,7 @@ import { SessionRunnerModel } from "./runner/model.js"
 import { SessionSchema } from "./schema.js"
 import { SessionStore } from "./store.js"
 
+/** Selection — documented for Open MAGO Kit API/type reference. */
 export interface Selection {
   readonly session: SessionSchema.Info
   readonly agent: Agent.Selection & { readonly info: Agent.Info }
@@ -48,6 +55,7 @@ export interface Selection {
   readonly tools: Tool.Snapshot
 }
 
+/** Loaded — documented for Open MAGO Kit API/type reference. */
 export interface Loaded {
   readonly session: SessionSchema.Info
   readonly agent: Agent.Selection & { readonly info: Agent.Info }
@@ -268,6 +276,7 @@ const lowerVariant = (info: Model.Info, selected: Model.VariantID | undefined) =
   return MINIMAL_REASONING_VARIANTS.find((id) => rank(id) !== -1 && (id !== "low" || rank(id) < rank(selected)))
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

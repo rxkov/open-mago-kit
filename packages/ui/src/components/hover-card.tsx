@@ -1,6 +1,13 @@
+/**
+ * @file packages/ui/src/components/hover-card.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { HoverCard as Kobalte } from "@kobalte/core/hover-card"
 import { ComponentProps, JSXElement, ParentProps, splitProps } from "solid-js"
 
+/** HoverCardProps — documented for Open MAGO Kit API/type reference. */
 export interface HoverCardProps extends ParentProps, Omit<ComponentProps<typeof Kobalte>, "children"> {
   trigger: JSXElement
   mount?: HTMLElement
@@ -8,6 +15,7 @@ export interface HoverCardProps extends ParentProps, Omit<ComponentProps<typeof 
   classList?: ComponentProps<"div">["classList"]
 }
 
+/** HoverCard — documented for Open MAGO Kit API/type reference. */
 export function HoverCard(props: HoverCardProps) {
   const [local, rest] = splitProps(props, ["trigger", "mount", "class", "classList", "children"])
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/adapter.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Accessor } from "solid-js"
 import type { ActiveComposerAdapter, ComposerControls, ComposerSession } from "@/composer/adapter"
 import { useComposerState } from "@/composer/persistence"
@@ -7,6 +13,7 @@ import { useWorkspaceLocation } from "@/workspaces/location"
 import { useTabs } from "@/shell/tabs/tabs"
 import { ServerConnection } from "@/runtime/server/registry"
 
+/** createActiveComposerAdapter — documented for Open MAGO Kit API/type reference. */
 export function createActiveComposerAdapter(input: {
   sessionID: string
   sessionKey: Accessor<string>

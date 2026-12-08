@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/i18n/uz.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   title: "Sessiya tafsilotlari",
   tooltip: "Xulosa",

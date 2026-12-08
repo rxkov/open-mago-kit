@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.1/debug-agents.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `debug agents`: the agents as the server sent them, unknown fields and key order kept, sorted by id.
 import { defineCli } from "../../cli/run"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/crates/plugin/examples/pipe/v2probe/tui.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // Exercises the public V2 plugin context and JSX intrinsics. The configured log records the plugin side of each
 // call.

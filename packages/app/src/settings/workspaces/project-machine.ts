@@ -1,16 +1,25 @@
+/**
+ * @file packages/app/src/settings/workspaces/project-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ProjectUpdateInput } from "@opencode/client/promise"
 import { getFilename } from "@opencode/util/path"
 
 /** How long one save may take before its request is aborted and the queue moves on. */
 export const PROJECT_SAVE_TIMEOUT_MS = 15_000
 
+/** ProjectPatch — documented for Open MAGO Kit API/type reference. */
 export type ProjectPatch = Pick<ProjectUpdateInput, "name" | "icon" | "commands">
 
 /** A patch being built one field at a time. */
 type PatchDraft = { -readonly [K in keyof ProjectPatch]: ProjectPatch[K] }
 
+/** ProjectField — documented for Open MAGO Kit API/type reference. */
 export type ProjectField = "name" | "icon" | "startup"
 
+/** ProjectTarget — documented for Open MAGO Kit API/type reference. */
 export type ProjectTarget = { readonly id: string | undefined; readonly worktree: string }
 
 /** The project as the settings page receives it. */
@@ -53,6 +62,7 @@ type ProjectSettingsBase = {
   readonly attempt: number
 }
 
+/** ProjectSettingsState — documented for Open MAGO Kit API/type reference. */
 export type ProjectSettingsState =
   | (ProjectSettingsBase & { readonly status: "idle" })
   /** One save is in flight; later commits wait in `pending`, merged per field. */
@@ -64,6 +74,7 @@ export type ProjectSettingsState =
     })
   | { readonly status: "disposed" }
 
+/** ProjectSettingsEvent — documented for Open MAGO Kit API/type reference. */
 export type ProjectSettingsEvent =
   | { readonly type: "project.synced"; readonly project: ProjectSnapshot }
   | { readonly type: "name.edited"; readonly value: string }
@@ -83,6 +94,7 @@ export type ProjectSettingsEvent =
   | { readonly type: "save.timed-out"; readonly saveAttempt: number; readonly error: string }
   | { readonly type: "disposed" }
 
+/** ProjectSettingsEffect — documented for Open MAGO Kit API/type reference. */
 export type ProjectSettingsEffect =
   | {
       readonly type: "run-save"
@@ -96,6 +108,7 @@ export type ProjectSettingsEffect =
   | { readonly type: "abort-icon-read" }
   | { readonly type: "toast-error"; readonly error: string }
 
+/** ProjectSettingsTransition — documented for Open MAGO Kit API/type reference. */
 export type ProjectSettingsTransition = {
   readonly state: ProjectSettingsState
   readonly effects: readonly ProjectSettingsEffect[]
@@ -107,6 +120,7 @@ const FIELDS: readonly ProjectField[] = ["name", "icon", "startup"]
 
 const NONE: readonly ProjectSettingsEffect[] = []
 
+/** createProjectSettingsState — documented for Open MAGO Kit API/type reference. */
 export function createProjectSettingsState(project: ProjectSnapshot, attempt = 0): ProjectSettingsState {
   const folderName = getFilename(project.worktree)
   const startup = project.startup ?? ""
@@ -133,6 +147,7 @@ export function createProjectSettingsState(project: ProjectSnapshot, attempt = 0
   }
 }
 
+/** transitionProjectSettings — documented for Open MAGO Kit API/type reference. */
 export function transitionProjectSettings(
   state: ProjectSettingsState,
   event: ProjectSettingsEvent,
@@ -239,6 +254,7 @@ export function transitionProjectSettings(
   }
 }
 
+/** ProjectSettingsView — documented for Open MAGO Kit API/type reference. */
 export type ProjectSettingsView = {
   readonly busy: boolean
   readonly folderName: string
@@ -261,6 +277,7 @@ const DISPOSED_VIEW: ProjectSettingsView = {
   failed: { name: false, icon: false, startup: false },
 }
 
+/** selectProjectSettingsView — documented for Open MAGO Kit API/type reference. */
 export function selectProjectSettingsView(state: ProjectSettingsState): ProjectSettingsView {
   if (state.status === "disposed") return DISPOSED_VIEW
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/src/pty-handoff.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PtyHandoff from "./pty-handoff.js"
 
 import type { PersistentPty } from "@opencode/schema/persistent-pty"
@@ -66,6 +72,7 @@ async function publish(file: string, info: Info, handoff: PersistentPty.Handoff 
   await rename(temporary, file + ".pty-handoff").finally(() => rm(temporary, { force: true }))
 }
 
+/** environment — documented for Open MAGO Kit API/type reference. */
 export async function environment(file: string, env?: Readonly<Record<string, string>>) {
   const record = await read(file)
   const current: Info | undefined = await readFile(file, "utf8")
@@ -78,11 +85,13 @@ export async function environment(file: string, env?: Readonly<Record<string, st
   return { ...env, OPENCODE_PTY_HANDOFF: handoff == null ? undefined : JSON.stringify(handoff) }
 }
 
+/** complete — documented for Open MAGO Kit API/type reference. */
 export async function complete(file: string, info: Info) {
   const record = await read(file)
   if (record !== undefined && !same(record.source, info)) await clear(file)
 }
 
+/** clear — documented for Open MAGO Kit API/type reference. */
 export async function clear(file: string) {
   await rm(file + ".pty-handoff", { force: true })
 }

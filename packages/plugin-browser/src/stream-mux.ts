@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin-browser/src/stream-mux.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as StreamMux from "./stream-mux.js"
 
 import { randomBytes } from "node:crypto"
@@ -8,6 +14,7 @@ import type { Browser } from "./rpc.js"
 import { StreamWire } from "./stream-wire.js"
 import { BrowserTunnelHost } from "./tunnel-host.js"
 
+/** MuxOptions — documented for Open MAGO Kit API/type reference. */
 export interface MuxOptions {
   /** Per-stream receive window advertised to peer. Default 1.5 MiB. */
   readonly streamWindowBytes?: number
@@ -33,6 +40,7 @@ export interface MuxOptions {
   readonly globalLimits?: BrowserTunnelHost.GlobalLimits
 }
 
+/** ServerMuxOptions — documented for Open MAGO Kit API/type reference. */
 export interface ServerMuxOptions extends MuxOptions {
   readonly policy: EgressPolicy.AttachmentPolicy
   /** TCP connect timeout per stream in milliseconds. Default 10000. */
@@ -45,12 +53,14 @@ export interface ServerMuxOptions extends MuxOptions {
   ) => Promise<Socket>
 }
 
+/** MuxCloseInfo — documented for Open MAGO Kit API/type reference. */
 export interface MuxCloseInfo {
   readonly code: number
   readonly reason: string
   readonly replaced: boolean
 }
 
+/** ServerMux — documented for Open MAGO Kit API/type reference. */
 export interface ServerMux {
   readonly closed: Promise<MuxCloseInfo>
   readonly activeStreams: () => number
@@ -58,6 +68,7 @@ export interface ServerMux {
   close(code?: number, reason?: string): void
 }
 
+/** ClientMux — documented for Open MAGO Kit API/type reference. */
 export interface ClientMux {
   readonly closed: Promise<MuxCloseInfo>
   readonly activeStreams: () => number

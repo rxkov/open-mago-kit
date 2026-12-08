@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/components-lab/lab.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useSearchParams } from "@solidjs/router"
 import { createMemo, Show, type ParentProps } from "solid-js"
 import { CommentsProvider } from "@/composer/comments"
@@ -36,6 +42,7 @@ const sources = import.meta.glob<string>(
   { query: "?raw", import: "default" },
 )
 
+/** ComponentsLab — documented for Open MAGO Kit API/type reference. */
 export default function ComponentsLab() {
   const [params, setParams] = useSearchParams<{ story?: string; view?: string }>()
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/i18n/ur.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.open": "براؤزر کھولیں۔",
   "command.reload": "براؤزر کا صفحہ دوبارہ لوڈ کریں۔",

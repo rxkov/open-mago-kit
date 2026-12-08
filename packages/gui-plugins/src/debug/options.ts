@@ -1,4 +1,10 @@
 /**
+ * @file packages/gui-plugins/src/debug/options.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Builds with the debug tools: the dev server and Beta, as for the debug bar's Motion tools. Stable builds never run
  * memory diagnostics or open a debugging port, whatever the environment says.
  */

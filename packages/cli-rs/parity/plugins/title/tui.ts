@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/plugins/title/tui.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The P0b title plugin, TypeScript side: `/p0btitle` sets the terminal title, as an npm plugin does with
 // `renderer.setTerminalTitle`. parity/scenarios/P.0b/fixture.ts installs this file and its opencode-native twin, the
 // Luau plugin beside it (`Host:setTitle`), in one `plugins` directory: TS loads `tui.ts`, Rust loads `init.luau`.

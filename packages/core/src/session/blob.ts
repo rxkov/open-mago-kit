@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/blob.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionBlob from "./blob.js"
 
 import { createHash } from "node:crypto"

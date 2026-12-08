@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_posture_audit.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 import json
 
 from cloud.posture_audit import PostureAudit

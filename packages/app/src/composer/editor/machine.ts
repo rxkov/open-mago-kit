@@ -1,4 +1,10 @@
 /**
+ * @file packages/app/src/composer/editor/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Whether a store change must render the prompt into the editable DOM. Runs on every keystroke, so states, events
  * and results are frozen singletons.
  * - `synced`: a store change renders whenever its inline parts differ from what the DOM shows.
@@ -8,6 +14,7 @@
  */
 export type EditorSyncState = { readonly status: "synced" } | { readonly status: "local-blank" }
 
+/** EditorSyncEvent — documented for Open MAGO Kit API/type reference. */
 export type EditorSyncEvent =
   /** The user edited the DOM; `blank` when the parser normalized what is left to an empty prompt. */
   | { readonly type: "input.parsed"; readonly blank: boolean }
@@ -17,6 +24,7 @@ export type EditorSyncEvent =
    */
   | { readonly type: "store.changed"; readonly matches: boolean; readonly blank: boolean }
 
+/** EditorSyncTransition — documented for Open MAGO Kit API/type reference. */
 export type EditorSyncTransition = {
   readonly state: EditorSyncState
   readonly render: boolean
@@ -26,10 +34,13 @@ const SYNCED: EditorSyncState = Object.freeze({ status: "synced" })
 
 const LOCAL_BLANK: EditorSyncState = Object.freeze({ status: "local-blank" })
 
+/** INITIAL_EDITOR_SYNC_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_EDITOR_SYNC_STATE: EditorSyncState = SYNCED
 
+/** INPUT_PARSED — documented for Open MAGO Kit API/type reference. */
 export const INPUT_PARSED = Object.freeze({ type: "input.parsed", blank: false }) satisfies EditorSyncEvent
 
+/** INPUT_PARSED_BLANK — documented for Open MAGO Kit API/type reference. */
 export const INPUT_PARSED_BLANK = Object.freeze({ type: "input.parsed", blank: true }) satisfies EditorSyncEvent
 
 const STORE_MATCHES = Object.freeze({ type: "store.changed", matches: true, blank: false }) satisfies EditorSyncEvent
@@ -51,6 +62,7 @@ export function storeChanged(matches: boolean, blank: boolean): EditorSyncEvent 
   return blank ? STORE_BLANK : STORE_DIFFERS
 }
 
+/** transitionEditorSync — documented for Open MAGO Kit API/type reference. */
 export function transitionEditorSync(state: EditorSyncState, event: EditorSyncEvent): EditorSyncTransition {
   if (event.type === "input.parsed") return event.blank ? STAY_LOCAL_BLANK : STAY_SYNCED
 

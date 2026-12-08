@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/handoff.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, onCleanup, untrack } from "solid-js"
 import type { Data } from "@opencode/client/solid"
 import type { ServerSDK } from "@/runtime/server/client"
@@ -11,10 +17,12 @@ import {
   type SessionMessageHandoff,
 } from "./handoff-machine"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { SessionMessageHandoff } from "./handoff-machine"
 
 // Holds each session's optimistic prompt on one server until the server's admission echo, which follows the echoes of
 // the switches it projects. A missed echo ends in a sync instead of a prompt that stays forever.
+/** createSessionMessageHandoffs — documented for Open MAGO Kit API/type reference. */
 export function createSessionMessageHandoffs(input: {
   sdk: Pick<ServerSDK, "connection" | "event">
   data: { session: Pick<Data["session"], "invalidate" | "sync" | "pending" | "message"> }

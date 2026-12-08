@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/util/selection-keys.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { EmbeddedTerminalRenderable, InputRenderable, TextareaRenderable, TextRenderable } from "@opentui/core"
 import { createTestRenderer, ManualClock } from "@opentui/core/testing"

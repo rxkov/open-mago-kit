@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/perf.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Runs the performance scenarios (`crates/tui/tests/all/perf.rs`) and compares two runs.
 //
 //   bun run perf [--runs N] [--out FILE] [scenario...]   build the optimized test binaries, run every scenario (or the

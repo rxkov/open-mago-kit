@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/context/renderer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { lazy, onCleanup, Show, Suspense } from "solid-js"
 import { Slot, usePanel, type Plugin } from "@opencode/plugin/gui"
 import { BuiltinPanel, onIdle, type BuiltinPanelTab } from "@opencode/plugin/gui/builtin"

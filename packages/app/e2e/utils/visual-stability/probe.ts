@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/utils/visual-stability/probe.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Page } from "@playwright/test"
 import { startVisualCapture, stopVisualCapture, type VisualCapture } from "./capture"
 import type { VisualMarker, VisualObservation, VisualProbeResult } from "./model"
@@ -14,6 +20,7 @@ type ProbeWindow<RegionName extends string = string> = Window & {
 
 const captures = new WeakMap<Page, VisualCapture>()
 
+/** startVisualProbe — documented for Open MAGO Kit API/type reference. */
 export async function startVisualProbe<Regions extends Record<string, VisualRegionDefinition>>(
   page: Page,
   regions: Regions,
@@ -222,6 +229,7 @@ export async function startVisualProbe<Regions extends Record<string, VisualRegi
   if (capture) captures.set(page, capture)
 }
 
+/** stopVisualProbe — documented for Open MAGO Kit API/type reference. */
 export async function stopVisualProbe<RegionName extends string = string>(
   page: Page,
 ): Promise<VisualProbeResult<RegionName>> {
@@ -243,6 +251,7 @@ export async function stopVisualProbe<RegionName extends string = string>(
     )
 }
 
+/** markVisualProbe — documented for Open MAGO Kit API/type reference. */
 export async function markVisualProbe(page: Page, label: string) {
   await page.evaluate((label) => {
     const probe = (window as ProbeWindow).__visualStabilityProbe

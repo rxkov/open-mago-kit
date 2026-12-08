@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/forms/text-input/text-input.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, splitProps } from "solid-js"
 import { Field } from "@opencode/ui/field"
 import { Icon } from "@opencode/ui/icon"
@@ -123,8 +129,10 @@ export default {
   },
 }
 
+/** Playground — documented for Open MAGO Kit API/type reference. */
 export const Playground = {}
 
+/** Surfaces — documented for Open MAGO Kit API/type reference. */
 export const Surfaces = {
   args: { placeholder: "Base (default)" },
   render: (args: Controls) => (
@@ -138,6 +146,7 @@ export const Surfaces = {
   ),
 }
 
+/** WithCopyButton — documented for Open MAGO Kit API/type reference. */
 export const WithCopyButton = {
   args: {
     placeholder: "api.example.com/v1",
@@ -147,6 +156,7 @@ export const WithCopyButton = {
   },
 }
 
+/** Controlled — documented for Open MAGO Kit API/type reference. */
 export const Controlled = {
   args: { defaultValue: "Controlled value", placeholder: "Type here…" },
   render: (args: Controls) => {
@@ -169,6 +179,7 @@ export const Controlled = {
   },
 }
 
+/** Appearances — documented for Open MAGO Kit API/type reference. */
 export const Appearances = {
   args: { appearance: "small", placeholder: "Small (24px)" },
   render: (args: Controls) => (
@@ -184,6 +195,7 @@ export const Appearances = {
   ),
 }
 
+/** WithField — documented for Open MAGO Kit API/type reference. */
 export const WithField = {
   parameters: { frameHeight: "500px" },
   args: { placeholder: "Text", showCopyButton: true },
@@ -205,6 +217,7 @@ export const WithField = {
   ),
 }
 
+/** States — documented for Open MAGO Kit API/type reference. */
 export const States = {
   args: { placeholder: "Default" },
   render: (args: Controls) => (

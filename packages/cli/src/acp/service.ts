@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/acp/service.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { OpenCodeClient } from "@opencode/client/effect"
 import { Project } from "@opencode/schema/project"
 import { AbsolutePath } from "@opencode/schema/schema"
@@ -49,6 +55,7 @@ import type { ACPTurn } from "./turn"
 
 const AuthMethodID = "opencode-login"
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly initialize: (input: InitializeRequest) => Effect.Effect<InitializeResponse>
   readonly authenticate: (input: AuthenticateRequest) => Effect.Effect<AuthenticateResponse, ACPError.Failure>
@@ -68,6 +75,7 @@ export interface Interface {
   readonly cancel: (input: CancelNotification) => Effect.Effect<void>
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make(input: {
   readonly client: OpenCodeClient
   readonly connection: ACPConnection.Interface

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/motion/reduced.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 const query = "(prefers-reduced-motion: reduce)"
 
 let source: typeof matchMedia | undefined
@@ -39,6 +45,7 @@ function override(): boolean | undefined {
 
 let attribute: MutationObserver | undefined
 
+/** prefersReducedMotion — documented for Open MAGO Kit API/type reference. */
 export const prefersReducedMotion = (): boolean => override() ?? media()?.matches ?? false
 
 /** Also settle active WAAPI jobs when the preference changes mid-animation. SSR-safe. */

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/range.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Chromium's file loader streams a single byte range but does not supply HTTP range headers. */
 export function previewRange(header: string | null, size: number) {
   if (header === null) return { status: 200, length: size }

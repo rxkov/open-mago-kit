@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/resize-handle.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, onCleanup, splitProps, untrack, type JSX } from "solid-js"
 import {
   INITIAL_RESIZE_HANDLE_STATE,
@@ -11,6 +17,7 @@ import {
   type ResizeHandleState,
 } from "./resize-handle-machine"
 
+/** ResizeHandleProps — documented for Open MAGO Kit API/type reference. */
 export interface ResizeHandleProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onResize"> {
   direction: "horizontal" | "vertical"
   edge?: "start" | "end"
@@ -26,6 +33,7 @@ export interface ResizeHandleProps extends Omit<JSX.HTMLAttributes<HTMLDivElemen
   onDraggingChange?: (dragging: boolean) => void
 }
 
+/** ResizeHandle — documented for Open MAGO Kit API/type reference. */
 export function ResizeHandle(props: ResizeHandleProps) {
   const [local, rest] = splitProps(props, [
     "direction",

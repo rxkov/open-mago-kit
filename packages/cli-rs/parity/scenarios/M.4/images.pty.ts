@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.4/images.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A listed prompt with a pasted image prints its caption under the prompt; the same image named twice prints once.
 // `session.image_preview` is off, so no picture draws.
 import { definePty } from "../../pty/run"

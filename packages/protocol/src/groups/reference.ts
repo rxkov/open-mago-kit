@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/reference.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Location } from "@opencode/schema/location"
 import { Reference } from "@opencode/schema/reference"
 import { Schema, Struct } from "effect"
@@ -19,6 +25,7 @@ const PublicInfo = Schema.Struct({
   source: PublicSource,
 }).annotate({ identifier: "Reference.Info" })
 
+/** ReferenceGroup — documented for Open MAGO Kit API/type reference. */
 export const ReferenceGroup = HttpApiGroup.make("server.reference")
   .add(
     HttpApiEndpoint.get("reference.list", "/api/reference", {

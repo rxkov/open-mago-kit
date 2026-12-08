@@ -1,4 +1,11 @@
+/**
+ * @file packages/app/src/shell/titlebar/mobile-tabs-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The drawer's exit transition takes 200ms; Settings opens anyway if it never reports the end.
+/** MOBILE_TABS_CLOSE_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const MOBILE_TABS_CLOSE_TIMEOUT_MS = 500
 
 /**
@@ -11,6 +18,7 @@ export type MobileTabsState =
   | { readonly status: "closing-to-settings"; readonly attempt: number }
   | { readonly status: "disposed" }
 
+/** MobileTabsEvent — documented for Open MAGO Kit API/type reference. */
 export type MobileTabsEvent =
   /** The drawer asks to open or close (trigger, swipe, outside tap, Escape). */
   | { readonly type: "drawer.changed"; readonly open: boolean }
@@ -23,16 +31,19 @@ export type MobileTabsEvent =
   | { readonly type: "viewport.changed"; readonly mobile: boolean }
   | { readonly type: "disposed" }
 
+/** MobileTabsEffect — documented for Open MAGO Kit API/type reference. */
 export type MobileTabsEffect =
   | { readonly type: "timer.start"; readonly attempt: number; readonly timeoutMs: number }
   | { readonly type: "timer.clear" }
   | { readonly type: "settings.open" }
 
+/** MobileTabsTransition — documented for Open MAGO Kit API/type reference. */
 export type MobileTabsTransition = {
   readonly state: MobileTabsState
   readonly effects: readonly MobileTabsEffect[]
 }
 
+/** INITIAL_MOBILE_TABS_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_MOBILE_TABS_STATE: MobileTabsState = Object.freeze({ status: "closed", attempt: 0 })
 
 const DISPOSED: MobileTabsState = Object.freeze({ status: "disposed" })
@@ -43,6 +54,7 @@ const CLEAR: readonly MobileTabsEffect[] = [{ type: "timer.clear" }]
 
 const OPEN_SETTINGS: readonly MobileTabsEffect[] = [{ type: "timer.clear" }, { type: "settings.open" }]
 
+/** transitionMobileTabs — documented for Open MAGO Kit API/type reference. */
 export function transitionMobileTabs(state: MobileTabsState, event: MobileTabsEvent): MobileTabsTransition {
   if (state.status === "disposed") return unchanged(state)
   const closing = state.status === "closing-to-settings"
@@ -93,6 +105,7 @@ export function transitionMobileTabs(state: MobileTabsState, event: MobileTabsEv
   return { state: { status: "closed", attempt: state.attempt }, effects: closing ? OPEN_SETTINGS : NONE }
 }
 
+/** selectMobileTabsOpen — documented for Open MAGO Kit API/type reference. */
 export function selectMobileTabsOpen(state: MobileTabsState) {
   return state.status === "open"
 }

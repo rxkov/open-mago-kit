@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/i18n/es.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   title: "Detalles de la sesión",
   tooltip: "Resumen",

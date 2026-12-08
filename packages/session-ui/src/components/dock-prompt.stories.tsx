@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/dock-prompt.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { DockPrompt } from "./dock-prompt"
 
@@ -16,6 +22,7 @@ export default {
   },
 }
 
+/** Question — documented for Open MAGO Kit API/type reference. */
 export const Question = {
   args: { prompt: "Which Session layout should I implement?", hint: "Select one answer" },
   render: (args: { experimental: boolean; prompt: string; hint: string }) => (
@@ -49,6 +56,7 @@ export const Question = {
   ),
 }
 
+/** Permission — documented for Open MAGO Kit API/type reference. */
 export const Permission = {
   args: { command: "npm publish --tag canary" },
   render: (args: { experimental: boolean; command: string }) => (

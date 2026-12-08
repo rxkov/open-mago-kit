@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/plugin-gui-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { BridgePluginGui, BridgePluginGuis } from "@opencode/plugin/gui/host"
 import {

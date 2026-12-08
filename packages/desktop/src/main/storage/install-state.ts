@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/storage/install-state.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function hasExistingAppState(entries: Array<{ name: string; directory: boolean }>) {
   return entries.some((entry) => {
     if (entry.name === "opencode.settings") return true

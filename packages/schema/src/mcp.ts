@@ -1,9 +1,16 @@
+/**
+ * @file packages/schema/src/mcp.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Mcp from "./mcp.js"
 
 import { Schema } from "effect"
 import { optional, PositiveInt } from "./schema.js"
 import { IntegrationID } from "./integration-id.js"
 
+/** TimeoutConfig — documented for Open MAGO Kit API/type reference. */
 export class TimeoutConfig extends Schema.Class<TimeoutConfig>("Mcp.TimeoutConfig")({
   startup: PositiveInt.pipe(optional).annotate({
     description: "Maximum time in milliseconds to establish and initialize the MCP server.",
@@ -16,13 +23,16 @@ export class TimeoutConfig extends Schema.Class<TimeoutConfig>("Mcp.TimeoutConfi
   }),
 }) {}
 
+/** Protocol — documented for Open MAGO Kit API/type reference. */
 export type Protocol = typeof Protocol.Type
+/** Protocol — documented for Open MAGO Kit API/type reference. */
 export const Protocol = Schema.Literals(["legacy", "auto", "2026-07-28"]).annotate({
   identifier: "Mcp.Protocol",
   description:
     'MCP protocol negotiation. "auto" (default) probes for the 2026-07-28 revision and falls back to legacy when the server does not support it. "legacy" opens with the initialize handshake and speaks protocol revisions up to 2025-11-25. "2026-07-28" requires that revision and fails otherwise.',
 })
 
+/** LocalConfig — documented for Open MAGO Kit API/type reference. */
 export class LocalConfig extends Schema.Class<LocalConfig>("Mcp.LocalConfig")({
   type: Schema.Literal("local"),
   command: Schema.String.pipe(Schema.Array),
@@ -42,6 +52,7 @@ export class LocalConfig extends Schema.Class<LocalConfig>("Mcp.LocalConfig")({
   }),
 }) {}
 
+/** OAuthConfig — documented for Open MAGO Kit API/type reference. */
 export class OAuthConfig extends Schema.Class<OAuthConfig>("Mcp.OAuthConfig")({
   client_id: Schema.String.pipe(optional),
   client_secret: Schema.String.pipe(optional),
@@ -54,6 +65,7 @@ export class OAuthConfig extends Schema.Class<OAuthConfig>("Mcp.OAuthConfig")({
   }),
 }) {}
 
+/** RemoteConfig — documented for Open MAGO Kit API/type reference. */
 export class RemoteConfig extends Schema.Class<RemoteConfig>("Mcp.RemoteConfig")({
   type: Schema.Literal("remote"),
   url: Schema.String,
@@ -71,7 +83,9 @@ export class RemoteConfig extends Schema.Class<RemoteConfig>("Mcp.RemoteConfig")
   }),
 }) {}
 
+/** ServerConfig — documented for Open MAGO Kit API/type reference. */
 export const ServerConfig = Schema.Union([LocalConfig, RemoteConfig]).pipe(Schema.toTaggedUnion("type"))
+/** ServerConfig — documented for Open MAGO Kit API/type reference. */
 export type ServerConfig = typeof ServerConfig.Type
 
 const Connected = Schema.Struct({ status: Schema.Literal("connected") }).annotate({
@@ -90,7 +104,9 @@ const NeedsAuth = Schema.Struct({ status: Schema.Literal("needs_auth"), error: S
   identifier: "Mcp.Status.NeedsAuth",
 })
 
+/** Status — documented for Open MAGO Kit API/type reference. */
 export type Status = typeof Status.Type
+/** Status — documented for Open MAGO Kit API/type reference. */
 export const Status = Schema.Union([Connected, Pending, Disabled, Failed, NeedsAuth]).pipe(
   Schema.toTaggedUnion("status"),
 )
@@ -110,9 +126,12 @@ export const SubscriptionStatus = Schema.Union([
     error: Schema.Struct({ code: Schema.Number, message: Schema.String }),
   }),
 ]).annotate({ identifier: "Mcp.SubscriptionStatus" })
+/** SubscriptionStatus — documented for Open MAGO Kit API/type reference. */
 export type SubscriptionStatus = typeof SubscriptionStatus.Type
 
+/** Server — documented for Open MAGO Kit API/type reference. */
 export interface Server extends Schema.Schema.Type<typeof Server> {}
+/** Server — documented for Open MAGO Kit API/type reference. */
 export const Server = Schema.Struct({
   name: Schema.String,
   status: Status,
@@ -123,7 +142,9 @@ export const Server = Schema.Struct({
   integrationID: optional(IntegrationID),
 }).annotate({ identifier: "Mcp.Server" })
 
+/** Resource — documented for Open MAGO Kit API/type reference. */
 export interface Resource extends Schema.Schema.Type<typeof Resource> {}
+/** Resource — documented for Open MAGO Kit API/type reference. */
 export const Resource = Schema.Struct({
   server: Schema.String,
   name: Schema.String,
@@ -132,7 +153,9 @@ export const Resource = Schema.Struct({
   mimeType: optional(Schema.String),
 }).annotate({ identifier: "Mcp.Resource" })
 
+/** ResourceTemplate — documented for Open MAGO Kit API/type reference. */
 export interface ResourceTemplate extends Schema.Schema.Type<typeof ResourceTemplate> {}
+/** ResourceTemplate — documented for Open MAGO Kit API/type reference. */
 export const ResourceTemplate = Schema.Struct({
   server: Schema.String,
   name: Schema.String,
@@ -141,12 +164,15 @@ export const ResourceTemplate = Schema.Struct({
   mimeType: optional(Schema.String),
 }).annotate({ identifier: "Mcp.ResourceTemplate" })
 
+/** ResourceCatalog — documented for Open MAGO Kit API/type reference. */
 export interface ResourceCatalog extends Schema.Schema.Type<typeof ResourceCatalog> {}
+/** ResourceCatalog — documented for Open MAGO Kit API/type reference. */
 export const ResourceCatalog = Schema.Struct({
   resources: Schema.Array(Resource),
   templates: Schema.Array(ResourceTemplate),
 }).annotate({ identifier: "Mcp.ResourceCatalog" })
 
+/** ResourceContentPart — documented for Open MAGO Kit API/type reference. */
 export const ResourceContentPart = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("text"),
@@ -161,9 +187,12 @@ export const ResourceContentPart = Schema.Union([
     mimeType: optional(Schema.String),
   }),
 ]).pipe(Schema.toTaggedUnion("type"), Schema.annotate({ identifier: "Mcp.ResourceContentPart" }))
+/** ResourceContentPart — documented for Open MAGO Kit API/type reference. */
 export type ResourceContentPart = typeof ResourceContentPart.Type
 
+/** ResourceContent — documented for Open MAGO Kit API/type reference. */
 export interface ResourceContent extends Schema.Schema.Type<typeof ResourceContent> {}
+/** ResourceContent — documented for Open MAGO Kit API/type reference. */
 export const ResourceContent = Schema.Struct({
   server: Schema.String,
   uri: Schema.String,

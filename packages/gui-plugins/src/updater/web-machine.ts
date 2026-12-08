@@ -1,4 +1,10 @@
 /**
+ * @file packages/gui-plugins/src/updater/web-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * The web app's update lifecycle. The server's service worker precaches the app, so a new build installs in the
  * background and then waits until every window closes, which an installed app (PWA) rarely does. This machine finds
  * that build, offers it, and moves every window to it on request.
@@ -38,6 +44,7 @@ export type WebUpdateState =
   | (Meta & { readonly status: "error"; readonly message: string })
   | { readonly status: "disposed" }
 
+/** WebUpdateEvent — documented for Open MAGO Kit API/type reference. */
 export type WebUpdateEvent =
   | { readonly type: "registered"; readonly worker: WebWorker }
   | { readonly type: "check.requested"; readonly manual: boolean; readonly at: number }
@@ -56,6 +63,7 @@ export type WebUpdateEvent =
   | { readonly type: "controller.changed" }
   | { readonly type: "disposed" }
 
+/** WebUpdateEffect — documented for Open MAGO Kit API/type reference. */
 export type WebUpdateEffect =
   /** Ask the server for a newer service worker; `check.timeout` answers once `CHECK_TIMEOUT_MS` passes. */
   | { readonly type: "update"; readonly attempt: number }
@@ -70,6 +78,7 @@ export type WebUpdateEffect =
   | { readonly type: "report"; readonly result: "up-to-date" }
   | { readonly type: "report"; readonly result: "failed"; readonly message: string }
 
+/** WebUpdateTransition — documented for Open MAGO Kit API/type reference. */
 export type WebUpdateTransition = { readonly state: WebUpdateState; readonly effects: readonly WebUpdateEffect[] }
 
 /** Automatic checks (focus, network, timer) closer together than this ask once. A user's check always runs. */
@@ -81,8 +90,10 @@ export const AUTO_CHECK_SPACING_MS = 60_000
  */
 export const CHECK_TIMEOUT_MS = 60_000
 
+/** initialWebUpdate — documented for Open MAGO Kit API/type reference. */
 export const initialWebUpdate: WebUpdateState = { status: "unavailable" }
 
+/** transitionWebUpdate — documented for Open MAGO Kit API/type reference. */
 export function transitionWebUpdate(state: WebUpdateState, event: WebUpdateEvent): WebUpdateTransition {
   if (state.status === "disposed") return unchanged(state)
 

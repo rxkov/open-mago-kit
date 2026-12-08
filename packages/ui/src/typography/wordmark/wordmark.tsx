@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/typography/wordmark/wordmark.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show, type JSX } from "solid-js"
 import { uuid } from "@opencode/util/uuid"
 
@@ -9,6 +15,7 @@ type WordmarkProps = {
   style?: JSX.CSSProperties
 }
 
+/** Wordmark — documented for Open MAGO Kit API/type reference. */
 export function Wordmark(props: WordmarkProps) {
   const id = uuid()
 

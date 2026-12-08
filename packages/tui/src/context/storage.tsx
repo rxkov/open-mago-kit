@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/context/storage.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { batch, createContext, onCleanup, useContext, type ParentProps } from "solid-js"
 import { createStore, produce, reconcile, type Store } from "solid-js/store"
 import path from "path"
@@ -16,6 +22,7 @@ type Options<Value extends object> = {
 type Entry<Value extends object> = readonly [Store<Value>, (mutation: (draft: Value) => void) => Promise<void>]
 type MemoryEntry<Value extends object> = readonly [Store<Value>, (mutation: (draft: Value) => void) => void]
 
+/** Storage — documented for Open MAGO Kit API/type reference. */
 export interface Storage {
   store<Value extends object>(
     key: string,
@@ -45,6 +52,7 @@ function segment(value: string) {
   return value
 }
 
+/** createStorage — documented for Open MAGO Kit API/type reference. */
 export function createStorage(root: string, channel: string) {
   const entries = new Map<string, { readonly value: Entry<object>; readonly reload: () => void }>()
   const memories = new Map<string, MemoryEntry<object>>()
@@ -133,18 +141,21 @@ export function createStorage(root: string, channel: string) {
 
 const Context = createContext<Storage>()
 
+/** StorageProvider — documented for Open MAGO Kit API/type reference. */
 export function StorageProvider(props: ParentProps) {
   const result = createStorage(useTuiPaths().state, useTuiApp().channel)
   onCleanup(result.close)
   return <Context.Provider value={result.storage}>{props.children}</Context.Provider>
 }
 
+/** useStorage — documented for Open MAGO Kit API/type reference. */
 export function useStorage() {
   const storage = useContext(Context)
   if (!storage) throw new Error("StorageProvider is missing")
   return storage
 }
 
+/** useStorageOptional — documented for Open MAGO Kit API/type reference. */
 export function useStorageOptional() {
   return useContext(Context)
 }

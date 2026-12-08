@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/file-type-icon.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { chooseIconName } from "@opencode/ui/icons/file-type-name"
 import { For, Show } from "solid-js"
 import { docsFileIcons } from "./docs-file-icons"

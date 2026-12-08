@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/util/error-summary.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { ErrorSummary } from "../../src/util/error-summary"
 

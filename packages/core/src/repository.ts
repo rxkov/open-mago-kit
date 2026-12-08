@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/repository.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "path"
 import { fileURLToPath } from "url"
 import { Schema } from "effect"
@@ -12,17 +18,21 @@ type BaseReference = {
   readonly label: string
 }
 
+/** RemoteReference — documented for Open MAGO Kit API/type reference. */
 export type RemoteReference = BaseReference & {
   readonly protocol?: string
 }
 
+/** FileReference — documented for Open MAGO Kit API/type reference. */
 export type FileReference = BaseReference & {
   readonly host: "file"
   readonly protocol: "file:"
 }
 
+/** Reference — documented for Open MAGO Kit API/type reference. */
 export type Reference = RemoteReference | FileReference
 
+/** InvalidReferenceError — documented for Open MAGO Kit API/type reference. */
 export class InvalidReferenceError extends Schema.TaggedError<InvalidReferenceError>()(
   "RepositoryInvalidReferenceError",
   {
@@ -31,6 +41,7 @@ export class InvalidReferenceError extends Schema.TaggedError<InvalidReferenceEr
   },
 ) {}
 
+/** UnsupportedLocalRepositoryError — documented for Open MAGO Kit API/type reference. */
 export class UnsupportedLocalRepositoryError extends Schema.TaggedError<UnsupportedLocalRepositoryError>()(
   "RepositoryUnsupportedLocalRepositoryError",
   {
@@ -39,11 +50,13 @@ export class UnsupportedLocalRepositoryError extends Schema.TaggedError<Unsuppor
   },
 ) {}
 
+/** InvalidBranchError — documented for Open MAGO Kit API/type reference. */
 export class InvalidBranchError extends Schema.TaggedError<InvalidBranchError>()("RepositoryInvalidBranchError", {
   branch: Schema.String,
   message: Schema.String,
 }) {}
 
+/** parse — documented for Open MAGO Kit API/type reference. */
 export function parse(input: string): Reference | undefined {
   const cleaned = normalizeInput(input)
   if (!cleaned) return
@@ -75,6 +88,7 @@ export function parse(input: string): Reference | undefined {
   }
 }
 
+/** parseRemote — documented for Open MAGO Kit API/type reference. */
 export function parseRemote(input: string): RemoteReference {
   const reference = parse(input)
   if (!reference) {
@@ -92,6 +106,7 @@ export function parseRemote(input: string): RemoteReference {
   return reference
 }
 
+/** validateBranch — documented for Open MAGO Kit API/type reference. */
 export function validateBranch(branch: string): void {
   if (/^[A-Za-z0-9/_.-]+$/.test(branch) && !branch.startsWith("-") && !branch.includes("..")) return
   throw new InvalidBranchError({
@@ -100,10 +115,12 @@ export function validateBranch(branch: string): void {
   })
 }
 
+/** isFile — documented for Open MAGO Kit API/type reference. */
 export function isFile(reference: Reference): reference is FileReference {
   return reference.protocol === "file:"
 }
 
+/** isRemote — documented for Open MAGO Kit API/type reference. */
 export function isRemote(reference: Reference): reference is RemoteReference {
   return !isFile(reference)
 }
@@ -118,10 +135,12 @@ export function cachePath(root: string, reference: Reference, branch?: string): 
   return branch ? `${base}@${encodeURIComponent(branch)}` : base
 }
 
+/** cacheIdentity — documented for Open MAGO Kit API/type reference. */
 export function cacheIdentity(reference: Reference): string {
   return `${reference.host}/${reference.path}`
 }
 
+/** same — documented for Open MAGO Kit API/type reference. */
 export function same(left: Reference, right: Reference): boolean {
   return cacheIdentity(left) === cacheIdentity(right)
 }

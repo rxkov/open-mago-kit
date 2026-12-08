@@ -1,6 +1,13 @@
+/**
+ * @file packages/gui-plugins/src/btw/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Longest one answer may take before it fails with Retry; a stalled connection never settles on its own. */
 export const BTW_GENERATE_TIMEOUT_MS = 300_000
 
+/** BtwChatModel — documented for Open MAGO Kit API/type reference. */
 export type BtwChatModel = {
   readonly providerID: string
   readonly id: string
@@ -55,6 +62,7 @@ export type BtwState =
 
 type ActiveState = Extract<BtwState, { status: "active" }>
 
+/** BtwEvent — documented for Open MAGO Kit API/type reference. */
 export type BtwEvent =
   | {
       readonly type: "chat.asked"
@@ -125,15 +133,18 @@ export type BtwEffect =
   /** Ends the attempt's request, if it still runs, and clears its timeout. */
   | { readonly type: "abort"; readonly attempt: number }
 
+/** BtwTransition — documented for Open MAGO Kit API/type reference. */
 export type BtwTransition = {
   readonly state: BtwState
   readonly effects: readonly BtwEffect[]
 }
 
+/** createBtwState — documented for Open MAGO Kit API/type reference. */
 export function createBtwState(): BtwState {
   return { status: "active", issued: 0, sessions: new Map() }
 }
 
+/** transitionBtw — documented for Open MAGO Kit API/type reference. */
 export function transitionBtw(state: BtwState, event: BtwEvent): BtwTransition {
   if (state.status === "disposed") return next(state)
 
@@ -185,11 +196,13 @@ export function transitionBtw(state: BtwState, event: BtwEvent): BtwTransition {
   ])
 }
 
+/** BtwTabView — documented for Open MAGO Kit API/type reference. */
 export type BtwTabView =
   | { readonly status: "loading" }
   | { readonly status: "missing" }
   | { readonly status: "ready"; readonly question: string }
 
+/** BtwChatView — documented for Open MAGO Kit API/type reference. */
 export type BtwChatView =
   | { readonly phase: "loading" }
   | { readonly phase: "missing" }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/uz.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "Koʻrib chiqish",
   "tab.count.one": "{{count}} ta fayl o‘zgardi",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/compaction.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionCompaction from "./compaction.js"
 
 import {
@@ -43,6 +49,7 @@ import { SessionStore } from "./store.js"
 import { contentFilterError, toSessionError } from "./to-session-error.js"
 import { SessionUsage } from "./usage.js"
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = {
   auto: boolean
   /** Room kept free below the model's limits before compacting: a share such as "20%", or tokens. Unset keeps 15%, and at least 16k, free. */
@@ -53,6 +60,7 @@ export type Settings = {
   background: boolean
 }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export type Editor = {
   configure: (settings: Partial<Settings>) => void
 }
@@ -60,18 +68,21 @@ export type Editor = {
 /** A prompt's size: `measured` is what the provider reported at the latest response, `estimated` is the text since. */
 export type Estimate = { readonly measured: number; readonly estimated: number }
 
+/** Trigger — documented for Open MAGO Kit API/type reference. */
 export type Trigger =
   /** `overflow`: the provider just rejected this context as too long. `estimate` is `estimatePrompt(context)`. */
   | { readonly reason: "auto" | "overflow"; readonly context: SessionContext.Loaded; readonly estimate?: Estimate }
   /** `inputID` is the `/compact` inbox item, whose message shows the outcome. */
   | { readonly reason: "manual"; readonly context: SessionContext.Loaded; readonly inputID: SessionMessage.ID }
 
+/** Outcome — documented for Open MAGO Kit API/type reference. */
 export type Outcome =
   /** Only `auto` skips: the context fits, or automatic compaction is off. */
   | { readonly status: "skipped" }
   | { readonly status: "completed" }
   | { readonly status: "failed"; readonly error: SessionError.Error }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   readonly compact: (trigger: Trigger) => Effect.Effect<Outcome>
   /**
@@ -84,6 +95,7 @@ export interface Interface extends State.Transformable<Editor> {
   ) => Effect.Effect<void, E>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/SessionCompaction") {}
 
 /**
@@ -253,6 +265,7 @@ const NUDGE =
 /** Summaries written with the previous template carry this catch-all heading. */
 const LEGACY_HEADING = "## Additional Context"
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -999,6 +1012,7 @@ export const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,
@@ -1172,6 +1186,7 @@ export const recentUserMessages = (
 
 const total = (estimate: Estimate) => estimate.measured + estimate.estimated
 
+/** estimateContext — documented for Open MAGO Kit API/type reference. */
 export const estimateContext = (context: SessionContext.Loaded) => total(estimatePrompt(context))
 
 /** The size of the prompt `context` sends. */

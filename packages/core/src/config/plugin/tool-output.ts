@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/plugin/tool-output.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigToolOutputPlugin from "./tool-output.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -6,6 +12,7 @@ import { Config } from "../../config.js"
 import { ToolOutput } from "../../tool-output.js"
 import { ConfigEntryObserver } from "./entry-observer.js"
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.config.tool-output",
   effect: Effect.fn(function* (ctx) {

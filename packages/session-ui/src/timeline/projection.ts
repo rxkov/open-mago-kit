@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/projection.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   ModelRef,
   SessionMessageAssistant,
@@ -35,8 +41,10 @@ import {
   type TurnThinkingPlacement,
 } from "./turn-phase-machine"
 
+/** PartGroup — documented for Open MAGO Kit API/type reference. */
 export { TimelineRow, type PartGroup, type PartRef, type TimelineRowMap, type TurnPhase }
 
+/** ReasoningMode — documented for Open MAGO Kit API/type reference. */
 export type ReasoningMode = "hidden" | "compact" | "full"
 
 type Notice = Exclude<SessionMessageInfo, { type: "user" | "assistant" | "shell" | "idle" }>
@@ -90,6 +98,7 @@ const decodeErrorDetails = Schema.decodeUnknownOption(
   Schema.Struct({ type: lenient(Schema.String), message: lenient(Schema.String), code: lenient(Schema.String) }),
 )
 
+/** TimelineProjectionInput — documented for Open MAGO Kit API/type reference. */
 export type TimelineProjectionInput = {
   sessionMessages: SessionMessageInfo[]
   status: SessionStatus
@@ -103,6 +112,7 @@ export type TimelineProjectionInput = {
   previousRows?: TimelineRow.TimelineRow[]
 }
 
+/** createTimelineProjection — documented for Open MAGO Kit API/type reference. */
 export function createTimelineProjection(input: TimelineProjectionInput) {
   const sessionMessageByID = new Map(input.sessionMessages.map((message) => [message.id, message] as const))
 
@@ -147,6 +157,7 @@ export function createTimelineProjection(input: TimelineProjectionInput) {
   }
 }
 
+/** createReactiveTimelineProjection — documented for Open MAGO Kit API/type reference. */
 export function createReactiveTimelineProjection(input: {
   sessionMessages: Accessor<SessionMessageInfo[]>
   status: Accessor<SessionStatus>
@@ -269,6 +280,7 @@ export function createReactiveTimelineProjection(input: {
 }
 
 export namespace Timeline {
+  /** constructSessionMessageRows — documented for Open MAGO Kit API/type reference. */
   export function constructSessionMessageRows(
     messages: SessionMessageInfo[],
     showReasoning: boolean,
@@ -531,6 +543,7 @@ export namespace Timeline {
     }
   }
 
+  /** constructMessageRows — documented for Open MAGO Kit API/type reference. */
   export function constructMessageRows(
     userMessage: SessionMessageUser | undefined,
     turnID: string,
@@ -666,6 +679,7 @@ export namespace Timeline {
     return rows
   }
 
+  /** resolveContent — documented for Open MAGO Kit API/type reference. */
   export function resolveContent(message: SessionMessageInfo | undefined, partID: string): Content | undefined {
     if (message?.type !== "assistant") return undefined
     const ordinals = { text: 0, reasoning: 0 }
@@ -677,6 +691,7 @@ export namespace Timeline {
     }
   }
 
+  /** contentEntries — documented for Open MAGO Kit API/type reference. */
   export function contentEntries(message: SessionMessageAssistant) {
     const ordinals = { text: 0, reasoning: 0 }
 
@@ -832,6 +847,7 @@ function groupMessages(rows: TimelineRow.TimelineRow[], detail: TimelineDetail, 
   }, [])
 }
 
+/** reuseTimelineRows — documented for Open MAGO Kit API/type reference. */
 export function reuseTimelineRows(previous: TimelineRow.TimelineRow[] | undefined, rows: TimelineRow.TimelineRow[]) {
   if (!previous?.length) return rows
   const byKey = new Map(previous.map((row) => [TimelineRow.key(row), row] as const))
@@ -1124,6 +1140,7 @@ function toolGroupType(
   return undefined
 }
 
+/** reasoningHeading — documented for Open MAGO Kit API/type reference. */
 export function reasoningHeading(text: string): string | undefined {
   const markdown = text.replace(/\r\n?/g, "\n")
   const html = lastHeading(markdown, /<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/gi, (value) => value.replace(/<[^>]+>/g, " "))
@@ -1162,6 +1179,7 @@ function cleanHeading(value: string) {
     .trim()
 }
 
+/** unwrapErrorMessage — documented for Open MAGO Kit API/type reference. */
 export function unwrapErrorMessage(message: string) {
   const text = message.replace(/^Error:\s*/, "").trim()
   const parse = (value: string) => Option.getOrUndefined(decodeJson(value))

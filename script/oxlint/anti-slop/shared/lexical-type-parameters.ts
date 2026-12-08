@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/shared/lexical-type-parameters.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ESTree } from "@oxlint/plugins";
 
 type VisitorKeys = Readonly<Record<string, readonly string[]>>;

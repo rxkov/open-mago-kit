@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/tool-history.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Message, ToolCallPart, ToolResultPart } from "../src/schema/messages.js"
 import { normalizeToolHistory } from "../src/tool-history.js"

@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""
+Module: packages/mago-kit-ui/src/recon/email_report.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from datetime import UTC, datetime
 from urllib import parse
 

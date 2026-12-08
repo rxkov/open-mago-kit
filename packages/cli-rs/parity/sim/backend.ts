@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/sim/backend.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The backend driver: answers the simulated provider's model calls (`llm.request`) over the server's drive backend
 // endpoint (packages/simulation/src/backend/simulated-provider.ts).
 import { Schema } from "effect"
@@ -6,11 +12,14 @@ import { Backend, JsonRpc } from "@opencode/protocol/simulation"
 // The items stream in order. At `{ hold: name }` the reply waits, its step still running, until the scenario's
 // `{ release: name }` step; the items before it are sent first. `finish: false` sends no `llm.finish`, for a reply
 // whose items already end the call (a provider error).
+/** Reply — documented for Open MAGO Kit API/type reference. */
 export type Reply = { items: (Backend.Item | { hold: string })[]; finish?: Backend.FinishReason | false }
 
+/** Invocation — documented for Open MAGO Kit API/type reference. */
 export type Invocation = { id: string; url: string; body: unknown }
 
 // `answer` returns the reply for each invocation, in the order they arrive.
+/** startBackend — documented for Open MAGO Kit API/type reference. */
 export async function startBackend(url: string, answer: (invocation: Invocation) => Reply) {
   const socket = new WebSocket(url)
   await new Promise((resolve, reject) => {

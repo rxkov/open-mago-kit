@@ -1,7 +1,14 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/step-failed.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A failed step prints the error and exits 1.
 import { defineCli } from "../../cli/run"
 import { event, server } from "./fixture"
 
+/** failed — documented for Open MAGO Kit API/type reference. */
 export const failed = [
   event(
     "session.step.started",

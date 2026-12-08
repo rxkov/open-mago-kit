@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/html-cache.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { createMiddleware } from "@solidjs/start/middleware"
 import { getRequestEvent } from "solid-js/web"
 import { background, edgeCache } from "~/lib/edge-cache"
@@ -53,6 +59,7 @@ export function responseClass(path: string, method: string) {
   if (page && !page.draft) return "page"
 }
 
+/** htmlCache — documented for Open MAGO Kit API/type reference. */
 export const htmlCache: Middleware = async (event, next) => {
   const fetchEvent = getRequestEvent()
   if (!fetchEvent) return next()

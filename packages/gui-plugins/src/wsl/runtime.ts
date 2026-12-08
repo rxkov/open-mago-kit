@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/wsl/runtime.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { spawn } from "node:child_process"
 import { existsSync } from "node:fs"
 import { join } from "node:path"
@@ -5,11 +11,13 @@ import type { MainContext } from "@opencode/plugin/gui/main"
 import type { WslDistroProbe, WslInstalledDistro, WslOnlineDistro, WslRuntimeCheck } from "./contract"
 import { discoverScript, installScript, parseVersion, versionScript } from "./remote-cli"
 
+/** WslCommandLine — documented for Open MAGO Kit API/type reference. */
 export type WslCommandLine = {
   stream: "stdout" | "stderr"
   text: string
 }
 
+/** WslCommandResult — documented for Open MAGO Kit API/type reference. */
 export type WslCommandResult = {
   code: number | null
   signal: NodeJS.Signals | null
@@ -17,6 +25,7 @@ export type WslCommandResult = {
   stderr: string
 }
 
+/** RunWslOptions — documented for Open MAGO Kit API/type reference. */
 export type RunWslOptions = {
   signal?: AbortSignal
   /**
@@ -30,23 +39,27 @@ export type RunWslOptions = {
   timeoutMs?: number
 }
 
+/** WslCliBuild — documented for Open MAGO Kit API/type reference. */
 export type WslCliBuild = {
   version: string
   binary?: string
 }
 
+/** WslRuntime — documented for Open MAGO Kit API/type reference. */
 export type WslRuntime = ReturnType<typeof createWslRuntime>
 
 const DEFAULT_WSL_TIMEOUT_MS = 20_000
 
 const DEFAULT_WSL_INSTALL_TIMEOUT_MS = 15 * 60_000
 
+/** wslArgs — documented for Open MAGO Kit API/type reference. */
 export function wslArgs(args: string[], distro?: string | null, user?: string | null) {
   // `--` hands the command line to the distro's default shell, which expands `$VAR` and `$(...)`
   // inside our inline scripts before `sh -lc` ever runs them. `--exec` runs the command directly.
   return [...(distro ? ["-d", distro] : []), ...(user ? ["--user", user] : []), "--exec", ...args]
 }
 
+/** wslCliInstallCommand — documented for Open MAGO Kit API/type reference. */
 export function wslCliInstallCommand(cli: WslCliBuild) {
   return installScript({
     version: cli.version,
@@ -54,6 +67,7 @@ export function wslCliInstallCommand(cli: WslCliBuild) {
   })
 }
 
+/** summarize — documented for Open MAGO Kit API/type reference. */
 export function summarize(value: string) {
   return value
     .split(/\r?\n/g)
@@ -62,6 +76,7 @@ export function summarize(value: string) {
     .join("\n")
 }
 
+/** shellEscape — documented for Open MAGO Kit API/type reference. */
 export function shellEscape(value: string) {
   return `'${value.replace(/'/g, `'"'"'`)}'`
 }

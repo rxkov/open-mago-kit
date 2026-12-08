@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.6b/message-actions.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Message Actions from the timeline (#65903): the search box sits in the title row, and typing filters the actions;
 // escape closes the dialog.
 import { assistant, defineApp, session, user } from "../../lib/app"

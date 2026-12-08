@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/shell/parse.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ShellParse from "./parse.js"
 
 import { Effect, Result, Schema } from "effect"
@@ -13,11 +19,13 @@ const CWD = new Set(["cd", "chdir", "popd", "pushd", "push-location", "set-locat
 const POWERSHELL_LITERAL_FLAG_RE = /^-(?:lp|l(?:i(?:t(?:e(?:r(?:a(?:l(?:p(?:a(?:t(?:h)?)?)?)?)?)?)?)?)?)?|psp(?:a(?:t(?:h)?)?)?):?$/i
 const POWERSHELL_STACK_FLAG_RE = /^-(?:stack(?:name|nam|na|n)?|st):?$/i
 
+/** Result — documented for Open MAGO Kit API/type reference. */
 export type Result = {
   commands: Array<{ resource: string; save: string }>
   directories: string[]
 }
 
+/** OpaqueError — documented for Open MAGO Kit API/type reference. */
 export class OpaqueError extends Schema.TaggedError<OpaqueError>()("ShellParse.OpaqueError", {
   reason: Schema.String,
 }) {
@@ -167,6 +175,7 @@ const ARITY: Record<string, number> = {
 }
 const PREFIX_LENGTH = Math.max(...Object.values(ARITY))
 
+/** scan — documented for Open MAGO Kit API/type reference. */
 export function scan(
   command: string,
   shell: string,

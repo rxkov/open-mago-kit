@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/happydom.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { GlobalRegistrator } from "@happy-dom/global-registrator"
 
 GlobalRegistrator.register()

@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_stix_bundle.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from intel.stix_bundle import build_stix_bundle
 
 

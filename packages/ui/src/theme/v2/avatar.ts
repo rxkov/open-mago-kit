@@ -1,8 +1,15 @@
+/**
+ * @file packages/ui/src/theme/v2/avatar.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { V2ColorValue } from "../types"
 
 /** Fixed project avatar colors (OC-2); theme-independent like v1 `avatar-background-*`. */
 export const V2_AVATAR_FG = "#ffffffff"
 
+/** V2_AVATAR_LIGHT — documented for Open MAGO Kit API/type reference. */
 export const V2_AVATAR_LIGHT: Record<string, V2ColorValue> = {
   "v2-avatar-fg": V2_AVATAR_FG,
   "v2-avatar-bg-orange": "#ee7330ff",
@@ -25,6 +32,7 @@ export const V2_AVATAR_LIGHT: Record<string, V2ColorValue> = {
   "v2-avatar-border-gray": "#3a3a3aff",
 }
 
+/** V2_AVATAR_DARK — documented for Open MAGO Kit API/type reference. */
 export const V2_AVATAR_DARK: Record<string, V2ColorValue> = {
   "v2-avatar-fg": V2_AVATAR_FG,
   "v2-avatar-bg-orange": "#723d22ff",

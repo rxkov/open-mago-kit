@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/open-source-fork.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Rich } from "./rich-text"
 import { rich } from "~/i18n/rich"
 import { useI18n } from "~/context/i18n"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/tui/prompt-interrupt-status.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { RGBA } from "@opentui/core"
 import { testRender } from "@opentui/solid"

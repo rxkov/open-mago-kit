@@ -1,3 +1,9 @@
+/**
+ * @file .opencode/tool/github-pr-search.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /// <reference path="../env.d.ts" />
 import { tool } from "@opencode/plugin"
 async function githubFetch(endpoint: string, options: RequestInit = {}) {

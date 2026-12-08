@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/sources/sources-expand-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   COLLAPSE_SOURCES_EXPAND_EVENT,

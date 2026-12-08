@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/state/layout.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { orthogonalPathPoints, translateDiagramBounds, type DiagramPoint } from "../core/geometry.js"
 import { SpatialIndex, spatialPathClaim, spatialRectClaim } from "../core/spatial.js"
 import { diagramTextWidth, measureDiagramTextBox, splitDiagramLines } from "../core/text.js"
@@ -26,6 +32,7 @@ import type {
 
 const MAX_STRICT_NOTE_PLACEMENTS = 24
 
+/** StateDiagramBoxBounds — documented for Open MAGO Kit API/type reference. */
 export interface StateDiagramBoxBounds {
   id: string
   left: number
@@ -36,6 +43,7 @@ export interface StateDiagramBoxBounds {
   centerY: number
 }
 
+/** StateDiagramLayout — documented for Open MAGO Kit API/type reference. */
 export interface StateDiagramLayout {
   bounds: Map<string, StateDiagramBoxBounds>
   sizes: Map<string, { width: number; height: number; lines: string[] }>
@@ -43,12 +51,14 @@ export interface StateDiagramLayout {
   noteBounds: StateDiagramNoteBounds[]
 }
 
+/** StateDiagramNoteBounds — documented for Open MAGO Kit API/type reference. */
 export interface StateDiagramNoteBounds extends StateDiagramBoxBounds {
   note: StateDiagramNote
   lines: string[]
   connector?: StateDiagramNoteConnector
 }
 
+/** StateDiagramLayoutOptions — documented for Open MAGO Kit API/type reference. */
 export interface StateDiagramLayoutOptions {
   minStateGap: number
   searchBudget?: StateSearchBudget
@@ -180,6 +190,7 @@ function shiftBounds(bounds: Iterable<StateDiagramBoxBounds>, dx: number, dy: nu
   }
 }
 
+/** translateStateDiagramLayout — documented for Open MAGO Kit API/type reference. */
 export function translateStateDiagramLayout(layout: StateDiagramLayout, dx: number, dy: number): void {
   shiftBounds(uniqueBounds(layout.bounds.values(), layout.compositeBounds.values(), layout.noteBounds), dx, dy)
 }
@@ -515,6 +526,7 @@ function boundsIntersect(left: StateDiagramBoxBounds, right: StateDiagramBoxBoun
   return intersects(left.left, left.top, left.width, left.height, right, 0)
 }
 
+/** separateExternalBoundsFromComposites — documented for Open MAGO Kit API/type reference. */
 export function separateExternalBoundsFromComposites(diagram: StateDiagram, layout: StateDiagramLayout): boolean {
   const statesById = new Map(diagram.states.map((state) => [state.id, state]))
   const compositesById = new Map(diagram.composites.map((composite) => [composite.id, composite]))
@@ -593,6 +605,7 @@ function finalizeLayout(
   return layout
 }
 
+/** createStateDiagramLayout — documented for Open MAGO Kit API/type reference. */
 export function createStateDiagramLayout(
   diagram: StateDiagram,
   options: StateDiagramLayoutOptions,
@@ -834,6 +847,7 @@ function availableStateTop(
   }
 }
 
+/** expandCompositeBoundsForFeedback — documented for Open MAGO Kit API/type reference. */
 export function expandCompositeBoundsForFeedback(
   diagram: StateDiagram,
   bounds: Map<string, StateDiagramBoxBounds>,
@@ -1089,6 +1103,7 @@ function outsideNotePlacement(
   throw new Error(`State ${note.target} has no exterior note corridor`)
 }
 
+/** expandCompositeBoundsForInternalTransitions — documented for Open MAGO Kit API/type reference. */
 export function expandCompositeBoundsForInternalTransitions(
   diagram: StateDiagram,
   compositeBounds: Map<string, StateDiagramBoxBounds>,

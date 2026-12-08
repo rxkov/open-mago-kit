@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/test/observability-otlp.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Effect } from "effect"
 import { Otlp } from "../src/observability/otlp.js"

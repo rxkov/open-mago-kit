@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/diff-viewer-image.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { useTerminalDimensions } from "@opentui/solid"
 import type { MouseEvent } from "@opentui/core"
@@ -6,10 +12,12 @@ import { DialogImagePreview } from "../../component/dialog-image-preview"
 import { useTheme } from "../../context/theme"
 import { useDialog } from "../../ui/dialog"
 
+/** isDiffImageFile — documented for Open MAGO Kit API/type reference. */
 export function isDiffImageFile(file: string) {
   return /\.(png|jpe?g|webp|gif)$/i.test(file)
 }
 
+/** DiffViewerImage — documented for Open MAGO Kit API/type reference. */
 export function DiffViewerImage(props: {
   file: string
   load: (file: string, signal: AbortSignal) => Promise<Uint8Array>

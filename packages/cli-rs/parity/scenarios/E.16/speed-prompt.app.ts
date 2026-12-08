@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.16/speed-prompt.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A model's service tiers as speeds (#65749): the model has a slower and a faster speed, each a model of its own.
 // `/speed` lists them slowest first with their prices, around the standard speed; picking Fast switches the model
 // and the prompt shows the speed after the model's own name.

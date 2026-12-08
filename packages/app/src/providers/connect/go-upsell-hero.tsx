@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/providers/connect/go-upsell-hero.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { onCleanup, onMount } from "solid-js"
 import { mountGoUpsellHero } from "./go-upsell-hero-art"
 
+/** GoUpsellHero — documented for Open MAGO Kit API/type reference. */
 export function GoUpsellHero() {
   let canvas!: HTMLCanvasElement
   onMount(() => onCleanup(mountGoUpsellHero(canvas)))

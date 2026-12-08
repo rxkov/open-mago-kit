@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/v2/components/session-review-file-preview-v2.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { getDirectory, getFilename } from "@opencode/util/path"
 import type { SelectedLineRange } from "@pierre/diffs"
 import { DiffChanges } from "@opencode/ui/diff-changes"
@@ -30,6 +36,7 @@ import "./session-review-v2.css"
 
 type ReviewDiff = (PresentationFileDiff & { file: string }) | FileDiffInfo
 
+/** SessionReviewFilePreviewV2Props — documented for Open MAGO Kit API/type reference. */
 export type SessionReviewFilePreviewV2Props = {
   file: string
   diff: ReviewDiff
@@ -104,6 +111,7 @@ function ReviewCommentMenu(props: {
   )
 }
 
+/** SessionReviewFilePreviewV2 — documented for Open MAGO Kit API/type reference. */
 export function SessionReviewFilePreviewV2(props: SessionReviewFilePreviewV2Props) {
   const i18n = useI18n()
   const fileComponent = useFileComponent()

@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/ipc-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Caps the events held for a window whose renderer has not bound its port yet. */
 export const MAX_BUFFERED_EVENTS = 1_024
 
@@ -5,6 +11,7 @@ export const MAX_BUFFERED_EVENTS = 1_024
 // bound to one renderer client with a live event queue. While a new document loads, the previous
 // document's port drains: it still answers in-flight RPCs (pagehide storage flushes) but receives
 // no events.
+/** IpcSender — documented for Open MAGO Kit API/type reference. */
 export type IpcSender<Sender, Port, Events, Item> =
   | {
       readonly status: "awaiting-port"
@@ -20,6 +27,7 @@ export type IpcSender<Sender, Port, Events, Item> =
       readonly events: Events
     }
 
+/** IpcTransportState — documented for Open MAGO Kit API/type reference. */
 export type IpcTransportState<Sender, Port, Events, Item> =
   | {
       readonly status: "open"
@@ -30,6 +38,7 @@ export type IpcTransportState<Sender, Port, Events, Item> =
     }
   | { readonly status: "disposed" }
 
+/** IpcTransportEvent — documented for Open MAGO Kit API/type reference. */
 export type IpcTransportEvent<Sender, Port, Events, Item> =
   | { readonly type: "sender.prepared"; readonly senderId: number; readonly sender: Sender }
   | { readonly type: "event.emitted"; readonly senderId: number; readonly event: Item }
@@ -44,6 +53,7 @@ export type IpcTransportEvent<Sender, Port, Events, Item> =
   | { readonly type: "sender.destroyed"; readonly senderId: number }
   | { readonly type: "disposed" }
 
+/** IpcTransportCommand — documented for Open MAGO Kit API/type reference. */
 export type IpcTransportCommand<Sender, Port, Events, Item> =
   | { readonly type: "watch-sender"; readonly senderId: number; readonly sender: Sender }
   | { readonly type: "unwatch-sender"; readonly senderId: number; readonly sender: Sender }
@@ -56,15 +66,18 @@ export type IpcTransportCommand<Sender, Port, Events, Item> =
   /** Tells the RPC server the client is gone, interrupting its requests. */
   | { readonly type: "end-client"; readonly clientId: number }
 
+/** IpcTransportTransition — documented for Open MAGO Kit API/type reference. */
 export type IpcTransportTransition<Sender, Port, Events, Item> = {
   readonly state: IpcTransportState<Sender, Port, Events, Item>
   readonly commands: readonly IpcTransportCommand<Sender, Port, Events, Item>[]
 }
 
+/** createIpcTransportState — documented for Open MAGO Kit API/type reference. */
 export function createIpcTransportState<Sender, Port, Events, Item>(): IpcTransportState<Sender, Port, Events, Item> {
   return { status: "open", nextClientId: 0, senders: new Map(), clients: new Map() }
 }
 
+/** transitionIpcTransport — documented for Open MAGO Kit API/type reference. */
 export function transitionIpcTransport<Sender, Port, Events, Item>(
   state: IpcTransportState<Sender, Port, Events, Item>,
   event: IpcTransportEvent<Sender, Port, Events, Item>,
@@ -248,6 +261,7 @@ export function selectClientPort<Sender, Port, Events, Item>(
   return current?.draining?.port
 }
 
+/** selectClientSender — documented for Open MAGO Kit API/type reference. */
 export function selectClientSender<Sender, Port, Events, Item>(
   state: IpcTransportState<Sender, Port, Events, Item>,
   clientId: number,
@@ -266,6 +280,7 @@ export function selectBoundClientId<Sender, Port, Events, Item>(
   return current?.status === "bound" ? current.clientId : undefined
 }
 
+/** selectClientIds — documented for Open MAGO Kit API/type reference. */
 export function selectClientIds<Sender, Port, Events, Item>(state: IpcTransportState<Sender, Port, Events, Item>) {
   return new Set(state.status === "open" ? state.clients.keys() : [])
 }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/collapsible.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal } from "solid-js"
 import { Collapsible, type CollapsibleProps } from "./collapsible"
 
@@ -65,11 +71,13 @@ function Details(props: CollapsibleProps & { label: string; content: string }) {
   )
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {
   args: { variant: "normal", defaultOpen: true },
   render: (props: CollapsibleProps) => <Details {...props} label="Details" content="Optional details sit here." />,
 }
 
+/** Ghost — documented for Open MAGO Kit API/type reference. */
 export const Ghost = {
   args: { variant: "ghost", defaultOpen: false },
   render: (props: CollapsibleProps) => <Details {...props} label="Ghost trigger" content="Ghost content." />,

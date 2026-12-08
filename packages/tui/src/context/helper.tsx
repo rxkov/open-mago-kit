@@ -1,5 +1,12 @@
+/**
+ * @file packages/tui/src/context/helper.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createContext, Show, useContext, type ParentProps } from "solid-js"
 
+/** createSimpleContext — documented for Open MAGO Kit API/type reference. */
 export function createSimpleContext<T, Props extends Record<string, any>>(input: {
   name: string
   init: ((input: Props) => T) | (() => T)

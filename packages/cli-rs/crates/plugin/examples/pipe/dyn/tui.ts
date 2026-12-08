@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/crates/plugin/examples/pipe/dyn/tui.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Registers the command count in the configured file so the harness can change registrations without editing the
 // plugin.
 

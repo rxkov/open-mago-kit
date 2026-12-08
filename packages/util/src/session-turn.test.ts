@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/session-turn.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { SessionTurn } from "./session-turn.js"
 

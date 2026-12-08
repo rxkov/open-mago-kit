@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/nav-locale.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { navConfigRules, navFlags, navSequence } from "~/component/site/nav-config"
 import { navDefaults, normalizeNavConfig } from "~/component/site/settings"

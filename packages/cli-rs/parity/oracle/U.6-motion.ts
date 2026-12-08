@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/oracle/U.6-motion.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-ORACLE for U.6: the TUI's pure motion functions over fixed inputs. Writes parity/fixtures/U.6/functions.json;
 // crates/ui/tests/all/motion_oracle.rs evaluates the Rust ports on the same inputs and compares.
 //

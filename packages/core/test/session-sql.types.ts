@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/session-sql.types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { SessionMessageTable } from "@opencode/core/session/sql"
 
 type MessageData = (typeof SessionMessageTable.$inferInsert)["data"]

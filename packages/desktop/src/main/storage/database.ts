@@ -1,10 +1,18 @@
+/**
+ * @file packages/desktop/src/main/storage/database.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { renameSync } from "node:fs"
 import { DatabaseSync } from "node:sqlite"
 import { drizzle } from "drizzle-orm/node-sqlite"
 import { isCliDatabase, migrateDatabase } from "./migration"
 
+/** Database — documented for Open MAGO Kit API/type reference. */
 export type Database = ReturnType<typeof drizzle>
 
+/** openDatabase — documented for Open MAGO Kit API/type reference. */
 export function openDatabase(filename: string) {
   const opened = openOwnDatabase(filename)
   // WAL keeps readers off the writer. NORMAL fsyncs at checkpoints only, which survives an app
@@ -16,6 +24,7 @@ export function openDatabase(filename: string) {
   return { db, moved: opened.moved, close: () => opened.native.close() }
 }
 
+/** migrate — documented for Open MAGO Kit API/type reference. */
 export function migrate(db: Database) {
   return migrateDatabase(db.$client)
 }

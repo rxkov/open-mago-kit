@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/islands/agent-rules.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { parseLocale, route } from "~/lib/language"
 import { copied, copyUrl } from "../copy"
 import { $, html } from "../dom"

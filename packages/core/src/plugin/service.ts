@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/service.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Plugin from "./service.js"
 
 // The service tag lives apart from the layer so Session entry points can wait on activation without
@@ -6,6 +12,7 @@ import { Plugin } from "@opencode/schema/plugin"
 import type { Plugin as PluginDefinition } from "@opencode/plugin/effect/plugin"
 import { Context, type Effect, type Exit } from "effect"
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly activate: (plugins: readonly Generation[], failures?: readonly Failure[]) => Effect.Effect<void>
   readonly list: () => Effect.Effect<Plugin.Info[]>
@@ -18,8 +25,10 @@ export interface Interface {
   readonly hold: () => Effect.Effect<Effect.Effect<void>>
 }
 
+/** Failure — documented for Open MAGO Kit API/type reference. */
 export type Failure = Plugin.Info & { readonly state: Extract<Plugin.State, { readonly status: "failed" }> }
 
+/** Generation — documented for Open MAGO Kit API/type reference. */
 export type Generation = PluginDefinition & {
   readonly revision: string
   readonly source?: Plugin.Source
@@ -32,6 +41,7 @@ export type Generation = PluginDefinition & {
   readonly gui?: { readonly file: string; readonly revision: string; readonly options: Plugin.GuiBundle["options"] }
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Plugin") {}
 
 /**

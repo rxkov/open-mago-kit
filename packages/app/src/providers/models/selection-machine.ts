@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/models/selection-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { durableVariantSelection, INHERIT_VARIANT, type VariantSelection } from "./variant"
 
 /** How long a commit waits for the server to echo its agent and model before the local selection stops waiting. */
@@ -8,6 +14,7 @@ type ModelRef = { readonly providerID: string; readonly modelID: string }
 /** A chosen model. A variant exists only beside a model, so an explicit Default without a model cannot be written. */
 export type ModelChoice = ModelRef & { readonly variant: VariantSelection }
 
+/** AgentChoices — documented for Open MAGO Kit API/type reference. */
 export type AgentChoices = Readonly<Record<string, ModelChoice>>
 
 /** A draft's or a Session's local selection: the chosen agent and model, and the model each other agent last used. */
@@ -30,6 +37,7 @@ export type DurableSelection = {
   readonly model?: { readonly providerID: string; readonly id: string; readonly variant?: string }
 }
 
+/** SelectionEdit — documented for Open MAGO Kit API/type reference. */
 export type SelectionEdit =
   | {
       readonly type: "agent"
@@ -39,6 +47,7 @@ export type SelectionEdit =
     }
   | { readonly type: "model"; readonly agent: string | undefined; readonly choice: ModelChoice | undefined }
 
+/** SessionSelectionEntry — documented for Open MAGO Kit API/type reference. */
 export type SessionSelectionEntry =
   /** The Session shows a local selection the server has not committed. */
   | ({ readonly phase: "override" } & Selection)
@@ -61,6 +70,7 @@ export type ModelSelectionState =
   | { readonly status: "ready"; readonly attempt: number; readonly sessions: Sessions }
   | { readonly status: "disposed" }
 
+/** ModelSelectionEvent — documented for Open MAGO Kit API/type reference. */
 export type ModelSelectionEvent =
   | { readonly type: "hydrated"; readonly sessions: Readonly<Record<string, Selection | undefined>> }
   | { readonly type: "edited"; readonly sessionID: string; readonly edit: SelectionEdit }
@@ -97,6 +107,7 @@ export type ModelSelectionEvent =
   | { readonly type: "session.deleted"; readonly sessionID: string }
   | { readonly type: "disposed" }
 
+/** ModelSelectionEffect — documented for Open MAGO Kit API/type reference. */
 export type ModelSelectionEffect =
   | { readonly type: "persist.write"; readonly sessionID: string; readonly selection: Selection | undefined }
   | {
@@ -108,6 +119,7 @@ export type ModelSelectionEffect =
   | { readonly type: "ack-timer.clear"; readonly sessionID: string }
   | { readonly type: "ack-timer.clear-all" }
 
+/** ModelSelectionTransition — documented for Open MAGO Kit API/type reference. */
 export type ModelSelectionTransition = {
   readonly state: ModelSelectionState
   readonly effects: readonly ModelSelectionEffect[]
@@ -117,6 +129,7 @@ type Active = Exclude<ModelSelectionState, { status: "disposed" }>
 
 const NO_EFFECTS: readonly ModelSelectionEffect[] = Object.freeze([])
 
+/** createModelSelectionState — documented for Open MAGO Kit API/type reference. */
 export function createModelSelectionState(
   input: { readonly status: "hydrating" } | { readonly status: "ready"; readonly sessions: Sessions },
 ): ModelSelectionState {
@@ -136,6 +149,7 @@ export function storedSessions(stored: Readonly<Record<string, Selection | undef
   )
 }
 
+/** transitionModelSelection — documented for Open MAGO Kit API/type reference. */
 export function transitionModelSelection(
   state: ModelSelectionState,
   event: ModelSelectionEvent,

@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_archive_inspect.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 import zipfile
 
 from forensics.archive_inspect import inspect_archive

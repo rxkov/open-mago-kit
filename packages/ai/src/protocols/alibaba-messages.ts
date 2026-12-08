@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/alibaba-messages.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { Protocol } from "../route/protocol.js"
 import { AnthropicMessages } from "./anthropic-messages.js"
@@ -14,7 +20,9 @@ const Options = Schema.Struct({
     }),
   ),
 })
+/** OptionsInput — documented for Open MAGO Kit API/type reference. */
 export type OptionsInput = typeof Options.Type & Pick<AnthropicMessages.OptionsInput, "outputConfig">
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = Protocol.make({
   id: "alibaba-messages",
   body: {

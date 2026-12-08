@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/shared/array-method.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ESTree, Scope, SourceCode, Variable } from "@oxlint/plugins";
 
 /** Unwrap syntax-only wrappers when inspecting array methods and accumulator references. */

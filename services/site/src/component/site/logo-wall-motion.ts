@@ -1,5 +1,12 @@
+/**
+ * @file services/site/src/component/site/logo-wall-motion.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { onEntrance } from "./reveal"
 
+/** Logo — documented for Open MAGO Kit API/type reference. */
 export type Logo = { name: string; logo: string; metrics: { aspect: number; density: number; centerY: number } }
 
 /**
@@ -180,6 +187,7 @@ function logoMark(item: Logo) {
   return brand
 }
 
+/** logoWidth — documented for Open MAGO Kit API/type reference. */
 export function logoWidth(metrics: { aspect: number; density: number }) {
   const scale = Math.min(2, Math.max(0.5, (0.35 / metrics.density) ** 0.25))
   return metrics.aspect ** 0.5 * scale
@@ -188,6 +196,7 @@ export function logoWidth(metrics: { aspect: number; density: number }) {
 // logo-soup's normalisation (https://github.com/johannschopplich/logo-soup): wide logos grow less
 // than their aspect ratio, and light logos grow while heavy ones shrink, so they all read at about
 // the same weight. Sizes are in multiples of --logo-size, which is the side of a square logo.
+/** balance — documented for Open MAGO Kit API/type reference. */
 export function balance(metrics: { aspect: number; density: number; centerY: number }) {
   const width = logoWidth(metrics)
   const height = width / metrics.aspect

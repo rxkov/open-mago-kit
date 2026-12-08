@@ -1,7 +1,14 @@
+/**
+ * @file packages/ui/src/components/collapsible.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Collapsible as Kobalte, CollapsibleRootProps, useCollapsibleContext } from "@kobalte/core/collapsible"
 import { ComponentProps, createEffect, onCleanup, ParentProps, Show, splitProps } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
 
+/** CollapsibleProps — documented for Open MAGO Kit API/type reference. */
 export interface CollapsibleProps extends ParentProps<CollapsibleRootProps> {
   class?: string
   classList?: ComponentProps<"div">["classList"]
@@ -55,6 +62,7 @@ function CollapsibleArrow(props?: ComponentProps<"div">) {
   )
 }
 
+/** Collapsible — documented for Open MAGO Kit API/type reference. */
 export const Collapsible = Object.assign(CollapsibleRoot, {
   Arrow: CollapsibleArrow,
   Trigger: CollapsibleTrigger,

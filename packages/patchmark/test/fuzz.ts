@@ -1,3 +1,9 @@
+/**
+ * @file packages/patchmark/test/fuzz.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Seeded Markdown generator and mutator for differential fuzzing against commonmark.js (core) and
 // micromark + micromark-extension-gfm (GFM). Biased toward nesting, lists, emphasis, fences, and tables.
 import * as commonmark from "commonmark"
@@ -6,6 +12,7 @@ import { micromark } from "micromark"
 import { gfm, gfmHtml } from "micromark-extension-gfm"
 import { createMarkdownStream, renderBlocksToHtml } from "../src/index"
 
+/** rng — documented for Open MAGO Kit API/type reference. */
 export function rng(seed: number) {
   let s = seed >>> 0 || 1
 
@@ -125,6 +132,7 @@ function inlineText(r: () => number, max: number): string {
   return out
 }
 
+/** generate — documented for Open MAGO Kit API/type reference. */
 export function generate(r: () => number, gfmMode: boolean): string {
   const lines: string[] = []
   const count = 1 + Math.floor(r() * 8)
@@ -149,6 +157,7 @@ export function generate(r: () => number, gfmMode: boolean): string {
 const SPECIALS = "*_`[]()!<>&\\~|#-+=:.> \n\t1"
 const specExamples: string[] = specTests.map((e) => e.markdown.replace(/→/g, "\t"))
 
+/** mutate — documented for Open MAGO Kit API/type reference. */
 export function mutate(r: () => number): string {
   let s = specExamples[Math.floor(r() * specExamples.length)]!
   const edits = 1 + Math.floor(r() * 4)
@@ -172,14 +181,17 @@ export function mutate(r: () => number): string {
 const cmParser = new commonmark.Parser()
 const cmRenderer = new commonmark.HtmlRenderer()
 
+/** referenceCore — documented for Open MAGO Kit API/type reference. */
 export function referenceCore(md: string): string {
   return cmRenderer.render(cmParser.parse(md))
 }
 
+/** referenceGfm — documented for Open MAGO Kit API/type reference. */
 export function referenceGfm(md: string): string {
   return micromark(md, { allowDangerousHtml: true, extensions: [gfm()], htmlExtensions: [gfmHtml()] })
 }
 
+/** patchmark — documented for Open MAGO Kit API/type reference. */
 export function patchmark(md: string, gfmMode: boolean): string {
   const opts = { gfm: gfmMode, math: false }
 

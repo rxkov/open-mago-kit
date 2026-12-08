@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/projects/reveal.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useLanguage } from "@/runtime/i18n/language"
 import { usePlatform } from "@/runtime/platform/platform"
 import { ServerConnection, useServers } from "@/runtime/server/registry"
@@ -6,6 +12,7 @@ import { errorMessage } from "@/shell/layout/helpers"
 import type { LocalProject } from "@/shell/state/layout"
 import { showToast } from "@/shell/notifications/toast"
 
+/** useRevealProject — documented for Open MAGO Kit API/type reference. */
 export function useRevealProject() {
   const language = useLanguage()
   const platform = usePlatform()

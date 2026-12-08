@@ -1,3 +1,9 @@
+/**
+ * @file packages/simulation/src/manifest.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { homedir } from "node:os"
 import { isAbsolute, join } from "node:path"
 import { Config, Effect, FileSystem, Schema } from "effect"
@@ -29,6 +35,7 @@ const AbsolutePath = Schema.String.check(
   Schema.makeFilter((value) => (isAbsolute(value) ? undefined : "an absolute path")),
 )
 
+/** Manifest — documented for Open MAGO Kit API/type reference. */
 export const Manifest = Schema.Struct({
   endpoints: Schema.Struct({
     ui: Endpoint,
@@ -46,8 +53,10 @@ export const Manifest = Schema.Struct({
     }),
   ),
 })
+/** Manifest — documented for Open MAGO Kit API/type reference. */
 export interface Manifest extends Schema.Schema.Type<typeof Manifest> {}
 
+/** ResolveError — documented for Open MAGO Kit API/type reference. */
 export class ResolveError extends Schema.TaggedError<ResolveError>()("DriveManifest.ResolveError", {
   reason: Schema.Literals(["config", "not-found", "read", "decode"]),
   path: Schema.optionalKey(Schema.String),
@@ -55,6 +64,7 @@ export class ResolveError extends Schema.TaggedError<ResolveError>()("DriveManif
   cause: Schema.Defect(),
 }) {}
 
+/** defaults — documented for Open MAGO Kit API/type reference. */
 export const defaults: Manifest = {
   endpoints: {
     ui: "ws://127.0.0.1:40900",
@@ -71,6 +81,7 @@ const configError = (cause: unknown) =>
     cause,
   })
 
+/** resolve — documented for Open MAGO Kit API/type reference. */
 export const resolve = Effect.fn("DriveManifest.resolve")(function* () {
   const name = yield* Config.schema(InstanceName, "OPENCODE_DRIVE").pipe(Effect.mapError(configError))
   if (name === "1") return defaults

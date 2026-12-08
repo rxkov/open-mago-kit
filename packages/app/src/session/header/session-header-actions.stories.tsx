@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/header/session-header-actions.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal } from "solid-js"
 import { useLanguage } from "@/runtime/i18n/language"
 import { formatKeybindParts } from "@/shell/commands/command"
@@ -36,10 +42,14 @@ export default {
   },
 }
 
+/** ReviewToggle — documented for Open MAGO Kit API/type reference. */
 export const ReviewToggle = {}
 
+/** Opened — documented for Open MAGO Kit API/type reference. */
 export const Opened = { args: { opened: true } }
 
+/** PanelGlyph — documented for Open MAGO Kit API/type reference. */
 export const PanelGlyph = { args: { panelGlyph: true, keybind: "mod+shift+r" } }
 
+/** Hidden — documented for Open MAGO Kit API/type reference. */
 export const Hidden = { args: { visible: false } }

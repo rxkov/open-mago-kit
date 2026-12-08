@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/codemode/agents.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as CodeModeAgents from "./agents.js"
 
 import { Extension } from "@opencode/codemode"
@@ -25,6 +31,7 @@ export const METADATA_KEY = "codemodeAgent"
 /** The tool an `agent()` child with a schema returns its result through. Only those children see it. */
 export const OUTPUT_TOOL = "structured_output"
 
+/** SessionMarker — documented for Open MAGO Kit API/type reference. */
 export interface SessionMarker {
   readonly childID: string
   readonly structured: boolean
@@ -56,9 +63,12 @@ export interface Output {
   readonly codec: Schema.Codec<unknown>
 }
 
+/** EFFORTS — documented for Open MAGO Kit API/type reference. */
 export const EFFORTS = ["none", "minimal", "low", "medium", "high", "xhigh", "max"] as const
+/** Effort — documented for Open MAGO Kit API/type reference. */
 export type Effort = (typeof EFFORTS)[number]
 
+/** AgentInput — documented for Open MAGO Kit API/type reference. */
 export interface AgentInput {
   readonly prompt: string
   readonly agent?: string
@@ -68,6 +78,7 @@ export interface AgentInput {
   readonly output?: Output
 }
 
+/** LlmInput — documented for Open MAGO Kit API/type reference. */
 export interface LlmInput {
   readonly prompt: string
   readonly model?: string
@@ -90,14 +101,17 @@ export interface Implementation {
   readonly llm: (input: LlmInput, execution: Execution) => Effect.Effect<unknown, CallError>
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /** Installs the implementation for this Location until the scope closes. */
   readonly register: (implementation: Implementation) => Effect.Effect<void, never, Scope.Scope>
   readonly current: Effect.Effect<Implementation | undefined>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/CodeModeAgents") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -112,6 +126,7 @@ export const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({ service: Service, layer, deps: [] })
 
 /** For runs without the `agents` extension, whose environment still names this service. */
@@ -231,6 +246,7 @@ export function compile(json: JsonSchema.JsonSchema, wrapped: boolean): Result.R
   return Result.succeed({ json, wrapped, codec: codec.success })
 }
 
+/** output — documented for Open MAGO Kit API/type reference. */
 export function output(schema: unknown): Result.Result<Output, string> {
   if (!isRecord(schema)) return Result.fail("schema must be a JSON Schema object.")
   // A script's JSON Schema is a boundary value: the codec below is what checks that it is usable.

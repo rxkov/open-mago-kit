@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/components-lab/browser.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { makeEventListener } from "@solid-primitives/event-listener"
 import {
   batch,
@@ -57,6 +63,7 @@ type LabParams = { story?: string; view?: string }
 
 type LabPlugin = ParentComponent<{ file: string }>
 
+/** LabBrowser — documented for Open MAGO Kit API/type reference. */
 export function LabBrowser(props: {
   params: LabParams
   setParams: (patch: LabParams) => void

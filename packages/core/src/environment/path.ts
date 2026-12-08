@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/environment/path.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as EnvironmentPath from "./path.js"
 
 import { Effect, Schema } from "effect"
@@ -5,12 +11,14 @@ import { Machines } from "../machine/machines.js"
 import { Workspace } from "../workspace.js"
 import { Environment } from "./index.js"
 
+/** Parsed — documented for Open MAGO Kit API/type reference. */
 export interface Parsed {
   readonly environment: Environment.ID
   /** The rest as written, `/...` or `~...`: locating a path owner normalizes it. */
   readonly path: string
 }
 
+/** NotAbsolute — documented for Open MAGO Kit API/type reference. */
 export class NotAbsolute extends Schema.TaggedError<NotAbsolute>()("Machine.NotAbsolute", {
   machine: Environment.ID,
 }) {

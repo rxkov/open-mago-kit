@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/wordmark.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { prefersReducedMotion } from "@opencode/ui/motion"
 import { type Accessor, createEffect, For, onCleanup, onMount, Show } from "solid-js"
 import { PinSound } from "./pin-sound"

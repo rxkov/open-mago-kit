@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/servers/connect/redeem.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useLanguage } from "@/runtime/i18n/language"
 import { isMixedContent } from "./browser"
 import { legacyPairingLink, pairingLink, redeemPairingLink, type Pairing } from "./pairing"
@@ -13,6 +19,7 @@ type Redeemed = { code?: string; pairing?: Pairing }
 // Pasted and scanned links share one redeem path so every surface explains a failure the same way.
 // Each form keeps the last token it redeemed: the code is spent, so a retry after a failed connection check reuses it,
 // whichever form the link takes (a scanned QR payload, or the link the scanner then shows).
+/** useRedeemPairing — documented for Open MAGO Kit API/type reference. */
 export function useRedeemPairing(exchange: typeof redeemPairingLink, pageHref?: string): RedeemPairing {
   const language = useLanguage()
   const last: Redeemed = {}

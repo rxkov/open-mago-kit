@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/prompt/display.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterAll, describe, expect, test } from "bun:test"
 import { measureEditText, TextareaRenderable } from "@opentui/core"
 import { createTestRenderer } from "@opentui/core/testing"

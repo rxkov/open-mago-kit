@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/flag.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { App } from "@opencode/core/app"
 import { Config } from "@opencode/core/config"

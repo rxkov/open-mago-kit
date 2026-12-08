@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/codemode-execute-options.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { CodeMode } from "@opencode/codemode"
 import { Agent } from "@opencode/core/agent"

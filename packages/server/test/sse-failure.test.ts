@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/sse-failure.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { OpenCode } from "@opencode/client/effect"
 import { ClientApi } from "@opencode/protocol/client"

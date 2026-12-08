@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/crates/plugin/src/pipe/compat/render.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Solid's universal renderer builds a local VNode tree. Serialize the mounted root for each host view; tree
 // mutations invalidate the mount.
 import { createRenderer } from "solid-js/universal"
@@ -27,12 +33,14 @@ const FIELD_EVENTS = new Set(["onInput", "onChange", "onSubmit", "onKeyDown"])
 type Listener = (...args: any[]) => unknown
 
 // What a mount does with the focus of its nodes ([`VNode.focus`]).
+/** Focus — documented for Open MAGO Kit API/type reference. */
 export interface Focus {
   focus(node: VNode): void
   blur(node: VNode): void
   detached?(node: VNode): void
 }
 
+/** Scrolls — documented for Open MAGO Kit API/type reference. */
 export interface Scrolls {
   state(node: VNode): { offset: number; viewport: number; extent: number } | undefined
   to(node: VNode, offset: number): void
@@ -40,6 +48,7 @@ export interface Scrolls {
   rect?(node: VNode): Rect | undefined
 }
 
+/** Rect — documented for Open MAGO Kit API/type reference. */
 export interface Rect {
   x: number
   y: number
@@ -47,6 +56,7 @@ export interface Rect {
   height: number
 }
 
+/** VNode — documented for Open MAGO Kit API/type reference. */
 export class VNode {
   parent?: VNode
   children: VNode[] = []
@@ -312,6 +322,7 @@ for (const name of [
 
 const FOCUSABLE = new Set(["input", "textarea", "scrollbox"])
 
+/** rootOf — documented for Open MAGO Kit API/type reference. */
 export function rootOf(node: VNode) {
   let at = node
   while (at.parent) at = at.parent
@@ -407,6 +418,7 @@ const renderer = createRenderer<VNode>({
   },
 })
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const {
   render,
   effect,
@@ -419,26 +431,32 @@ export const {
   mergeProps,
   use,
 } = renderer
+/** export — documented for Open MAGO Kit API/type reference. */
 export { createComponent, insertNode }
 
+/** Screen — documented for Open MAGO Kit API/type reference. */
 export interface Screen {
   width(): number
   height(): number
   renderer: Record<string, unknown>
 }
 
+/** ScreenContext — documented for Open MAGO Kit API/type reference. */
 export const ScreenContext = createContext<Screen>()
 const ReportContext = createContext<((feature: string) => void) | undefined>()
 
+/** useRenderer — documented for Open MAGO Kit API/type reference. */
 export function useRenderer() {
   return useContext(ScreenContext)?.renderer ?? {}
 }
 
+/** useTerminalDimensions — documented for Open MAGO Kit API/type reference. */
 export function useTerminalDimensions() {
   const screen = useContext(ScreenContext)
   return createMemo(() => ({ width: screen?.width() ?? 0, height: screen?.height() ?? 0 }))
 }
 
+/** onResize — documented for Open MAGO Kit API/type reference. */
 export function onResize(callback: (width: number, height: number) => void) {
   const size = useTerminalDimensions()
   createRenderEffect(() => callback(size().width, size().height))
@@ -446,6 +464,7 @@ export function onResize(callback: (width: number, height: number) => void) {
 
 // Hooks that need what the JS host does not have: they report it once and do nothing, as a feature TS would run and
 // the contract cannot carry.
+/** missing — documented for Open MAGO Kit API/type reference. */
 export const missing = new Set<string>()
 function unavailable(name: string) {
   return () => {
@@ -453,6 +472,7 @@ function unavailable(name: string) {
   }
 }
 // Release events are unavailable on the host keyboard stream.
+/** useKeyboard — documented for Open MAGO Kit API/type reference. */
 export function useKeyboard(handler: Listener, options?: { release?: boolean }) {
   const keys = useContext(ScreenContext)?.renderer.keyInput as
     | { on(name: string, listener: Listener): unknown; off(name: string, listener: Listener): unknown }
@@ -468,17 +488,25 @@ export function useKeyboard(handler: Listener, options?: { release?: boolean }) 
     keys.off("keyrelease", handler)
   })
 }
+/** useKeyHandler — documented for Open MAGO Kit API/type reference. */
 export const useKeyHandler = useKeyboard
+/** usePaste — documented for Open MAGO Kit API/type reference. */
 export const usePaste = unavailable("usePaste")
+/** onFocus — documented for Open MAGO Kit API/type reference. */
 export const onFocus = unavailable("onFocus")
+/** onBlur — documented for Open MAGO Kit API/type reference. */
 export const onBlur = unavailable("onBlur")
+/** useSelectionHandler — documented for Open MAGO Kit API/type reference. */
 export const useSelectionHandler = unavailable("useSelectionHandler")
+/** onAnimationTick — documented for Open MAGO Kit API/type reference. */
 export const onAnimationTick = unavailable("onAnimationTick")
+/** useTimeline — documented for Open MAGO Kit API/type reference. */
 export const useTimeline = () => {
   missing.add("useTimeline")
   return { add() {}, play() {}, pause() {} }
 }
 
+/** Mounted — documented for Open MAGO Kit API/type reference. */
 export interface Mounted {
   root: VNode
   dispose(): void
@@ -487,6 +515,7 @@ export interface Mounted {
   keys: Set<string>
 }
 
+/** mount — documented for Open MAGO Kit API/type reference. */
 export function mount(
   render: () => unknown,
   screen: Screen,
@@ -536,6 +565,7 @@ export function mount(
 
 type Json = any
 
+/** Reading — documented for Open MAGO Kit API/type reference. */
 export interface Reading {
   press(node: VNode, handler: (event: unknown) => unknown, kind: "down" | "up"): Json
   dropped: Set<string>
@@ -544,6 +574,7 @@ export interface Reading {
 // A render's nodes are children of the slot's parent in TS, as `<Slot>` is a fragment. The host puts them in the
 // mount's own box; when every one is absolute that box is absolute too, and fills the slot's parent, so they sit where
 // TS puts them.
+/** serialize — documented for Open MAGO Kit API/type reference. */
 export function serialize(root: VNode, reading: Reading): Json {
   const children = nodes(root.children, reading)
   const absolute = children.length > 0 && children.every((child) => child.layout?.absolute)
@@ -555,6 +586,7 @@ export function serialize(root: VNode, reading: Reading): Json {
 }
 
 // A claim returns one complete tree or declines; unsupported content falls back to the host.
+/** claimTree — documented for Open MAGO Kit API/type reference. */
 export function claimTree(root: VNode, reading: Reading): Json {
   return root.props.visible === false ? compact({ type: "box", children: [] }) : node(root, reading)
 }
@@ -679,6 +711,7 @@ function selectOf(at: VNode, layout: Json, click: Json, reading: Reading): Json 
 // plugin's own, or one of the layer's.
 const ids = new WeakMap<VNode, string>()
 let lastId = 0
+/** idOf — documented for Open MAGO Kit API/type reference. */
 export function idOf(at: VNode) {
   if (typeof at.props.id === "string" && at.props.id) return at.props.id
   if (!ids.has(at)) ids.set(at, `opentui-${at.tag}-${++lastId}`)
@@ -899,6 +932,7 @@ function cells(value: unknown) {
 }
 
 // A color as the host takes it: the theme's token, `#rrggbbaa`, or `#rrggbb` text.
+/** color — documented for Open MAGO Kit API/type reference. */
 export function color(value: unknown): string | undefined {
   if (value === undefined || value === null || value === "") return undefined
   if (value instanceof RGBA || (typeof value === "object" && "r" in (value as object))) {

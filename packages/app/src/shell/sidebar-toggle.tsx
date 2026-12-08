@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/sidebar-toggle.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, onCleanup, Show } from "solid-js"
 import { createMediaQuery } from "@solid-primitives/media"
 import { Icon } from "@opencode/ui/icon"
@@ -33,6 +39,7 @@ function UnreadBadge(props: { show: boolean; ring: "base" | "deep" }) {
 const macTrafficLightsBaseWidth = 74
 
 // Native buttons stay 14pt while their centers follow renderer zoom.
+/** macVerticalTrafficLights — documented for Open MAGO Kit API/type reference. */
 export function macVerticalTrafficLights(zoom: number) {
   const x = 27 * zoom - 7
 
@@ -168,6 +175,7 @@ const slotClass = "flex shrink-0 justify-end overflow-hidden"
 // space headers keep for the collapsed toggle grows with it, so header contents travel with the sidebar's edge.
 const collapsed = { closed: 0, slots: new Set<() => void>() }
 
+/** paintCollapsedSlots — documented for Open MAGO Kit API/type reference. */
 export function paintCollapsedSlots(closed: number) {
   collapsed.closed = closed
   collapsed.slots.forEach((paint) => paint())
@@ -222,6 +230,7 @@ function slotRef(width: () => number) {
 
 // Floats over the top of every screen, centered on the session header's 48px row, where the content starts once the
 // sidebar has closed. It sits outside the sidebar and the content, so neither clips it as it travels.
+/** CollapsedSidebarToggle — documented for Open MAGO Kit API/type reference. */
 export function CollapsedSidebarToggle() {
   const slot = useCollapsedSlot()
 
@@ -243,6 +252,7 @@ export function CollapsedSidebarToggle() {
 
 // Reserves the floating toggle's room in a header, pushing its contents along while the toggle is shown. `start` is where
 // the space begins, in pixels from the content area's start edge, so every header's contents line up after the toggle.
+/** CollapsedSidebarToggleSpace — documented for Open MAGO Kit API/type reference. */
 export function CollapsedSidebarToggleSpace(props: { start?: number; class?: string }) {
   const slot = useCollapsedSlot()
   const ref = slotRef(() => slot.width() + contentStart - (props.start ?? contentStart))

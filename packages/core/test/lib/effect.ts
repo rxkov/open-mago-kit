@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/lib/effect.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { test, type TestOptions } from "bun:test"
 import { Cause, Effect, Exit, Layer, type Scope } from "effect"
 import { TestClock, TestConsole } from "effect/testing"
@@ -15,6 +21,7 @@ const loopback = new Set(["127.0.0.1", "localhost", "[::1]"])
 // refusing here covers each node that shares the default client, while an
 // explicit HttpClient or fetch replacement never reaches it. Callers such as ModelsDev swallow request
 // failures, so the harness also records the attempt and fails the test itself.
+/** refuseNetwork — documented for Open MAGO Kit API/type reference. */
 export const refuseNetwork = (violations: string[]): typeof fetch =>
   Object.assign(
     (input: string | URL | Request, init?: RequestInit) => {
@@ -74,7 +81,9 @@ const testEnv = Layer.mergeAll(TestConsole.layer, TestClock.layer())
 // Live environment - uses real clock, but keeps TestConsole for output capture
 const liveEnv = TestConsole.layer
 
+/** it — documented for Open MAGO Kit API/type reference. */
 export const it = make(testEnv, liveEnv)
 
+/** testEffect — documented for Open MAGO Kit API/type reference. */
 export const testEffect = <R, E>(layer: Layer.Layer<R, E>) =>
   make(Layer.provideMerge(layer, testEnv), Layer.provideMerge(layer, liveEnv))

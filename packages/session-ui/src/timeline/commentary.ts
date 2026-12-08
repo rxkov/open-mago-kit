@@ -1,8 +1,15 @@
+/**
+ * @file packages/session-ui/src/timeline/commentary.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant } from "@opencode/client/promise"
 
 type Content = SessionMessageAssistant["content"][number]
 
 // A user message starts a new turn, but wake-ups from watches, subagents and jobs add idle-bounded runs to the same turn.
+/** turnCommentary — documented for Open MAGO Kit API/type reference. */
 export function turnCommentary(
   steps: readonly { message: SessionMessageAssistant; run: number }[],
   openRun: number,

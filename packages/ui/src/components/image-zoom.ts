@@ -1,4 +1,10 @@
 /**
+ * @file packages/ui/src/components/image-zoom.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Zoom and pan math for a fitted image inside a clipping viewport.
  *
  * `scale` is relative to the fitted size, so 1 is "fit". `x` and `y` offset the image center from the viewport
@@ -6,6 +12,7 @@
  */
 export type ZoomView = { scale: number; x: number; y: number }
 
+/** ZoomBounds — documented for Open MAGO Kit API/type reference. */
 export type ZoomBounds = {
   /** The image's fitted size, before any zoom. */
   width: number
@@ -15,11 +22,13 @@ export type ZoomBounds = {
   maxScale: number
 }
 
+/** ZoomPoint — documented for Open MAGO Kit API/type reference. */
 export type ZoomPoint = { x: number; y: number }
 
 /** Upper zoom limit, relative to the image's natural pixel size. */
 const MAX_NATURAL_ZOOM = 8
 
+/** FIT_VIEW — documented for Open MAGO Kit API/type reference. */
 export const FIT_VIEW: ZoomView = { scale: 1, x: 0, y: 0 }
 
 /** The largest fitted-relative scale, given how far the fitted image is shrunk from its natural size. */
@@ -38,6 +47,7 @@ export function zoomAt(view: ZoomView, scale: number, anchor: ZoomPoint, bounds:
   )
 }
 
+/** panBy — documented for Open MAGO Kit API/type reference. */
 export function panBy(view: ZoomView, delta: ZoomPoint, bounds: ZoomBounds): ZoomView {
   return clampView({ scale: view.scale, x: view.x + delta.x, y: view.y + delta.y }, bounds)
 }

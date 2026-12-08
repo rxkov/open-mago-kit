@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/refusal-bar.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { usePlugin } from "@opencode/plugin/gui"
 import { Button } from "@opencode/ui/button"
 import { Icon } from "@opencode/ui/icon"
@@ -8,6 +14,7 @@ import { actionGuard } from "./activation-delay"
 import { displayHost, hostDisplay } from "./host-display"
 import type definition from "./index"
 
+/** RefusalBar — documented for Open MAGO Kit API/type reference. */
 export function RefusalBar(props: {
   notice: { token: string; origin: string; text: string; target?: string; label?: string; title?: string; opensApp?: boolean }
   answer: (dismiss: boolean, copy?: boolean) => Promise<void>

@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/native/menu.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { BrowserWindow, Menu } from "electron"
 import type { MenuItemConstructorOptions } from "electron"
 import {
@@ -60,6 +66,7 @@ export function refreshMenu() {
   dispatch({ type: "refreshed" })
 }
 
+/** createMenu — documented for Open MAGO Kit API/type reference. */
 export function createMenu(deps: Deps) {
   dispatch({ type: "installed", deps })
 }
@@ -96,6 +103,7 @@ function build(deps: Deps, provider: MenubarProvider) {
   Menu.setApplicationMenu(built)
 }
 
+/** sendMenuCommand — documented for Open MAGO Kit API/type reference. */
 export function sendMenuCommand(win: BrowserWindow, id: string, accelerator: boolean) {
   emitIpcEvent(win.webContents, new MenuCommandTriggered({ id, accelerator }))
 }

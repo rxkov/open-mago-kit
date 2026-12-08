@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/migration.gen.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { DatabaseMigration } from "./migration.js"
 import m00 from "./migration/20260127222353_familiar_lady_ursula.js"
 import m01 from "./migration/20260211171708_add_project_commands.js"
@@ -65,6 +71,7 @@ import m62 from "./migration/20261119211416_machine.js"
 import m63 from "./migration/20261120004954_machine-key.js"
 import m64 from "./migration/20261123115523_space.js"
 
+/** migrations — documented for Open MAGO Kit API/type reference. */
 export const migrations = [
   m00,
   m01,

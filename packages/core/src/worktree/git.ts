@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/worktree/git.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as WorktreeGit from "./git.js"
 
 import { Effect } from "effect"
@@ -7,6 +13,7 @@ import { Git } from "../git.js"
 import { canonical, DirectoryUnavailableError } from "./directory.js"
 import type { Strategy } from "./strategies.js"
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = Effect.gen(function* () {
   const fs = yield* FSUtil.Service
   const git = yield* Git.Service

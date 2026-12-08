@@ -1,11 +1,19 @@
+/**
+ * @file packages/app/src/shell/tabs/schema.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as TabStorage from "./schema"
 
 import { Schema, SchemaGetter } from "effect"
 import { ServerKey } from "@/runtime/server/persistence"
 import { Persistence } from "@/runtime/persistence/schema"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { ServerKey }
 
+/** Session — documented for Open MAGO Kit API/type reference. */
 export const Session = Persistence.struct({
   type: Schema.Literal("session"),
   server: ServerKey,
@@ -14,6 +22,7 @@ export const Session = Persistence.struct({
   routeParentId: Persistence.optional(Schema.String),
 })
 
+/** Draft — documented for Open MAGO Kit API/type reference. */
 export const Draft = Persistence.struct({
   type: Schema.Literal("draft"),
   draftID: Schema.String,
@@ -31,25 +40,31 @@ const SessionCodec = Session.pipe(
   }),
 )
 
+/** Tab — documented for Open MAGO Kit API/type reference. */
 export const Tab = Schema.Union([Session, Draft])
 
+/** Tabs — documented for Open MAGO Kit API/type reference. */
 export const Tabs = Persistence.array(Schema.Union([SessionCodec, Draft]))
 
+/** Recent — documented for Open MAGO Kit API/type reference. */
 export const Recent = Persistence.struct({
   key: Schema.optional(Schema.String),
   // Survives closing the window's last tab.
   target: Persistence.optional(Persistence.struct({ server: ServerKey, directory: Schema.optional(Schema.String) })),
 })
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Persistence.struct({
   title: Schema.optional(Schema.String),
   directory: Schema.optional(Schema.String),
   prompted: Schema.optional(Schema.Boolean),
 })
 
+/** Infos — documented for Open MAGO Kit API/type reference. */
 export const Infos = Schema.Record(Schema.String, Schema.mutableKey(Info))
 
 // The side region keeps the name it was stored under before plugins.
+/** Regions — documented for Open MAGO Kit API/type reference. */
 export const Regions = Schema.Record(
   Schema.String,
   Schema.mutableKey(
@@ -63,8 +78,10 @@ export const Regions = Schema.Record(
   ),
 )
 
+/** SharedSide — documented for Open MAGO Kit API/type reference. */
 export const SharedSide = Persistence.struct({ opened: Schema.optional(Schema.Boolean) })
 
+/** ClosedTab — documented for Open MAGO Kit API/type reference. */
 export const ClosedTab = Persistence.struct({
   tab: SessionCodec,
   index: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
@@ -72,6 +89,7 @@ export const ClosedTab = Persistence.struct({
   closed: Persistence.optional(Schema.Finite),
 })
 
+/** Closed — documented for Open MAGO Kit API/type reference. */
 export const Closed = Persistence.array(ClosedTab)
 
 /** A tab keeps its route only when it differs from the session, and the route's parent only with the route. */

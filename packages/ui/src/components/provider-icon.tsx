@@ -1,8 +1,15 @@
+/**
+ * @file packages/ui/src/components/provider-icon.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Component, JSX } from "solid-js"
 import { createMemo, splitProps } from "solid-js"
 import sprite from "./provider-icons/sprite.svg"
 import { iconNames } from "./provider-icons/types"
 
+/** ProviderIconProps — documented for Open MAGO Kit API/type reference. */
 export type ProviderIconProps = JSX.SVGElementTags["svg"] & {
   id: string
 }
@@ -12,6 +19,7 @@ export function hasProviderIcon(id: string) {
   return iconNames.some((name) => name === id)
 }
 
+/** ProviderIcon — documented for Open MAGO Kit API/type reference. */
 export const ProviderIcon: Component<ProviderIconProps> = (props) => {
   const [local, rest] = splitProps(props, ["id", "class", "classList"])
   const resolved = createMemo(() => (hasProviderIcon(local.id) ? local.id : "synthetic"))

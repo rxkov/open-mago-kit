@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/tools/patch.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useFileComponent } from "@opencode/ui/context/file"
 import { useI18n } from "@opencode/ui/context/i18n"
 import { DiffChanges } from "@opencode/ui/diff-changes"

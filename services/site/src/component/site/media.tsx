@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/media.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, Index, on, Show, type JSX } from "solid-js"
 import { mediaUrl } from "~/lib/media"
 
@@ -37,6 +43,7 @@ const queries: Record<MediaKey, string> = {
 
 const base = (src: string) => `/media/${src.replace(/^\/(product-videos\/)?/, "").replace(/\.\w+$/, "")}`
 
+/** VideoSource — documented for Open MAGO Kit API/type reference. */
 export type VideoSource = { src: string; type?: string; media?: string }
 
 /**
@@ -69,6 +76,7 @@ export function posterFile(src: string) {
   return imageSources(src).src
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { stillSizes } from "./still-sizes"
 
 /**

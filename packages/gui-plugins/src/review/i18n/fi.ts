@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/fi.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "Tarkistus",
   "tab.count.one": "{{count}} tiedosto muuttunut",

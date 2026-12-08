@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/storybook/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export {
   CURRENT_SESSION_ID,
   STORY_MODEL,
@@ -40,4 +46,5 @@ export {
   writeFileDocument,
 } from "./current-session-fixtures"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { CurrentSessionProviders, CurrentSessionTimelineStory } from "./current-session-story"

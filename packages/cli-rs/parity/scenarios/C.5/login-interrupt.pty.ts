@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.5/login-interrupt.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Ctrl+C while waiting for the browser: the attempt is cancelled on the server and the command ends.
 import { definePty } from "../../pty/run"
 import { integrationRoutes, location, oauthRoutes, sink } from "./fixture"

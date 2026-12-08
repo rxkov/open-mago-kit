@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/site-chooser.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Badge } from "@opencode/ui/badge"
 import { Button } from "@opencode/ui/button"
 import { Checkbox } from "@opencode/ui/checkbox"

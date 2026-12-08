@@ -1,8 +1,15 @@
+/**
+ * @file packages/schema/src/config/compaction.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigCompaction from "./compaction.js"
 
 import { Schema } from "effect"
 import { NonNegativeInt, optional } from "../schema.js"
 
+/** Keep — documented for Open MAGO Kit API/type reference. */
 export class Keep extends Schema.Class<Keep>("Config.Compaction.Keep")({
   tokens: NonNegativeInt.pipe(optional),
 }) {}
@@ -11,8 +18,10 @@ export class Keep extends Schema.Class<Keep>("Config.Compaction.Keep")({
 export const Percent = Schema.String.check(Schema.isPattern(/^([1-9]\d?(\.\d+)?)%$/u)).annotate({
   identifier: "Config.Compaction.Percent",
 })
+/** Percent — documented for Open MAGO Kit API/type reference. */
 export type Percent = typeof Percent.Type
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export class Info extends Schema.Class<Info>("Config.Compaction")({
   auto: Schema.Boolean.pipe(optional),
   background: Schema.Boolean.pipe(optional).annotate({

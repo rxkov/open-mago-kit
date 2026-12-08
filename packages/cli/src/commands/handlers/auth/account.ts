@@ -1,9 +1,16 @@
+/**
+ * @file packages/cli/src/commands/handlers/auth/account.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { autocomplete } from "@clack/prompts"
 import { Effect } from "effect"
 import type { IntegrationInfo } from "@opencode/client"
 import { prompt } from "../../../ui/prompt"
 import { resolveIntegration } from "./shared"
 
+/** chooseIntegration — documented for Open MAGO Kit API/type reference. */
 export const chooseIntegration = Effect.fn("cli.auth.account.integration")(function* (
   integrations: IntegrationInfo[],
   target?: string,
@@ -30,6 +37,7 @@ export const chooseIntegration = Effect.fn("cli.auth.account.integration")(funct
   return yield* resolveIntegration(configured, id)
 })
 
+/** chooseCredential — documented for Open MAGO Kit API/type reference. */
 export const chooseCredential = Effect.fn("cli.auth.account.credential")(function* (
   integration: IntegrationInfo,
   action: "log out" | "switch to",

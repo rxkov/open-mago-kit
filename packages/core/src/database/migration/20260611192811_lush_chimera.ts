@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/migration/20260611192811_lush_chimera.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import type { DatabaseMigration } from "../migration.js"
 

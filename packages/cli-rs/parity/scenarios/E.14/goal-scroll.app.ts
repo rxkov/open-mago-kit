@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.14/goal-scroll.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The goal dialog (DLG45) scrolls an objective taller than the screen leaves it (#65906): on 24 rows its body is
 // at most 10 rows, `min(60%, rows - ceil(rows / 4) - 8)`. The arrows, `j`/`k`, page up and down, home and end
 // scroll it; the status and its reason are at the bottom.

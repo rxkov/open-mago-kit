@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/focus-rescue.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Locator } from "@playwright/test"
 import { expect, sourceURL, story } from "../../stories/playwright/story"
 

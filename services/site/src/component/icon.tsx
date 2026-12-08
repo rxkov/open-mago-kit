@@ -1,5 +1,12 @@
+/**
+ * @file services/site/src/component/icon.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { JSX } from "solid-js"
 
+/** IconGo — documented for Open MAGO Kit API/type reference. */
 export function IconGo(_props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg width="54" height="30" viewBox="0 0 54 30" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -11,6 +18,7 @@ export function IconGo(_props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconCopy — documented for Open MAGO Kit API/type reference. */
 export function IconCopy(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -24,6 +32,7 @@ export function IconCopy(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconCheck — documented for Open MAGO Kit API/type reference. */
 export function IconCheck(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -32,6 +41,7 @@ export function IconCheck(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconCreditCard — documented for Open MAGO Kit API/type reference. */
 export function IconCreditCard(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} viewBox="0 0 24 24">
@@ -43,6 +53,7 @@ export function IconCreditCard(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconStripe — documented for Open MAGO Kit API/type reference. */
 export function IconStripe(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} viewBox="0 0 24 24">
@@ -54,6 +65,7 @@ export function IconStripe(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconAlipay — documented for Open MAGO Kit API/type reference. */
 export function IconAlipay(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -63,6 +75,7 @@ export function IconAlipay(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconUpi — documented for Open MAGO Kit API/type reference. */
 export function IconUpi(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} viewBox="10 16 100 28" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -76,6 +89,7 @@ export function IconUpi(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconWechat — documented for Open MAGO Kit API/type reference. */
 export function IconWechat(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -84,6 +98,7 @@ export function IconWechat(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconChevron — documented for Open MAGO Kit API/type reference. */
 export function IconChevron(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} width="8" height="6" viewBox="0 0 8 6" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -95,6 +110,7 @@ export function IconChevron(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconWorkspaceLogo — documented for Open MAGO Kit API/type reference. */
 export function IconWorkspaceLogo(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} width="24" height="30" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -103,6 +119,7 @@ export function IconWorkspaceLogo(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconOpenAI — documented for Open MAGO Kit API/type reference. */
 export function IconOpenAI(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22" fill="none">
@@ -114,6 +131,7 @@ export function IconOpenAI(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconAnthropic — documented for Open MAGO Kit API/type reference. */
 export function IconAnthropic(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -126,6 +144,7 @@ export function IconAnthropic(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconXai — documented for Open MAGO Kit API/type reference. */
 export function IconXai(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
@@ -137,6 +156,7 @@ export function IconXai(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconAlibaba — documented for Open MAGO Kit API/type reference. */
 export function IconAlibaba(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
@@ -148,6 +168,7 @@ export function IconAlibaba(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconStepFun — documented for Open MAGO Kit API/type reference. */
 export function IconStepFun(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg
@@ -163,6 +184,7 @@ export function IconStepFun(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconLongCat — documented for Open MAGO Kit API/type reference. */
 export function IconLongCat(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg
@@ -182,6 +204,7 @@ export function IconLongCat(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconHunyuan — documented for Open MAGO Kit API/type reference. */
 export function IconHunyuan(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg
@@ -198,6 +221,7 @@ export function IconHunyuan(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconMeta — documented for Open MAGO Kit API/type reference. */
 export function IconMeta(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg
@@ -213,6 +237,7 @@ export function IconMeta(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconMoonshotAI — documented for Open MAGO Kit API/type reference. */
 export function IconMoonshotAI(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
@@ -226,6 +251,7 @@ export function IconMoonshotAI(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconZai — documented for Open MAGO Kit API/type reference. */
 export function IconZai(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -234,6 +260,7 @@ export function IconZai(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconMiniMax — documented for Open MAGO Kit API/type reference. */
 export function IconMiniMax(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -242,6 +269,7 @@ export function IconMiniMax(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconGoogle — documented for Open MAGO Kit API/type reference. */
 export function IconGoogle(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor">
@@ -253,6 +281,7 @@ export function IconGoogle(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconGemini — documented for Open MAGO Kit API/type reference. */
 export function IconGemini(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} viewBox="0 0 50 50" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -261,6 +290,7 @@ export function IconGemini(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconDeepSeek — documented for Open MAGO Kit API/type reference. */
 export function IconDeepSeek(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -269,6 +299,7 @@ export function IconDeepSeek(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconMiMo — documented for Open MAGO Kit API/type reference. */
 export function IconMiMo(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 28 28" fill="currentColor">
@@ -277,6 +308,7 @@ export function IconMiMo(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconXiaomi — documented for Open MAGO Kit API/type reference. */
 export function IconXiaomi(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
@@ -285,6 +317,7 @@ export function IconXiaomi(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconNvidia — documented for Open MAGO Kit API/type reference. */
 export function IconNvidia(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
@@ -293,6 +326,7 @@ export function IconNvidia(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconArcee — documented for Open MAGO Kit API/type reference. */
 export function IconArcee(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 32" fill="currentColor">
@@ -304,6 +338,7 @@ export function IconArcee(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconStealth — documented for Open MAGO Kit API/type reference. */
 export function IconStealth(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 18" fill="none">
@@ -315,6 +350,7 @@ export function IconStealth(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconChevronLeft — documented for Open MAGO Kit API/type reference. */
 export function IconChevronLeft(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} viewBox="0 0 20 20" fill="none">
@@ -323,6 +359,7 @@ export function IconChevronLeft(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconChevronRight — documented for Open MAGO Kit API/type reference. */
 export function IconChevronRight(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} viewBox="0 0 20 20" fill="none">
@@ -331,6 +368,7 @@ export function IconChevronRight(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
+/** IconBreakdown — documented for Open MAGO Kit API/type reference. */
 export function IconBreakdown(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} width="16" height="16" viewBox="0 0 16 16" fill="none">

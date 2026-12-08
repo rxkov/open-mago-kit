@@ -1,4 +1,10 @@
 /**
+ * @file packages/plugins/figma/skills/figma-generate-library/scripts/inspectFileStructure.js
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * inspectFileStructure
  *
  * Reads the current Figma file and returns a structural inventory:

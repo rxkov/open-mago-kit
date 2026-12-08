@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/composer/scripts-tab.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, For, Show, createEffect, on, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
 import { TextAttributes, ScrollBoxRenderable } from "@opentui/core"
@@ -9,6 +15,7 @@ import { Locale } from "../../../util/locale"
 import { scriptLabel } from "../../../util/session"
 import { useComposerTab } from "./context"
 
+/** ScriptsTab — documented for Open MAGO Kit API/type reference. */
 export function ScriptsTab(props: { sessionID: string }) {
   const data = useData()
   const client = useClient()

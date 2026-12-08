@@ -1,4 +1,10 @@
 #!/usr/bin/env node
+/**
+ * @file packages/process-daemon/script/npm-packages.mjs
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import { execFileSync } from "node:child_process"
 import { copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises"

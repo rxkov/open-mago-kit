@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/mcp/oauth.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as McpOAuth from "./oauth.js"
 
 import {
@@ -51,6 +57,7 @@ const rejections = new Set<string>([
   OAuthErrorCode.UnauthorizedClient,
 ])
 
+/** loggedFetch — documented for Open MAGO Kit API/type reference. */
 export const loggedFetch = (fields: { readonly server: string; readonly directory?: string }) =>
   Effect.gen(function* () {
     const run = Effect.runPromiseWith(yield* Effect.context())
@@ -234,6 +241,7 @@ const memoryStore = (): Store => {
   }
 }
 
+/** clientFromCredential — documented for Open MAGO Kit API/type reference. */
 export const clientFromCredential = (credential: Credential.OAuth) =>
   credential.metadata?.client as StoredOAuthClientInformation | undefined
 
@@ -422,6 +430,7 @@ const exchange = (input: {
           : error,
   })
 
+/** authorize — documented for Open MAGO Kit API/type reference. */
 export const authorize = (input: {
   readonly name: string
   readonly config: typeof ConfigMCP.Remote.Type

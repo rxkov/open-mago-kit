@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/file-icons/choose-icon-name.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Which file-type icon a path gets (FileIcon in file-icon.tsx, and the docs code blocks on the
 // website). Kept apart from FileIcon so a caller can map names without bundling the sprite.
 import type { IconName } from "./types"
@@ -546,6 +552,7 @@ const dottedSuffixesDesc = (name: string) => {
   return Array.from(out).sort((a, b) => b.length - a.length) // longest first
 }
 
+/** chooseIconName — documented for Open MAGO Kit API/type reference. */
 export function chooseIconName(path: string, type: "directory" | "file", expanded: boolean): IconName {
   const base = basenameOf(path)
   const baseLower = base.toLowerCase()

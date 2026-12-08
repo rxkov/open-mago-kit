@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/migration/20260805200742_import_legacy_credentials.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { sql } from "drizzle-orm"
@@ -43,6 +49,7 @@ const migration: DatabaseMigration.Migration = {
 
 export default migration
 
+/** importLegacyCredentials — documented for Open MAGO Kit API/type reference. */
 export function importLegacyCredentials(tx: Parameters<DatabaseMigration.Migration["up"]>[0], filepath: string) {
   return Effect.gen(function* () {
     const content = yield* Effect.promise(() => readFile(filepath, "utf8").catch(() => undefined))

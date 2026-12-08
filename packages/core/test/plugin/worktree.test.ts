@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/worktree.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Cause, Deferred, Effect, Exit, Fiber } from "effect"
 import { Plugin } from "@opencode/plugin"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/error-details.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { JSX } from "solid-js"
 
 /** A full error in a scrollable, selectable block, above the actions that resolve it. */

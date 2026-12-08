@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/tab-order.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { adjacentTabKey, mergeVisibleTabOrder } from "./tab-order"
 

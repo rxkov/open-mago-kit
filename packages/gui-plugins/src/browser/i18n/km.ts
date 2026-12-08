@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/i18n/km.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.open": "បើកកម្មវិធីរុករក",
   "command.reload": "ផ្ទុកទំព័រកម្មវិធីរុករកឡើងវិញ",

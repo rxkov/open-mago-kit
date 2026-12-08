@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/retry.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { checksum } from "@opencode/util/encode"
 import type { SessionMessage } from "@opencode/schema/session-message"
 import type { ComposerDelivery, ComposerSelection } from "./adapter"
@@ -7,6 +13,7 @@ import type { ContextItem, Prompt } from "./schema"
 /** The admission ID of a prompt whose send failed, kept to resend exactly the payload it carried. */
 export type ComposerRetry = { readonly id: SessionMessage.ID; readonly fingerprint: string }
 
+/** ComposerRetryPayload — documented for Open MAGO Kit API/type reference. */
 export type ComposerRetryPayload = {
   readonly mode: "normal" | "shell"
   readonly delivery: ComposerDelivery

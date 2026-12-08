@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/layout-parity-2/permission-edit.sim.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A real `patch` call asks for the edit permission
 // (V11, E.9a), and the dock shows the server's diff, whose added line wraps: the diff's scroll box is as tall as the
 // wrapped rows inline, and fills the prompt in full screen.

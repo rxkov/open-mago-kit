@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/keybinds/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** A command chord takes at most this many strokes; its row offers no + past that. */
 export const MAX_CHORD_STROKES = 4
 
@@ -18,6 +24,7 @@ export type KeybindCaptureState =
   | { readonly status: "capturing"; readonly id: string; readonly prefix: readonly string[] }
   | { readonly status: "disposed" }
 
+/** KeybindCaptureEvent — documented for Open MAGO Kit API/type reference. */
 export type KeybindCaptureEvent =
   /** `pageActive`: whether the Shortcuts page shows; a hidden page never starts recording. */
   | { readonly type: "capture.toggled"; readonly id: string; readonly pageActive: boolean }
@@ -32,6 +39,7 @@ export type KeybindCaptureEvent =
   | { readonly type: "catalog.synced"; readonly ids: ReadonlySet<string> }
   | { readonly type: "disposed" }
 
+/** KeybindCaptureEffect — documented for Open MAGO Kit API/type reference. */
 export type KeybindCaptureEffect =
   | { readonly type: "keybinds.suspend" }
   | { readonly type: "keybinds.resume" }
@@ -40,11 +48,13 @@ export type KeybindCaptureEffect =
   | { readonly type: "notify.conflict"; readonly keybind: string; readonly conflictTitles: readonly string[] }
   | { readonly type: "notify.reset" }
 
+/** KeybindCaptureTransition — documented for Open MAGO Kit API/type reference. */
 export type KeybindCaptureTransition = {
   readonly state: KeybindCaptureState
   readonly effects: readonly KeybindCaptureEffect[]
 }
 
+/** INITIAL_KEYBIND_CAPTURE_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_KEYBIND_CAPTURE_STATE: KeybindCaptureState = Object.freeze({ status: "idle" })
 
 const DISPOSED: KeybindCaptureState = Object.freeze({ status: "disposed" })
@@ -57,6 +67,7 @@ const SUSPEND: KeybindCaptureEffect = Object.freeze({ type: "keybinds.suspend" }
 
 const RESUME: KeybindCaptureEffect = Object.freeze({ type: "keybinds.resume" })
 
+/** transitionKeybindCapture — documented for Open MAGO Kit API/type reference. */
 export function transitionKeybindCapture(
   state: KeybindCaptureState,
   event: KeybindCaptureEvent,
@@ -130,6 +141,7 @@ export function transitionKeybindCapture(
   }
 }
 
+/** selectCapturingKeybind — documented for Open MAGO Kit API/type reference. */
 export function selectCapturingKeybind(state: KeybindCaptureState) {
   return state.status === "capturing" ? state.id : null
 }

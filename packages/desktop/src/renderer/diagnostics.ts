@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/diagnostics.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 const resizeLoopWarning = "ResizeObserver loop completed with undelivered notifications."
 
 if (import.meta.env.DEV) {

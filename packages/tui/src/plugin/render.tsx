@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/plugin/render.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   createComponent,
   createContext,
@@ -17,6 +23,7 @@ import { contains, emptySlotted, type Claim } from "./structure"
 import { useRoute } from "../context/route"
 import { usePlugin } from "./context"
 
+/** PluginRoute — documented for Open MAGO Kit API/type reference. */
 export function PluginRoute(props: { readonly fallback: (id: string, name: string) => JSX.Element }) {
   const plugins = usePlugin()
   const route = useRoute()
@@ -54,6 +61,7 @@ type SlotProps<Path extends SlotPath> = ParentProps<{ readonly path: Path }> &
 // siblings around it, contributions inside it, or one takeover of it.
 // Placement policy lives in resolveSlots; this component only renders its
 // own path's buckets.
+/** Slot — documented for Open MAGO Kit API/type reference. */
 export function Slot<Path extends SlotPath>(props: SlotProps<Path>) {
   const plugins = usePlugin()
   // A slot's path is its identity for the whole mount; instances are

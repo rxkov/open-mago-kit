@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/script/snapshot-parity-compare.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Compare two snapshot-parity.ts outputs and print every diverging step per scenario.
 const [left, right] = await Promise.all(process.argv.slice(2, 4).map((file) => Bun.file(file!).json()))
 let divergent = 0

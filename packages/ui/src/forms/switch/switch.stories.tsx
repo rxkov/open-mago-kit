@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/forms/switch/switch.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal } from "solid-js"
 import { Switch, type SwitchProps } from "./switch"
 
@@ -63,8 +69,10 @@ export default {
   },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {}
 
+/** Appearances — documented for Open MAGO Kit API/type reference. */
 export const Appearances = {
   args: { appearance: "standard", children: "Standard" },
   render: (args: SwitchProps) => (
@@ -77,6 +85,7 @@ export const Appearances = {
   ),
 }
 
+/** States — documented for Open MAGO Kit API/type reference. */
 export const States = {
   args: { children: "Enabled" },
   render: (args: SwitchProps) => (
@@ -88,6 +97,7 @@ export const States = {
   ),
 }
 
+/** HiddenLabel — documented for Open MAGO Kit API/type reference. */
 export const HiddenLabel = {
   args: {
     children: "Hidden label",

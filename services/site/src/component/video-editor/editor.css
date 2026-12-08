@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/video-editor/editor.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-page="video-editor"] {
   --line: #e2e2df;
   --muted: #6f6f6b;

@@ -1,3 +1,9 @@
+/**
+ * @file services/legacy/cloudflare.config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { bindings, defineConfig } from "cf/config"
 
 // Deprecated: what is left of V1's hosted services, deployed on its own instead of through SST. Don't add features

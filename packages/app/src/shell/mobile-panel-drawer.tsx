@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/mobile-panel-drawer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, on, Show, type JSX, type ParentProps } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Button } from "@opencode/ui/button"
@@ -8,6 +14,7 @@ import "./mobile-panel-drawer.css"
 
 type DrawerView = { title: string; content: JSX.Element; trigger: HTMLElement }
 
+/** MobilePanelDrawer — documented for Open MAGO Kit API/type reference. */
 export function MobilePanelDrawer(
   props: ParentProps<{
     title: string

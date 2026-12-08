@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/signal.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "node:path"
 
 /** Where SIGUSR2 writes heap snapshots while memory diagnostics are on: a caller-chosen absolute folder, or none. */

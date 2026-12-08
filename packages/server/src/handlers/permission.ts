@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/permission.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Instance } from "@opencode/core/instance/service"
 import { Location } from "@opencode/core/location"
 import { Permission } from "@opencode/core/permission"
@@ -14,6 +20,7 @@ function missingRequest(id: Permission.ID) {
   return new PermissionNotFoundError({ requestID: id, message: `Permission request not found: ${id}` })
 }
 
+/** PermissionHandler — documented for Open MAGO Kit API/type reference. */
 export const PermissionHandler = HttpApiBuilder.group(Api, "server.permission", (handlers) =>
   Effect.gen(function* () {
     const instances = yield* Instance.Service

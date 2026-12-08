@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/create.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { OpenCode } from "@opencode/client/promise"
 import { createData } from "@opencode/client/solid"

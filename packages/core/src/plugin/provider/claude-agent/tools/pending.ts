@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/tools/pending.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PendingTools from "./pending.js"
 
 import type { CallToolResult } from "@modelcontextprotocol/server"
@@ -8,6 +14,7 @@ interface Call {
   readonly result: PromiseWithResolvers<ToolResult.Result>
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly expect: (id: string, name: string) => void
   readonly before: (id: string, name: string) => void
@@ -17,6 +24,7 @@ export interface Interface {
   readonly clear: () => void
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make(): Interface {
   const calls = new Map<string, Call>()
   const replacements = new Map<string, ToolResult.Result["replacement"]>()

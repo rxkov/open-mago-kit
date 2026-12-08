@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/shared/ipc-rpc/menu.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { Rpc, RpcGroup } from "effect/rpc"
 
@@ -23,8 +29,10 @@ const DesktopMenuAction = Schema.Literals([
   "window.toggleMaximize",
 ])
 
+/** MenuRunAction — documented for Open MAGO Kit API/type reference. */
 export const MenuRunAction = Rpc.make("MenuRunAction", {
   payload: { action: DesktopMenuAction },
 })
 
+/** MenuRpcs — documented for Open MAGO Kit API/type reference. */
 export const MenuRpcs = RpcGroup.make(MenuRunAction)

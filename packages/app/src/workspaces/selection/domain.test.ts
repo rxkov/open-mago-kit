@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/selection/domain.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import {
   absoluteTreePath,

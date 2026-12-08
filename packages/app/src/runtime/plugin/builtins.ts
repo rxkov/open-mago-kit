@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/runtime/plugin/builtins.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { builtins } from "@opencode/gui-plugins/renderer"
 import type { Entry } from "@opencode/plugin/gui/host"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { builtins }
 
 /** Dispatched in development with the re-evaluated built-in list after a plugin's files change. */

@@ -1,7 +1,15 @@
+/**
+ * @file packages/sdk/src/logging.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Context, Formatter, Layer, Logger, References } from "effect"
 
+/** LogLevel — documented for Open MAGO Kit API/type reference. */
 export type LogLevel = "trace" | "debug" | "info" | "warn" | "error" | "fatal"
 
+/** LogEntry — documented for Open MAGO Kit API/type reference. */
 export type LogEntry = {
   readonly level: LogLevel
   readonly message: string
@@ -9,8 +17,10 @@ export type LogEntry = {
   readonly cause?: unknown
 }
 
+/** LogWriter — documented for Open MAGO Kit API/type reference. */
 export type LogWriter = (entry: LogEntry) => void
 
+/** LogOptions — documented for Open MAGO Kit API/type reference. */
 export type LogOptions = {
   readonly level?: LogLevel
   readonly emit: LogWriter
@@ -33,6 +43,7 @@ const levelNames = new Map<Logger.Options<unknown>["logLevel"], LogLevel>([
   [levels.fatal, "fatal"],
 ])
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export function layer(log?: LogOptions) {
   const logger = Logger.make((options) => {
     if (!log) return
@@ -69,6 +80,7 @@ export function layer(log?: LogOptions) {
   )
 }
 
+/** context — documented for Open MAGO Kit API/type reference. */
 export function context(source: Context.Context<never>) {
   return Context.make(Logger.CurrentLoggers, Context.get(source, Logger.CurrentLoggers)).pipe(
     Context.add(References.MinimumLogLevel, Context.get(source, References.MinimumLogLevel)),

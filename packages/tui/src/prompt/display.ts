@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/prompt/display.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { measureEditText, type WidthMethod } from "@opentui/core"
 
 const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" })
@@ -19,6 +25,7 @@ export function promptOffsetIndex(value: string, offset: number, widthMethod: Wi
   return boundaries[low]
 }
 
+/** mentionTriggerIndex — documented for Open MAGO Kit API/type reference. */
 export function mentionTriggerIndex(text: string, widthMethod: WidthMethod) {
   const index = text.lastIndexOf("@")
   if (index === -1) return
@@ -30,6 +37,7 @@ export function mentionTriggerIndex(text: string, widthMethod: WidthMethod) {
   }
 }
 
+/** slashTriggerIndex — documented for Open MAGO Kit API/type reference. */
 export function slashTriggerIndex(text: string, widthMethod: WidthMethod) {
   for (let index = text.lastIndexOf("/"); index >= 0; index = text.lastIndexOf("/", index - 1)) {
     const before = index === 0 ? undefined : text[index - 1]

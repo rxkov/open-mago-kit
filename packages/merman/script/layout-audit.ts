@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/script/layout-audit.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { mkdir } from "node:fs/promises"
 import { dirname, resolve } from "node:path"
 import {

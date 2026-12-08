@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.1/reload.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `reload`: one POST without a location, then "Configuration reloaded". Only the fake server sees it.
 import { defineCli } from "../../cli/run"
 

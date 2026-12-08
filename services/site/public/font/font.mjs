@@ -1,6 +1,14 @@
+/**
+ * @file services/site/public/font/font.mjs
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { GLYPHS } from './glyphs.mjs';
 
+/** FONT_FAMILY — documented for Open MAGO Kit API/type reference. */
 export const FONT_FAMILY = 'OpenCode';
+/** FONT_FILENAME — documented for Open MAGO Kit API/type reference. */
 export const FONT_FILENAME = 'OpenCode.otf';
 const LETTERS = Object.keys(GLYPHS);
 const INVISIBLE = [0, 9, 10, 13, 0x200b, 0x200c, 0x200d, 0x2060, 0xfe0e, 0xfe0f, 0xfeff];
@@ -18,10 +26,12 @@ const RANGES = [
   [0x1f900, 0x1faff], // Supplemental emoji.
 ];
 
+/** FONT_CODE_POINTS — documented for Open MAGO Kit API/type reference. */
 export const FONT_CODE_POINTS = RANGES.flatMap(([start, end]) =>
   Array.from({ length: end - start + 1 }, (_, index) => start + index),
 ).filter(codePoint => !INVISIBLE.includes(codePoint));
 
+/** defaultFontMapping — documented for Open MAGO Kit API/type reference. */
 export function defaultFontMapping(character) {
   const key = character.toLowerCase();
   if (Object.hasOwn(GLYPHS, key)) return key;
@@ -30,6 +40,7 @@ export function defaultFontMapping(character) {
   return LETTERS[hash % LETTERS.length];
 }
 
+/** createLogoFont — documented for Open MAGO Kit API/type reference. */
 export function createLogoFont(opentype, mapCharacter = defaultFontMapping) {
   const path = data => opentype.Path.fromSVG(data, {
     flipY: true, flipYBase: 36, scale: 20, x: 60, y: 0,

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/font/loupe.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, onCleanup, onMount, Show } from "solid-js"
 import { fontContent, isLetter, modules } from "~/lib/font-content"
 import { Word } from "./glyph"

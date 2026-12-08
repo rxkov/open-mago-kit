@@ -1,12 +1,20 @@
+/**
+ * @file packages/merman/src/state/search.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { DiagramPoint } from "../core/geometry.js"
 import type { SpatialIndex, SpatialRole } from "../core/spatial.js"
 
 const MAX_RENDER_SEARCH_VISITS = 250_000
 
+/** StateSearchBudget — documented for Open MAGO Kit API/type reference. */
 export interface StateSearchBudget {
   remaining: number
 }
 
+/** StateSearchSpace — documented for Open MAGO Kit API/type reference. */
 export interface StateSearchSpace {
   blocked: ReadonlySet<string>
   minX: number
@@ -15,10 +23,12 @@ export interface StateSearchSpace {
   maxY: number
 }
 
+/** createStateSearchBudget — documented for Open MAGO Kit API/type reference. */
 export function createStateSearchBudget(): StateSearchBudget {
   return { remaining: MAX_RENDER_SEARCH_VISITS }
 }
 
+/** createStateSearchSpace — documented for Open MAGO Kit API/type reference. */
 export function createStateSearchSpace(
   space: SpatialIndex,
   clearance: (role: SpatialRole) => number = () => 0,
@@ -47,6 +57,7 @@ export function createStateSearchSpace(
   return { blocked, minX, minY, maxX, maxY }
 }
 
+/** findStateManhattanPath — documented for Open MAGO Kit API/type reference. */
 export function findStateManhattanPath(
   starts: readonly DiagramPoint[],
   goal: DiagramPoint,

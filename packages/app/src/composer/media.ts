@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/media.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { blobDataUrl, pinMediaBlob } from "@/runtime/persistence/drafts"
 import { mediaHashFromUri } from "@/runtime/server/media"
 import type { Prompt } from "./state"

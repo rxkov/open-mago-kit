@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/tabs/memory.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createRoot, type Owner } from "solid-js"
 
 type Entry = {
@@ -5,6 +11,7 @@ type Entry = {
   dispose: VoidFunction
 }
 
+/** createTabMemory — documented for Open MAGO Kit API/type reference. */
 export function createTabMemory(owner: Owner | null) {
   const entries = new Map<string, Map<string, Entry>>()
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/lo.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "ສະຫຼັບແຖບດີບັກ",
   providerAriaLabel: "ການວິນິດໄສປະສິດທິພາບຜູ້ໃຫ້ບໍລິການ",

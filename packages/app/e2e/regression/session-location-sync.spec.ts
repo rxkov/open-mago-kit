@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/regression/session-location-sync.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test, type Page } from "@playwright/test"
 import { base64Encode } from "@opencode/util/encode"
 import { fixture } from "../utils/session-fixture"

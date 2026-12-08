@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/src/mcp.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type ClientMcpOptions = {
   /** Base URL of the opencode server, for example `http://127.0.0.1:4096`. Its query params are kept. */
   readonly url: string
@@ -11,6 +17,7 @@ export type ClientMcpOptions = {
   readonly WebSocket?: typeof WebSocket
 }
 
+/** ClientMcpTool — documented for Open MAGO Kit API/type reference. */
 export type ClientMcpTool = {
   /** `[a-zA-Z0-9_-]+` */
   readonly name: string
@@ -23,11 +30,13 @@ export type ClientMcpTool = {
   ) => ClientMcpToolResult | Promise<ClientMcpToolResult>
 }
 
+/** ClientMcpToolContext — documented for Open MAGO Kit API/type reference. */
 export type ClientMcpToolContext = {
   /** The opencode session that issued the call. */
   readonly sessionID?: string
 }
 
+/** ClientMcpToolResult — documented for Open MAGO Kit API/type reference. */
 export type ClientMcpToolResult = {
   readonly content: ReadonlyArray<
     | { readonly type: "text"; readonly text: string }
@@ -36,6 +45,7 @@ export type ClientMcpToolResult = {
   readonly isError?: boolean
 }
 
+/** ClientMcpConnection — documented for Open MAGO Kit API/type reference. */
 export type ClientMcpConnection = {
   close(): Promise<void>
 }

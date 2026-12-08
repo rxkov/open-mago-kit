@@ -1,3 +1,9 @@
+/**
+ * @file services/site/script/i18n-plugin.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The translation slices in the static pages' script (script/static-client.ts; script/i18n-slices.ts
 // works out what goes in each):
 //
@@ -29,6 +35,7 @@ const englishFile = path.posix.join(root, "src/i18n/english.ts")
 // An import() of a module, with any spaces or comments (such as /* @vite-ignore */) inside.
 const dynamicImport = /\bimport\(\s*(?:\/\*[\s\S]*?\*\/\s*)*(["'])([^"'`]+)\1\s*\)/g
 
+/** i18nSlices — documented for Open MAGO Kit API/type reference. */
 export function i18nSlices(): Plugin {
   let build = false
   let slices: Slices | undefined

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useGlobal, useServerCtx } from "@/runtime/server/runtime"
 import { useLayout } from "@/shell/state/layout"
 import { ServerConnection, useServers } from "@/runtime/server/registry"
@@ -17,6 +23,7 @@ import {
   type HomeSelectionEvent,
 } from "./machine"
 
+/** createHomeController — documented for Open MAGO Kit API/type reference. */
 export function createHomeController() {
   const layout = useLayout()
   const global = useGlobal()
@@ -159,4 +166,5 @@ export function createHomeController() {
   }
 }
 
+/** HomeController — documented for Open MAGO Kit API/type reference. */
 export type HomeController = ReturnType<typeof createHomeController>

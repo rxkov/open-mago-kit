@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/editor.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { CliRenderer } from "@opentui/core"
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { readFile, rm, writeFile } from "node:fs/promises"
@@ -7,10 +13,12 @@ import { spawn } from "node:child_process"
 import type { Stream } from "node:stream"
 import { resolveZedDbPath, resolveZedSelection } from "./editor-zed"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { normalizePromptContent } from "./prompt/content"
 
 type EditorStdio = "inherit" | "pipe" | "ignore" | number | Stream
 
+/** openEditor — documented for Open MAGO Kit API/type reference. */
 export async function openEditor(input: { value: string; renderer: CliRenderer; cwd?: string; stdin?: EditorStdio }) {
   const editor = process.env.VISUAL || process.env.EDITOR
   if (!editor) throw new Error("Set $VISUAL or $EDITOR to open an external editor")
@@ -38,6 +46,7 @@ export async function openEditor(input: { value: string; renderer: CliRenderer; 
   }
 }
 
+/** discoverEditorConnection — documented for Open MAGO Kit API/type reference. */
 export function discoverEditorConnection(directory: string) {
   const root = path.join(os.homedir(), ".claude", "ide")
   const contains = (parent: string) => {
@@ -80,6 +89,7 @@ export function discoverEditorConnection(directory: string) {
   }
 }
 
+/** editorIntegration — documented for Open MAGO Kit API/type reference. */
 export const editorIntegration = {
   connection: discoverEditorConnection,
   selection: (directory: string) => resolveZedSelection(resolveZedDbPath() ?? "", directory),

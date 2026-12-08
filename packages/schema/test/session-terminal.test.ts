@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/test/session-terminal.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Schema } from "effect"
 import { SessionEvent } from "../src/session-event.js"

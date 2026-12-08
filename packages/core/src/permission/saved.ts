@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/permission/saved.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PermissionSaved from "./saved.js"
 
 import { eq } from "drizzle-orm"
@@ -10,38 +16,48 @@ import { makeGlobalNode } from "@opencode/util/effect/app-node"
 import { PermissionTable } from "./sql.js"
 import { PermissionSaved } from "@opencode/schema/permission-saved"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = PermissionSaved.ID
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = typeof ID.Type
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = PermissionSaved.Info
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = typeof Info.Type
 
+/** ListInput — documented for Open MAGO Kit API/type reference. */
 export interface ListInput {
   readonly projectID?: Project.ID
 }
 
+/** AddInput — documented for Open MAGO Kit API/type reference. */
 export interface AddInput {
   readonly projectID: Project.ID
   readonly action: string
   readonly resources: readonly string[]
 }
 
+/** UpdateInput — documented for Open MAGO Kit API/type reference. */
 export interface UpdateInput {
   readonly id: ID
   readonly action?: string
   readonly resource?: string
 }
 
+/** NotFoundError — documented for Open MAGO Kit API/type reference. */
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()("PermissionSaved.NotFoundError", {
   id: ID,
 }) {}
 
+/** ConflictError — documented for Open MAGO Kit API/type reference. */
 export class ConflictError extends Schema.TaggedError<ConflictError>()("PermissionSaved.ConflictError", {
   id: ID,
   action: Schema.String,
   resource: Schema.String,
 }) {}
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly list: (input?: ListInput) => Effect.Effect<ReadonlyArray<Info>>
   readonly add: (input: AddInput) => Effect.Effect<void>
@@ -49,6 +65,7 @@ export interface Interface {
   readonly remove: (id: ID) => Effect.Effect<void>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/PermissionSaved") {}
 
 const layer = Layer.effect(
@@ -137,4 +154,5 @@ const info = (row: typeof PermissionTable.$inferSelect): Info => ({
   },
 })
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [Database.node] })

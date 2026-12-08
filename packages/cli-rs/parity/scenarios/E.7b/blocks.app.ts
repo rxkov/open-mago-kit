@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.7b/blocks.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The block tool rows (V05b, V23): a todo list, answered questions, an apply_patch with an updated and a deleted
 // file, one with only applied resources, one still patching and one that failed, and an execute run that failed
 // with its error output, each call in its own row (`session.grouping: none`).

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.p/text-cancel.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Ctrl+C cancels: the struck-through input, then `cancel("Cancelled")` and exit 130.
 import { definePty } from "../../pty/run"
 import { demo, press } from "./demo"

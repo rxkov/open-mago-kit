@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/websearch/provider.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as WebSearchProvider from "./provider.js"
 
 import type { Context } from "@opencode/plugin/effect/plugin"

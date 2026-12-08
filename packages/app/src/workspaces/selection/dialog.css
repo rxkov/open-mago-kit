@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/app/src/workspaces/selection/dialog.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 .directory-picker-header {
   display: flex;
   min-width: 0;

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/heap-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   createHeapCaptureState,

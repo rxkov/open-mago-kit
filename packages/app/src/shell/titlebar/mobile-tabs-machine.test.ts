@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/mobile-tabs-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   INITIAL_MOBILE_TABS_STATE,

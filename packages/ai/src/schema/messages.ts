@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/schema/messages.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Option, Schema } from "effect"
 import { withStatics } from "@opencode/schema/schema"
 import { Tool } from "@opencode/schema/tool"
@@ -17,7 +23,9 @@ import { Media } from "../media.js"
 import { Json } from "../utils/json.js"
 import type { ToolChangesInput } from "../tool.js"
 
+/** MessageRole — documented for Open MAGO Kit API/type reference. */
 export const MessageRole = Schema.Literals(["system", "user", "assistant", "tool"])
+/** MessageRole — documented for Open MAGO Kit API/type reference. */
 export type MessageRole = Schema.Schema.Type<typeof MessageRole>
 
 const systemPartSchema = Schema.Struct({
@@ -26,10 +34,12 @@ const systemPartSchema = Schema.Struct({
   cache: Schema.optional(CacheHint),
   metadata: Schema.optional(Schema.Record(Schema.String, Schema.Unknown)),
 }).annotate({ identifier: "LLM.SystemPart" })
+/** SystemPart — documented for Open MAGO Kit API/type reference. */
 export type SystemPart = Schema.Schema.Type<typeof systemPartSchema>
 
 const makeSystemPart = (text: string): SystemPart => ({ type: "text", text })
 
+/** SystemPart — documented for Open MAGO Kit API/type reference. */
 export const SystemPart = withStatics(systemPartSchema, {
   make: makeSystemPart,
   content: (input?: string | SystemPart | ReadonlyArray<SystemPart>) => {
@@ -38,14 +48,17 @@ export const SystemPart = withStatics(systemPartSchema, {
   },
 })
 
+/** TextPart — documented for Open MAGO Kit API/type reference. */
 export const TextPart = Schema.Struct({
   type: Schema.Literal("text"),
   text: Schema.String,
   cache: Schema.optional(CacheHint),
   providerMetadata: Schema.optional(ProviderMetadata),
 }).annotate({ identifier: "LLM.Content.Text" })
+/** TextPart — documented for Open MAGO Kit API/type reference. */
 export type TextPart = Schema.Schema.Type<typeof TextPart>
 
+/** MediaPart — documented for Open MAGO Kit API/type reference. */
 export const MediaPart = Schema.Struct({
   type: Schema.Literal("media"),
   media: Media.AssetSchema,
@@ -53,6 +66,7 @@ export const MediaPart = Schema.Struct({
   cache: Schema.optional(CacheHint),
   providerMetadata: Schema.optional(ProviderMetadata),
 }).annotate({ identifier: "LLM.Content.Media" })
+/** MediaPart — documented for Open MAGO Kit API/type reference. */
 export type MediaPart = Schema.Schema.Type<typeof MediaPart>
 
 /** A media part as input: `media` may be plain data, with `mediaType` naming its type when the content can't. */
@@ -84,9 +98,11 @@ const toolResultValueSchema = Schema.Union([
     value: Schema.Array(Tool.Content),
   }),
 ]).annotate({ identifier: "LLM.ToolResult" })
+/** ToolResultValue — documented for Open MAGO Kit API/type reference. */
 export type ToolResultValue = Schema.Schema.Type<typeof toolResultValueSchema>
 const isToolResultValue = Schema.is(toolResultValueSchema)
 
+/** ToolResultValue — documented for Open MAGO Kit API/type reference. */
 export const ToolResultValue = withStatics(toolResultValueSchema, {
   is: isToolResultValue,
   make: (value: unknown, type: ToolResultValue["type"] = "json"): ToolResultValue => {
@@ -96,11 +112,13 @@ export const ToolResultValue = withStatics(toolResultValueSchema, {
   },
 })
 
+/** ToolOutput — documented for Open MAGO Kit API/type reference. */
 export interface ToolOutput {
   readonly structured: unknown
   readonly content: ReadonlyArray<Tool.Content>
 }
 
+/** ToolOutput — documented for Open MAGO Kit API/type reference. */
 export const ToolOutput = withStatics(
   Schema.Struct({
     structured: Schema.Unknown,
@@ -136,6 +154,7 @@ const toolResultText = (value: unknown) => {
   return Option.getOrElse(encodeJsonOption(value), () => String(value))
 }
 
+/** ToolCallPart — documented for Open MAGO Kit API/type reference. */
 export const ToolCallPart = withStatics(
   Schema.Struct({
     type: Schema.Literal("tool-call"),
@@ -151,8 +170,10 @@ export const ToolCallPart = withStatics(
     make: (input: Omit<ToolCallPart, "type">): ToolCallPart => ({ type: "tool-call", ...input }),
   },
 )
+/** ToolCallPart — documented for Open MAGO Kit API/type reference. */
 export type ToolCallPart = Schema.Schema.Type<typeof ToolCallPart>
 
+/** ToolResultPart — documented for Open MAGO Kit API/type reference. */
 export const ToolResultPart = withStatics(
   Schema.Struct({
     type: Schema.Literal("tool-result"),
@@ -182,8 +203,10 @@ export const ToolResultPart = withStatics(
     }),
   },
 )
+/** ToolResultPart — documented for Open MAGO Kit API/type reference. */
 export type ToolResultPart = Schema.Schema.Type<typeof ToolResultPart>
 
+/** ReasoningPart — documented for Open MAGO Kit API/type reference. */
 export const ReasoningPart = Schema.Struct({
   type: Schema.Literal("reasoning"),
   text: Schema.String,
@@ -191,6 +214,7 @@ export const ReasoningPart = Schema.Struct({
   cache: Schema.optional(CacheHint),
   providerMetadata: Schema.optional(ProviderMetadata),
 }).annotate({ identifier: "LLM.Content.Reasoning" })
+/** ReasoningPart — documented for Open MAGO Kit API/type reference. */
 export type ReasoningPart = Schema.Schema.Type<typeof ReasoningPart>
 
 /** A provider-generated context checkpoint, distinct from visible assistant text. */
@@ -213,7 +237,9 @@ const compactionPartSchema = Schema.Struct({
     ),
   )
   .annotate({ identifier: "LLM.Content.Compaction" })
+/** CompactionPart — documented for Open MAGO Kit API/type reference. */
 export type CompactionPart = typeof compactionPartSchema.Type
+/** CompactionPart — documented for Open MAGO Kit API/type reference. */
 export const CompactionPart = withStatics(compactionPartSchema, {
   make: (input: Omit<CompactionPart, "type" | "encrypted" | "text"> & CompactionContent): CompactionPart =>
     Schema.decodeUnknownSync(compactionPartSchema)({ type: "compaction", ...input }),
@@ -225,8 +251,10 @@ export const EffortPart = Schema.Struct({
   effort: Schema.optional(ReasoningEffort),
   previous: Schema.optional(ReasoningEffort),
 }).annotate({ identifier: "LLM.Content.Effort" })
+/** EffortPart — documented for Open MAGO Kit API/type reference. */
 export type EffortPart = Schema.Schema.Type<typeof EffortPart>
 
+/** ContentPart — documented for Open MAGO Kit API/type reference. */
 export const ContentPart = Schema.Union([
   TextPart,
   MediaPart,
@@ -236,6 +264,7 @@ export const ContentPart = Schema.Union([
   CompactionPart,
   EffortPart,
 ]).pipe(Schema.toTaggedUnion("type"))
+/** ContentPart — documented for Open MAGO Kit API/type reference. */
 export type ContentPart = Schema.Schema.Type<typeof ContentPart>
 
 /** Tools changed here: `add` appends or redefines tools by name, `remove` drops them by name. */
@@ -243,8 +272,10 @@ export const ToolChanges = Schema.Struct({
   add: Schema.Array(Schema.suspend((): Schema.Codec<ToolEntry> => ToolEntry)),
   remove: Schema.Array(Schema.String),
 }).annotate({ identifier: "LLM.ToolChanges" })
+/** ToolChanges — documented for Open MAGO Kit API/type reference. */
 export type ToolChanges = Schema.Schema.Type<typeof ToolChanges>
 
+/** SystemMessage — documented for Open MAGO Kit API/type reference. */
 export class SystemMessage extends Schema.Class<SystemMessage>("LLM.SystemMessage")({
   id: Schema.optional(Schema.String),
   role: Schema.Literal("system"),
@@ -252,6 +283,7 @@ export class SystemMessage extends Schema.Class<SystemMessage>("LLM.SystemMessag
   tools: Schema.optional(ToolChanges),
 }) {}
 
+/** UserMessage — documented for Open MAGO Kit API/type reference. */
 export class UserMessage extends Schema.Class<UserMessage>("LLM.UserMessage")({
   id: Schema.optional(Schema.String),
   role: Schema.Literal("user"),
@@ -259,6 +291,7 @@ export class UserMessage extends Schema.Class<UserMessage>("LLM.UserMessage")({
   providerMetadata: Schema.optional(ProviderMetadata),
 }) {}
 
+/** AssistantMessage — documented for Open MAGO Kit API/type reference. */
 export class AssistantMessage extends Schema.Class<AssistantMessage>("LLM.AssistantMessage")({
   id: Schema.optional(Schema.String),
   role: Schema.Literal("assistant"),
@@ -270,37 +303,49 @@ export class AssistantMessage extends Schema.Class<AssistantMessage>("LLM.Assist
   providerMetadata: Schema.optional(ProviderMetadata),
 }) {}
 
+/** ToolMessage — documented for Open MAGO Kit API/type reference. */
 export class ToolMessage extends Schema.Class<ToolMessage>("LLM.ToolMessage")({
   id: Schema.optional(Schema.String),
   role: Schema.Literal("tool"),
   content: Schema.Array(ToolResultPart),
 }) {}
 
+/** Message — documented for Open MAGO Kit API/type reference. */
 export type Message = SystemMessage | UserMessage | AssistantMessage | ToolMessage
 
+/** ContentPartInput — documented for Open MAGO Kit API/type reference. */
 export type ContentPartInput = Exclude<ContentPart, MediaPart> | MediaPartInput
 
 export namespace Message {
+  /** ContentInput — documented for Open MAGO Kit API/type reference. */
   export type ContentInput<Part extends { readonly type: string } = ContentPartInput> =
     | string
     | Part
     | ReadonlyArray<Part>
+  /** SystemContentInput — documented for Open MAGO Kit API/type reference. */
   export type SystemContentInput = ContentInput<TextPart>
+  /** UserContentInput — documented for Open MAGO Kit API/type reference. */
   export type UserContentInput = ContentInput<TextPart | MediaPartInput>
+  /** AssistantContentInput — documented for Open MAGO Kit API/type reference. */
   export type AssistantContentInput = ContentInput<
     Exclude<AssistantMessage["content"][number], MediaPart> | MediaPartInput
   >
   type RoleInput<Props, Content> = Omit<Props, "content"> & { readonly content: Content }
+  /** SystemInput — documented for Open MAGO Kit API/type reference. */
   export type SystemInput = RoleInput<
     Omit<ConstructorParameters<typeof SystemMessage>[0], "tools">,
     ContentInput<SystemMessage["content"][number]>
   > & { readonly tools?: ToolChangesInput }
+  /** UserInput — documented for Open MAGO Kit API/type reference. */
   export type UserInput = RoleInput<ConstructorParameters<typeof UserMessage>[0], UserContentInput>
+  /** AssistantInput — documented for Open MAGO Kit API/type reference. */
   export type AssistantInput = RoleInput<ConstructorParameters<typeof AssistantMessage>[0], AssistantContentInput>
+  /** ToolInput — documented for Open MAGO Kit API/type reference. */
   export type ToolInput = RoleInput<
     ConstructorParameters<typeof ToolMessage>[0],
     ToolResultPart | ReadonlyArray<ToolResultPart>
   >
+  /** Input — documented for Open MAGO Kit API/type reference. */
   export type Input = SystemInput | UserInput | AssistantInput | ToolInput
 }
 
@@ -359,6 +404,7 @@ function make(input: Message | Message.Input): Message {
   return Schema.decodeUnknownSync(messageSchema)(input)
 }
 
+/** Message — documented for Open MAGO Kit API/type reference. */
 export const Message = withStatics(messageSchema, {
   text,
   // Typed through `MediaPartInput` so packages that infer types from `Message` can still emit declarations.
@@ -398,6 +444,7 @@ const toolChanges = (input: ToolChangesInput): ToolChanges => ({
  * first line holding the others; calls still decode to the normal object input.
  */
 export const Freeform = Tool.Freeform
+/** Freeform — documented for Open MAGO Kit API/type reference. */
 export type Freeform = Tool.Freeform
 
 const toolDefinitionFields = {
@@ -410,8 +457,10 @@ const toolDefinitionFields = {
   native: Schema.optional(Schema.Record(Schema.String, Schema.Unknown)),
 }
 
+/** ToolDefinitionInput — documented for Open MAGO Kit API/type reference. */
 export type ToolDefinitionInput = Schema.Struct.Type<typeof toolDefinitionFields>
 
+/** ToolDefinition — documented for Open MAGO Kit API/type reference. */
 export class ToolDefinition extends Schema.Class<ToolDefinition>("LLM.ToolDefinition")({
   type: Schema.Literal("tool"),
   ...toolDefinitionFields,
@@ -422,6 +471,7 @@ export class ToolDefinition extends Schema.Class<ToolDefinition>("LLM.ToolDefini
 }
 
 export namespace ToolDefinition {
+  /** Input — documented for Open MAGO Kit API/type reference. */
   export type Input = ToolDefinition | ToolDefinitionInput
 
   /** Normalize tool definition input into the canonical `ToolDefinition` class. */
@@ -440,6 +490,7 @@ export namespace ToolDefinition {
   }
 }
 
+/** ToolNamespace — documented for Open MAGO Kit API/type reference. */
 export type ToolNamespace = {
   readonly type: "namespace"
   readonly name: string
@@ -447,11 +498,14 @@ export type ToolNamespace = {
   readonly tools: ReadonlyArray<ToolEntry>
 }
 
+/** ToolNamespaceInput — documented for Open MAGO Kit API/type reference. */
 export type ToolNamespaceInput = Omit<ToolNamespace, "type" | "tools"> & {
   readonly tools: ReadonlyArray<ToolEntryInput>
 }
+/** ToolNamespaceEntryInput — documented for Open MAGO Kit API/type reference. */
 export type ToolNamespaceEntryInput = ToolNamespaceInput & { readonly type: "namespace" }
 
+/** ToolNamespace — documented for Open MAGO Kit API/type reference. */
 export const ToolNamespace: Schema.Codec<ToolNamespace> & {
   readonly make: (input: ToolNamespace | ToolNamespaceInput) => ToolNamespace
 } = withStatics(
@@ -470,8 +524,11 @@ export const ToolNamespace: Schema.Codec<ToolNamespace> & {
   },
 )
 
+/** ToolEntry — documented for Open MAGO Kit API/type reference. */
 export type ToolEntry = ToolDefinition | ToolNamespace
+/** ToolEntryInput — documented for Open MAGO Kit API/type reference. */
 export type ToolEntryInput = ToolDefinition.Input | ToolNamespaceEntryInput
+/** ToolEntry — documented for Open MAGO Kit API/type reference. */
 export const ToolEntry: Schema.Codec<ToolEntry> & {
   readonly make: (input: ToolEntryInput) => ToolEntry
 } = withStatics(
@@ -485,6 +542,7 @@ export const ToolEntry: Schema.Codec<ToolEntry> & {
   },
 )
 
+/** ToolChoice — documented for Open MAGO Kit API/type reference. */
 export class ToolChoice extends Schema.Class<ToolChoice>("LLM.ToolChoice")({
   type: Schema.Literals(["auto", "none", "required", "tool"]),
   name: Schema.optional(Schema.String),
@@ -492,7 +550,9 @@ export class ToolChoice extends Schema.Class<ToolChoice>("LLM.ToolChoice")({
 }) {}
 
 export namespace ToolChoice {
+  /** Mode — documented for Open MAGO Kit API/type reference. */
   export type Mode = Exclude<ToolChoice["type"], "tool">
+  /** Input — documented for Open MAGO Kit API/type reference. */
   export type Input = ToolChoice | ConstructorParameters<typeof ToolChoice>[0] | ToolDefinition | string
 
   const isMode = (value: string): value is Mode => value === "auto" || value === "none" || value === "required"

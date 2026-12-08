@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.3/menu.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `command.palette.show` (Ctrl+P) opens the command menu. A search narrows it to "Switch agent", which opens the
 // agent panel; picking plan switches the agent the next prompt uses. "Show status" puts the footer's status in
 // the status row, and Escape closes a panel.

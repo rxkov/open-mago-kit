@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/models-dev.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { define } from "@opencode/plugin/effect/plugin"
 import { Event } from "@opencode/schema/config"
 import { Integration } from "@opencode/schema/integration"
@@ -33,6 +39,7 @@ const BEDROCK_PROFILE_ONLY_IDS = [
   "writer.palmyra-x5-v1:0",
 ]
 
+/** ModelsDevPlugin — documented for Open MAGO Kit API/type reference. */
 export const ModelsDevPlugin = define({
   id: "opencode.models.dev",
   effect: Effect.fn(function* (ctx) {

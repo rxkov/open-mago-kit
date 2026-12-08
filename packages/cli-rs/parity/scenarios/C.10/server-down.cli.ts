@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/server-down.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The server cannot be reached: the connection error as a JSON envelope, exit 1.
 import { defineCli } from "../../cli/run"
 import { nowMask } from "./fixture"

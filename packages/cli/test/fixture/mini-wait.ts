@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/fixture/mini-wait.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import assert from "node:assert/strict"
 import { ClientError, OpenCode } from "@opencode/client/promise"
 import { createMiniConnection } from "../../src/mini"

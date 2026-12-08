@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/voice/reply-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { VoiceReply } from "./replies"
 
 /** Bounds one session's history read; a hung read would otherwise stop every later announcement. */
@@ -9,6 +15,7 @@ export const RETRY_DELAY = 1_000
 /** Failed reads of one session retried before it waits for its next idle event. */
 export const MAX_RETRIES = 4
 
+/** HeardReply — documented for Open MAGO Kit API/type reference. */
 export type HeardReply = { sessionID: string; messageID: string }
 
 type Queue = {
@@ -26,6 +33,7 @@ type Queue = {
   retry: readonly string[]
 }
 
+/** VoiceReplyState — documented for Open MAGO Kit API/type reference. */
 export type VoiceReplyState =
   | ({ status: "idle" } & Queue)
   | ({ status: "fetching"; sessionID: string } & Queue)
@@ -34,6 +42,7 @@ export type VoiceReplyState =
   | ({ status: "announcing" } & Queue)
   | ({ status: "backoff" } & Queue)
 
+/** VoiceReplyEvent — documented for Open MAGO Kit API/type reference. */
 export type VoiceReplyEvent =
   /** The call's transport is live; `sessionIDs` are every session voice sent work to. */
   | { type: "call.connected"; sessionIDs: readonly string[] }
@@ -50,6 +59,7 @@ export type VoiceReplyEvent =
   | { type: "announce.succeeded"; attempt: number; reply: VoiceReply }
   | { type: "disposed" }
 
+/** VoiceReplyEffect — documented for Open MAGO Kit API/type reference. */
 export type VoiceReplyEffect =
   /** Reads the session's history; dispatch `fetch.succeeded` or `fetch.failed`, failing after `timeout`. */
   | { type: "fetch"; attempt: number; sessionID: string; timeout: number }
@@ -63,11 +73,13 @@ export type VoiceReplyEffect =
   /** Sends the reply as Live commentary; dispatch `announce.succeeded` once it is sent. */
   | { type: "announce"; attempt: number; reply: VoiceReply }
 
+/** VoiceReplyTransition — documented for Open MAGO Kit API/type reference. */
 export type VoiceReplyTransition = {
   state: VoiceReplyState
   effects: VoiceReplyEffect[]
 }
 
+/** createVoiceReplyState — documented for Open MAGO Kit API/type reference. */
 export function createVoiceReplyState(attempt = 0): VoiceReplyState {
   return {
     status: "idle",
@@ -81,6 +93,7 @@ export function createVoiceReplyState(attempt = 0): VoiceReplyState {
   }
 }
 
+/** transitionVoiceReply — documented for Open MAGO Kit API/type reference. */
 export function transitionVoiceReply(state: VoiceReplyState, event: VoiceReplyEvent): VoiceReplyTransition {
   if (event.type === "call.connected") {
     if (state.connected) return dirty(state, event.sessionIDs)

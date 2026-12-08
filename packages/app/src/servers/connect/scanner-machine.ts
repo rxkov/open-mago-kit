@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/servers/connect/scanner-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long a code that failed is skipped while it stays in view. */
 export const SCANNER_COOLDOWN_MS = 3_000
 
@@ -11,6 +17,7 @@ export type ScannerScanError =
   | { readonly type: "timeout" }
   | { readonly type: "redeem"; readonly message: string }
 
+/** ScannerError — documented for Open MAGO Kit API/type reference. */
 export type ScannerError = ScannerScanError | { readonly type: "camera" }
 
 /**
@@ -38,6 +45,7 @@ export type ScannerState =
   | { readonly status: "done" }
   | { readonly status: "disposed" }
 
+/** ScannerEvent — documented for Open MAGO Kit API/type reference. */
 export type ScannerEvent =
   | { readonly type: "camera.ready" }
   | { readonly type: "camera.failed" }
@@ -50,6 +58,7 @@ export type ScannerEvent =
   | { readonly type: "cooldown.expired"; readonly code: string; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** ScannerEffect — documented for Open MAGO Kit API/type reference. */
 export type ScannerEffect =
   /** Starts the attempt's timeout, then redeems the code. */
   | { readonly type: "redeem"; readonly attempt: number; readonly data: string; readonly timeoutMs: number }
@@ -59,8 +68,10 @@ export type ScannerEffect =
   | { readonly type: "scanner.stop" }
   | { readonly type: "complete"; readonly link: string }
 
+/** ScannerTransition — documented for Open MAGO Kit API/type reference. */
 export type ScannerTransition = { readonly state: ScannerState; readonly effects: readonly ScannerEffect[] }
 
+/** ScannerView — documented for Open MAGO Kit API/type reference. */
 export type ScannerView = {
   readonly overlay: "starting" | "redeeming" | undefined
   readonly error: ScannerError | undefined
@@ -68,10 +79,12 @@ export type ScannerView = {
 
 const NONE: readonly ScannerEffect[] = []
 
+/** createScannerState — documented for Open MAGO Kit API/type reference. */
 export function createScannerState(): ScannerState {
   return { status: "starting", issued: 0 }
 }
 
+/** transitionScanner — documented for Open MAGO Kit API/type reference. */
 export function transitionScanner(state: ScannerState, event: ScannerEvent): ScannerTransition {
   if (state.status === "disposed" || state.status === "done") return { state, effects: NONE }
 
@@ -151,6 +164,7 @@ export function transitionScanner(state: ScannerState, event: ScannerEvent): Sca
   }
 }
 
+/** selectScannerView — documented for Open MAGO Kit API/type reference. */
 export function selectScannerView(state: ScannerState): ScannerView {
   if (state.status === "starting") return { overlay: "starting", error: undefined }
 

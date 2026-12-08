@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/plugin/context.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PluginInfo } from "@opencode/client"
 import type { Plugin } from "@opencode/plugin/tui"
 import type { MarkdownCodeBlockRenderer, MarkdownOptions } from "@opentui/core"
@@ -35,6 +41,7 @@ import { isMissingPath } from "../util/config-directories"
 import { createMarkdownRenderer } from "./markdown"
 import { useLog, type LogTags } from "../context/log"
 
+/** PackageSource — documented for Open MAGO Kit API/type reference. */
 export interface PackageSource {
   readonly prepare: (spec: string, install?: boolean) => Promise<Host.Target>
 }
@@ -85,6 +92,7 @@ type Trace = <T>(stage: string, tags: LogTags, task: () => Promise<T>) => Promis
 
 const PluginContext = createContext<Value>()
 
+/** PluginProvider — documented for Open MAGO Kit API/type reference. */
 export function PluginProvider(props: ParentProps<{ packages: PackageSource; directories: string[] }>) {
   const host = usePluginHost()
   const log = useLog({ component: "plugin" })
@@ -750,6 +758,7 @@ function isPlugin(value: unknown): value is Plugin.Definition {
   )
 }
 
+/** usePlugin — documented for Open MAGO Kit API/type reference. */
 export function usePlugin() {
   const value = useContext(PluginContext)
   if (!value) throw new Error("PluginProvider is missing")

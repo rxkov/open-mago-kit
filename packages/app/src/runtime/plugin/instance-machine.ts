@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/runtime/plugin/instance-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Cleanup, Messages } from "@opencode/plugin/gui"
 import type { Entry } from "@opencode/plugin/gui/host"
 
+/** PluginStatus — documented for Open MAGO Kit API/type reference. */
 export type PluginStatus = "loading" | "active" | "failed" | "disabled"
 
 /** The last error a plugin raised: in its setup or an effect, or while one of its contributions rendered. */
@@ -12,6 +19,7 @@ export type PluginSetup = (ctx: never) => Cleanup | void
 /** The definition a plugin was last listed with, and the one a reload replaced it with. */
 type Listing = { readonly listed: Entry; readonly override: Entry | undefined }
 
+/** PluginEntry — documented for Open MAGO Kit API/type reference. */
 export type PluginEntry<I> =
   /** Listed while startup waits for the enable settings; nothing loads yet. */
   | (Listing & { readonly status: "waiting" })
@@ -37,6 +45,7 @@ export type PluginEntry<I> =
 
 type Running<I> = Extract<PluginEntry<I>, { status: "loading" | "preparing" | "active" }>
 
+/** PluginHostState — documented for Open MAGO Kit API/type reference. */
 export type PluginHostState<I> = {
   /** `configuring` until the enable settings are known, when nothing may start. */
   readonly status: "configuring" | "running" | "disposed"
@@ -44,6 +53,7 @@ export type PluginHostState<I> = {
   readonly plugins: Readonly<Record<string, PluginEntry<I>>>
 }
 
+/** PluginHostEvent — documented for Open MAGO Kit API/type reference. */
 export type PluginHostEvent<I> =
   | {
       readonly type: "reconcile"
@@ -76,6 +86,7 @@ export type PluginHostEvent<I> =
   | { readonly type: "render.failed"; readonly id: string; readonly cause: unknown }
   | { readonly type: "disposed" }
 
+/** PluginHostEffect — documented for Open MAGO Kit API/type reference. */
 export type PluginHostEffect<I> =
   | {
       readonly type: "load"
@@ -108,15 +119,18 @@ export type PluginHostEffect<I> =
   | { readonly type: "forget"; readonly id: string }
   | { readonly type: "log"; readonly id: string; readonly cause: unknown }
 
+/** PluginHostTransition — documented for Open MAGO Kit API/type reference. */
 export type PluginHostTransition<I> = {
   readonly state: PluginHostState<I>
   readonly effects: readonly PluginHostEffect<I>[]
 }
 
+/** createPluginHostState — documented for Open MAGO Kit API/type reference. */
 export function createPluginHostState<I>(): PluginHostState<I> {
   return { status: "configuring", issued: 0, plugins: {} }
 }
 
+/** transitionPluginHost — documented for Open MAGO Kit API/type reference. */
 export function transitionPluginHost<I>(state: PluginHostState<I>, event: PluginHostEvent<I>): PluginHostTransition<I> {
   if (state.status === "disposed") {
     // A root created as the host went away still has to go.
@@ -254,6 +268,7 @@ export function selectPluginStatus<I>(state: PluginHostState<I>, id: string): Pl
   return entry.status
 }
 
+/** selectPluginFailure — documented for Open MAGO Kit API/type reference. */
 export function selectPluginFailure<I>(state: PluginHostState<I>, id: string): PluginFailure | undefined {
   const entry = state.plugins[id]
 
@@ -274,6 +289,7 @@ export function selectPluginInstance<I>(state: PluginHostState<I>, id: string) {
   return undefined
 }
 
+/** selectPluginInstances — documented for Open MAGO Kit API/type reference. */
 export function selectPluginInstances<I>(state: PluginHostState<I>) {
   return Object.values(state.plugins).flatMap((entry) =>
     (entry.status === "preparing" || entry.status === "active") && entry.instance !== undefined ? [entry.instance] : [],

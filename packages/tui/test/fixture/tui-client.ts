@@ -1,8 +1,17 @@
+/**
+ * @file packages/tui/test/fixture/tui-client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { OpenCode, type OpenCodeEvent } from "@opencode/client"
 
+/** worktree — documented for Open MAGO Kit API/type reference. */
 export const worktree = "/tmp/opencode"
+/** directory — documented for Open MAGO Kit API/type reference. */
 export const directory = `${worktree}/packages/tui`
 
+/** json — documented for Open MAGO Kit API/type reference. */
 export function json(data: unknown, init?: ResponseInit) {
   const headers = new Headers(init?.headers)
   if (!headers.has("content-type")) headers.set("content-type", "application/json")
@@ -12,6 +21,7 @@ export function json(data: unknown, init?: ResponseInit) {
   })
 }
 
+/** createEventStream — documented for Open MAGO Kit API/type reference. */
 export function createEventStream() {
   const encoder = new TextEncoder()
   const v2 = new Set<ReadableStreamDefaultController<Uint8Array>>()
@@ -64,8 +74,10 @@ export function createEventStream() {
   }
 }
 
+/** FetchHandler — documented for Open MAGO Kit API/type reference. */
 export type FetchHandler = (url: URL, request: Request) => Response | undefined | Promise<Response | undefined>
 
+/** createFetch — documented for Open MAGO Kit API/type reference. */
 export function createFetch(override?: FetchHandler, events?: ReturnType<typeof createEventStream>) {
   const session = [] as URL[]
   async function fetch(input: RequestInfo | URL, init?: RequestInit) {
@@ -186,6 +198,7 @@ export function createFetch(override?: FetchHandler, events?: ReturnType<typeof 
   return { fetch, session }
 }
 
+/** createApi — documented for Open MAGO Kit API/type reference. */
 export function createApi(fetch: typeof globalThis.fetch) {
   return OpenCode.make({ baseUrl: "http://test", fetch })
 }

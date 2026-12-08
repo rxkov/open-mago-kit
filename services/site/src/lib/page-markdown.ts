@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/page-markdown.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { translator } from "~/i18n"
 import { brandMarkdown } from "~/lib/brand-content"
 import type { ChangelogRelease } from "~/lib/changelog"

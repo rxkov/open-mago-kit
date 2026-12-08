@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/commands.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo } from "solid-js"
 import { BuiltinCommand } from "@opencode/plugin/gui/builtin"
 import { useCommand, type CommandSource } from "@/shell/commands/command"
@@ -62,6 +68,7 @@ export function usePluginClaims() {
   return (event: KeyboardEvent) => pluginClaims(host.items(BuiltinCommand), command.matches, event)
 }
 
+/** pluginClaims — documented for Open MAGO Kit API/type reference. */
 export function pluginClaims(
   commands: readonly Item<BuiltinCommand>[],
   matches: (id: string, event: KeyboardEvent) => boolean,

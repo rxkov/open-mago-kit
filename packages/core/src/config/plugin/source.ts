@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/plugin/source.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigPluginSource from "./source.js"
 
 import { Directory, Document, type Entry } from "@opencode/schema/config"
@@ -14,6 +20,7 @@ import { Location } from "../../location.js"
 import { PluginSourceDirectory } from "../../plugin/source-directory.js"
 import { ConfigEntryObserver } from "./entry-observer.js"
 
+/** Operation — documented for Open MAGO Kit API/type reference. */
 export type Operation =
   | {
       readonly type: "add"
@@ -26,13 +33,16 @@ export type Operation =
       readonly target: string
     }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly operations: () => Effect.Effect<readonly Operation[], never, Scope.Scope>
   readonly changes: () => Stream.Stream<void>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/ConfigPluginSource") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -96,12 +106,14 @@ export const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,
   deps: [Config.node, FSUtil.node, Watcher.node, Location.node],
 })
 
+/** empty — documented for Open MAGO Kit API/type reference. */
 export const empty = makeLocationNode({
   service: Service,
   layer: Layer.succeed(

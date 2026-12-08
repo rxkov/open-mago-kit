@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/rename.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, onCleanup, untrack } from "solid-js"
 import {
   INITIAL_INLINE_RENAME_STATE,

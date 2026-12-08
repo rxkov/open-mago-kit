@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.3/palette-caret.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Closing the command palette keeps the draft's caret where it was: a key typed after Escape lands mid-draft,
 // not at the end.
 import { definePty } from "../../pty/run"

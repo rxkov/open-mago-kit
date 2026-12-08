@@ -1,4 +1,10 @@
 /**
+ * @file packages/app/src/session/requests/steer-background.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * A steer moves the run's blocking shells to the background, so the agent reads it at its next step. Subagents always
  * run in the background already, so a steer never moves them.
  * The move reads the blocking work once the steer is admitted, so work that started during admission moves too.

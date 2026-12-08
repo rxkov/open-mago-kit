@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/inter-fonts.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import interLatin from "../../asset/fonts/inter-latin.woff2"
 import interRest from "../../asset/fonts/inter-rest.woff2"
 
@@ -11,6 +17,7 @@ export { interLatin }
 // (pyftsubset --layout-features="calt,case,ccmp,locl,tnum,pnum,kern,mark,mkmk,cpsp,liga"): no
 // character variants or stylistic sets. Pages get these from src/style/fonts.css, which writes them
 // out (test/fonts.test.ts keeps the two the same).
+/** interFaces — documented for Open MAGO Kit API/type reference. */
 export const interFaces = [
   [
     interRest,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/github-copilot/models.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as CopilotModels from "./models.js"
 
 import { Money } from "@opencode/schema/money"
@@ -74,6 +80,7 @@ type UsableModel = RemoteModel & {
   }
 }
 
+/** get — documented for Open MAGO Kit API/type reference. */
 export function get(
   http: HttpClient.HttpClient,
   baseURL: string,
@@ -83,8 +90,10 @@ export function get(
   return load(http, baseURL, headers).pipe(Effect.map((remote) => derive(baseURL, remote, existing)))
 }
 
+/** Snapshot — documented for Open MAGO Kit API/type reference. */
 export type Snapshot = ReadonlyMap<string, UsableModel>
 
+/** load — documented for Open MAGO Kit API/type reference. */
 export const load = Effect.fn("CopilotModels.load")(function* (
   http: HttpClient.HttpClient,
   baseURL: string,
@@ -128,6 +137,7 @@ export function derive(baseURL: string, remote: Snapshot, existing: readonly Mod
 /** Copilot's Auto model. Copilot's router picks the model that serves each Session from the account's Auto pool. */
 export const auto = Model.ID.make("auto")
 
+/** autoModel — documented for Open MAGO Kit API/type reference. */
 export function autoModel(baseURL: string, remote: Snapshot) {
   const pool = Array.from(remote.values()).filter((model) => model.billing?.auto_discount !== undefined)
   if (pool.length === 0) return

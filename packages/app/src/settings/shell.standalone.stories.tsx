@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/shell.standalone.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemoryHistory, MemoryRouter, Route } from "@solidjs/router"
 import { DialogStoryRuntime, STORY_LOCKED_SERVER, STORY_SERVER } from "@/components-lab/dialog-story-runtime"
 import { ServerConnection } from "@/runtime/server/registry"
@@ -41,20 +47,25 @@ export default {
   },
 }
 
+/** Preferences — documented for Open MAGO Kit API/type reference. */
 export const Preferences = {
   render: () => <SettingsStory tab="general" />,
 }
 
+/** Providers — documented for Open MAGO Kit API/type reference. */
 export const Providers = {
   render: () => <SettingsStory tab="providers" />,
 }
 
+/** Models — documented for Open MAGO Kit API/type reference. */
 export const Models = {
   render: () => <SettingsStory tab="models" />,
 }
 
+/** Plugins — documented for Open MAGO Kit API/type reference. */
 export const Plugins = {
   render: () => <SettingsStory tab="extensions" subtab="plugins" />,
 }
 
+/** UnavailableServer — documented for Open MAGO Kit API/type reference. */
 export const UnavailableServer = { render: () => <SettingsStory tab="providers" locked /> }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/filter-startup.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Extension, Session, WebContents } from "electron"
 import { Schema } from "effect"
 import { eventPage, manifestQuery } from "./extension-api/event-page"
@@ -75,6 +81,7 @@ export function createFilterGate(lifetime: AbortSignal, unconfirmed: (id: string
   }
 }
 
+/** filterKind — documented for Open MAGO Kit API/type reference. */
 export function filterKind(extension: Pick<Extension, "manifest">) {
   const { permissions, version } = apiManifest(extension)
 

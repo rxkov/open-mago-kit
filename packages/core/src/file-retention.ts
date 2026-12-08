@@ -1,8 +1,15 @@
+/**
+ * @file packages/core/src/file-retention.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as FileRetention from "./file-retention.js"
 
 import { Duration, Effect, Option } from "effect"
 import { FSUtil } from "@opencode/util/fs-util"
 
+/** cleanup — documented for Open MAGO Kit API/type reference. */
 export const cleanup = Effect.fn("FileRetention.cleanup")(function* (
   fs: FSUtil.Interface,
   files: ReadonlyArray<string>,

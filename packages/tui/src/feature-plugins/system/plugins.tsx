@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/plugins.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PluginInfo } from "@opencode/client"
 import { Plugin } from "@opencode/plugin/tui"
 import path from "path"
@@ -23,6 +29,7 @@ type Entry =
       readonly error?: string
     }
 
+/** PluginsDialog — documented for Open MAGO Kit API/type reference. */
 export function PluginsDialog(props: { context: Plugin.Context; plugins: ReturnType<typeof usePlugin> }) {
   const dialog = useDialog()
   const [locked, setLocked] = createSignal(false)

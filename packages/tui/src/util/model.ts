@@ -1,12 +1,20 @@
+/**
+ * @file packages/tui/src/util/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function parse(value: string) {
   const [providerID, ...modelID] = value.split("/")
   return { providerID, modelID: modelID.join("/") }
 }
 
+/** formatRef — documented for Open MAGO Kit API/type reference. */
 export function formatRef(model: { providerID: string; id: string; variant?: string }) {
   return [model.providerID, model.id, model.variant].filter((value) => value !== undefined).join("/")
 }
 
+/** switchLabel — documented for Open MAGO Kit API/type reference. */
 export function switchLabel(
   model: { providerID: string; id: string; variant?: string },
   models?: readonly {

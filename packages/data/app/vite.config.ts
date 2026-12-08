@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/vite.config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { readFile, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { solidStart } from "@solidjs/start/config"

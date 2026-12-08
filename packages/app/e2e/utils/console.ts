@@ -1,7 +1,14 @@
+/**
+ * @file packages/app/e2e/utils/console.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const CONSOLE_URL = "https://opencode.ai/console"
 
 // An MCP server OpenCode Console delivers through its gateway, with the gateway token that names its workspace.
 // `protocol` is the pin Console sets while the member hasn't connected their account.
+/** consoleGateway — documented for Open MAGO Kit API/type reference. */
 export function consoleGateway(slug: string, options: { workspace?: string; protocol?: "2026-07-28" } = {}) {
   const claims = Buffer.from(JSON.stringify({ u: "user_fixture", w: options.workspace ?? "org_acme", d: 1 }))
 
@@ -15,6 +22,7 @@ export function consoleGateway(slug: string, options: { workspace?: string; prot
 }
 
 // The OpenCode Console integration with a saved sign-in.
+/** consoleSignIn — documented for Open MAGO Kit API/type reference. */
 export const consoleSignIn = {
   id: "opencode",
   name: "OpenCode",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/slide-fonts-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PositionedTextRun, SlideDisplayList, SlidePrimitive } from "@betteroffice/pptx"
 import type { DeckText, FallbackScript, FontStyle } from "./slide-text"
 
@@ -58,6 +64,7 @@ export type SlideFontsState = {
   readonly batches: readonly SlideFontBatch[]
 }
 
+/** SlideFontsEvent — documented for Open MAGO Kit API/type reference. */
 export type SlideFontsEvent =
   | { readonly type: "batch.requested"; readonly requests: readonly SlideFontRequest[] }
   | { readonly type: "face.loaded"; readonly attempt: number; readonly key: string }
@@ -66,6 +73,7 @@ export type SlideFontsEvent =
   /** The engine registered a face the machine handed it, under `fontId`. */
   | { readonly type: "face.registered"; readonly key: string; readonly fontId: number }
 
+/** SlideFontsEffect — documented for Open MAGO Kit API/type reference. */
 export type SlideFontsEffect =
   /** Loads the face's bytes and browser face, bounded by `timeoutMs`. */
   | {
@@ -90,14 +98,17 @@ export type SlideFontsEffect =
   /** Every face of the batch registered or failed; `registered` counts those it registered. */
   | { readonly type: "resolve-batch"; readonly id: number; readonly registered: number }
 
+/** SlideFontsTransition — documented for Open MAGO Kit API/type reference. */
 export type SlideFontsTransition = { readonly state: SlideFontsState; readonly effects: readonly SlideFontsEffect[] }
 
+/** initialSlideFontsState — documented for Open MAGO Kit API/type reference. */
 export function initialSlideFontsState(): SlideFontsState {
   return { issued: 0, names: new Map(), entries: new Map(), faces: new Map(), batches: [] }
 }
 
 const NONE: readonly SlideFontsEffect[] = []
 
+/** transitionSlideFonts — documented for Open MAGO Kit API/type reference. */
 export function transitionSlideFonts(state: SlideFontsState, event: SlideFontsEvent): SlideFontsTransition {
   if (event.type === "batch.requested") {
     const requests = unique(event.requests)
@@ -257,6 +268,7 @@ export function renameSlideFrame(state: SlideFontsState, frame: SlideDisplayList
   return { ...frame, primitives: frame.primitives.map(rename) }
 }
 
+/** faceKey — documented for Open MAGO Kit API/type reference. */
 export function faceKey(want: SlideFontWant, style: FontStyle) {
   return `${wantKey(want)}|${style.bold}|${style.italic}`
 }

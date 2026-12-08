@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/oracle/F.5-config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-ORACLE and P-FILE helper for F.5, driven by crates/local/tests/all/config_interop.rs. Run it from
 // <ts-root>/packages/cli (`bun --cwd`), so the TUI sources it imports get their JSX settings.
 //

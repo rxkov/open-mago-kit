@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/space.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Space } from "@opencode/schema/space"
 import { InvalidRequestError } from "../errors.js"
 import { Schema } from "effect"

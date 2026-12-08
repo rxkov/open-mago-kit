@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/app-assets.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, FileSystem, Option } from "effect"
 import { readFileSync } from "node:fs"
 import path from "node:path"
@@ -5,10 +11,12 @@ import { brotliDecompressSync } from "node:zlib"
 import { AppArchive } from "./app-archive"
 import { OPENCODE_LOCAL } from "./version"
 
+/** AssetMap — documented for Open MAGO Kit API/type reference. */
 export type AssetMap = Readonly<Record<string, string | Uint8Array>>
 /** Each asset's brotli-compressed bytes, when the build embedded them. */
 export type BrotliMap = Readonly<Record<string, Uint8Array>>
 
+/** load — documented for Open MAGO Kit API/type reference. */
 export const load = Effect.fn("cli.app-assets.load")(function* () {
   const embedded = yield* Effect.tryPromise(() => import("virtual:opencode-app-assets")).pipe(
     Effect.map((module) => AppArchive.decode(module.default())),

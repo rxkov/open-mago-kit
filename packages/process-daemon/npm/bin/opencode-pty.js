@@ -1,4 +1,10 @@
 #!/usr/bin/env node
+/**
+ * @file packages/process-daemon/npm/bin/opencode-pty.js
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import { spawnSync } from "node:child_process"
 import { binaryPath } from "../index.js"

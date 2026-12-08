@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/persistent-pty-daemon.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { appendFileSync, rmSync, writeFileSync } from "node:fs"
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises"
 import net from "node:net"
@@ -5,8 +11,10 @@ import os from "node:os"
 import path from "node:path"
 import { Effect } from "effect"
 
+/** pong — documented for Open MAGO Kit API/type reference. */
 export const pong = { type: "pong", instance_id: "test", pid: process.pid, protocol: 9, features: [] }
 
+/** temporaryDirectory — documented for Open MAGO Kit API/type reference. */
 export function temporaryDirectory() {
   return Effect.acquireRelease(
     Effect.promise(() => mkdtemp(path.join(os.tmpdir(), "opencode-pty-test-"))),
@@ -14,6 +22,7 @@ export function temporaryDirectory() {
   )
 }
 
+/** listen — documented for Open MAGO Kit API/type reference. */
 export function listen(
   socketPath: string,
   handle: (
@@ -94,6 +103,7 @@ function readRequest(socket: net.Socket) {
   })
 }
 
+/** frame — documented for Open MAGO Kit API/type reference. */
 export function frame(value: object) {
   const payload = Buffer.from(JSON.stringify(value))
   const output = Buffer.allocUnsafe(payload.length + 4)
@@ -102,6 +112,7 @@ export function frame(value: object) {
   return output
 }
 
+/** writeRegistration — documented for Open MAGO Kit API/type reference. */
 export function writeRegistration(directory: string, socket: string, instance = "test", token = "test") {
   return writeFile(
     path.join(directory, "service.json"),
@@ -128,6 +139,7 @@ type Process = {
 // An in-process opencode-pty that a server adopts through a handoff, so no daemon is spawned. Pipe processes
 // run nothing: they stay running until `exit` or a signal ends them (SIGTERM spares those in `trap`), and
 // write only what `output` gives them.
+/** fakeDaemon — documented for Open MAGO Kit API/type reference. */
 export const fakeDaemon = Effect.fn(function* () {
   const base = yield* temporaryDirectory()
   const root = path.join(base, "root")
@@ -287,6 +299,7 @@ export const fakeDaemon = Effect.fn(function* () {
   }
 })
 
+/** terminal — documented for Open MAGO Kit API/type reference. */
 export function terminal(id: number, groupID = "ses_test"): Process {
   return {
     id,

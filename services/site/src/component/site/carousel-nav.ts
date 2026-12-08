@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/component/site/carousel-nav.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * What the products carousel's previous and next do (ProductsArrows renders them, products-arrows.tsx,
  * in the app and on the static pages): shown while the cards overflow, each end aria-disabled once
  * the cards reach it, and a press moves by as many whole cards as fit (at least one), which the snap

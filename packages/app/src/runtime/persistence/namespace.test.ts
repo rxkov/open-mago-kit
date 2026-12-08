@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/persistence/namespace.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, describe, expect, test, vi } from "bun:test"
 import { createNamespaceStorage, type NamespaceDriver, type NamespaceStorage } from "./namespace"
 

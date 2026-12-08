@@ -1,10 +1,18 @@
+/**
+ * @file packages/app/src/shell/titlebar/history-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const MAX_TITLEBAR_HISTORY = 100
 
 /** How long a Back or Forward waits for the router to arrive before it counts as done where the router is. */
 export const HISTORY_TRAVERSE_TIMEOUT_MS = 1_000
 
+/** HistoryLocation — documented for Open MAGO Kit API/type reference. */
 export type HistoryLocation = { readonly url: string; readonly state?: unknown }
 
+/** TitlebarHistoryState — documented for Open MAGO Kit API/type reference. */
 export type TitlebarHistoryState =
   | {
       readonly status: "idle"
@@ -23,6 +31,7 @@ export type TitlebarHistoryState =
     }
   | { readonly status: "disposed" }
 
+/** TitlebarHistoryEvent — documented for Open MAGO Kit API/type reference. */
 export type TitlebarHistoryEvent =
   | { readonly type: "location.changed"; readonly current: HistoryLocation; readonly max?: number }
   | { readonly type: "back"; readonly destination?: HistoryLocation }
@@ -31,21 +40,25 @@ export type TitlebarHistoryEvent =
   | { readonly type: "traverse.timed-out"; readonly attempt: number; readonly currentUrl: string }
   | { readonly type: "disposed" }
 
+/** TitlebarHistoryEffect — documented for Open MAGO Kit API/type reference. */
 export type TitlebarHistoryEffect =
   | { readonly type: "navigate"; readonly attempt: number; readonly to: HistoryLocation; readonly timeoutMs: number }
   | { readonly type: "timer.clear" }
 
+/** TitlebarHistoryTransition — documented for Open MAGO Kit API/type reference. */
 export type TitlebarHistoryTransition = {
   readonly state: TitlebarHistoryState
   readonly effects: readonly TitlebarHistoryEffect[]
 }
 
+/** INITIAL_TITLEBAR_HISTORY_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_TITLEBAR_HISTORY_STATE: TitlebarHistoryState = { status: "idle", attempt: 0, stack: [], index: 0 }
 
 const NO_EFFECTS: readonly TitlebarHistoryEffect[] = []
 
 const CLEAR: readonly TitlebarHistoryEffect[] = [{ type: "timer.clear" }]
 
+/** transitionTitlebarHistory — documented for Open MAGO Kit API/type reference. */
 export function transitionTitlebarHistory(
   state: TitlebarHistoryState,
   event: TitlebarHistoryEvent,

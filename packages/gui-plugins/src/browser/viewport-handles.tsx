@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/viewport-handles.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { usePlugin } from "@opencode/plugin/gui"
 import { For, onCleanup } from "solid-js"
 
@@ -5,6 +11,7 @@ type Grip = "width" | "height" | "corner"
 
 type Size = { width: number; height: number }
 
+/** ViewportHandles — documented for Open MAGO Kit API/type reference. */
 export function ViewportHandles(props: {
   disabled: boolean
   size: Size

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/theme.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA, SyntaxStyle, type CliRenderer, type ColorInput, type TerminalColors } from "@opentui/core"
 import { generateSyntax, resolveThemeDocument, themeModes, type ResolvedTheme } from "@opencode/theme/tui"
 import { allThemes, getOpenCodeTheme, isThemeSource, parseTheme, type ThemeDocumentSource } from "../theme"
@@ -13,14 +19,17 @@ type Tone = {
   start?: ColorInput
 }
 
+/** RunEntryTheme — documented for Open MAGO Kit API/type reference. */
 export type RunEntryTheme = Record<EntryKind, Tone>
 
+/** RunSplashTheme — documented for Open MAGO Kit API/type reference. */
 export type RunSplashTheme = {
   left: ColorInput
   right: ColorInput
   leftShadow: ColorInput
 }
 
+/** RunFooterTheme — documented for Open MAGO Kit API/type reference. */
 export type RunFooterTheme = {
   actionSecondaryText: ColorInput
   actionFocusedBg: ColorInput
@@ -46,6 +55,7 @@ export type RunFooterTheme = {
   line: ColorInput
 }
 
+/** RunBlockTheme — documented for Open MAGO Kit API/type reference. */
 export type RunBlockTheme = {
   text: ColorInput
   muted: ColorInput
@@ -63,6 +73,7 @@ export type RunBlockTheme = {
   diffRemovedLineNumberBg: ColorInput
 }
 
+/** RunTheme — documented for Open MAGO Kit API/type reference. */
 export type RunTheme = {
   background: ColorInput
   footer: RunFooterTheme
@@ -71,6 +82,7 @@ export type RunTheme = {
   block: RunBlockTheme
 }
 
+/** transparent — documented for Open MAGO Kit API/type reference. */
 export const transparent = RGBA.fromValues(0, 0, 0, 0)
 
 const ansiPalette = Array.from({ length: 256 }, (_, index) => RGBA.fromIndex(index, ansiToRgba(index)))
@@ -195,10 +207,12 @@ function map(
   }
 }
 
+/** RUN_THEME_FALLBACK — documented for Open MAGO Kit API/type reference. */
 export const RUN_THEME_FALLBACK = map(
   resolveThemeDocument(parseTheme(getOpenCodeTheme()), "dark"),
   ansiPalette,
 )
+/** RUN_THEME_FALLBACK_LIGHT — documented for Open MAGO Kit API/type reference. */
 export const RUN_THEME_FALLBACK_LIGHT = map(
   resolveThemeDocument(parseTheme(getOpenCodeTheme()), "light"),
   ansiPalette,
@@ -260,9 +274,11 @@ function monoTheme(mode: "dark" | "light"): RunTheme {
   }
 }
 
+/** RUN_THEME_MONO — documented for Open MAGO Kit API/type reference. */
 export const RUN_THEME_MONO = monoTheme("dark")
 const RUN_THEME_MONO_LIGHT = monoTheme("light")
 
+/** resolveRunTheme — documented for Open MAGO Kit API/type reference. */
 export async function resolveRunTheme(
   renderer: CliRenderer,
   config?: RunTuiConfig["theme"],

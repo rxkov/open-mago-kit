@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/gitlab.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import os from "os"
 import { App } from "../../app.js"
 import { Clock, Deferred, Effect, Equal, Exit, Option, Schema, Semaphore } from "effect"
@@ -52,6 +58,7 @@ const discoveryTimeout = "10 seconds"
 const refreshing = new Map<string, { attempt: Deferred.Deferred<Credential.OAuth, Error>; until: number }>()
 const refreshRetention = 60_000
 
+/** GitLabPlugin — documented for Open MAGO Kit API/type reference. */
 export const GitLabPlugin = define({
   id: "opencode.provider.gitlab",
   effect: Effect.fn(function* (ctx) {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/updater/log.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Layer, Logger, References } from "effect"
 
 /** Services for running the updater's effects: every log goes to the desktop log file, debug included. */

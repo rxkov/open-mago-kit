@@ -1,3 +1,9 @@
+/**
+ * @file packages/simulation/test/control-server.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Effect, Queue, Schema } from "effect"
 import { SimulationControlServer } from "../src/control-server"

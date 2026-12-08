@@ -1,7 +1,15 @@
+/**
+ * @file packages/desktop/src/main/files/attachment-picker-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A renderer may read each file it picked once, within the selection's byte budget. A read claims its file until it
 // settles: a failed or cancelled read gives the file back, so the renderer can retry it.
+/** PickedPath — documented for Open MAGO Kit API/type reference. */
 export type PickedPath = { readonly status: "unread" } | { readonly status: "reading"; readonly attempt: number }
 
+/** PickedSelection — documented for Open MAGO Kit API/type reference. */
 export type PickedSelection = {
   readonly sender: number
   readonly remaining: number
@@ -10,6 +18,7 @@ export type PickedSelection = {
 
 // `pickers` are native file dialogs still open, by id, with the renderer that opened them. A renderer that reloads or
 // closes loses its open dialogs and selections.
+/** PickedFileState — documented for Open MAGO Kit API/type reference. */
 export type PickedFileState =
   | {
       readonly status: "open"
@@ -19,6 +28,7 @@ export type PickedFileState =
     }
   | { readonly status: "disposed" }
 
+/** PickedFileEvent — documented for Open MAGO Kit API/type reference. */
 export type PickedFileEvent =
   | { readonly type: "picker.opened"; readonly sender: number }
   | { readonly type: "picker.closed"; readonly picker: number }
@@ -43,10 +53,12 @@ export type PickedFileEvent =
   | { readonly type: "sender.cleared"; readonly sender: number }
   | { readonly type: "disposed" }
 
+/** PickedRejectReason — documented for Open MAGO Kit API/type reference. */
 export type PickedRejectReason = "not-selected" | "size-limit" | "read-failed"
 
 // `watch-sender` and `unwatch-sender` follow a renderer while it holds a dialog or a selection; the rest answer the
 // request event that produced them.
+/** PickedFileCommand — documented for Open MAGO Kit API/type reference. */
 export type PickedFileCommand =
   | { readonly type: "watch-sender"; readonly sender: number }
   | { readonly type: "unwatch-sender"; readonly sender: number }
@@ -56,15 +68,18 @@ export type PickedFileCommand =
   | { readonly type: "resolve" }
   | { readonly type: "reject"; readonly reason: PickedRejectReason }
 
+/** PickedFileTransition — documented for Open MAGO Kit API/type reference. */
 export type PickedFileTransition = {
   readonly state: PickedFileState
   readonly commands: readonly PickedFileCommand[]
 }
 
+/** createPickedFileState — documented for Open MAGO Kit API/type reference. */
 export function createPickedFileState(): PickedFileState {
   return { status: "open", nextAttempt: 1, pickers: new Map(), selections: new Map() }
 }
 
+/** transitionPickedFiles — documented for Open MAGO Kit API/type reference. */
 export function transitionPickedFiles(state: PickedFileState, event: PickedFileEvent): PickedFileTransition {
   if (state.status === "disposed") {
     if (event.type === "read.requested" || event.type === "read.succeeded" || event.type === "read.failed")

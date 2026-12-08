@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_hash_file.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from forensics.hash_file import hash_file
 
 

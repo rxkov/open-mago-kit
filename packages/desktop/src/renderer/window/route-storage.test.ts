@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/window/route-storage.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { acceptedLastActiveUrl } from "./route-storage"
 

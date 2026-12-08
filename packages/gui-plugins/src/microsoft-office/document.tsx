@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/document.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js"
 import { Button } from "@opencode/ui/button"
 import { Loader } from "@opencode/ui/loader"

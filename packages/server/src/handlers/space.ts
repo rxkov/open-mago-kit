@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/space.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { InvalidRequestError } from "@opencode/protocol/errors"
 import { Space } from "@opencode/schema/space"
 import { Effect } from "effect"
@@ -8,6 +14,7 @@ import { SpaceStore } from "../space-store"
 const streamNotFound = () =>
   new InvalidRequestError({ message: "No open event stream has this ID", kind: "stream_not_found", field: "stream" })
 
+/** makeSpace — documented for Open MAGO Kit API/type reference. */
 export const makeSpace = Effect.gen(function* () {
   const store = yield* SpaceStore.Service
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/plugin-keymap.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { InputRenderable } from "@opentui/core"
 import { beforeEach, expect, test } from "bun:test"
 import { takeDraft } from "../src/component/prompt/draft-stash"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/message/attachment-media.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, onCleanup, untrack, type Accessor } from "solid-js"
 import { useData } from "../context"
 import {

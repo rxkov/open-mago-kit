@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/util/git-executable.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { existsSync, realpathSync } from "node:fs"
 import path from "path"
 import { lazy } from "./lazy.js"
@@ -20,6 +26,7 @@ function readXcodeSelectLink(link: string) {
   }
 }
 
+/** darwinDeveloperDirs — documented for Open MAGO Kit API/type reference. */
 export function darwinDeveloperDirs(
   developerDir = process.env.DEVELOPER_DIR?.trim(),
   readLink: (link: string) => string | null = readXcodeSelectLink,
@@ -29,6 +36,7 @@ export function darwinDeveloperDirs(
   return selected ? [selected, ...defaultDeveloperDirs] : defaultDeveloperDirs
 }
 
+/** resolveGitExecutable — documented for Open MAGO Kit API/type reference. */
 export function resolveGitExecutable(
   platform: NodeJS.Platform,
   resolved: string | null,
@@ -51,6 +59,7 @@ export function resolveGitExecutable(
   )
 }
 
+/** gitExecutable — documented for Open MAGO Kit API/type reference. */
 export const gitExecutable = lazy(() =>
   resolveGitExecutable(
     process.platform,

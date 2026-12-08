@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/find-bar.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Icon } from "@opencode/ui/icon"
 import { IconButton } from "@opencode/ui/icon-button"
 import { Show, onMount, untrack } from "solid-js"
@@ -5,6 +11,7 @@ import { usePlugin } from "@opencode/plugin/gui"
 import type definition from "./index"
 import type { FindAction, FindView } from "./ipc"
 
+/** FindBar — documented for Open MAGO Kit API/type reference. */
 export function FindBar(props: {
   view: FindView
   run: (action: FindAction) => void

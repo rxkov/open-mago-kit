@@ -1,3 +1,9 @@
+/**
+ * @file services/legacy/test/api.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, spyOn, test } from "bun:test"
 import { SignJWT, exportJWK, exportPKCS8, generateKeyPair } from "jose"
 import api from "../src/api"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/context/keymap.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { KeymapActive, KeymapCommand, KeymapLayer, KeymapPending } from "@opencode/plugin/tui/context"
 import { InputRenderable, TextareaRenderable, type KeyEvent, type Renderable } from "@opentui/core"
 import { stringifyKeyStroke, type Binding, type CommandContext } from "@opentui/keymap"
@@ -50,6 +56,7 @@ type KeymapConfig = {
   readonly leader_timeout?: number
 }
 
+/** COMMAND_PALETTE_COMMAND — documented for Open MAGO Kit API/type reference. */
 export const COMMAND_PALETTE_COMMAND = "command.palette.show"
 
 const Context = createContext<{
@@ -165,8 +172,10 @@ function Provider(props: ParentProps<{ config?: KeymapConfig }>) {
   )
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { KeymapCommand, KeymapLayer } from "@opencode/plugin/tui/context"
 
+/** Keymap — documented for Open MAGO Kit API/type reference. */
 export interface Keymap {
   /** Dispatches a reachable command by ID. */
   dispatch(id: string, input?: string): void
@@ -444,6 +453,7 @@ function useValue() {
   return value
 }
 
+/** Keymap — documented for Open MAGO Kit API/type reference. */
 export const Keymap = {
   Provider,
   use,

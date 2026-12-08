@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/src/cloud/posture/scanner.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from __future__ import annotations
 
 from typing import Any

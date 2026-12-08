@@ -1,3 +1,9 @@
+/**
+ * @file services/site/textjs/script/build.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Builds the Text.js console apps that window.opencode loads on demand into the site's
 // public/textjs/, with a manifest.json that maps each app to its hashed entry file.
 //

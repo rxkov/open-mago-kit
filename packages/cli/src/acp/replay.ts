@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/acp/replay.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionUpdate } from "@agentclientprotocol/sdk"
 import type { OpenCodeClient } from "@opencode/client/effect"
 import type { SessionMessage } from "@opencode/schema/session-message"
@@ -12,6 +18,7 @@ import type { Attached } from "./sessions"
 import { ACPTranslate } from "./translate"
 import { completedToolUpdate, errorToolUpdate, pendingToolCall, runningToolUpdate } from "./tool"
 
+/** history — documented for Open MAGO Kit API/type reference. */
 export function history(
   client: OpenCodeClient,
   connection: ACPConnection.Interface,
@@ -40,6 +47,7 @@ export function history(
   )
 }
 
+/** updates — documented for Open MAGO Kit API/type reference. */
 export function updates(message: SessionMessage.Info, cwd: string, capabilities: Capabilities): SessionUpdate[] {
   if (message.type === "user")
     return [

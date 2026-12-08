@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/preload/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { contextBridge, ipcRenderer, webUtils } from "electron"
 import {
   DragCancelEvent,

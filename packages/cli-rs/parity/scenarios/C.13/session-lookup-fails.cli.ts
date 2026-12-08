@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.13/session-lookup-fails.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `--session ses_x --server <url>` (C01): the root command looks the session up before the TUI starts; a
 // failing lookup ends the command with the error and exit 1.
 import { defineCli } from "../../cli/run"

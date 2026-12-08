@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/ui/dialog-prompt.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TextareaRenderable } from "@opentui/core"
 import { Keymap } from "../context/keymap"
 import { useTheme } from "../context/theme"
@@ -7,6 +13,7 @@ import { Spinner } from "../component/spinner"
 import { useCursorStyle, useNewDesigns } from "../config"
 import { useRenderer } from "@opentui/solid"
 
+/** DialogPromptAction — documented for Open MAGO Kit API/type reference. */
 export type DialogPromptAction = {
   title: string
   /** Keymap command id, bound while the prompt input is focused and shown in the footer. */
@@ -16,6 +23,7 @@ export type DialogPromptAction = {
   onTrigger: (prompt: { setValue: (value: string) => void }) => void
 }
 
+/** DialogPromptProps — documented for Open MAGO Kit API/type reference. */
 export type DialogPromptProps = {
   title: string
   size?: DialogSize
@@ -31,6 +39,7 @@ export type DialogPromptProps = {
   onCancel?: () => void
 }
 
+/** DialogPrompt — documented for Open MAGO Kit API/type reference. */
 export function DialogPrompt(props: DialogPromptProps) {
   const dialog = useDialog()
   const renderer = useRenderer()

@@ -1,3 +1,9 @@
+/**
+ * @file packages/stories/mocks/app/context/location.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createComponent, createContext, useContext, type ParentProps } from "solid-js"
 
 type WorkspaceLocation = {
@@ -28,10 +34,12 @@ const defaultLocation = makeLocation("/tmp/story")
 
 const LocationContext = createContext<() => WorkspaceLocation>()
 
+/** useWorkspaceLocation — documented for Open MAGO Kit API/type reference. */
 export function useWorkspaceLocation() {
   return useContext(LocationContext) ?? (() => defaultLocation)
 }
 
+/** LocationProvider — documented for Open MAGO Kit API/type reference. */
 export function LocationProvider(props: ParentProps<{ directory?: string }>) {
   const accessor = () => (props.directory ? makeLocation(props.directory) : defaultLocation)
 

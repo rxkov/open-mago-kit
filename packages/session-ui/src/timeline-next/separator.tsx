@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/separator.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { hasProviderIcon, ProviderIcon } from "@opencode/ui/provider-icon"
 import { Tooltip } from "@opencode/ui/tooltip"
 import { Show } from "solid-js"

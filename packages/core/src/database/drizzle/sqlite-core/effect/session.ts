@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/drizzle/sqlite-core/effect/session.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /* oxlint-disable */
 import * as Cause from "effect/Cause"
 import * as Effect from "effect/Effect"
@@ -27,6 +33,7 @@ import { SQLiteEffectDatabase } from "./db.js"
 
 type SQLiteEffectExecuteMethod = SQLiteExecuteMethod | "values"
 
+/** SQLiteEffectPreparedQuery — documented for Open MAGO Kit API/type reference. */
 export class SQLiteEffectPreparedQuery<
   T extends PreparedQueryConfig,
   TEffectHKT extends QueryEffectHKTBase = QueryEffectHKTBase,

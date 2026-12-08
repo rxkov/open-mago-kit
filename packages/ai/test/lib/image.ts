@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/lib/image.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const dimensions = (data: Uint8Array) => {
   if (data[0] === 0x89 && data[1] === 0x50 && data[2] === 0x4e && data[3] === 0x47)
     return {

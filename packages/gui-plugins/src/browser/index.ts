@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { builtinCatalog } from "@opencode/plugin/gui/builtin"
 import { Plugin, Store } from "@opencode/plugin/gui"
 import { Schema } from "effect"

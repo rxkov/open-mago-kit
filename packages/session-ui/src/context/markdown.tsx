@@ -1,7 +1,14 @@
+/**
+ * @file packages/session-ui/src/context/markdown.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { IconProps } from "@opencode/ui/icon"
 import { createContext, useContext, type ParentProps } from "solid-js"
 import type { SessionReferenceMenu } from "../components/markdown-session-links"
 
+/** ReadMarkdownImage — documented for Open MAGO Kit API/type reference. */
 export type ReadMarkdownImage = (path: string, signal: AbortSignal) => Promise<Blob | undefined>
 
 /** Open a local file path linked from markdown. The path is decoded and may be relative or absolute. */
@@ -67,6 +74,7 @@ const context = createContext<{
   readonly codeWrap?: boolean
 }>()
 
+/** MarkdownProvider — documented for Open MAGO Kit API/type reference. */
 export function MarkdownProvider(
   props: ParentProps<{
     appLinks?: boolean
@@ -123,6 +131,7 @@ export function MarkdownProvider(
   )
 }
 
+/** useMarkdown — documented for Open MAGO Kit API/type reference. */
 export const useMarkdown = () => useContext(context)
 
 /** Provides markdown handlers as they are, e.g. the ones a detached view keeps while another Location is selected. */

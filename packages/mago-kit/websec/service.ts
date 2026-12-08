@@ -1,3 +1,9 @@
+/**
+ * @file packages/mago-kit/websec/service.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { randomUUID } from "node:crypto"
 import { once } from "node:events"
 import { createServer, request as httpRequest, type IncomingMessage, type ServerResponse } from "node:http"

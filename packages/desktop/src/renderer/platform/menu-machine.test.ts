@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/platform/menu-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { createMenuRouterState, transitionMenuRouter, type MenuRouterEvent, type MenuRouterState } from "./menu-machine"
 

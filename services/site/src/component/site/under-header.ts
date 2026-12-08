@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/under-header.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The header pinned to the window's top: the announcement banner, the top bar under it and the page's
 // Contents row under that. Nothing on the page may draw over it, but a menu in the top layer (a
 // popover) draws over everything whatever its z-index, so such a menu is cut at the header's lower

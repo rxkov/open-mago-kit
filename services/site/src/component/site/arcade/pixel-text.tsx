@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade/pixel-text.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo } from "solid-js"
 import { pixelCells, pixelWidth } from "./pixel-font"
 

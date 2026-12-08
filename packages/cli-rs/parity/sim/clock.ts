@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/sim/clock.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-TUI fixed clock, preloaded into the TS server and client of a scenario that sets `now`: with
 // OPENCODE_DRIVE_NOW (milliseconds since the epoch), `Date` starts at that instant and runs on, so dates the screen
 // shows do not follow the day of the run. The Rust client reads the same variable in `opencode_util::time::now_ms`.

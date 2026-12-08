@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_http_methods.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.http_methods import audit_http_methods
 
 

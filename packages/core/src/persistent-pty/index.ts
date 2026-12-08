@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/persistent-pty/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PersistentPty from "./index.js"
 
 import { stat } from "node:fs/promises"
@@ -34,21 +40,29 @@ import {
 } from "./daemon.js"
 import { resolveBinary } from "#persistent-pty-binary"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { Metadata, Role, Signal, StreamEvent } from "./daemon.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Handoff } from "@opencode/schema/persistent-pty"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { available } from "#persistent-pty-binary"
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export const Options = Schema.Struct({
   handoff: Schema.optional(Handoff),
   /** Parent of per-server daemon runtime directories; defaults to `<state>/pty`. */
   root: Schema.optional(Schema.String),
 })
+/** Options — documented for Open MAGO Kit API/type reference. */
 export type Options = typeof Options.Type
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = PersistentPty.Info
 
+/** Snapshot — documented for Open MAGO Kit API/type reference. */
 export type Snapshot = PersistentPty.Snapshot
 
+/** Attachment — documented for Open MAGO Kit API/type reference. */
 export type Attachment = {
   readonly info: Info
   readonly role: Role
@@ -68,15 +82,18 @@ export class RequestError extends Schema.TaggedError<RequestError>()("Persistent
   message: Schema.String,
 }) {}
 
+/** NotFoundError — documented for Open MAGO Kit API/type reference. */
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()("PersistentPty.NotFoundError", {
   ptyID: Pty.ID,
 }) {}
 
+/** ProcessNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class ProcessNotFoundError extends Schema.TaggedError<ProcessNotFoundError>()(
   "PersistentPty.ProcessNotFoundError",
   { processID: Schema.Number },
 ) {}
 
+/** InvalidCwdError — documented for Open MAGO Kit API/type reference. */
 export class InvalidCwdError extends Schema.TaggedError<InvalidCwdError>()("PersistentPty.InvalidCwdError", {
   cwd: Schema.String,
   message: Schema.String,
@@ -103,6 +120,7 @@ export type PipeInfo = {
   readonly exitedAt: number | undefined
 }
 
+/** PipeExit — documented for Open MAGO Kit API/type reference. */
 export type PipeExit = {
   readonly exitCode: number | undefined
   readonly signal: string | undefined
@@ -113,6 +131,7 @@ export type PipeExit = {
   readonly exitedAt: number
 }
 
+/** CreatePipeInput — documented for Open MAGO Kit API/type reference. */
 export type CreatePipeInput = {
   readonly program: string
   readonly args: readonly string[]
@@ -126,6 +145,7 @@ export type CreatePipeInput = {
   readonly metadata: Metadata
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly list: (sessionID?: Session.ID) => Effect.Effect<Info[], UnavailableError>
   readonly get: (id: Pty.ID) => Effect.Effect<Info, NotFoundError | UnavailableError>
@@ -193,6 +213,7 @@ export interface Interface {
   readonly listPipes: () => Effect.Effect<PipeInfo[], UnavailableError | RequestError>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/PersistentPty") {}
 
 const makeLayer = (options: Options = {}) =>
@@ -538,14 +559,18 @@ const makeLayer = (options: Options = {}) =>
     }),
   )
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = makeLayer()
+/** layerWith — documented for Open MAGO Kit API/type reference. */
 export const layerWith = (options: Options) => makeLayer(options)
+/** configured — documented for Open MAGO Kit API/type reference. */
 export const configured = (options?: Options) =>
   makeGlobalNode({
     service: Service,
     layer: options === undefined ? layer : makeLayer(options),
     deps: [Bus.node, Global.node],
   })
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = configured()
 
 const request = (daemon: DaemonTransport, value: object, start = false) =>

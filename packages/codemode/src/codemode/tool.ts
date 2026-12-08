@@ -1,3 +1,9 @@
+/**
+ * @file packages/codemode/src/codemode/tool.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import type { Namespace } from "./namespace.js"
 import type { Tools } from "./tools.js"
@@ -46,6 +52,7 @@ export type ToolContext = {
   readonly key: string
 }
 
+/** ExecuteFn — documented for Open MAGO Kit API/type reference. */
 export type ExecuteFn<Input = unknown, Output = unknown, R = never> = (
   input: Input,
   context: ToolContext,
@@ -134,6 +141,7 @@ export type Options<I extends SchemaType, O extends SchemaType | undefined, R = 
     | DurableOption<InputType<I>, ResultType<O>, R>
 }
 
+/** isTool — documented for Open MAGO Kit API/type reference. */
 export const isTool = <R = never>(value: Tool<R> | Namespace<R> | Tools<R> | undefined): value is Tool<R> =>
   value !== undefined && Object.hasOwn(value, "_tag") && value._tag === "CodeModeTool"
 

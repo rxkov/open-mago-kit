@@ -1,7 +1,14 @@
+/**
+ * @file script/oxlint/anti-slop/effect/rules/prefer-effect-match.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineRule, type ESTree } from "@oxlint/plugins";
 
 const equalityOperators = new Set(["==", "===", "!=", "!=="]);
 
+/** preferEffectMatchRule — documented for Open MAGO Kit API/type reference. */
 export const preferEffectMatchRule = defineRule({
 	meta: {
 		type: "problem",

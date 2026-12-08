@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/i18n/ur.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.category": "ٹرمینل",
   "command.toggle": "ٹرمینل دکھائیں یا چھپائیں",

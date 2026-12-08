@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/voice/hex-orb.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { watchMenus } from "../menu-watch"
 
 /**

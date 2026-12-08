@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/github-link.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./github-link.css"
 import { config } from "~/config"
 import { useI18n } from "~/context/i18n"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/actions/split-button/split-button.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, Show } from "solid-js"
 import { AppIcon } from "@opencode/ui/app-icon"
 import { Icon } from "@opencode/ui/icon"
@@ -52,8 +58,11 @@ export default {
   },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {}
 
+/** Disabled — documented for Open MAGO Kit API/type reference. */
 export const Disabled = { args: { actionDisabled: true, menuDisabled: true } }
 
+/** OpenIn — documented for Open MAGO Kit API/type reference. */
 export const OpenIn = { args: { finder: true } }

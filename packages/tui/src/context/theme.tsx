@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/context/theme.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { CliRenderEvents, SyntaxStyle, type TerminalColors } from "@opentui/core"
 import { useRenderer } from "@opentui/solid"
 import {
@@ -37,6 +43,7 @@ import { DevTools } from "../devtools"
 import { configDirectories } from "../util/config-directories"
 
 const themePerformance = DevTools.register({ id: "theme-performance", title: "Theme performance" })
+/** ThemeError — documented for Open MAGO Kit API/type reference. */
 export type ThemeError = { name: string; error: Error }
 type ThemeErrorHandler = (event: ThemeError) => void
 
@@ -68,11 +75,13 @@ function createThemeErrors() {
 
 const themeErrors = createThemeErrors()
 
+/** ThemeSource — documented for Open MAGO Kit API/type reference. */
 export type ThemeSource = Readonly<{
   discover(): Promise<Record<string, unknown>>
   subscribeRefresh?(refresh: () => void): () => void
 }>
 
+/** createThemeSource — documented for Open MAGO Kit API/type reference. */
 export const createThemeSource = (config: string): ThemeSource => ({
   async discover() {
     return discoverThemes(configDirectories(config, process.cwd()))
@@ -384,12 +393,15 @@ const themeContext = createSimpleContext({
   },
 })
 
+/** useThemes — documented for Open MAGO Kit API/type reference. */
 export function useThemes() {
   return themeContext.use().themes
 }
+/** useTheme — documented for Open MAGO Kit API/type reference. */
 export function useTheme(): ComponentTheme {
   return themeContext.use().current
 }
+/** ThemeProvider — documented for Open MAGO Kit API/type reference. */
 export const ThemeProvider = themeContext.provider
 
 /** Switches the ambient theme surface without remounting children; undefined inherits the enclosing view. */
@@ -419,6 +431,7 @@ function loadTheme(source: ThemeDocumentSource, name: string, requested: "dark" 
   return { modes, mode, theme: resolveThemeDocument(document, mode) }
 }
 
+/** createSyntaxStyleMemo — documented for Open MAGO Kit API/type reference. */
 export function createSyntaxStyleMemo(factory: () => SyntaxStyle) {
   const renderer = useRenderer()
   const retained = new Set<SyntaxStyle>()

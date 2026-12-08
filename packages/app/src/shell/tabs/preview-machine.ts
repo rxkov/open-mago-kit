@@ -1,7 +1,15 @@
+/**
+ * @file packages/app/src/shell/tabs/preview-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionTab, Tab } from "./tabs"
 
+/** PreviewState — documented for Open MAGO Kit API/type reference. */
 export type PreviewState = { readonly status: "idle" } | { readonly status: "previewing"; readonly tab: SessionTab }
 
+/** PreviewEvent — documented for Open MAGO Kit API/type reference. */
 export type PreviewEvent =
   | { readonly type: "open"; readonly tab: SessionTab }
   | { readonly type: "release" }
@@ -9,8 +17,10 @@ export type PreviewEvent =
   | { readonly type: "keep"; readonly tab: SessionTab }
   | { readonly type: "route"; readonly sessionId: string; readonly parentId?: string }
 
+/** INITIAL_PREVIEW_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_PREVIEW_STATE: PreviewState = Object.freeze({ status: "idle" })
 
+/** transitionPreview — documented for Open MAGO Kit API/type reference. */
 export function transitionPreview(state: PreviewState, event: PreviewEvent): PreviewState {
   if (event.type === "open") {
     if (matchesPreview(state, event.tab)) return state
@@ -35,10 +45,12 @@ export function transitionPreview(state: PreviewState, event: PreviewEvent): Pre
   return { status: "previewing", tab: { ...state.tab, routeSessionId, routeParentId } }
 }
 
+/** currentPreview — documented for Open MAGO Kit API/type reference. */
 export function currentPreview(state: PreviewState) {
   return state.status === "previewing" ? state.tab : undefined
 }
 
+/** matchesPreview — documented for Open MAGO Kit API/type reference. */
 export function matchesPreview(state: PreviewState, tab: Pick<SessionTab, "server" | "sessionId"> | Tab) {
   const current = currentPreview(state)
 

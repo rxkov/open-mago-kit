@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/resource.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The stage's resources, read from the environment. Deployed Workers (services/data) get them as bindings, which
 // nodejs_compat copies into process.env; scripts on your machine read your exported variables. Each value is read
 // when used, so importing this module never touches the environment.
@@ -14,6 +20,7 @@ function stage() {
   return process.env.STAGE === "production" ? "production" : "dev"
 }
 
+/** Resource — documented for Open MAGO Kit API/type reference. */
 export const Resource = {
   App: {
     get stage() {

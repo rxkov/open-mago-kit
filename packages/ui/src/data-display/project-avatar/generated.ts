@@ -1,15 +1,23 @@
+/**
+ * @file packages/ui/src/data-display/project-avatar/generated.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Default project avatars: a soft "mesh gradient" (layered noise color waves on a gently folded, lit plane) with a
 // coarse film grain. The values that define one icon, including its palette, are resolved once (see
 // generateProjectIcon) and stored with the project, so a stored icon keeps drawing the same even if the defaults or
 // palettes below change later. This mirrors the Mesh gradient generator and Grain effect of the project icon
 // playground, ported from its fragment shader to a CPU pass so it needs no WebGL context.
 
+/** GeneratedProjectIcon — documented for Open MAGO Kit API/type reference. */
 export type GeneratedProjectIcon = {
   readonly style: string
   readonly version: number
   readonly params: Readonly<Record<string, number>>
 }
 
+/** GENERATED_PROJECT_ICON_STYLE — documented for Open MAGO Kit API/type reference. */
 export const GENERATED_PROJECT_ICON_STYLE = "mesh"
 
 const DEFAULTS = {
@@ -23,6 +31,7 @@ const DEFAULTS = {
 }
 
 // Paper first, then four inks, as in the playground's art palettes. The mesh uses the four inks.
+/** PALETTES — documented for Open MAGO Kit API/type reference. */
 export const PALETTES = [
   ["#f4efe6", "#1d3557", "#e63946", "#f1a208", "#2a9d8f"],
   ["#efe8d8", "#264653", "#e76f51", "#f4a261", "#e9c46a"],
@@ -38,6 +47,7 @@ export const PALETTES = [
   ["#f1ece4", "#283618", "#606c38", "#dda15e", "#bc6c25"],
 ]
 
+/** generateProjectIcon — documented for Open MAGO Kit API/type reference. */
 export function generateProjectIcon(key: string): GeneratedProjectIcon {
   const random = (tag: string) => mulberry32(cyrb53(`${key}|0|${tag}`))
   const palette = PALETTES[Math.floor(random("palette")() * PALETTES.length)]
@@ -140,6 +150,7 @@ export function drawProjectIcon(ctx: CanvasRenderingContext2D, px: number, icon:
 }
 
 // The playground's rounded tile: corner radius 22% of the size, antialiased over about one pixel.
+/** tileMask — documented for Open MAGO Kit API/type reference. */
 export function tileMask(u: number, v: number, px: number) {
   const pixel = 1 / px
   const dx = Math.abs(u * 2 - 1) - 0.56
@@ -161,6 +172,7 @@ function hash(x: number, y: number) {
   return fract(f(px * py))
 }
 
+/** valueNoise — documented for Open MAGO Kit API/type reference. */
 export function valueNoise(x: number, y: number) {
   const ix = Math.floor(x)
   const iy = Math.floor(y)
@@ -196,6 +208,7 @@ function normalize(x: number, y: number, z: number) {
   return [x / length, y / length, z / length]
 }
 
+/** cyrb53 — documented for Open MAGO Kit API/type reference. */
 export function cyrb53(input: string) {
   let h1 = 0xdeadbeef
   let h2 = 0x41c6ce57
@@ -212,6 +225,7 @@ export function cyrb53(input: string) {
   return (h1 ^ h2) >>> 0
 }
 
+/** mulberry32 — documented for Open MAGO Kit API/type reference. */
 export function mulberry32(seed: number) {
   let a = seed
 

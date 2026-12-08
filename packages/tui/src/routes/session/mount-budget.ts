@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/mount-budget.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { groupID } from "./anchors"
 import type { GroupKind, SessionNode, SessionRow } from "./grouping/session"
 

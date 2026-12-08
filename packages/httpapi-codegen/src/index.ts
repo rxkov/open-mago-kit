@@ -1,19 +1,28 @@
+/**
+ * @file packages/httpapi-codegen/src/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { isAbsolute, join } from "node:path"
 import { Context, Effect, FileSystem, PlatformError, Schema, SchemaAST, SchemaRepresentation } from "effect"
 import { HttpMethod, type HttpRouter } from "effect/http"
 import { HttpApi, HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/http-api"
 import { format } from "prettier"
 
+/** InputField — documented for Open MAGO Kit API/type reference. */
 export type InputField = {
   readonly name: string
   readonly source: "params" | "query" | "headers" | "payload"
 }
 
+/** OperationInputField — documented for Open MAGO Kit API/type reference. */
 export type OperationInputField = {
   readonly name: string
   readonly source: InputField["source"] | "wildcard"
 }
 
+/** Operation — documented for Open MAGO Kit API/type reference. */
 export type Operation = {
   readonly group: string
   readonly name: string
@@ -23,6 +32,7 @@ export type Operation = {
   readonly errors: ReadonlyArray<string>
 }
 
+/** Output — documented for Open MAGO Kit API/type reference. */
 export type Output = {
   readonly operations: ReadonlyArray<Operation>
   readonly files: ReadonlyArray<{
@@ -31,6 +41,7 @@ export type Output = {
   }>
 }
 
+/** Contract — documented for Open MAGO Kit API/type reference. */
 export type Contract = {
   readonly groups: ReadonlyArray<Group>
   readonly aliases?: ReadonlyArray<Alias>
@@ -45,12 +56,14 @@ export type Alias = {
   readonly endpoint: Endpoint
 }
 
+/** EffectTypeReference — documented for Open MAGO Kit API/type reference. */
 export type EffectTypeReference = {
   readonly schema: Schema.Top
   readonly name: string
   readonly import: string
 }
 
+/** EffectOutputType — documented for Open MAGO Kit API/type reference. */
 export type EffectOutputType = {
   readonly name: string
   readonly import: string
@@ -61,6 +74,7 @@ type ResolvedEffectTypeReference = Omit<EffectTypeReference, "schema"> & {
   readonly type: string | undefined
 }
 
+/** GenerationError — documented for Open MAGO Kit API/type reference. */
 export class GenerationError extends Schema.TaggedError<GenerationError>()("GenerationError", {
   reason: Schema.String,
 }) {
@@ -69,6 +83,7 @@ export class GenerationError extends Schema.TaggedError<GenerationError>()("Gene
   }
 }
 
+/** Endpoint — documented for Open MAGO Kit API/type reference. */
 export type Endpoint = {
   readonly group: string
   readonly groupPath: ReadonlyArray<string>
@@ -88,6 +103,7 @@ export type Endpoint = {
   readonly effectPortable: boolean
 }
 
+/** Group — documented for Open MAGO Kit API/type reference. */
 export type Group = {
   readonly identifier: string
   /** Where the group's methods live on the client; empty for top-level groups outside a namespace. */
@@ -113,6 +129,7 @@ const resolveHttpApiEncoding = SchemaAST.resolveAt<HttpApiSchema.Encoding>("~htt
 const Manifest = Schema.fromJsonString(Schema.Array(Schema.String))
 const manifestName = ".httpapi-codegen.json"
 
+/** compile — documented for Open MAGO Kit API/type reference. */
 export function compile<Id extends string, Groups extends HttpApiGroup.Constraint>(
   api: HttpApi.HttpApi<Id, Groups>,
   options?: {
@@ -370,6 +387,7 @@ export function compile<Id extends string, Groups extends HttpApiGroup.Constrain
   return { groups, aliases }
 }
 
+/** emitEffect — documented for Open MAGO Kit API/type reference. */
 export function emitEffect(contract: Contract): Output {
   const endpoint = contract.groups.flatMap((group) => group.endpoints).find((endpoint) => !endpoint.effectPortable)
   if (endpoint !== undefined) {
@@ -380,6 +398,7 @@ export function emitEffect(contract: Contract): Output {
   return { operations: operations(contract.groups), files: renderEffectFiles(contract.groups, contract.aliases ?? []) }
 }
 
+/** emitEffectImported — documented for Open MAGO Kit API/type reference. */
 export function emitEffectImported(
   contract: Contract,
   options:
@@ -397,6 +416,7 @@ export function emitEffectImported(
   }
 }
 
+/** emitEffectShape — documented for Open MAGO Kit API/type reference. */
 export function emitEffectShape(
   contract: Contract,
   options?: {
@@ -420,6 +440,7 @@ export function emitEffectShape(
   }
 }
 
+/** emitPromise — documented for Open MAGO Kit API/type reference. */
 export function emitPromise(
   contract: Contract,
   options?: {
@@ -606,6 +627,7 @@ ${[...imports].join("\n")}
 
 ${[...endpointTypes, ...renderedAliasTypes].join("\n\n")}
 
+/** AppApi — documented for Open MAGO Kit API/type reference. */
 export interface AppApi<E = never> {
 ${[clientFields, rootAliasFields].filter(Boolean).join("\n")}
 }
@@ -1802,6 +1824,7 @@ function sameContext(left: SchemaAST.Context | undefined, right: SchemaAST.Conte
   )
 }
 
+/** write — documented for Open MAGO Kit API/type reference. */
 export function write(
   output: Output,
   directory: string,
@@ -1871,6 +1894,7 @@ function isSafeOutputPath(path: string) {
   return path !== manifestName && !isAbsolute(path) && path !== "." && path !== ".." && !/[\\/]/.test(path)
 }
 
+/** generate — documented for Open MAGO Kit API/type reference. */
 export function generate<Id extends string, Groups extends HttpApiGroup.Constraint>(
   api: HttpApi.HttpApi<Id, Groups>,
   options: { readonly directory: string },

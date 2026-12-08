@@ -1,3 +1,9 @@
+/**
+ * @file services/site/textjs/src/lite.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { initYoga } from "@textjs/core"
 import { createHostInput } from "@textjs/app/experimental"
 import { renderToConsole } from "@textjs/react"
@@ -14,6 +20,7 @@ import { createDemoClient } from "../.upstream/opencode-console/lib/demo"
 // `new URL("@textjs/core/yoga.wasm", import.meta.url)`, so load it from next to the chunks.
 declare const __TEXTJS_YOGA__: string
 
+/** start — documented for Open MAGO Kit API/type reference. */
 export async function start(options: { away?: () => boolean; onExit?: () => void } = {}) {
   await initYoga({ wasm: new URL(__TEXTJS_YOGA__, import.meta.url) })
   // Keys reach the app only once the visitor clicks the page to come back from DevTools, and never

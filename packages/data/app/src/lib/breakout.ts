@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/lib/breakout.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 const DAY_MS = 86_400_000
 const BREAKOUT_SHARE = 0.1
 
@@ -7,6 +13,7 @@ type Launch = {
 }
 
 // Every model's last day is the current, partial one, so nothing here reads it.
+/** selectBreakout — documented for Open MAGO Kit API/type reference. */
 export function selectBreakout<T extends Launch>(models: T[]) {
   const featured = models
     .flatMap((model) => {

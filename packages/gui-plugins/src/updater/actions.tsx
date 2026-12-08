@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/updater/actions.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { Dialog, DialogFooter, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
 import { Icon } from "@opencode/ui/icon"
@@ -29,6 +35,7 @@ export function install(ctx: Context, client: Client) {
   return Promise.resolve()
 }
 
+/** check — documented for Open MAGO Kit API/type reference. */
 export async function check(ctx: Context, client: Client) {
   const checking = showToast({ variant: "loading", title: ctx.t("action.checking") })
 

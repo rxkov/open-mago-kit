@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/session-message.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionMessage from "./session-message.js"
 
 import { Schema } from "effect"
@@ -18,6 +24,7 @@ import { Money } from "./money.js"
 import { Snapshot } from "./snapshot.js"
 import { TokenUsage } from "./token-usage.js"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Schema.String.check(Schema.isStartingWith("msg_")).pipe(
   Schema.brand("Session.Message.ID"),
   Schema.annotate({ identifier: "Session.Message.ID" }),
@@ -26,6 +33,7 @@ export const ID = Schema.String.check(Schema.isStartingWith("msg_")).pipe(
     fromEvent: (eventID: string) => schema.make(eventID.replace(/^evt_/, "msg_")),
   })),
 )
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = typeof ID.Type
 
 const Base = {
@@ -41,9 +49,12 @@ const Base = {
 export const Native = Schema.Record(Schema.String, Schema.Unknown).annotate({
   identifier: "Session.Message.Native",
 })
+/** Native — documented for Open MAGO Kit API/type reference. */
 export type Native = typeof Native.Type
 
+/** AgentSelected — documented for Open MAGO Kit API/type reference. */
 export interface AgentSelected extends Schema.Schema.Type<typeof AgentSelected> {}
+/** AgentSelected — documented for Open MAGO Kit API/type reference. */
 export const AgentSelected = Schema.Struct({
   ...Base,
   type: Schema.tag("agent-switched"),
@@ -51,7 +62,9 @@ export const AgentSelected = Schema.Struct({
   previous: Agent.ID.pipe(optional),
 }).annotate({ identifier: "Session.Message.AgentSelected" })
 
+/** ModelSelected — documented for Open MAGO Kit API/type reference. */
 export interface ModelSelected extends Schema.Schema.Type<typeof ModelSelected> {}
+/** ModelSelected — documented for Open MAGO Kit API/type reference. */
 export const ModelSelected = Schema.Struct({
   ...Base,
   type: Schema.tag("model-switched"),
@@ -59,7 +72,9 @@ export const ModelSelected = Schema.Struct({
   previous: Model.Ref.pipe(optional),
 }).annotate({ identifier: "Session.Message.ModelSelected" })
 
+/** LocationSwitched — documented for Open MAGO Kit API/type reference. */
 export interface LocationSwitched extends Schema.Schema.Type<typeof LocationSwitched> {}
+/** LocationSwitched — documented for Open MAGO Kit API/type reference. */
 export const LocationSwitched = Schema.Struct({
   ...Base,
   type: Schema.tag("location-switched"),
@@ -73,7 +88,9 @@ export const LocationSwitched = Schema.Struct({
   }).pipe(optional),
 }).annotate({ identifier: "Session.Message.LocationSwitched" })
 
+/** User — documented for Open MAGO Kit API/type reference. */
 export interface User extends Schema.Schema.Type<typeof User> {}
+/** User — documented for Open MAGO Kit API/type reference. */
 export const User = Schema.Struct({
   ...Base,
   /** Read by the session search index's SQL (`packages/core/src/session/search-index.ts`); a rename needs its `Version` bumped. */
@@ -86,12 +103,15 @@ export const User = Schema.Struct({
 
 /** A {@link User} whose files may stay on the server, for clients that opt into `experimental-media-uri`. */
 export interface MediaUser extends Schema.Schema.Type<typeof MediaUser> {}
+/** MediaUser — documented for Open MAGO Kit API/type reference. */
 export const MediaUser = Schema.Struct({
   ...User.fields,
   files: Schema.Array(Attachment).pipe(optional),
 }).annotate({ identifier: "Session.Message.MediaUser" })
 
+/** Synthetic — documented for Open MAGO Kit API/type reference. */
 export interface Synthetic extends Schema.Schema.Type<typeof Synthetic> {}
+/** Synthetic — documented for Open MAGO Kit API/type reference. */
 export const Synthetic = Schema.Struct({
   ...Base,
   text: Schema.String,
@@ -99,7 +119,9 @@ export const Synthetic = Schema.Struct({
   type: Schema.tag("synthetic"),
 }).annotate({ identifier: "Session.Message.Synthetic" })
 
+/** System — documented for Open MAGO Kit API/type reference. */
 export interface System extends Schema.Schema.Type<typeof System> {}
+/** System — documented for Open MAGO Kit API/type reference. */
 export const System = Schema.Struct({
   ...Base,
   type: Schema.tag("system"),
@@ -109,7 +131,9 @@ export const System = Schema.Struct({
   description: Schema.String.pipe(optional),
 }).annotate({ identifier: "Session.Message.System" })
 
+/** Skill — documented for Open MAGO Kit API/type reference. */
 export interface Skill extends Schema.Schema.Type<typeof Skill> {}
+/** Skill — documented for Open MAGO Kit API/type reference. */
 export const Skill = Schema.Struct({
   ...Base,
   type: Schema.tag("skill"),
@@ -118,7 +142,9 @@ export const Skill = Schema.Struct({
   text: Schema.String,
 }).annotate({ identifier: "Session.Message.Skill" })
 
+/** Shell — documented for Open MAGO Kit API/type reference. */
 export interface Shell extends Schema.Schema.Type<typeof Shell> {}
+/** Shell — documented for Open MAGO Kit API/type reference. */
 export const Shell = Schema.Struct({
   ...Base,
   type: Schema.tag("shell"),
@@ -133,20 +159,26 @@ export const Shell = Schema.Struct({
   }),
 }).annotate({ identifier: "Session.Message.Shell" })
 
+/** ToolStateStreaming — documented for Open MAGO Kit API/type reference. */
 export interface ToolStateStreaming extends Schema.Schema.Type<typeof ToolStateStreaming> {}
+/** ToolStateStreaming — documented for Open MAGO Kit API/type reference. */
 export const ToolStateStreaming = Schema.Struct({
   status: Schema.tag("streaming"),
   input: Schema.String,
 }).annotate({ identifier: "Session.Message.ToolState.Streaming" })
 
+/** ToolStateRunning — documented for Open MAGO Kit API/type reference. */
 export interface ToolStateRunning extends Schema.Schema.Type<typeof ToolStateRunning> {}
+/** ToolStateRunning — documented for Open MAGO Kit API/type reference. */
 export const ToolStateRunning = Schema.Struct({
   status: Schema.tag("running"),
   input: Schema.Record(Schema.String, Schema.Unknown),
   metadata: Schema.Record(Schema.String, Schema.Json),
 }).annotate({ identifier: "Session.Message.ToolState.Running" })
 
+/** ToolStateCompleted — documented for Open MAGO Kit API/type reference. */
 export interface ToolStateCompleted extends Schema.Schema.Type<typeof ToolStateCompleted> {}
+/** ToolStateCompleted — documented for Open MAGO Kit API/type reference. */
 export const ToolStateCompleted = Schema.Struct({
   status: Schema.tag("completed"),
   input: Schema.Record(Schema.String, Schema.Unknown),
@@ -154,7 +186,9 @@ export const ToolStateCompleted = Schema.Struct({
   metadata: Schema.Record(Schema.String, Schema.Json).pipe(optional),
 }).annotate({ identifier: "Session.Message.ToolState.Completed" })
 
+/** ToolStateError — documented for Open MAGO Kit API/type reference. */
 export interface ToolStateError extends Schema.Schema.Type<typeof ToolStateError> {}
+/** ToolStateError — documented for Open MAGO Kit API/type reference. */
 export const ToolStateError = Schema.Struct({
   status: Schema.tag("error"),
   input: Schema.Record(Schema.String, Schema.Unknown),
@@ -163,12 +197,16 @@ export const ToolStateError = Schema.Struct({
   metadata: Schema.Record(Schema.String, Schema.Json).pipe(optional),
 }).annotate({ identifier: "Session.Message.ToolState.Error" })
 
+/** ToolState — documented for Open MAGO Kit API/type reference. */
 export const ToolState = Schema.Union([ToolStateStreaming, ToolStateRunning, ToolStateCompleted, ToolStateError]).pipe(
   Schema.toTaggedUnion("status"),
 )
+/** ToolState — documented for Open MAGO Kit API/type reference. */
 export type ToolState = ToolStateStreaming | ToolStateRunning | ToolStateCompleted | ToolStateError
 
+/** AssistantTool — documented for Open MAGO Kit API/type reference. */
 export interface AssistantTool extends Schema.Schema.Type<typeof AssistantTool> {}
+/** AssistantTool — documented for Open MAGO Kit API/type reference. */
 export const AssistantTool = Schema.Struct({
   type: Schema.tag("tool"),
   id: Schema.String,
@@ -183,7 +221,9 @@ export const AssistantTool = Schema.Struct({
   }),
 }).annotate({ identifier: "Session.Message.Assistant.Tool" })
 
+/** AssistantText — documented for Open MAGO Kit API/type reference. */
 export interface AssistantText extends Schema.Schema.Type<typeof AssistantText> {}
+/** AssistantText — documented for Open MAGO Kit API/type reference. */
 export const AssistantText = Schema.Struct({
   type: Schema.tag("text"),
   /** Read by the session search index's SQL (`packages/core/src/session/search-index.ts`); a rename needs its `Version` bumped. */
@@ -191,7 +231,9 @@ export const AssistantText = Schema.Struct({
   native: Native.pipe(optional),
 }).annotate({ identifier: "Session.Message.Assistant.Text" })
 
+/** AssistantReasoning — documented for Open MAGO Kit API/type reference. */
 export interface AssistantReasoning extends Schema.Schema.Type<typeof AssistantReasoning> {}
+/** AssistantReasoning — documented for Open MAGO Kit API/type reference. */
 export const AssistantReasoning = Schema.Struct({
   type: Schema.tag("reasoning"),
   text: Schema.String,
@@ -202,24 +244,32 @@ export const AssistantReasoning = Schema.Struct({
   }).pipe(optional),
 }).annotate({ identifier: "Session.Message.Assistant.Reasoning" })
 
+/** AssistantContent — documented for Open MAGO Kit API/type reference. */
 export const AssistantContent = Schema.Union([AssistantText, AssistantReasoning, AssistantTool]).pipe(
   Schema.toTaggedUnion("type"),
 )
+/** AssistantContent — documented for Open MAGO Kit API/type reference. */
 export type AssistantContent = AssistantText | AssistantReasoning | AssistantTool
 
+/** AssistantContentEncoded — documented for Open MAGO Kit API/type reference. */
 export const AssistantContentEncoded = Schema.toEncoded(AssistantContent).annotate({
   identifier: "Session.Message.AssistantContent.Encoded",
 })
+/** AssistantContentEncoded — documented for Open MAGO Kit API/type reference. */
 export type AssistantContentEncoded = typeof AssistantContentEncoded.Type
 
+/** AssistantRetry — documented for Open MAGO Kit API/type reference. */
 export interface AssistantRetry extends Schema.Schema.Type<typeof AssistantRetry> {}
+/** AssistantRetry — documented for Open MAGO Kit API/type reference. */
 export const AssistantRetry = Schema.Struct({
   attempt: PositiveInt,
   at: DateTimeUtcFromMillis,
   error: SessionError.Error,
 }).annotate({ identifier: "Session.Message.Assistant.Retry" })
 
+/** Assistant — documented for Open MAGO Kit API/type reference. */
 export interface Assistant extends Schema.Schema.Type<typeof Assistant> {}
+/** Assistant — documented for Open MAGO Kit API/type reference. */
 export const Assistant = Schema.Struct({
   ...Base,
   type: Schema.tag("assistant"),
@@ -259,7 +309,9 @@ const CompactionUsage = {
   tokens: TokenUsage.Info.pipe(optional),
 }
 
+/** CompactionRunning — documented for Open MAGO Kit API/type reference. */
 export interface CompactionRunning extends Schema.Schema.Type<typeof CompactionRunning> {}
+/** CompactionRunning — documented for Open MAGO Kit API/type reference. */
 export const CompactionRunning = Schema.Struct({
   ...CompactionBase,
   status: Schema.tag("running"),
@@ -267,7 +319,9 @@ export const CompactionRunning = Schema.Struct({
   summary: Schema.String,
 }).annotate({ identifier: "Session.Message.Compaction.Running" })
 
+/** CompactionCompleted — documented for Open MAGO Kit API/type reference. */
 export interface CompactionCompleted extends Schema.Schema.Type<typeof CompactionCompleted> {}
+/** CompactionCompleted — documented for Open MAGO Kit API/type reference. */
 export const CompactionCompleted = Schema.Struct({
   ...CompactionBase,
   status: Schema.tag("completed"),
@@ -280,7 +334,9 @@ export const CompactionCompleted = Schema.Struct({
   ...CompactionUsage,
 }).annotate({ identifier: "Session.Message.Compaction.Completed" })
 
+/** CompactionFailed — documented for Open MAGO Kit API/type reference. */
 export interface CompactionFailed extends Schema.Schema.Type<typeof CompactionFailed> {}
+/** CompactionFailed — documented for Open MAGO Kit API/type reference. */
 export const CompactionFailed = Schema.Struct({
   ...CompactionBase,
   status: Schema.tag("failed"),
@@ -289,10 +345,12 @@ export const CompactionFailed = Schema.Struct({
   ...CompactionUsage,
 }).annotate({ identifier: "Session.Message.Compaction.Failed" })
 
+/** Compaction — documented for Open MAGO Kit API/type reference. */
 export const Compaction = Schema.Union([CompactionRunning, CompactionCompleted, CompactionFailed]).pipe(
   Schema.toTaggedUnion("status"),
   Schema.annotate({ identifier: "Session.Message.Compaction" }),
 )
+/** Compaction — documented for Open MAGO Kit API/type reference. */
 export type Compaction = CompactionRunning | CompactionCompleted | CompactionFailed
 
 /**
@@ -301,6 +359,7 @@ export type Compaction = CompactionRunning | CompactionCompleted | CompactionFai
  * record one, since the resumed execution continues the same turn.
  */
 export interface Idle extends Schema.Schema.Type<typeof Idle> {}
+/** Idle — documented for Open MAGO Kit API/type reference. */
 export const Idle = Schema.Struct({
   ...Base,
   type: Schema.tag("idle"),
@@ -308,6 +367,7 @@ export const Idle = Schema.Struct({
   error: SessionError.Error.pipe(optional),
 }).annotate({ identifier: "Session.Message.Idle" })
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Schema.Union([
   AgentSelected,
   ModelSelected,
@@ -321,6 +381,7 @@ export const Info = Schema.Union([
   Compaction,
   Idle,
 ]).annotate({ identifier: "Session.Message.Info" })
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info =
   | AgentSelected
   | ModelSelected
@@ -333,6 +394,7 @@ export type Info =
   | Assistant
   | Compaction
   | Idle
+/** Type — documented for Open MAGO Kit API/type reference. */
 export type Type = Info["type"]
 
 /** {@link Info} with {@link MediaUser} for clients that opt into `experimental-media-uri`. */
@@ -349,4 +411,5 @@ export const MediaInfo = Schema.Union([
   Compaction,
   Idle,
 ]).annotate({ identifier: "Session.Message.MediaInfo" })
+/** MediaInfo — documented for Open MAGO Kit API/type reference. */
 export type MediaInfo = Exclude<Info, User> | MediaUser

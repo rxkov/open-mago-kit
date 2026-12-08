@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/providers/console-extensions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ConfigEntry, SkillInfo } from "@opencode/client/promise"
 import type { ServerConfig } from "@opencode/schema/mcp"
 import { Option, Result, Schema } from "effect"
@@ -35,6 +41,7 @@ export function consoleMcps(entries: readonly ConfigEntry[], active: readonly Co
     })
 }
 
+/** ConsoleMcp — documented for Open MAGO Kit API/type reference. */
 export type ConsoleMcp = ReturnType<typeof consoleMcps>[number]
 
 /** The Console and workspace the gateway servers belong to; every server Console delivers names the same one. */
@@ -44,6 +51,7 @@ export function consoleWorkspace(mcps: readonly ConsoleMcp[]) {
   return source?.workspace ? { server: source.server, workspace: source.workspace } : undefined
 }
 
+/** consoleMcpLinks — documented for Open MAGO Kit API/type reference. */
 export function consoleMcpLinks(item: ConsoleMcp) {
   if (!item.workspace) return { manage: item.server, connect: item.server }
 

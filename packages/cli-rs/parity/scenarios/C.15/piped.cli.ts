@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.15/piped.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `debug paths --wizard` with keys from a pipe: the first prompt takes "y" and loses the rest of the chunk, as
 // each Effect prompt reads from a queue of its own; the next prompt meets the end of input and the wizard is
 // cancelled with exit 0. stdout keeps every cursor movement and erase, without colors.

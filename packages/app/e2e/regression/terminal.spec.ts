@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/regression/terminal.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test, type Page } from "@playwright/test"
 import { SERVER, holdRoute } from "../utils/app"
 import { installSseTransport } from "../utils/sse-transport"

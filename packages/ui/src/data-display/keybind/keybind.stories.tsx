@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/data-display/keybind/keybind.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For } from "solid-js"
 import { Keybind, type KeybindProps } from "./keybind"
 
@@ -38,8 +44,10 @@ export default {
   render: Preview,
 }
 
+/** Playground — documented for Open MAGO Kit API/type reference. */
 export const Playground = {}
 
+/** Variants — documented for Open MAGO Kit API/type reference. */
 export const Variants = {
   render: (args: Args) => (
     <div class="flex items-center gap-6">
@@ -48,6 +56,7 @@ export const Variants = {
   ),
 }
 
+/** MultipleKeys — documented for Open MAGO Kit API/type reference. */
 export const MultipleKeys = {
   args: { keys: "⌘ K" },
   render: (args: Args) => (
@@ -59,6 +68,7 @@ export const MultipleKeys = {
   ),
 }
 
+/** AllExamples — documented for Open MAGO Kit API/type reference. */
 export const AllExamples = {
   render: (args: Args) => (
     <div class="grid gap-4">

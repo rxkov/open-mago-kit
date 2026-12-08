@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/D131/session.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A session the home prompt creates (D131): the fake server echoes the ID the client minted, answers the session's
 // reads, and admits the prompt; nothing replies. Without `session.renamed` the session stays untitled, as when the
 // server generates no title.
@@ -22,6 +28,7 @@ function info(id: string) {
 const id = (entry: Logged) => entry.path.split("/")[3]
 
 // With `title`, the server publishes `session.renamed` once it has admitted the prompt, as after generating a title.
+/** server — documented for Open MAGO Kit API/type reference. */
 export function server(title?: string): Options {
   return {
     fallback: "tui",
@@ -56,10 +63,12 @@ function renamed(sessionID: string, title: string) {
 }
 
 // Without animations the running session's spinner holds still, so the screen settles.
+/** config — documented for Open MAGO Kit API/type reference. */
 export const config = JSON.stringify({
   experimental: { "new-designs": true },
   animations: false,
   debug: { devtools: false },
 })
 
+/** masks — documented for Open MAGO Kit API/type reference. */
 export const masks = [{ pattern: /ses_[0-9A-Za-z]+/g, reason: "the session ID the client mints" }]

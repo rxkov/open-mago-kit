@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/meta-images.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import type { HttpClientResponse } from "effect/http"
 import { ImageModel, ImageResponse, type ImageRequest } from "../image.js"
@@ -10,6 +16,7 @@ import { ImageSizing } from "./utils/image-sizing.js"
 import { MediaInput } from "./utils/media-input.js"
 
 const route = MediaProtocol.identity({ id: "meta-images", name: "Meta Images", provider: "meta" })
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.meta.ai/v1"
 
 // ---------------------------------------------------------------------------
@@ -34,6 +41,7 @@ export type ImageOptions = {
   readonly [key: string]: unknown
 }
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = ImageRequest<ImageModel<ImageOptions>>
 
 // ---------------------------------------------------------------------------
@@ -144,11 +152,13 @@ const decodeResponse = Effect.fn("MetaImages.decodeResponse")(function* (
 // 7. Protocol and route
 // ---------------------------------------------------------------------------
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = MediaProtocol.inline<Request, ImageResponse>(route, {
   body: { from: fromRequest },
   response: { decode: decodeResponse },
 })
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = (input: MediaRoute.ModelInput) =>
   ImageModel.fromRoute<ImageOptions>(
     {

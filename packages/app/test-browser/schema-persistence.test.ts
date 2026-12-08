@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/schema-persistence.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Schema, SchemaGetter } from "effect"
 import { createComputed, createRoot } from "solid-js"

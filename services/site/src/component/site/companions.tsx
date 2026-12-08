@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/companions.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useArea } from "~/i18n/content"
 import { appsSource } from "~/i18n/content/areas/apps"
 import { useI18n } from "~/context/i18n"

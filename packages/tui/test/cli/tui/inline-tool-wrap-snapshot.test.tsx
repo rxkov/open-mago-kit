@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/tui/inline-tool-wrap-snapshot.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, test } from "bun:test"
 import { For } from "solid-js"
 import { testRender, type JSX } from "@opentui/solid"

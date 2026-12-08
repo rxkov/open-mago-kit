@@ -1,3 +1,9 @@
+/**
+ * @file packages/http-recorder/src/http/recorder.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeFileSystem } from "@effect/platform-node-shared"
 import { Deferred, Effect, Layer, Ref } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientError, HttpClientRequest, HttpClientResponse } from "effect/http"
@@ -9,8 +15,11 @@ import { httpInteractions, type CassetteMetadata } from "../cassette/model.js"
 import { defaultMatcher, selectFirstMatching, type RequestMatcher } from "./matching.js"
 import type { HttpInteraction, ResponseSnapshot } from "./model.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { defaultMatcher }
+/** RecordReplayMode — documented for Open MAGO Kit API/type reference. */
 export type RecordReplayMode = "auto" | "record" | "replay" | "passthrough"
+/** RecordReplayOptions — documented for Open MAGO Kit API/type reference. */
 export interface RecordReplayOptions {
   readonly mode?: RecordReplayMode
   readonly directory?: string
@@ -60,6 +69,7 @@ const responseFromSnapshot = (request: HttpClientRequest.HttpClientRequest, snap
     ),
   )
 
+/** redactedErrorRequest — documented for Open MAGO Kit API/type reference. */
 export const redactedErrorRequest = (
   request: HttpClientRequest.HttpClientRequest,
   redactedUrl = redactUrl(request.url),
@@ -73,6 +83,7 @@ const transportError = (request: HttpClientRequest.HttpClientRequest, descriptio
     reason: new HttpClientError.TransportError({ request: redactedErrorRequest(request, redactedUrl), description }),
   })
 
+/** recordingLayer — documented for Open MAGO Kit API/type reference. */
 export const recordingLayer = (
   name: string,
   options: Omit<RecordReplayOptions, "directory"> = {},
@@ -155,6 +166,7 @@ export const recordingLayer = (
     }),
   )
 
+/** cassetteLayer — documented for Open MAGO Kit API/type reference. */
 export const cassetteLayer = (name: string, options: RecordReplayOptions = {}): Layer.Layer<HttpClient.HttpClient> =>
   recordingLayer(name, options).pipe(
     Layer.provide(fileSystem({ directory: options.directory })),
@@ -162,6 +174,7 @@ export const cassetteLayer = (name: string, options: RecordReplayOptions = {}): 
     Layer.provide(NodeFileSystem.layer),
   )
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = (
   name: string,
   options: RecorderOptions = {},
@@ -170,5 +183,6 @@ export const layer = (
     Layer.provide(fileSystem({ directory: options.directory })),
     Layer.provide(NodeFileSystem.layer),
   )
+/** layerFetch — documented for Open MAGO Kit API/type reference. */
 export const layerFetch = (name: string, options: RecorderOptions = {}): Layer.Layer<HttpClient.HttpClient> =>
   layer(name, options).pipe(Layer.provide(FetchHttpClient.layer))

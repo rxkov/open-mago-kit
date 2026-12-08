@@ -1,33 +1,49 @@
+/**
+ * @file packages/app/src/shell/titlebar/tab-groups.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Option, Schema } from "effect"
 import { Persistence } from "@/runtime/persistence/schema"
 import type { ServerConnection } from "@/runtime/server/registry"
 import type { Tab } from "@/shell/tabs/tabs"
 
+/** TAB_GROUP_MODES — documented for Open MAGO Kit API/type reference. */
 export const TAB_GROUP_MODES = ["none", "server", "project"] as const
 
+/** TabGroupMode — documented for Open MAGO Kit API/type reference. */
 export type TabGroupMode = (typeof TAB_GROUP_MODES)[number]
 
+/** TAB_GROUP_COLORS — documented for Open MAGO Kit API/type reference. */
 export const TAB_GROUP_COLORS = ["blue", "green", "orange", "purple", "pink", "cyan", "gray"] as const
 
+/** TabGroupColor — documented for Open MAGO Kit API/type reference. */
 export type TabGroupColor = (typeof TAB_GROUP_COLORS)[number]
 
+/** AUTO_TAB_GROUP_COLORS — documented for Open MAGO Kit API/type reference. */
 export const AUTO_TAB_GROUP_COLORS = ["blue", "green", "orange", "purple", "cyan", "pink"] as const
 
+/** ManualTabGroupSchema — documented for Open MAGO Kit API/type reference. */
 export const ManualTabGroupSchema = Persistence.struct({
   id: Schema.String,
   name: Schema.String,
   color: Schema.Literals(TAB_GROUP_COLORS),
 })
 
+/** ManualTabGroup — documented for Open MAGO Kit API/type reference. */
 export type ManualTabGroup = typeof ManualTabGroupSchema.Type
 
+/** TabGroupOverrideSchema — documented for Open MAGO Kit API/type reference. */
 export const TabGroupOverrideSchema = Persistence.struct({
   name: Persistence.optional(Schema.String),
   color: Persistence.optional(Schema.Literals(TAB_GROUP_COLORS)),
 })
 
+/** TabGroupOverride — documented for Open MAGO Kit API/type reference. */
 export type TabGroupOverride = typeof TabGroupOverrideSchema.Type
 
+/** TabGroupsStateSchema — documented for Open MAGO Kit API/type reference. */
 export const TabGroupsStateSchema = Persistence.struct({
   mode: Schema.Literals(TAB_GROUP_MODES).pipe(
     Schema.catchDecoding(() => Effect.succeed(Option.some("none" as const))),
@@ -40,8 +56,10 @@ export const TabGroupsStateSchema = Persistence.struct({
   colors: Persistence.optional(Persistence.record(Schema.Literals(TAB_GROUP_COLORS))),
 })
 
+/** TabGroupsState — documented for Open MAGO Kit API/type reference. */
 export type TabGroupsState = typeof TabGroupsStateSchema.Type
 
+/** DEFAULT_TAB_GROUPS_STATE — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_TAB_GROUPS_STATE: TabGroupsState = {
   mode: "server",
   groupOrder: [],
@@ -52,6 +70,7 @@ export const DEFAULT_TAB_GROUPS_STATE: TabGroupsState = {
   colors: {},
 }
 
+/** ResolvedTabMeta — documented for Open MAGO Kit API/type reference. */
 export type ResolvedTabMeta = {
   tab: Tab
   key: string
@@ -64,6 +83,7 @@ export type ResolvedTabMeta = {
   active: boolean
 }
 
+/** ComputedTabGroup — documented for Open MAGO Kit API/type reference. */
 export type ComputedTabGroup = {
   key: string
   kind: "ungrouped" | "manual" | "server" | "project"
@@ -81,6 +101,7 @@ export type ComputedTabGroup = {
   containsActive: boolean
 }
 
+/** hashGroupColor — documented for Open MAGO Kit API/type reference. */
 export function hashGroupColor(seed: string, usedColors: Set<TabGroupColor>): TabGroupColor {
   let hash = 0
 
@@ -94,12 +115,14 @@ export function hashGroupColor(seed: string, usedColors: Set<TabGroupColor>): Ta
   return pool[Math.abs(hash) % pool.length] ?? "blue"
 }
 
+/** nextManualGroupColor — documented for Open MAGO Kit API/type reference. */
 export function nextManualGroupColor(existing: readonly ManualTabGroup[]): TabGroupColor {
   const used = new Set(existing.map((group) => group.color))
 
   return AUTO_TAB_GROUP_COLORS.find((color) => !used.has(color)) ?? AUTO_TAB_GROUP_COLORS[existing.length % 6] ?? "blue"
 }
 
+/** nextManualGroupNumber — documented for Open MAGO Kit API/type reference. */
 export function nextManualGroupNumber(
   existing: readonly ManualTabGroup[],
   formatName: (number: number) => string,
@@ -170,6 +193,7 @@ export function rememberAutoGroups(groups: readonly ComputedTabGroup[] | undefin
   }
 }
 
+/** matchesTabFilter — documented for Open MAGO Kit API/type reference. */
 export function matchesTabFilter(meta: ResolvedTabMeta, rawQuery: string) {
   const query = rawQuery.trim().toLocaleLowerCase()
 
@@ -201,6 +225,7 @@ function applySavedGroupOrder(groups: ComputedTabGroup[], savedOrder: readonly s
     .map((entry) => entry.group)
 }
 
+/** pruneEmptyManualGroups — documented for Open MAGO Kit API/type reference. */
 export function pruneEmptyManualGroups(
   manualGroups: readonly ManualTabGroup[],
   assignments: Readonly<Record<string, string>>,
@@ -261,6 +286,7 @@ export function canonicalizeManualTabOrder(
   return out
 }
 
+/** reconcileManualAssignments — documented for Open MAGO Kit API/type reference. */
 export function reconcileManualAssignments(
   previousKeys: readonly string[],
   nextKeys: readonly string[],
@@ -298,6 +324,7 @@ export function reconcileManualAssignments(
   return changed ? updated : undefined
 }
 
+/** buildComputedTabGroups — documented for Open MAGO Kit API/type reference. */
 export function buildComputedTabGroups(input: {
   items: readonly ResolvedTabMeta[]
   state: TabGroupsState

@@ -1,13 +1,21 @@
+/**
+ * @file packages/tui/src/ui/dialog-alert.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Keymap } from "../context/keymap"
 import { useTheme } from "../context/theme"
 import { DialogHeader, DialogLayout, useDialog } from "./dialog"
 
+/** DialogAlertProps — documented for Open MAGO Kit API/type reference. */
 export type DialogAlertProps = {
   title: string
   message: string
   onConfirm?: () => void
 }
 
+/** DialogAlert — documented for Open MAGO Kit API/type reference. */
 export function DialogAlert(props: DialogAlertProps) {
   const dialog = useDialog()
   const theme = useTheme().surface("dialog")

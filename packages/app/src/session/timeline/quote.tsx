@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/quote.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, on, onCleanup, Show, untrack } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Portal } from "solid-js/web"
@@ -399,8 +405,10 @@ export function createTimelineQuote(input: {
   }
 }
 
+/** TimelineQuoteController — documented for Open MAGO Kit API/type reference. */
 export type TimelineQuoteController = ReturnType<typeof createTimelineQuote>
 
+/** TimelineQuote — documented for Open MAGO Kit API/type reference. */
 export function TimelineQuote(props: { controller: Pick<TimelineQuoteController, "toolbar" | "setElement" | "add"> }) {
   const language = useLanguage()
   const quote = props.controller

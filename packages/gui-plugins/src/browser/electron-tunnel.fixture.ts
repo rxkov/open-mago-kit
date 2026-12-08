@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/electron-tunnel.fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createServer } from "node:http"
 import { WebSocketServer } from "@effect/platform-node/NodeWS"
 import electron from "electron"

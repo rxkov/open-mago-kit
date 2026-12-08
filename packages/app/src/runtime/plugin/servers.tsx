@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/servers.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   batch,
   createContext,
@@ -50,6 +56,7 @@ const Inventories = Schema.Record(
 
 const ServersContext = createContext<ReturnType<typeof createPluginServers>>()
 
+/** usePluginServers — documented for Open MAGO Kit API/type reference. */
 export function usePluginServers() {
   const value = useContext(ServersContext)
 

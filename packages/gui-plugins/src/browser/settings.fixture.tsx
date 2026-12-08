@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/settings.fixture.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DialogProvider, useDialog } from "@opencode/ui/context/dialog"
 import type { Component, JSX } from "solid-js"
 import { createStore, produce } from "solid-js/store"
@@ -87,6 +93,7 @@ const sampleExtensionEntries: readonly (readonly [string, readonly SampleExtensi
 // brings: how many cookies came and how many could not be imported, or that the file could not be read. `clearFails`
 // is main rejecting the clear. `host` is the app's own confirmation dialog, which `Dialogs.confirm` shows, with the
 // language it reads its default labels from.
+/** mountBrowserSettings — documented for Open MAGO Kit API/type reference. */
 export function mountBrowserSettings(input: {
   ui: Ui
   host: SettingsHost

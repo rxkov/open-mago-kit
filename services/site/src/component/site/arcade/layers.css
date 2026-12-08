@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/arcade/layers.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* Mode "layers" (layers.tsx): the room, the live light, the cabinet and the poster, stacked at the room shot's
    size. arcade.css lays out and grades the stack as `[data-slot="scene"]`; these rules only fill it. */
 

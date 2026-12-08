@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/perf/fixtures/scripts.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant } from "@opencode/client/promise"
 
 // How many calls each of 46 Code Mode scripts made in one turn of a real audit session: most made a few, six walked a

@@ -1,8 +1,15 @@
+/**
+ * @file packages/gui-plugins/src/browser/file-choosers.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Cdp } from "./cdp"
 import { activityOwner, type TabActivity } from "./policy"
 
 // Blink routes both HTML file inputs and the File System Access pickers through this Page-domain gate.
 // Suppressing in the renderer matters: receiving fileChooserOpened alone does not stop a native dialog.
+/** guardFileChoosers — documented for Open MAGO Kit API/type reference. */
 export function guardFileChoosers(cdp: Cdp, activity: TabActivity, refuse: (message: string) => void) {
   const targets = new Map<string | undefined, { enabled: boolean; ready: Promise<void> }>()
 

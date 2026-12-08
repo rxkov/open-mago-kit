@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/filesystem/search.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as FileSystemSearch from "./search.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -12,14 +18,17 @@ import { Ripgrep } from "../ripgrep.js"
 import { RelativePath } from "../schema.js"
 import { Protected } from "./protected.js"
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly find: (input: FileSystem.FindInput) => Effect.Effect<FileSystem.Entry[]>
 }
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export interface Options {
   readonly fff?: boolean
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/FileSystem/Search") {}
 
 const REFRESH_INTERVAL = Duration.toMillis("10 seconds")
@@ -139,6 +148,7 @@ function createPicker(
 
 // Each fff picker owns its own scanner, watcher and git threads, so it starts on the first search
 // instead of when the Location boots.
+/** makeFffLayer — documented for Open MAGO Kit API/type reference. */
 export const makeFffLayer = (create: CreatePicker) =>
   Layer.effect(
     Service,
@@ -223,6 +233,7 @@ export const makeFffLayer = (create: CreatePicker) =>
     }),
   )
 
+/** fffLayer — documented for Open MAGO Kit API/type reference. */
 export const fffLayer = makeFffLayer(Fff.create)
 
 const layer = (options?: Options) =>
@@ -240,6 +251,7 @@ const layer = (options?: Options) =>
     }),
   )
 
+/** configured — documented for Open MAGO Kit API/type reference. */
 export function configured(options?: Options) {
   return makeLocationNode({
     service: Service,
@@ -248,4 +260,5 @@ export function configured(options?: Options) {
   })
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = configured()

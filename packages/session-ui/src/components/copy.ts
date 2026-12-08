@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/copy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, onCleanup, untrack } from "solid-js"
 import {
   INITIAL_COPY_FEEDBACK_STATE,
@@ -8,6 +14,7 @@ import {
 } from "./copy-machine"
 
 // `navigator.clipboard` exists only in secure contexts, so plain-HTTP LAN origins copy through a selected textarea.
+/** writeClipboard — documented for Open MAGO Kit API/type reference. */
 export async function writeClipboard(text: string): Promise<boolean> {
   const written = await navigator.clipboard?.writeText(text).then(
     () => true,

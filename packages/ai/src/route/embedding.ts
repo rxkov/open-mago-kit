@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/route/embedding.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import type { HttpClientResponse } from "effect/http"
 import {
@@ -32,6 +38,7 @@ export interface Protocol {
   }
 }
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = (input: Protocol) => input
 
 /** Headers, timeouts and `http` overlays merge into the route's; every model of the route starts from them. */
@@ -49,6 +56,7 @@ export interface Patch extends TransportOptions {
   readonly maxValues?: number
 }
 
+/** Route — documented for Open MAGO Kit API/type reference. */
 export interface Route extends TransportOptions {
   readonly id: string
   readonly provider: ProviderID
@@ -64,6 +72,7 @@ export interface Route extends TransportOptions {
   }) => EmbeddingModel<Options>
 }
 
+/** MakeInput — documented for Open MAGO Kit API/type reference. */
 export interface MakeInput extends Omit<Patch, "endpoint"> {
   readonly id: string
   readonly provider: string | ProviderID
@@ -71,6 +80,7 @@ export interface MakeInput extends Omit<Patch, "endpoint"> {
   readonly endpoint: Endpoint.Definition<MediaProtocol.Body, EmbeddingRequest>
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = (input: MakeInput): Route => {
   const provider = ProviderID.make(input.provider)
   const route: Omit<Route, "with" | "model"> = {

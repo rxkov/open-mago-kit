@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/focus-ring.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story("returns focus to a menu trigger without a ring after a pointer open", async ({ mount, page }) => {

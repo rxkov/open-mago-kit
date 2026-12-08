@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/example/tutorial.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Config, Effect, Formatter, Schema, Stream } from "effect"
 import { HttpClientResponse } from "effect/http"
 import { NodeFileSystem } from "@effect/platform-node"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/tabs/hydration-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { ClosedTab } from "./closed"
 import {

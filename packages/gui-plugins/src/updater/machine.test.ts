@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/updater/machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, test } from "bun:test"
 import { Effect, Exit, Scope } from "effect"
 import type { UpdaterState } from "@opencode/plugin/gui/updater"

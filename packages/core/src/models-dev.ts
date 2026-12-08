@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/models-dev.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Cause, Context, Duration, Effect, Layer, Option, Result, Schedule, Schema, Semaphore } from "effect"
 import { HttpClient, HttpClientError, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { ConfigProvider } from "@opencode/schema/config/provider"
@@ -158,6 +164,7 @@ export type VoiceModel = {
   readonly releaseDate: string
 }
 
+/** Snapshot — documented for Open MAGO Kit API/type reference. */
 export type Snapshot = {
   readonly info: Provider.Info
   readonly models: readonly Model.Info[]
@@ -665,21 +672,26 @@ function modelInfo(
   }
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Event } from "@opencode/schema/models-dev"
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly get: (recommended?: boolean) => Effect.Effect<readonly Snapshot[]>
   readonly refresh: (force?: boolean) => Effect.Effect<void>
 }
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export const Options = Schema.Struct({
   url: Schema.optional(Schema.String),
   file: Schema.optional(Schema.String),
   fetch: Schema.optional(Schema.Boolean),
   snapshot: Schema.optional(Schema.Boolean),
 })
+/** Options — documented for Open MAGO Kit API/type reference. */
 export type Options = typeof Options.Type
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/ModelsDev") {}
 
 const CatalogJson = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown))
@@ -699,8 +711,10 @@ const CacheMeta = Schema.Struct({
 const defaultSource = "https://models.opencode.ai"
 
 // The experimental v2 API, limited to the model types opencode keeps, with the hidden OpenAI subscription lists included.
+/** catalogPath — documented for Open MAGO Kit API/type reference. */
 export const catalogPath = `/experimental/v2.0/api.json?type=${TYPES.join(",")}&include=${OPENAI_SUBSCRIPTIONS.join(",")}`
 
+/** decodeSnapshot — documented for Open MAGO Kit API/type reference. */
 export const decodeSnapshot = (text: string, recommended = false) =>
   decodeCatalog(text).pipe(Effect.flatMap((catalog) => normalize(catalog, recommended)))
 
@@ -729,10 +743,12 @@ function cacheKey(source: string) {
   return `models-dev:v4:catalog:${Hash.fast(source)}`
 }
 
+/** bodyDigest — documented for Open MAGO Kit API/type reference. */
 export function bodyDigest(text: string) {
   return Hash.sha256(text)
 }
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = (options?: Options) =>
   Layer.effect(
     Service,
@@ -903,6 +919,7 @@ export const layer = (options?: Options) =>
     }),
   )
 
+/** configured — documented for Open MAGO Kit API/type reference. */
 export function configured(options?: Options) {
   return makeGlobalNode({
     service: Service,
@@ -911,6 +928,7 @@ export function configured(options?: Options) {
   })
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = configured()
 
 export * as ModelsDev from "./models-dev.js"

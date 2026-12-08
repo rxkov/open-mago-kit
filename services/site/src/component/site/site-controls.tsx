@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/site-controls.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For } from "solid-js"
 import { useI18n } from "~/context/i18n-context"
 import { ThemeIcon, themes } from "./icons"
@@ -44,6 +50,7 @@ export function ThemeCycle(props: {
 }
 
 // A face (eyes and a smile, no outline) on the 16px icon grid, shown in the Markdown view.
+/** PersonIcon — documented for Open MAGO Kit API/type reference. */
 export function PersonIcon() {
   // Drawn about 2px larger than the 16px grid in the same 14px box, to match the robot's ink (the
   // face alone is smaller than the robot's head and ears); the stroke is thinned to stay 1.1px.
@@ -65,6 +72,7 @@ export function PersonIcon() {
 }
 
 // A robot face on the 16px icon grid, drawn like the theme icons.
+/** AgentIcon — documented for Open MAGO Kit API/type reference. */
 export function AgentIcon() {
   return (
     <svg

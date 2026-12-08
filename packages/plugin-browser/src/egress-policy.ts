@@ -1,21 +1,32 @@
+/**
+ * @file packages/plugin-browser/src/egress-policy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as EgressPolicy from "./egress-policy.js"
 
 import { isIP, type Socket } from "node:net"
 import type { Browser } from "./rpc.js"
 
+/** AddressClass — documented for Open MAGO Kit API/type reference. */
 export type AddressClass = "public" | "loopback" | "private" | "metadata" | "reserved"
 
+/** ResolvedAddress — documented for Open MAGO Kit API/type reference. */
 export type ResolvedAddress = {
   readonly address: string
   readonly family: 4 | 6
 }
 
+/** Resolver — documented for Open MAGO Kit API/type reference. */
 export type Resolver = (host: string) => Promise<readonly ResolvedAddress[]>
 
+/** PolicyDecision — documented for Open MAGO Kit API/type reference. */
 export type PolicyDecision =
   | { readonly allowed: true; readonly addressClass: AddressClass }
   | { readonly allowed: false; readonly reason: string; readonly addressClass: AddressClass }
 
+/** EgressDeniedError — documented for Open MAGO Kit API/type reference. */
 export class EgressDeniedError extends Error {
   readonly code = "POLICY_DENIED" as const
   constructor(message: string) {
@@ -55,6 +66,7 @@ const METADATA_HOSTS: ReadonlySet<string> = new Set([
   "metadata.platformequinix.com",
 ])
 
+/** AttachmentPolicyOptions — documented for Open MAGO Kit API/type reference. */
 export interface AttachmentPolicyOptions {
   /** Server-owned local ports (such as the OpenCode HTTP API itself) that page traffic must never reach. */
   readonly reservedLocalPorts?: () => ReadonlySet<number>
@@ -64,13 +76,16 @@ export interface AttachmentPolicyOptions {
   readonly resolve?: Resolver
 }
 
+/** AttachmentPolicy — documented for Open MAGO Kit API/type reference. */
 export type AttachmentPolicy = ReturnType<typeof makePolicy>
 
+/** readAllowPrivateLanEnv — documented for Open MAGO Kit API/type reference. */
 export function readAllowPrivateLanEnv(env: Readonly<Record<string, string | undefined>> = process.env) {
   const value = env.OPENCODE_BROWSER_ALLOW_PRIVATE_LAN?.trim().toLowerCase()
   return value === "1" || value === "true" || value === "yes"
 }
 
+/** makePolicy — documented for Open MAGO Kit API/type reference. */
 export function makePolicy(options: AttachmentPolicyOptions = {}) {
   const granted = new Map<string, Set<number>>()
   const allowPrivateLan = options.allowPrivateLan ?? readAllowPrivateLanEnv()
@@ -258,15 +273,18 @@ async function defaultResolve(host: string): Promise<readonly ResolvedAddress[]>
     .map((entry) => ({ address: entry.address, family: entry.family }))
 }
 
+/** normalizeHost — documented for Open MAGO Kit API/type reference. */
 export function normalizeHost(host: string) {
   return host.trim().replace(/^\[|\]$/g, "").replace(/\.+$/, "").toLowerCase()
 }
 
+/** isMetadataHost — documented for Open MAGO Kit API/type reference. */
 export function isMetadataHost(host: string) {
   const normalized = normalizeHost(host)
   return METADATA_HOSTS.has(normalized) || normalized.endsWith(".metadata.google.internal")
 }
 
+/** isLoopbackHostName — documented for Open MAGO Kit API/type reference. */
 export function isLoopbackHostName(host: string) {
   const normalized = normalizeHost(host)
   if (normalized === "localhost" || normalized.endsWith(".localhost")) return true
@@ -295,6 +313,7 @@ export function parseIpLiteral(host: string): ResolvedAddress | undefined {
   return undefined
 }
 
+/** classifyIp — documented for Open MAGO Kit API/type reference. */
 export function classifyIp(input: string): AddressClass {
   const zoneIndex = input.indexOf("%")
   const address = (zoneIndex >= 0 ? input.slice(0, zoneIndex) : input).trim().toLowerCase()

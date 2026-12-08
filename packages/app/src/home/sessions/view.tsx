@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/sessions/view.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 import { Key } from "@solid-primitives/keyed"
 import {
@@ -82,6 +88,7 @@ function isBackgroundOpen(event: MouseEvent) {
   })
 }
 
+/** HomeSessionsViewProps — documented for Open MAGO Kit API/type reference. */
 export type HomeSessionsViewProps = {
   language: ReturnType<typeof useLanguage>
   groups: HomeSessionGroup[]
@@ -136,6 +143,7 @@ export type HomeSessionsViewProps = {
   searchInline?: boolean
 }
 
+/** HomeSessionsView — documented for Open MAGO Kit API/type reference. */
 export function HomeSessionsView(props: HomeSessionsViewProps) {
   // Session store updates and date-group moves recreate row components, so the menu, long press and rename live here,
   // keyed by session ID.

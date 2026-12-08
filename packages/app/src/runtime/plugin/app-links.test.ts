@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/app-links.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { appLinkRoute } from "./app-links"
 

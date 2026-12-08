@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/server-process.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ServerProcess from "./server-process"
 
 import { NodeServices } from "@effect/platform-node"
@@ -20,8 +26,10 @@ import { RemoteTunnel } from "./services/remote-tunnel"
 import { WebUi } from "./services/web-ui"
 import { databasePath } from "./database-path"
 
+/** Mode — documented for Open MAGO Kit API/type reference. */
 export type Mode = "default" | "service" | "stdio"
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export type Options = {
   readonly mode: Mode
   readonly hostname?: string
@@ -30,6 +38,7 @@ export type Options = {
 }
 
 // The process effect lives until server shutdown; tracing it would parent every request to one process-lifetime trace.
+/** run — documented for Open MAGO Kit API/type reference. */
 export const run = Effect.fnUntraced(function* (options: Options) {
   return yield* processEffect(options).pipe(
     Effect.provide(

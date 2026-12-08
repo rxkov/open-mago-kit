@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/logo.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA, TextAttributes } from "@opentui/core"
 import { For, type JSX } from "solid-js"
 import { useTerminalDimensions } from "@opentui/solid"
@@ -5,6 +11,7 @@ import { useTheme } from "../context/theme"
 import { tint } from "../theme/color"
 import { go, logo } from "../logo"
 
+/** Logo — documented for Open MAGO Kit API/type reference. */
 export function Logo() {
   const theme = useTheme()
   const dimensions = useTerminalDimensions()

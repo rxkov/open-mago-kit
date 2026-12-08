@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/session-composer-region.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, Show, type JSX } from "solid-js"
 import { SessionElicitationDock } from "@/session/requests/session-elicitation-dock"
 import { SessionPermissionDock } from "@/session/requests/session-permission-dock"
@@ -19,11 +25,13 @@ type SessionComposerRegionState = Pick<
   | "blocked"
 >
 
+/** SessionComposerRegionViewController — documented for Open MAGO Kit API/type reference. */
 export type SessionComposerRegionViewController = Pick<
   SessionComposerRegionController,
   "centered" | "onResponseSubmit" | "setDockRef" | "child" | "showComposer"
 > & { state: SessionComposerRegionState }
 
+/** SessionComposerRegion — documented for Open MAGO Kit API/type reference. */
 export function SessionComposerRegion(props: {
   controller: SessionComposerRegionViewController
   above?: JSX.Element

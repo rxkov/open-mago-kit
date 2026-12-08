@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/alibaba-images.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Duration, Effect, Schema } from "effect"
 import type { HttpClientResponse } from "effect/http"
 import { ImageModel, ImageResponse, type ImageRequest } from "../image.js"
@@ -8,6 +14,7 @@ import { JsonObject, ProviderShared, lenient } from "./shared.js"
 import { ImageSizing } from "./utils/image-sizing.js"
 
 const route = MediaProtocol.identity({ id: "alibaba-images", name: "Alibaba Images", provider: "alibaba" })
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/services/aigc/multimodal-generation/generation"
 const OUTPUT_RETENTION = Duration.hours(24)
 
@@ -27,6 +34,7 @@ export type AlibabaImageOptions = {
   readonly enableSequential?: boolean
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = ImageRequest<ImageModel<AlibabaImageOptions>>
 
 // ---------------------------------------------------------------------------
@@ -112,14 +120,17 @@ const decodeResponse = Effect.fn("AlibabaImages.decodeResponse")(function* (
 // 7. Protocol and route
 // ---------------------------------------------------------------------------
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = MediaProtocol.inline<Request, ImageResponse>(route, {
   body: { from: fromRequest },
   response: { decode: decodeResponse },
 })
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = (input: MediaRoute.ModelInput) =>
   ImageModel.fromRoute<AlibabaImageOptions>({ protocol, path: PATH }, input)
 
+/** AlibabaImages — documented for Open MAGO Kit API/type reference. */
 export const AlibabaImages = {
   protocol,
   model,

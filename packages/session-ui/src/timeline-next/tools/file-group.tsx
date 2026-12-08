@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/tools/file-group.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileDiffInfo, SessionMessageAssistantTool } from "@opencode/client/promise"
 import { createTwoFilesPatch, diffLines } from "diff"
 import { createMemo } from "solid-js"

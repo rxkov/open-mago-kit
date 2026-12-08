@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/env.d.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 interface ImportMetaEnv {
   /** Vite's `base`, the path the build is served under, such as `/opencode/`; `/` at the root. */
   readonly BASE_URL: string

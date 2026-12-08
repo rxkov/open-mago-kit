@@ -1,7 +1,14 @@
+/**
+ * @file packages/core/src/util/which.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import whichPkg from "which"
 import path from "path"
 import { existsSync, lstatSync } from "fs"
 
+/** which — documented for Open MAGO Kit API/type reference. */
 export function which(cmd: string, env?: NodeJS.ProcessEnv, bin?: string) {
   const base = env?.PATH ?? env?.Path ?? process.env.PATH ?? process.env.Path ?? ""
   const full = base && bin ? base + path.delimiter + bin : base || bin
@@ -16,6 +23,7 @@ export function which(cmd: string, env?: NodeJS.ProcessEnv, bin?: string) {
 
 // Microsoft Store apps, such as PowerShell 7, put app execution aliases in WindowsApps on PATH. They launch like
 // any executable, but stat rejects them with EACCES, so `which` skips them.
+/** isAppExecutionAlias — documented for Open MAGO Kit API/type reference. */
 export function isAppExecutionAlias(file: string) {
   return (
     process.platform === "win32" &&

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/sqlite-bundle.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { BunPlugin } from "bun"
 import { join } from "path"

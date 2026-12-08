@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file packages/ai/script/setup-recording-env.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import { NodeFileSystem } from "@effect/platform-node"
 import * as path from "node:path"

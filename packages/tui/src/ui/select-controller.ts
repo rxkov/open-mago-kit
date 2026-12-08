@@ -1,7 +1,14 @@
+/**
+ * @file packages/tui/src/ui/select-controller.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function reconcileSelection(selected: number, count: number) {
   return Math.max(0, Math.min(count - 1, selected))
 }
 
+/** moveSelection — documented for Open MAGO Kit API/type reference. */
 export function moveSelection(selected: number, input: { count: number; delta: number; policy: "clamp" | "wrap" }) {
   if (input.count <= 0) return 0
   const next = selected + input.delta
@@ -11,6 +18,7 @@ export function moveSelection(selected: number, input: { count: number; delta: n
   return next
 }
 
+/** revealSelectionOffset — documented for Open MAGO Kit API/type reference. */
 export function revealSelectionOffset(offset: number, input: { count: number; limit: number; selected: number }) {
   const max = maxOffset(input.count, input.limit)
   if (input.selected < offset) return Math.min(max, input.selected)
@@ -18,6 +26,7 @@ export function revealSelectionOffset(offset: number, input: { count: number; li
   return Math.max(0, Math.min(max, offset))
 }
 
+/** reconcileSelectionWindow — documented for Open MAGO Kit API/type reference. */
 export function reconcileSelectionWindow(selected: number, input: { count: number; limit: number; offset: number }) {
   if (input.count <= 0) return 0
   const first = reconcileSelection(input.offset, input.count)
@@ -25,6 +34,7 @@ export function reconcileSelectionWindow(selected: number, input: { count: numbe
   return Math.max(first, Math.min(last, selected))
 }
 
+/** moveSelectionOffset — documented for Open MAGO Kit API/type reference. */
 export function moveSelectionOffset(
   offset: number,
   input: { count: number; limit: number; selected: number; direction: -1 | 1 },

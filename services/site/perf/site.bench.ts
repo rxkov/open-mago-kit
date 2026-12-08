@@ -1,3 +1,9 @@
+/**
+ * @file services/site/perf/site.bench.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Main-thread work on the site's pages and interactions, for strobe (https://github.com/anomalyco/strobe).
 // Each variant is the production build (script/build.ts) served in workerd by perf/serve.ts.
 //

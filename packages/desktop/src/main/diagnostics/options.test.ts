@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/diagnostics/options.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { debuggingSwitches, remoteDebuggingPort } from "./options"
 

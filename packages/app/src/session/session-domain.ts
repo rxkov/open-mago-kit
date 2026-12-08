@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/src/session/session-domain.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageInfo, SessionMessageUser } from "@opencode/client/promise"
 
+/** selectSessionUserMessages — documented for Open MAGO Kit API/type reference. */
 export function selectSessionUserMessages(messages: SessionMessageInfo[]) {
   return messages.filter((message): message is SessionMessageUser => message.type === "user")
 }
@@ -26,6 +33,7 @@ export function selectUnansweredPrompt(messages: SessionMessageInfo[]) {
   return answered ? undefined : message
 }
 
+/** selectVisibleSessionUserMessages — documented for Open MAGO Kit API/type reference. */
 export function selectVisibleSessionUserMessages(messages: SessionMessageUser[], revertMessageID?: string) {
   if (!revertMessageID) return messages
 

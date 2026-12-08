@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/viewport-layout.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Viewport } from "./ipc"
 
 type Size = { width: number; height: number }
@@ -15,6 +21,7 @@ export function viewportScale(viewport: FixedViewport, bounds: Size) {
   )
 }
 
+/** viewportLayout — documented for Open MAGO Kit API/type reference. */
 export function viewportLayout(viewport: FixedViewport, area: Size, zoom: number) {
   const scale = viewportScale(viewport, { width: area.width * zoom, height: area.height * zoom })
   // Round up to native DIPs, then to Chromium's 1/64 CSS pixel layout unit.

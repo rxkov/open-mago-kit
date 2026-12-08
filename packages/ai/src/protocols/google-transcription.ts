@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/google-transcription.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema, SchemaGetter } from "effect"
 import { MediaProtocol } from "../route/media-protocol.js"
 import { MediaRoute } from "../route/media.js"
@@ -15,6 +21,7 @@ import {
 import { GeminiGenerateContent } from "./utils/gemini-generate-content.js"
 
 const route = MediaProtocol.identity({ id: "google-transcription", name: "Google Transcription", provider: "google" })
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 
 // ---------------------------------------------------------------------------
@@ -33,6 +40,7 @@ export type GoogleTranscriptionOptions = {
   }
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = TranscriptionRequest<TranscriptionModel<GoogleTranscriptionOptions>>
 
 // ---------------------------------------------------------------------------
@@ -181,6 +189,7 @@ const finish = (state: State) => {
 // 7. Protocol and route
 // ---------------------------------------------------------------------------
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = MediaProtocol.stream<Request, TranscriptionEvent, string, State>(route, {
   unsupported: ["prompt", "speakers"],
   body: { from: fromRequest },
@@ -190,6 +199,7 @@ export const protocol = MediaProtocol.stream<Request, TranscriptionEvent, string
   finish,
 })
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = (input: MediaRoute.ModelInput) =>
   TranscriptionModel.fromRoute<GoogleTranscriptionOptions, string, State>(
     {
@@ -200,6 +210,7 @@ export const model = (input: MediaRoute.ModelInput) =>
     input,
   )
 
+/** GoogleTranscription — documented for Open MAGO Kit API/type reference. */
 export const GoogleTranscription = {
   protocol,
   model,

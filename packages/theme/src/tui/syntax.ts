@@ -1,6 +1,13 @@
+/**
+ * @file packages/theme/src/tui/syntax.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { SyntaxStyle, type NativeResourceOwner, type RGBA, type ThemeTokenStyle } from "@opentui/core"
 import type { ResolvedThemeTokens } from "./index.js"
 
+/** generateSyntax — documented for Open MAGO Kit API/type reference. */
 export function generateSyntax(theme: ResolvedThemeTokens, owner: NativeResourceOwner) {
   const step = 200
   const syntax = theme.syntax

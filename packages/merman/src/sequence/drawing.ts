@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/sequence/drawing.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { BorderChars, type BorderStyle } from "@opentui/core"
 import { DiagramCanvas } from "../core/canvas.js"
 import { diagramTextWidth } from "../core/text.js"
@@ -196,6 +202,7 @@ function renderNote(grid: SequenceGrid, placement: Extract<SequenceStepPlacement
   )
 }
 
+/** drawSequenceDiagramGrid — documented for Open MAGO Kit API/type reference. */
 export function drawSequenceDiagramGrid(
   diagram: SequenceDiagram,
   options: SequenceDiagramRenderOptions = {},

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/theme/v2/default-primitives.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { V2ColorValue } from "../types"
 
 /** Default v2 hue ramps from `v2/styles/colors.css` (OC-2). Alpha ramps live in CSS only. */

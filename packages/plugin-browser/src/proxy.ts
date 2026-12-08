@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin-browser/src/proxy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as BrowserProxy from "./proxy.js"
 
 import { randomBytes, timingSafeEqual } from "node:crypto"
@@ -29,7 +35,9 @@ export type StreamTransport = {
   onReset?(listener: () => void): () => void
 }
 
+/** ProxyTransport — documented for Open MAGO Kit API/type reference. */
 export type ProxyTransport = Transport | StreamTransport
+/** Proxy — documented for Open MAGO Kit API/type reference. */
 export type Proxy = Awaited<ReturnType<typeof make>>
 
 const MAX_POOLED_ORIGINS = 64
@@ -42,6 +50,7 @@ function isStreamTransport(transport: ProxyTransport): transport is StreamTransp
 }
 
 // Desktop-only leaf. This listener is never loaded by the server plugin.
+/** make — documented for Open MAGO Kit API/type reference. */
 export async function make(transport: ProxyTransport) {
   const username = randomBytes(16).toString("hex")
   const password = randomBytes(32).toString("hex")

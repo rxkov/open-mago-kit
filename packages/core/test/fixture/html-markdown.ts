@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/html-markdown.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { writeSync } from "node:fs"
 import { convertHTMLToMarkdown } from "../../src/tool/html-markdown"
 

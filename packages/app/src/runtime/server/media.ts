@@ -1,7 +1,15 @@
+/**
+ * @file packages/app/src/runtime/server/media.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { mediaHashFromUri, type OpenCodeClient } from "@opencode/client/promise"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { mediaHashFromUri }
 
+/** MediaCache — documented for Open MAGO Kit API/type reference. */
 export type MediaCache = {
   peek(uri: string, mime?: string): string | undefined
   load(uri: string, mime?: string, signal?: AbortSignal): Promise<string | undefined>
@@ -10,6 +18,7 @@ export type MediaCache = {
 
 // Object URLs stay valid until dispose. Rendered attachments, image previews and composer drafts keep the URL they
 // were given without releasing it, so revoking one earlier would break an image that is still on screen.
+/** createMediaCache — documented for Open MAGO Kit API/type reference. */
 export function createMediaCache(getApi: () => Pick<OpenCodeClient, "experimental">): MediaCache {
   const urls = new Map<string, string>()
   const inflight = new Map<string, Promise<string | undefined>>()

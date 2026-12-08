@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.2/fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // M.1's `ses_mini` server with what the footer prompt needs: the catalogs it completes from (agents, commands,
 // references, a file search) and the writes it makes (commands, shells, compaction, inbox changes).
 import type { Logged, Options, Route } from "../../lib/fake-server"
@@ -5,10 +11,12 @@ import { location, server as base } from "../M.1/fixture"
 
 import { event } from "../M.1/fixture"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { config, event, history, user, assistant } from "../M.1/fixture"
 
 const listed = (data: unknown[]) => ({ location, data })
 
+/** agents — documented for Open MAGO Kit API/type reference. */
 export const agents = [
   { id: "build", name: "build", description: "Default agent", mode: "primary", hidden: false },
   { id: "plan", name: "plan", description: "Planning agent", mode: "primary", hidden: false },
@@ -16,15 +24,18 @@ export const agents = [
   { id: "explore", name: "explore", description: "Explores the code", mode: "subagent", hidden: false },
 ]
 
+/** commands — documented for Open MAGO Kit API/type reference. */
 export const commands = [
   { name: "review", description: "Review the working tree", source: "command" },
   { name: "init", description: "Create AGENTS.md", source: "command" },
 ]
 
+/** files — documented for Open MAGO Kit API/type reference. */
 export const files = ["src/main.ts", "src/general.ts", "src/", "README.md"]
 
 // The status row's hints open M.3's views: the command menu (`ctrl+p menu`) and the pending prompts
 // (`ctrl+x q 1 pending`).
+/** statusMask — documented for Open MAGO Kit API/type reference. */
 export const statusMask = {
   pattern: /^(ctrl\+x q \d+ pending · )?build · model · demo( · ctrl\+p menu)?$/,
   reason: "the ctrl+p menu and pending-prompt hints open M.3's views",
@@ -49,6 +60,7 @@ const inboxItem = (entry: Logged) => {
   }
 }
 
+/** server — documented for Open MAGO Kit API/type reference. */
 export function server(script: Script = {}): Options {
   const options = base({ ...script, events: undefined })
   const routes: Route[] = [
@@ -89,6 +101,7 @@ export function server(script: Script = {}): Options {
 }
 
 // The events of a prompt the server delivers and answers at once.
+/** answer — documented for Open MAGO Kit API/type reference. */
 export const answer = (id: string, reply: string, message = "msg_a4") => [
   event("session.inbox.delivered", { inboxID: id }),
   event("session.execution.started", {}),
@@ -105,10 +118,12 @@ export const answer = (id: string, reply: string, message = "msg_a4") => [
 ]
 
 // Every scenario: `mini -s ses_mini` at 60x20, Ctrl+C twice to leave.
+/** leave — documented for Open MAGO Kit API/type reference. */
 export const leave = [
   { keys: "\x03", settle: 200 },
   { keys: "\x03", settle: 400 },
 ]
 
 // Waits for the replayed transcript.
+/** opened — documented for Open MAGO Kit API/type reference. */
 export const opened = { until: { screen: "Third answer" }, settle: 600, timeout: 30_000 }

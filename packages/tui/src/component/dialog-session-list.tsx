@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-session-list.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createResource, createSignal, onMount, Show, type JSX } from "solid-js"
 import path from "path"
 import type { SessionInfo } from "@opencode/client"
@@ -24,6 +30,7 @@ import { withTimestampedFallback } from "@opencode/util/session-title-fallback"
 import { projectName } from "../util/project"
 import { useLocation } from "../context/location"
 
+/** DialogSessionList — documented for Open MAGO Kit API/type reference. */
 export function DialogSessionList() {
   const dialog = useDialog()
   const route = useRoute()
@@ -307,6 +314,7 @@ function quickSwitchRange(first: string, last: string) {
   return `${first} through ${last}`
 }
 
+/** sessionStatusGutter — documented for Open MAGO Kit API/type reference. */
 export function sessionStatusGutter(
   theme: ReturnType<ReturnType<typeof useTheme>["surface"]>,
   attention: "permission" | "question" | false,

@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/app/src/shell/titlebar/pinned-area.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* A group's marker: a small square of its color, drawn like a project avatar (its colors, top highlight and
    hairline border). */
 [data-slot="pinned-group-rect"] {

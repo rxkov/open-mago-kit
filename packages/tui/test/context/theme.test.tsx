@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/context/theme.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { CliRenderEvents, RGBA, type TerminalColors } from "@opentui/core"
 import { testRender } from "@opentui/solid"

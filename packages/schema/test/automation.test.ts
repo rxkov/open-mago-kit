@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/test/automation.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Result, Schema } from "effect"
 import { Agent } from "../src/agent.js"

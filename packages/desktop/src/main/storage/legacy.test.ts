@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/storage/legacy.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, describe, expect, setSystemTime, test } from "bun:test"
 import { mkdtempSync, readdirSync, rmSync, utimesSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"

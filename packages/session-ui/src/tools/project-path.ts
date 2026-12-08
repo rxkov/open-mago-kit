@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/tools/project-path.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { comparablePath, containsDirectory } from "@opencode/util/path"
 
 /** `path` relative to the project `directory`, or `path` itself when it is outside the project. */

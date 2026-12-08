@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/spinner.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { splitProps, type ComponentProps, type JSX } from "solid-js"
 
 // Every AI activity spinner (busy session tabs, the activity chip, subagents, tool cards) shows Soft Radar. Non-AI

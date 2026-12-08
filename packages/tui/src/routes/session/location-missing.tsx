@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/location-missing.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo } from "solid-js"
 import { useTuiPaths } from "../../context/runtime"
 import { useTheme } from "../../context/theme"
@@ -11,6 +17,7 @@ import { errorMessage } from "../../util/error"
 import { DialogWorkspaces, type WorkspaceSelection } from "../../component/dialog-workspaces"
 import { useData } from "../../context/data"
 
+/** SessionLocationMissing — documented for Open MAGO Kit API/type reference. */
 export function SessionLocationMissing(props: { directory: string; projectID: string; sessionID: string }) {
   const dialog = useDialog()
   const client = useClient()
@@ -56,6 +63,7 @@ export function SessionLocationMissing(props: { directory: string; projectID: st
   return <SessionLocationUnavailable directory={props.directory} onMove={open} />
 }
 
+/** SessionLocationUnavailable — documented for Open MAGO Kit API/type reference. */
 export function SessionLocationUnavailable(props: { directory: string; onMove: () => void }) {
   const paths = useTuiPaths()
   const theme = useTheme()

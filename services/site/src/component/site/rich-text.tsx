@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/rich-text.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For } from "solid-js"
 import type { RichText } from "~/lib/markdown"
 

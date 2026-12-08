@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/agent-declared-json.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `run --format json --agent nope`: the agent switch gets a declared error (400). The JSON error event has
 // its message without the tag, as `errorMessage` gives it.
 import { defineCli } from "../../cli/run"

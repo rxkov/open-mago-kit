@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/component-tests/read-image.fixture.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { render } from "solid-js/web"
@@ -9,6 +15,7 @@ import { CurrentSessionProviders } from "../src/storybook/current-session-story"
 import { storyDocument, storyTool } from "../src/storybook/current-session-scenarios"
 import { CurrentContextToolGroup, ToolDisplay } from "../src/tools/tool-renderer"
 
+/** mountReadImage — documented for Open MAGO Kit API/type reference. */
 export function mountReadImage(options: { path: string; grouped: boolean; running?: boolean }) {
   const host = document.createElement("div")
   host.dataset.testid = "read-image-fixture"

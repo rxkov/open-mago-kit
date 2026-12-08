@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/component-tests/file-media.fixture.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import { render } from "solid-js/web"
 import { FileMedia } from "../src/components/file-media"
@@ -11,6 +17,7 @@ const [read, setRead] = createSignal<() => Promise<PresentationFileContent | und
   Promise.resolve({ type: "binary", content: png, encoding: "base64", mimeType: "image/png" }),
 )
 
+/** controls — documented for Open MAGO Kit API/type reference. */
 export const controls = {
   /** New media options re-read the same file, as a diff or comment refresh does. Settles once the read has failed. */
   refreshFailing: () =>

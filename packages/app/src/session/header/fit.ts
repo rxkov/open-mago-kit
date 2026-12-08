@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/header/fit.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, onCleanup, onMount, untrack } from "solid-js"
 import {
   headerFitCollapse,

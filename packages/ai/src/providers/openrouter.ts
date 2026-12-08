@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/openrouter.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { Route } from "../route/client.js"
 import { Endpoint } from "../route/endpoint.js"
@@ -25,12 +31,15 @@ import { isRecord, JsonObject, lenient, ProviderShared } from "../protocols/shar
 import type { OpenResponsesProviderOptionsInput } from "./open-responses-options.js"
 import { bearerRouteDefaults, toConfig } from "./settings.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { OpenRouterVideoOptions } from "../protocols/openrouter-video.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("openrouter")
 const baseURL = "https://openrouter.ai/api/v1"
 const ADAPTER = "openrouter"
 
+/** OpenRouterProviderRouting — documented for Open MAGO Kit API/type reference. */
 export interface OpenRouterProviderRouting {
   readonly [key: string]: unknown
   readonly order?: ReadonlyArray<string>
@@ -51,6 +60,7 @@ export interface OpenRouterProviderRouting {
   readonly zdr?: boolean
 }
 
+/** OpenRouterPlugin — documented for Open MAGO Kit API/type reference. */
 export type OpenRouterPlugin =
   | Readonly<{
       id: "web"
@@ -64,6 +74,7 @@ export type OpenRouterPlugin =
   | Readonly<{ id: "auto-router"; allowed_models?: ReadonlyArray<string> }>
   | Readonly<{ id: string & {}; [key: string]: unknown }>
 
+/** OpenRouterOptions — documented for Open MAGO Kit API/type reference. */
 export interface OpenRouterOptions {
   readonly [key: string]: unknown
   readonly debug?: Readonly<{ echo_upstream_body?: boolean }>
@@ -85,11 +96,14 @@ export interface OpenRouterOptions {
   }>
 }
 
+/** OpenRouterProviderOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type OpenRouterProviderOptionsInput = OpenRouterOptions
 
+/** OpenRouterResponsesProviderOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type OpenRouterResponsesProviderOptionsInput = OpenResponsesProviderOptionsInput &
   Pick<OpenRouterOptions, "debug" | "models" | "plugins" | "provider" | "user">
 
+/** OpenRouterDecisionOptions — documented for Open MAGO Kit API/type reference. */
 export interface OpenRouterDecisionOptions {
   readonly [key: string]: unknown
   readonly provider?: OpenRouterProviderRouting
@@ -98,18 +112,21 @@ export interface OpenRouterDecisionOptions {
   readonly user?: string
 }
 
+/** OpenRouterEmbeddingOptions — documented for Open MAGO Kit API/type reference. */
 export interface OpenRouterEmbeddingOptions {
   readonly [key: string]: unknown
   readonly provider?: OpenRouterProviderRouting
   readonly user?: string
 }
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = Omit<RequestOptions, "providerOptions"> &
   ProviderAuthOption<"optional"> & {
     readonly baseURL?: string
     readonly providerOptions?: OpenRouterProviderOptionsInput | OpenRouterResponsesProviderOptionsInput
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings<Options = OpenRouterProviderOptionsInput> = ProviderPackage.Settings &
   Options & {
     readonly apiKey?: string | false
@@ -140,8 +157,10 @@ const OpenRouterBody = Schema.StructWithRest(
   }),
   [JsonObject],
 )
+/** OpenRouterBody — documented for Open MAGO Kit API/type reference. */
 export type OpenRouterBody = Schema.Schema.Type<typeof OpenRouterBody>
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = Protocol.make({
   id: "openrouter-chat",
   body: {
@@ -239,6 +258,7 @@ const responsesProtocol = Protocol.make({
   stream: OpenResponses.protocol.stream,
 })
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export const route = Route.make({
   id: ADAPTER,
   provider: id,
@@ -258,8 +278,10 @@ const responsesRoute = Route.make({
   options: { providerOptions: { store: false, include: ["reasoning.encrypted_content"] } },
 })
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [route, responsesRoute]
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   const options = bearerRouteDefaults(input, "OPENROUTER_API_KEY", baseURL)
   const chatRoute = route.with(options)
@@ -313,32 +335,45 @@ export const configure = (input: Config = {}) => {
   }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = configure()
+/** decision — documented for Open MAGO Kit API/type reference. */
 export const decision = provider.decision
+/** embedding — documented for Open MAGO Kit API/type reference. */
 export const embedding = provider.embedding
+/** image — documented for Open MAGO Kit API/type reference. */
 export const image = provider.image
+/** video — documented for Open MAGO Kit API/type reference. */
 export const video = provider.video
+/** chat — documented for Open MAGO Kit API/type reference. */
 export const chat = provider.chat
+/** responses — documented for Open MAGO Kit API/type reference. */
 export const responses = provider.responses
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, OpenRouterProviderOptionsInput> = (modelID, settings) =>
   configure(toConfig(settings)).model(modelID)
+/** responsesModel — documented for Open MAGO Kit API/type reference. */
 export const responsesModel: ProviderPackage.Model<
   Settings<OpenRouterResponsesProviderOptionsInput>,
   OpenRouterResponsesProviderOptionsInput
 > = (modelID, settings) => configure(toConfig(settings)).responses(modelID)
+/** imageModel — documented for Open MAGO Kit API/type reference. */
 export const imageModel = (modelID: string, settings?: Settings) => {
   const input = toConfig(settings)
   return configure(input).image(modelID, input.providerOptions)
 }
+/** videoModel — documented for Open MAGO Kit API/type reference. */
 export const videoModel = (modelID: string, settings?: Settings) => {
   const input = toConfig(settings)
   return configure(input).video(modelID, input.providerOptions)
 }
+/** decisionModel — documented for Open MAGO Kit API/type reference. */
 export const decisionModel = (modelID: string, settings?: Settings) => {
   const input = toConfig(settings)
   return configure(input).decision(modelID, input.providerOptions)
 }
 
+/** embeddingModel — documented for Open MAGO Kit API/type reference. */
 export const embeddingModel = (modelID: string, settings?: Settings) => {
   const input = toConfig(settings)
   return configure(input).embedding(modelID, input.providerOptions)

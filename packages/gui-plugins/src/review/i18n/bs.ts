@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/bs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "Pregled",
   "tab.count.one": "{{count}} datoteka je izmijenjena",

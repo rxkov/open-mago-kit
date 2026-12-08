@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/dialog-execute.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TextAttributes, type CodeRenderable, type LineInfo, type ScrollBoxRenderable } from "@opentui/core"
 import { useTerminalDimensions } from "@opentui/solid"
 import type { SessionMessageAssistantTool } from "@opencode/client/promise"
@@ -23,6 +29,7 @@ import { formatExecuteOutput } from "@opencode/util/execute-output"
 
 // The part is the live store object, so the dialog follows the tool while child
 // calls stream and the output arrives.
+/** DialogExecute — documented for Open MAGO Kit API/type reference. */
 export function DialogExecute(props: { part: SessionMessageAssistantTool }) {
   const dialog = useDialog()
   const clipboard = useClipboard()

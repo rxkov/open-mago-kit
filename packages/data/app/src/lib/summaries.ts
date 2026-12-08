@@ -1,8 +1,15 @@
+/**
+ * @file packages/data/app/src/lib/summaries.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { translate } from "../i18n"
 import { formatLongDate, formatPercent, formatPrice, formatTokens } from "./format"
 import type { Locale } from "./language"
 import type { HomePageData, LabPageData, ModelPageData } from "./page-data"
 
+/** homeSummary — documented for Open MAGO Kit API/type reference. */
 export function homeSummary(locale: Locale, data: HomePageData) {
   const [first, second, third] = data.leaderboard.weekly
   if (!data.updatedAt || !first || !second || !third) return undefined
@@ -17,6 +24,7 @@ export function homeSummary(locale: Locale, data: HomePageData) {
   })
 }
 
+/** labSummary — documented for Open MAGO Kit API/type reference. */
 export function labSummary(locale: Locale, data: LabPageData) {
   const top = data.stats?.models[0]
   if (!data.lab || !data.stats || !top || data.stats.totals.tokens <= 0) return undefined
@@ -28,6 +36,7 @@ export function labSummary(locale: Locale, data: LabPageData) {
   })
 }
 
+/** modelSummary — documented for Open MAGO Kit API/type reference. */
 export function modelSummary(locale: Locale, data: ModelPageData, name: string) {
   const cost = data.catalog.entry?.cost
   const sentences = [

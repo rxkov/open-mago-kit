@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider-snowflake-cortex.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Message } from "@opencode/ai/effect"
 import { LLMClient, RequestExecutor } from "@opencode/ai/route"
 import { Agent } from "@opencode/core/agent"

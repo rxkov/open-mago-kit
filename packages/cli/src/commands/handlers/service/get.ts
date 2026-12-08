@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/service/get.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { EOL } from "os"
 import { Effect, Option } from "effect"
 import { Commands } from "../../commands"

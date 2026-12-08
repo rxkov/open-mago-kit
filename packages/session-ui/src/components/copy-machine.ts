@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/copy-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const COPY_FEEDBACK_MS = 2_000
 
 /**
@@ -9,6 +15,7 @@ export type CopyFeedbackState =
   | { readonly status: "copying"; readonly attempt: number; readonly copied: boolean }
   | { readonly status: "copied"; readonly attempt: number }
 
+/** CopyFeedbackEvent — documented for Open MAGO Kit API/type reference. */
 export type CopyFeedbackEvent =
   | { readonly type: "copy.requested"; readonly text: string }
   | { readonly type: "copy.succeeded"; readonly attempt: number }
@@ -16,22 +23,26 @@ export type CopyFeedbackEvent =
   | { readonly type: "reset.due"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** CopyFeedbackEffect — documented for Open MAGO Kit API/type reference. */
 export type CopyFeedbackEffect =
   | { readonly type: "write"; readonly attempt: number; readonly text: string }
   | { readonly type: "schedule-reset"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "clear-reset" }
 
+/** CopyFeedbackTransition — documented for Open MAGO Kit API/type reference. */
 export type CopyFeedbackTransition = {
   readonly state: CopyFeedbackState
   readonly effects: readonly CopyFeedbackEffect[]
 }
 
+/** INITIAL_COPY_FEEDBACK_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_COPY_FEEDBACK_STATE: CopyFeedbackState = Object.freeze({ status: "idle", attempts: 0 })
 
 const NO_EFFECTS: readonly CopyFeedbackEffect[] = Object.freeze([])
 
 const CLEAR_RESET: CopyFeedbackEffect = Object.freeze({ type: "clear-reset" })
 
+/** transitionCopyFeedback — documented for Open MAGO Kit API/type reference. */
 export function transitionCopyFeedback(state: CopyFeedbackState, event: CopyFeedbackEvent): CopyFeedbackTransition {
   if (event.type === "copy.requested") {
     if (!event.text) return { state, effects: NO_EFFECTS }
@@ -73,6 +84,7 @@ export function transitionCopyFeedback(state: CopyFeedbackState, event: CopyFeed
   return { state: { status: "idle", attempts: state.attempt }, effects: NO_EFFECTS }
 }
 
+/** viewCopyFeedback — documented for Open MAGO Kit API/type reference. */
 export function viewCopyFeedback(state: CopyFeedbackState) {
   return { copied: state.status === "copied" || (state.status === "copying" && state.copied) }
 }

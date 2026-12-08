@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/session-ui/src/components/tool-error-card.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-component="card"][data-kind="tool-error-card"] {
   --card-pad-y: 0px;
   --card-line-pad: 0px;

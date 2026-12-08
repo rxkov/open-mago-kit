@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/pierre/comment-selection-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   COMMENT_SELECTION_SETTLE_MS,

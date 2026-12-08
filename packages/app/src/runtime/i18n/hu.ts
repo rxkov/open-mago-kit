@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/i18n/hu.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DESKTOP_NATIVE_KEYS } from "./desktop-native"
 
 const desktop = [
@@ -71,6 +77,7 @@ const desktop = [
   "A kiválasztott mellékletek meghaladják a(z) {{limit}} MB-os korlátot",
 ]
 
+/** dict — documented for Open MAGO Kit API/type reference. */
 export const dict = {
   ...Object.fromEntries(desktop.map((value, index) => [DESKTOP_NATIVE_KEYS[index], value])),
   "command.category.suggested": "Javasolt",

@@ -1,9 +1,16 @@
+/**
+ * @file packages/session-ui/src/components/markdown-image-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** A read that has not settled after this long is aborted and retried, so a stalled request cannot hang the image. */
 export const IMAGE_READ_TIMEOUT_MS = 15_000
 
 /** The first retry waits this long; each later retry doubles it. */
 export const IMAGE_RETRY_BASE_MS = 1_000
 
+/** IMAGE_MAX_RETRIES — documented for Open MAGO Kit API/type reference. */
 export const IMAGE_MAX_RETRIES = 3
 
 /**
@@ -20,6 +27,7 @@ export type MarkdownImageEntry =
   | { readonly status: "loaded"; readonly url: string; readonly revoke: boolean }
   | { readonly status: "failed" }
 
+/** MarkdownImagesState — documented for Open MAGO Kit API/type reference. */
 export type MarkdownImagesState =
   | {
       readonly status: "active"
@@ -29,6 +37,7 @@ export type MarkdownImagesState =
     }
   | { readonly status: "disposed" }
 
+/** MarkdownImagesEvent — documented for Open MAGO Kit API/type reference. */
 export type MarkdownImagesEvent =
   | { readonly type: "paths.synced"; readonly paths: ReadonlySet<string> }
   | {
@@ -44,27 +53,33 @@ export type MarkdownImagesEvent =
   | { readonly type: "retry.due"; readonly path: string; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** MarkdownImagesEffect — documented for Open MAGO Kit API/type reference. */
 export type MarkdownImagesEffect =
   | { readonly type: "read"; readonly path: string; readonly attempt: number; readonly timeoutMs: number }
   | { readonly type: "wait"; readonly path: string; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "cancel"; readonly attempt: number }
   | { readonly type: "revoke-url"; readonly url: string }
 
+/** MarkdownImagesTransition — documented for Open MAGO Kit API/type reference. */
 export type MarkdownImagesTransition = {
   readonly state: MarkdownImagesState
   readonly effects: readonly MarkdownImagesEffect[]
 }
 
+/** INITIAL_MARKDOWN_IMAGES_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_MARKDOWN_IMAGES_STATE: MarkdownImagesState = Object.freeze({
   status: "active",
   attempts: 0,
   entries: new Map(),
 })
 
+/** DISPOSED_MARKDOWN_IMAGES_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_MARKDOWN_IMAGES_STATE: MarkdownImagesState = Object.freeze({ status: "disposed" })
 
+/** NO_MARKDOWN_IMAGE_EFFECTS — documented for Open MAGO Kit API/type reference. */
 export const NO_MARKDOWN_IMAGE_EFFECTS: readonly MarkdownImagesEffect[] = Object.freeze([])
 
+/** transitionMarkdownImages — documented for Open MAGO Kit API/type reference. */
 export function transitionMarkdownImages(
   state: MarkdownImagesState,
   event: MarkdownImagesEvent,
@@ -113,6 +128,7 @@ export function transitionMarkdownImages(
   }
 }
 
+/** selectMarkdownImageUrl — documented for Open MAGO Kit API/type reference. */
 export function selectMarkdownImageUrl(state: MarkdownImagesState, path: string) {
   if (state.status === "disposed") return
   const entry = state.entries.get(path)

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/keys.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** A key press in the page, with Electron's `Input` field names. */
 export type PageKey = Pick<Electron.Input, "key" | "code" | "control" | "meta" | "shift" | "alt">
 
@@ -19,6 +25,7 @@ export function agentKeyRefusal(key: string, modifiers: number, virtualCode?: nu
     return "Agent input cannot use clipboard or context-menu shortcuts. Use fill/type to enter text and evaluate to read page text."
 }
 
+/** PageShortcut — documented for Open MAGO Kit API/type reference. */
 export type PageShortcut = {
   readonly key: string
   readonly code: string

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/refusal-notice.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { activityOwner, downloadOwner, recordTabFocus, type TabActivity } from "./policy"
 import { externalTarget, navigationNotice, popupActivated } from "./refusal-notice"

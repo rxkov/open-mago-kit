@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/ssh/add-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The "Add SSH server" dialog, whose chunk loads on the first click. Each load takes the next attempt number, so a load
 // the plugin's cleanup overtook never opens its dialog.
 
@@ -14,6 +20,7 @@ export type SshAddState =
   | { readonly status: "loading"; readonly attempt: number; readonly openProject: boolean }
   | { readonly status: "disposed" }
 
+/** SshAddEvent — documented for Open MAGO Kit API/type reference. */
 export type SshAddEvent<M> =
   | { readonly type: "add.requested"; readonly openProject: boolean }
   | { readonly type: "add.loaded"; readonly attempt: number; readonly module: M }
@@ -21,15 +28,19 @@ export type SshAddEvent<M> =
   | { readonly type: "add.failed"; readonly attempt: number; readonly error: string }
   | { readonly type: "disposed" }
 
+/** SshAddEffect — documented for Open MAGO Kit API/type reference. */
 export type SshAddEffect<M> =
   | { readonly type: "load"; readonly attempt: number }
   | { readonly type: "open"; readonly module: M; readonly openProject: boolean }
   | { readonly type: "toast-failed"; readonly error: string }
 
+/** SshAddTransition — documented for Open MAGO Kit API/type reference. */
 export type SshAddTransition<M> = { readonly state: SshAddState; readonly effects: readonly SshAddEffect<M>[] }
 
+/** initialSshAdd — documented for Open MAGO Kit API/type reference. */
 export const initialSshAdd: SshAddState = { status: "idle", issued: 0 }
 
+/** transitionSshAdd — documented for Open MAGO Kit API/type reference. */
 export function transitionSshAdd<M>(state: SshAddState, event: SshAddEvent<M>): SshAddTransition<M> {
   if (state.status === "disposed") return unchanged(state)
 

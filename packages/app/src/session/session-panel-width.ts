@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/session-panel-width.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The review pane has no width of its own: it takes whatever the chat panel
 // leaves behind. Instead of capping the chat panel at a fraction of the window
 // (which forces the review pane to grow with the monitor), reserve a fixed
@@ -6,12 +12,15 @@
 // (wider still for split diffs); a drag can take either side down to the hard
 // minimum. The chat minimum leaves the session header room for its title beside
 // its controls, macOS traffic lights included.
+/** SESSION_PANEL_WIDTH_MIN — documented for Open MAGO Kit API/type reference. */
 export const SESSION_PANEL_WIDTH_MIN = 400
 
+/** SIDE_PANE_WIDTH_MIN — documented for Open MAGO Kit API/type reference. */
 export const SIDE_PANE_WIDTH_MIN = 320
 
 const SESSION_PANEL_WIDTH_FIT = 450
 
+/** fitsSidePane — documented for Open MAGO Kit API/type reference. */
 export function fitsSidePane(rowWidth: number) {
   return rowWidth >= SESSION_PANEL_WIDTH_FIT + SIDE_PANE_WIDTH_MIN + 8
 }
@@ -20,6 +29,7 @@ const REVIEW_PANE_WIDTH_FIT = 480
 
 const REVIEW_PANE_WIDTH_FIT_SPLIT = 800
 
+/** sessionPanelWidthMax — documented for Open MAGO Kit API/type reference. */
 export function sessionPanelWidthMax(input: { available: number; split: boolean; resized: boolean }) {
   if (input.resized) return Math.max(SESSION_PANEL_WIDTH_MIN, input.available - SIDE_PANE_WIDTH_MIN)
   const pane = input.split ? REVIEW_PANE_WIDTH_FIT_SPLIT : REVIEW_PANE_WIDTH_FIT
@@ -29,6 +39,7 @@ export function sessionPanelWidthMax(input: { available: number; split: boolean;
 
 // The same limit in CSS, against the pane row's width less its 8px gap, so the chat panel follows the row on the frame
 // it resizes, e.g. while the left sidebar moves, rather than after a ResizeObserver callback.
+/** sessionPanelWidthCss — documented for Open MAGO Kit API/type reference. */
 export function sessionPanelWidthCss(input: { width: number; split: boolean; resized: boolean }) {
   const minimum = input.resized ? SESSION_PANEL_WIDTH_MIN : SESSION_PANEL_WIDTH_FIT
   const pane = input.resized ? SIDE_PANE_WIDTH_MIN : input.split ? REVIEW_PANE_WIDTH_FIT_SPLIT : REVIEW_PANE_WIDTH_FIT
@@ -38,12 +49,14 @@ export function sessionPanelWidthCss(input: { width: number; split: boolean; res
 }
 
 // A panel with a side width of its own: the chat panel takes the rest of the row, keeping at least its minimum.
+/** sidePanelWidthCss — documented for Open MAGO Kit API/type reference. */
 export function sidePanelWidthCss(side: number) {
   return `max(${SESSION_PANEL_WIDTH_MIN}px, 100% - ${Math.max(SIDE_PANE_WIDTH_MIN, side) + 8}px)`
 }
 
 // `available` is undefined until the layout row is first measured; render the
 // stored width untouched until then to avoid a first-frame snap.
+/** clampSessionPanelWidth — documented for Open MAGO Kit API/type reference. */
 export function clampSessionPanelWidth(input: {
   width: number
   available: number | undefined

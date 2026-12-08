@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/lib/page-data.public.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `vite dev` without the database variables: the home page reads the live site's public JSON
 // (opencode.ai/data/index.json) and maps it back to HomePageData, so UI work needs no credentials.
 // The JSON leaves out new models and lab paths, so those sections render empty.
@@ -42,6 +48,7 @@ type PublicHome = {
   countries: { rank: number; country: string; tokens: number; sharePercent: number }[]
 }
 
+/** loadPublicHomePage — documented for Open MAGO Kit API/type reference. */
 export async function loadPublicHomePage(): Promise<HomePageData> {
   const json = (await (await fetch(source)).json()) as PublicHome
   const labs = new Map(json.leaderboard.pastWeek.map((entry) => [entry.model, entry.lab]))

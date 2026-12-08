@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.14/sidebar.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The session sidebar (V19, F04, F06 to F08) at 140 columns, docked on the right: the title, the context use
 // and cost (Context), the MCP servers folded above two with their statuses, the todo list, the getting started
 // card (no provider connected), and the location. `<leader>b` hides it and writes `session.sidebar: "hide"`,

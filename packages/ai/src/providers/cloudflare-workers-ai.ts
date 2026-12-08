@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/cloudflare-workers-ai.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ProviderPackage } from "../provider-package.js"
 import { CloudflareRunExtraction } from "../experimental/cloudflare-run-extraction.js"
 import { CloudflareRunDecisions } from "../protocols/cloudflare-run-decisions.js"
@@ -11,7 +17,9 @@ import { mergeTransport, ProviderID, type ModelID, type ProviderOptions, type Re
 import type { OpenAIProviderOptionsInput } from "./openai-options.js"
 import { CloudflareShared } from "./cloudflare-shared.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("cloudflare-workers-ai")
+/** authEnvVars — documented for Open MAGO Kit API/type reference. */
 export const authEnvVars = ["CLOUDFLARE_API_KEY", "CLOUDFLARE_WORKERS_AI_TOKEN", "CLOUDFLARE_API_TOKEN"] as const
 
 type WorkersAIURL = AtLeastOne<{
@@ -19,25 +27,30 @@ type WorkersAIURL = AtLeastOne<{
   readonly baseURL: string
 }>
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = WorkersAIURL &
   Omit<RequestOptions, "providerOptions"> &
   ProviderAuthOption<"optional"> & {
     readonly providerOptions?: OpenAIProviderOptionsInput
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = ProviderPackage.Settings &
   OpenAIProviderOptionsInput &
   WorkersAIURL & {
     readonly apiKey?: string | false
   }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { CloudflareWorkersAIImageOptions } from "../protocols/cloudflare-workers-ai-images.js"
 
+/** baseURL — documented for Open MAGO Kit API/type reference. */
 export const baseURL = (input: WorkersAIURL) => CloudflareShared.baseURL(input, id, "CloudflareWorkersAI")
 
 /** The Run API (`/ai/run`) next to the OpenAI-compatible `/ai/v1` base. */
 export const runBaseURL = (input: WorkersAIURL) => CloudflareShared.runBaseURL(input, id, "CloudflareWorkersAI")
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export const route = Route.make({
   id: "cloudflare-workers-ai",
   provider: id,
@@ -47,8 +60,10 @@ export const route = Route.make({
   framing: OpenAIChat.framing,
 })
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [route]
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config) => {
   const { accountId: _accountId, apiKey: _apiKey, auth: _auth, baseURL: _baseURL, ...defaults } = input
   const auth = AuthOptions.bearer(input, authEnvVars)
@@ -77,14 +92,18 @@ export const configure = (input: Config) => {
   }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = { id, configure }
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, OpenAIProviderOptionsInput> = (modelID, settings) =>
   configure(config(settings)).model(modelID)
+/** imageModel — documented for Open MAGO Kit API/type reference. */
 export const imageModel = (modelID: string, settings: Settings) => {
   const input = config(settings)
   return configure(input).image(modelID, input.providerOptions)
 }
+/** decisionModel — documented for Open MAGO Kit API/type reference. */
 export const decisionModel = (modelID: string, settings: Settings) => {
   const input = config(settings)
   return configure(input).decision(modelID, input.providerOptions)

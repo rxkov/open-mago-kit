@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/composer-write-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type ComposerWrite<T> = (target: T) => void
 
 /**
@@ -10,10 +16,12 @@ export type ComposerTargetEntry<T> =
   /** The draft loaded and its waiting writes run one at a time. */
   | { readonly status: "draining"; readonly target: T; readonly queue: readonly ComposerWrite<T>[] }
 
+/** ComposerWriteState — documented for Open MAGO Kit API/type reference. */
 export type ComposerWriteState<T> =
   | { readonly status: "active"; readonly entries: readonly ComposerTargetEntry<T>[] }
   | { readonly status: "disposed" }
 
+/** ComposerWriteEvent — documented for Open MAGO Kit API/type reference. */
 export type ComposerWriteEvent<T> =
   /** `load`: the target's draft load while it is still loading; a loaded draft takes the write at once. */
   | {
@@ -28,21 +36,25 @@ export type ComposerWriteEvent<T> =
   | { readonly type: "failed"; readonly target: T; readonly cause: unknown }
   | { readonly type: "disposed" }
 
+/** ComposerWriteEffect — documented for Open MAGO Kit API/type reference. */
 export type ComposerWriteEffect<T> =
   | { readonly type: "observe"; readonly target: T; readonly load: Promise<unknown> }
   | { readonly type: "apply"; readonly target: T; readonly write: ComposerWrite<T> }
   | { readonly type: "drain"; readonly target: T }
   | { readonly type: "log"; readonly cause: unknown }
 
+/** ComposerWriteTransition — documented for Open MAGO Kit API/type reference. */
 export type ComposerWriteTransition<T> = {
   readonly state: ComposerWriteState<T>
   readonly effects: readonly ComposerWriteEffect<T>[]
 }
 
+/** createComposerWriteState — documented for Open MAGO Kit API/type reference. */
 export function createComposerWriteState<T>(): ComposerWriteState<T> {
   return { status: "active", entries: [] }
 }
 
+/** transitionComposerWrite — documented for Open MAGO Kit API/type reference. */
 export function transitionComposerWrite<T>(
   state: ComposerWriteState<T>,
   event: ComposerWriteEvent<T>,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/cohere-chat.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema, SchemaGetter } from "effect"
 import { Route } from "../route/client.js"
 import { Endpoint } from "../route/endpoint.js"
@@ -9,6 +15,7 @@ import { Lifecycle } from "./utils/lifecycle.js"
 import { ToolStream } from "./utils/tool-stream.js"
 
 const ADAPTER = "cohere-chat"
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.cohere.com/v2"
 
 const Options = Schema.Struct({
@@ -19,6 +26,7 @@ const Options = Schema.Struct({
     }),
   ),
 })
+/** ProviderOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type ProviderOptionsInput = Schema.Schema.Type<typeof Options>
 
 const Content = Schema.Union([
@@ -332,6 +340,7 @@ const step = Effect.fnUntraced(function* (state: State, event: Event) {
   }
 })
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = Protocol.make({
   id: ADAPTER,
   body: { schema: Body, from: fromRequest },
@@ -342,6 +351,7 @@ export const protocol = Protocol.make({
     terminal: (event) => event.type === "message-end",
   },
 })
+/** route — documented for Open MAGO Kit API/type reference. */
 export const route = Route.make({
   id: ADAPTER,
   provider: "cohere",

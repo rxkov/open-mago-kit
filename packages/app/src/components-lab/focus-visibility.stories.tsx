@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/components-lab/focus-visibility.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "@/composer/editor/editor.css"
 import "@/home/projects/view.css"
 import "@/home/sessions/view.css"
@@ -2380,6 +2386,7 @@ export default {
   parameters: { layout: "fullscreen" },
 }
 
+/** AllSurfaces — documented for Open MAGO Kit API/type reference. */
 export const AllSurfaces = { render: (args: VisibilityArgs) => <FocusVisibility {...args} /> }
 
 // The popover wiring the Home project picker and the composer pills share.

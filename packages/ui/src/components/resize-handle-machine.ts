@@ -1,5 +1,12 @@
+/**
+ * @file packages/ui/src/components/resize-handle-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type ResizeDirection = "horizontal" | "vertical"
 
+/** ResizeEdge — documented for Open MAGO Kit API/type reference. */
 export type ResizeEdge = "start" | "end"
 
 /** Fixed for one press: where it started, which way the size grows, and the limits it resizes within. */
@@ -24,6 +31,7 @@ export type ResizeHandleState =
   | { readonly status: "dragging"; readonly session: ResizeSession; readonly collapsed: boolean }
   | { readonly status: "disposed" }
 
+/** ResizeHandleEvent — documented for Open MAGO Kit API/type reference. */
 export type ResizeHandleEvent =
   | {
       readonly type: "pointer.down"
@@ -39,6 +47,7 @@ export type ResizeHandleEvent =
   | { readonly type: "drag.cancelled"; readonly pointerId?: number }
   | { readonly type: "disposed" }
 
+/** ResizeHandleEffect — documented for Open MAGO Kit API/type reference. */
 export type ResizeHandleEffect =
   | "lock-body"
   | "unlock-body"
@@ -49,6 +58,7 @@ export type ResizeHandleEffect =
   | "collapse-commit"
   | "resize"
 
+/** ResizeHandleTransition — documented for Open MAGO Kit API/type reference. */
 export type ResizeHandleTransition = {
   readonly state: ResizeHandleState
   readonly effects: readonly ResizeHandleEffect[]
@@ -58,10 +68,13 @@ const IDLE: ResizeHandleState = Object.freeze({ status: "idle" })
 
 const DISPOSED: ResizeHandleState = Object.freeze({ status: "disposed" })
 
+/** INITIAL_RESIZE_HANDLE_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_RESIZE_HANDLE_STATE: ResizeHandleState = IDLE
 
+/** RESIZE_HANDLE_DISPOSED — documented for Open MAGO Kit API/type reference. */
 export const RESIZE_HANDLE_DISPOSED: ResizeHandleEvent = Object.freeze({ type: "disposed" })
 
+/** RESIZE_DRAG_CANCELLED — documented for Open MAGO Kit API/type reference. */
 export const RESIZE_DRAG_CANCELLED: ResizeHandleEvent = Object.freeze({ type: "drag.cancelled" })
 
 const NONE: readonly ResizeHandleEffect[] = Object.freeze([])
@@ -86,6 +99,7 @@ const END_COLLAPSED: readonly ResizeHandleEffect[] = Object.freeze(["unlock-body
 
 const COMMIT: readonly ResizeHandleEffect[] = Object.freeze(["unlock-body", "dragging-false", "collapse-commit"])
 
+/** resizeSign — documented for Open MAGO Kit API/type reference. */
 export function resizeSign(direction: ResizeDirection, edge: ResizeEdge, rtl: boolean): 1 | -1 {
   if (direction === "vertical") return edge === "end" ? 1 : -1
 
@@ -97,10 +111,12 @@ export function rawResizeSize(session: ResizeSession, pos: number) {
   return session.startSize + session.sign * (pos - session.startPos)
 }
 
+/** resizeSize — documented for Open MAGO Kit API/type reference. */
 export function resizeSize(session: ResizeSession, pos: number) {
   return Math.min(session.max, Math.max(session.min, rawResizeSize(session, pos)))
 }
 
+/** transitionResizeHandle — documented for Open MAGO Kit API/type reference. */
 export function transitionResizeHandle(state: ResizeHandleState, event: ResizeHandleEvent): ResizeHandleTransition {
   if (state.status === "disposed") return { state, effects: NONE }
 
@@ -127,6 +143,7 @@ export function transitionResizeHandle(state: ResizeHandleState, event: ResizeHa
   }
 }
 
+/** selectResizeHandleActive — documented for Open MAGO Kit API/type reference. */
 export function selectResizeHandleActive(state: ResizeHandleState) {
   return state.status === "pressed" || state.status === "dragging"
 }

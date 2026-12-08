@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/motion-spring.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { useSpring } from "@opencode/ui/motion-spring"
 import { createEffect, createRoot, createSignal } from "solid-js"

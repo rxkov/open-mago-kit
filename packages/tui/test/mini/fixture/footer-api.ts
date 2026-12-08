@@ -1,5 +1,12 @@
+/**
+ * @file packages/tui/test/mini/fixture/footer-api.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FooterApi, FooterEvent, RunPrompt, StreamCommit } from "../../../src/mini/types"
 
+/** createFooterApiFixture — documented for Open MAGO Kit API/type reference. */
 export function createFooterApiFixture(input: { events?: FooterEvent[]; commits?: StreamCommit[] } = {}) {
   const prompts = new Set<(input: RunPrompt) => void>()
   const closes = new Set<() => void>()

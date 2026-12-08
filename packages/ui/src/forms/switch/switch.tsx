@@ -1,8 +1,15 @@
+/**
+ * @file packages/ui/src/forms/switch/switch.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Control, Description, ErrorMessage, Input, Label, Root, Thumb } from "@kobalte/core/switch"
 import { Show, splitProps } from "solid-js"
 import type { ComponentProps, ParentProps } from "solid-js"
 import "./switch.css"
 
+/** SwitchProps — documented for Open MAGO Kit API/type reference. */
 export interface SwitchProps extends ParentProps<ComponentProps<typeof Root>> {
   // I think we should consolidate - ask designers.
   appearance?: "standard" | "compact"
@@ -10,6 +17,7 @@ export interface SwitchProps extends ParentProps<ComponentProps<typeof Root>> {
   description?: string
 }
 
+/** Switch — documented for Open MAGO Kit API/type reference. */
 export function Switch(props: SwitchProps) {
   const [local, others] = splitProps(props, ["children", "class", "appearance", "hideLabel", "description"])
 

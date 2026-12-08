@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/popover-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type PopoverCloseReason = "escape" | "outside" | "control"
 
 /**
@@ -16,6 +22,7 @@ export type PopoverState =
   | { readonly status: "open"; readonly mode: "controlled"; readonly pendingDismiss: PopoverCloseReason | null }
   | { readonly status: "disposed" }
 
+/** PopoverEvent — documented for Open MAGO Kit API/type reference. */
 export type PopoverEvent =
   /** The `open` prop, read again right after every `onOpenChange` call: a controlled `true` refuses a close. */
   | { readonly type: "props.synced"; readonly open: boolean | undefined }
@@ -26,8 +33,10 @@ export type PopoverEvent =
   | { readonly type: "close-auto-focus.handled" }
   | { readonly type: "disposed" }
 
+/** PopoverEffect — documented for Open MAGO Kit API/type reference. */
 export type PopoverEffect = { readonly type: "notify.open"; readonly open: boolean }
 
+/** PopoverTransition — documented for Open MAGO Kit API/type reference. */
 export type PopoverTransition = {
   readonly state: PopoverState
   readonly effects: readonly PopoverEffect[]
@@ -39,6 +48,7 @@ const NOTIFY_OPEN: readonly PopoverEffect[] = Object.freeze([Object.freeze({ typ
 
 const NOTIFY_CLOSED: readonly PopoverEffect[] = Object.freeze([Object.freeze({ type: "notify.open", open: false })])
 
+/** createPopoverState — documented for Open MAGO Kit API/type reference. */
 export function createPopoverState(open: boolean | undefined, defaultOpen: boolean | undefined): PopoverState {
   if (open === true) return { status: "open", mode: "controlled", pendingDismiss: null }
 
@@ -49,6 +59,7 @@ export function createPopoverState(open: boolean | undefined, defaultOpen: boole
   return { status: "closed", mode: "uncontrolled", closeReason: null }
 }
 
+/** transitionPopover — documented for Open MAGO Kit API/type reference. */
 export function transitionPopover(state: PopoverState, event: PopoverEvent): PopoverTransition {
   if (state.status === "disposed") return { state, effects: NO_EFFECTS }
 
@@ -85,6 +96,7 @@ export function transitionPopover(state: PopoverState, event: PopoverEvent): Pop
   return { state: { status: "open", mode: "controlled", pendingDismiss: reason }, effects: NOTIFY_CLOSED }
 }
 
+/** selectPopoverOpen — documented for Open MAGO Kit API/type reference. */
 export function selectPopoverOpen(state: PopoverState) {
   return state.status === "open"
 }
@@ -131,6 +143,7 @@ export type PopoverStackEntry = {
 /** Every open popover, in the order they opened. One shared set of window listeners routes Escape and outside presses. */
 export type PopoverStackState = { readonly entries: readonly PopoverStackEntry[] }
 
+/** PopoverStackEvent — documented for Open MAGO Kit API/type reference. */
 export type PopoverStackEvent =
   | { readonly type: "layer.opened"; readonly id: number; readonly parentId: number | null }
   | { readonly type: "layer.closed"; readonly id: number }
@@ -138,12 +151,14 @@ export type PopoverStackEvent =
   /** A press or focus landed; `insideIds` are the open popovers whose trigger or content contains it. */
   | { readonly type: "outside.interacted"; readonly insideIds: ReadonlySet<number> }
 
+/** PopoverStackEffect — documented for Open MAGO Kit API/type reference. */
 export type PopoverStackEffect = {
   readonly type: "dismiss.layer"
   readonly id: number
   readonly reason: "escape" | "outside"
 }
 
+/** PopoverStackTransition — documented for Open MAGO Kit API/type reference. */
 export type PopoverStackTransition = {
   readonly state: PopoverStackState
   readonly effects: readonly PopoverStackEffect[]
@@ -151,8 +166,10 @@ export type PopoverStackTransition = {
 
 const NO_STACK_EFFECTS: readonly PopoverStackEffect[] = Object.freeze([])
 
+/** EMPTY_POPOVER_STACK — documented for Open MAGO Kit API/type reference. */
 export const EMPTY_POPOVER_STACK: PopoverStackState = Object.freeze({ entries: Object.freeze([]) })
 
+/** transitionPopoverStack — documented for Open MAGO Kit API/type reference. */
 export function transitionPopoverStack(state: PopoverStackState, event: PopoverStackEvent): PopoverStackTransition {
   if (event.type === "layer.opened") {
     if (state.entries.some((entry) => entry.id === event.id)) return { state, effects: NO_STACK_EFFECTS }

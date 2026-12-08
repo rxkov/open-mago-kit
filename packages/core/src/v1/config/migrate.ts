@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/v1/config/migrate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigMigrateV1 from "./migrate.js"
 
 import { ConfigAgent } from "@opencode/schema/config/agent"
@@ -26,6 +32,7 @@ function permissions(info?: ConfigPermissionV1.Info) {
 }
 
 // Map v1 permission/tool keys onto their renamed v2 tool actions so migrated rules keep matching.
+/** normalizeAction — documented for Open MAGO Kit API/type reference. */
 export function normalizeAction(action: string) {
   if (action === "write" || action === "patch" || action === "apply_patch") return "edit"
   if (action === "task") return "subagent"
@@ -34,12 +41,14 @@ export function normalizeAction(action: string) {
 }
 
 // The media tools dropped their experimental prefix after native permission rules could name them.
+/** renamedTool — documented for Open MAGO Kit API/type reference. */
 export function renamedTool(action: string) {
   if (action === "experimental_image_generate") return "generate_image"
   if (action === "experimental_video_generate") return "generate_video"
   return action
 }
 
+/** migrateAgent — documented for Open MAGO Kit API/type reference. */
 export function migrateAgent(info: ConfigAgentV1.Info) {
   const body = {
     ...info.options,
@@ -62,6 +71,7 @@ export function migrateAgent(info: ConfigAgentV1.Info) {
   )
 }
 
+/** migrateCommand — documented for Open MAGO Kit API/type reference. */
 export function migrateCommand(command: ConfigCommandV1.Info) {
   return {
     template: command.template,
@@ -72,6 +82,7 @@ export function migrateCommand(command: ConfigCommandV1.Info) {
   }
 }
 
+/** modelSelection — documented for Open MAGO Kit API/type reference. */
 export function modelSelection(input?: string, variant?: string) {
   const selection = Option.getOrUndefined(decodeSelection(input))
   if (selection === undefined) return undefined
@@ -84,10 +95,12 @@ export function modelSelection(input?: string, variant?: string) {
 }
 
 // V1 had a single MCP timeout, so a bare number bounds every phase.
+/** migrateMcpTimeout — documented for Open MAGO Kit API/type reference. */
 export function migrateMcpTimeout(timeout: number) {
   return { startup: timeout, catalog: timeout, execution: timeout }
 }
 
+/** migrateMcp — documented for Open MAGO Kit API/type reference. */
 export function migrateMcp(info: ConfigMCPV1.Info) {
   const disabled = info.enabled === undefined ? undefined : !info.enabled
   if (info.type === "local")
@@ -117,6 +130,7 @@ export function migrateMcp(info: ConfigMCPV1.Info) {
   }
 }
 
+/** migrateProvider — documented for Open MAGO Kit API/type reference. */
 export function migrateProvider(sourceID: string, info: ConfigProviderV1.Info) {
   if (sourceID === "azure-cognitive-services") return migrateAzureCognitiveServicesProvider(info)
   if (sourceID === "google-vertex-anthropic") return migrateGoogleVertexAnthropicProvider(info)
@@ -187,6 +201,7 @@ function packageSpecifier(npm: string) {
 }
 
 // Renames retired provider IDs in V1 fields and the shared top-level model.
+/** providerID — documented for Open MAGO Kit API/type reference. */
 export function providerID(input: string) {
   if (input === "azure-cognitive-services") return "azure"
   if (input === "google-vertex-anthropic") return "google-vertex"

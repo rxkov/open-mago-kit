@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/claude/status.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ClaudeStatus from "./status.js"
 
 import { Effect, Semaphore, SubscriptionRef } from "effect"
@@ -5,6 +11,7 @@ import type { ClaudeIO } from "./io.js"
 import { ClaudeProbe } from "./probe.js"
 import { ClaudeQueryOptions } from "./query-options.js"
 
+/** State — documented for Open MAGO Kit API/type reference. */
 export type State =
   | { readonly type: "checking" }
   | { readonly type: "missing" }
@@ -16,6 +23,7 @@ export type State =
       readonly fromChat?: boolean
     }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly state: SubscriptionRef.SubscriptionRef<State>
   readonly refresh: () => Effect.Effect<void>
@@ -23,6 +31,7 @@ export interface Interface {
   readonly report: (next: State) => Effect.Effect<void>
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = Effect.fn("ClaudeStatus.make")(function* (
   io: ClaudeIO.Interface,
   connection: () => Effect.Effect<Record<string, string>>,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.15a/route.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The diff viewer as a full-screen route (F15): `/diff` on home opens it with the file tree and unified hunks (the
 // patches are too narrow to split at 120 columns). `]` and `[` step through hunks across files, `s` and `m` review
 // the single file and move on, and `q` goes back home.

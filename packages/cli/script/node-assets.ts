@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/script/node-assets.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createHash } from "node:crypto"
 import { copyFile, mkdir, readFile, stat } from "node:fs/promises"
 import path from "node:path"
@@ -13,11 +19,13 @@ const dir = path.resolve(import.meta.dirname, "..")
 // portion of the Node executable, while SEA embeds only the assets explicitly listed in its build configuration.
 // Collect and stage those files under stable keys so the SEA prelude can extract them to real paths at startup;
 // native addons, helper executables, and other path-based consumers cannot use assets directly from SEA memory.
+/** NodeAsset — documented for Open MAGO Kit API/type reference. */
 export type NodeAsset = {
   readonly key: string
   readonly source: string
 }
 
+/** collectNodeAssets — documented for Open MAGO Kit API/type reference. */
 export async function collectNodeAssets(target: NodeTarget) {
   const opencodePty = await resolveOpencodePty({
     platform: target.platform,
@@ -56,6 +64,7 @@ export async function collectNodeAssets(target: NodeTarget) {
   return unique
 }
 
+/** hashNodeAssets — documented for Open MAGO Kit API/type reference. */
 export async function hashNodeAssets(assets: readonly NodeAsset[]) {
   const hash = createHash("sha256")
   for (const asset of assets.toSorted((left, right) => left.key.localeCompare(right.key))) {
@@ -65,6 +74,7 @@ export async function hashNodeAssets(assets: readonly NodeAsset[]) {
   return hash.digest("hex").slice(0, 16)
 }
 
+/** copyNodeAssets — documented for Open MAGO Kit API/type reference. */
 export async function copyNodeAssets(assets: readonly NodeAsset[]) {
   const root = path.join(dir, "dist-node", "assets")
   await Promise.all(
@@ -76,6 +86,7 @@ export async function copyNodeAssets(assets: readonly NodeAsset[]) {
   )
 }
 
+/** seaAssetMap — documented for Open MAGO Kit API/type reference. */
 export async function seaAssetMap() {
   const root = path.join(dir, "dist-node", "assets")
   return Object.fromEntries(

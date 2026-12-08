@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/script/openapi-parameters.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 type Schema = { description?: string; allOf?: Array<Record<string, unknown>>; [key: string]: unknown }
 type Parameter = { description?: string; schema?: Schema; [key: string]: unknown }
 type Document = { paths?: Record<string, Record<string, { parameters?: Array<Parameter> }>> }
@@ -5,6 +11,7 @@ type Document = { paths?: Record<string, Record<string, { parameters?: Array<Par
 // Effect writes a parameter's description into its schema: `.annotate` sets `schema.description`, and `.annotateKey`
 // (used where annotating would rename a shared component) adds a `{ description }` member to `schema.allOf`. OpenAPI
 // documents parameters by `parameters[].description`, so move it there.
+/** liftParameterDescriptions — documented for Open MAGO Kit API/type reference. */
 export function liftParameterDescriptions<T extends object>(document: T): T {
   for (const operations of Object.values((document as Document).paths ?? {}))
     for (const operation of Object.values(operations))

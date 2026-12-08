@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/link-segments.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Splits plain text into runs, marking each http(s) URL with its link target. */
 export function linkSegments(text: string) {
   const result: { text: string; href?: string }[] = []

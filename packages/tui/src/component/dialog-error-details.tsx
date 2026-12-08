@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-error-details.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TextAttributes, type ScrollBoxRenderable } from "@opentui/core"
 import { useKeyboard, useTerminalDimensions } from "@opentui/solid"
 import { createSignal, Show } from "solid-js"
@@ -14,6 +20,7 @@ import { FilePath } from "../ui/file-path"
 import { useToast } from "../ui/toast"
 import { errorDetails } from "../util/error-details"
 
+/** DialogErrorDetails — documented for Open MAGO Kit API/type reference. */
 export function DialogErrorDetails(props: {
   title: string
   source?: string

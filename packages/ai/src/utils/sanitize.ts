@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/utils/sanitize.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { Media } from "../media.js"
 import { isRecord } from "./record.js"

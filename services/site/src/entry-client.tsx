@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/entry-client.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // @refresh reload
 import { mount, StartClient } from "@solidjs/start/client"
 import { loadSlice } from "~/i18n/content"

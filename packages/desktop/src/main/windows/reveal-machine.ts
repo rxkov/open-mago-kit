@@ -1,6 +1,13 @@
+/**
+ * @file packages/desktop/src/main/windows/reveal-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long a hidden window waits for its content and theme before it shows anyway. */
 export const REVEAL_TIMEOUT_MS = 3_000
 
+/** RevealReason — documented for Open MAGO Kit API/type reference. */
 export type RevealReason = "ready" | "timeout" | "recovery"
 
 /**
@@ -14,6 +21,7 @@ export type RevealState =
   | { readonly status: "shown" }
   | { readonly status: "closed" }
 
+/** RevealEvent — documented for Open MAGO Kit API/type reference. */
 export type RevealEvent =
   | { readonly type: "content.ready" }
   | { readonly type: "theme.ready" }
@@ -21,10 +29,12 @@ export type RevealEvent =
   | { readonly type: "recovery.requested" }
   | { readonly type: "window.closed" }
 
+/** RevealCommand — documented for Open MAGO Kit API/type reference. */
 export type RevealCommand =
   | { readonly type: "show"; readonly reason: RevealReason }
   | { readonly type: "cancel-timeout" }
 
+/** RevealTransition — documented for Open MAGO Kit API/type reference. */
 export type RevealTransition = {
   readonly state: RevealState
   readonly commands: readonly RevealCommand[]
@@ -40,10 +50,12 @@ const SHOWN: RevealState = Object.freeze({ status: "shown" })
 
 const CLOSED: RevealState = Object.freeze({ status: "closed" })
 
+/** initialRevealState — documented for Open MAGO Kit API/type reference. */
 export function initialRevealState(early: boolean): RevealState {
   return early ? SHOWN : LOADING
 }
 
+/** transitionReveal — documented for Open MAGO Kit API/type reference. */
 export function transitionReveal(state: RevealState, event: RevealEvent): RevealTransition {
   if (state.status === "closed") return unchanged(state)
 

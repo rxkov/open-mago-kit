@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/commands/search.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createComputed, createMemo, createSignal, onCleanup, untrack } from "solid-js"
 import { uniqueCommandPaletteEntries, type CommandPaletteEntry } from "./palette"
 import {
@@ -10,6 +16,7 @@ import {
   type PaletteSearchEvent,
 } from "./search-machine"
 
+/** matchesCommandPaletteEntry — documented for Open MAGO Kit API/type reference. */
 export function matchesCommandPaletteEntry(entry: CommandPaletteEntry, query: string) {
   const value = query.trim().toLowerCase()
 
@@ -39,6 +46,7 @@ export function rankCommandPaletteEntries(
   )
 }
 
+/** createCommandPaletteSearch — documented for Open MAGO Kit API/type reference. */
 export function createCommandPaletteSearch(props: {
   query: () => string
   items: (query: string) => CommandPaletteEntry[]

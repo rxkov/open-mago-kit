@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/machine/link.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Link from "./link.js"
 
 import { Effect, Schema } from "effect"
@@ -91,6 +97,7 @@ export interface Fixed {
   readonly rekeyInterval?: number
 }
 
+/** DialOptions — documented for Open MAGO Kit API/type reference. */
 export interface DialOptions extends Fixed {
   /** The home's Ed25519 public key: the join string's on first contact, the caller's own record of it afterwards. */
   readonly home: Uint8Array
@@ -141,6 +148,7 @@ export const accept = Effect.fn("Link.accept")(
   Effect.catchCause(() => Effect.fail(new Refused())),
 )
 
+/** decodeHello — documented for Open MAGO Kit API/type reference. */
 export const decodeHello = Effect.fnUntraced(function* (machine: Environment.ID, bytes: Uint8Array) {
   const message = yield* helloMessage.decode(bytes)
   const version = yield* Schema.decodeUnknownEffect(helloProtocol)(message)
@@ -299,6 +307,7 @@ const helloProtocol = Schema.Struct({ type: Schema.Literal("hello"), protocol: S
 const fromWorker = json(Schema.fromJsonString(FromWorker))
 const toWorker = json(Schema.fromJsonString(ToWorker))
 
+/** workerCodec — documented for Open MAGO Kit API/type reference. */
 export const workerCodec: Frames.Codec<Exclude<FromWorker, Hello>, ToWorker> = {
   // A second hello is as bad as any other message that is not valid here.
   decode: (bytes) =>

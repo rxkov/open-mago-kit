@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.5/fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // M.3's `ses_mini` server with two child sessions its subagent calls started: `ses_run` still runs, and `ses_done`
 // finished. The children's reads (messages, inbox, permissions, forms), the family index, and the write the
 // subagent views make (interrupt) are routed here.
@@ -5,6 +11,7 @@ import type { Logged, Options, Route } from "../../lib/fake-server"
 import { assistant, directory, history, user } from "../M.1/fixture"
 import { server as base } from "../M.3/fixture"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { config, event, leave } from "../M.3/fixture"
 
 const subagent = (id: string, child: string, running: boolean, agent: string, description: string) => ({
@@ -23,6 +30,7 @@ const subagent = (id: string, child: string, running: boolean, agent: string, de
 })
 
 // The history, then a turn that started both children.
+/** messages — documented for Open MAGO Kit API/type reference. */
 export const messages = [
   ...history,
   user("msg_u4", "check the tests", 40),
@@ -57,8 +65,10 @@ const listed = (entry: Logged, all: unknown[]) =>
 
 const location = { directory }
 
+/** CHILD_PERMISSIONS — documented for Open MAGO Kit API/type reference. */
 export const CHILD_PERMISSIONS = "/api/session/ses_run/permission"
 
+/** server — documented for Open MAGO Kit API/type reference. */
 export function server(script: Script = {}): Options {
   const options = base({ messages, ...script })
   const reads = (session: string, permissions: unknown[] = [], hold?: boolean): Route[] => [
@@ -115,4 +125,5 @@ export function server(script: Script = {}): Options {
 }
 
 // The children's tabs are in: the status row counts the running one.
+/** opened — documented for Open MAGO Kit API/type reference. */
 export const opened = { until: { screen: "1 sub" }, settle: 800, timeout: 30_000 }

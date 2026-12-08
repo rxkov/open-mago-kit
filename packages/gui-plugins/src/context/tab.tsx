@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/context/tab.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, on, onCleanup, For, Show } from "solid-js"
 import type { JSX } from "solid-js"
 import { makeEventListener } from "@solid-primitives/event-listener"
@@ -84,6 +90,7 @@ function RawMessage(props: {
 
 const emptyMessages: SessionMessageInfo[] = []
 
+/** SessionContextTab — documented for Open MAGO Kit API/type reference. */
 export default function SessionContextTab(props: { session: MountedSession }) {
   const ctx = usePlugin()
   const layout = ctx.layout

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/server-unavailable-panel.standalone.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { createSignal, Show } from "solid-js"
 import { DialogStoryRuntime, STORY_LOCKED_SERVER, STORY_SERVER } from "@/components-lab/dialog-story-runtime"
@@ -75,14 +81,20 @@ export default {
   ),
 }
 
+/** Unreachable — documented for Open MAGO Kit API/type reference. */
 export const Unreachable = {}
 
+/** Incompatible — documented for Open MAGO Kit API/type reference. */
 export const Incompatible = { args: { reason: "incompatible" } }
 
+/** Draft — documented for Open MAGO Kit API/type reference. */
 export const Draft = { args: { closable: false } }
 
+/** SignedOut — documented for Open MAGO Kit API/type reference. */
 export const SignedOut = { args: { reason: "signedOutHttp" } }
 
+/** PluginSignIn — documented for Open MAGO Kit API/type reference. */
 export const PluginSignIn = { args: { reason: "signedOutPlugin" } }
 
+/** NoSignInAction — documented for Open MAGO Kit API/type reference. */
 export const NoSignInAction = { args: { reason: "signedOutManaged" } }

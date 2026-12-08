@@ -1,4 +1,10 @@
 /**
+ * @file packages/app/src/shell/notifications/focus-lock-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * The shared Web Lock a focused window holds so other windows skip system notifications. `requesting` waits for the
  * grant and tracks focus meanwhile; a grant that arrives after the window lost focus is released at once.
  */
@@ -8,27 +14,32 @@ export type FocusLockState =
   | { readonly status: "held"; readonly attempt: number }
   | { readonly status: "disposed" }
 
+/** FocusLockEvent — documented for Open MAGO Kit API/type reference. */
 export type FocusLockEvent =
   | { readonly type: "focus.changed"; readonly focused: boolean }
   | { readonly type: "lock.acquired"; readonly attempt: number }
   | { readonly type: "lock.failed"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** FocusLockEffect — documented for Open MAGO Kit API/type reference. */
 export type FocusLockEffect =
   | { readonly type: "lock.acquire"; readonly attempt: number }
   | { readonly type: "lock.release"; readonly attempt: number }
 
+/** FocusLockTransition — documented for Open MAGO Kit API/type reference. */
 export type FocusLockTransition = {
   readonly state: FocusLockState
   readonly effects: readonly FocusLockEffect[]
 }
 
+/** INITIAL_FOCUS_LOCK_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_FOCUS_LOCK_STATE: FocusLockState = Object.freeze({ status: "unfocused", attempt: 0 })
 
 const DISPOSED: FocusLockState = Object.freeze({ status: "disposed" })
 
 const NONE: readonly FocusLockEffect[] = []
 
+/** transitionFocusLock — documented for Open MAGO Kit API/type reference. */
 export function transitionFocusLock(state: FocusLockState, event: FocusLockEvent): FocusLockTransition {
   // Every grant nobody wants is released, or the lock would be held until the window closes.
   const release: readonly FocusLockEffect[] =

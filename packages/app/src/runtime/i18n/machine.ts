@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/i18n/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { DesktopNativeLocale } from "./desktop-native"
 
 /** A dynamic `import()` can hang on a stalled network; past this the switch gives up and keeps the current language. */
@@ -27,6 +33,7 @@ export type LanguageState<Dict> =
     }
   | { readonly status: "disposed"; readonly locale: DesktopNativeLocale; readonly dictionary: Dict }
 
+/** LanguageEvent — documented for Open MAGO Kit API/type reference. */
 export type LanguageEvent<Dict> =
   /** The user picked a language. `cached` is its dictionary when it already loaded. */
   | { readonly type: "locale.requested"; readonly locale: DesktopNativeLocale; readonly cached: Dict | undefined }
@@ -37,6 +44,7 @@ export type LanguageEvent<Dict> =
   | { readonly type: "load.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** LanguageEffect — documented for Open MAGO Kit API/type reference. */
 export type LanguageEffect =
   | { readonly type: "load"; readonly attempt: number; readonly locale: DesktopNativeLocale }
   | { readonly type: "timer.start"; readonly attempt: number; readonly timeoutMs: number }
@@ -45,6 +53,7 @@ export type LanguageEffect =
   | { readonly type: "persist"; readonly locale: DesktopNativeLocale }
   | { readonly type: "notify.error"; readonly locale: DesktopNativeLocale }
 
+/** LanguageTransition — documented for Open MAGO Kit API/type reference. */
 export type LanguageTransition<Dict> = {
   readonly state: LanguageState<Dict>
   readonly effects: readonly LanguageEffect[]
@@ -67,6 +76,7 @@ export function createLanguageState<Dict>(input: {
   )
 }
 
+/** transitionLanguage — documented for Open MAGO Kit API/type reference. */
 export function transitionLanguage<Dict>(
   state: LanguageState<Dict>,
   event: LanguageEvent<Dict>,
@@ -120,10 +130,12 @@ export function transitionLanguage<Dict>(
   }
 }
 
+/** selectLocale — documented for Open MAGO Kit API/type reference. */
 export function selectLocale<Dict>(state: LanguageState<Dict>) {
   return state.locale
 }
 
+/** selectDictionary — documented for Open MAGO Kit API/type reference. */
 export function selectDictionary<Dict>(state: LanguageState<Dict>) {
   return state.dictionary
 }

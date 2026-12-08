@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.19a/attention.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Attention (N01, N03, N04, F09): `-s ses_b` opens a session with `attention.notifications` on. The steps report a
 // focus loss, then the session works, asks for a permission, gets the reply and is done; then focus returns and the
 // session fails. Compared: the OSC 7501 program status records (`context/program-status.ts`) and the notifications

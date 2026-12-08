@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/domain/model-normalization.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const MODEL_AUTHOR_RULES = [
   { match: "beam", author: "reflection" },
   { match: "claude", author: "anthropic" },
@@ -18,10 +24,15 @@ export const MODEL_AUTHOR_RULES = [
   { match: "nemotron", author: "nvidia" },
   { match: "qwen", author: "qwen" },
 ] as const
+/** EXCLUDED_MODELS — documented for Open MAGO Kit API/type reference. */
 export const EXCLUDED_MODELS = new Set(["alpha-gpt-next"])
+/** STEALTH_MODELS — documented for Open MAGO Kit API/type reference. */
 export const STEALTH_MODELS = new Set(["exo", "frantic-ferret", "hungerg", "iceman", "iceman-contributor", "omen-alpha", "pulse-alpha", "seaglass-alpha", "tidepool-alpha", "union-alpha"])
+/** FREE_MODELS — documented for Open MAGO Kit API/type reference. */
 export const FREE_MODELS = new Set(["gpt-5-nano", "grok-code", "big-pickle"])
+/** MODEL_NAME_MAX_LENGTH — documented for Open MAGO Kit API/type reference. */
 export const MODEL_NAME_MAX_LENGTH = 256
+/** MODEL_NAME_ALIASES — documented for Open MAGO Kit API/type reference. */
 export const MODEL_NAME_ALIASES: Record<string, string> = {
   beam: "beam-1.0-501b-a23b",
   "cat-jam": "beam-1.0-501b-a23b",
@@ -40,13 +51,17 @@ export const MODEL_NAME_ALIASES: Record<string, string> = {
   "space-bunny": "minimax-m3.1-flash",
   "xiaomi/mimo-v2.5": "mimo-v2.5",
 }
+/** RETIRED_STAT_MODELS — documented for Open MAGO Kit API/type reference. */
 export const RETIRED_STAT_MODELS = ["big-pickle", ...Object.keys(MODEL_NAME_ALIASES)]
+/** RETIRED_STAT_PROVIDERS — documented for Open MAGO Kit API/type reference. */
 export const RETIRED_STAT_PROVIDERS = ["opencode"]
 
+/** normalizeInferenceModel — documented for Open MAGO Kit API/type reference. */
 export function normalizeInferenceModel(value: string | undefined) {
   return (value || "unknown").toLowerCase().replace(/(-free|:free|:global)+$/, "") || "unknown"
 }
 
+/** modelAuthor — documented for Open MAGO Kit API/type reference. */
 export function modelAuthor(value: string | undefined) {
   const model = normalizeInferenceModel(value).toLowerCase()
   if (EXCLUDED_MODELS.has(model)) return undefined
@@ -54,6 +69,7 @@ export function modelAuthor(value: string | undefined) {
   return MODEL_AUTHOR_RULES.find((item) => model.includes(item.match))?.author ?? "unknown"
 }
 
+/** statModel — documented for Open MAGO Kit API/type reference. */
 export function statModel(model: string | undefined, providerModel: string | undefined) {
   const normalized = normalizeInferenceModel(model)
   const resolved = normalized === "big-pickle" ? normalizeInferenceModel(providerModel?.split("/").at(-1)) : normalized
@@ -61,6 +77,7 @@ export function statModel(model: string | undefined, providerModel: string | und
   return value.length > MODEL_NAME_MAX_LENGTH ? "unknown" : value
 }
 
+/** statProvider — documented for Open MAGO Kit API/type reference. */
 export function statProvider(
   model: string | undefined,
   providerModel: string | undefined,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/session-event.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionEvent from "./session-event.js"
 
 import { Schema } from "effect"
@@ -36,6 +42,7 @@ const options = {
     version: 1,
   },
 } as const
+/** Created — documented for Open MAGO Kit API/type reference. */
 export const Created = Event.durable({
   type: "session.created",
   ...options,
@@ -55,8 +62,10 @@ export const Created = Event.durable({
     version: Schema.String,
   },
 })
+/** Created — documented for Open MAGO Kit API/type reference. */
 export type Created = typeof Created.Type
 
+/** AgentSelected — documented for Open MAGO Kit API/type reference. */
 export const AgentSelected = Event.durable({
   type: "session.agent.selected",
   ...options,
@@ -66,8 +75,10 @@ export const AgentSelected = Event.durable({
     previous: Agent.ID.pipe(optional),
   },
 })
+/** AgentSelected — documented for Open MAGO Kit API/type reference. */
 export type AgentSelected = typeof AgentSelected.Type
 
+/** ModelSelected — documented for Open MAGO Kit API/type reference. */
 export const ModelSelected = Event.durable({
   type: "session.model.selected",
   ...options,
@@ -77,8 +88,10 @@ export const ModelSelected = Event.durable({
     previous: Model.Ref.pipe(optional),
   },
 })
+/** ModelSelected — documented for Open MAGO Kit API/type reference. */
 export type ModelSelected = typeof ModelSelected.Type
 
+/** Moved — documented for Open MAGO Kit API/type reference. */
 export const Moved = Event.durable({
   type: "session.moved",
   ...options,
@@ -87,8 +100,10 @@ export const Moved = Event.durable({
     ...SessionInbox.MovePayload.fields,
   },
 })
+/** Moved — documented for Open MAGO Kit API/type reference. */
 export type Moved = typeof Moved.Type
 
+/** Renamed — documented for Open MAGO Kit API/type reference. */
 export const Renamed = Event.durable({
   type: "session.renamed",
   ...options,
@@ -97,8 +112,10 @@ export const Renamed = Event.durable({
     title: Schema.String,
   },
 })
+/** Renamed — documented for Open MAGO Kit API/type reference. */
 export type Renamed = typeof Renamed.Type
 
+/** MetadataUpdated — documented for Open MAGO Kit API/type reference. */
 export const MetadataUpdated = Event.durable({
   type: "session.metadata.updated",
   ...options,
@@ -107,8 +124,10 @@ export const MetadataUpdated = Event.durable({
     metadata: SessionMetadata,
   },
 })
+/** MetadataUpdated — documented for Open MAGO Kit API/type reference. */
 export type MetadataUpdated = typeof MetadataUpdated.Type
 
+/** Permissions — documented for Open MAGO Kit API/type reference. */
 export const Permissions = Event.durable({
   type: "session.permissions",
   ...options,
@@ -117,8 +136,10 @@ export const Permissions = Event.durable({
     permissions: Permission.Ruleset,
   },
 })
+/** Permissions — documented for Open MAGO Kit API/type reference. */
 export type Permissions = typeof Permissions.Type
 
+/** Viewed — documented for Open MAGO Kit API/type reference. */
 export const Viewed = Event.durable({
   type: "session.viewed",
   ...options,
@@ -128,23 +149,29 @@ export const Viewed = Event.durable({
     idle: Schema.Finite,
   },
 })
+/** Viewed — documented for Open MAGO Kit API/type reference. */
 export type Viewed = typeof Viewed.Type
 
+/** Archived — documented for Open MAGO Kit API/type reference. */
 export const Archived = Event.durable({
   type: "session.archived",
   ...options,
   schema: Base,
 })
+/** Archived — documented for Open MAGO Kit API/type reference. */
 export type Archived = typeof Archived.Type
 
+/** Unarchived — documented for Open MAGO Kit API/type reference. */
 export const Unarchived = Event.durable({
   type: "session.unarchived",
   ...options,
   schema: Base,
 })
+/** Unarchived — documented for Open MAGO Kit API/type reference. */
 export type Unarchived = typeof Unarchived.Type
 
 // Replay-only: older releases allowed replacing completed assistant content.
+/** MessageContentUpdated — documented for Open MAGO Kit API/type reference. */
 export const MessageContentUpdated = Event.durable({
   type: "session.message.content.updated",
   ...options,
@@ -155,8 +182,10 @@ export const MessageContentUpdated = Event.durable({
     content: Schema.Array(SessionMessage.AssistantContentEncoded),
   },
 })
+/** MessageContentUpdated — documented for Open MAGO Kit API/type reference. */
 export type MessageContentUpdated = typeof MessageContentUpdated.Type
 
+/** UsageRecorded — documented for Open MAGO Kit API/type reference. */
 export const UsageRecorded = Event.durable({
   type: "session.usage.recorded",
   ...options,
@@ -167,8 +196,10 @@ export const UsageRecorded = Event.durable({
     tokens: TokenUsage.Info,
   },
 })
+/** UsageRecorded — documented for Open MAGO Kit API/type reference. */
 export type UsageRecorded = typeof UsageRecorded.Type
 
+/** UsageUpdated — documented for Open MAGO Kit API/type reference. */
 export const UsageUpdated = Event.ephemeral({
   type: "session.usage.updated",
   schema: {
@@ -177,8 +208,10 @@ export const UsageUpdated = Event.ephemeral({
     tokens: TokenUsage.Info,
   },
 })
+/** UsageUpdated — documented for Open MAGO Kit API/type reference. */
 export type UsageUpdated = typeof UsageUpdated.Type
 
+/** Deleted — documented for Open MAGO Kit API/type reference. */
 export const Deleted = Event.durable({
   type: "session.deleted",
   durable: {
@@ -187,8 +220,10 @@ export const Deleted = Event.durable({
   },
   schema: Base,
 })
+/** Deleted — documented for Open MAGO Kit API/type reference. */
 export type Deleted = typeof Deleted.Type
 
+/** Forked — documented for Open MAGO Kit API/type reference. */
 export const Forked = Event.durable({
   type: "session.forked",
   durable: {
@@ -203,6 +238,7 @@ export const Forked = Event.durable({
     instructionEntries: InstructionEntry.Snapshot.pipe(optional),
   },
 })
+/** Forked — documented for Open MAGO Kit API/type reference. */
 export type Forked = typeof Forked.Type
 
 const InboxRef = {
@@ -210,13 +246,16 @@ const InboxRef = {
   inboxID: SessionMessage.ID,
 }
 
+/** InboxDelivered — documented for Open MAGO Kit API/type reference. */
 export const InboxDelivered = Event.durable({
   type: "session.inbox.delivered",
   ...options,
   schema: InboxRef,
 })
+/** InboxDelivered — documented for Open MAGO Kit API/type reference. */
 export type InboxDelivered = typeof InboxDelivered.Type
 
+/** InboxEnqueued — documented for Open MAGO Kit API/type reference. */
 export const InboxEnqueued = Event.durable({
   type: "session.inbox.enqueued",
   ...options,
@@ -225,44 +264,58 @@ export const InboxEnqueued = Event.durable({
     item: SessionInbox.Item,
   },
 })
+/** InboxEnqueued — documented for Open MAGO Kit API/type reference. */
 export type InboxEnqueued = typeof InboxEnqueued.Type
 
+/** InboxCancelled — documented for Open MAGO Kit API/type reference. */
 export const InboxCancelled = Event.durable({
   type: "session.inbox.cancelled",
   ...options,
   schema: InboxRef,
 })
+/** InboxCancelled — documented for Open MAGO Kit API/type reference. */
 export type InboxCancelled = typeof InboxCancelled.Type
 
+/** InboxDeliveryChanged — documented for Open MAGO Kit API/type reference. */
 export const InboxDeliveryChanged = Event.durable({
   type: "session.inbox.delivery.changed",
   ...options,
   schema: { ...InboxRef, delivery: SessionInbox.Delivery },
 })
+/** InboxDeliveryChanged — documented for Open MAGO Kit API/type reference. */
 export type InboxDeliveryChanged = typeof InboxDeliveryChanged.Type
 
 export namespace Execution {
+  /** Started — documented for Open MAGO Kit API/type reference. */
   export const Started = Event.durable({ type: "session.execution.started", ...options, schema: Base })
+  /** Started — documented for Open MAGO Kit API/type reference. */
   export type Started = typeof Started.Type
 
+  /** Succeeded — documented for Open MAGO Kit API/type reference. */
   export const Succeeded = Event.durable({ type: "session.execution.succeeded", ...options, schema: Base })
+  /** Succeeded — documented for Open MAGO Kit API/type reference. */
   export type Succeeded = typeof Succeeded.Type
 
+  /** Failed — documented for Open MAGO Kit API/type reference. */
   export const Failed = Event.durable({
     type: "session.execution.failed",
     ...options,
     schema: { ...Base, error: SessionError.Error },
   })
+  /** Failed — documented for Open MAGO Kit API/type reference. */
   export type Failed = typeof Failed.Type
 
+  /** Interrupted — documented for Open MAGO Kit API/type reference. */
   export const Interrupted = Event.durable({
     type: "session.execution.interrupted",
     ...options,
     schema: { ...Base, reason: Schema.Literals(["user", "shutdown", "superseded", "inactivity"]) },
   })
+  /** Interrupted — documented for Open MAGO Kit API/type reference. */
   export type Interrupted = typeof Interrupted.Type
 }
 
+/** InstructionsUpdated — documented for Open MAGO Kit API/type reference. */
 export const InstructionsUpdated = Event.durable({
   type: "session.instructions.updated",
   durable: {
@@ -279,8 +332,10 @@ export const InstructionsUpdated = Event.durable({
     text: Schema.String.pipe(optional),
   },
 })
+/** InstructionsUpdated — documented for Open MAGO Kit API/type reference. */
 export type InstructionsUpdated = typeof InstructionsUpdated.Type
 
+/** Synthetic — documented for Open MAGO Kit API/type reference. */
 export const Synthetic = Event.durable({
   type: "session.synthetic",
   ...options,
@@ -291,9 +346,11 @@ export const Synthetic = Event.durable({
     metadata: Schema.Record(Schema.String, Schema.Unknown).pipe(optional),
   },
 })
+/** Synthetic — documented for Open MAGO Kit API/type reference. */
 export type Synthetic = typeof Synthetic.Type
 
 export namespace Skill {
+  /** Activated — documented for Open MAGO Kit API/type reference. */
   export const Activated = Event.durable({
     type: "session.skill.activated",
     ...options,
@@ -304,10 +361,12 @@ export namespace Skill {
       text: Schema.String,
     },
   })
+  /** Activated — documented for Open MAGO Kit API/type reference. */
   export type Activated = typeof Activated.Type
 }
 
 export namespace Shell {
+  /** Started — documented for Open MAGO Kit API/type reference. */
   export const Started = Event.durable({
     type: "session.shell.started",
     ...options,
@@ -316,8 +375,10 @@ export namespace Shell {
       shell: ShellSchema.Info,
     },
   })
+  /** Started — documented for Open MAGO Kit API/type reference. */
   export type Started = typeof Started.Type
 
+  /** Ended — documented for Open MAGO Kit API/type reference. */
   export const Ended = Event.durable({
     type: "session.shell.ended",
     ...options,
@@ -327,10 +388,12 @@ export namespace Shell {
       output: ShellSchema.Output,
     },
   })
+  /** Ended — documented for Open MAGO Kit API/type reference. */
   export type Ended = typeof Ended.Type
 }
 
 export namespace Step {
+  /** Started — documented for Open MAGO Kit API/type reference. */
   export const Started = Event.durable({
     type: "session.step.started",
     ...options,
@@ -344,6 +407,7 @@ export namespace Step {
       started: NonNegativeInt,
     },
   })
+  /** Started — documented for Open MAGO Kit API/type reference. */
   export type Started = typeof Started.Type
 
   /** Records when the provider streamed the first output token, before the rest of the response. */
@@ -355,6 +419,7 @@ export namespace Step {
       assistantMessageID: SessionMessage.ID,
     },
   })
+  /** FirstToken — documented for Open MAGO Kit API/type reference. */
   export type FirstToken = typeof FirstToken.Type
 
   /** Records the provider response-body boundary independently of tool settlement. */
@@ -366,8 +431,10 @@ export namespace Step {
       assistantMessageID: SessionMessage.ID,
     },
   })
+  /** Streamed — documented for Open MAGO Kit API/type reference. */
   export type Streamed = typeof Streamed.Type
 
+  /** Ended — documented for Open MAGO Kit API/type reference. */
   export const Ended = Event.durable({
     type: "session.step.ended",
     ...options,
@@ -383,8 +450,10 @@ export namespace Step {
       files: Schema.Array(RelativePath).pipe(optional),
     },
   })
+  /** Ended — documented for Open MAGO Kit API/type reference. */
   export type Ended = typeof Ended.Type
 
+  /** Failed — documented for Open MAGO Kit API/type reference. */
   export const Failed = Event.durable({
     type: "session.step.failed",
     ...options,
@@ -401,10 +470,12 @@ export namespace Step {
       files: Schema.Array(RelativePath).pipe(optional),
     },
   })
+  /** Failed — documented for Open MAGO Kit API/type reference. */
   export type Failed = typeof Failed.Type
 }
 
 export namespace Text {
+  /** Started — documented for Open MAGO Kit API/type reference. */
   export const Started = Event.durable({
     type: "session.text.started",
     ...options,
@@ -414,9 +485,11 @@ export namespace Text {
       ordinal: NonNegativeInt,
     },
   })
+  /** Started — documented for Open MAGO Kit API/type reference. */
   export type Started = typeof Started.Type
 
   // Stream fragments are live-only; Text.Ended is the replayable full-value boundary.
+  /** Delta — documented for Open MAGO Kit API/type reference. */
   export const Delta = Event.ephemeral({
     type: "session.text.delta",
     schema: {
@@ -426,8 +499,10 @@ export namespace Text {
       delta: Schema.String,
     },
   })
+  /** Delta — documented for Open MAGO Kit API/type reference. */
   export type Delta = typeof Delta.Type
 
+  /** Ended — documented for Open MAGO Kit API/type reference. */
   export const Ended = Event.durable({
     type: "session.text.ended",
     ...options,
@@ -439,10 +514,12 @@ export namespace Text {
       native: SessionMessage.Native.pipe(optional),
     },
   })
+  /** Ended — documented for Open MAGO Kit API/type reference. */
   export type Ended = typeof Ended.Type
 }
 
 export namespace Reasoning {
+  /** Started — documented for Open MAGO Kit API/type reference. */
   export const Started = Event.durable({
     type: "session.reasoning.started",
     ...options,
@@ -453,9 +530,11 @@ export namespace Reasoning {
       native: SessionMessage.Native.pipe(optional),
     },
   })
+  /** Started — documented for Open MAGO Kit API/type reference. */
   export type Started = typeof Started.Type
 
   // Stream fragments are live-only; Reasoning.Ended is the replayable full-value boundary.
+  /** Delta — documented for Open MAGO Kit API/type reference. */
   export const Delta = Event.ephemeral({
     type: "session.reasoning.delta",
     schema: {
@@ -465,8 +544,10 @@ export namespace Reasoning {
       delta: Schema.String,
     },
   })
+  /** Delta — documented for Open MAGO Kit API/type reference. */
   export type Delta = typeof Delta.Type
 
+  /** Ended — documented for Open MAGO Kit API/type reference. */
   export const Ended = Event.durable({
     type: "session.reasoning.ended",
     ...options,
@@ -478,6 +559,7 @@ export namespace Reasoning {
       native: SessionMessage.Native.pipe(optional),
     },
   })
+  /** Ended — documented for Open MAGO Kit API/type reference. */
   export type Ended = typeof Ended.Type
 }
 
@@ -489,6 +571,7 @@ export namespace Tool {
   }
 
   export namespace Input {
+    /** Started — documented for Open MAGO Kit API/type reference. */
     export const Started = Event.durable({
       type: "session.tool.input.started",
       ...options,
@@ -497,9 +580,11 @@ export namespace Tool {
         name: Schema.String,
       },
     })
+    /** Started — documented for Open MAGO Kit API/type reference. */
     export type Started = typeof Started.Type
 
     // Stream fragments are live-only; Input.Ended is the replayable raw-input boundary.
+    /** Delta — documented for Open MAGO Kit API/type reference. */
     export const Delta = Event.ephemeral({
       type: "session.tool.input.delta",
       schema: {
@@ -507,8 +592,10 @@ export namespace Tool {
         delta: Schema.String,
       },
     })
+    /** Delta — documented for Open MAGO Kit API/type reference. */
     export type Delta = typeof Delta.Type
 
+    /** Ended — documented for Open MAGO Kit API/type reference. */
     export const Ended = Event.durable({
       type: "session.tool.input.ended",
       ...options,
@@ -517,9 +604,11 @@ export namespace Tool {
         text: Schema.String,
       },
     })
+    /** Ended — documented for Open MAGO Kit API/type reference. */
     export type Ended = typeof Ended.Type
   }
 
+  /** Called — documented for Open MAGO Kit API/type reference. */
   export const Called = Event.durable({
     type: "session.tool.called",
     ...options,
@@ -530,6 +619,7 @@ export namespace Tool {
       native: SessionMessage.Native.pipe(optional),
     },
   })
+  /** Called — documented for Open MAGO Kit API/type reference. */
   export type Called = typeof Called.Type
 
   /** Live replacement metadata for a running tool. */
@@ -540,6 +630,7 @@ export namespace Tool {
       metadata: Schema.Record(Schema.String, Schema.Json),
     },
   })
+  /** Progress — documented for Open MAGO Kit API/type reference. */
   export type Progress = typeof Progress.Type
 
   /** Canonical terminal success: one non-empty model representation plus optional UI metadata. */
@@ -557,6 +648,7 @@ export namespace Tool {
       native: SessionMessage.Native.pipe(optional),
     },
   })
+  /** Success — documented for Open MAGO Kit API/type reference. */
   export type Success = typeof Success.Type
 
   /**
@@ -579,9 +671,11 @@ export namespace Tool {
       native: SessionMessage.Native.pipe(optional),
     },
   })
+  /** Failed — documented for Open MAGO Kit API/type reference. */
   export type Failed = typeof Failed.Type
 }
 
+/** RetryScheduled — documented for Open MAGO Kit API/type reference. */
 export const RetryScheduled = Event.durable({
   type: "session.retry.scheduled",
   ...options,
@@ -593,9 +687,11 @@ export const RetryScheduled = Event.durable({
     error: SessionError.Error,
   },
 })
+/** RetryScheduled — documented for Open MAGO Kit API/type reference. */
 export type RetryScheduled = typeof RetryScheduled.Type
 
 export namespace Compaction {
+  /** Started — documented for Open MAGO Kit API/type reference. */
   export const Started = Event.durable({
     type: "session.compaction.started",
     ...options,
@@ -605,8 +701,10 @@ export namespace Compaction {
       inputID: SessionMessage.ID.pipe(optional),
     },
   })
+  /** Started — documented for Open MAGO Kit API/type reference. */
   export type Started = typeof Started.Type
 
+  /** Delta — documented for Open MAGO Kit API/type reference. */
   export const Delta = Event.ephemeral({
     type: "session.compaction.delta",
     schema: {
@@ -614,8 +712,10 @@ export namespace Compaction {
       text: Schema.String,
     },
   })
+  /** Delta — documented for Open MAGO Kit API/type reference. */
   export type Delta = typeof Delta.Type
 
+  /** Ended — documented for Open MAGO Kit API/type reference. */
   export const Ended = Event.durable({
     type: "session.compaction.ended",
     ...options,
@@ -631,8 +731,10 @@ export namespace Compaction {
       tokens: SessionMessage.CompactionCompleted.fields.tokens,
     },
   })
+  /** Ended — documented for Open MAGO Kit API/type reference. */
   export type Ended = typeof Ended.Type
 
+  /** Failed — documented for Open MAGO Kit API/type reference. */
   export const Failed = Event.durable({
     type: "session.compaction.failed",
     ...options,
@@ -645,16 +747,20 @@ export namespace Compaction {
       tokens: SessionMessage.CompactionFailed.fields.tokens,
     },
   })
+  /** Failed — documented for Open MAGO Kit API/type reference. */
   export type Failed = typeof Failed.Type
 }
 
 export namespace RevertEvent {
+  /** Staged — documented for Open MAGO Kit API/type reference. */
   export const Staged = Event.durable({
     type: "session.revert.staged",
     ...options,
     schema: { ...Base, revert: Revert },
   })
+  /** Cleared — documented for Open MAGO Kit API/type reference. */
   export const Cleared = Event.durable({ type: "session.revert.cleared", ...options, schema: Base })
+  /** Committed — documented for Open MAGO Kit API/type reference. */
   export const Committed = Event.durable({
     type: "session.revert.committed",
     ...options,
@@ -662,6 +768,7 @@ export namespace RevertEvent {
   })
 }
 
+/** Definitions — documented for Open MAGO Kit API/type reference. */
 export const Definitions = Event.inventory(
   Created,
   AgentSelected,
@@ -718,22 +825,29 @@ export const Definitions = Event.inventory(
 )
 
 // Internal and replay-only events are excluded from the public manifest.
+/** DurableDefinitions — documented for Open MAGO Kit API/type reference. */
 export const DurableDefinitions = Event.inventory(
   ...Definitions.filter((definition) => definition.durability === "durable"),
   UsageRecorded,
   MessageContentUpdated,
 )
+/** EphemeralDefinitions — documented for Open MAGO Kit API/type reference. */
 export const EphemeralDefinitions = Event.inventory(
   ...Definitions.filter((definition) => definition.durability === "ephemeral"),
 )
 
+/** Durable — documented for Open MAGO Kit API/type reference. */
 export const Durable = Schema.Union(DurableDefinitions, { mode: "oneOf" })
   .annotate({ identifier: "Session.Event.Durable" })
   .pipe(Schema.toTaggedUnion("type"))
+/** DurableEvent — documented for Open MAGO Kit API/type reference. */
 export type DurableEvent = typeof Durable.Type
 
+/** All — documented for Open MAGO Kit API/type reference. */
 export const All = Schema.Union([Durable, ...EphemeralDefinitions], { mode: "oneOf" }).pipe(
   Schema.toTaggedUnion("type"),
 )
+/** Event — documented for Open MAGO Kit API/type reference. */
 export type Event = typeof All.Type
+/** Type — documented for Open MAGO Kit API/type reference. */
 export type Type = Event["type"]

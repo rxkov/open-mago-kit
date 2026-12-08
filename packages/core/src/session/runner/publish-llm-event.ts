@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/runner/publish-llm-event.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type LLMEvent, type ProviderMetadata, type ToolResultValue } from "@opencode/ai/effect"
 import { isRecord } from "@opencode/util/record"
 import type { Agent } from "@opencode/schema/agent"

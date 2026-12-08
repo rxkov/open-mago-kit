@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/sr.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "Укључи/искључи траку за отклањање грешака",
   providerAriaLabel: "Дијагностика перформанси добављача",

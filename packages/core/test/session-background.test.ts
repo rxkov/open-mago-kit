@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/session-background.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
 import type { Job } from "@opencode/core/job"

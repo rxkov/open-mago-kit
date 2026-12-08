@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/artifact-toolbar.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Icon } from "@opencode/ui/icon"
@@ -12,6 +18,7 @@ import { current, useShared } from "./context"
 import { OpenInAppMenuItemsV2, useOpenInApp } from "./open-in-app"
 import { resolveOpenInAppPath } from "./path"
 
+/** ArtifactToolbar — documented for Open MAGO Kit API/type reference. */
 export function ArtifactToolbar(props: {
   session: MountedSession
   screen: SessionScreen

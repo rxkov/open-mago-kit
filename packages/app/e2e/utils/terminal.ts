@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/utils/terminal.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Locator, Page } from "@playwright/test"
 
 /** The screen of one terminal in the terminal panel; cached terminals of other tabs stay mounted but hidden. */

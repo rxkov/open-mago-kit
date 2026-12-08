@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.1/debug-config.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `debug config`: the entries in server order with secrets, header values, and credential URLs
 // redacted (`debug/redact.ts`).
 import { defineCli } from "../../cli/run"

@@ -1,6 +1,14 @@
+/**
+ * @file packages/plugin-browser/src/stream-wire.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as StreamWire from "./stream-wire.js"
 
+/** STREAM_PROTOCOL_VERSION — documented for Open MAGO Kit API/type reference. */
 export const STREAM_PROTOCOL_VERSION = 1 as const
+/** FRAME_HEADER_BYTES — documented for Open MAGO Kit API/type reference. */
 export const FRAME_HEADER_BYTES = 10
 /** Target payload size for outbound DATA frames: small enough for fair interleaving with HMR/control. */
 export const FRAME_DATA_CHUNK_BYTES = 16 * 1024
@@ -27,13 +35,16 @@ export const MAX_STREAMS_PER_ATTACHMENT = 128
 /** Hard cap on concurrent in-flight TCP connects per attachment. */
 export const MAX_PENDING_CONNECTS_PER_ATTACHMENT = 32
 
+/** MAX_HOST_BYTES — documented for Open MAGO Kit API/type reference. */
 export const MAX_HOST_BYTES = 253
+/** MAX_REASON_BYTES — documented for Open MAGO Kit API/type reference. */
 export const MAX_REASON_BYTES = 256
 
 const HOST_PATTERN = /^[a-zA-Z0-9._:%-]+$/u
 const encoder = new TextEncoder()
 const decoder = new TextDecoder("utf-8", { fatal: true })
 
+/** FrameType — documented for Open MAGO Kit API/type reference. */
 export const FrameType = {
   OPEN: 0x01,
   OPENED: 0x02,
@@ -46,6 +57,7 @@ export const FrameType = {
   GOAWAY: 0x09,
 } as const
 
+/** ResetCode — documented for Open MAGO Kit API/type reference. */
 export const ResetCode = {
   CANCELLED: 0x0000,
   CONNECT_FAILED: 0x0001,
@@ -56,8 +68,10 @@ export const ResetCode = {
   INTERNAL_ERROR: 0x0006,
 } as const
 
+/** ResetCodeValue — documented for Open MAGO Kit API/type reference. */
 export type ResetCodeValue = (typeof ResetCode)[keyof typeof ResetCode]
 
+/** Frame — documented for Open MAGO Kit API/type reference. */
 export type Frame =
   | {
       readonly type: typeof FrameType.OPEN
@@ -105,6 +119,7 @@ export type Frame =
       readonly reason: string
     }
 
+/** WireProtocolError — documented for Open MAGO Kit API/type reference. */
 export class WireProtocolError extends Error {
   constructor(message: string) {
     super(message)
@@ -112,6 +127,7 @@ export class WireProtocolError extends Error {
   }
 }
 
+/** encodeFrame — documented for Open MAGO Kit API/type reference. */
 export function encodeFrame(frame: Frame): Uint8Array {
   switch (frame.type) {
     case FrameType.OPEN: {
@@ -186,6 +202,7 @@ export function encodeFrame(frame: Frame): Uint8Array {
   }
 }
 
+/** decodeFrame — documented for Open MAGO Kit API/type reference. */
 export function decodeFrame(raw: Uint8Array): Frame {
   if (raw.byteLength < FRAME_HEADER_BYTES) {
     throw new WireProtocolError(`Frame too short: ${raw.byteLength} bytes.`)

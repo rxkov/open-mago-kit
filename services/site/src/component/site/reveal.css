@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/reveal.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* Each style hands over in place: the old logo leaves, then the new one arrives --logo-delay
    later. revealMotion (reveal.ts) sets the timing and each style's variables. Shared by the logo row
    and the contributor avatars. */

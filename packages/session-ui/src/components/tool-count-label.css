@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/session-ui/src/components/tool-count-label.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-component="tool-count-label"] {
   display: inline-flex;
   align-items: baseline;

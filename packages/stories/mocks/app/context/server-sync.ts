@@ -1,3 +1,9 @@
+/**
+ * @file packages/stories/mocks/app/context/server-sync.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { IntegrationMethod } from "@opencode/client/promise"
 
 type ProviderAuthMethod = Extract<IntegrationMethod, { type: "key" | "oauth" }>
@@ -12,6 +18,7 @@ const data = {
   config: { disabled_providers: [] as string[] },
 }
 
+/** mockProviderAuth — documented for Open MAGO Kit API/type reference. */
 export function mockProviderAuth(provider: string, methods: ProviderAuthMethod[]) {
   const previous = data.provider_auth[provider]
   data.provider_auth[provider] = methods

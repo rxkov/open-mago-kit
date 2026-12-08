@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/files/artifact.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, jest, test } from "bun:test"
 import { fileContentFromBytes, headStreamedFile, MAX_MEDIA_BYTES } from "./artifact"
 import { approxBytes } from "./content-cache"

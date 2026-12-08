@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.5/login-picker-narrow.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The integration picker on a small terminal: compact headings, the short footer, a search without
 // matches, Enter asking again, then Escape.
 import { definePty } from "../../pty/run"

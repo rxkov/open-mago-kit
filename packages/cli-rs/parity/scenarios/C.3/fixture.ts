@@ -1,7 +1,14 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.3/fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Shared routes for the C.3 `stats` cases. The fake server answers with fixed statistics whatever the
 // query says; the request log shows the query each client sent.
 import type { Route } from "../../lib/fake-server"
 
+/** location — documented for Open MAGO Kit API/type reference. */
 export const location: Route = {
   path: "/api/location",
   json: { directory: "/work", project: { id: "proj_current", directory: "/work", canonical: "/work" } },
@@ -10,6 +17,7 @@ export const location: Route = {
 const day = 86_400_000
 
 // A year of activity between `from` and `to` (local midnights in the scenario's TZ), every third day idle.
+/** stats — documented for Open MAGO Kit API/type reference. */
 export function stats(from: number, to: number, tools: "none" | "summary" | "detail" = "detail") {
   const days = Math.round((to - from) / day)
   const totals = { calls: 412, succeeded: 400, failed: 7, unfinished: 5 }
@@ -59,9 +67,11 @@ export function stats(from: number, to: number, tools: "none" | "summary" | "det
   }
 }
 
+/** statsRoute — documented for Open MAGO Kit API/type reference. */
 export function statsRoute(body: unknown, status = 200): Route {
   return { path: "/api/experimental/session/stats", status, json: status === 200 ? { data: body } : body }
 }
 
 // 2020 in UTC: both ends are fixed, so the request log compares exactly.
+/** year2020 — documented for Open MAGO Kit API/type reference. */
 export const year2020 = stats(Date.UTC(2020, 0, 1), Date.UTC(2021, 0, 1))

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/xai.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { AuthOptions, type ProviderAuthOption } from "../route/auth-options.js"
 import { Route } from "../route/client.js"
 import { Endpoint } from "../route/endpoint.js"
@@ -12,25 +18,31 @@ import type { OpenAIOptionsInput } from "./openai-options.js"
 import type { ProviderPackage } from "../provider-package.js"
 import { toConfig } from "./settings.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("xai")
 const baseURL = "https://api.x.ai/v1"
 
+/** XAIProviderOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type XAIProviderOptionsInput = OpenAIOptionsInput &
   XAIResponses.OptionsInput & { readonly contextManagement?: never }
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = Omit<RequestOptions, "providerOptions"> &
   ProviderAuthOption<"optional"> & {
     readonly baseURL?: string
     readonly providerOptions?: XAIProviderOptionsInput
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = ProviderPackage.Settings &
   XAIProviderOptionsInput & {
     readonly apiKey?: string | false
     readonly baseURL?: string
   }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { XAIImageOptions } from "../protocols/xai-images.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { XAIVideoOptions } from "../protocols/xai-video.js"
 
 const RESPONSES_WEBSOCKET_ROTATE_AFTER_MS = 24 * 60 * 1000
@@ -65,6 +77,7 @@ const chatRoute = Route.make({
     request.promptCacheKey ? { "x-grok-conv-id": request.promptCacheKey } : {},
 })
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [responsesRoute, chatRoute]
 
 const auth = (options: ProviderAuthOption<"optional">) => AuthOptions.bearer(options, "XAI_API_KEY")
@@ -87,6 +100,7 @@ const configuredChatRoute = (input: Config) => {
   })
 }
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   const responsesRoute = configuredResponsesRoute(input)
   const chatRoute = configuredChatRoute(input)
@@ -106,20 +120,28 @@ export const configure = (input: Config = {}) => {
   }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = configure()
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, XAIProviderOptionsInput, typeof responsesRoute.compact> = (
   modelID,
   settings,
 ) => configure(toConfig(settings)).model(modelID)
+/** imageModel — documented for Open MAGO Kit API/type reference. */
 export const imageModel = (modelID: string, settings?: Settings) => {
   const input = toConfig(settings)
   return configure(input).image(modelID, input.providerOptions)
 }
+/** videoModel — documented for Open MAGO Kit API/type reference. */
 export const videoModel = (modelID: string, settings?: Settings) => {
   const input = toConfig(settings)
   return configure(input).video(modelID, input.providerOptions)
 }
+/** responses — documented for Open MAGO Kit API/type reference. */
 export const responses = provider.responses
+/** chat — documented for Open MAGO Kit API/type reference. */
 export const chat = provider.chat
+/** image — documented for Open MAGO Kit API/type reference. */
 export const image = provider.image
+/** video — documented for Open MAGO Kit API/type reference. */
 export const video = provider.video

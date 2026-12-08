@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.p/select.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The initial value, hints on the focused option, wrap-around with arrows and J and K.
 import { definePty } from "../../pty/run"
 import { demo, press } from "./demo"

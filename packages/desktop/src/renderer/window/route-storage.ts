@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/window/route-storage.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function getLastActiveUrl(windowID: string) {
   if (typeof localStorage !== "object") return "/"
 
@@ -8,6 +14,7 @@ export function getLastActiveUrl(windowID: string) {
   }
 }
 
+/** setLastActiveUrl — documented for Open MAGO Kit API/type reference. */
 export function setLastActiveUrl(windowID: string, value: string) {
   if (typeof localStorage !== "object") return
 
@@ -16,6 +23,7 @@ export function setLastActiveUrl(windowID: string, value: string) {
   } catch {}
 }
 
+/** acceptedLastActiveUrl — documented for Open MAGO Kit API/type reference. */
 export function acceptedLastActiveUrl(value: string | null | undefined) {
   if (value === "/") return value
   const path = value?.split(/[?#]/, 1)[0]

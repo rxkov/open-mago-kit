@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/voice/gate-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { speech } from "./fixtures/history"
 import { INITIAL_VOICE_GATE_STATE, transitionVoiceGate, voiceGateDelay, type VoiceGateEvent } from "./gate-machine"

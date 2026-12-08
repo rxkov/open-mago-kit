@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/service/background-service.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { app } from "electron"
 import type { Endpoint } from "@opencode/client/service"
 import { Context, Effect, FileSystem, Layer, Option, Path, Schema } from "effect"
@@ -17,13 +23,16 @@ export * as BackgroundService from "./background-service"
 
 const RegisteredService = Schema.Struct({ version: Schema.optional(Schema.String) })
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly connection: Effect.Effect<SidecarCredentials.Data>
   readonly reconnect: Effect.Effect<SidecarCredentials.Data>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("opencode/desktop/BackgroundService") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {

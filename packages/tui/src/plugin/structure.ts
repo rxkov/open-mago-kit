@@ -1,17 +1,26 @@
+/**
+ * @file packages/tui/src/plugin/structure.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Pure resolution of the slot tree: the mounted slot paths plus plugin claims
 // in, per-path placement buckets plus diagnostics out. No solid, no I/O —
 // every policy rule (replacement takeover, hierarchy-beats-timeline,
 // last-enabled-wins, missing-target degradation) is testable as a data
 // transform.
 
+/** PlacementKind — documented for Open MAGO Kit API/type reference. */
 export type PlacementKind = "prepend" | "append" | "before" | "after" | "replace"
 
 // Normalized from the public SlotClaim shape by the plugin API: exactly one
 // placement kind, the target path erased to a string so the resolver stays
 // independent of the slot map.
+/** Placement — documented for Open MAGO Kit API/type reference. */
 export type Placement = { readonly kind: PlacementKind; readonly target: string }
 
 // One plugin's registered slot claim, in enable order within the claims array.
+/** Claim — documented for Open MAGO Kit API/type reference. */
 export type Claim<Render> = {
   readonly key: string
   readonly plugin: string
@@ -21,6 +30,7 @@ export type Claim<Render> = {
 
 // Everything one mounted slot renders besides its own children: siblings
 // around the boundary, contributions inside it, and at most one takeover.
+/** Slotted — documented for Open MAGO Kit API/type reference. */
 export type Slotted<Render> = {
   readonly before: ReadonlyArray<Claim<Render>>
   readonly prepend: ReadonlyArray<Claim<Render>>
@@ -29,6 +39,7 @@ export type Slotted<Render> = {
   readonly replace?: Claim<Render>
 }
 
+/** Suppressed — documented for Open MAGO Kit API/type reference. */
 export type Suppressed<Render> = {
   readonly claim: Claim<Render>
   // The winning claim for a conflict or boundary suppression; absent when a
@@ -36,6 +47,7 @@ export type Suppressed<Render> = {
   readonly by?: Claim<Render>
 }
 
+/** Degraded — documented for Open MAGO Kit API/type reference. */
 export type Degraded<Render> = {
   readonly claim: Claim<Render>
   // The surviving ancestor path the claim was appended to.
@@ -44,12 +56,14 @@ export type Degraded<Render> = {
 
 const EMPTY: Slotted<never> = { before: [], prepend: [], append: [], after: [] }
 
+/** emptySlotted — documented for Open MAGO Kit API/type reference. */
 export function emptySlotted<Render>(): Slotted<Render> {
   return EMPTY
 }
 
 // The tree's one containment rule: a path contains every path it prefixes.
 // Shared with the <Slot> mount assertion so the spellings cannot drift.
+/** contains — documented for Open MAGO Kit API/type reference. */
 export function contains(ancestor: string, path: string) {
   return path.startsWith(ancestor + ".")
 }
@@ -57,6 +71,7 @@ export function contains(ancestor: string, path: string) {
 // `paths` is the set of currently mounted slot paths; `claims` is every
 // active claim in plugin enable order. The result maps each targeted path to
 // its placement buckets — untargeted paths are absent and render as empty.
+/** resolveSlots — documented for Open MAGO Kit API/type reference. */
 export function resolveSlots<Render>(input: {
   readonly paths: ReadonlySet<string>
   readonly claims: ReadonlyArray<Claim<Render>>

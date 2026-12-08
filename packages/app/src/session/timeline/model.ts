@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, onCleanup, untrack } from "solid-js"
 import type { SessionMessageInfo } from "@opencode/client/promise"
 import { useServer } from "@/runtime/server/current"
@@ -23,6 +29,7 @@ import {
 // The leading turn first seen in each transcript, kept across route remounts.
 const leadingAssistants = new WeakMap<SessionMessageInfo[], string>()
 
+/** createTimelineModel — documented for Open MAGO Kit API/type reference. */
 export function createTimelineModel(input: { session: Pick<SessionModel, "identity" | "history"> }) {
   const server = useServer()
   const data = server.ctx.data

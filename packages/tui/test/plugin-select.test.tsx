@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/plugin-select.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { InputRenderable } from "@opentui/core"
 import { testRender } from "@opentui/solid"
 import { expect, test } from "bun:test"

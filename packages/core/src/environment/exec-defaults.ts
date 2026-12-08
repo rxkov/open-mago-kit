@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/environment/exec-defaults.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Stream } from "effect"
 import { ChildProcess } from "effect/process"
 import type { ChildProcessSpawner } from "effect/process/ChildProcessSpawner"
@@ -71,6 +77,7 @@ interface Result {
   readonly stderr: Uint8Array
 }
 
+/** execDefaults — documented for Open MAGO Kit API/type reference. */
 export const execDefaults = (spawner: ChildProcessSpawner["Service"]): FilesImpl => {
   const run = (
     path: string,

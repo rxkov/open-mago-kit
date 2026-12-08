@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { define } from "@opencode/plugin/effect/plugin"
 import { Effect, Option, Stream } from "effect"
 import { ClaudeAccounts } from "./claude/accounts.js"
@@ -13,10 +19,12 @@ import { ClaudeWebSearchProvider } from "./websearch.js"
 import { Environment } from "../../../environment/index.js"
 import type { PluginInternal } from "../../internal.js"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = "opencode.provider.claude-agent"
 
 // Tests pass a fake ClaudeIO here. The registry lives outside setup's scope, so a reload can adopt its processes.
 // Restart tests pass their own and close it, as an exiting opencode would.
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = (io: ClaudeIO.Interface, registry = ClaudeSessions.registry()) =>
   define({
     id: ID,
@@ -60,4 +68,5 @@ export const make = (io: ClaudeIO.Interface, registry = ClaudeSessions.registry(
     }),
   } satisfies PluginInternal.InternalPlugin)
 
+/** ClaudeAgentPlugin — documented for Open MAGO Kit API/type reference. */
 export const ClaudeAgentPlugin = make(ClaudeIO.real)

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/editor-zed.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Database } from "#zed-sqlite"
 import { statSync } from "node:fs"
 import { readFile as readFileAsync } from "node:fs/promises"
@@ -33,11 +39,13 @@ const utf8 = new TextEncoder()
 type ZedEditorRow = Schema.Schema.Type<typeof ZedEditorRowSchema>
 type ZedActiveEditorRow = ZedEditorRow & { item_kind: "Editor"; editor_id: number }
 
+/** ZedSelectionResult — documented for Open MAGO Kit API/type reference. */
 export type ZedSelectionResult =
   | { type: "selection"; selection: EditorSelection }
   | { type: "empty" }
   | { type: "unavailable" }
 
+/** resolveZedSelection — documented for Open MAGO Kit API/type reference. */
 export async function resolveZedSelection(dbPath: string, cwd = process.cwd()): Promise<ZedSelectionResult> {
   const active = queryZedActiveEditor(dbPath, cwd)
   if (active.type !== "row") return active
@@ -184,6 +192,7 @@ function isZedActiveEditorRow(row: ZedEditorRow): row is ZedActiveEditorRow {
   return row.item_kind === "Editor" && row.editor_id != null
 }
 
+/** resolveZedDbPath — documented for Open MAGO Kit API/type reference. */
 export function resolveZedDbPath() {
   const candidates = [
     process.env.OPENCODE_ZED_DB,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/process-signal.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ProcessSignal from "./process-signal.js"
 
 const handlers = new Map<NodeJS.Signals, Set<() => void>>()

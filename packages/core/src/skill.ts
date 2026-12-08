@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/skill.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Skill from "./skill.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -10,36 +16,54 @@ import { PermissionPolicy } from "./permission/policy.js"
 import { State } from "./state.js"
 import { SkillDiscovery } from "./skill/discovery.js"
 
+/** DirectorySource — documented for Open MAGO Kit API/type reference. */
 export const DirectorySource = Skill.DirectorySource
+/** DirectorySource — documented for Open MAGO Kit API/type reference. */
 export type DirectorySource = Skill.DirectorySource
 
+/** UrlSource — documented for Open MAGO Kit API/type reference. */
 export const UrlSource = Skill.UrlSource
+/** UrlSource — documented for Open MAGO Kit API/type reference. */
 export type UrlSource = Skill.UrlSource
 
+/** EmbeddedSource — documented for Open MAGO Kit API/type reference. */
 export const EmbeddedSource = Skill.EmbeddedSource
+/** EmbeddedSource — documented for Open MAGO Kit API/type reference. */
 export type EmbeddedSource = Skill.EmbeddedSource
 
+/** Source — documented for Open MAGO Kit API/type reference. */
 export const Source = Skill.Source
+/** Source — documented for Open MAGO Kit API/type reference. */
 export type Source = Skill.Source
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Skill.Info
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = Skill.Info
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Skill.ID
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = Skill.ID
+/** Name — documented for Open MAGO Kit API/type reference. */
 export const Name = Skill.Name
+/** Name — documented for Open MAGO Kit API/type reference. */
 export type Name = Skill.Name
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Event } from "@opencode/schema/skill"
 
+/** NotFoundError — documented for Open MAGO Kit API/type reference. */
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()("Skill.NotFoundError", {
   skill: Schema.String,
 }) {}
 
+/** FileNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class FileNotFoundError extends Schema.TaggedError<FileNotFoundError>()("Skill.FileNotFoundError", {
   skill: Schema.String,
   file: Schema.String,
 }) {}
 
+/** LoadError — documented for Open MAGO Kit API/type reference. */
 export class LoadError extends Schema.TaggedError<LoadError>()("Skill.LoadError", {
   skill: Schema.String,
   message: Schema.String,
@@ -47,6 +71,7 @@ export class LoadError extends Schema.TaggedError<LoadError>()("Skill.LoadError"
 
 /** A skill's SKILL.md body or one of its files: inline, or loaded the first time it's needed. */
 export type Content = string | Effect.Effect<string, LoadError>
+/** File — documented for Open MAGO Kit API/type reference. */
 export type File = string | Uint8Array | Effect.Effect<string | Uint8Array, LoadError>
 /**
  * Finds a skill no registered skill has the ID of, such as one a source looks up by address, registers it, and returns
@@ -57,16 +82,20 @@ export type Resolver = (id: string) => Effect.Effect<ID | undefined, LoadError>
 /** Where a skill that didn't come from this machine came from. */
 export type Origin = { readonly type: "mcp"; readonly server: string }
 
+/** available — documented for Open MAGO Kit API/type reference. */
 export const available = (skills: ReadonlyArray<Info>, policy: PermissionPolicy.Policy) =>
   skills.filter((skill) => PermissionPolicy.evaluate(policy, "skill", skill.id).effect !== "deny")
 
+/** uri — documented for Open MAGO Kit API/type reference. */
 export const uri = (id: string, file?: string) => (file ? `skill://${id}/${file}` : `skill://${id}`)
 
+/** isUri — documented for Open MAGO Kit API/type reference. */
 export const isUri = (value: string) => value.startsWith("skill://")
 
 /** Where a skill's files live: a folder on disk, or only in the registry under `skill://<id>/`. */
 export type Location = { readonly _tag: "disk"; readonly directory: string } | { readonly _tag: "virtual" }
 
+/** locate — documented for Open MAGO Kit API/type reference. */
 export const locate = (skill: Pick<Info, "path">): Location =>
   isUri(skill.path) ? { _tag: "virtual" } : { _tag: "disk", directory: path.dirname(skill.path) }
 
@@ -74,8 +103,10 @@ export const locate = (skill: Pick<Info, "path">): Location =>
 export type FilePath = string & Brand.Brand<"Skill.FilePath">
 const FilePath = Brand.nominal<FilePath>()
 
+/** manifest — documented for Open MAGO Kit API/type reference. */
 export const manifest = FilePath("SKILL.md")
 
+/** parseFilePath — documented for Open MAGO Kit API/type reference. */
 export const parseFilePath = (value: string): FilePath | undefined =>
   SkillDiscovery.isSafeRelativePath(value) ? FilePath(value) : undefined
 
@@ -87,6 +118,7 @@ export interface Address {
   readonly uri: string
 }
 
+/** parseAddress — documented for Open MAGO Kit API/type reference. */
 export const parseAddress = (value: string): Address | undefined => {
   if (!isUri(value)) return undefined
   const trimmed = value.slice("skill://".length).replace(/\/+$/, "")
@@ -98,6 +130,7 @@ export const parseAddress = (value: string): Address | undefined => {
   return file && { id: ID.make(id), file, uri: uri(id, file) }
 }
 
+/** toModelOutput — documented for Open MAGO Kit API/type reference. */
 export const toModelOutput = (skill: Info, files: ReadonlyArray<string>) => {
   const location = locate(skill)
   const directory = location._tag === "virtual" ? uri(skill.id) : location.directory
@@ -118,6 +151,7 @@ export const toModelOutput = (skill: Info, files: ReadonlyArray<string>) => {
   ].join("\n")
 }
 
+/** prepare — documented for Open MAGO Kit API/type reference. */
 export const prepare = Effect.fn("Skill.prepare")(function* (
   fs: FSUtil.Interface,
   skill: Info,
@@ -165,11 +199,13 @@ type Entry = {
   readonly origin?: Origin
 }
 
+/** Data — documented for Open MAGO Kit API/type reference. */
 export type Data = {
   entries: Map<ID, Entry>
   resolvers: Resolver[]
 }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export type Editor = {
   list: () => readonly Types.DeepMutable<Info>[]
   get: (id: string) => Types.DeepMutable<Info> | undefined
@@ -184,6 +220,7 @@ export type Editor = {
   resolve: (resolver: Resolver) => void
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   readonly get: (id: ID) => Effect.Effect<Info | undefined>
   /** The skill's SKILL.md body, loaded when the skill doesn't have it inline. */
@@ -202,6 +239,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly instructions: (id: ID) => Effect.Effect<string, LoadError>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Skill") {}
 
 const layer = Layer.effect(
@@ -305,6 +343,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

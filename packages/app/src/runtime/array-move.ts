@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/array-move.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function arrayMove<T>(items: T[], from: number, to: number) {
   if (from === to) return items
 

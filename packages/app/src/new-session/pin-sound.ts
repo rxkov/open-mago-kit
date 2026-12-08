@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/pin-sound.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Synthesised stone sounds for the new session pin board. Nothing is loaded from disk; every sound is a
 // short burst of filtered noise, optionally with a low thud, so the whole palette reads as pebbles on stone.
 
@@ -111,6 +117,7 @@ const note = (step: number) =>
 
 const panOf = (x: number, width: number) => (width ? (x / width) * 1.6 - 0.8 : 0)
 
+/** PinSound — documented for Open MAGO Kit API/type reference. */
 export const PinSound = {
   /** The wordmark rising in: a gritty stone slide sweeping across with pebbles settling under it. */
   sweep(input: { duration: number; columns: number; reverse?: boolean }) {

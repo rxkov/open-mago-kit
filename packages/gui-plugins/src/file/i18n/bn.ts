@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/bn.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "সমস্ত ফাইল",
   "tab.notFound": "ফাইল পাওয়া যায়নি: {{name}}",

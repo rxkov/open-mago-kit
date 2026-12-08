@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/prompt/codec.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { Prompt } from "@opencode/schema"
 import { projectedPromptInput, restoredPromptInput } from "../../src/prompt/codec"

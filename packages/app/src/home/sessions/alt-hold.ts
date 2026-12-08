@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/home/sessions/alt-hold.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { makeEventListener } from "@solid-primitives/event-listener"
 import { createStore } from "solid-js/store"
 
+/** createAltHold — documented for Open MAGO Kit API/type reference. */
 export function createAltHold(enabled: boolean, onPress: () => void) {
   const [state, setState] = createStore({ active: false })
 

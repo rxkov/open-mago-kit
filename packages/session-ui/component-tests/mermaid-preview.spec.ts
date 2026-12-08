@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/component-tests/mermaid-preview.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story("maximizes a Mermaid diagram to zoom into and move around", async ({ mount, page }) => {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/pierre-tree-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { ChangeKind } from "@opencode/plugin/gui/review"
 import type { FileNode } from "@opencode/plugin/gui"

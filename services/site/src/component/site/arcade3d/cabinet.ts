@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade3d/cabinet.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   BoxGeometry,
   BufferGeometry,
@@ -86,8 +92,10 @@ export const parts = (() => {
   }
 })()
 
+/** CabinetParts — documented for Open MAGO Kit API/type reference. */
 export type CabinetParts = typeof parts
 
+/** Cabinet — documented for Open MAGO Kit API/type reference. */
 export type Cabinet = {
   group: Group
   /** Anchors in cabinet space: the coin door's plane, the slot, the coin return, the glass, the marquee. */
@@ -102,6 +110,7 @@ export type Cabinet = {
   dispose: () => void
 }
 
+/** createCabinet — documented for Open MAGO Kit API/type reference. */
 export function createCabinet(textures: TextureLoader, anisotropy: number, shadows: boolean): Cabinet {
   const disposables: { dispose: () => void }[] = []
   const keep = <T extends { dispose: () => void }>(value: T) => {

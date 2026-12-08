@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/v1/session.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionV1 from "./session.js"
 
 import { Effect, Schema, Types } from "effect"
@@ -14,16 +20,20 @@ import { FileDiff } from "../file-diff.js"
 
 const Timestamp = Schema.Finite.check(Schema.isGreaterThanOrEqualTo(0))
 
+/** MessageID — documented for Open MAGO Kit API/type reference. */
 export const MessageID = Schema.String.check(Schema.isStartingWith("msg")).pipe(
   Schema.brand("SessionV1.MessageID"),
   statics((schema) => ({ ascending: (id?: string) => schema.make(id ?? "msg_" + ascending()) })),
 )
+/** MessageID — documented for Open MAGO Kit API/type reference. */
 export type MessageID = typeof MessageID.Type
 
+/** PartID — documented for Open MAGO Kit API/type reference. */
 export const PartID = Schema.String.check(Schema.isStartingWith("prt")).pipe(
   Schema.brand("SessionV1.PartID"),
   statics((schema) => ({ ascending: (id?: string) => schema.make(id ?? "prt_" + ascending()) })),
 )
+/** PartID — documented for Open MAGO Kit API/type reference. */
 export type PartID = typeof PartID.Type
 
 const namedError = <Name extends string, Fields extends Schema.Struct.Fields>(name: Name, fields: Fields) => {
@@ -33,18 +43,23 @@ const namedError = <Name extends string, Fields extends Schema.Struct.Fields>(na
   return { Schema: schema, EffectSchema: schema }
 }
 
+/** OutputLengthError — documented for Open MAGO Kit API/type reference. */
 export const OutputLengthError = namedError("MessageOutputLengthError", {})
 
+/** AuthError — documented for Open MAGO Kit API/type reference. */
 export const AuthError = namedError("ProviderAuthError", {
   providerID: Schema.String,
   message: Schema.String,
 })
 
+/** AbortedError — documented for Open MAGO Kit API/type reference. */
 export const AbortedError = namedError("MessageAbortedError", { message: Schema.String })
+/** StructuredOutputError — documented for Open MAGO Kit API/type reference. */
 export const StructuredOutputError = namedError("StructuredOutputError", {
   message: Schema.String,
   retries: NonNegativeInt,
 })
+/** APIError — documented for Open MAGO Kit API/type reference. */
 export const APIError = namedError("APIError", {
   message: Schema.String,
   statusCode: Schema.optional(NonNegativeInt),
@@ -53,29 +68,36 @@ export const APIError = namedError("APIError", {
   responseBody: Schema.optional(Schema.String),
   metadata: Schema.optional(Schema.Record(Schema.String, Schema.String)),
 })
+/** APIError — documented for Open MAGO Kit API/type reference. */
 export type APIError = Schema.Schema.Type<typeof APIError.Schema>
+/** ContextOverflowError — documented for Open MAGO Kit API/type reference. */
 export const ContextOverflowError = namedError("ContextOverflowError", {
   message: Schema.String,
   responseBody: Schema.optional(Schema.String),
 })
+/** ContentFilterError — documented for Open MAGO Kit API/type reference. */
 export const ContentFilterError = namedError("ContentFilterError", {
   message: Schema.String,
 })
 
+/** OutputFormatText — documented for Open MAGO Kit API/type reference. */
 export class OutputFormatText extends Schema.Class<OutputFormatText>("OutputFormatText")({
   type: Schema.Literal("text"),
 }) {}
 
+/** OutputFormatJsonSchema — documented for Open MAGO Kit API/type reference. */
 export class OutputFormatJsonSchema extends Schema.Class<OutputFormatJsonSchema>("OutputFormatJsonSchema")({
   type: Schema.Literal("json_schema"),
   schema: Schema.Record(Schema.String, Schema.Any).annotate({ identifier: "SessionV1.JSONSchema" }),
   retryCount: NonNegativeInt.pipe(Schema.optional, Schema.withDecodingDefault(Effect.succeed(2))),
 }) {}
 
+/** Format — documented for Open MAGO Kit API/type reference. */
 export const Format = Schema.Union([OutputFormatText, OutputFormatJsonSchema]).annotate({
   discriminator: "type",
   identifier: "SessionV1.OutputFormat",
 })
+/** OutputFormat — documented for Open MAGO Kit API/type reference. */
 export type OutputFormat = Schema.Schema.Type<typeof Format>
 
 const partBase = {
@@ -84,21 +106,26 @@ const partBase = {
   messageID: MessageID,
 }
 
+/** SnapshotPart — documented for Open MAGO Kit API/type reference. */
 export const SnapshotPart = Schema.Struct({
   ...partBase,
   type: Schema.Literal("snapshot"),
   snapshot: Schema.String,
 }).annotate({ identifier: "SessionV1.SnapshotPart" })
+/** SnapshotPart — documented for Open MAGO Kit API/type reference. */
 export type SnapshotPart = Types.DeepMutable<Schema.Schema.Type<typeof SnapshotPart>>
 
+/** PatchPart — documented for Open MAGO Kit API/type reference. */
 export const PatchPart = Schema.Struct({
   ...partBase,
   type: Schema.Literal("patch"),
   hash: Schema.String,
   files: Schema.Array(Schema.String),
 }).annotate({ identifier: "SessionV1.PatchPart" })
+/** PatchPart — documented for Open MAGO Kit API/type reference. */
 export type PatchPart = Types.DeepMutable<Schema.Schema.Type<typeof PatchPart>>
 
+/** TextPart — documented for Open MAGO Kit API/type reference. */
 export const TextPart = Schema.Struct({
   ...partBase,
   type: Schema.Literal("text"),
@@ -113,8 +140,10 @@ export const TextPart = Schema.Struct({
   ),
   metadata: Schema.optional(Schema.Record(Schema.String, Schema.Any)),
 }).annotate({ identifier: "SessionV1.TextPart" })
+/** TextPart — documented for Open MAGO Kit API/type reference. */
 export type TextPart = Types.DeepMutable<Schema.Schema.Type<typeof TextPart>>
 
+/** ReasoningPart — documented for Open MAGO Kit API/type reference. */
 export const ReasoningPart = Schema.Struct({
   ...partBase,
   type: Schema.Literal("reasoning"),
@@ -125,6 +154,7 @@ export const ReasoningPart = Schema.Struct({
     end: Schema.optional(NonNegativeInt),
   }),
 }).annotate({ identifier: "SessionV1.ReasoningPart" })
+/** ReasoningPart — documented for Open MAGO Kit API/type reference. */
 export type ReasoningPart = Types.DeepMutable<Schema.Schema.Type<typeof ReasoningPart>>
 
 const filePartSourceBase = {
@@ -135,18 +165,22 @@ const filePartSourceBase = {
   }).annotate({ identifier: "SessionV1.FilePartSourceText" }),
 }
 
+/** Range — documented for Open MAGO Kit API/type reference. */
 export const Range = Schema.Struct({
   start: Schema.Struct({ line: NonNegativeInt, character: NonNegativeInt }),
   end: Schema.Struct({ line: NonNegativeInt, character: NonNegativeInt }),
 }).annotate({ identifier: "SessionV1.Range" })
+/** Range — documented for Open MAGO Kit API/type reference. */
 export type Range = typeof Range.Type
 
+/** FileSource — documented for Open MAGO Kit API/type reference. */
 export const FileSource = Schema.Struct({
   ...filePartSourceBase,
   type: Schema.Literal("file"),
   path: Schema.String,
 }).annotate({ identifier: "SessionV1.FileSource" })
 
+/** SymbolSource — documented for Open MAGO Kit API/type reference. */
 export const SymbolSource = Schema.Struct({
   ...filePartSourceBase,
   type: Schema.Literal("symbol"),
@@ -156,6 +190,7 @@ export const SymbolSource = Schema.Struct({
   kind: NonNegativeInt,
 }).annotate({ identifier: "SessionV1.SymbolSource" })
 
+/** ResourceSource — documented for Open MAGO Kit API/type reference. */
 export const ResourceSource = Schema.Struct({
   ...filePartSourceBase,
   type: Schema.Literal("resource"),
@@ -163,11 +198,13 @@ export const ResourceSource = Schema.Struct({
   uri: Schema.String,
 }).annotate({ identifier: "SessionV1.ResourceSource" })
 
+/** FilePartSource — documented for Open MAGO Kit API/type reference. */
 export const FilePartSource = Schema.Union([FileSource, SymbolSource, ResourceSource]).annotate({
   discriminator: "type",
   identifier: "SessionV1.FilePartSource",
 })
 
+/** FilePart — documented for Open MAGO Kit API/type reference. */
 export const FilePart = Schema.Struct({
   ...partBase,
   type: Schema.Literal("file"),
@@ -176,8 +213,10 @@ export const FilePart = Schema.Struct({
   url: Schema.String,
   source: Schema.optional(FilePartSource),
 }).annotate({ identifier: "SessionV1.FilePart" })
+/** FilePart — documented for Open MAGO Kit API/type reference. */
 export type FilePart = Types.DeepMutable<Schema.Schema.Type<typeof FilePart>>
 
+/** AgentPart — documented for Open MAGO Kit API/type reference. */
 export const AgentPart = Schema.Struct({
   ...partBase,
   type: Schema.Literal("agent"),
@@ -190,8 +229,10 @@ export const AgentPart = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "SessionV1.AgentPart" })
+/** AgentPart — documented for Open MAGO Kit API/type reference. */
 export type AgentPart = Types.DeepMutable<Schema.Schema.Type<typeof AgentPart>>
 
+/** CompactionPart — documented for Open MAGO Kit API/type reference. */
 export const CompactionPart = Schema.Struct({
   ...partBase,
   type: Schema.Literal("compaction"),
@@ -199,8 +240,10 @@ export const CompactionPart = Schema.Struct({
   overflow: Schema.optional(Schema.Boolean),
   tail_start_id: Schema.optional(MessageID),
 }).annotate({ identifier: "SessionV1.CompactionPart" })
+/** CompactionPart — documented for Open MAGO Kit API/type reference. */
 export type CompactionPart = Types.DeepMutable<Schema.Schema.Type<typeof CompactionPart>>
 
+/** SubtaskPart — documented for Open MAGO Kit API/type reference. */
 export const SubtaskPart = Schema.Struct({
   ...partBase,
   type: Schema.Literal("subtask"),
@@ -215,8 +258,10 @@ export const SubtaskPart = Schema.Struct({
   ),
   command: Schema.optional(Schema.String),
 }).annotate({ identifier: "SessionV1.SubtaskPart" })
+/** SubtaskPart — documented for Open MAGO Kit API/type reference. */
 export type SubtaskPart = Types.DeepMutable<Schema.Schema.Type<typeof SubtaskPart>>
 
+/** RetryPart — documented for Open MAGO Kit API/type reference. */
 export const RetryPart = Schema.Struct({
   ...partBase,
   type: Schema.Literal("retry"),
@@ -226,17 +271,21 @@ export const RetryPart = Schema.Struct({
     created: NonNegativeInt,
   }),
 }).annotate({ identifier: "SessionV1.RetryPart" })
+/** RetryPart — documented for Open MAGO Kit API/type reference. */
 export type RetryPart = Omit<Types.DeepMutable<Schema.Schema.Type<typeof RetryPart>>, "error"> & {
   error: APIError
 }
 
+/** StepStartPart — documented for Open MAGO Kit API/type reference. */
 export const StepStartPart = Schema.Struct({
   ...partBase,
   type: Schema.Literal("step-start"),
   snapshot: Schema.optional(Schema.String),
 }).annotate({ identifier: "SessionV1.StepStartPart" })
+/** StepStartPart — documented for Open MAGO Kit API/type reference. */
 export type StepStartPart = Types.DeepMutable<Schema.Schema.Type<typeof StepStartPart>>
 
+/** StepFinishPart — documented for Open MAGO Kit API/type reference. */
 export const StepFinishPart = Schema.Struct({
   ...partBase,
   type: Schema.Literal("step-finish"),
@@ -254,15 +303,19 @@ export const StepFinishPart = Schema.Struct({
     }),
   }),
 }).annotate({ identifier: "SessionV1.StepFinishPart" })
+/** StepFinishPart — documented for Open MAGO Kit API/type reference. */
 export type StepFinishPart = Types.DeepMutable<Schema.Schema.Type<typeof StepFinishPart>>
 
+/** ToolStatePending — documented for Open MAGO Kit API/type reference. */
 export const ToolStatePending = Schema.Struct({
   status: Schema.Literal("pending"),
   input: Schema.Record(Schema.String, Schema.Any),
   raw: Schema.String,
 }).annotate({ identifier: "SessionV1.ToolStatePending" })
+/** ToolStatePending — documented for Open MAGO Kit API/type reference. */
 export type ToolStatePending = Types.DeepMutable<Schema.Schema.Type<typeof ToolStatePending>>
 
+/** ToolStateRunning — documented for Open MAGO Kit API/type reference. */
 export const ToolStateRunning = Schema.Struct({
   status: Schema.Literal("running"),
   input: Schema.Record(Schema.String, Schema.Any),
@@ -272,8 +325,10 @@ export const ToolStateRunning = Schema.Struct({
     start: NonNegativeInt,
   }),
 }).annotate({ identifier: "SessionV1.ToolStateRunning" })
+/** ToolStateRunning — documented for Open MAGO Kit API/type reference. */
 export type ToolStateRunning = Types.DeepMutable<Schema.Schema.Type<typeof ToolStateRunning>>
 
+/** ToolStateCompleted — documented for Open MAGO Kit API/type reference. */
 export const ToolStateCompleted = Schema.Struct({
   status: Schema.Literal("completed"),
   input: Schema.Record(Schema.String, Schema.Any),
@@ -287,8 +342,10 @@ export const ToolStateCompleted = Schema.Struct({
   }),
   attachments: Schema.optional(Schema.Array(FilePart)),
 }).annotate({ identifier: "SessionV1.ToolStateCompleted" })
+/** ToolStateCompleted — documented for Open MAGO Kit API/type reference. */
 export type ToolStateCompleted = Types.DeepMutable<Schema.Schema.Type<typeof ToolStateCompleted>>
 
+/** ToolStateError — documented for Open MAGO Kit API/type reference. */
 export const ToolStateError = Schema.Struct({
   status: Schema.Literal("error"),
   input: Schema.Record(Schema.String, Schema.Any),
@@ -299,8 +356,10 @@ export const ToolStateError = Schema.Struct({
     end: NonNegativeInt,
   }),
 }).annotate({ identifier: "SessionV1.ToolStateError" })
+/** ToolStateError — documented for Open MAGO Kit API/type reference. */
 export type ToolStateError = Types.DeepMutable<Schema.Schema.Type<typeof ToolStateError>>
 
+/** ToolState — documented for Open MAGO Kit API/type reference. */
 export const ToolState = Schema.Union([
   ToolStatePending,
   ToolStateRunning,
@@ -310,8 +369,10 @@ export const ToolState = Schema.Union([
   discriminator: "status",
   identifier: "SessionV1.ToolState",
 })
+/** ToolState — documented for Open MAGO Kit API/type reference. */
 export type ToolState = ToolStatePending | ToolStateRunning | ToolStateCompleted | ToolStateError
 
+/** ToolPart — documented for Open MAGO Kit API/type reference. */
 export const ToolPart = Schema.Struct({
   ...partBase,
   type: Schema.Literal("tool"),
@@ -320,6 +381,7 @@ export const ToolPart = Schema.Struct({
   state: ToolState,
   metadata: Schema.optional(Schema.Record(Schema.String, Schema.Any)),
 }).annotate({ identifier: "SessionV1.ToolPart" })
+/** ToolPart — documented for Open MAGO Kit API/type reference. */
 export type ToolPart = Omit<Types.DeepMutable<Schema.Schema.Type<typeof ToolPart>>, "state"> & {
   state: ToolState
 }
@@ -329,6 +391,7 @@ const messageBase = {
   sessionID: partBase.sessionID,
 }
 
+/** User — documented for Open MAGO Kit API/type reference. */
 export const User = Schema.Struct({
   ...messageBase,
   role: Schema.Literal("user"),
@@ -352,8 +415,10 @@ export const User = Schema.Struct({
   system: Schema.optional(Schema.String),
   tools: Schema.optional(Schema.Record(Schema.String, Schema.Boolean)),
 }).annotate({ identifier: "SessionV1.UserMessage" })
+/** User — documented for Open MAGO Kit API/type reference. */
 export type User = Types.DeepMutable<Schema.Schema.Type<typeof User>>
 
+/** Part — documented for Open MAGO Kit API/type reference. */
 export const Part = Schema.Union([
   TextPart,
   SubtaskPart,
@@ -368,6 +433,7 @@ export const Part = Schema.Union([
   RetryPart,
   CompactionPart,
 ]).annotate({ discriminator: "type", identifier: "SessionV1.Part" })
+/** Part — documented for Open MAGO Kit API/type reference. */
 export type Part =
   | TextPart
   | SubtaskPart
@@ -394,6 +460,7 @@ const AssistantErrorSchema = Schema.Union([
 ]).annotate({ discriminator: "name" })
 type AssistantError = Schema.Schema.Type<typeof AssistantErrorSchema>
 
+/** TextPartInput — documented for Open MAGO Kit API/type reference. */
 export const TextPartInput = Schema.Struct({
   id: Schema.optional(PartID),
   type: Schema.Literal("text"),
@@ -408,8 +475,10 @@ export const TextPartInput = Schema.Struct({
   ),
   metadata: Schema.optional(Schema.Record(Schema.String, Schema.Any)),
 }).annotate({ identifier: "SessionV1.TextPartInput" })
+/** TextPartInput — documented for Open MAGO Kit API/type reference. */
 export type TextPartInput = Types.DeepMutable<Schema.Schema.Type<typeof TextPartInput>>
 
+/** FilePartInput — documented for Open MAGO Kit API/type reference. */
 export const FilePartInput = Schema.Struct({
   id: Schema.optional(PartID),
   type: Schema.Literal("file"),
@@ -418,8 +487,10 @@ export const FilePartInput = Schema.Struct({
   url: Schema.String,
   source: Schema.optional(FilePartSource),
 }).annotate({ identifier: "SessionV1.FilePartInput" })
+/** FilePartInput — documented for Open MAGO Kit API/type reference. */
 export type FilePartInput = Types.DeepMutable<Schema.Schema.Type<typeof FilePartInput>>
 
+/** AgentPartInput — documented for Open MAGO Kit API/type reference. */
 export const AgentPartInput = Schema.Struct({
   id: Schema.optional(PartID),
   type: Schema.Literal("agent"),
@@ -432,8 +503,10 @@ export const AgentPartInput = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "SessionV1.AgentPartInput" })
+/** AgentPartInput — documented for Open MAGO Kit API/type reference. */
 export type AgentPartInput = Types.DeepMutable<Schema.Schema.Type<typeof AgentPartInput>>
 
+/** SubtaskPartInput — documented for Open MAGO Kit API/type reference. */
 export const SubtaskPartInput = Schema.Struct({
   id: Schema.optional(PartID),
   type: Schema.Literal("subtask"),
@@ -448,8 +521,10 @@ export const SubtaskPartInput = Schema.Struct({
   ),
   command: Schema.optional(Schema.String),
 }).annotate({ identifier: "SessionV1.SubtaskPartInput" })
+/** SubtaskPartInput — documented for Open MAGO Kit API/type reference. */
 export type SubtaskPartInput = Types.DeepMutable<Schema.Schema.Type<typeof SubtaskPartInput>>
 
+/** Assistant — documented for Open MAGO Kit API/type reference. */
 export const Assistant = Schema.Struct({
   ...messageBase,
   role: Schema.Literal("assistant"),
@@ -483,11 +558,14 @@ export const Assistant = Schema.Struct({
   variant: Schema.optional(Schema.String),
   finish: Schema.optional(Schema.String),
 }).annotate({ identifier: "SessionV1.AssistantMessage" })
+/** Assistant — documented for Open MAGO Kit API/type reference. */
 export type Assistant = Omit<Types.DeepMutable<Schema.Schema.Type<typeof Assistant>>, "error"> & {
   error?: AssistantError
 }
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Schema.Union([User, Assistant]).annotate({ discriminator: "role", identifier: "SessionV1.Message" })
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = User | Assistant
 
 const options = {
@@ -531,6 +609,7 @@ const SessionModel = Schema.Struct({
   variant: optional(Schema.String),
 })
 
+/** SessionInfo — documented for Open MAGO Kit API/type reference. */
 export const SessionInfo = Schema.Struct({
   id: SessionID,
   slug: Schema.String,
@@ -557,6 +636,7 @@ export const SessionInfo = Schema.Struct({
   permission: optional(PermissionV1.Ruleset),
   revert: optional(SessionRevert),
 }).annotate({ identifier: "SessionV1.Info" })
+/** SessionInfo — documented for Open MAGO Kit API/type reference. */
 export type SessionInfo = typeof SessionInfo.Type
 
 const events = {
@@ -620,6 +700,7 @@ const events = {
   }),
 }
 
+/** PartDelta — documented for Open MAGO Kit API/type reference. */
 export const PartDelta = ephemeral({
   type: "message.part.delta",
   schema: {
@@ -631,6 +712,7 @@ export const PartDelta = ephemeral({
   },
 })
 
+/** Diff — documented for Open MAGO Kit API/type reference. */
 export const Diff = ephemeral({
   type: "session.diff",
   schema: {
@@ -639,6 +721,7 @@ export const Diff = ephemeral({
   },
 })
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export const Error = ephemeral({
   type: "session.error",
   schema: {
@@ -647,6 +730,7 @@ export const Error = ephemeral({
   },
 })
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = {
   ...events,
   PartDelta,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/tool-status-title-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long the width and crossfade transitions keep both titles mounted. */
 export const TOOL_STATUS_ANIMATION_MS = 600
 
@@ -28,6 +34,7 @@ export type ToolStatusTitleState =
   | (Shared & { readonly status: "animating"; readonly attempt: number; readonly width: string })
   | { readonly status: "disposed" }
 
+/** ToolStatusTitleEvent — documented for Open MAGO Kit API/type reference. */
 export type ToolStatusTitleEvent =
   | {
       readonly type: "sync"
@@ -47,14 +54,18 @@ export type ToolStatusTitleEvent =
   | { readonly type: "settled"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** DISPOSED_TOOL_STATUS_TITLE_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_TOOL_STATUS_TITLE_STATE: ToolStatusTitleState = Object.freeze({ status: "disposed" })
 
+/** DISPOSED_TOOL_STATUS_TITLE_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_TOOL_STATUS_TITLE_EVENT: ToolStatusTitleEvent = Object.freeze({ type: "disposed" })
 
+/** createToolStatusTitleState — documented for Open MAGO Kit API/type reference. */
 export function createToolStatusTitleState(input: Shared): ToolStatusTitleState {
   return { status: "idle", active: input.active, mode: input.mode, text: input.text, attempts: 0 }
 }
 
+/** transitionToolStatusTitle — documented for Open MAGO Kit API/type reference. */
 export function transitionToolStatusTitle(
   state: ToolStatusTitleState,
   event: ToolStatusTitleEvent,
@@ -104,6 +115,7 @@ export function transitionToolStatusTitle(
   return { status: "idle", active: state.active, mode: state.mode, text: state.text, attempts: state.attempt }
 }
 
+/** viewToolStatusTitle — documented for Open MAGO Kit API/type reference. */
 export function viewToolStatusTitle(state: ToolStatusTitleState) {
   if (state.status === "disposed")
     return { active: false, animating: false, width: undefined, showActive: false, showDone: true }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/plugin/shell.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigShellPlugin from "./shell.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -6,6 +12,7 @@ import { Config } from "../../config.js"
 import { ShellSelect } from "../../shell/select.js"
 import { ConfigEntryObserver } from "./entry-observer.js"
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.config.shell",
   effect: Effect.fn(function* (ctx) {

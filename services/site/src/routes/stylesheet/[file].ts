@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/routes/stylesheet/[file].ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { APIEvent } from "@solidjs/start/server"
 import { assets } from "#resource"
 import { edgeCache } from "~/lib/edge-cache"
@@ -9,6 +15,7 @@ import { edgeCache } from "~/lib/edge-cache"
 // result never changes and is cached for a year, by browsers and at the edge.
 const name = /^[\w-]+$/
 
+/** GET — documented for Open MAGO Kit API/type reference. */
 export async function GET(event: APIEvent) {
   const url = new URL(event.request.url)
   const file = url.pathname.slice("/stylesheet/".length)

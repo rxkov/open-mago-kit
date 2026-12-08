@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/run/noninteractive.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, mock, spyOn, test } from "bun:test"
 import {
   ClientError,

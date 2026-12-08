@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileDiffInfo } from "@opencode/client/promise"
 
 /** How long a diff request may run before the review shows it failed, so a wedged server never loads forever. */
@@ -36,6 +42,7 @@ export type ReviewDiffContext =
       readonly cached?: ReviewDiffRows
     }
 
+/** ReviewDiffFailure — documented for Open MAGO Kit API/type reference. */
 export type ReviewDiffFailure = { readonly type: "rejected"; readonly message: string } | { readonly type: "timeout" }
 
 type Link = {
@@ -46,6 +53,7 @@ type Link = {
   readonly attempt: number
 }
 
+/** ReviewDiffState — documented for Open MAGO Kit API/type reference. */
 export type ReviewDiffState =
   | { readonly status: "waiting"; readonly attempt: number }
   | { readonly status: "no-vcs"; readonly attempt: number }
@@ -60,6 +68,7 @@ export type ReviewDiffState =
   | (Link & { readonly status: "error"; readonly failure: ReviewDiffFailure })
   | { readonly status: "disposed"; readonly attempt: number }
 
+/** ReviewDiffEvent — documented for Open MAGO Kit API/type reference. */
 export type ReviewDiffEvent =
   | { readonly type: "context.changed"; readonly context: ReviewDiffContext }
   /** The side region opened on a wide screen; loads the changes once so the review tab can count them. */
@@ -73,10 +82,12 @@ export type ReviewDiffEvent =
   | { readonly type: "fetch.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** ReviewDiffEffect — documented for Open MAGO Kit API/type reference. */
 export type ReviewDiffEffect =
   /** Starts a request, replacing any running one. */
   { readonly type: "fetch"; readonly target: ReviewDiffTarget; readonly attempt: number } | { readonly type: "abort" }
 
+/** ReviewDiffTransition — documented for Open MAGO Kit API/type reference. */
 export type ReviewDiffTransition = { readonly state: ReviewDiffState; readonly effects: readonly ReviewDiffEffect[] }
 
 /** What the review panel shows. */
@@ -89,6 +100,7 @@ export type ReviewDiffView =
 
 type Linked = Extract<ReviewDiffState, Link>
 
+/** INITIAL_REVIEW_DIFF_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_REVIEW_DIFF_STATE: ReviewDiffState = { status: "waiting", attempt: 0 }
 
 const LOADING: ReviewDiffView = { status: "loading" }
@@ -101,6 +113,7 @@ const NONE: readonly ReviewDiffEffect[] = []
 
 const ABORT: readonly ReviewDiffEffect[] = [{ type: "abort" }]
 
+/** transitionReviewDiff — documented for Open MAGO Kit API/type reference. */
 export function transitionReviewDiff(state: ReviewDiffState, event: ReviewDiffEvent): ReviewDiffTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -159,6 +172,7 @@ export function transitionReviewDiff(state: ReviewDiffState, event: ReviewDiffEv
   })
 }
 
+/** reviewDiffView — documented for Open MAGO Kit API/type reference. */
 export function reviewDiffView(state: ReviewDiffState): ReviewDiffView {
   if (state.status === "offline") return OFFLINE
 
@@ -179,6 +193,7 @@ export function reviewDiffReady(state: ReviewDiffState) {
   return state.status === "ready" || state.status === "refreshing" || state.status === "no-vcs"
 }
 
+/** sameReviewDiffTarget — documented for Open MAGO Kit API/type reference. */
 export function sameReviewDiffTarget(a: ReviewDiffTarget, b: ReviewDiffTarget) {
   if (a.kind === "turn") return b.kind === "turn" && a.serverID === b.serverID && a.sessionID === b.sessionID
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/minimax.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import type { ProviderPackage } from "../provider-package.js"
 import { AnthropicMessages } from "../protocols/anthropic-messages.js"
@@ -21,14 +27,17 @@ import {
 } from "../schema/index.js"
 import { bearerRouteDefaults, toConfig } from "./settings.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("minimax")
 
+/** MessagesOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type MessagesOptionsInput = {
   /** M3 defaults to disabled; M2.x always thinks. */
   readonly thinking?: { readonly type: "adaptive" | "disabled" }
   readonly metadata?: AnthropicMessages.OptionsInput["metadata"]
 }
 
+/** ChatOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type ChatOptionsInput = {
   /** M3 defaults to adaptive; M2.x always thinks. */
   readonly thinking?: { readonly type: "adaptive" | "disabled" | (string & {}) }
@@ -36,13 +45,16 @@ export type ChatOptionsInput = {
   readonly reasoningSplit?: boolean
 }
 
+/** ResponsesOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type ResponsesOptionsInput = {
   /** M3 defaults to none. Other supported values enable thinking without changing its depth. */
   readonly reasoningEffort?: "none" | "minimal" | "low" | "medium" | "high" | (string & {})
 }
 
+/** ProviderOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type ProviderOptionsInput = MessagesOptionsInput | ChatOptionsInput | ResponsesOptionsInput
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = Omit<RequestOptions, "providerOptions"> &
   ProviderAuthOption<"optional"> & {
     /** Overrides the selected API's base URL, including its version prefix. */
@@ -50,12 +62,14 @@ export type Config = Omit<RequestOptions, "providerOptions"> &
     readonly providerOptions?: ProviderOptionsInput
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings<Options = MessagesOptionsInput> = ProviderPackage.Settings &
   Options & {
     readonly apiKey?: string | false
     readonly baseURL?: string
   }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { MiniMaxImageOptions, MiniMaxVideoOptions }
 
 const ChatOptions = Schema.Struct({
@@ -114,8 +128,10 @@ const responsesRoute = Route.make({
   framing: Framing.sse,
 })
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [messagesRoute, chatRoute, responsesRoute]
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   const defaults = bearerRouteDefaults(input, "MINIMAX_API_KEY")
   const messages = (modelID: string | ModelID) =>
@@ -140,23 +156,32 @@ export const configure = (input: Config = {}) => {
   return { id, model: messages, messages, chat, responses, image, video, configure }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = configure()
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings<MessagesOptionsInput>, MessagesOptionsInput> = (modelID, settings) =>
   configure(toConfig(settings)).model(modelID)
+/** imageModel — documented for Open MAGO Kit API/type reference. */
 export const imageModel = (modelID: string, settings?: Settings<MiniMaxImageOptions>) => {
   const input = toConfig<Settings<{}>>(settings)
   return configure(input).image(modelID, input.providerOptions)
 }
+/** videoModel — documented for Open MAGO Kit API/type reference. */
 export const videoModel = (modelID: string, settings?: Settings<MiniMaxVideoOptions>) => {
   const input = toConfig<Settings<{}>>(settings)
   return configure(input).video(modelID, input.providerOptions)
 }
 
+/** messages — documented for Open MAGO Kit API/type reference. */
 export const messages = provider.messages
+/** chat — documented for Open MAGO Kit API/type reference. */
 export const chat = provider.chat
+/** responses — documented for Open MAGO Kit API/type reference. */
 export const responses = provider.responses
+/** image — documented for Open MAGO Kit API/type reference. */
 export const image = provider.image
+/** video — documented for Open MAGO Kit API/type reference. */
 export const video = provider.video
 
 export * as MiniMax from "./minimax.js"

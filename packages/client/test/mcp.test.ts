@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/test/mcp.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, jest, test } from "bun:test"
 import { Client, type JSONRPCMessage, type Transport } from "@modelcontextprotocol/client"
 import type { ServerWebSocket } from "bun"

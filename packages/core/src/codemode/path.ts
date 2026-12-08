@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/codemode/path.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as CodeModePath from "./path.js"
 
 import { Extension } from "@opencode/codemode"

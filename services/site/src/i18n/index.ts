@@ -1,10 +1,18 @@
+/**
+ * @file services/site/src/i18n/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import { isServer } from "solid-js/web"
 import { parseLocale, type Locale } from "~/lib/language"
 import type { dict as en } from "~/i18n/en"
 import { tables } from "~/i18n/tables"
 
+/** Key — documented for Open MAGO Kit API/type reference. */
 export type Key = keyof typeof en
+/** Dict — documented for Open MAGO Kit API/type reference. */
 export type Dict = Record<Key, string>
 
 /** Some of a language's strings: dictionary keys, areas of page copy, and the keys still in English. */
@@ -89,6 +97,7 @@ export function i18n(locale: Locale): Dict {
   return stores[locale]?.dict as Dict
 }
 
+/** Translate — documented for Open MAGO Kit API/type reference. */
 export type Translate = (key: Key, params?: Record<string, string | number>) => string
 
 /** Translation outside the I18n context, for server routes that render page copy. */
@@ -96,6 +105,7 @@ export function translator(locale: Locale): Translate {
   return (key, params) => interpolate(lookup(locale, key), params)
 }
 
+/** interpolate — documented for Open MAGO Kit API/type reference. */
 export function interpolate(text: string, params?: Record<string, string | number>) {
   if (!params) return text
   return text.replace(/\{\{(\w+)\}\}/g, (raw, key) => {

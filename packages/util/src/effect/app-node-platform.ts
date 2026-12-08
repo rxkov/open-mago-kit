@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/effect/app-node-platform.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Deep imports: the @effect/platform-node barrel eagerly pulls in undici,
 // ioredis, and node:sqlite, which runtimes such as workerd cannot load.
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem"
@@ -6,9 +12,12 @@ import { Effect, FileSystem, Layer, Path } from "effect"
 import { FetchHttpClient, HttpClient } from "effect/http"
 import { makeGlobalNode } from "./app-node.js"
 
+/** filesystem — documented for Open MAGO Kit API/type reference. */
 export const filesystem = makeGlobalNode({ service: FileSystem.FileSystem, layer: NodeFileSystem.layer, deps: [] })
+/** path — documented for Open MAGO Kit API/type reference. */
 export const path = makeGlobalNode({ service: Path.Path, layer: NodePath.layer, deps: [] })
 // `RequestInfo | URL`, spelled out because not every runtime declares `RequestInfo` globally.
+/** Fetch — documented for Open MAGO Kit API/type reference. */
 export type Fetch = (input: Request | string | URL, init?: RequestInit) => Promise<Response>
 /**
  * The fetch behind `httpClient`, AI SDK providers and remote MCP servers: `fetch` when given, so an embedder can route requests through
@@ -22,8 +31,10 @@ export const fetchLayer = (fetch?: Fetch) =>
       return fetch ? (fetch as typeof globalThis.fetch) : yield* FetchHttpClient.Fetch
     }),
   )
+/** httpFetch — documented for Open MAGO Kit API/type reference. */
 export const httpFetch = makeGlobalNode({ service: FetchHttpClient.Fetch, layer: fetchLayer(), deps: [] })
 // Provided per request, so a caller's context can't swap `httpFetch` for another fetch.
+/** httpClient — documented for Open MAGO Kit API/type reference. */
 export const httpClient = makeGlobalNode({
   service: HttpClient.HttpClient,
   layer: Layer.effect(

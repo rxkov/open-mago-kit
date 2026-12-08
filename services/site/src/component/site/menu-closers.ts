@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/menu-closers.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Every open menu's close, so one call closes them all (menu-open.ts's closeAllMenus in the app,
 // src/client/menus.ts's closeMenus on the static pages). No Solid here, so both share one list, and
 // the Solid overlays a static page mounts close with its own menus.

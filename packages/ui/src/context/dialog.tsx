@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/context/dialog.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   type Accessor,
   createContext,
@@ -32,6 +38,7 @@ import {
 
 type DialogElement = () => JSX.Element
 
+/** FocusReturn — documented for Open MAGO Kit API/type reference. */
 export type FocusReturn = { element: HTMLElement; visible: boolean; range?: Range }
 
 /** What an open mounts: its content, the owner it renders under, and who hears that it closed. */
@@ -61,6 +68,7 @@ const LayerContext = createContext<{
   container?: HTMLElement
 }>()
 
+/** useDialogLayer — documented for Open MAGO Kit API/type reference. */
 export function useDialogLayer() {
   return useContext(LayerContext)
 }
@@ -324,6 +332,7 @@ export function DialogProvider(props: ParentProps<{ container?: HTMLElement }>) 
   )
 }
 
+/** useDialog — documented for Open MAGO Kit API/type reference. */
 export function useDialog() {
   const ctx = useContext(Context)
   const layer = useContext(LayerContext)

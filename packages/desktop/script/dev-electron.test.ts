@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/script/dev-electron.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { DEV_ELECTRON_ENTRY, withDevElectronEntry } from "./dev-electron"
 

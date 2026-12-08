@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/composer-lane.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, type ParentProps } from "solid-js"
 import { useLanguage } from "@/runtime/i18n/language"
 import { useSettings } from "@/settings/model"
@@ -25,6 +31,7 @@ export function composerLanePlacement(alignment: "center" | "start" | "end") {
 
 // The pills float out of flow in a lane the timeline reserves at its tail, so coming and going never resizes the
 // composer region or moves the timeline. Every pill shares the lane's one row.
+/** SessionComposerLane — documented for Open MAGO Kit API/type reference. */
 export function SessionComposerLane(props: ParentProps) {
   const alignment = useComposerLaneAlignment()
 

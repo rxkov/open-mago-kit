@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/tab-strip.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   createComputed,
   createEffect,
@@ -61,8 +67,10 @@ import type { SessionInfo } from "@opencode/client/promise"
 
 const IS_MAC = typeof navigator !== "undefined" && /(Mac|iPod|iPhone|iPad)/.test(navigator.platform)
 
+/** previousSessionCommand — documented for Open MAGO Kit API/type reference. */
 export const previousSessionCommand = { id: "session.previous", keybind: "alt+arrowup" }
 
+/** nextSessionCommand — documented for Open MAGO Kit API/type reference. */
 export const nextSessionCommand = { id: "session.next", keybind: "alt+arrowdown" }
 
 // A row the For loop still renders for a tab just removed from the strip.
@@ -639,6 +647,7 @@ function DraftTabSlot(
   )
 }
 
+/** TabStripSection — documented for Open MAGO Kit API/type reference. */
 export type TabStripSection = {
   key: string
   /** Open tabs shown in this section, in display order. */
@@ -657,6 +666,7 @@ export type TabStripSection = {
   }
 }
 
+/** CustomVerticalDragBinding — documented for Open MAGO Kit API/type reference. */
 export type CustomVerticalDragBinding = {
   isDraggingStrip: () => boolean
   isDraggingTab: (key: string) => boolean
@@ -671,6 +681,7 @@ export type CustomVerticalDragBinding = {
   onScroll: (listEl: HTMLDivElement) => void
 }
 
+/** TabStripLeading — documented for Open MAGO Kit API/type reference. */
 export type TabStripLeading = {
   content: JSX.Element
   /** Row keys in display order, in `tabKey` form so the current tab can match one. */
@@ -679,6 +690,7 @@ export type TabStripLeading = {
   navigate: (key: string, reveal: boolean) => void
 }
 
+/** TitlebarTabStrip — documented for Open MAGO Kit API/type reference. */
 export function TitlebarTabStrip(props: {
   orientation?: "horizontal" | "vertical"
   highlightActive?: boolean

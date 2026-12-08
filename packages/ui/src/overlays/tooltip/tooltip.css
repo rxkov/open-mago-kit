@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/ui/src/overlays/tooltip/tooltip.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-component="tooltip-v2-trigger"] {
   display: flex;
 }

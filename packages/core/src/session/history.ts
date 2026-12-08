@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/history.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { and, asc, desc, eq, gte, inArray, lt, or, sql } from "drizzle-orm"
 import { Message } from "@opencode/ai/effect"
 import { Effect, Option, Schema } from "effect"
@@ -22,6 +28,7 @@ const decodeSync = Schema.decodeUnknownSync(SessionMessage.Info)
 const decodeStoredUser = Schema.decodeUnknownEffect(SessionStored.User)
 const decodeMedia = Schema.decodeUnknownEffect(SessionMessage.MediaInfo)
 const decodePartSync = Schema.decodeUnknownSync(SessionMessage.AssistantContent)
+/** encodePart — documented for Open MAGO Kit API/type reference. */
 export const encodePart = Schema.encodeSync(SessionMessage.AssistantContent)
 
 /**
@@ -130,9 +137,11 @@ const rowInput = (row: typeof SessionMessageTable.$inferSelect) => ({
   type: row.type,
 })
 
+/** decodePartRowSync — documented for Open MAGO Kit API/type reference. */
 export const decodePartRowSync = (row: typeof SessionPartTable.$inferSelect) =>
   decodePartSync(SessionLegacy.part({ ...row.data, type: row.type }))
 
+/** decodeMessageRowSync — documented for Open MAGO Kit API/type reference. */
 export const decodeMessageRowSync = (row: typeof SessionMessageTable.$inferSelect) => decodeSync(rowInput(row))
 
 const decodeError = (row: typeof SessionMessageTable.$inferSelect) => () =>
@@ -141,6 +150,7 @@ const decodeError = (row: typeof SessionMessageTable.$inferSelect) => () =>
     messageID: row.id,
   })
 
+/** decodeMessageRow — documented for Open MAGO Kit API/type reference. */
 export const decodeMessageRow = (row: typeof SessionMessageTable.$inferSelect) =>
   decode(rowInput(row)).pipe(Effect.mapError(decodeError(row)))
 
@@ -279,6 +289,7 @@ const withRecentText = Effect.fnUntraced(function* (
   return [{ ...first, message: { ...compaction, metadata: { ...compaction.metadata, recent } } }, ...entries.slice(1)]
 })
 
+/** load — documented for Open MAGO Kit API/type reference. */
 export const load = Effect.fn("SessionHistory.load")(function* (
   db: DatabaseService,
   sessionID: SessionSchema.ID,
@@ -287,6 +298,7 @@ export const load = Effect.fn("SessionHistory.load")(function* (
   return (yield* messageEntries(db, sessionID, boundary)).map((entry) => entry.message)
 })
 
+/** entriesForRunner — documented for Open MAGO Kit API/type reference. */
 export const entriesForRunner = Effect.fn("SessionHistory.entriesForRunner")(function* (
   db: DatabaseService,
   sessionID: SessionSchema.ID,
@@ -306,6 +318,7 @@ export const entriesForRunner = Effect.fn("SessionHistory.entriesForRunner")(fun
     .pipe(Effect.orDie)
 })
 
+/** preview — documented for Open MAGO Kit API/type reference. */
 export const preview = Effect.fn("SessionHistory.preview")(function* (
   db: DatabaseService,
   sessionID: SessionSchema.ID,

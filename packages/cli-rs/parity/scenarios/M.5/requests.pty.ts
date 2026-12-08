@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.5/requests.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A running child waits on a permission and a form of no session waits at the session's location when mini opens.
 // The child's permission takes over; Allow once answers it under the child's session. The global form follows;
 // its answer goes to `session/global` with the location in a header, and the server's events take both away.

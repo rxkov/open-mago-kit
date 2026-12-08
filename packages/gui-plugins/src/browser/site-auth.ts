@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/site-auth.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Which HTTP authentication challenges the pane asks the user about, following Chrome's rules against phishing: a site
 // may ask for the page the user opens and for its own resources, never for another origin's resource embedded in it.
 
@@ -6,6 +12,7 @@ export const MAX_SIGN_IN_ATTEMPTS = 3
 
 const schemes = ["basic", "digest", "ntlm", "negotiate"]
 
+/** Challenge — documented for Open MAGO Kit API/type reference. */
 export type Challenge = {
   /** The challenged request's address. */
   readonly url: string
@@ -16,6 +23,7 @@ export type Challenge = {
   readonly first: boolean
 }
 
+/** ChallengeContext — documented for Open MAGO Kit API/type reference. */
 export type ChallengeContext = {
   /** The tab's committed top-level origin. */
   readonly top: string

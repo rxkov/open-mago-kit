@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/session-run-coordinator.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Cause, Deferred, Effect, Exit, Fiber, Layer } from "effect"
 import { SessionInbox } from "@opencode/core/session/inbox"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/motion/core.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, it, mock, spyOn } from "bun:test"
 import { Spring } from "./spring"
 import { createFrameLoop } from "./loop"

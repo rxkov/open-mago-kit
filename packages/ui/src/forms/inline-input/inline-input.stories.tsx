@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/forms/inline-input/inline-input.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { InlineInput, type InlineInputProps } from "./inline-input"
 
 const docs = `### Overview
@@ -32,6 +38,8 @@ export default {
   parameters: { docs: { description: { component: docs } } },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {}
 
+/** FixedWidth — documented for Open MAGO Kit API/type reference. */
 export const FixedWidth = { args: { placeholder: "", value: "80px", width: "80px" } }

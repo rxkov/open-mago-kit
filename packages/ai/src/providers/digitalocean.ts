@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/digitalocean.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ProviderPackage } from "../provider-package.js"
 import { OpenAIChat } from "../protocols/openai-chat.js"
 import { OpenAIEmbeddings } from "../protocols/openai-embeddings.js"
@@ -15,18 +21,22 @@ import type { OpenAIProviderOptionsInput } from "./openai-options.js"
 import type { OpenResponsesProviderOptionsInput } from "./open-responses-options.js"
 import { bearerRouteDefaults } from "./settings.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("digitalocean")
 const baseURL = "https://inference.do-ai.run/v1"
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = Omit<RequestOptions, "providerOptions"> &
   ProviderAuthOption<"optional"> & {
     readonly baseURL?: string
     readonly providerOptions?: OpenAIProviderOptionsInput | OpenResponsesProviderOptionsInput
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings<Options = OpenAIProviderOptionsInput> = ProviderPackage.Settings &
   Options & { readonly apiKey?: string | false }
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = Protocol.make({
   id: "digitalocean-chat",
   body: {
@@ -36,6 +46,7 @@ export const protocol = Protocol.make({
   stream: OpenAIChat.protocol.stream,
 })
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export const route = Route.make({
   id: "digitalocean",
   provider: id,
@@ -55,8 +66,10 @@ const responsesRoute = Route.make({
   options: { providerOptions: { store: false, include: ["reasoning.encrypted_content"] } },
 })
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [route, responsesRoute]
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   const options = bearerRouteDefaults(
     input,
@@ -104,28 +117,39 @@ export const configure = (input: Config = {}) => {
   }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = configure()
+/** decision — documented for Open MAGO Kit API/type reference. */
 export const decision = provider.decision
+/** embedding — documented for Open MAGO Kit API/type reference. */
 export const embedding = provider.embedding
+/** image — documented for Open MAGO Kit API/type reference. */
 export const image = provider.image
+/** chat — documented for Open MAGO Kit API/type reference. */
 export const chat = provider.chat
+/** responses — documented for Open MAGO Kit API/type reference. */
 export const responses = provider.responses
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, OpenAIProviderOptionsInput> = (modelID, settings) =>
   configure(config(settings)).model(modelID)
+/** responsesModel — documented for Open MAGO Kit API/type reference. */
 export const responsesModel: ProviderPackage.Model<
   Settings<OpenResponsesProviderOptionsInput>,
   OpenResponsesProviderOptionsInput
 > = (modelID, settings) => configure(config(settings)).responses(modelID)
+/** imageModel — documented for Open MAGO Kit API/type reference. */
 export const imageModel = (modelID: string, settings?: Settings) => {
   const input = config(settings)
   return configure(input).image(modelID, input.providerOptions)
 }
+/** decisionModel — documented for Open MAGO Kit API/type reference. */
 export const decisionModel = (modelID: string, settings?: Settings) => {
   const input = config(settings)
   return configure(input).decision(modelID, input.providerOptions)
 }
 
+/** embeddingModel — documented for Open MAGO Kit API/type reference. */
 export const embeddingModel = (modelID: string, settings?: Settings) => {
   const input = config(settings)
   return configure(input).embedding(modelID, input.providerOptions)

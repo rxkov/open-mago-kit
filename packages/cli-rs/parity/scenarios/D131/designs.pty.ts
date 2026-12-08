@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/D131/designs.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // D131: with the config a release starts with. Since #64988 TS draws the new designs there too, the only ones Rust
 // draws (X02): the palette searches in its title row ("Search commands") and `/debug` copies with `c` in both.
 import { definePty } from "../../pty/run"

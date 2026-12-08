@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/component-tests/session-review-comments.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 // Selecting text to copy it used to open the comment editor and move focus into it.

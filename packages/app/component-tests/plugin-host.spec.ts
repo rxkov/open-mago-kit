@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/plugin-host.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Component, Owner } from "solid-js"
 import type { PluginInfo } from "@opencode/client/promise"
 import type {

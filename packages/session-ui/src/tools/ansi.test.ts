@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/tools/ansi.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { stripAnsi } from "./ansi"
 

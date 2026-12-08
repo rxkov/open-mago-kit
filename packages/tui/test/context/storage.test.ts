@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/context/storage.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, expect, spyOn, test } from "bun:test"
 import * as fs from "fs"
 import { mkdtempSync, rmSync } from "fs"

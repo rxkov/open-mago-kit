@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/islands/wordmark.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { siteSettings } from "~/component/site/settings"
 import { wordmark } from "~/component/site/wordmark"
 import { $, html, site, t } from "../dom"

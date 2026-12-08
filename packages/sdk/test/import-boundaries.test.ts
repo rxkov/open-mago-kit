@@ -1,3 +1,9 @@
+/**
+ * @file packages/sdk/test/import-boundaries.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { join, resolve, sep } from "node:path"
 

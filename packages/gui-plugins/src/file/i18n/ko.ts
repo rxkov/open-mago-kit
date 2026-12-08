@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/ko.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "모든 파일",
   "tab.notFound": "파일을 찾을 수 없습니다: {{name}}",

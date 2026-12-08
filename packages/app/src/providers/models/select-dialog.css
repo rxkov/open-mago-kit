@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/app/src/providers/models/select-dialog.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-slot="mobile-drawer-content"]:has([data-slot="model-selector-drawer"]) {
   padding-left: 0;
   padding-right: 0;

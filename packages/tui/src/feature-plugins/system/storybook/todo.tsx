@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/storybook/todo.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Plugin } from "@opencode/plugin/tui"
 import type { SessionMessageInfo } from "@opencode/client"
 import { useTerminalDimensions } from "@opentui/solid"
@@ -159,6 +165,7 @@ function TodoStory(props: { context: Plugin.Context }) {
   )
 }
 
+/** todoStory — documented for Open MAGO Kit API/type reference. */
 export const todoStory: Story = {
   id: "todo",
   title: "Todo sidebar",

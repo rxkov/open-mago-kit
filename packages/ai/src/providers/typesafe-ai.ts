@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/typesafe-ai.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   mergeTransport,
   ProviderID,
@@ -10,16 +16,20 @@ import { AuthOptions, type ProviderAuthOption } from "../route/auth-options.js"
 import { SystemOne } from "../protocols/system-one.js"
 import { toConfig } from "./settings.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("typesafe-ai")
 const baseURL = "https://api.typesafe.ai/v1"
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = TransportOptions &
   ProviderAuthOption<"optional"> & {
     readonly baseURL?: string
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = ProviderPackage.Settings & { readonly apiKey?: string | false }
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   const route = SystemOne.route.with({
     provider: id,
@@ -34,9 +44,12 @@ export const configure = (input: Config = {}) => {
   return { id, decision, configure }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = configure()
+/** decision — documented for Open MAGO Kit API/type reference. */
 export const decision = provider.decision
 
+/** decisionModel — documented for Open MAGO Kit API/type reference. */
 export const decisionModel = (modelID: string, settings?: Settings) => {
   const input = toConfig(settings)
   return configure(input).decision(modelID, input.providerOptions)

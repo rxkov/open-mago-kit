@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/wsl/i18n/zh.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "server.add": "添加 WSL 服务器",
   "server.label": "WSL",

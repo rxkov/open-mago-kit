@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/automations/view.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { Predicate } from "effect"
 import { createMemo, For, Show, type JSX } from "solid-js"
@@ -5,6 +11,7 @@ import { useLanguage } from "@/runtime/i18n/language"
 import { formatDate, relativeTime, statusLabel } from "./format"
 import type { AutomationItem } from "./model"
 
+/** AutomationListRow — documented for Open MAGO Kit API/type reference. */
 export function AutomationListRow(props: {
   entry: AutomationItem
   selected: boolean
@@ -44,6 +51,7 @@ export function AutomationListRow(props: {
   )
 }
 
+/** AutomationInspector — documented for Open MAGO Kit API/type reference. */
 export function AutomationInspector(props: {
   entry: AutomationItem
   busy: boolean

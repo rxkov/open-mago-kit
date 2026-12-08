@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/context/data.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createData } from "@opencode/client/solid"
 import { withMediaRefs, type LocationRef } from "@opencode/client"
 import type { Plugin } from "@opencode/plugin/tui"
@@ -7,9 +13,12 @@ import { createSimpleContext } from "./helper"
 import { useClient } from "./client"
 import { useConfig } from "../config"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { locationKey } from "@opencode/client/solid"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { FormWithLocation } from "@opencode/client/solid"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useData, provider: DataProvider } = createSimpleContext({
   name: "Data",
   init: (props: { directory: string }) => {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/routes/routes.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Route, useParams } from "@solidjs/router"
 import { createMemo, lazy, Show, Suspense, type ParentProps } from "solid-js"
 import { AutomationSourceProvider } from "@/automations/source"
@@ -16,6 +22,7 @@ import { useTabs } from "@/shell/tabs/tabs"
 import { requireServerKey } from "./session"
 import { PluginAttachment } from "@/runtime/plugin/root"
 
+/** File — documented for Open MAGO Kit API/type reference. */
 export const File = lazy(() => import("@opencode/session-ui/file").then((module) => ({ default: module.File })))
 
 const loadSessionRoute = () => Promise.all([import("@/session/route"), File.preload()]).then(([module]) => module)
@@ -43,6 +50,7 @@ const TargetSessionRouteContent = lazy(() =>
   loadSessionRoute().then((module) => ({ default: module.TargetSessionRouteContent })),
 )
 
+/** preloadRoute — documented for Open MAGO Kit API/type reference. */
 export function preloadRoute(url: string) {
   const pathname = url.split(/[?#]/, 1)[0]
 
@@ -58,6 +66,7 @@ export function preloadRoute(url: string) {
   return Promise.resolve()
 }
 
+/** AppRoutes — documented for Open MAGO Kit API/type reference. */
 export function AppRoutes() {
   return (
     <Route component={AppLayout}>

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/model-plugins.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Context, Effect, Fiber, Layer, Scope, Stream } from "effect"
 import { Bus } from "@opencode/core/bus"

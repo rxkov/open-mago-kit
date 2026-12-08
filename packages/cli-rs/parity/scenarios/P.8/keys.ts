@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/P.8/keys.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The session of `host-keys`: a session whose prompt can be sent, as a primary agent and a model are loaded, and the
 // keys that type into it and send it.
 import { assistant, session, user } from "../../lib/app"
@@ -5,6 +11,7 @@ import { assistant, session, user } from "../../lib/app"
 const id = "ses_d"
 const location = { directory: "/tmp/opencode/packages/tui" }
 
+/** keysApp — documented for Open MAGO Kit API/type reference. */
 export const keysApp = {
   args: { sessionID: id },
   routes: [

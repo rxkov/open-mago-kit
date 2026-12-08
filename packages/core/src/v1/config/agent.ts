@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/v1/config/agent.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigAgentV1 from "./agent.js"
 
 import { Schema, SchemaGetter } from "effect"
@@ -60,10 +66,12 @@ const normalize = (agent: Schema.Schema.Type<typeof AgentSchema>): Schema.Schema
   return { ...agent, options, permission: [...permission], ...(steps !== undefined ? { steps } : {}) }
 }
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = AgentSchema.pipe(
   Schema.decodeTo(Schema.toType(AgentSchema), {
     decode: SchemaGetter.transform(normalize),
     encode: SchemaGetter.passthrough({ strict: false }),
   }),
 ).annotate({ identifier: "AgentConfig" })
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = Schema.Schema.Type<typeof Info>

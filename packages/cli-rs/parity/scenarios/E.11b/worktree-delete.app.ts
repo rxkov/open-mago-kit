@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.11b/worktree-delete.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Deleting a worktree with file changes (DLG25, DLG26): the server refuses the plain delete with
 // `forceRequired`, so the TUI lists the changes and asks again; `d` deletes with `force`. The fake server
 // refuses that too, which shows the failure toast and the list again.

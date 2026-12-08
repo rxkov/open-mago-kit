@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/servers/machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { ServerConnection } from "@/runtime/server/registry"
 import type { PluginServer } from "@/runtime/plugin/servers"

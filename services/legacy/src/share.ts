@@ -1,3 +1,9 @@
+/**
+ * @file services/legacy/src/share.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Hono } from "hono"
 
 const page = `<!doctype html>

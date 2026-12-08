@@ -1,5 +1,12 @@
+/**
+ * @file packages/ui/src/motion/loop.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type FrameJob = (dt: number) => boolean
 
+/** FrameScheduler — documented for Open MAGO Kit API/type reference. */
 export interface FrameScheduler {
   request(callback: (time: number) => void): number
   cancel(id: number): void
@@ -136,4 +143,5 @@ export function createFrameLoop(
   return { add, addMeasured: (read: () => void, write: FrameJob) => add(write, read) }
 }
 
+/** frameLoop — documented for Open MAGO Kit API/type reference. */
 export const frameLoop = createFrameLoop()

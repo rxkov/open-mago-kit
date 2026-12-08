@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/cache-policy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Apply an `LLMRequest.cache` policy by injecting `CacheHint`s onto the parts
 // the policy designates. Runs once at compile time, before the per-protocol
 // body builder, so the existing inline-hint lowering path handles the rest.
@@ -214,6 +220,7 @@ const countHints = (request: LLMRequest) =>
     0,
   )
 
+/** applyCachePolicy — documented for Open MAGO Kit API/type reference. */
 export const applyCachePolicy = (request: LLMRequest): LLMRequest => {
   const policy = selectPolicy(request)
   if (!policy.tools && !policy.system && !policy.messages) return request

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/component/dialog-variant.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { CliRenderEvents, InputRenderable } from "@opentui/core"
 import { once } from "node:events"

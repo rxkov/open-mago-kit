@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file services/site/script/check-feature-lines.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Checks that every feature description wraps to exactly two lines on a 16-inch MacBook Pro (a
 // 1728px wide window): the home page's feature grid and the product pages' key features (the
 // showcase row) and feature points. Run it

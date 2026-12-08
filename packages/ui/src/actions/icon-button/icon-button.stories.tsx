@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/actions/icon-button/icon-button.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, For } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
 import { iconNames } from "@opencode/ui/icons/catalog"
@@ -75,8 +81,10 @@ export default {
   render: Preview,
 }
 
+/** Playground — documented for Open MAGO Kit API/type reference. */
 export const Playground = {}
 
+/** Variants — documented for Open MAGO Kit API/type reference. */
 export const Variants = {
   render: (args: Args) => (
     <div class="flex flex-wrap items-center gap-3">
@@ -93,6 +101,7 @@ export const Variants = {
   ),
 }
 
+/** Sizes — documented for Open MAGO Kit API/type reference. */
 export const Sizes = {
   render: (args: Args) => (
     <div class="flex flex-wrap items-center gap-3">
@@ -101,6 +110,7 @@ export const Sizes = {
   ),
 }
 
+/** AllStates — documented for Open MAGO Kit API/type reference. */
 export const AllStates = {
   render: (args: Args) => (
     <div class="grid gap-3">

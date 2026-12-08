@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/attachments/uploads.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, jest, test } from "bun:test"
 import { uploads } from "./uploads"
 import {

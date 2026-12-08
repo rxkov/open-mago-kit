@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/ssh/dialog-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SshConfig, SshError, SshItem, SshPrompt } from "./contract"
 
 /** Why the dialog opened: to add a server, to connect a known one, or only to show an attempt's prompts. */
@@ -48,6 +54,7 @@ export type SshDialogState =
     })
   | (SshDialogFields & { readonly status: "closed" })
 
+/** SshDialogEvent — documented for Open MAGO Kit API/type reference. */
 export type SshDialogEvent =
   | { readonly type: "target.changed"; readonly value: string }
   | { readonly type: "name.changed"; readonly value: string }
@@ -57,19 +64,23 @@ export type SshDialogEvent =
   | { readonly type: "synced"; readonly snapshot: SshDialogSnapshot }
   | { readonly type: "disposed" }
 
+/** SshDialogEffect — documented for Open MAGO Kit API/type reference. */
 export type SshDialogEffect =
   | { readonly type: "connect"; readonly config: SshConfig; readonly replace: boolean }
   | { readonly type: "respond"; readonly prompt: string; readonly value: string }
   | { readonly type: "cancel" }
   | { readonly type: "complete" }
 
+/** SshDialogTransition — documented for Open MAGO Kit API/type reference. */
 export type SshDialogTransition = {
   readonly state: SshDialogState
   readonly effects: readonly SshDialogEffect[]
 }
 
+/** SshDialogErrorKey — documented for Open MAGO Kit API/type reference. */
 export type SshDialogErrorKey = "common.requestFailed" | `error.${SshError}`
 
+/** SshDialogView — documented for Open MAGO Kit API/type reference. */
 export type SshDialogView = {
   readonly title: "add" | "connectTo"
   readonly showForm: boolean
@@ -87,6 +98,7 @@ export type SshDialogView = {
   }
 }
 
+/** createSshDialogState — documented for Open MAGO Kit API/type reference. */
 export function createSshDialogState(input: { id: string; config?: SshConfig; promptOnly?: boolean }): SshDialogState {
   const fields = { id: input.id, target: input.config?.target ?? "", name: input.config?.name ?? "" }
 
@@ -95,6 +107,7 @@ export function createSshDialogState(input: { id: string; config?: SshConfig; pr
   return { ...fields, mode: input.config ? "connect" : "add", status: "idle" }
 }
 
+/** transitionSshDialog — documented for Open MAGO Kit API/type reference. */
 export function transitionSshDialog(state: SshDialogState, event: SshDialogEvent): SshDialogTransition {
   if (state.status === "completed" || state.status === "closed") return unchanged(state)
 
@@ -184,6 +197,7 @@ export function transitionSshDialog(state: SshDialogState, event: SshDialogEvent
   return { state: { ...state, challenge: undefined }, effects: [] }
 }
 
+/** viewSshDialog — documented for Open MAGO Kit API/type reference. */
 export function viewSshDialog(state: SshDialogState, snapshot: SshDialogSnapshot): SshDialogView {
   const shown = state.status === "active" || state.status === "completed"
   const prompted = shown && state.prompted

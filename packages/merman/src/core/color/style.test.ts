@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/core/color/style.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { RGBA } from "@opentui/core"
 import { blendColor, createColorRampTheme, numberedStyleKeys, rgba } from "./style.js"

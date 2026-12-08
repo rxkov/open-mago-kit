@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.9/machine-disabled.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `machine` needs the background service: with it disabled, each subcommand says so before connecting.
 import { defineCli } from "../../cli/run"
 import { env, script, writeConfig } from "../C.8/fixture"

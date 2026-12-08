@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extensions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createHash, createPublicKey, createVerify } from "node:crypto"
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises"
 import path from "node:path"
@@ -87,6 +93,7 @@ export async function extensionFiles(directory: string, manifest: Manifest): Pro
   return { pageSync: false }
 }
 
+/** Manifest — documented for Open MAGO Kit API/type reference. */
 export type Manifest = typeof Manifest.Type
 
 const decodeManifest = Schema.decodeUnknownOption(Schema.fromJsonString(Manifest))

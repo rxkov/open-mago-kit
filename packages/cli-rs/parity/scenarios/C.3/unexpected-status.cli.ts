@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.3/unexpected-status.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // An undeclared 500 from the stats endpoint: the client error's message, exit 1.
 import { defineCli } from "../../cli/run"
 import { statsRoute } from "./fixture"

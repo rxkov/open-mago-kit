@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/faq.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, createUniqueId, on, ParentProps, Show } from "solid-js"
 
 /**

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/feedback/loader/loader.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Loader } from "./loader"
 
 const docs = `### Overview
@@ -29,10 +35,12 @@ export default {
   },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {
   render: (props: { size: number }) => <Loader width={props.size} height={props.size} />,
 }
 
+/** Sizes — documented for Open MAGO Kit API/type reference. */
 export const Sizes = {
   render: (props: { size: number }) => (
     <div style={{ display: "flex", gap: "16px", "align-items": "center" }}>

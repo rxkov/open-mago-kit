@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/style/fonts.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The site's fonts, for every page (app.tsx) and the docs (docs.css), from a stylesheet browsers keep
    rather than inline in every page: monoFontFaces (component/site/mono-fonts.ts, OpenTUI Mono and
    its metric-matched stand-ins) and interFaces (inter-fonts.ts) written out, which test/fonts.test.ts

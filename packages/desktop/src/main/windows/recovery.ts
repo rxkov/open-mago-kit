@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/windows/recovery.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { app, dialog } from "electron"
 import type { BrowserWindow } from "electron"
 import { Effect } from "effect"
@@ -28,6 +34,7 @@ const ERROR_MESSAGES = {
   command: "recovery command failed",
 } satisfies Record<RecoveryErrorKind, string>
 
+/** windowRecovery — documented for Open MAGO Kit API/type reference. */
 export const windowRecovery = Effect.gen(function* () {
   const context = yield* Effect.context()
   const runFork = Effect.runForkWith(context)

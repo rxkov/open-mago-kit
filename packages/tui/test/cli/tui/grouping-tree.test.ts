@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/tui/grouping-tree.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { groupEntries, mergeGroups, splitGroups } from "../../../src/routes/session/grouping/tree"
 

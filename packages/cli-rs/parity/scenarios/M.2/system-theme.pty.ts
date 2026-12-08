@@ -1,9 +1,16 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.2/system-theme.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The `system` theme under a terminal that reports Tokyo Night's colors: the backgrounds of the footer's rows,
 // idle and after a reply. The footer keeps the terminal's background: Rust once painted OpenTUI's dark app
 // background behind it, a darker panel around the composer.
 import { definePty } from "../../pty/run"
 import { answer, assistant, leave, opened, server, statusMask, user } from "./fixture"
 
+/** tokyonight — documented for Open MAGO Kit API/type reference. */
 export const tokyonight = {
   foreground: "#a9b1d6",
   background: "#1a1b26",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/patchmark/test/fuzz-known.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { micromark } from "micromark"
 import { normalizeHtml, patchmark, referenceCore } from "./fuzz"
 

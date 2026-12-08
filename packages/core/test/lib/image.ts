@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/lib/image.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Image } from "@opencode/core/image"
 import { Effect, Layer } from "effect"
 

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/docs-rehype.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { compile } from "@mdx-js/mdx"
 import type { Element, ElementContent, Root } from "hast"

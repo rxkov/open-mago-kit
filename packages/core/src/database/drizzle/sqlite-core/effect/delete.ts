@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/drizzle/sqlite-core/effect/delete.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /* oxlint-disable */
 import type * as Effect from "effect/Effect"
 import { applyEffectWrapper, type QueryEffectHKTBase } from "drizzle-orm/effect-core/query-effect"
@@ -18,6 +24,7 @@ import type { SQLiteColumn } from "drizzle-orm/sqlite-core/columns/common"
 import { getTableColumnsRuntime, orderSelectedFields } from "../../internal/drizzle-utils.js"
 import type { SQLiteEffectPreparedQuery, SQLiteEffectSession } from "./session.js"
 
+/** SQLiteEffectDeleteWithout — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectDeleteWithout<
   T extends AnySQLiteEffectDelete,
   TDynamic extends boolean,
@@ -36,6 +43,7 @@ export type SQLiteEffectDeleteWithout<
       T["_"]["excludedMethods"] | K
     >
 
+/** SQLiteEffectDeleteReturningAll — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectDeleteReturningAll<
   T extends AnySQLiteEffectDelete,
   TDynamic extends boolean,
@@ -52,6 +60,7 @@ export type SQLiteEffectDeleteReturningAll<
   "returning"
 >
 
+/** SQLiteEffectDeleteReturning — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectDeleteReturning<
   T extends AnySQLiteEffectDelete,
   TDynamic extends boolean,
@@ -69,10 +78,12 @@ export type SQLiteEffectDeleteReturning<
   "returning"
 >
 
+/** SQLiteEffectDeleteExecute — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectDeleteExecute<T extends AnySQLiteEffectDelete> = T["_"]["returning"] extends undefined
   ? T["_"]["runResult"]
   : T["_"]["returning"][]
 
+/** SQLiteEffectDeletePrepare — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectDeletePrepare<
   T extends AnySQLiteEffectDelete,
   TEffectHKT extends QueryEffectHKTBase = T["_"]["effectHKT"],
@@ -93,6 +104,7 @@ export type SQLiteEffectDeletePrepare<
   TEffectHKT
 >
 
+/** SQLiteEffectDeleteDynamic — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectDeleteDynamic<T extends AnySQLiteEffectDelete> = SQLiteEffectDelete<
   T["_"]["table"],
   T["_"]["runResult"],
@@ -100,6 +112,7 @@ export type SQLiteEffectDeleteDynamic<T extends AnySQLiteEffectDelete> = SQLiteE
   T["_"]["effectHKT"]
 >
 
+/** SQLiteEffectDelete — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectDelete<
   TTable extends SQLiteTable = SQLiteTable,
   TRunResult = unknown,
@@ -107,8 +120,10 @@ export type SQLiteEffectDelete<
   TEffectHKT extends QueryEffectHKTBase = QueryEffectHKTBase,
 > = SQLiteEffectDeleteBase<TTable, TRunResult, TReturning, true, never, TEffectHKT>
 
+/** AnySQLiteEffectDelete — documented for Open MAGO Kit API/type reference. */
 export type AnySQLiteEffectDelete = SQLiteEffectDeleteBase<any, any, any, any, any, any>
 
+/** SQLiteEffectDeleteBase — documented for Open MAGO Kit API/type reference. */
 export interface SQLiteEffectDeleteBase<
   out TTable extends SQLiteTable,
   out TRunResult,
@@ -136,6 +151,7 @@ export interface SQLiteEffectDeleteBase<
   }
 }
 
+/** SQLiteEffectDeleteBase — documented for Open MAGO Kit API/type reference. */
 export class SQLiteEffectDeleteBase<
     out TTable extends SQLiteTable,
     out TRunResult,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/tab-popover.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { HoverCard } from "@kobalte/core/hover-card"
 import { createComputed, createSignal, For, onCleanup, Show, untrack, type JSXElement } from "solid-js"
 import { useLanguage } from "@/runtime/i18n/language"
@@ -40,6 +46,7 @@ function run(effect: TabPreviewEffect) {
   warmTimer = setTimeout(() => dispatch({ type: "warm.expired", attempt }), effect.delayMs)
 }
 
+/** TabPreviewData — documented for Open MAGO Kit API/type reference. */
 export interface TabPreviewData {
   projectName?: string
   title?: string
@@ -47,6 +54,7 @@ export interface TabPreviewData {
   serverName?: string
 }
 
+/** TabPreviewPopover — documented for Open MAGO Kit API/type reference. */
 export function TabPreviewPopover(props: {
   trigger: JSXElement
   open: boolean

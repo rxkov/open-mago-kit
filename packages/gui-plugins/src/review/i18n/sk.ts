@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/sk.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "Revízia",
   "tab.count.one": "{{count}} súbor zmenený",

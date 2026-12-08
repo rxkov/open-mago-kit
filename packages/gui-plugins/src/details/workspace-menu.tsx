@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/workspace-menu.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
 import { ErrorDetails } from "@opencode/ui/error-details"
@@ -38,6 +44,7 @@ import {
   type WorkspaceMoveTarget,
 } from "./workspace-move-machine"
 
+/** SessionWorkspaceMenu — documented for Open MAGO Kit API/type reference. */
 export function SessionWorkspaceMenu(props: {
   session: MountedSession
   project: Project

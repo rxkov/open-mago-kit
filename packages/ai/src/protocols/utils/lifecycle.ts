@@ -1,19 +1,29 @@
+/**
+ * @file packages/ai/src/protocols/utils/lifecycle.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { LLMEvent, type FinishReasonDetails, type ProviderMetadata, type Usage } from "../../schema/index.js"
 
+/** State — documented for Open MAGO Kit API/type reference. */
 export interface State {
   readonly stepStarted: boolean
   readonly text: ReadonlySet<string>
   readonly reasoning: ReadonlySet<string>
 }
 
+/** initial — documented for Open MAGO Kit API/type reference. */
 export const initial = (): State => ({ stepStarted: false, text: new Set(), reasoning: new Set() })
 
+/** stepStart — documented for Open MAGO Kit API/type reference. */
 export const stepStart = (state: State, events: LLMEvent[]): State => {
   if (state.stepStarted) return state
   events.push(LLMEvent.stepStart({ index: 0 }))
   return { ...state, stepStarted: true }
 }
 
+/** textStart — documented for Open MAGO Kit API/type reference. */
 export const textStart = (state: State, events: LLMEvent[], id: string, providerMetadata?: ProviderMetadata): State => {
   if (state.text.has(id)) return state
   const stepped = stepStart(state, events)
@@ -21,6 +31,7 @@ export const textStart = (state: State, events: LLMEvent[], id: string, provider
   return { ...stepped, text: new Set([...stepped.text, id]) }
 }
 
+/** textDelta — documented for Open MAGO Kit API/type reference. */
 export const textDelta = (
   state: State,
   events: LLMEvent[],
@@ -33,6 +44,7 @@ export const textDelta = (
   return started
 }
 
+/** reasoningStart — documented for Open MAGO Kit API/type reference. */
 export const reasoningStart = (
   state: State,
   events: LLMEvent[],
@@ -45,6 +57,7 @@ export const reasoningStart = (
   return { ...stepped, reasoning: new Set([...stepped.reasoning, id]) }
 }
 
+/** reasoningDelta — documented for Open MAGO Kit API/type reference. */
 export const reasoningDelta = (
   state: State,
   events: LLMEvent[],
@@ -57,6 +70,7 @@ export const reasoningDelta = (
   return started
 }
 
+/** reasoningEnd — documented for Open MAGO Kit API/type reference. */
 export const reasoningEnd = (
   state: State,
   events: LLMEvent[],
@@ -73,6 +87,7 @@ export const reasoningEnd = (
   return { ...stepped, reasoning }
 }
 
+/** textEnd — documented for Open MAGO Kit API/type reference. */
 export const textEnd = (
   state: State,
   events: LLMEvent[],
@@ -95,6 +110,7 @@ const closeOpenBlocks = (state: State, events: LLMEvent[]): State => {
   return { ...state, text: new Set(), reasoning: new Set() }
 }
 
+/** finish — documented for Open MAGO Kit API/type reference. */
 export const finish = (
   state: State,
   events: LLMEvent[],

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/theme/v2/v1-migrate.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { RGBA } from "@opentui/core"
 import {

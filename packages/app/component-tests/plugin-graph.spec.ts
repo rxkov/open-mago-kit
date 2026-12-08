@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/plugin-graph.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, sourceURL, story } from "../../stories/playwright/story"
 import type { Entry } from "@opencode/plugin/gui/host"
 

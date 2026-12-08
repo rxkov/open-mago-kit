@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/funnel.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Reports the site's and the docs' pages to the Console's funnel (opencode-console docs/features/funnel.md). The
 // tracker the Console serves at /console/funnel/v1.js reads views, sections, clicks, copies, downloads, page speed and
 // chunk errors from the page's markup (`data-section`, `data-funnel`, `data-funnel-copy`, `data-funnel-surface`).

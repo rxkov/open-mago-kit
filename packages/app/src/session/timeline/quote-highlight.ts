@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/quote-highlight.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, onCleanup } from "solid-js"
 import type { QuoteSource, createComposerQuoteSource } from "@/composer/quote-source"
 import { createQuoteBackground } from "./quote-background"
@@ -67,6 +73,7 @@ export function captureQuoteSource(ranges: Range[]): QuoteSource {
   }, [])
 }
 
+/** createTimelineQuoteHighlight — documented for Open MAGO Kit API/type reference. */
 export function createTimelineQuoteHighlight(input: {
   root: () => HTMLElement | undefined
   source: () => ReturnType<typeof createComposerQuoteSource>

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/storybook/mago-kit-dashboard.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Plugin } from "@opencode/plugin/tui"
 import { useTerminalDimensions } from "@opentui/solid"
 import { createSignal, For } from "solid-js"
@@ -67,6 +73,7 @@ function MagoKitDashboardStory(props: { context: Plugin.Context }) {
   )
 }
 
+/** magoKitDashboardStory — documented for Open MAGO Kit API/type reference. */
 export const magoKitDashboardStory: Story = {
   id: "mago-kit-dashboard",
   title: "MAGO KIT dashboard",

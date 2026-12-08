@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/D131/title-long.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // D131: a generated title longer than 40 characters reaches the terminal title cut to 37 and an ellipsis.
 import { definePty } from "../../pty/run"
 import { config, masks, server } from "./session"

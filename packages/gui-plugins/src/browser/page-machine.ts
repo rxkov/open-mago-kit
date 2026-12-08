@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/page-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Browser } from "@opencode/plugin-browser/rpc"
 import { destinationOrigin } from "./policy"
 
@@ -30,6 +36,7 @@ type Document = {
   readonly busy: boolean
 }
 
+/** DocumentState — documented for Open MAGO Kit API/type reference. */
 export type DocumentState =
   /** A blank document: never shown, so its load does not count as loading and a new tab shows its new tab page. */
   | (Document & { readonly status: "blank" })
@@ -44,6 +51,7 @@ export type DocumentState =
   | (Document & { readonly status: "failed"; readonly message: string })
   | { readonly status: "closed" }
 
+/** DocumentEvent — documented for Open MAGO Kit API/type reference. */
 export type DocumentEvent =
   | { readonly type: "navigation.held-stopped"; readonly address?: string }
   | { readonly type: "loading.started" }
@@ -76,6 +84,7 @@ export type DocumentEvent =
   | { readonly type: "icon.loaded"; readonly attempt: number; readonly icon: string | undefined }
   | { readonly type: "disposed" }
 
+/** DocumentEffect — documented for Open MAGO Kit API/type reference. */
 export type DocumentEffect =
   /** A new document replaced the old one: forget its frames, snapshot refs and picked elements, and end the picker. */
   | { readonly type: "reset-document" }
@@ -87,6 +96,7 @@ export type DocumentEffect =
   | { readonly type: "detail" }
   | { readonly type: "load-icon"; readonly attempt: number; readonly favicons: readonly string[] }
 
+/** DocumentTransition — documented for Open MAGO Kit API/type reference. */
 export type DocumentTransition = { readonly state: DocumentState; readonly effects: readonly DocumentEffect[] }
 
 type Open = Exclude<DocumentState, { status: "closed" }>
@@ -101,6 +111,7 @@ const PUBLISH: DocumentEffect = { type: "publish" }
 
 const DETAIL: DocumentEffect = { type: "detail" }
 
+/** createDocumentState — documented for Open MAGO Kit API/type reference. */
 export function createDocumentState(restore?: { url: string; title: string; generation: number }): DocumentState {
   const document = {
     url: "about:blank",
@@ -124,6 +135,7 @@ export function createDocumentState(restore?: { url: string; title: string; gene
   return { ...document, status: "blank", generation: 0 }
 }
 
+/** transitionDocument — documented for Open MAGO Kit API/type reference. */
 export function transitionDocument(state: DocumentState, event: DocumentEvent): DocumentTransition {
   if (state.status === "closed") return unchanged(state)
 
@@ -174,10 +186,12 @@ export function transitionDocument(state: DocumentState, event: DocumentEvent): 
   }
 }
 
+/** isDocumentClosed — documented for Open MAGO Kit API/type reference. */
 export function isDocumentClosed(state: DocumentState) {
   return state.status === "closed"
 }
 
+/** documentGeneration — documented for Open MAGO Kit API/type reference. */
 export function documentGeneration(state: DocumentState) {
   return state.status === "closed" ? 0 : state.generation
 }
@@ -203,6 +217,7 @@ export function retryOnly(state: DocumentState) {
   return state.status !== "closed" && state.status !== "loaded" && !!state.retry
 }
 
+/** documentIcon — documented for Open MAGO Kit API/type reference. */
 export function documentIcon(state: DocumentState) {
   return state.status === "closed" ? undefined : state.icon
 }
@@ -216,6 +231,7 @@ export function isDocumentLoading(state: DocumentState) {
   return state.status === "loaded"
 }
 
+/** documentTab — documented for Open MAGO Kit API/type reference. */
 export function documentTab(
   state: DocumentState,
   history: { readonly id: Browser.TabID; readonly canGoBack: boolean; readonly canGoForward: boolean },

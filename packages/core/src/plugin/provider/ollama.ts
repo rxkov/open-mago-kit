@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/ollama.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { createLocalProviderPlugin } from "./local.js"
 
@@ -41,6 +47,7 @@ type ShowCache = {
 
 const shows = new Map<string, ShowCache>()
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = createLocalProviderPlugin({
   id: "opencode.provider.ollama",
   providerID: "ollama",
@@ -89,4 +96,5 @@ export const make = createLocalProviderPlugin({
   }),
 })
 
+/** OllamaPlugin — documented for Open MAGO Kit API/type reference. */
 export const OllamaPlugin = make()

@@ -1,8 +1,15 @@
+/**
+ * @file packages/cli/dev/route.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, on, type ComponentProps } from "solid-js"
 import { unwrap } from "solid-js/store"
 import { host } from "@opencode/cli/vite-host"
 import { RouteProvider, useRoute } from "../../tui/src/context/route"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export {
   useRoute,
   useRouteData,
@@ -11,6 +18,7 @@ export {
   type SessionRoute,
   type PluginRoute,
 } from "../../tui/src/context/route"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { ReloadableRouteProvider as RouteProvider }
 
 function ReloadableRouteProvider(props: ComponentProps<typeof RouteProvider>) {

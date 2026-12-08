@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/location-lifecycle.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as LocationLifecycle from "./location-lifecycle.js"
 
 import { Context, Deferred, Effect, Layer, Schema, Scope } from "effect"
@@ -17,6 +23,7 @@ const durableSessionEventTypes: ReadonlySet<string> = new Set(
   SessionEvent.DurableDefinitions.map((definition) => definition.type),
 )
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<
   Service,
   {
@@ -90,6 +97,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/session-panel-width.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { clampSessionPanelWidth, fitsSidePane } from "./session-panel-width"
 

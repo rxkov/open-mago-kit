@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/theme/context.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // @refresh reload
 
 import { createMemo, createSignal, onCleanup, onMount, untrack } from "solid-js"
@@ -23,6 +29,7 @@ import {
   type ThemeTransition,
 } from "./machine"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { ColorScheme } from "./machine"
 
 const STORAGE_KEYS = {
@@ -206,6 +213,7 @@ function cacheThemeVariants(theme: DesktopTheme) {
   }
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useTheme, provider: ThemeProvider } = createSimpleContext({
   name: "Theme",
   init: (props: {

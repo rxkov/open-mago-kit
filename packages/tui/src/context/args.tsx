@@ -1,6 +1,13 @@
+/**
+ * @file packages/tui/src/context/args.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { mergeProps } from "solid-js"
 import { createSimpleContext } from "./helper"
 
+/** Args — documented for Open MAGO Kit API/type reference. */
 export interface Args {
   model?: string
   agent?: string
@@ -12,6 +19,7 @@ export interface Args {
   auto?: boolean
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useArgs, provider: ArgsProvider } = createSimpleContext({
   name: "Args",
   init: (props: Args) => {

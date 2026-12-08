@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/cloudflare-workers-ai-images.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import type { HttpClientResponse } from "effect/http"
 import { ImageModel, ImageResponse, type ImageRequest } from "../image.js"
@@ -36,6 +42,7 @@ export type CloudflareWorkersAIImageOptions = {
   readonly negative_prompt?: string
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = ImageRequest<ImageModel<CloudflareWorkersAIImageOptions>>
 
 // ---------------------------------------------------------------------------
@@ -107,17 +114,20 @@ const decodeResponse = Effect.fn("CloudflareWorkersAIImages.decodeResponse")(fun
 // 7. Protocol and route
 // ---------------------------------------------------------------------------
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = MediaProtocol.inline<Request, ImageResponse>(route, {
   body: { from: fromRequest },
   response: { decode: decodeResponse },
 })
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = (input: MediaRoute.ModelInput) =>
   ImageModel.fromRoute<CloudflareWorkersAIImageOptions>(
     { protocol, path: ({ request }) => `/${request.model.id}` },
     input,
   )
 
+/** CloudflareWorkersAIImages — documented for Open MAGO Kit API/type reference. */
 export const CloudflareWorkersAIImages = {
   protocol,
   model,

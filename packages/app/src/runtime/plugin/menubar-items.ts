@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/menubar-items.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createContext, onCleanup, useContext } from "solid-js"
 import { createStore, reconcile } from "solid-js/store"
 import type { Bridge, BridgeMenubarItem } from "@opencode/plugin/gui/host"
@@ -21,8 +27,10 @@ export function createMenubarItems(bridge: Bridge | undefined) {
 
 const MenubarItemsContext = createContext<ReturnType<typeof createMenubarItems>>()
 
+/** MenubarItemsProvider — documented for Open MAGO Kit API/type reference. */
 export const MenubarItemsProvider = MenubarItemsContext.Provider
 
+/** useMenubarItems — documented for Open MAGO Kit API/type reference. */
 export function useMenubarItems() {
   return useContext(MenubarItemsContext)
 }

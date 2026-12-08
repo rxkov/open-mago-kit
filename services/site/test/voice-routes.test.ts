@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/voice-routes.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { voiceMode } from "~/component/site/voice/flag"
 import { POST as answer } from "~/routes/api/voice/answer"

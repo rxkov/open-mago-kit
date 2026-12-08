@@ -1,9 +1,16 @@
+/**
+ * @file packages/session-ui/src/timeline-next/rules.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant, SessionMessageAssistantTool, SessionMessageInfo } from "@opencode/client/promise"
 import { currentToolInput } from "../message/current-tool-state"
 import { toolName } from "../timeline/facts"
 import type { TimelineDetail } from "../timeline/detail"
 import { Predicate } from "effect"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { goal, sessionEvent } from "../timeline/place"
 
 /**
@@ -22,6 +29,7 @@ type Content = SessionMessageAssistant["content"][number]
  */
 export type ToolLayout = "line" | "file" | "event"
 
+/** ToolRule — documented for Open MAGO Kit API/type reference. */
 export type ToolRule = { layout: ToolLayout }
 
 const file: ToolRule = { layout: "file" }
@@ -51,6 +59,7 @@ export function toolRule(tool: SessionMessageAssistantTool): ToolRule & { name: 
 
 // A thought shows while it streams, before its first words arrive, so the timeline never hides that the model is
 // thinking. Once finished, a thought without text has nothing to open.
+/** textShows — documented for Open MAGO Kit API/type reference. */
 export function textShows(content: Exclude<Content, { type: "tool" }>) {
   if (content.text.trim()) return true
 

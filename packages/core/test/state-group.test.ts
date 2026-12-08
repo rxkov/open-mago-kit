@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/state-group.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Effect } from "effect"
 import { State } from "@opencode/core/state"

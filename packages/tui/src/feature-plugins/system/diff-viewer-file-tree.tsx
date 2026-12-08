@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/diff-viewer-file-tree.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { MouseButton, TextAttributes, type MouseEvent, type ScrollBoxRenderable } from "@opentui/core"
 import { useRenderer } from "@opentui/solid"
@@ -10,6 +16,7 @@ import { buildFileTree, flattenFileTree, type FileTreeItem, type FileTreeRow } f
 
 const FILE_TREE_STATUS_WIDTH = 1
 
+/** DiffViewerFileTreeProps — documented for Open MAGO Kit API/type reference. */
 export type DiffViewerFileTreeProps = {
   readonly width: number
   readonly files: readonly FileTreeItem[]
@@ -27,6 +34,7 @@ export type DiffViewerFileTreeProps = {
   readonly footer?: JSX.Element
 }
 
+/** DiffViewerFileTree — documented for Open MAGO Kit API/type reference. */
 export function DiffViewerFileTree(props: DiffViewerFileTreeProps) {
   const renderer = useRenderer()
   const theme = useTheme()

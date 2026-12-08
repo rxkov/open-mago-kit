@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/inbox-settle-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** The longest the inbox hides behind its loader on first open, so one stalled server cannot hide every other one. */
 export const INBOX_SETTLE_TIMEOUT_MS = 10_000
 
@@ -23,6 +29,7 @@ export type InboxSettleState =
   | { readonly status: "settled"; readonly checks: Checks }
   | { readonly status: "disposed" }
 
+/** InboxSettleEvent — documented for Open MAGO Kit API/type reference. */
 export type InboxSettleEvent =
   | {
       readonly type: "sync"
@@ -34,16 +41,19 @@ export type InboxSettleEvent =
   | { readonly type: "reveal.timed-out" }
   | { readonly type: "disposed" }
 
+/** InboxSettleEffect — documented for Open MAGO Kit API/type reference. */
 export type InboxSettleEffect =
   | { readonly type: "requests.sync"; readonly key: string }
   | { readonly type: "reveal-timer.start"; readonly timeoutMs: number }
   | { readonly type: "reveal-timer.clear" }
 
+/** InboxSettleTransition — documented for Open MAGO Kit API/type reference. */
 export type InboxSettleTransition = {
   readonly state: InboxSettleState
   readonly effects: readonly InboxSettleEffect[]
 }
 
+/** INITIAL_INBOX_SETTLE_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_INBOX_SETTLE_STATE: InboxSettleState = Object.freeze({
   status: "loading",
   hydrated: false,
@@ -57,6 +67,7 @@ const DISPOSED: InboxSettleState = Object.freeze({ status: "disposed" })
 
 const NONE: readonly InboxSettleEffect[] = []
 
+/** transitionInboxSettle — documented for Open MAGO Kit API/type reference. */
 export function transitionInboxSettle(state: InboxSettleState, event: InboxSettleEvent): InboxSettleTransition {
   if (state.status === "disposed") return unchanged(state)
 

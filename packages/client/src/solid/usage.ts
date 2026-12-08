@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/src/solid/usage.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant, SessionMessageInfo } from "../promise"
 
 /**

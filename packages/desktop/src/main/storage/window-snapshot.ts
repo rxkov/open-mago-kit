@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/storage/window-snapshot.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { existsSync, readdirSync } from "node:fs"
 import path from "node:path"
 import { DatabaseSync } from "node:sqlite"
@@ -7,6 +13,7 @@ import { readEnableState } from "../plugin/enable-state"
 
 // Before the storage layer exists, nothing has been written in this process and every namespace is at revision 0.
 // Legacy electron-store files can make storage stale, but explicit plugin settings still come from SQLite.
+/** readWindowSnapshot — documented for Open MAGO Kit API/type reference. */
 export function readWindowSnapshot(userData: string, names: readonly string[]): WindowSnapshot {
   const file = path.join(userData, "drafts.sqlite")
 

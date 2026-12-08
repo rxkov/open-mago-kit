@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/database-snapshot.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import Sqlite from "bun:sqlite"
 import { describe, expect } from "bun:test"
 import { sql } from "drizzle-orm"

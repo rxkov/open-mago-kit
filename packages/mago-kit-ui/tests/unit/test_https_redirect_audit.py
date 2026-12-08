@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_https_redirect_audit.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.https_redirect_audit import audit_https_redirect
 
 

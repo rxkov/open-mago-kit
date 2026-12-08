@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/event-log.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as EventLog from "./event-log.js"
 
 import { Schema } from "effect"
@@ -18,4 +24,5 @@ export const Synced = Schema.Struct({
   description:
     "Marker emitted once when a log read reaches its captured watermark. The reader holds every event committed at or below seq.",
 })
+/** Synced — documented for Open MAGO Kit API/type reference. */
 export interface Synced extends Schema.Schema.Type<typeof Synced> {}

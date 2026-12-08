@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/persistence/namespace.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { AsyncStorage } from "@solid-primitives/storage"
 import {
   INITIAL_NAMESPACE_STATE,
@@ -10,12 +16,14 @@ import {
 
 // The host-side store for one namespace: one bulk read, one bulk write. The host stamps every
 // update with a monotonic revision and reports it with reads, acks, and change events.
+/** NamespaceDriver — documented for Open MAGO Kit API/type reference. */
 export type NamespaceDriver = {
   items(name: string): Promise<{ items: Record<string, string>; revision: number }>
   update(name: string, insert: Record<string, string>, remove: string[]): Promise<number>
   clear(name: string): Promise<void>
 }
 
+/** NamespaceStorage — documented for Open MAGO Kit API/type reference. */
 export type NamespaceStorage = AsyncStorage & {
   /** Write every queued change now. Resolves when the driver has accepted it. */
   flush(): Promise<void>
@@ -27,6 +35,7 @@ export type NamespaceStorage = AsyncStorage & {
 // on; writes update the cache immediately and are batched into one driver call per flush window,
 // so a burst of setter calls costs one round trip. Mirrors VS Code's Storage class. The ordering
 // rules live in `namespace-machine.ts`; this driver runs its effects and reports their results.
+/** createNamespaceStorage — documented for Open MAGO Kit API/type reference. */
 export function createNamespaceStorage(driver: NamespaceDriver, name: string): NamespaceStorage {
   let state = INITIAL_NAMESPACE_STATE
   // Edge handles only: the armed flush timer, and the requests that reads and `flush()` wait on.

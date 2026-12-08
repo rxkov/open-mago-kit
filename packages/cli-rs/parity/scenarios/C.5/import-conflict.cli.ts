@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.5/import-conflict.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineCli } from "../../cli/run"
 import { credentialRoute, exportFile, sink } from "./fixture"
 

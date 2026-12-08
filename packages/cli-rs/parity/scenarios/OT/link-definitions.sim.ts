@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/OT/link-definitions.sim.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A reply with reference links, a table, and the link reference definitions at its end: the definitions hide and
 // every link resolves, as CommonMark says (OpenTUI #2049, on both sides since 0.9.4).
 import { defineSim } from "../../sim/scenario"

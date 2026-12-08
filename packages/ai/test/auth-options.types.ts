@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/auth-options.types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Config } from "effect"
 import { Auth } from "../src/route.js"
 import type { ProviderAuthOption } from "../src/route/auth-options.js"

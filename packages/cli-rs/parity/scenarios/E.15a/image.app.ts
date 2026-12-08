@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.15a/image.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // An image card in the diff viewer (F15, `DiffViewerImage`): the full-screen route reads the working-tree image
 // with `file.read`, shows it with its size and "Click to enlarge", and a click opens it in the image preview dialog
 // (DLG09) under the file's name. Escape closes the dialog.

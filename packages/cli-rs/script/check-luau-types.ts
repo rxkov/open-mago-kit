@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/check-luau-types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Type-checks every Luau plugin in packages/cli-rs (a directory with a plugin.toml and .luau files) with
 // `luau-analyze` at the runtime's Luau release, the new solver, and `--formatter=gnu` (`plain` always exits 0). Each
 // plugin is one run over its files by absolute path: a module given by a relative path and also required is checked

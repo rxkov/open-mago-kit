@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/stores.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   batch,
   createMemo,

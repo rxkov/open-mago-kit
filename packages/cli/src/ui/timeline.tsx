@@ -1,9 +1,16 @@
+/**
+ * @file packages/cli/src/ui/timeline.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { createCliRenderer, RGBA, type CliRenderer, type ColorInput, type ScrollbackWriter } from "@opentui/core"
 import { createScrollbackWriter, render, useKeyboard } from "@opentui/solid"
 import "@opencode/tui/component/spinner-renderable"
 import { Show, createSignal } from "solid-js"
 
+/** TimelineHost — documented for Open MAGO Kit API/type reference. */
 export type TimelineHost = {
   readonly signal: AbortSignal
   intro(text: string): Promise<void>
@@ -107,6 +114,7 @@ async function shutdown(renderer: CliRenderer): Promise<void> {
   }
 }
 
+/** createTimelineHost — documented for Open MAGO Kit API/type reference. */
 export async function createTimelineHost(): Promise<TimelineHost> {
   const stdout = process.stdout
   const controller = new AbortController()

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/workspace/controller.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createResource, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useWorkspaceLocation } from "@/workspaces/location"
@@ -16,6 +22,7 @@ import {
   workspaceSelectionDirectories,
 } from "@/workspaces/paths"
 
+/** resolveNewSessionWorktree — documented for Open MAGO Kit API/type reference. */
 export function resolveNewSessionWorktree(input: {
   enabled: boolean
   selected?: string
@@ -37,6 +44,7 @@ function checkoutDirectory(worktree: string, root: string) {
   return worktree === "main" || worktree === "create" ? root : worktree
 }
 
+/** resolveNewSessionBranch — documented for Open MAGO Kit API/type reference. */
 export function resolveNewSessionBranch(input: {
   worktree: string
   root: string
@@ -48,10 +56,12 @@ export function resolveNewSessionBranch(input: {
   return input.worktreeBranch(checkoutDirectory(input.worktree, input.root))
 }
 
+/** resolveNewSessionGit — documented for Open MAGO Kit API/type reference. */
 export function resolveNewSessionGit(input: { projectVcs?: string; branch?: string }) {
   return input.projectVcs === "git" || input.branch !== undefined
 }
 
+/** cycleNewSessionWorktree — documented for Open MAGO Kit API/type reference. */
 export function cycleNewSessionWorktree(input: { current: string; existing?: string }) {
   if (input.current === "main") return "create"
 
@@ -60,6 +70,7 @@ export function cycleNewSessionWorktree(input: { current: string; existing?: str
   return "main"
 }
 
+/** createNewSessionWorkspaceController — documented for Open MAGO Kit API/type reference. */
 export function createNewSessionWorkspaceController(input: {
   selectedWorktree: () => string | undefined
   selectedBranch: () => string | undefined
@@ -302,4 +313,5 @@ export function createNewSessionWorkspaceController(input: {
   }
 }
 
+/** NewSessionWorkspaceController — documented for Open MAGO Kit API/type reference. */
 export type NewSessionWorkspaceController = ReturnType<typeof createNewSessionWorkspaceController>

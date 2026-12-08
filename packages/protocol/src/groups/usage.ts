@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/usage.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Location } from "@opencode/schema/location"
 import { UsageLimits } from "@opencode/schema/usage-limits"
 import { Schema } from "effect"
@@ -5,6 +11,7 @@ import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api"
 import { ServiceUnavailableError } from "../errors.js"
 import { LocationQuery, locationQueryOpenApi } from "./location.js"
 
+/** UsageGroup — documented for Open MAGO Kit API/type reference. */
 export const UsageGroup = HttpApiGroup.make("server.usage")
   .add(
     HttpApiEndpoint.get("usage.limits", "/api/experimental/usage/limits", {

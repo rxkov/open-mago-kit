@@ -1,12 +1,20 @@
+/**
+ * @file packages/data/app/src/routes/breadcrumb-select.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Select } from "@kobalte/core/select"
 import { createMemo } from "solid-js"
 
+/** BreadcrumbSelectOption — documented for Open MAGO Kit API/type reference. */
 export type BreadcrumbSelectOption = {
   href: string
   label: string
   value: string
 }
 
+/** BreadcrumbSelect — documented for Open MAGO Kit API/type reference. */
 export function BreadcrumbSelect(props: {
   ariaLabel: string
   current?: boolean

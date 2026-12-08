@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/P.0b/foreground-signals.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A plugin's program in the foreground gets the signals of the terminal's keys, and the TUI does not:
 // Ctrl+C and Ctrl+\ end the program alone, Ctrl+Z neither stops the TUI nor strands it (the
 // program is continued), and afterwards a key reaches the same TUI. The TUI works in the fake server's directory,

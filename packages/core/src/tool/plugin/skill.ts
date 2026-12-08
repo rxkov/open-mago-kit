@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/skill.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SkillTool from "./skill.js"
 
 import type { Context } from "@opencode/plugin/effect/plugin"
@@ -7,27 +13,33 @@ import { FSUtil } from "@opencode/util/fs-util"
 import { Skill } from "../../skill.js"
 import { Permission } from "../../permission.js"
 
+/** name — documented for Open MAGO Kit API/type reference. */
 export const name = "skill"
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = Schema.Struct({
   id: Skill.ID.annotate({ description: "The ID of an available skill or a skill explicitly referenced by the user" }),
 })
 
+/** Output — documented for Open MAGO Kit API/type reference. */
 export const Output = Schema.Struct({
   directory: Schema.String,
   content: Schema.String,
 })
+/** description — documented for Open MAGO Kit API/type reference. */
 export const description = [
   "Load a specialized skill's instructions and resources into the current conversation when the task at hand matches its description.",
   "",
   "The skill ID must match an available skill or a skill explicitly referenced by the user.",
 ].join("\n")
 
+/** toModelOutput — documented for Open MAGO Kit API/type reference. */
 export const toModelOutput = Skill.toModelOutput
 
 const unableToLoad = (name: string, error?: unknown) =>
   new ToolFailure({ message: `Unable to load skill ${name}`, error })
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.skill",
   effect: Effect.fn("SkillTool.Plugin")(function* (ctx: Context) {

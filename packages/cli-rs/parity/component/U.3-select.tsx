@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/U.3-select.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixtures for DialogSelect (packages/tui/src/ui/dialog-select.tsx): crates/ui/tests/all/dialogs.rs. One list
 // with two categories, a current option, descriptions, footers, details, and an action: as opened (scrolled to

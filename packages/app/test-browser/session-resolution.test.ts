@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/session-resolution.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, jest, test } from "bun:test"
 import { createRoot, createSignal } from "solid-js"
 import { createStore } from "solid-js/store"

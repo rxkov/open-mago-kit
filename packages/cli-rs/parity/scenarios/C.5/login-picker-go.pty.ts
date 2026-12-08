@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.5/login-picker-go.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The integration picker once a Go key is saved: OpenCode Go joins the popular integrations (without one, as in
 // `login-picker`, it stays hidden because OpenCode Go connects through OpenCode), then Escape.
 import { definePty } from "../../pty/run"

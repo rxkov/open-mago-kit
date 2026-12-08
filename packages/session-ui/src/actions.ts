@@ -1,5 +1,12 @@
+/**
+ * @file packages/session-ui/src/actions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PromptAttachment } from "@opencode/client/promise"
 
+/** SessionUserComment — documented for Open MAGO Kit API/type reference. */
 export type SessionUserComment =
   | {
       type?: "file"
@@ -34,6 +41,7 @@ export type SessionUserAttachmentReference = {
   path: string
 }
 
+/** SessionUserActions — documented for Open MAGO Kit API/type reference. */
 export type SessionUserActions = {
   openAttachment?: (file: PromptAttachment) => void
   /** Opens the model picker, which a budget notice offers when a budget pauses the model in use. */

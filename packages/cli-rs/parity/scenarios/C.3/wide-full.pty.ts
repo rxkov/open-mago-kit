@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.3/wide-full.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `stats --year 2020 --full` on a 120-column terminal with NO_COLOR: the table layouts of the detail sections.
 import { definePty } from "../../pty/run"
 import { statsRoute, year2020 } from "./fixture"

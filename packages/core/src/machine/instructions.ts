@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/machine/instructions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as MachineInstructions from "./instructions.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -26,11 +32,13 @@ const update = Instructions.listUpdate<string>({
   },
 })
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /** Lists the machines a tool path can name, when the `machines` flag is on. */
   readonly load: () => Effect.Effect<Instructions.List>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/MachineInstructions") {}
 
 const layer = Layer.effect(
@@ -58,4 +66,5 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({ service: Service, layer, deps: [Flag.node, Machines.node] })

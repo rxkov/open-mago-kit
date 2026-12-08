@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.2/shell-output.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `session.shell` answers before its `session.shell.ended` event arrives: the shell turn stays running for up to
 // 1.5 s until the event ends it, then goes idle.
 import type { Logged } from "../../lib/fake-server"

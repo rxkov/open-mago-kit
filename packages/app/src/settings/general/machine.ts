@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/general/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const SETTING_WRITE_TIMEOUT_MS = 15_000
 
 /** `message` is empty when the error carried none. */
@@ -35,6 +41,7 @@ export type OptimisticSettingState<T, M, S> =
       readonly reread: boolean
     }
 
+/** OptimisticSettingEvent — documented for Open MAGO Kit API/type reference. */
 export type OptimisticSettingEvent<T, M, S> =
   /** `undefined` while no source can take the setting. */
   | { readonly type: "source.synced"; readonly source: S | undefined }
@@ -45,11 +52,13 @@ export type OptimisticSettingEvent<T, M, S> =
   | { readonly type: "write.failed"; readonly attempt: number; readonly message: string }
   | { readonly type: "write.timed-out"; readonly attempt: number }
 
+/** OptimisticSettingEffect — documented for Open MAGO Kit API/type reference. */
 export type OptimisticSettingEffect<T, S> =
   | { readonly type: "load"; readonly attempt: number; readonly source: S }
   | { readonly type: "write"; readonly attempt: number; readonly source: S; readonly value: T; readonly timeoutMs: number }
   | { readonly type: "notify.error"; readonly failure: SettingWriteFailure }
 
+/** OptimisticSettingTransition — documented for Open MAGO Kit API/type reference. */
 export type OptimisticSettingTransition<T, M, S> = {
   readonly state: OptimisticSettingState<T, M, S>
   readonly effects: readonly OptimisticSettingEffect<T, S>[]
@@ -57,10 +66,12 @@ export type OptimisticSettingTransition<T, M, S> = {
 
 type Writing<T, M, S> = Extract<OptimisticSettingState<T, M, S>, { status: "writing" }>
 
+/** createOptimisticSettingState — documented for Open MAGO Kit API/type reference. */
 export function createOptimisticSettingState<T, M, S>(value: T, meta: M): OptimisticSettingState<T, M, S> {
   return { status: "disabled", issued: 0, value, meta }
 }
 
+/** transitionOptimisticSetting — documented for Open MAGO Kit API/type reference. */
 export function transitionOptimisticSetting<T, M, S>(
   state: OptimisticSettingState<T, M, S>,
   event: OptimisticSettingEvent<T, M, S>,
@@ -85,6 +96,7 @@ export function selectSettingValue<T, M, S>(state: OptimisticSettingState<T, M, 
   return state.queued ? state.queued.value : state.active
 }
 
+/** selectSettingMeta — documented for Open MAGO Kit API/type reference. */
 export function selectSettingMeta<T, M, S>(state: OptimisticSettingState<T, M, S>) {
   return state.meta
 }

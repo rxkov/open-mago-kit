@@ -1,7 +1,14 @@
+/**
+ * @file packages/app/src/shell/tabs/promotion-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ServerConnection } from "@/runtime/server/registry"
 import type { ComposerState } from "@/composer/state"
 import type { DraftTab, PendingSession, SessionTab } from "./tabs"
 
+/** ComposerTarget — documented for Open MAGO Kit API/type reference. */
 export type ComposerTarget = ReturnType<ComposerState["capture"]>
 
 type PromotionBase = {
@@ -12,11 +19,13 @@ type PromotionBase = {
 
 // A draft tab replaced by its pending session tab. `complete` and `rollback` each claim the entry before awaiting, so
 // only one of them settles it.
+/** PromotionEntry — documented for Open MAGO Kit API/type reference. */
 export type PromotionEntry =
   | (PromotionBase & { readonly phase: "preparing" })
   | (PromotionBase & { readonly phase: "completing"; readonly target: ComposerTarget })
   | (PromotionBase & { readonly phase: "rolling-back"; readonly worktree: string | undefined })
 
+/** TabPromotionState — documented for Open MAGO Kit API/type reference. */
 export type TabPromotionState =
   | {
       readonly status: "active"
@@ -25,6 +34,7 @@ export type TabPromotionState =
     }
   | { readonly status: "disposed" }
 
+/** TabPromotionEvent — documented for Open MAGO Kit API/type reference. */
 export type TabPromotionEvent =
   | { readonly type: "prepare"; readonly key: string; readonly session: SessionTab; readonly pending: PendingSession }
   | { readonly type: "complete.start"; readonly key: string; readonly attempt: number; readonly target: ComposerTarget }
@@ -38,6 +48,7 @@ export type TabPromotionEvent =
   | { readonly type: "keep.servers"; readonly servers: ReadonlySet<string> }
   | { readonly type: "dispose" }
 
+/** TabPromotionEffect — documented for Open MAGO Kit API/type reference. */
 export type TabPromotionEffect =
   | { readonly type: "composer.transfer"; readonly composer: ComposerState; readonly target: ComposerTarget }
   | { readonly type: "composer.recover"; readonly draft: DraftTab; readonly composer: ComposerState }
@@ -45,6 +56,7 @@ export type TabPromotionEffect =
   | { readonly type: "session.cleanup"; readonly key: string; readonly session: SessionTab }
   | { readonly type: "draft.dispose"; readonly draft: DraftTab }
 
+/** TabPromotionTransition — documented for Open MAGO Kit API/type reference. */
 export type TabPromotionTransition = {
   readonly state: TabPromotionState
   readonly effects: readonly TabPromotionEffect[]
@@ -52,6 +64,7 @@ export type TabPromotionTransition = {
 
 const EMPTY_ENTRIES: Readonly<Record<string, PromotionEntry>> = Object.freeze({})
 
+/** INITIAL_TAB_PROMOTION_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_TAB_PROMOTION_STATE: TabPromotionState = Object.freeze({
   status: "active",
   attempt: 0,
@@ -60,6 +73,7 @@ export const INITIAL_TAB_PROMOTION_STATE: TabPromotionState = Object.freeze({
 
 const DISPOSED_TAB_PROMOTION_STATE: TabPromotionState = Object.freeze({ status: "disposed" })
 
+/** transitionTabPromotion — documented for Open MAGO Kit API/type reference. */
 export function transitionTabPromotion(state: TabPromotionState, event: TabPromotionEvent): TabPromotionTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -142,6 +156,7 @@ export function transitionTabPromotion(state: TabPromotionState, event: TabPromo
 }
 
 // These events remove pending sessions from view, so they commit in the same transition as the tab strip and route.
+/** TabPromotionCommit — documented for Open MAGO Kit API/type reference. */
 export type TabPromotionCommit = Extract<
   TabPromotionEvent,
   { type: "complete.settled" | "rollback.settled" | "abandon" }

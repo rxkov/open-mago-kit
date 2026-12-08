@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/vi.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "Tất cả tệp",
   "tab.notFound": "Không tìm thấy tệp: {{name}}",

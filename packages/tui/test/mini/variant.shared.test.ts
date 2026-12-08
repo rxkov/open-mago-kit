@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/mini/variant.shared.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { cycleVariant, formatModelLabel, pickVariant, resolveVariant } from "../../src/mini/variant.shared"
 import type { RunSession } from "../../src/mini/session.shared"

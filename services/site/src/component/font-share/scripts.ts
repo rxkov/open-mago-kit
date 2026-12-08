@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/font-share/scripts.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Component, JSX } from "solid-js"
 import { Analysis, Kerning, Performance } from "~/component/font/analysis"
 import { Construction, Timeline as Gantt } from "~/component/font/construction"
@@ -12,6 +18,7 @@ import { inOut, timeline, typing, type Context, type Cursor, type Point, type Ta
 
 type Script = (frame: HTMLElement, setCursor: (cursor: Cursor) => void) => (t: number) => void
 
+/** Share — documented for Open MAGO Kit API/type reference. */
 export type Share = {
   component: Component
   tone: "paper" | "ink" | "blue" | "night"
@@ -443,6 +450,7 @@ const colophonScript: Script = (frame, setCursor) => {
   })
 }
 
+/** shares — documented for Open MAGO Kit API/type reference. */
 export const shares: Record<string, Share> = {
   hero: {
     component: Typewriter,

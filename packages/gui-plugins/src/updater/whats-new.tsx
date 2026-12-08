@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/updater/whats-new.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, Index, Show } from "solid-js"
 import { Effect, Option, Predicate, Schema } from "effect"
 import { Button } from "@opencode/ui/button"
@@ -7,6 +13,7 @@ import type definition from "./index"
 
 const CHANGELOG_URL = "https://opencode.ai/changelog.json"
 
+/** Highlight — documented for Open MAGO Kit API/type reference. */
 export type Highlight = {
   title: string
   description: string
@@ -167,6 +174,7 @@ function sliceHighlights(list: { tag?: string; highlights: Highlight[] }[], curr
     .slice(0, 5)
 }
 
+/** DialogReleaseNotes — documented for Open MAGO Kit API/type reference. */
 export function DialogReleaseNotes(props: { highlights: readonly Highlight[]; dialog: DialogHandle }) {
   const ctx = usePlugin<typeof definition>()
   const [index, setIndex] = createSignal(0)

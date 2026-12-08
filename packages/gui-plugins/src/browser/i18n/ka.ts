@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/i18n/ka.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.open": "ბრაუზერის გახსნა",
   "command.reload": "ბრაუზერის გვერდის გადატვირთვა",

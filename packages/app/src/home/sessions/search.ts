@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/sessions/search.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useCommand } from "@/shell/commands/command"
 import { useLanguage } from "@/runtime/i18n/language"
 import { useServers } from "@/runtime/server/registry"
@@ -215,4 +221,5 @@ export function createHomeSessionSearchController(
   }
 }
 
+/** HomeSessionSearchController — documented for Open MAGO Kit API/type reference. */
 export type HomeSessionSearchController = ReturnType<typeof createHomeSessionSearchController>

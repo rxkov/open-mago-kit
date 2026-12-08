@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/acp/client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ClientError } from "@opencode/client/effect"
 import {
   CommandExecutionError,
@@ -11,6 +17,7 @@ import { Effect, Schema } from "effect"
 import { HttpClientError } from "effect/http"
 import { ACPError } from "./error"
 
+/** classify — documented for Open MAGO Kit API/type reference. */
 export function classify(error: unknown): Effect.Effect<never, ACPError.Error> {
   if (
     error instanceof ClientError &&
@@ -40,6 +47,7 @@ export function classify(error: unknown): Effect.Effect<never, ACPError.Error> {
   return Effect.die(error)
 }
 
+/** decodeSessionID — documented for Open MAGO Kit API/type reference. */
 export function decodeSessionID(value: string) {
   return Schema.decodeUnknownEffect(Session.ID)(value).pipe(
     Effect.mapError(() => new ACPError.InvalidRequestError({ message: "Invalid session ID", field: "sessionID" })),

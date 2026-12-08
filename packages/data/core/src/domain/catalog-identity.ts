@@ -1,9 +1,16 @@
+/**
+ * @file packages/data/core/src/domain/catalog-identity.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { statModel } from "./model-normalization"
 
 const CATALOG_URL = "https://models.opencode.ai/catalog.json"
 const STATS_PROVIDERS = ["opencode", "opencode-go"] as const
 const cache: { value?: CatalogIdentity; expiresAt?: number } = {}
 
+/** CatalogIdentity — documented for Open MAGO Kit API/type reference. */
 export type CatalogIdentity = {
   offerings: ReadonlyMap<string, string>
   models: ReadonlyMap<string, string>
@@ -11,19 +18,23 @@ export type CatalogIdentity = {
 
 // A JSON-safe copy of a catalog identity, so a sync plan can carry one snapshot
 // to every step of a run.
+/** CatalogSnapshot — documented for Open MAGO Kit API/type reference. */
 export type CatalogSnapshot = {
   offerings: [string, string][]
   models: [string, string][]
 }
 
+/** toCatalogSnapshot — documented for Open MAGO Kit API/type reference. */
 export function toCatalogSnapshot(identity: CatalogIdentity): CatalogSnapshot {
   return { offerings: [...identity.offerings], models: [...identity.models] }
 }
 
+/** fromCatalogSnapshot — documented for Open MAGO Kit API/type reference. */
 export function fromCatalogSnapshot(snapshot: CatalogSnapshot): CatalogIdentity {
   return { offerings: new Map(snapshot.offerings), models: new Map(snapshot.models) }
 }
 
+/** loadCatalogIdentity — documented for Open MAGO Kit API/type reference. */
 export async function loadCatalogIdentity() {
   if (cache.value && (cache.expiresAt ?? 0) > Date.now()) return { catalog: cache.value, stale: false }
   return fetch(CATALOG_URL, { signal: AbortSignal.timeout(10_000) })
@@ -39,6 +50,7 @@ export async function loadCatalogIdentity() {
     .catch(() => ({ catalog: cache.value, stale: true }))
 }
 
+/** catalogIdentity — documented for Open MAGO Kit API/type reference. */
 export function catalogIdentity(value: unknown): CatalogIdentity {
   if (!record(value) || !record(value.models) || !record(value.providers)) throw new Error("Invalid model catalog")
   const models = value.models

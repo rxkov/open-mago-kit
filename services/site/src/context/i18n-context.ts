@@ -1,6 +1,13 @@
+/**
+ * @file services/site/src/context/i18n-context.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createContext, useContext } from "solid-js"
 import type { Key } from "~/i18n"
 
+/** I18n — documented for Open MAGO Kit API/type reference. */
 export type I18n = {
   t(key: Key, params?: Record<string, string | number>): string
   /** False while the page's language still shows the English for `key`. */

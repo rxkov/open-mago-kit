@@ -1,8 +1,15 @@
+/**
+ * @file packages/ai/src/providers/cloudflare-shared.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Endpoint } from "../route/endpoint.js"
 import { ProviderConfigurationError, type ProviderID } from "../schema/index.js"
 
 type AccountURL = { readonly accountId?: string; readonly baseURL?: string }
 
+/** requireAccountId — documented for Open MAGO Kit API/type reference. */
 export const requireAccountId = (input: AccountURL, provider: ProviderID, name: string) => {
   if (input.accountId) return input.accountId
   throw new ProviderConfigurationError({
@@ -11,11 +18,13 @@ export const requireAccountId = (input: AccountURL, provider: ProviderID, name: 
   })
 }
 
+/** baseURL — documented for Open MAGO Kit API/type reference. */
 export const baseURL = (input: AccountURL, provider: ProviderID, name: string) => {
   if (input.baseURL) return input.baseURL
   return `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(requireAccountId(input, provider, name))}/ai/v1`
 }
 
+/** runBaseURL — documented for Open MAGO Kit API/type reference. */
 export const runBaseURL = (input: AccountURL, provider: ProviderID, name: string) => {
   const url = Endpoint.trimBaseUrl(baseURL(input, provider, name))
   if (!url.endsWith("/ai/v1"))

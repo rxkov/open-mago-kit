@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/tui/input-scope.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import type { PermissionRequest } from "@opencode/client"
 import type { TextareaRenderable } from "@opentui/core"

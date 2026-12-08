@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.6b/fence-wrap.sim.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A reply with a fence that holds one shell line wider than the transcript, at the top level and in a list item.
 // Both clients wrap the line by word inside the fence (Core's default `wrapMode: "word"`, OpenTUI #2089 in Rust).
 import { defineSim } from "../../sim/scenario"

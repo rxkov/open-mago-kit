@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_dependency_audit_lockfile.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from supplychain.dependency_audit import audit_dependencies
 
 

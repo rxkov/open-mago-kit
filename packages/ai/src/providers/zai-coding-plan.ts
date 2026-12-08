@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/zai-coding-plan.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ProviderPackage } from "../provider-package.js"
 import { AnthropicMessages } from "../protocols/anthropic-messages.js"
 import { OpenAIChat } from "../protocols/openai-chat.js"
@@ -11,12 +17,17 @@ import { Framing } from "../route/framing.js"
 import { ProviderID, type ModelID, type RequestOptions } from "../schema/index.js"
 import { bearerRouteDefaults, toConfig } from "./settings.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("zai-coding-plan")
 
+/** ChatOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type ChatOptionsInput = ZAIChat.OptionsInput
+/** MessagesOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type MessagesOptionsInput = ZAIMessages.OptionsInput
+/** ResponsesOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type ResponsesOptionsInput = { readonly reasoningEffort?: ZAIChat.ReasoningEffort }
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = Omit<RequestOptions, "providerOptions"> &
   ProviderAuthOption<"optional"> & {
     /** Overrides the selected API's complete base URL. */
@@ -24,6 +35,7 @@ export type Config = Omit<RequestOptions, "providerOptions"> &
     readonly providerOptions?: ChatOptionsInput | MessagesOptionsInput | ResponsesOptionsInput
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings<Options = ChatOptionsInput> = ProviderPackage.Settings &
   Options & {
     readonly apiKey?: string | false
@@ -56,8 +68,10 @@ const responsesRoute = Route.make({
   framing: Framing.sse,
 })
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [chatRoute, messagesRoute, responsesRoute]
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   const defaults = bearerRouteDefaults(input, "ZAI_API_KEY")
   const chat = (modelID: string | ModelID) =>
@@ -75,11 +89,16 @@ export const configure = (input: Config = {}) => {
   return { id, model: chat, chat, messages, responses, configure }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = configure()
+/** chat — documented for Open MAGO Kit API/type reference. */
 export const chat = provider.chat
+/** messages — documented for Open MAGO Kit API/type reference. */
 export const messages = provider.messages
+/** responses — documented for Open MAGO Kit API/type reference. */
 export const responses = provider.responses
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, ChatOptionsInput> = (modelID, settings) =>
   configure(toConfig(settings)).model(modelID)
 

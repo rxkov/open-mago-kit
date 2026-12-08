@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/route/transport/http.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { Headers, HttpClientRequest } from "effect/http"
 import { Auth } from "../auth.js"
@@ -8,8 +14,10 @@ import * as ProviderShared from "../../protocols/shared.js"
 import { mergeJsonRecords, type LLMRequest } from "../../schema/index.js"
 import { RequestExecutor } from "../executor.js"
 
+/** JsonRequestInput — documented for Open MAGO Kit API/type reference. */
 export type JsonRequestInput<Body> = TransportPrepareInput<Body>
 
+/** JsonRequestParts — documented for Open MAGO Kit API/type reference. */
 export interface JsonRequestParts<Body = unknown> {
   readonly url: string
   readonly jsonBody: Body | Record<string, unknown>
@@ -17,6 +25,7 @@ export interface JsonRequestParts<Body = unknown> {
   readonly headers: Headers.Headers
 }
 
+/** HttpPrepared — documented for Open MAGO Kit API/type reference. */
 export interface HttpPrepared<Frame> {
   readonly request: HttpClientRequest.HttpClientRequest
   readonly framing: Framing.Definition<Frame>
@@ -33,6 +42,7 @@ const bodyWithOverlay = <Body>(body: Body, request: LLMRequest, encodeBody: (bod
     return yield* ProviderShared.invalidRequest("http.body can only overlay JSON object request bodies")
   })
 
+/** jsonRequestParts — documented for Open MAGO Kit API/type reference. */
 export const jsonRequestParts = <Body>(input: JsonRequestInput<Body>) =>
   Effect.gen(function* () {
     const endpoint = renderEndpoint(input.endpoint, { request: input.request, body: input.body })
@@ -54,16 +64,20 @@ export const jsonRequestParts = <Body>(input: JsonRequestInput<Body>) =>
     return { url, jsonBody: body.jsonBody, bodyText: body.bodyText, headers }
   })
 
+/** HttpJsonInput — documented for Open MAGO Kit API/type reference. */
 export interface HttpJsonInput<_Body, Frame> {
   readonly framing: Framing.Definition<Frame>
 }
 
+/** HttpJsonPatch — documented for Open MAGO Kit API/type reference. */
 export type HttpJsonPatch<Body, Frame> = Partial<HttpJsonInput<Body, Frame>>
 
+/** HttpJsonTransport — documented for Open MAGO Kit API/type reference. */
 export interface HttpJsonTransport<Body, Frame> extends Transport<Body, HttpPrepared<Frame>, Frame> {
   readonly with: (patch: HttpJsonPatch<Body, Frame>) => HttpJsonTransport<Body, Frame>
 }
 
+/** httpJson — documented for Open MAGO Kit API/type reference. */
 export const httpJson = <Body, Frame>(input: HttpJsonInput<Body, Frame>): HttpJsonTransport<Body, Frame> => ({
   id: "http-json",
   with: (patch) => httpJson({ ...input, ...patch }),
@@ -97,6 +111,7 @@ export const httpJson = <Body, Frame>(input: HttpJsonInput<Body, Frame>): HttpJs
     }),
 })
 
+/** sseJson — documented for Open MAGO Kit API/type reference. */
 export const sseJson = {
   id: "http-json/sse",
   with: <Body>() => httpJson<Body, string>({ framing: Framing.sse }),

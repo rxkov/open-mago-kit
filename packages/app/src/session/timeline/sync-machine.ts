@@ -1,17 +1,29 @@
+/**
+ * @file packages/app/src/session/timeline/sync-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageInfo } from "@opencode/client/promise"
 
 // A first sync that never settles reveals the timeline instead of hiding it forever.
+/** TIMELINE_SYNC_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const TIMELINE_SYNC_TIMEOUT_MS = 30_000
 
+/** LEADING_TURN_PAGE_DELAY_MS — documented for Open MAGO Kit API/type reference. */
 export const LEADING_TURN_PAGE_DELAY_MS = 200
 
+/** LEADING_TURN_PAGE_LIMIT — documented for Open MAGO Kit API/type reference. */
 export const LEADING_TURN_PAGE_LIMIT = 3
 
 // Pauses spent waiting for another history load, so a page that hangs elsewhere cannot keep enrichment polling.
+/** LEADING_TURN_BUSY_LIMIT — documented for Open MAGO Kit API/type reference. */
 export const LEADING_TURN_BUSY_LIMIT = 15
 
+/** LEADING_TURN_LOAD_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const LEADING_TURN_LOAD_TIMEOUT_MS = 30_000
 
+/** TimelineSyncTarget — documented for Open MAGO Kit API/type reference. */
 export type TimelineSyncTarget = {
   readonly sessionKey: string
   readonly sessionID: string
@@ -37,6 +49,7 @@ export type TimelineSyncState =
   | { readonly status: "ready"; readonly target: TimelineSyncTarget; readonly attempt: number }
   | { readonly status: "failed"; readonly target: TimelineSyncTarget; readonly attempt: number; readonly error: object }
 
+/** TimelineSyncEvent — documented for Open MAGO Kit API/type reference. */
 export type TimelineSyncEvent =
   | { readonly type: "target.changed"; readonly target: TimelineSyncTarget | undefined }
   | {
@@ -66,6 +79,7 @@ export type TimelineSyncEvent =
     }
   | { readonly type: "disposed" }
 
+/** TimelineSyncEffect — documented for Open MAGO Kit API/type reference. */
 export type TimelineSyncEffect =
   | { readonly type: "sync.start"; readonly target: TimelineSyncTarget; readonly attempt: number }
   | { readonly type: "sync.cancel" }
@@ -84,11 +98,13 @@ export type TimelineSyncEffect =
     }
   | { readonly type: "page.abort" }
 
+/** TimelineSyncTransition — documented for Open MAGO Kit API/type reference. */
 export type TimelineSyncTransition = {
   readonly state: TimelineSyncState
   readonly effects: readonly TimelineSyncEffect[]
 }
 
+/** DISPOSED_TIMELINE_SYNC_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_TIMELINE_SYNC_EVENT: TimelineSyncEvent = Object.freeze({ type: "disposed" })
 
 const NO_EFFECTS: readonly TimelineSyncEffect[] = Object.freeze([])
@@ -99,10 +115,12 @@ const PAUSE_CANCEL: readonly TimelineSyncEffect[] = Object.freeze([{ type: "paus
 
 const PAGE_ABORT: readonly TimelineSyncEffect[] = Object.freeze([{ type: "page.abort" }])
 
+/** createTimelineSyncState — documented for Open MAGO Kit API/type reference. */
 export function createTimelineSyncState(): TimelineSyncState {
   return { status: "idle", attempt: 0 }
 }
 
+/** transitionTimelineSync — documented for Open MAGO Kit API/type reference. */
 export function transitionTimelineSync(state: TimelineSyncState, event: TimelineSyncEvent): TimelineSyncTransition {
   if (event.type === "disposed") return stop(state)
 
@@ -182,6 +200,7 @@ export function isTimelineSyncing(state: TimelineSyncState, target: TimelineSync
   return state.status === "idle" || state.status === "syncing" || !sameTarget(state.target, target)
 }
 
+/** timelineSyncError — documented for Open MAGO Kit API/type reference. */
 export function timelineSyncError(state: TimelineSyncState, target: TimelineSyncTarget | undefined) {
   if (!target || state.status !== "failed" || !sameTarget(state.target, target)) return undefined
 
@@ -201,6 +220,7 @@ export function isTimelineReady(
   return hasTail()
 }
 
+/** sameTarget — documented for Open MAGO Kit API/type reference. */
 export function sameTarget(a: TimelineSyncTarget | undefined, b: TimelineSyncTarget | undefined) {
   return a?.sessionKey === b?.sessionKey && a?.sessionID === b?.sessionID
 }
@@ -218,6 +238,7 @@ export function resolveLeadingAssistant(memo: WeakMap<SessionMessageInfo[], stri
   return assistant
 }
 
+/** leadingTurnNeedsParent — documented for Open MAGO Kit API/type reference. */
 export function leadingTurnNeedsParent(messages: SessionMessageInfo[], id: string) {
   // Older pages can start mid-turn too; only complete the turn that was visible on entry.
   const assistant = messages.findIndex((message) => message.id === id)

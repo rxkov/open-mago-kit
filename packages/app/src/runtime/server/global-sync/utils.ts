@@ -1,8 +1,15 @@
+/**
+ * @file packages/app/src/runtime/server/global-sync/utils.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { AgentListOutput, ModelListOutput, ProviderListOutput } from "@opencode/client/promise"
 import type { Agent, Project, Provider, ProviderListResponse } from "@/runtime/server/types"
 import type { Project as CurrentProject } from "@opencode/client/promise"
 import { unwrap } from "solid-js/store"
 
+/** PathKey — documented for Open MAGO Kit API/type reference. */
 export { pathKey as directoryKey, type PathKey as DirectoryKey } from "@/workspaces/path-key"
 
 const providerCatalogs = new WeakMap<
@@ -14,6 +21,7 @@ function isLegacyAgentList(input: AgentListOutput["data"] | Agent[]): input is A
   return input.every((agent) => !("request" in agent))
 }
 
+/** normalizeAgentList — documented for Open MAGO Kit API/type reference. */
 export function normalizeAgentList(input: AgentListOutput["data"] | Agent[]): Agent[] {
   if (isLegacyAgentList(input)) return input
 
@@ -40,6 +48,7 @@ export function normalizeAgentList(input: AgentListOutput["data"] | Agent[]): Ag
   }))
 }
 
+/** normalizeProviderList — documented for Open MAGO Kit API/type reference. */
 export function normalizeProviderList(
   input: ProviderListOutput["data"] | ProviderListResponse,
   catalog?: ModelListOutput["data"],
@@ -145,6 +154,7 @@ export function normalizeProviderList(
   return result
 }
 
+/** normalizeProjectInfo — documented for Open MAGO Kit API/type reference. */
 export function normalizeProjectInfo(project: Project | CurrentProject): Project {
   const worktree = "canonical" in project ? project.canonical : project.worktree
 
@@ -155,6 +165,7 @@ export function normalizeProjectInfo(project: Project | CurrentProject): Project
   }
 }
 
+/** updateProjectInfo — documented for Open MAGO Kit API/type reference. */
 export function updateProjectInfo(project: Project, update: CurrentProject): Project {
   return {
     ...project,

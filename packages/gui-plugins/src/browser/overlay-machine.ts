@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/overlay-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Browser } from "@opencode/plugin-browser/rpc"
 import type { PaneElement } from "./ipc"
 
@@ -5,6 +11,7 @@ import type { PaneElement } from "./ipc"
 // page. One at a time, each owned by the session and tab it started on. The picker shows as on only once main says it
 // is, so a request main never answers cannot leave the button pressed or the window swallowing Escape.
 
+/** OverlayState — documented for Open MAGO Kit API/type reference. */
 export type OverlayState =
   | { readonly status: "idle" }
   | { readonly status: "picking"; readonly sessionKey: string; readonly tabID: Browser.TabID }
@@ -48,6 +55,7 @@ export type OverlayContext = {
   readonly inspectable: boolean
 }
 
+/** OverlayEvent — documented for Open MAGO Kit API/type reference. */
 export type OverlayEvent =
   /** The Inspect button or shortcut. */
   | { readonly type: "picker.toggled"; readonly context: OverlayContext }
@@ -79,6 +87,7 @@ export type OverlayEvent =
   | { readonly type: "context.changed"; readonly context: OverlayContext }
   | { readonly type: "disposed" }
 
+/** OverlayEffect — documented for Open MAGO Kit API/type reference. */
 export type OverlayEffect =
   | {
       readonly type: "set-inspect"
@@ -106,12 +115,15 @@ export type OverlayEffect =
       readonly send: boolean
     }
 
+/** OverlayTransition — documented for Open MAGO Kit API/type reference. */
 export type OverlayTransition = { readonly state: OverlayState; readonly effects: readonly OverlayEffect[] }
 
+/** initialOverlayState — documented for Open MAGO Kit API/type reference. */
 export const initialOverlayState: OverlayState = { status: "idle" }
 
 const IDLE: OverlayState = initialOverlayState
 
+/** transitionOverlay — documented for Open MAGO Kit API/type reference. */
 export function transitionOverlay(state: OverlayState, event: OverlayEvent): OverlayTransition {
   switch (event.type) {
     case "picker.toggled": {

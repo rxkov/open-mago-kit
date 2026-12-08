@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider/claude-agent/claude/status.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Effect, Fiber, SubscriptionRef } from "effect"
 import { ClaudeProbe } from "@opencode/core/plugin/provider/claude-agent/claude/probe"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/api.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { authFromToken, authTokenFromCredentials, createApiForServer, fileStreamUrl } from "./api"
 

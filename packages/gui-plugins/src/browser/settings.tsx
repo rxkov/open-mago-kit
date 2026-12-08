@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/settings.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Badge } from "@opencode/ui/badge"
 import {
   children,

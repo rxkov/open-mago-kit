@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/restore.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Browser } from "@opencode/plugin-browser/rpc"
 import type { BuiltinMainStorage } from "@opencode/plugin/gui/builtin"

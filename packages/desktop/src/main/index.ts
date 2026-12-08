@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Imported first so its evaluation stamps the moment Electron handed control to this module.
 import { marks } from "./lifecycle/marks"
 import { app } from "electron"

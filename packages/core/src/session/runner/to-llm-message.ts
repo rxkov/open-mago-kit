@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/runner/to-llm-message.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   Media,
   Message,

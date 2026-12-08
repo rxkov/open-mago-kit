@@ -1,9 +1,16 @@
+/**
+ * @file packages/tui/src/component/dialog-session-rename.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DialogPrompt } from "../ui/dialog-prompt"
 import { type DialogContext, useDialog } from "../ui/dialog"
 import { useClient } from "../context/client"
 import { useToast } from "../ui/toast"
 import { errorMessage } from "../util/error"
 
+/** DialogSessionRename — documented for Open MAGO Kit API/type reference. */
 export function DialogSessionRename(props: { sessionID: string; currentTitle?: string }) {
   const dialog = useDialog()
   const client = useClient()

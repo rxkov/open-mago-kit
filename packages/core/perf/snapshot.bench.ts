@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/perf/snapshot.bench.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { bench, script, type Context } from "@hona/strobe"
 
 type Ctx = Context<{ fixture: string }>

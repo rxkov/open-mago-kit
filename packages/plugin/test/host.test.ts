@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/test/host.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import assert from "node:assert/strict"
 import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"

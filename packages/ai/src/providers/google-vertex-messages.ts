@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/google-vertex-messages.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema, Struct } from "effect"
 import type { ProviderPackage } from "../provider-package.js"
 import { AnthropicMessages } from "../protocols/anthropic-messages.js"
@@ -8,15 +14,20 @@ import { Protocol } from "../route/protocol.js"
 import { ProviderID, type ModelID, type RequestOptions } from "../schema/index.js"
 import { GoogleVertexShared } from "./google-vertex-shared.js"
 
+/** AnthropicOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type AnthropicOptionsInput = AnthropicMessages.OptionsInput
+/** AnthropicProviderOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type AnthropicProviderOptionsInput = AnthropicMessages.ProviderOptionsInput
+/** AnthropicThinkingInput — documented for Open MAGO Kit API/type reference. */
 export type AnthropicThinkingInput = AnthropicMessages.ThinkingInput
 
 const VERSION = "vertex-2023-10-16" as const
 const HEADER_VERSION = "2023-06-01" as const
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("google-vertex")
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = RequestOptions &
   GoogleVertexShared.OAuthOptions & {
     readonly baseURL?: string
@@ -25,6 +36,7 @@ export type Config = RequestOptions &
     readonly providerOptions?: AnthropicMessages.ProviderOptionsInput
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = ProviderPackage.Settings &
   AnthropicMessages.ProviderOptionsInput & {
     readonly accessToken?: string
@@ -65,6 +77,7 @@ const route = Route.make({
   headers: () => ({ "anthropic-version": HEADER_VERSION }),
 })
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [route]
 
 const configuredRoute = (input: Config) =>
@@ -76,6 +89,7 @@ const configuredRoute = (input: Config) =>
       `https://${GoogleVertexShared.host(location)}/v1/projects/${project}/locations/${location}/publishers/anthropic/models`,
   )
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   const route = configuredRoute(input)
   return {
@@ -85,11 +99,13 @@ export const configure = (input: Config = {}) => {
   }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = {
   id,
   configure,
 }
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, AnthropicMessages.ProviderOptionsInput> = (
   modelID,
   settings = {},

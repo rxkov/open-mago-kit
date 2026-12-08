@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/extension-plugins.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PluginInfo } from "@opencode/client"
 import { Predicate } from "effect"
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js"

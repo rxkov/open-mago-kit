@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/editor/quote-comment.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, Show } from "solid-js"
 import type { ComposerDelivery } from "../adapter"
 import { QuoteCommentEditor } from "./quote-comment"
@@ -35,6 +41,7 @@ function delivery(value: string): ComposerDelivery | undefined {
   if (value === "steer" || value === "queue") return value
 }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export const Editor = {
   args: base,
   argTypes: {
@@ -118,6 +125,7 @@ export const EditSaved = {
   render: Editor.render,
 }
 
+/** Sending — documented for Open MAGO Kit API/type reference. */
 export const Sending = { args: { ...DraftSteer.args, sending: true }, render: Editor.render }
 
 /** The send failed: the draft stays, with an alert until the next edit. */

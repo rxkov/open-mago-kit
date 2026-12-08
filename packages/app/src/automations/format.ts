@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/src/automations/format.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { AutomationInfo } from "@opencode/client/promise"
 import { Cron, Result } from "effect"
 import type { useLanguage } from "@/runtime/i18n/language"
 
 type Language = ReturnType<typeof useLanguage>
 
+/** triggerLabel — documented for Open MAGO Kit API/type reference. */
 export function triggerLabel(row: AutomationInfo, language: Language) {
   const trigger = row.trigger
 
@@ -72,10 +79,12 @@ function wallClock(at: string, row: AutomationInfo, language: Language) {
   return Number.isNaN(instant) ? at : formatDate(instant, row.tz, language)
 }
 
+/** formatDate — documented for Open MAGO Kit API/type reference. */
 export function formatDate(at: number, timeZone: string, language: Language) {
   return new Date(at).toLocaleString(language.intl(), { dateStyle: "medium", timeStyle: "short", timeZone })
 }
 
+/** relativeTime — documented for Open MAGO Kit API/type reference. */
 export function relativeTime(at: number, language: Language) {
   const format = new Intl.RelativeTimeFormat(language.intl(), { numeric: "auto" })
   const seconds = (at - Date.now()) / 1000
@@ -91,6 +100,7 @@ export function relativeTime(at: number, language: Language) {
   return format.format(Math.round(hours / 24), "day")
 }
 
+/** statusLabel — documented for Open MAGO Kit API/type reference. */
 export function statusLabel(row: AutomationInfo, t: Language["t"]) {
   if (row.status === "paused" && row.lastOutcome === "failed") return t("automations.status.failed")
 
@@ -101,6 +111,7 @@ export function statusLabel(row: AutomationInfo, t: Language["t"]) {
 
 const rank = { active: 0, paused: 1, done: 2 }
 
+/** compareAutomations — documented for Open MAGO Kit API/type reference. */
 export function compareAutomations(a: AutomationInfo, b: AutomationInfo) {
   return (
     rank[a.status] - rank[b.status] ||

@@ -1,3 +1,9 @@
+/**
+ * @file packages/script/src/pack.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { $ } from "bun"
 import { mkdir, rm } from "node:fs/promises"
 import path from "node:path"
@@ -5,7 +11,9 @@ import path from "node:path"
 const root = path.resolve(import.meta.dir, "../../..")
 
 // Release outputs land at the repository root, where the release workflow uploads them.
+/** npmDir — documented for Open MAGO Kit API/type reference. */
 export const npmDir = path.join(root, "dist", "npm")
+/** archiveDir — documented for Open MAGO Kit API/type reference. */
 export const archiveDir = path.join(root, "dist", "archives")
 
 type Manifest = {

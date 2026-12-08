@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/filesystem/location-watcher.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as LocationWatcher from "./location-watcher.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -12,8 +18,10 @@ import { Plugin } from "../plugin.js"
 import { LocationWatcherPolicy } from "./location-watcher-policy.js"
 import { Watcher } from "./watcher.js"
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {}
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/LocationWatcher") {}
 
 const layer = Layer.effect(
@@ -101,6 +109,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/tool-shell-target-environment.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Bus } from "@opencode/core/bus"
 import { Context, Effect, Layer, Sink, Stream } from "effect"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/stats.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ClientError, OpenCode, type SessionStatsInfo } from "@opencode/client"
 import { Service } from "@opencode/client/effect/service"
 import { TokenUsage } from "@opencode/schema/token-usage"
@@ -66,6 +72,7 @@ export default Runtime.handler(Commands.commands.stats, (input) =>
   ),
 )
 
+/** request — documented for Open MAGO Kit API/type reference. */
 export function request<A>(url: string, run: (signal: AbortSignal) => Promise<A>) {
   return Effect.tryPromise({
     try: () => run(AbortSignal.timeout(30_000)),
@@ -89,6 +96,7 @@ type RenderOptions = {
 
 const colors = terminalPalette()
 
+/** renderStats — documented for Open MAGO Kit API/type reference. */
 export function renderStats(stats: SessionStatsInfo, options: RenderOptions) {
   const totalTokens = TokenUsage.total(stats.tokens)
   const toolTotals = stats.tools.mode === "none" ? undefined : stats.tools.totals

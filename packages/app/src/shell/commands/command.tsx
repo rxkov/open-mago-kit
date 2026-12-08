@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/commands/command.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSimpleContext } from "@opencode/ui/context"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { type Accessor, batch, createEffect, createMemo, createSignal, onCleanup, onMount, untrack } from "solid-js"
@@ -13,6 +19,7 @@ import { INITIAL_KEYBIND_SUSPEND_STATE, selectKeybindsSuspended, transitionKeybi
 import { chordStrokes, createAppKeymap, IS_MAC, keyFromKeyboardEvent, registerCommandLayers } from "./keymap"
 import type { ActiveKey, KeySequencePart } from "@opentui/keymap"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { keyFromKeyboardEvent }
 
 const PALETTE_ID = "command.palette"
@@ -20,6 +27,7 @@ const PALETTE_ID = "command.palette"
 /** Search commands: Search everything (the palette) limited to commands. */
 export const COMMAND_SEARCH_ID = "commands.search"
 
+/** DEFAULT_PALETTE_KEYBIND — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_PALETTE_KEYBIND = "mod+k,mod+shift+p"
 
 const SUGGESTED_PREFIX = "suggested."
@@ -53,6 +61,7 @@ function actionId(id: string) {
 
 type KeybindConfig = string
 
+/** Keybind — documented for Open MAGO Kit API/type reference. */
 export interface Keybind {
   key: string
   ctrl: boolean
@@ -61,10 +70,13 @@ export interface Keybind {
   alt: boolean
 }
 
+/** CommandSection — documented for Open MAGO Kit API/type reference. */
 export const CommandSection = Schema.Literals(["general", "session", "navigation", "model", "terminal", "prompt"])
 
+/** CommandSection — documented for Open MAGO Kit API/type reference. */
 export type CommandSection = typeof CommandSection.Type
 
+/** CommandOption — documented for Open MAGO Kit API/type reference. */
 export interface CommandOption {
   id: string
   /** The GUI plugin that contributes the command. Settings > Shortcuts lists it only while that plugin is installed. */
@@ -100,6 +112,7 @@ export interface CommandOption {
   onHighlight?: () => (() => void) | void
 }
 
+/** commandPaletteOptions — documented for Open MAGO Kit API/type reference. */
 export function commandPaletteOptions(options: CommandOption[]) {
   return options.filter(
     (option) =>
@@ -107,6 +120,7 @@ export function commandPaletteOptions(options: CommandOption[]) {
   )
 }
 
+/** CommandSource — documented for Open MAGO Kit API/type reference. */
 export type CommandSource = "palette" | "keybind" | "slash"
 
 const CommandCatalogItem = Persistence.struct({
@@ -121,19 +135,24 @@ const CommandCatalogItem = Persistence.struct({
   hidden: Schema.optional(Schema.Boolean),
 })
 
+/** CommandCatalog — documented for Open MAGO Kit API/type reference. */
 export const CommandCatalog = Schema.Record(Schema.String, Schema.mutableKey(CommandCatalogItem))
 
+/** CommandCatalog — documented for Open MAGO Kit API/type reference. */
 export type CommandCatalog = typeof CommandCatalog.Type
 
+/** CommandRegistration — documented for Open MAGO Kit API/type reference. */
 export type CommandRegistration = {
   key?: string
   options: Accessor<CommandOption[]>
 }
 
+/** addCommandRegistration — documented for Open MAGO Kit API/type reference. */
 export function addCommandRegistration(registrations: CommandRegistration[], entry: CommandRegistration) {
   return [entry, ...registrations]
 }
 
+/** activeCommandRegistrations — documented for Open MAGO Kit API/type reference. */
 export function activeCommandRegistrations(registrations: CommandRegistration[]) {
   const keys = new Set<string>()
 
@@ -219,6 +238,7 @@ function parseStroke(combo: string): Keybind {
   return keybind
 }
 
+/** matchKeybind — documented for Open MAGO Kit API/type reference. */
 export function matchKeybind(keybinds: Keybind[], event: KeyboardEvent): boolean {
   const eventKey = keyFromKeyboardEvent(event)
 
@@ -304,6 +324,7 @@ export function formatKeybindParts(config: string, t?: (key: KeyLabel) => string
   return strokes.map((stroke) => joinParts(displayKeybindParts(parseStroke(stroke), t)))
 }
 
+/** formatKeybind — documented for Open MAGO Kit API/type reference. */
 export function formatKeybind(config: string, t?: (key: KeyLabel) => string): string {
   const strokes = chordStrokes(config && config !== "none" ? (config.split(",")[0] ?? "") : "")
   const parts = formatKeybindParts(config, t)
@@ -329,6 +350,7 @@ function isEditableTarget(target: EventTarget | null) {
   return false
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useCommand, provider: CommandProvider } = createSimpleContext({
   name: "Command",
   init: () => {

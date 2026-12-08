@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.7b/blocks.sim.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-TUI version of `E.7b/blocks.app.ts`: block tool rows (V05b, V23) from the real tool runtime: a `patch` that
 // updates one file and deletes another, one that adds a file, one that fails on a context mismatch, an `execute`
 // run that throws, and a glob and a grep, each call in its own row (`session.grouping: none`). The server offers no

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/prompt-cursor.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TextareaRenderable } from "@opentui/core"
 import { expect, test } from "bun:test"
 import { takeDraft } from "../src/component/prompt/draft-stash"

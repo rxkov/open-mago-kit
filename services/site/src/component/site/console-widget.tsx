@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/console-widget.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, onCleanup, onMount, Show } from "solid-js"
 import { Portal } from "solid-js/web"
 import { ConsoleField } from "./console-field"

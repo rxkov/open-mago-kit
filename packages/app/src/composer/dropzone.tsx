@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/src/composer/dropzone.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Icon } from "@opencode/ui/icon"
 import { Show, createMemo } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/runtime/i18n/language"
 import { createAnimatedPresence } from "@/runtime/animated-presence"
 
+/** ComposerDropzone — documented for Open MAGO Kit API/type reference. */
 export function ComposerDropzone(props: {
   active: boolean
   input?: { image?: boolean; pdf?: boolean }

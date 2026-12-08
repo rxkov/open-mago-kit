@@ -1,9 +1,16 @@
+/**
+ * @file packages/server/src/options.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Database } from "@opencode/core/database/database"
 import { ModelsDev } from "@opencode/core/models-dev"
 import { PersistentPty } from "@opencode/core/persistent-pty"
 import { Schema } from "effect"
 import type { LayerNodePlatform } from "@opencode/util/effect/app-node-platform"
 
+/** ServerOptions — documented for Open MAGO Kit API/type reference. */
 export const ServerOptions = Schema.Struct({
   app: Schema.optional(
     Schema.Struct({
@@ -58,4 +65,5 @@ export const ServerOptions = Schema.Struct({
     }),
   ),
 })
+/** ServerOptions — documented for Open MAGO Kit API/type reference. */
 export type ServerOptions = typeof ServerOptions.Type

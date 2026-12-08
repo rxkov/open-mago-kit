@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/F16/ts-plugins-skipped.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // FT-10: a server plugin with a TUI part. TS loads that part from the server's list (`serverTuiPlugins`, here the
 // directory `energy` beside `cli.json`, whose command shows in `/plugins` as an active TUI plugin). The JS host is on by
 // default; here `OPENCODE_PLUGIN_JS=0` turns it off, so opencode-native does not load TypeScript TUI plugins,

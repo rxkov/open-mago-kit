@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/i18n/lo.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   title: "ລາຍລະອຽດເຊດຊັນ",
   tooltip: "ບົດສະຫຼຸບ",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/language-model/claude-agent-language-model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ClaudeAgentLanguageModel from "./claude-agent-language-model.js"
 
 import type {
@@ -13,10 +19,12 @@ import { ConvertClaudeStream } from "./convert-claude-stream.js"
 import { RequestKind } from "./request-kind.js"
 import { ClaudeSystemPrompt } from "./system-prompt.js"
 
+/** Dependencies — documented for Open MAGO Kit API/type reference. */
 export interface Dependencies {
   readonly run: (request: ClaudeSessions.Request, signal: AbortSignal) => Promise<void>
 }
 
+/** Model — documented for Open MAGO Kit API/type reference. */
 export class Model implements LanguageModelV3 {
   readonly specificationVersion = "v3"
   readonly provider = Provider.ID.claudeAgent

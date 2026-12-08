@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/message/action-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** A user-message action: `queue` and `remove` act on a pending steer, `revert` and `fork` on a delivered message. */
 export type MessageAction = "queue" | "remove" | "revert" | "fork"
 
@@ -14,23 +20,28 @@ export type MessageActionState =
   | { readonly status: "idle"; readonly attempts: number }
   | { readonly status: "running"; readonly action: MessageAction; readonly attempt: number }
 
+/** MessageActionEvent — documented for Open MAGO Kit API/type reference. */
 export type MessageActionEvent =
   | { readonly type: "requested"; readonly action: MessageAction; readonly capabilities: MessageActionCapabilities }
   | { readonly type: "succeeded"; readonly attempt: number }
   | { readonly type: "failed"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** MessageActionEffect — documented for Open MAGO Kit API/type reference. */
 export type MessageActionEffect = { readonly type: "run"; readonly action: MessageAction; readonly attempt: number }
 
+/** MessageActionTransition — documented for Open MAGO Kit API/type reference. */
 export type MessageActionTransition = {
   readonly state: MessageActionState
   readonly effects: readonly MessageActionEffect[]
 }
 
+/** createMessageActionState — documented for Open MAGO Kit API/type reference. */
 export function createMessageActionState(): MessageActionState {
   return { status: "idle", attempts: 0 }
 }
 
+/** transitionMessageAction — documented for Open MAGO Kit API/type reference. */
 export function transitionMessageAction(state: MessageActionState, event: MessageActionEvent): MessageActionTransition {
   if (event.type === "requested") {
     if (state.status === "running" || !canStart(event.action, event.capabilities)) return { state, effects: [] }
@@ -50,6 +61,7 @@ export function transitionMessageAction(state: MessageActionState, event: Messag
   return { state: { status: "idle", attempts: state.attempt }, effects: [] }
 }
 
+/** viewMessageActions — documented for Open MAGO Kit API/type reference. */
 export function viewMessageActions(state: MessageActionState, capabilities: MessageActionCapabilities) {
   const disabled = (action: MessageAction) => state.status === "running" || !canStart(action, capabilities)
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/data-display/line-comment/line-comment.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   For,
   Show,
@@ -54,6 +60,7 @@ export function LineCommentOverflowIcon(props: ComponentProps<"svg">) {
   )
 }
 
+/** LineCommentProps — documented for Open MAGO Kit API/type reference. */
 export interface LineCommentProps extends Omit<ComponentProps<"div">, "onClick"> {
   /** Main comment body (text or rich content). */
   comment: JSX.Element
@@ -65,6 +72,7 @@ export interface LineCommentProps extends Omit<ComponentProps<"div">, "onClick">
   onOpen?: VoidFunction
 }
 
+/** LineComment — documented for Open MAGO Kit API/type reference. */
 export function LineComment(props: LineCommentProps) {
   const [local, rest] = splitProps(props, ["comment", "selection", "actions", "onOpen", "class", "classList"])
 
@@ -91,10 +99,12 @@ export function LineComment(props: LineCommentProps) {
   )
 }
 
+/** LineCommentEditorMention — documented for Open MAGO Kit API/type reference. */
 export type LineCommentEditorMention = {
   items: (query: string) => string[] | Promise<string[]>
 }
 
+/** LineCommentEditorProps — documented for Open MAGO Kit API/type reference. */
 export interface LineCommentEditorProps extends Omit<ComponentProps<"div">, "children" | "onInput" | "onSubmit"> {
   /** Accessible name of the text field (default: “Comment”). */
   label?: string
@@ -137,6 +147,7 @@ function pathDirectory(path: string) {
   return index === -1 ? "" : path.slice(0, index + 1)
 }
 
+/** LineCommentEditor — documented for Open MAGO Kit API/type reference. */
 export function LineCommentEditor(props: LineCommentEditorProps) {
   const i18n = useI18n()
   let textareaRef: HTMLTextAreaElement | undefined

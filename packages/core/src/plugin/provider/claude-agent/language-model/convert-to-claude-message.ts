@@ -1,11 +1,19 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/language-model/convert-to-claude-message.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConvertToClaudeMessage from "./convert-to-claude-message.js"
 
 import type { LanguageModelV3FilePart, LanguageModelV3Prompt } from "@ai-sdk/provider"
 import type { SDKUserMessage } from "@anthropic-ai/claude-agent-sdk"
 
+/** ContentBlock — documented for Open MAGO Kit API/type reference. */
 export type ContentBlock = Exclude<SDKUserMessage["message"]["content"], string>[number]
 
 // Claude can't be given earlier turns, so their roles become text tags. Attachments stay real content blocks.
+/** content — documented for Open MAGO Kit API/type reference. */
 export function content(prompt: LanguageModelV3Prompt): ContentBlock[] {
   const blocks: ContentBlock[] = []
   const history = prompt.some((message) => message.role === "assistant" || message.role === "tool")

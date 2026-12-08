@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/settings.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { isServer } from "solid-js/web"
 import { createStore, reconcile, unwrap } from "solid-js/store"
 import { z } from "zod"
@@ -8,28 +14,40 @@ import { productPages, type PageSlug } from "./product-data"
 import docsChoices from "~/lib/docs-choices.json"
 import defaultSettings from "./settings-defaults.json"
 
+/** navVariants — documented for Open MAGO Kit API/type reference. */
 export const navVariants = ["index", "rail"] as const
+/** logoVariants — documented for Open MAGO Kit API/type reference. */
 export const logoVariants = ["wordmark", "icon"] as const
+/** popoverThemes — documented for Open MAGO Kit API/type reference. */
 export const popoverThemes = ["auto", "light", "dark"] as const
+/** statusPreviews — documented for Open MAGO Kit API/type reference. */
 export const statusPreviews = ["live", "operational", "degraded", "outage", "mixed", "unknown"] as const
 // The feature list under the clips on product pages: four card columns (4 + 2) or three (3 + 3).
+/** productFeatureColumns — documented for Open MAGO Kit API/type reference. */
 export const productFeatureColumns = ["4 columns", "3 columns"] as const
+/** featureClipStyles — documented for Open MAGO Kit API/type reference. */
 export const featureClipStyles = ["full UI", "focused"] as const
 // How many clips the product page showcase shows: three, or four on the four card columns.
+/** featureClipCounts — documented for Open MAGO Kit API/type reference. */
 export const featureClipCounts = ["3", "4"] as const
 // "More open source products": grey tiles, one ruled grid of hairlines (with full or one-line
 // cells), or a ruled list with one app per row.
+/** companionStyles — documented for Open MAGO Kit API/type reference. */
 export const companionStyles = ["tiles", "outline", "outline compact", "list"] as const
 // The logo's right-click menu: a plain list, preview cards that spring open, or previews with
 // labels that fan out down from the logo like a Dock stack.
+/** logoMenus — documented for Open MAGO Kit API/type reference. */
 export const logoMenus = ["cards", "list", "fan"] as const
 // How a logo menu item shows hover and keyboard focus: the shared menu grey (light grey tint and a
 // mid-grey bar on the left), the original quiet change, a blue outline and tint (the default), a
 // stronger blue fill with a blue label, or a small nudge right with a lifted shadow.
+/** logoMenuHovers — documented for Open MAGO Kit API/type reference. */
 export const logoMenuHovers = ["grey", "subtle", "blue", "blue fill", "lift"] as const
 // A fan item: the preview with its label in a pill beside it, or one compact card holding both.
+/** logoMenuItems — documented for Open MAGO Kit API/type reference. */
 export const logoMenuItems = ["pill", "card"] as const
 // The icon on the logo fan's Press item (press-icons.ts draws them).
+/** pressIconNames — documented for Open MAGO Kit API/type reference. */
 export const pressIconNames = [
   "newspaper",
   "megaphone",
@@ -42,9 +60,12 @@ export const pressIconNames = [
   "monogram",
 ] as const satisfies readonly PressIconName[]
 // Clicking a carousel card: change page as usual, or grow the card into the product page hero.
+/** cardTransitions — documented for Open MAGO Kit API/type reference. */
 export const cardTransitions = ["off", "grow"] as const
 // The curve the card and hero box moves on. "drawer" is a fast start that settles slowly.
+/** cardEasings — documented for Open MAGO Kit API/type reference. */
 export const cardEasings = ["drawer", "expo out", "ease out", "ease in-out", "linear"] as const
+/** cardEasingCurves — documented for Open MAGO Kit API/type reference. */
 export const cardEasingCurves: Record<(typeof cardEasings)[number], string> = {
   drawer: "cubic-bezier(0.32, 0.72, 0, 1)",
   "expo out": "cubic-bezier(0.16, 1, 0.3, 1)",
@@ -54,117 +75,159 @@ export const cardEasingCurves: Record<(typeof cardEasings)[number], string> = {
 }
 // The link and accent blue (Settings › Link blue). "console" (the default) is the Console accent;
 // "classic" is the old browser blue.
+/** linkBlues — documented for Open MAGO Kit API/type reference. */
 export const linkBlues = ["console", "classic", "open", "azure", "sky", "ocean", "cobalt", "periwinkle"] as const
 // The Console blue's dark-mode partner (Settings › Dark blue), by hex.
 // The logo mark's size inside its fixed box (the box stays lined up with the nav's brackets).
 // "current" fills the box (28.89 × 36.11 beside the nav); the others are whole-pixel 4:5 sizes.
 // Shared with the product nav demos (public/nav-demo/switcher.js reads it from localStorage).
+/** logoScales — documented for Open MAGO Kit API/type reference. */
 export const logoScales = ["current", "28×35", "24×30", "20×25", "16×20"] as const
 // How menus mark the current item (the language picker, the docs lockup and the product switcher in
 // public/nav-demo/switcher.js, which reads it from localStorage). Compared side by side in the
 // active-item mock (opencode/active-item, port 3279).
 // "check" is gone: a saved "check" falls back to the bar.
+/** menuActives — documented for Open MAGO Kit API/type reference. */
 export const menuActives = ["bar", "brackets", "square", "tint", "text"] as const
 // The menus' hover tint and hover bar: grey (a light grey tint and a mid-grey bar, keyboard focus
 // the same) or the link blue (the default). Shared with public/nav-demo/switcher.js, which reads
 // it from localStorage.
+/** menuColors — documented for Open MAGO Kit API/type reference. */
 export const menuColors = ["grey", "blue"] as const
 // How buttons answer hover: a blue ring, a blue fill, or both.
+/** buttonHovers — documented for Open MAGO Kit API/type reference. */
 export const buttonHovers = ["ring", "blue", "blue + ring"] as const
 // The product pages' and /product' action buttons: the neutral grey button, or the dark one.
+/** productButtons — documented for Open MAGO Kit API/type reference. */
 export const productButtons = ["grey", "black"] as const
 // The Mobile page's "Connect your phone": numbered steps, an explanation beside what you'll see, or a callout card.
+/** pairStyles — documented for Open MAGO Kit API/type reference. */
 export const pairStyles = ["steps", "split", "card"] as const
 // Where the nav dropdowns (docs lockup, product switcher) start: shifted left so the item labels
 // start at the trigger's text, or with the menu's own edge at the trigger's text.
+/** menuAligns — documented for Open MAGO Kit API/type reference. */
 export const menuAligns = ["labels", "edge"] as const
 // Windows wider than the layout (1728px, site.css): the sidebar and content centred as one group,
 // with the corner controls at its corners, or kept at the left edge with them at the window's.
+/** wideAligns — documented for Open MAGO Kit API/type reference. */
 export const wideAligns = ["centred", "left"] as const
 // The style of the section menus that open from the top-bar chevrons (the Docs lockup and the Data
 // and Console product switchers in public/nav-demo/switcher.js, which reads it from localStorage):
 // the list pop-up, or a fan of cards that spring out one after another like the logo's fan menu.
+/** sectionMenuStyles — documented for Open MAGO Kit API/type reference. */
 export const sectionMenuStyles = ["list", "fan"] as const
 // The chevron after the product name in the Data and Console navs (public/nav-demo/switcher.js,
 // which reads it from localStorage). Hidden leaves out the switcher menu too, so the name is a plain
 // link to the product's home. The Docs lockup keeps its chevron either way.
+/** productChevrons — documented for Open MAGO Kit API/type reference. */
 export const productChevrons = ["shown", "hidden"] as const
 // The light theme's page background, from off-white (#fbfbfb, the default) to pure white.
+/** lightBackgrounds — documented for Open MAGO Kit API/type reference. */
 export const lightBackgrounds = ["#fbfbfb", "#fcfcfc", "#fdfdfd", "#fefefe", "#ffffff"] as const
+/** darkBlues — documented for Open MAGO Kit API/type reference. */
 export const darkBlues = ["4f8bff", "6b8fff", "8ea2ff", "7c9dff", "5c8dff", "6aa0ff", "5e9cff"] as const
+/** cardVideoModes — documented for Open MAGO Kit API/type reference. */
 export const cardVideoModes = ["hover · reverse", "hover · fade", "autoplay"] as const
 // How a carousel card hands over from its resting loop to the hover video: an instant cut to the
 // video from its start, a plain crossfade, or the short swap tuned for hover videos that start on
 // the loop's framing.
+/** cardHoverModes — documented for Open MAGO Kit API/type reference. */
 export const cardHoverModes = ["cut", "fade", "match"] as const
 // Playback speed of the cards' short resting loops. (The hover videos are cut to hold each shot for
 // its length, so they always play at 1×.)
+/** cardVideoSpeeds — documented for Open MAGO Kit API/type reference. */
 export const cardVideoSpeeds = [1, 1.25, 1.5, 1.75, 2] as const
 // The card hover video: "cinematic", straight-on locked-off shots joined by hard cuts
 // (card-hover/cinematic), or "angled", the same story with the UI on a 3D plane and each shot held
 // at its own camera angle (card-hover/angled, made by product-videos/cinematic/angle.py), the
 // default. Saved values from older builds ("original", "snappy": panning cuts, now archived) fall
 // back to "angled".
+/** cardVideoCuts — documented for Open MAGO Kit API/type reference. */
 export const cardVideoCuts = ["cinematic", "angled"] as const
 // What hovering a carousel card shows: "demo" stops the loop and switches to the product demo (a cut
 // of the hover video that starts on the product UI); "continue" plays the hover video from the
 // loop's framing, so the loop seems to open out into the product.
+/** cardHoverEntries — documented for Open MAGO Kit API/type reference. */
 export const cardHoverEntries = ["demo", "continue"] as const
 // The Mobile card's animated cover: OpenCode Mobile's Living Orb in a call, in neutral greys
 // (card-loops/mobile-orb-<shade>, rendered from voice/wisp-orb.ts), or the earlier loop of the call
 // bar (card-loops/mobile). Each shade, the strength of the sphere shading over the lens, is its own
 // rendered loop: 0 is the WispOrb lens as it is.
+/** mobileCovers — documented for Open MAGO Kit API/type reference. */
 export const mobileCovers = ["orb", "call bar"] as const
 // The "NEW" badge on product cards (home carousel and /product): only Mobile carries one.
+/** productBadgeModes — documented for Open MAGO Kit API/type reference. */
 export const productBadgeModes = ["show", "hide"] as const
+/** mobileOrbShades — documented for Open MAGO Kit API/type reference. */
 export const mobileOrbShades = [0, 25, 50, 75, 100] as const
 // Carousel media at rest: full colour, monochrome, or monochrome with film grain. Hover brings the colour back.
+/** cardTones — documented for Open MAGO Kit API/type reference. */
 export const cardTones = ["color", "mono", "mono + noise"] as const
 // The carousel card's text under the media: title, description and button stacked, or the title
 // and button on one row (with a smaller secondary button, or with the description under the row).
+/** cardInfoLayouts — documented for Open MAGO Kit API/type reference. */
 export const cardInfoLayouts = ["stacked", "inline", "inline compact", "inline + description"] as const
 // On phones and tablets, the home carousel card's title, description and button: over the bottom of the media on
 // a dark gradient, so the card is only as tall as its media, or under the media as on wider screens.
+/** phoneCardContents — documented for Open MAGO Kit API/type reference. */
 export const phoneCardContents = ["overlay", "below"] as const
+/** selectionStyles — documented for Open MAGO Kit API/type reference. */
 export const selectionStyles = ["blue", "muted blue"] as const
 // The ⌘K site search (search.tsx): a centred command palette, a large Spotlight-style input, a
 // right-hand sheet, a panel dropping from the top edge under the nav, or an input with compact rows.
+/** searchStyles — documented for Open MAGO Kit API/type reference. */
 export const searchStyles = ["palette", "spotlight", "sheet", "inline", "minimal"] as const
 // The backdrop is a preset of the look sliders below; moving a backdrop slider makes it "custom".
+/** searchBackdrops — documented for Open MAGO Kit API/type reference. */
 export const searchBackdrops = ["dim", "blur", "none", "custom"] as const
 // Backdrop blur in px and the overlay's opacity in percent, in light and dark mode.
+/** searchBackdropPresets — documented for Open MAGO Kit API/type reference. */
 export const searchBackdropPresets = {
   dim: { searchBlur: 0, searchDimLight: 24, searchDimDark: 56 },
   blur: { searchBlur: 6, searchDimLight: 8, searchDimDark: 32 },
   none: { searchBlur: 0, searchDimLight: 0, searchDimDark: 0 },
 }
 // The overlay's colour: black, or a dark tint of the link blue.
+/** searchTints — documented for Open MAGO Kit API/type reference. */
 export const searchTints = ["neutral", "blue"] as const
+/** searchMotions — documented for Open MAGO Kit API/type reference. */
 export const searchMotions = ["scale", "slide", "none"] as const
+/** searchResultModes — documented for Open MAGO Kit API/type reference. */
 export const searchResultModes = ["grouped", "flat"] as const
 // The search has no visible trigger; "corner" adds a small ⌘K hint in the bottom-right corner.
+/** searchHints — documented for Open MAGO Kit API/type reference. */
 export const searchHints = ["off", "corner"] as const
+/** toggles — documented for Open MAGO Kit API/type reference. */
 export const toggles = ["off", "on"] as const
 // Voice mode (voice/voice-mode.tsx): the orb rests in the bottom-right corner on every page, or not.
 // The old "button" (a footer voice button) is gone; a saved "button" falls back to the default.
+/** voiceOrbModes — documented for Open MAGO Kit API/type reference. */
 export const voiceOrbModes = ["always", "off"] as const
 // Where voice mode shows its state and captions: a pop-up above the orb, or a line under the waveform
 // at the top of the window.
+/** voiceCaptionModes — documented for Open MAGO Kit API/type reference. */
 export const voiceCaptionModes = ["popover", "top"] as const
 // The 404 arcade: the photographic version or the three.js one, and how its nav sits on the scene.
+/** arcadeVersions — documented for Open MAGO Kit API/type reference. */
 export const arcadeVersions = ["image", "3D"] as const
 // The 404 arcade's mode: painted stills with a three.js coin and a code-drawn screen (hybrid), the
 // stills alone (image), the full three.js scene (3D), or the hybrid with the room split into layers
 // and its moonlight and dust drawn live (layers, the default).
+/** arcadeModes — documented for Open MAGO Kit API/type reference. */
 export const arcadeModes = ["hybrid", "image", "3D", "layers"] as const
+/** arcadeNavBlends — documented for Open MAGO Kit API/type reference. */
 export const arcadeNavBlends = ["screen", "plus-lighter", "normal"] as const
 // The arcade screen's CRT look (arcade/crt.css): none, subtle (the default) or strong.
+/** arcadeCrts — documented for Open MAGO Kit API/type reference. */
 export const arcadeCrts = ["off", "subtle", "strong"] as const
 // What the arcade screen says on a phone, where the games do not run (arcade/screen.tsx).
+/** arcadeMobileCopies — documented for Open MAGO Kit API/type reference. */
 export const arcadeMobileCopies = ["not available", "game over"] as const
 // How the title screen draws the pixel wordmark in (arcade/screen.tsx): cell by cell, or a column wipe.
+/** arcadeLogoReveals — documented for Open MAGO Kit API/type reference. */
 export const arcadeLogoReveals = ["pixels", "column wipe"] as const
 // The home sections below the hero that Design mode can reorder, in their default order.
+/** homeSections — documented for Open MAGO Kit API/type reference. */
 export const homeSections = [
   "products",
   "logos",
@@ -175,12 +238,15 @@ export const homeSections = [
   "openSource",
   "console",
 ] as const
+/** HomeSection — documented for Open MAGO Kit API/type reference. */
 export type HomeSection = (typeof homeSections)[number]
+/** normalizeHomeOrder — documented for Open MAGO Kit API/type reference. */
 export function normalizeHomeOrder(saved: readonly string[]) {
   return normalizeOrder(homeSections, saved)
 }
 // The primary nav items (ids in links.ts) in their default order, and which show by default.
 // Design mode edits the list (settings navConfig): order, visibility and labels.
+/** navDefaults — documented for Open MAGO Kit API/type reference. */
 export const navDefaults = [
   { id: "docs", visible: true },
   { id: "products", visible: true },
@@ -192,6 +258,7 @@ export const navDefaults = [
   { id: "changelog", visible: false },
   { id: "github", visible: false },
 ] as const
+/** NavItemId — documented for Open MAGO Kit API/type reference. */
 export type NavItemId = (typeof navDefaults)[number]["id"]
 /**
  * One item of the nav list: a known item by id, or a custom link (an id starting "custom-", with its
@@ -236,10 +303,13 @@ export function normalizeNavConfig(
     return [...list.slice(0, at), { id, visible: defaults[index].visible }, ...list.slice(at)]
   }, known)
 }
+/** defaultNavConfig — documented for Open MAGO Kit API/type reference. */
 export const defaultNavConfig = (): NavEntry[] => navDefaults.map((item) => ({ id: item.id, visible: item.visible }))
 // The products on /product (product-data.ts), in their default order. Design mode can reorder them;
 // the order also drives the product pages' arrow keys. The home carousel keeps its own order.
+/** productIds — documented for Open MAGO Kit API/type reference. */
 export const productIds: PageSlug[] = productPages.map((product) => product.slug)
+/** normalizeProductsOrder — documented for Open MAGO Kit API/type reference. */
 export function normalizeProductsOrder(saved: readonly string[]) {
   return normalizeOrder(productIds, saved)
 }
@@ -260,37 +330,50 @@ function normalizeOrder<T extends string>(ids: readonly T[], saved: readonly str
 }
 // The changelog rail: only the entry being read has a blue marker, or a blue line fills the rail
 // as you scroll and every marker it passes stays blue.
+/** changelogMarkers — documented for Open MAGO Kit API/type reference. */
 export const changelogMarkers = ["active square", "progress"] as const
 // Changelog entry titles: Inter at the home hero subtitle's size, or the earlier mono titles.
+/** changelogTitles — documented for Open MAGO Kit API/type reference. */
 export const changelogTitles = ["sans", "mono"] as const
 // Changelog entry titles: size in px · weight. 26 · 500 sets each entry apart from the 15px/500
 // subheads under it; 18 · 400 is the earlier home-subtitle size.
+/** changelogTitleSizes — documented for Open MAGO Kit API/type reference. */
 export const changelogTitleSizes = ["24 · 500", "26 · 500", "28 · 500", "26 · 600", "18 · 400"] as const
 // How a changelog entry's media shows it is a carousel: bars under it, plus a count, arrows, the
 // next slide peeking in, or a bar that fills as the slides advance on their own.
+/** changelogCarousels — documented for Open MAGO Kit API/type reference. */
 export const changelogCarousels = ["bars", "bars + count", "bars + arrows", "peek", "progress"] as const
 // The changelog's filter: the product areas in one row (beside Subscribe), or a chip for every
 // section heading the release notes have used, one-off headings from old releases too.
+/** changelogFilters — documented for Open MAGO Kit API/type reference. */
 export const changelogFilters = ["areas", "all headings"] as const
 // The footer theme switch: light, system and dark side by side, or one button that cycles them
 // (with a "View as agent" button beside it).
+/** themeSwitcherStyles — documented for Open MAGO Kit API/type reference. */
 export const themeSwitcherStyles = ["three buttons", "cycle"] as const
 // The footer wordmark's entrance: outlines plotted, then the hatch, then the nodes; or the hatch
 // and nodes only, over outlines already drawn.
+/** footerWordmarkAnimations — documented for Open MAGO Kit API/type reference. */
 export const footerWordmarkAnimations = ["draw", "hatch only", "off"] as const
 // The footer wordmark's letters can be dragged (or moved with the keyboard) into a new order.
+/** footerWordmarkPlays — documented for Open MAGO Kit API/type reference. */
 export const footerWordmarkPlays = ["drag", "off"] as const
 // The logo row under the home hero: company wordmarks, model provider marks, or nothing.
+/** logoRows — documented for Open MAGO Kit API/type reference. */
 export const logoRows = ["companies", "providers", "off"] as const
 // "Bring your own tools": each tile's icon and typed name, or the product's full logo. Tiles with
 // gaps, or one ruled grid of hairlines.
+/** toolTileStyles — documented for Open MAGO Kit API/type reference. */
 export const toolTileStyles = ["icon + name", "logo"] as const
+/** toolGrids — documented for Open MAGO Kit API/type reference. */
 export const toolGrids = ["tiles", "outline"] as const
 // How the logo row uses its eight half-card slots: the label in the first card and six logos, a
 // short label in the first half and seven logos, eight logos, the label above eight logos, or a
 // home section: the label as the section title and six logos in card columns 2–4.
+/** logoLayouts — documented for Open MAGO Kit API/type reference. */
 export const logoLayouts = ["label + 6", "label + 7", "8 logos", "label above + 8", "section"] as const
 // The logo row's label, in every layout with one. Design mode copy (home.logos.label) can override it.
+/** logoLabels — documented for Open MAGO Kit API/type reference. */
 export const logoLabels = [
   "Trusted by 22M+ developers",
   "Trusted by",
@@ -298,6 +381,7 @@ export const logoLabels = [
   "Trusted by users worldwide",
 ] as const
 // How a logo in the row hands over to the next one.
+/** logoAnimations — documented for Open MAGO Kit API/type reference. */
 export const logoAnimations = [
   "fade",
   "blur",
@@ -312,20 +396,26 @@ export const logoAnimations = [
   "glitch",
 ] as const
 // The contributor avatars' reveal (open source proof): the logo row's styles, or whichever it uses.
+/** avatarAnimations — documented for Open MAGO Kit API/type reference. */
 export const avatarAnimations = ["same as logos", ...logoAnimations] as const
 // Where each contributor avatar links: their GitHub profile (the default), their commits to
 // OpenCode, their merged pull requests, or nowhere (a decorative, greyscale wall).
+/** avatarLinks — documented for Open MAGO Kit API/type reference. */
 export const avatarLinks = ["profile", "commits", "pull requests", "off"] as const
 // The "Bring your own tools" tiles' entrance: none (the default), the logo row's style, or one of its styles.
+/** toolsAnimations — documented for Open MAGO Kit API/type reference. */
 export const toolsAnimations = ["off", "same as logos", ...logoAnimations] as const
 // Easing for the logo styles that aren't stepped.
+/** logoEasings — documented for Open MAGO Kit API/type reference. */
 export const logoEasings = ["ease-out", "ease-in-out", "linear", "snap"] as const
+/** copyrightMarks — documented for Open MAGO Kit API/type reference. */
 export const copyrightMarks = ["logo", "text"] as const
 // Brand page colours: the clay and slate fields everywhere, or on-brand blues for the variants
 // with clay kept for the "Do not" examples.
 // How each Brand asset offers its files: a PNG download plus an SVG copy button (default), a Download
 // menu with a square copy button, one Download menu, a split button (PNG, then a menu), icon buttons,
 // text links, or the buttons shown only on hover.
+/** brandAssetActionStyles — documented for Open MAGO Kit API/type reference. */
 export const brandAssetActionStyles = [
   "svg copy",
   "menu copy",
@@ -336,21 +426,29 @@ export const brandAssetActionStyles = [
   "hover reveal",
 ] as const
 // The /font film plate's poster: white "opencode" on black (default) or the light grid frame.
+/** filmPosters — documented for Open MAGO Kit API/type reference. */
 export const filmPosters = ["inverted", "light"] as const
 // The agent rules button once it has copied: the same label with a check (default), or "Rules copied".
+/** agentButtonCopiedStyles — documented for Open MAGO Kit API/type reference. */
 export const agentButtonCopiedStyles = ["check only", "copied text"] as const
 // How the Brand page's Usage explains one stroke, the unit of its spacing rules.
+/** strokeDiagrams — documented for Open MAGO Kit API/type reference. */
 export const strokeDiagrams = ["off", "highlight", "ruler", "zoom", "tiles", "animated"] as const
 // The Brand page's badge text: Inter (default), OpenTUI Mono, or uppercase OpenTUI Mono.
+/** badgeFonts — documented for Open MAGO Kit API/type reference. */
 export const badgeFonts = ["sans", "mono", "mono caps"] as const
 // How the Brand page lays out its badges: style tabs over one Light and Dark pair (default), or a row per
 // style.
+/** badgeLayouts — documented for Open MAGO Kit API/type reference. */
 export const badgeLayouts = ["tabs", "rows"] as const
 // The chosen badge style tab: an ink line under it that slides between tabs (default), colour only, or a
 // small ink square before its label.
+/** badgeTabStyles — documented for Open MAGO Kit API/type reference. */
 export const badgeTabStyles = ["underline", "plain", "square"] as const
+/** brandPalettes — documented for Open MAGO Kit API/type reference. */
 export const brandPalettes = ["blue + clay", "clay + slate"] as const
 // What sits behind the Brand page's Default (transparent) variant tiles, to show the logo blending in.
+/** variantBackgrounds — documented for Open MAGO Kit API/type reference. */
 export const variantBackgrounds = [
   "mesh",
   "aurora",
@@ -365,36 +463,46 @@ export const variantBackgrounds = [
   "flat",
 ] as const
 // Press page judgement calls: one or two boilerplates, and the Anomaly projects as a grid or a list.
+/** pressBoilerplates — documented for Open MAGO Kit API/type reference. */
 export const pressBoilerplates = ["long", "long + short"] as const
 // The legal index's document list: full-width rows, a two-column grid of cards, one line per
 // document (title and date) with the description on hover, rows grouped under small headings, or
 // large tiles with a document glyph. Each item is one link.
+/** legalHubStyles — documented for Open MAGO Kit API/type reference. */
 export const legalHubStyles = ["rows", "cards", "compact list", "grouped", "tiles"] as const
 // How a row in the legal list ("rows", "grouped") answers hover: the title strengthens and
 // underlines; the title strengthens and an arrow slides in; a neutral grey tint with the arrow
 // (grey whatever Settings › Menu colour is); a dark bar at the row's left edge; or the description
 // darkens over a hairline under the row.
+/** legalRowHovers — documented for Open MAGO Kit API/type reference. */
 export const legalRowHovers = ["title", "arrow", "grey", "bar", "lift"] as const
 // Where a legal document's History shows: "inline" opens it above the text (it pushes the text
 // down); "tabs" swaps the text for it under Document | History tabs; "toggle" swaps them with a
 // segmented control beside the dates; "contents" switches from an entry in the Contents rail; and
 // "drawer" opens it in a side panel over the page.
+/** legalHistoryViews — documented for Open MAGO Kit API/type reference. */
 export const legalHistoryViews = ["inline", "tabs", "toggle", "contents", "drawer"] as const
 // How a legal document prints (legal-print.tsx): "current" is the plain print; the others add a
 // cover sheet and a designed page system (running heads, numbered sections, references, colophon).
+/** legalPrintStyles — documented for Open MAGO Kit API/type reference. */
 export const legalPrintStyles = ["current", "exhibit", "architect", "letterhead", "modular", "swiss"] as const
 // The "architect" print style's cover and interior concepts (lib/legal/architect.ts). A layout saved
 // in the layout editor (/dev/print-editor) takes their place.
+/** architectCovers — documented for Open MAGO Kit API/type reference. */
 export const architectCovers = ["c1", "c2", "c3", "c4", "c5"] as const
+/** architectInteriors — documented for Open MAGO Kit API/type reference. */
 export const architectInteriors = ["plain", "i1", "i2", "i3", "i4"] as const
 // The architect style's dividers inside the document (summary, sections, colophon): a solid hairline,
 // or a terminal-style rule of squares, dashes, a double line, a labelled line or dots.
+/** architectRules — documented for Open MAGO Kit API/type reference. */
 export const architectRules = ["solid", "squares", "dashes", "double", "labelled", "dots"] as const
 // The architect style's mono labels (cover label and form, section numbers, colophon): sentence case,
 // or capitals with a little tracking.
+/** architectLabelCases — documented for Open MAGO Kit API/type reference. */
 export const architectLabelCases = ["sentence", "upper"] as const
 // The architect cover's field (lib/legal/cover-pattern.ts): the c3 square grid, the aligned grid,
 // David's lines, or a preset from the cover-patterns playground (patterns, then emitters).
+/** architectPatterns — documented for Open MAGO Kit API/type reference. */
 export const architectPatterns = [
   "grid",
   "aligned-grid",
@@ -420,43 +528,62 @@ export const architectPatterns = [
 ] as const
 // The plain-language summary at the top of a legal document: a grey panel, a left rule, plain
 // body text, a blue-tinted callout, two columns of points, or a disclosure that starts open.
+/** legalSummaryStyles — documented for Open MAGO Kit API/type reference. */
 export const legalSummaryStyles = ["box", "rule", "plain", "callout", "columns", "accordion"] as const
+/** pressCompanyStyles — documented for Open MAGO Kit API/type reference. */
 export const pressCompanyStyles = ["grid", "list"] as const
+/** pressContactStyles — documented for Open MAGO Kit API/type reference. */
 export const pressContactStyles = ["rows", "cards"] as const
 // How the boilerplate copies: the label and a copy icon as one button, a mono "Copy" link by the label,
 // an icon on hover, the text itself, or a button.
+/** pressCopyStyles — documented for Open MAGO Kit API/type reference. */
 export const pressCopyStyles = ["label", "link", "icon", "click", "button"] as const
 // The press media gallery: one image per product in a row (default), a carousel of small thumbnails, a thumbnail grid, a filmstrip with a
 // big preview, a large grid, a collage wall, or decks that fan out.
+/** pressMediaLayouts — documented for Open MAGO Kit API/type reference. */
 export const pressMediaLayouts = ["products", "strip", "thumbnails", "filmstrip", "grid", "wall", "fan"] as const
 // The footer links: one list in the sidebar column, or Next.js-style columns above the wordmark.
+/** footerLayouts — documented for Open MAGO Kit API/type reference. */
 export const footerLayouts = ["list", "columns"] as const
 // The footer list's social links: "community" (Discord as "Community", no X) or "classic" (X and Discord).
+/** footerLinkSets — documented for Open MAGO Kit API/type reference. */
 export const footerLinkSets = ["community", "classic"] as const
 // How many status bars the footer shows, the most recent first from the right. All six render and
 // the site root's data-status-bars hides the older ones, so the count can change before hydration.
+/** statusBarCounts — documented for Open MAGO Kit API/type reference. */
 export const statusBarCounts = ["3", "4", "5", "6"] as const
 // The primary nav: one list, or the open source links first and Anomaly's products under a label.
+/** navGroups — documented for Open MAGO Kit API/type reference. */
 export const navGroups = ["flat", "grouped"] as const
 // The nav item numbers: zero-padded ([01]) or plain ([1]). Plain also re-centres the logo on the
 // narrower "[1]", uses "[-]" for the footer's current page and narrows the status bars, all from
 // the site root's data-nav-numbers="1" (and the product nav demos' frames, via switcher.js).
+/** navNumbers — documented for Open MAGO Kit API/type reference. */
 export const navNumbers = ["01", "1"] as const
+/** bodyWeights — documented for Open MAGO Kit API/type reference. */
 export const bodyWeights = ["400", "450", "500"] as const
+/** sidebarWidths — documented for Open MAGO Kit API/type reference. */
 export const sidebarWidths = ["fixed", "fifth column"] as const
+/** sectionWidths — documented for Open MAGO Kit API/type reference. */
 export const sectionWidths = ["3 columns", "4 columns"] as const
 // How many card columns a home section's content spans beside its title (from 80rem up).
+/** sectionColumns — documented for Open MAGO Kit API/type reference. */
 export const sectionColumns = ["2 columns", "3 columns"] as const
+/** spacerStyles — documented for Open MAGO Kit API/type reference. */
 export const spacerStyles = ["space", "line", "dashed", "hatch", "dot gradient", "dither gradient"] as const
 // The "dither gradient" spacer: which way the dots thin out, and the ordered (Bayer) or noise pattern.
+/** ditherOrientations — documented for Open MAGO Kit API/type reference. */
 export const ditherOrientations = ["vertical", "horizontal"] as const
+/** ditherDirections — documented for Open MAGO Kit API/type reference. */
 export const ditherDirections = ["down", "up", "centre", "left to right", "right to left"] as const
 // The directions each orientation offers.
+/** ditherDirectionsFor — documented for Open MAGO Kit API/type reference. */
 export const ditherDirectionsFor = {
   vertical: ["down", "up", "centre"],
   horizontal: ["left to right", "right to left", "centre"],
 } as const
 // A horizontal fade's length in label columns, or the whole content width.
+/** ditherLengths — documented for Open MAGO Kit API/type reference. */
 export const ditherLengths = [
   "0.5 columns",
   "0.75 columns",
@@ -468,17 +595,23 @@ export const ditherLengths = [
   "4 columns",
   "full width",
 ] as const
+/** ditherPatterns — documented for Open MAGO Kit API/type reference. */
 export const ditherPatterns = ["bayer 2×2", "bayer 4×4", "bayer 8×8", "noise"] as const
+/** heroVariants — documented for Open MAGO Kit API/type reference. */
 export const heroVariants = ["current", "two-up", "three-up", "full"] as const
 // How many card columns the hero subtitle spans.
+/** subtitleWidths — documented for Open MAGO Kit API/type reference. */
 export const subtitleWidths = ["2 columns", "3 columns", "4 columns"] as const
 // The home hero title: capped at 64px for every hero option, or each option's own fitted size.
+/** heroTitleSizes — documented for Open MAGO Kit API/type reference. */
 export const heroTitleSizes = ["64px", "fitted"] as const
 // The press, brand, legal, changelog and download page titles: scroll away, or stick in the
 // breadcrumb row and shrink to the breadcrumb's size, over an opaque or frosted bar.
+/** stickyTitles — documented for Open MAGO Kit API/type reference. */
 export const stickyTitles = ["off", "shrink", "shrink frosted"] as const
 // How the hero title arrives: static, or shuffled in with Kit Langton's rolling-number (rolling
 // wheels or split-flap cards).
+/** heroTextModes — documented for Open MAGO Kit API/type reference. */
 export const heroTextModes = ["static", "roll", "flap"] as const
 // The install command on desktop only: none, under the hero subtitle (the curl command on one line,
 // or a tab per install method), a row above the product carousel with the command and a prompt to
@@ -486,28 +619,36 @@ export const heroTextModes = ["static", "roll", "flap"] as const
 // The home "New" announcement: a line of blue text with no box, the whole message as its link;
 // the same line with "NEW" on a small solid blue chip; a tinted bar with a solid "New" tag; or a
 // full-width blue banner across the top of the page, like the footer's letters bar.
+/** announcementStyles — documented for Open MAGO Kit API/type reference. */
 export const announcementStyles = ["text", "chip", "bar", "banner"] as const
 // The banner announcement's "NEW": a white badge with blue text and the message at 70% white, or
 // plain white caps with the message at 60%.
+/** bannerLabels — documented for Open MAGO Kit API/type reference. */
 export const bannerLabels = ["badge", "plain"] as const
 // "What is OpenCode?": the model providers' marks, as explorations: none, a quiet row, inline in
 // a sentence, a dense grid with the count, or a slow marquee.
+/** providerLogoStyles — documented for Open MAGO Kit API/type reference. */
 export const providerLogoStyles = ["none", "row", "inline", "grid", "marquee"] as const
 // "Bring your own subs": the providers' grid then the plans, your subscriptions beside the plans,
 // or tabs between the two. A, B and C (byos-options.tsx) explore showing that OpenCode works with
 // nearly every subscription, provider and model: a ruled row per way in, a wall of every provider's
 // mark, or the names set as one run of text.
+/** subsStyles — documented for Open MAGO Kit API/type reference. */
 export const subsStyles = ["grid", "split", "tabs", "A rows", "B wall", "C names"] as const
 // "Get started": a numbered path, a price ladder, one large sentence, a terminal transcript, or two
 // cells in the tools grid's borders.
+/** getStartedStyles — documented for Open MAGO Kit API/type reference. */
 export const getStartedStyles = ["steps", "ladder", "sentence", "terminal", "cards"] as const
 // "What is OpenCode?" on phones: an accordion of titles (the FAQ's rows, all closed), the first
 // four in full and the rest as a list of links, the first five and a "Show all" button, the first
 // four and a line of the rest, or a swipe deck of cards.
+/** phoneFeatureLists — documented for Open MAGO Kit API/type reference. */
 export const phoneFeatureLists = ["accordion", "highlights + list", "show more", "highlights", "swipe deck"] as const
+/** heroInstalls — documented for Open MAGO Kit API/type reference. */
 export const heroInstalls = ["off", "line", "tabs", "above carousel", "agent only"] as const
 // The "above carousel" install row: where and how the agent prompt action sits beside the command.
 // "button" is the earlier neutral button on the right.
+/** installRowStyles — documented for Open MAGO Kit API/type reference. */
 export const installRowStyles = [
   "inline",
   "text link right",
@@ -521,38 +662,50 @@ export const installRowStyles = [
 // How the open source stats count up: the original CSS odometer or rolling-number.
 // "slot" (the default) shows the final numbers until the stats near the window, then spins each digit
 // through random digits like a slot machine and settles it; it never shows a zero first.
+/** statsModes — documented for Open MAGO Kit API/type reference. */
 export const statsModes = ["slot", "odometer", "rolling"] as const
 // Open source proof (live repo numbers, contributor avatars, licence and the GitHub actions): under
 // the open source stats, in a section of its own after them, or not shown.
+/** ossProofs — documented for Open MAGO Kit API/type reference. */
 export const ossProofs = ["stats", "section", "off"] as const
 // The open source section as it is, or with a "fork it" block (terminal transcript and what a fork
 // lets you do) and a "Fork on GitHub" button.
+/** ossVariants — documented for Open MAGO Kit API/type reference. */
 export const ossVariants = ["current", "fork"] as const
 // "section" lays the Console out like the other home sections: title, then copy, no dots.
+/** consoleSections — documented for Open MAGO Kit API/type reference. */
 export const consoleSections = ["section", "panel", "inline", "slim", "split", "corner", "off"] as const
+/** consoleHeights — documented for Open MAGO Kit API/type reference. */
 export const consoleHeights = ["auto", "card", "half", "compact"] as const
 // Where the Console section's name sits: inside the panel above the headline, or in the first card
 // column like every other home section's title (panel, inline and slim).
+/** consoleLabels — documented for Open MAGO Kit API/type reference. */
 export const consoleLabels = ["inside", "left"] as const
 // "block" makes the whole section one dark container across the content width, with the dots edge
 // to edge and the copy, under a small "CONSOLE" kicker, from the column-2 line; it sets the panel
 // option itself. With the name on the left, "columns" keeps the name on the page in the first card
 // column with the panel across columns 2–4, and "standard" keeps the panel as wide as Section
 // columns sets.
+/** consoleLayouts — documented for Open MAGO Kit API/type reference. */
 export const consoleLayouts = ["block", "columns", "standard"] as const
 // The corner card's button: the dark primary button, or quieter alternatives.
+/** cornerButtons — documented for Open MAGO Kit API/type reference. */
 export const cornerButtons = ["neutral", "outline", "link", "primary"] as const
+/** docsSwitchers — documented for Open MAGO Kit API/type reference. */
 export const docsSwitchers = ["lockup", "topbar", "list", "tabs", "dropdown"] as const
 // The docs lockup's "Docs" versions: a flyout beside the menu, or nested rows under "Docs" (touch
 // and narrow screens always nest).
+/** docsSubmenus — documented for Open MAGO Kit API/type reference. */
 export const docsSubmenus = ["flyout", "nested"] as const
 // The docs lockup: one button for the section word and its chevron that opens the menu, or split
 // like the Data and Console headers, where the word goes to the section's home and the chevron
 // alone opens the menu.
+/** docsNavs — documented for Open MAGO Kit API/type reference. */
 export const docsNavs = ["combined", "split"] as const
 // Design mode options for every docs content component (docs-variants.css), five each; "1" is the
 // style the docs have today. Shown on /dev/docs-components, applied on every docs page. Keep the
 // chosen ones and delete the rest when the docs design settles.
+/** docsVariantComponents — documented for Open MAGO Kit API/type reference. */
 export const docsVariantComponents = {
   typography: "Typography",
   lists: "Lists",
@@ -584,13 +737,18 @@ export const docsVariantComponents = {
   kbd: "Keys",
   inlineCode: "Inline code",
 } as const
+/** DocsVariantKey — documented for Open MAGO Kit API/type reference. */
 export type DocsVariantKey = keyof typeof docsVariantComponents
+/** docsVariantKeys — documented for Open MAGO Kit API/type reference. */
 export const docsVariantKeys = Object.keys(docsVariantComponents) as DocsVariantKey[]
+/** docsVariantOptions — documented for Open MAGO Kit API/type reference. */
 export const docsVariantOptions = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const
+/** DocsVariantOption — documented for Open MAGO Kit API/type reference. */
 export type DocsVariantOption = (typeof docsVariantOptions)[number]
 // Option 6, "Vercel square", is the one code surface David chose (5 Nov 2026): a white body (lifted in
 // dark), a tinted header row with the label and copy button, a 1px border and square corners. Only
 // the code components have it.
+/** docsVariantSquare — documented for Open MAGO Kit API/type reference. */
 export const docsVariantSquare: readonly DocsVariantKey[] = [
   "tabs",
   "code",
@@ -608,6 +766,7 @@ export const docsVariantSquare: readonly DocsVariantKey[] = [
 // typography (6) and the endpoint card for the API reference (7).
 // The proposals for the components David hasn't reviewed yet (option 6, built overnight on 5 Nov 2026
 // from his rules). They aren't defaults; he approves or rejects them.
+/** docsVariantProposed — documented for Open MAGO Kit API/type reference. */
 export const docsVariantProposed: Partial<Record<DocsVariantKey, DocsVariantOption>> = {
   cards: "6",
   badges: "6",
@@ -617,6 +776,7 @@ export const docsVariantProposed: Partial<Record<DocsVariantKey, DocsVariantOpti
 }
 // New options waiting for David's pick on a component he has already chosen: shown beside the chosen
 // one on /dev/docs-components, not folded away as old.
+/** docsVariantNew — documented for Open MAGO Kit API/type reference. */
 export const docsVariantNew: Partial<Record<DocsVariantKey, readonly DocsVariantOption[]>> = {
   fileTree: ["7", "8", "9"],
 }
@@ -629,7 +789,9 @@ const docsVariantCount: Partial<Record<DocsVariantKey, number>> = {
   typography: 6,
   api: 7,
 }
+/** docsVariantOptionsFor — documented for Open MAGO Kit API/type reference. */
 export const docsVariantOptionsFor = (key: DocsVariantKey) => docsVariantOptions.slice(0, docsVariantCount[key] ?? 5)
+/** docsVariantOptionName — documented for Open MAGO Kit API/type reference. */
 export const docsVariantOptionName = (key: DocsVariantKey, value: DocsVariantOption) => {
   if (key === "typography" && value === "6") return "Site scale"
   if (key === "api" && value === "7") return "Endpoint card"
@@ -643,8 +805,10 @@ export const docsVariantOptionName = (key: DocsVariantKey, value: DocsVariantOpt
 // David's locked option for each docs component: src/lib/docs-choices.json, written by the Choose
 // button on /dev/docs-components (routes/dev/api/docs-choices.ts, development only). They're the
 // defaults for everyone; components with no entry haven't been reviewed yet.
+/** docsVariantRecommended — documented for Open MAGO Kit API/type reference. */
 export const docsVariantRecommended = parseDocsChoices(docsChoices)
 
+/** parseDocsChoices — documented for Open MAGO Kit API/type reference. */
 export function parseDocsChoices(value: unknown) {
   if (typeof value !== "object" || value === null) return {}
   return Object.fromEntries(
@@ -661,6 +825,7 @@ export function parseDocsChoices(value: unknown) {
 // inverted bar, a link-blue tint, a callout that scrolls away with the article, or a line in the
 // logo row beside the lockup's "| V1". "frosted top" is the frosted bar stuck flush to the top of
 // the window (under the top bar on phones).
+/** docsVersionNotices — documented for Open MAGO Kit API/type reference. */
 export const docsVersionNotices = [
   "frosted top",
   "boxed",
@@ -673,8 +838,10 @@ export const docsVersionNotices = [
   "docked",
 ] as const
 // The Terminal page's install action: the Install button and its menu, or the commands shown openly in tabs.
+/** terminalInstalls — documented for Open MAGO Kit API/type reference. */
 export const terminalInstalls = ["button", "exposed"] as const
 // Cards visible in the home carousel at each screen width. Fractions show part of the next card.
+/** carouselBreakpoints — documented for Open MAGO Kit API/type reference. */
 export const carouselBreakpoints = [
   { key: "xl", label: "≥ 1600px", min: 1600 },
   { key: "lg", label: "1280–1599px", min: 1280 },
@@ -683,8 +850,10 @@ export const carouselBreakpoints = [
   { key: "xs", label: "< 640px", min: 0 },
 ] as const
 
+/** CarouselConfig — documented for Open MAGO Kit API/type reference. */
 export type CarouselConfig = Record<(typeof carouselBreakpoints)[number]["key"], number>
 
+/** carouselPresets — documented for Open MAGO Kit API/type reference. */
 export const carouselPresets = {
   default: { xl: 4, lg: 4, md: 2.5, sm: 2.2, xs: 1.1 },
   "four across": { xl: 4, lg: 3.5, md: 2.5, sm: 2.5, xs: 1.15 },
@@ -693,6 +862,7 @@ export const carouselPresets = {
   dense: { xl: 4.5, lg: 4, md: 3, sm: 2, xs: 1.25 },
 } satisfies Record<string, CarouselConfig>
 
+/** carouselPresetNames — documented for Open MAGO Kit API/type reference. */
 export const carouselPresetNames = [
   ...(Object.keys(carouselPresets) as (keyof typeof carouselPresets)[]),
   "custom",
@@ -1099,6 +1269,7 @@ function createSchema() {
   })
 }
 
+/** SiteSettings — documented for Open MAGO Kit API/type reference. */
 export type SiteSettings = z.infer<ReturnType<typeof createSchema>>
 
 // A saved preset name follows the preset, so changing a preset's values reaches everyone using it.
@@ -1113,11 +1284,13 @@ function withPreset(settings: SiteSettings): SiteSettings {
 const key = "opencode-site-settings-v3"
 let schema: ReturnType<typeof createSchema> | undefined
 // For tests that walk every setting (test/preload-settings.test.ts).
+/** siteSettingsSchema — documented for Open MAGO Kit API/type reference. */
 export function siteSettingsSchema() {
   return (schema ??= createSchema())
 }
 // The same values as parsing nothing (test/settings-defaults.test.ts). Regenerate the file with
 // `bun script/settings-defaults.ts` after changing a default.
+/** siteSettingsDefaults — documented for Open MAGO Kit API/type reference. */
 export const siteSettingsDefaults: SiteSettings = import.meta.env.PROD
   ? (defaultSettings as SiteSettings)
   : siteSettingsSchema().parse({})
@@ -1130,6 +1303,7 @@ const defaults = siteSettingsDefaults
  */
 // Production reads every setting as its default's constant (script/fold-settings.ts, which fails the
 // build on any other read), so its store starts empty and the defaults stay out of the bundle.
+/** export — documented for Open MAGO Kit API/type reference. */
 export const [siteSettings, setStore] = /* @__PURE__ */ createStore<SiteSettings>(
   import.meta.env.DEV ? structuredClone(defaults) : ({} as SiteSettings),
 )
@@ -1139,6 +1313,7 @@ let loaded = false
 // The values as of the last save, load or undo, so a save can record what it changed.
 let recorded = /* @__PURE__ */ structuredClone(defaults)
 
+/** loadSiteSettings — documented for Open MAGO Kit API/type reference. */
 export function loadSiteSettings() {
   loaded = true
   if (!import.meta.env.DEV) return
@@ -1415,6 +1590,7 @@ export function ditherGradientRule(
 // The pre-paint script inlines this function as source, so it may only use its arguments: it passes
 // the recommended docs variants in as `recommended` (a module constant here would be undefined there
 // and stop every saved setting from applying before first paint).
+/** migrateSettings — documented for Open MAGO Kit API/type reference. */
 export function migrateSettings(saved: unknown, recommended = docsVariantRecommended) {
   if (typeof saved !== "object" || saved === null) return saved
   // Angled became the default card cut (Nov 3 2026): settings saved before that switch to it once;
@@ -1522,11 +1698,13 @@ function parseJson(raw: string): unknown {
   }
 }
 
+/** setSiteSetting — documented for Open MAGO Kit API/type reference. */
 export function setSiteSetting<K extends keyof SiteSettings>(name: K, value: SiteSettings[K]) {
   setStore(name, value as never)
   save([name])
 }
 
+/** setLogoTuning — documented for Open MAGO Kit API/type reference. */
 export function setLogoTuning<
   S extends keyof SiteSettings["logoTuning"],
   K extends keyof SiteSettings["logoTuning"][S],
@@ -1559,6 +1737,7 @@ export function importSiteSettings(raw: unknown) {
 }
 
 // Saved nav versions survive Reset all; the nav goes back to Default.
+/** resetSiteSettings — documented for Open MAGO Kit API/type reference. */
 export function resetSiteSettings() {
   const versions = structuredClone(unwrap(siteSettings.navVersions))
   setStore(reconcile({ ...structuredClone(defaults), navVersions: versions }))
@@ -1577,6 +1756,7 @@ const settingLabels: Partial<Record<string, string>> = {
   productsOrder: "Product order",
 }
 
+/** labelSiteSettings — documented for Open MAGO Kit API/type reference. */
 export function labelSiteSettings(labels: Partial<Record<keyof SiteSettings, string>>) {
   Object.assign(settingLabels, labels)
 }
@@ -1634,12 +1814,14 @@ function same(a: unknown, b: unknown) {
   return a === b || JSON.stringify(a) === JSON.stringify(b)
 }
 
+/** setCarouselSetting — documented for Open MAGO Kit API/type reference. */
 export function setCarouselSetting(name: keyof CarouselConfig, value: number) {
   setStore("carousel", name, value)
   setStore("carouselPreset", "custom")
   save(["carousel", "carouselPreset"])
 }
 
+/** setSectionWidth — documented for Open MAGO Kit API/type reference. */
 export function setSectionWidth(name: keyof CarouselConfig, value: (typeof sectionWidths)[number]) {
   setStore("sectionWidth", name, value)
   save(["sectionWidth"])
@@ -1683,11 +1865,13 @@ export function setSearchLook<K extends Exclude<(typeof searchLookKeys)[number],
   save([name, "searchBackdrop"])
 }
 
+/** resetSearchLook — documented for Open MAGO Kit API/type reference. */
 export function resetSearchLook() {
   setStore(Object.fromEntries(searchLookKeys.map((name) => [name, defaults[name]])))
   save(searchLookKeys, "Reset search look")
 }
 
+/** applyCarouselPreset — documented for Open MAGO Kit API/type reference. */
 export function applyCarouselPreset(name: (typeof carouselPresetNames)[number]) {
   if (name !== "custom") setStore("carousel", reconcile({ ...carouselPresets[name] }))
   setStore("carouselPreset", name)

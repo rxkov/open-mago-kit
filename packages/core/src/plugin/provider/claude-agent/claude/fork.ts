@@ -1,13 +1,21 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/claude/fork.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ClaudeFork from "./fork.js"
 
 import { ClaudeSDK } from "./sdk.js"
 
+/** Result — documented for Open MAGO Kit API/type reference. */
 export interface Result {
   readonly sessionID: string
   readonly messages: ReadonlyMap<string, string>
 }
 
 // The SDK gives forked messages fresh UUIDs. Verify the copied prefix before mapping checkpoints onto them.
+/** create — documented for Open MAGO Kit API/type reference. */
 export async function create(sessionID: string, messageID: string): Promise<Result | undefined> {
   const { deleteSession, forkSession, getSessionMessages } = await ClaudeSDK.load()
   const source = await getSessionMessages(sessionID)

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/routes/changelog/index.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Link, Meta, Title } from "@solidjs/meta"
 import { useSearchParams } from "@solidjs/router"
 import { Show, Suspense } from "solid-js"
@@ -22,6 +28,7 @@ import { useMarkdown } from "~/component/site/use-markdown"
 import { PageTitle } from "~/component/site/sticky-title"
 import { staticRender } from "~/lib/static-render"
 
+/** Changelog — documented for Open MAGO Kit API/type reference. */
 export default function Changelog() {
   const i18n = useI18n()
   const language = useLanguage()

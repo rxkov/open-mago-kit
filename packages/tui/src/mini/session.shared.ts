@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/session.shared.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageInfo, SessionMessageUser } from "@opencode/client/promise"
 import { projectedPromptInput } from "../prompt/codec"
 import { requestOptions } from "./catalog.shared"
@@ -6,6 +12,7 @@ import type { RunInput, RunPrompt } from "./types"
 
 const LIMIT = 200
 
+/** SessionMessages — documented for Open MAGO Kit API/type reference. */
 export type SessionMessages = SessionMessageInfo[]
 
 type Turn = {
@@ -15,6 +22,7 @@ type Turn = {
   variant: string | undefined
 }
 
+/** RunSession — documented for Open MAGO Kit API/type reference. */
 export type RunSession = {
   first: boolean
   turns: Turn[]
@@ -22,6 +30,7 @@ export type RunSession = {
   variant?: string
 }
 
+/** messagePrompt — documented for Open MAGO Kit API/type reference. */
 export function messagePrompt(message: Pick<SessionMessageUser, "text" | "files" | "agents" | "skills">): RunPrompt {
   const input = projectedPromptInput(message)
   return {
@@ -59,6 +68,7 @@ export function messagePrompt(message: Pick<SessionMessageUser, "text" | "files"
   }
 }
 
+/** createSession — documented for Open MAGO Kit API/type reference. */
 export function createSession(messages: SessionMessages): RunSession {
   return {
     first: messages.length === 0,
@@ -70,6 +80,7 @@ export function createSession(messages: SessionMessages): RunSession {
   }
 }
 
+/** resolveCurrentSession — documented for Open MAGO Kit API/type reference. */
 export async function resolveCurrentSession(
   sdk: RunInput["sdk"],
   sessionID: string,
@@ -96,6 +107,7 @@ export async function resolveCurrentSession(
   }
 }
 
+/** sessionHistory — documented for Open MAGO Kit API/type reference. */
 export function sessionHistory(session: RunSession, limit = LIMIT): RunPrompt[] {
   return session.turns
     .map((turn) => turn.prompt)
@@ -105,6 +117,7 @@ export function sessionHistory(session: RunSession, limit = LIMIT): RunPrompt[] 
     .slice(-limit)
 }
 
+/** sessionVariant — documented for Open MAGO Kit API/type reference. */
 export function sessionVariant(session: RunSession, model: RunInput["model"]): string | undefined {
   if (!model) return
   if (session.model?.providerID === model.providerID && session.model.modelID === model.modelID) return session.variant

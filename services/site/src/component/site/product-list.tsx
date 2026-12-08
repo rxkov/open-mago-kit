@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/product-list.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./product-list.css"
 import { For, Show, type JSX } from "solid-js"
 import { useI18n } from "~/context/i18n"
@@ -8,6 +14,7 @@ import { BrowseMark, ExternalArrow, HexMark, NewTab, OpenTUIMark, OpenTunnelMark
 import { anomalyProducts, appLink } from "./links"
 import { SectionHeading } from "./on-this-page"
 
+/** ProductListItem — documented for Open MAGO Kit API/type reference. */
 export type ProductListItem = {
   name: string
   description: string

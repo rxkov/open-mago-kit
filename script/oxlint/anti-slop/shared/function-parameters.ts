@@ -1,5 +1,12 @@
+/**
+ * @file script/oxlint/anti-slop/shared/function-parameters.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ESTree, SourceCode } from "@oxlint/plugins";
 
+/** FunctionParameter — documented for Open MAGO Kit API/type reference. */
 export type FunctionParameter = ESTree.ParamPattern;
 
 /** Return whether a type is or contains TypeScript's absorbing unknown top type. */

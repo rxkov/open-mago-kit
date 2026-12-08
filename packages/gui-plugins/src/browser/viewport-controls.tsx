@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/viewport-controls.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { usePlugin } from "@opencode/plugin/gui"
 import { Button } from "@opencode/ui/button"
 import { IconButton } from "@opencode/ui/icon-button"
@@ -18,6 +24,7 @@ import {
 import { ViewportPresetMenu } from "./viewport-preset-menu"
 import { previewScales } from "./viewport-presets"
 
+/** ViewportControls — documented for Open MAGO Kit API/type reference. */
 export function ViewportControls(props: {
   viewport?: Viewport
   autoWidth: number

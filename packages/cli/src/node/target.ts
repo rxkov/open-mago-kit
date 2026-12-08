@@ -1,7 +1,15 @@
+/**
+ * @file packages/cli/src/node/target.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 const platforms = ["darwin", "linux", "win32"] as const
 
+/** NodeTarget — documented for Open MAGO Kit API/type reference. */
 export type NodeTarget = ReturnType<typeof nodeTarget>
 
+/** nodeTarget — documented for Open MAGO Kit API/type reference. */
 export function nodeTarget(platform: string, arch: string) {
   if (!platforms.includes(platform as (typeof platforms)[number]) || (arch !== "arm64" && arch !== "x64")) {
     throw new Error(`Unsupported Node executable target: ${platform}-${arch}`)
@@ -30,9 +38,12 @@ export function nodeTarget(platform: string, arch: string) {
   }
 }
 
+/** photonWasmAsset — documented for Open MAGO Kit API/type reference. */
 export const photonWasmAsset = "@silvia-odwyer/photon-node/photon_rs_bg.wasm"
+/** nodeExecArgv — documented for Open MAGO Kit API/type reference. */
 export const nodeExecArgv = ["--experimental-ffi", "--use-system-ca", "--disable-warning=ExperimentalWarning"] as const
 
+/** attentionSoundAssets — documented for Open MAGO Kit API/type reference. */
 export const attentionSoundAssets = [
   "@opencode/ui/audio/bip-bop-01.mp3",
   "@opencode/ui/audio/bip-bop-03.mp3",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/requests/session-request-tree.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FormInfo, PermissionRequest, SessionInfo } from "@opencode/client/promise"
 import type { Data } from "@opencode/client/solid"
 
@@ -18,6 +24,7 @@ function sessionTreeRequest<T>(
   return list(id)?.find(include)
 }
 
+/** sessionTreeIDs — documented for Open MAGO Kit API/type reference. */
 export function sessionTreeIDs(session: SessionInfo[], sessionID?: string) {
   if (!sessionID) return []
 
@@ -53,6 +60,7 @@ export function sessionTreeIDs(session: SessionInfo[], sessionID?: string) {
 // Only a running Session can hold a pending permission or form, and events keep loaded requests current, so idle
 // subagents are never read. One that still has cached requests is read too, so a reconnect clears requests answered
 // while the client was offline.
+/** sessionMayHoldRequests — documented for Open MAGO Kit API/type reference. */
 export function sessionMayHoldRequests(data: Data, sessionID: string) {
   return (
     data.session.status(sessionID) === "running" ||
@@ -61,6 +69,7 @@ export function sessionMayHoldRequests(data: Data, sessionID: string) {
   )
 }
 
+/** sessionPermissionRequest — documented for Open MAGO Kit API/type reference. */
 export function sessionPermissionRequest(
   session: SessionInfo[],
   request: Record<string, PermissionRequest[] | undefined> | ((sessionID: string) => PermissionRequest[] | undefined),
@@ -70,6 +79,7 @@ export function sessionPermissionRequest(
   return sessionTreeRequest(session, request, sessionID, include)
 }
 
+/** sessionFormRequest — documented for Open MAGO Kit API/type reference. */
 export function sessionFormRequest(
   session: SessionInfo[],
   request: Record<string, FormInfo[] | undefined> | ((sessionID: string) => FormInfo[] | undefined),

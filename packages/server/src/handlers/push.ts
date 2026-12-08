@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/push.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Option } from "effect"
 import { HttpApiSchema } from "effect/http-api"
 import { PushList } from "@opencode/core/push/list"
@@ -5,6 +11,7 @@ import { InvalidRequestError, PushDeviceNotFoundError } from "@opencode/protocol
 import { Session } from "@opencode/core/session"
 import type { Push } from "@opencode/schema/push"
 
+/** makePush — documented for Open MAGO Kit API/type reference. */
 export const makePush = Effect.gen(function* () {
   const list = yield* PushList.Service
   const sessions = yield* Session.Service

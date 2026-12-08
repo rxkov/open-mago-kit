@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/mcp-import-boundary.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { mkdtemp, rm } from "node:fs/promises"
 import path from "node:path"

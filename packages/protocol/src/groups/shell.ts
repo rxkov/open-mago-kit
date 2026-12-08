@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/shell.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Shell } from "@opencode/schema/shell"
 import { Location } from "@opencode/schema/location"
 import { Schema } from "effect"
@@ -5,6 +11,7 @@ import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/ht
 import { ShellNotFoundError } from "../errors.js"
 import { LocationQuery, locationQueryOpenApi } from "./location.js"
 
+/** ShellGroup — documented for Open MAGO Kit API/type reference. */
 export const ShellGroup = HttpApiGroup.make("server.shell")
   .add(
     HttpApiEndpoint.get("shell.list", "/api/shell", {

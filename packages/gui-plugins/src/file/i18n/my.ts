@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/my.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "ဖိုင်အားလုံး",
   "tab.notFound": "ဖိုင်ကို မတွေ့ပါ: {{name}}",

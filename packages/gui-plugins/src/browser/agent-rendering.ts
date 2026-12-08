@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/agent-rendering.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Browser } from "@opencode/plugin-browser/rpc"
 
 /** A paused page cannot paint the frame that its dialog or a recovery navigation would unblock. */
@@ -10,6 +16,7 @@ export function needsWakeFrame(method: Browser.Method, loaded: boolean, dialog: 
 // Long enough to cover thinking between a snapshot and its follow-up; a forgotten tab doesn't animate indefinitely.
 const idleMs = 30_000
 
+/** agentRendering — documented for Open MAGO Kit API/type reference. */
 export function agentRendering(signal: AbortSignal, throttle: (enabled: boolean) => void) {
   let holds = 0
   let awake = false

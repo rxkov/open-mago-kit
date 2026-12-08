@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/footer.command.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { TextAttributes, type InputRenderable, type KeyEvent } from "@opentui/core"
 import { useKeyboard, useRenderer, useTerminalDimensions, type JSX } from "@opentui/solid"
@@ -82,9 +88,12 @@ const PANEL_PAD = 2
 const panelPad = (mono?: boolean) => (mono ? 1 : PANEL_PAD)
 const PANEL_LIST_ROWS = 10
 const PANEL_FRAME_ROWS = 6
+/** RUN_COMMAND_PANEL_ROWS — documented for Open MAGO Kit API/type reference. */
 export const RUN_COMMAND_PANEL_ROWS = PANEL_LIST_ROWS + PANEL_FRAME_ROWS
 const SUBAGENT_LIST_ROWS = 12
+/** RUN_SUBAGENT_PANEL_ROWS — documented for Open MAGO Kit API/type reference. */
 export const RUN_SUBAGENT_PANEL_ROWS = SUBAGENT_LIST_ROWS + PANEL_FRAME_ROWS
+/** footerPanelLayout — documented for Open MAGO Kit API/type reference. */
 export function footerPanelLayout(height: number, limit = PANEL_LIST_ROWS) {
   const available = Math.max(3, height - 1)
   const compact = available < limit + PANEL_FRAME_ROWS
@@ -388,6 +397,7 @@ function PanelShell(props: {
   )
 }
 
+/** RunCommandMenuBody — documented for Open MAGO Kit API/type reference. */
 export function RunCommandMenuBody(props: {
   theme: Accessor<RunFooterTheme>
   commands: Accessor<RunCommand[] | undefined>
@@ -628,6 +638,7 @@ export function RunCommandMenuBody(props: {
   )
 }
 
+/** RunAgentSelectBody — documented for Open MAGO Kit API/type reference. */
 export function RunAgentSelectBody(props: {
   theme: Accessor<RunFooterTheme>
   agents: Accessor<RunAgent[]>
@@ -692,6 +703,7 @@ export function RunAgentSelectBody(props: {
   )
 }
 
+/** RunSettingsBody — documented for Open MAGO Kit API/type reference. */
 export function RunSettingsBody(props: {
   theme: Accessor<RunFooterTheme>
   settings: Accessor<MiniSettings>
@@ -860,6 +872,7 @@ export function RunSettingsBody(props: {
   )
 }
 
+/** RunSubagentSelectBody — documented for Open MAGO Kit API/type reference. */
 export function RunSubagentSelectBody(props: {
   theme: Accessor<RunFooterTheme>
   tabs: Accessor<FooterSubagentTab[]>
@@ -943,6 +956,7 @@ export function RunSubagentSelectBody(props: {
   )
 }
 
+/** RunQueuedPromptSelectBody — documented for Open MAGO Kit API/type reference. */
 export function RunQueuedPromptSelectBody(props: {
   theme: Accessor<RunFooterTheme>
   prompts: Accessor<FooterQueuedPrompt[]>
@@ -1038,6 +1052,7 @@ export function RunQueuedPromptSelectBody(props: {
   )
 }
 
+/** RunVariantSelectBody — documented for Open MAGO Kit API/type reference. */
 export function RunVariantSelectBody(props: {
   theme: Accessor<RunFooterTheme>
   variants: Accessor<string[]>
@@ -1107,6 +1122,7 @@ export function RunVariantSelectBody(props: {
   )
 }
 
+/** RunModelSelectBody — documented for Open MAGO Kit API/type reference. */
 export function RunModelSelectBody(props: {
   theme: Accessor<RunFooterTheme>
   providers: Accessor<RunProvider[] | undefined>

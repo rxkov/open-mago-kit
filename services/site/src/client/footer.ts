@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/footer.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { keepOnPixels, watchNavAway } from "~/component/site/site-frame"
 import { watchSurfaces } from "~/component/site/surface"
 import { $, $$ } from "./dom"
@@ -7,6 +13,7 @@ import { $, $$ } from "./dom"
 // order), the GitHub mark that switches to the artwork for what scrolls under it, and the theme
 // switch kept on whole pixels.
 
+/** startFrame — documented for Open MAGO Kit API/type reference. */
 export function startFrame() {
   const nav = $('[data-component="nav"]')
   const footer = $('[data-component="secondary-nav"]')

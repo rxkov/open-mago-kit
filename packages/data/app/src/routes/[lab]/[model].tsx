@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/routes/[lab]/[model].tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Meta, Title } from "@solidjs/meta"
 import { ProviderIcon } from "@opencode/ui/provider-icon"
 import { scaleSqrt } from "d3-scale"
@@ -68,6 +74,7 @@ const getModelPageData = query(async (labParam: string, modelParam: string) => {
   return loadModelPage(labParam, modelParam)
 }, "getStatsModelPageData")
 
+/** StatsModel — documented for Open MAGO Kit API/type reference. */
 export default function StatsModel() {
   const i18n = useI18n()
   const language = useLanguage()

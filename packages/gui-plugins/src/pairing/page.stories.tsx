@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/pairing/page.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, Show } from "solid-js"
 import { PairingHost, pairingRemote, pairingResponses } from "../../../stories/mocks/gui-plugins/pairing"
 import type { MainStatus } from "./machine"
@@ -89,20 +95,29 @@ export const WithoutMainProcess = story({ remoteAccess: false, mainProcess: "ina
 /** The display sleep setting cannot be read at first; after the retries, Try again reads it and the switch stays enabled. */
 export const ScreenSettingFails = story({ response: "Screen read fails" })
 
+/** MainStarting — documented for Open MAGO Kit API/type reference. */
 export const MainStarting = story({ mainProcess: "pending" })
 
+/** WithoutLocalServer — documented for Open MAGO Kit API/type reference. */
 export const WithoutLocalServer = story({ localServer: false })
 
+/** ScreenAwake — documented for Open MAGO Kit API/type reference. */
 export const ScreenAwake = story({ keepScreenActive: true })
 
+/** RemoteSettingFails — documented for Open MAGO Kit API/type reference. */
 export const RemoteSettingFails = story({ remoteAccess: false, response: "Remote read fails" })
 
+/** ScreenChangeFails — documented for Open MAGO Kit API/type reference. */
 export const ScreenChangeFails = story({ keepScreenActive: true, response: "Screen change fails" })
 
+/** TunnelConnecting — documented for Open MAGO Kit API/type reference. */
 export const TunnelConnecting = story({ response: "Tunnel connects slowly" })
 
+/** CodeRequestFails — documented for Open MAGO Kit API/type reference. */
 export const CodeRequestFails = story({ response: "Code request fails" })
 
+/** CopyFails — documented for Open MAGO Kit API/type reference. */
 export const CopyFails = story({ response: "Copy fails" })
 
+/** ExpiringCode — documented for Open MAGO Kit API/type reference. */
 export const ExpiringCode = story({ codeLifetimeSeconds: 5 })

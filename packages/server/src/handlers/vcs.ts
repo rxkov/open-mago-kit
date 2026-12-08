@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/vcs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Vcs } from "@opencode/core/vcs"
 import { Project } from "@opencode/core/project"
 import { Worktree } from "@opencode/core/worktree"
@@ -11,6 +17,7 @@ import { HttpApiBuilder, HttpApiSchema } from "effect/http-api"
 import { Api } from "../api"
 import { response } from "../location"
 
+/** VcsHandler — documented for Open MAGO Kit API/type reference. */
 export const VcsHandler = HttpApiBuilder.group(Api, "server.vcs", (handlers) =>
   Effect.gen(function* () {
     const project = yield* Project.Service

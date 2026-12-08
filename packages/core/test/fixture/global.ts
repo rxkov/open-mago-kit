@@ -1,8 +1,15 @@
+/**
+ * @file packages/core/test/fixture/global.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "path"
 import { Global } from "@opencode/util/global"
 import { Effect, Layer } from "effect"
 import { tmpdir } from "./tmpdir"
 
+/** tempGlobalLayer — documented for Open MAGO Kit API/type reference. */
 export const tempGlobalLayer = Layer.unwrap(
   Effect.acquireRelease(
     Effect.promise(() => tmpdir()),

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/form.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createStore, unwrap } from "solid-js/store"
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js"
 import { usePaste, useRenderer, useTerminalDimensions } from "@opentui/solid"
@@ -36,6 +42,7 @@ import {
 } from "../../util/form"
 import type { FormAnswerField } from "../../util/form"
 
+/** FORM_MODE — documented for Open MAGO Kit API/type reference. */
 export const FORM_MODE = "form"
 
 function truncate(label: string, max: number) {
@@ -57,6 +64,7 @@ type FormDraft = {
 // component/prompt/draft-stash.ts: a draft is consumed on take.
 const drafts = new Map<string, FormDraft>()
 
+/** FormPrompt — documented for Open MAGO Kit API/type reference. */
 export function FormPrompt(props: { form: FormWithLocation }) {
   const data = useData()
   const theme = useTheme()

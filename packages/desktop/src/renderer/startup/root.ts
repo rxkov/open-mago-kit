@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/startup/root.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function requireRendererRoot() {
   const root = document.getElementById("root")
 

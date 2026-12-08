@@ -1,5 +1,13 @@
+/**
+ * @file packages/core/src/rpc.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Rpc from "./rpc.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { define } from "@opencode/schema/rpc"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { Definition, EventPayload, Failure } from "@opencode/schema/rpc"
 
 import type { RpcClient, RpcDomain, RpcHandlers } from "@opencode/plugin/effect/rpc"
@@ -13,6 +21,7 @@ import { Bus } from "./bus.js"
 import { Location } from "./location.js"
 import { optional, statics } from "./schema.js"
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly register: RpcDomain["register"]
   readonly client: <D extends Rpc.Definition>(definition: D) => RpcClient<D, Rpc.SystemError, never, unknown>
@@ -20,6 +29,7 @@ export interface Interface {
   readonly close: Effect.Effect<void>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Rpc") {}
 
 class DeclaredError extends Error {
@@ -174,6 +184,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({ service: Service, layer, deps: [Bus.node, Location.node] })
 
 const fields = {
@@ -192,6 +203,7 @@ function eventType<const D extends Rpc.Definition, const Name extends keyof D["e
   return `rpc.${definition.id}.${name}`
 }
 
+/** eventDefinition — documented for Open MAGO Kit API/type reference. */
 export function eventDefinition(type: `rpc.${string}`): Event.Definition {
   const data = EventData
   return Schema.Struct({ ...fields, type: Schema.Literal(type), data }).pipe(

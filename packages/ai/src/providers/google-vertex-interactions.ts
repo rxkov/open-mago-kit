@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/google-vertex-interactions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ProviderPackage } from "../provider-package.js"
 import { GoogleInteractions } from "../protocols/google-interactions.js"
 import { Auth } from "../route/auth.js"
@@ -6,10 +12,13 @@ import { Endpoint } from "../route/endpoint.js"
 import { ProviderConfigurationError, ProviderID, type ModelID, type RequestOptions } from "../schema/index.js"
 import { GoogleVertexShared } from "./google-vertex-shared.js"
 
+/** GoogleInteractionsOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type GoogleInteractionsOptionsInput = GoogleInteractions.OptionsInput
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("google-vertex")
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = RequestOptions &
   GoogleVertexShared.ApiKeyOptions & {
     readonly baseURL?: string
@@ -18,6 +27,7 @@ export type Config = RequestOptions &
     readonly providerOptions?: GoogleInteractions.ProviderOptionsInput
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = ProviderPackage.Settings &
   GoogleInteractions.ProviderOptionsInput &
   (
@@ -43,6 +53,7 @@ const route = Route.make({
   transport: GoogleInteractions.transport,
 })
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [route]
 
 const configuredRoute = (input: Config) => {
@@ -69,6 +80,7 @@ const configuredRoute = (input: Config) => {
   })
 }
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   const route = configuredRoute(input)
   return {
@@ -78,11 +90,13 @@ export const configure = (input: Config = {}) => {
   }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = {
   id,
   configure,
 }
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, GoogleInteractions.ProviderOptionsInput> = (
   modelID,
   { accessToken, apiKey, baseURL, body, headers, location, project, ...providerOptions }: Settings = {},

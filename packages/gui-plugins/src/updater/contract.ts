@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/updater/contract.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { Ipc } from "@opencode/plugin/gui"
 

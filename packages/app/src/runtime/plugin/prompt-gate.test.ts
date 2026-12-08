@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/prompt-gate.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, expect, jest, test } from "bun:test"
 import { Registry, type SessionRef } from "@opencode/plugin/gui"
 import { BuiltinPromptGate } from "@opencode/plugin/gui/builtin"

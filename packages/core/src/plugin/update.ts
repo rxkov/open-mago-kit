@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/update.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PluginUpdate from "./update.js"
 
 import { Context, Effect, Exit, Layer, Option, PubSub, Stream } from "effect"
@@ -15,6 +21,7 @@ interface Change {
   readonly updating: boolean
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly check: (target: string, options?: { readonly refresh?: boolean }) => Effect.Effect<boolean>
   readonly update: (target: string) => Effect.Effect<void, Npm.InstallFailedError | EffectFlock.LockError>
@@ -23,6 +30,7 @@ export interface Interface {
   readonly intervals: () => Stream.Stream<number>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/PluginUpdate") {}
 
 const layer = Layer.effect(
@@ -84,4 +92,5 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [Npm.node] })

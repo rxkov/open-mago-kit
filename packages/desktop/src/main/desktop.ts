@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/desktop.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeFileSystem, NodePath, NodeRuntime } from "@effect/platform-node"
 import { app } from "electron"
 import { Effect, Layer } from "effect"

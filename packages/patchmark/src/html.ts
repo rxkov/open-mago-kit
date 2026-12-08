@@ -1,5 +1,12 @@
+/**
+ * @file packages/patchmark/src/html.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { BlockKind, InlineNode, ListItemNode, MarkdownBlock } from "./types"
 
+/** HtmlRenderOptions — documented for Open MAGO Kit API/type reference. */
 export interface HtmlRenderOptions {
   gfm?: boolean
   math?: boolean
@@ -8,10 +15,12 @@ export interface HtmlRenderOptions {
 const DISALLOWED_RAW_HTML_RE =
   /<(\/?)(iframe|noembed|noframes|plaintext|script|style|title|textarea|xmp)(?=[\t\n\f\r />])/gi
 
+/** filterDisallowedRawHtml — documented for Open MAGO Kit API/type reference. */
 export function filterDisallowedRawHtml(raw: string): string {
   return raw.replace(DISALLOWED_RAW_HTML_RE, "&lt;$1$2")
 }
 
+/** escapeHtml — documented for Open MAGO Kit API/type reference. */
 export function escapeHtml(text: string): string {
   if (!/[&<>"]/.test(text)) return text
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
@@ -49,6 +58,7 @@ function renderAlt(nodes: ReadonlyArray<InlineNode>): string {
   return out
 }
 
+/** renderInlinesToHtml — documented for Open MAGO Kit API/type reference. */
 export function renderInlinesToHtml(nodes: ReadonlyArray<InlineNode>, options?: HtmlRenderOptions): string {
   let out = ""
   const gfm = options?.gfm ?? false
@@ -287,12 +297,14 @@ class HtmlWriter {
   }
 }
 
+/** renderBlockKindToHtml — documented for Open MAGO Kit API/type reference. */
 export function renderBlockKindToHtml(kind: BlockKind, options?: HtmlRenderOptions): string {
   const writer = new HtmlWriter(options)
   writer.block(kind, false)
   return writer.buffer
 }
 
+/** renderBlocksToHtml — documented for Open MAGO Kit API/type reference. */
 export function renderBlocksToHtml(blocks: ReadonlyArray<MarkdownBlock>, options?: HtmlRenderOptions): string {
   let out = ""
   for (const b of blocks) {

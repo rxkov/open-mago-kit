@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/components-lab/force-focus.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Story-only. Focus rings only show while an element matches :focus-visible, and only one element can. To show many at
 // once, this copies each stylesheet rule that mentions :focus, :focus-visible or :focus-within into a lab-only sheet,
 // with those pseudo-classes replaced by [data-lab-focus] (and :focus-within by the attribute on the element or a

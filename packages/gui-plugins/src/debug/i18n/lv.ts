@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/lv.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "Rādīt vai paslēpt atkļūdošanas joslu",
   providerAriaLabel: "Pakalpojumu sniedzēja veiktspējas diagnostika",

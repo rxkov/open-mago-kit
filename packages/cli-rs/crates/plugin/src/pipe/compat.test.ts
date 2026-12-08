@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/crates/plugin/src/pipe/compat.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { context, modules } from "./compat.js"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/quote-position.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 type Rect = { top: number; bottom: number; left: number; right: number }
 
 /** Shared by the selection toolbar and the comment editor that replaces it. DOMRects use physical coordinates. */

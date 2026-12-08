@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/src/runtime/server/refcount.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { onCleanup } from "solid-js"
 
+/** createRefCountMap — documented for Open MAGO Kit API/type reference. */
 export function createRefCountMap<T>(
   create: (key: string) => T,
   remove?: (key: string) => void,

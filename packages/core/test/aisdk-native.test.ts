@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/aisdk-native.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { AISDKNative } from "@opencode/core/aisdk-native"
 import { Provider } from "@opencode/core/provider"

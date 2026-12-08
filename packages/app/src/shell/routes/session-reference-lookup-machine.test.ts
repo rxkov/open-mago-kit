@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/routes/session-reference-lookup-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 import { describe, expect, test } from "bun:test"
 import {

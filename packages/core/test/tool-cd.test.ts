@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/tool-cd.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import fs from "node:fs/promises"
 import path from "node:path"

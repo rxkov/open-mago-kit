@@ -1,8 +1,15 @@
+/**
+ * @file services/site/src/lib/download.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { DownloadPlatform } from "~/routes/download/types"
 import type { Key } from "~/i18n"
 import { detectPlatform, requestPlatform } from "~/lib/platform"
 import { desktopBuild, desktopDownload, desktopOS, type OS } from "~/lib/desktop-build"
 
+/** OS — documented for Open MAGO Kit API/type reference. */
 export { desktopAssets, desktopOS, getDownloadHref, updateApi, type OS } from "~/lib/desktop-build"
 
 /** The desktop OS once mounted (detectPlatform); null for phones, tablets and unknown systems. */
@@ -16,6 +23,7 @@ export function requestOS(): OS {
   return desktopOS(requestPlatform())
 }
 
+/** getDownloadPlatform — documented for Open MAGO Kit API/type reference. */
 export function getDownloadPlatform(os: OS): DownloadPlatform {
   switch (os) {
     case "macOS":
@@ -49,4 +57,5 @@ export const desktopBuilds = [
   { platform: "Linux", label: "download.platform.linuxAppImageArm64", id: "linux-aarch64-appimage" },
 ] as const satisfies readonly { platform: string; label: Key; id: DownloadPlatform }[]
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { desktopInstall } from "~/lib/install-commands"

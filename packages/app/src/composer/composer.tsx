@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/composer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show, createEffect, createMemo, createSignal, onCleanup, untrack } from "solid-js"
 import { makeEventListener } from "@solid-primitives/event-listener"
 import { createMediaQuery } from "@solid-primitives/media"
@@ -22,6 +28,7 @@ import {
   type ModelChipEvent,
 } from "./model-chip-machine"
 
+/** Composer — documented for Open MAGO Kit API/type reference. */
 export function Composer(props: {
   class?: string
   model: ComposerModel

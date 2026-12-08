@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/share/logos.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Provider logos for the share cards' big, faint watermarks: each symbol from the site's provider sprite (the one
 // ProviderIcon uses) as an image, in white for the dark card and black for the light one. The sprite is large, so it
 // loads only when a card needs a logo, once; the card draws a logo once its image has loaded.
@@ -8,6 +14,7 @@ const inks = ["#ffffff", "#000000"] as const
 const images = new Map<string, HTMLCanvasElement>()
 let text: Promise<string> | undefined
 
+/** loadShareLogos — documented for Open MAGO Kit API/type reference. */
 export async function loadShareLogos(ids: string[]) {
   text ??= fetch(sprite).then((response) => response.text())
   const source = await text

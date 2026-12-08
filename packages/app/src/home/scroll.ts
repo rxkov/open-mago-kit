@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/scroll.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, onCleanup, type Accessor } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { HomeSessionGroup } from "./sessions/controller"
@@ -8,6 +14,7 @@ const HOME_SESSION_HEADER_TEXT_HEIGHT = 16
 
 const HOME_SESSION_HEADER_FADE_DISTANCE = 16
 
+/** createHomeScrollController — documented for Open MAGO Kit API/type reference. */
 export function createHomeScrollController(groups: Accessor<HomeSessionGroup[]>) {
   const [thumbTrack, setThumbTrack] = createSignal<HTMLDivElement>()
   const [hoverTarget, setHoverTarget] = createSignal<HTMLElement>()
@@ -177,4 +184,5 @@ export function createHomeScrollController(groups: Accessor<HomeSessionGroup[]>)
   }
 }
 
+/** HomeScrollController — documented for Open MAGO Kit API/type reference. */
 export type HomeScrollController = ReturnType<typeof createHomeScrollController>

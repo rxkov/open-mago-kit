@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.13/service-restart.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The root command with a background service of another version registered in its channel: "Restarting
 // background server (version mismatch)..." on stderr, the old service stopped, then the replacement started, which
 // fails as in `service-start.cli.ts`, and exit 1. Only the first stderr line is compared: what follows is the failed

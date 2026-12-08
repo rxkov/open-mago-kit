@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/module.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { cp, mkdir } from "node:fs/promises"
 import path from "node:path"
@@ -156,11 +162,13 @@ it.live("loads plugins and their transitive dependencies against the host's Effe
           '{"name":"transitive-dep","type":"module","exports":{".":"./index.js"}}',
         "node_modules/transitive-dep/index.js": `import { Effect, Schema } from "effect"
 import { some } from "effect/Option"
+/** depToolInput — documented for Open MAGO Kit API/type reference. */
 export const depToolInput = Schema.Struct({
   mode: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed("from-dep"))),
   count: Schema.Int,
   code: Schema.Trim.check(Schema.isPattern(/^v[0-9]+$/)),
 })
+/** depCaptured — documented for Open MAGO Kit API/type reference. */
 export const depCaptured = { Effect, Schema, some }`,
         "node_modules/@opencode/plugin/package.json":
           '{"name":"@opencode/plugin","type":"module","exports":{"./effect":"./effect.js","./rpc":"./rpc.js"}}',
@@ -173,6 +181,7 @@ import { some } from "effect/Option"
 import { nominal } from "effect/Brand"
 import { depCaptured, depToolInput } from "transitive-dep"
 
+/** captured — documented for Open MAGO Kit API/type reference. */
 export const captured = {
   plugin: { Effect, Schema, some, nominal },
   dep: depCaptured,

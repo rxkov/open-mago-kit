@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/pierre/comment-hover.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   INITIAL_HOVER_COMMENT_STATE,
   selectHoverActive,
@@ -8,6 +14,7 @@ import {
   type HoverCommentSync,
 } from "./comment-hover-machine"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { HoverCommentLine }
 
 /** A gutter `+` button and the hover tracking behind it. Dispose it when its viewer stops rendering it. */
@@ -18,6 +25,7 @@ export type HoverComment = {
   canReuse: () => boolean
 }
 
+/** createHoverComment — documented for Open MAGO Kit API/type reference. */
 export function createHoverComment(props: {
   label: string
   getHoveredLine: () => HoverCommentLine | undefined

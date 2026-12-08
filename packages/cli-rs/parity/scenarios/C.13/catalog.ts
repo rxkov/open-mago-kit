@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.13/catalog.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The catalogs a prompt needs before it can submit: one agent, one provider, one model, as full wire objects.
 import { location } from "../../lib/app"
 import type { Route } from "../../lib/app"
@@ -27,6 +33,7 @@ const model = {
   limit: { context: 1000, output: 100 },
 }
 
+/** catalog — documented for Open MAGO Kit API/type reference. */
 export const catalog: Route[] = [
   { path: "/api/agent", json: { location, data: [agent] } },
   { path: "/api/provider", json: { location, data: [provider] } },
@@ -34,6 +41,7 @@ export const catalog: Route[] = [
 ]
 
 // What `POST /api/session/:id/prompt` answers: the admitted inbox item.
+/** inbox — documented for Open MAGO Kit API/type reference. */
 export function inbox(sessionID: string) {
   return {
     id: "msg_p",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/regression/session-queue.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test, type Page } from "@playwright/test"
 import type { OpenCodeEvent, SessionInboxInfo, SessionMessageInfo, ShellInfo } from "@opencode/client/promise"
 import { PromptInput } from "@opencode/schema/prompt-input"

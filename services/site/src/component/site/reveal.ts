@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/reveal.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./reveal.css"
 import { inView, washRootMargin, washStartTime, washThreshold } from "./entrance"
 import type { logoAnimations, SiteSettings } from "./settings"
@@ -41,6 +47,7 @@ export function washColumns(element: Element) {
   )
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { inView, washRootMargin, washStartTime, washThreshold }
 
 // The time each item was last asked to come in at, so a late picture never lands a stale request.
@@ -86,6 +93,7 @@ export function washStep(index: number, columns: number, count: number) {
 }
 
 // Settings › Logo animation, as the custom properties reveal.css reads.
+/** revealMotion — documented for Open MAGO Kit API/type reference. */
 export function revealMotion(animation: (typeof logoAnimations)[number], tuning: SiteSettings["logoTuning"]) {
   const timing = tuning[animation]
   const base = {

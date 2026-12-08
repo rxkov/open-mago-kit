@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/context/focus-rescue.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Chromium leaves focus on <body> when the focused element is removed, disabled or stops being editable, and fires no
 // event. Inside a focus scope ([data-focus-scope]: a list, a tab strip, a chip row), move it to the next item, or to the
 // previous one when the last item went, and widen to the enclosing scope when the inner one has nothing left.
@@ -35,6 +41,7 @@ let keyboard = false
 
 let pending: ReturnType<typeof setTimeout> | undefined
 
+/** installFocusRescue — documented for Open MAGO Kit API/type reference. */
 export function installFocusRescue() {
   installs += 1
 

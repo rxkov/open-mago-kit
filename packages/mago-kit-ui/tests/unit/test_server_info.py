@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_server_info.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from typing import ClassVar
 
 from web.server_info import audit_server_info

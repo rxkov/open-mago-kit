@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/src/promise/service.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { readFile, rm } from "node:fs/promises"
 import type { DiscoverOptions, Endpoint, Info, EnsureOptions, StopOptions } from "../service.js"
 import { contenderPool, spawnServiceContender } from "../service-contender.js"
@@ -7,6 +13,7 @@ import { PtyHandoff } from "../pty-handoff.js"
 import { decide, fallback, headers, probeResult, same } from "../service-probe.js"
 
 export * from "../service.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { fallback, headers }
 
 // Find, start, and stop the local opencode background service.

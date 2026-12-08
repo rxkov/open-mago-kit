@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin-browser/src/tunnel.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as BrowserTunnel from "./tunnel.js"
 
 import type { Socket } from "node:net"
@@ -6,12 +12,14 @@ import { EgressPolicy } from "./egress-policy.js"
 import { Browser } from "./rpc.js"
 import { BrowserTunnelMachine } from "./tunnel-machine.js"
 
+/** Tunnels — documented for Open MAGO Kit API/type reference. */
 export type Tunnels = ReturnType<typeof make>
 
 // One instance belongs to one desktop attachment. Socket buffers provide
 // backpressure; reads never collect an unbounded stream in application memory.
 // When `policy` is omitted (experiment disabled or no tunnel host), preserves the
 // exact pre-PR legacy `net.createConnection` DNS, socket, connect, and timeout behavior.
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make(policy?: EgressPolicy.AttachmentPolicy) {
   let state = BrowserTunnelMachine.initial()
   const sockets = new Map<string, Socket>()

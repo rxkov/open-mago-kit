@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/go-upsell-art.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   Renderable,
   RGBA,

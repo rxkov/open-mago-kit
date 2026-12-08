@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/selected-effect.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, untrack, type Accessor } from "solid-js"
 
 /**

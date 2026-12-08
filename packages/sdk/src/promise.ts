@@ -1,3 +1,9 @@
+/**
+ * @file packages/sdk/src/promise.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PromiseSdk from "./promise"
 
 import { OpenCode, type OpenCodeClient } from "@opencode/client"
@@ -6,10 +12,12 @@ import { Session } from "@opencode/schema/session"
 import { Effect, Schema } from "effect"
 import { EmbeddedHost } from "./internal/host"
 
+/** InstanceConfiguration — documented for Open MAGO Kit API/type reference. */
 export interface InstanceConfiguration {
   readonly plugins: ReadonlyArray<Plugin.Plugin>
 }
 
+/** InstanceOptions — documented for Open MAGO Kit API/type reference. */
 export interface InstanceOptions {
   /** Select a sharing key within the Session's current Location. Must not initialize plugins. */
   readonly key: (session: typeof Session.Info.Encoded) => string
@@ -17,12 +25,14 @@ export interface InstanceOptions {
   readonly configure: (key: string) => InstanceConfiguration | Promise<InstanceConfiguration>
 }
 
+/** CreateOptions — documented for Open MAGO Kit API/type reference. */
 export interface CreateOptions
   extends Omit<EmbeddedHost.CreateOptions, "plugins" | "workspaceProviders" | "instances"> {
   readonly plugins?: ReadonlyArray<Plugin.Plugin>
   readonly instances?: InstanceOptions
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export type Interface = Omit<OpenCodeClient, "plugin"> & {
   readonly sessions: OpenCodeClient["session"]
   readonly events: OpenCodeClient["event"]
@@ -31,6 +41,7 @@ export type Interface = Omit<OpenCodeClient, "plugin"> & {
   readonly [Symbol.asyncDispose]: () => Promise<void>
 }
 
+/** createWithHost — documented for Open MAGO Kit API/type reference. */
 export async function createWithHost(
   options: CreateOptions = {},
   embed: EmbeddedHost.EmbedOptions = {},
@@ -74,6 +85,7 @@ export async function createWithHost(
   }
 }
 
+/** create — documented for Open MAGO Kit API/type reference. */
 export async function create(options: CreateOptions = {}): Promise<Interface> {
   return (await createWithHost(options)).sdk
 }

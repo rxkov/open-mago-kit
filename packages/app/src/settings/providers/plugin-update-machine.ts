@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/providers/plugin-update-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** One package update on its way; `id` tells it apart from an update of the same package on an earlier server. */
 export type RunningPluginUpdate = { readonly id: number; readonly target: string }
 
@@ -25,6 +31,7 @@ export type PluginUpdateState =
     }
   | { readonly status: "disposed" }
 
+/** PluginUpdateEvent — documented for Open MAGO Kit API/type reference. */
 export type PluginUpdateEvent =
   | { readonly type: "check.requested" }
   /** `outdated` maps every package the check covered to whether it has a newer version. */
@@ -42,12 +49,14 @@ export type PluginUpdateEvent =
   | { readonly type: "server.changed" }
   | { readonly type: "disposed" }
 
+/** PluginUpdateEffect — documented for Open MAGO Kit API/type reference. */
 export type PluginUpdateEffect =
   | { readonly type: "check"; readonly attempt: number }
   | { readonly type: "update"; readonly id: number; readonly target: string }
   | { readonly type: "refresh" }
   | { readonly type: "failed"; readonly message: string }
 
+/** PluginUpdateTransition — documented for Open MAGO Kit API/type reference. */
 export type PluginUpdateTransition = {
   readonly state: PluginUpdateState
   readonly effects: readonly PluginUpdateEffect[]
@@ -57,10 +66,12 @@ const none: readonly PluginUpdateEffect[] = []
 
 const step = (state: PluginUpdateState, effects = none): PluginUpdateTransition => ({ state, effects })
 
+/** createPluginUpdateState — documented for Open MAGO Kit API/type reference. */
 export function createPluginUpdateState(): PluginUpdateState {
   return { status: "idle", nextId: 0, findings: {}, updating: [] }
 }
 
+/** transitionPluginUpdate — documented for Open MAGO Kit API/type reference. */
 export function transitionPluginUpdate(state: PluginUpdateState, event: PluginUpdateEvent): PluginUpdateTransition {
   if (state.status === "disposed") return step(state)
 
@@ -134,6 +145,7 @@ export function transitionPluginUpdate(state: PluginUpdateState, event: PluginUp
   )
 }
 
+/** PluginUpdateView — documented for Open MAGO Kit API/type reference. */
 export type PluginUpdateView = { readonly outdated: boolean; readonly updating: boolean }
 
 /** What the Plugins tab shows for a package, given the flags the listed plugin carries. */
@@ -148,4 +160,5 @@ export function pluginUpdateView(
   return { outdated: state.findings[source.target]?.outdated ?? source.outdated === true, updating }
 }
 
+/** pluginUpdateChecking — documented for Open MAGO Kit API/type reference. */
 export const pluginUpdateChecking = (state: PluginUpdateState) => state.status === "checking"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/servers/registry/label.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show } from "solid-js"
 import { type ServerConnection, useServers } from "@/runtime/server/registry"
 

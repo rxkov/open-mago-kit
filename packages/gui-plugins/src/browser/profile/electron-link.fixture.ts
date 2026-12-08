@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/electron-link.fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import electron, { type Session } from "electron"
 import { createCookieMirror, type MirroredSession } from "./link"
 

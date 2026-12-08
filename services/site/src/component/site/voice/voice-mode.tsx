@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/voice/voice-mode.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./voice-mode.css"
 import { useI18n } from "~/context/i18n"
 import { createEffect, createSignal, For, on, onCleanup, onMount, Show } from "solid-js"
@@ -69,6 +75,7 @@ const hexKey = "opencode-voice-hex-line-shown"
 const hexDismissedKey = "opencode-voice-hex-dismissed"
 const examples = ["What is OpenCode?", "Which models can I use?", "Is there a mobile app?"]
 
+/** VoiceMode — documented for Open MAGO Kit API/type reference. */
 export default function VoiceMode() {
   const i18n = useI18n()
   const props = {

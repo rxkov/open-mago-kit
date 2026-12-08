@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/effect/tool.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Tool } from "@opencode/schema/tool"
 import type { Agent } from "@opencode/schema/agent"
 import type { Session } from "@opencode/schema/session"
@@ -5,6 +11,7 @@ import type { SessionMessage } from "@opencode/schema/session-message"
 import type { Effect, Types } from "effect"
 import type { Hooks, Transform } from "./registration.js"
 
+/** ToolEditor — documented for Open MAGO Kit API/type reference. */
 export interface ToolEditor {
   list(): readonly (Tool.Info & { readonly id: string })[]
   get(id: string): (Tool.Info & { readonly id: string }) | undefined
@@ -22,6 +29,7 @@ export interface ToolEditor {
   remove(id: string): void
 }
 
+/** ToolHooks — documented for Open MAGO Kit API/type reference. */
 export interface ToolHooks {
   readonly "execute.before": {
     tool: string
@@ -55,11 +63,13 @@ export interface ToolHooks {
 }
 
 // Only execute.before may fail: a Tool.Error rejects the call before the tool runs.
+/** ToolFailures — documented for Open MAGO Kit API/type reference. */
 export interface ToolFailures extends Record<keyof ToolHooks, unknown> {
   readonly "execute.before": Tool.Error
   readonly "execute.after": never
 }
 
+/** ToolDomain — documented for Open MAGO Kit API/type reference. */
 export interface ToolDomain {
   readonly transform: Transform<ToolEditor>
   readonly reload: () => Effect.Effect<void>

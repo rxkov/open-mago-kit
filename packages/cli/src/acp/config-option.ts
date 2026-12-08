@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/acp/config-option.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionConfigOption } from "@agentclientprotocol/sdk"
 import type { Agent } from "@opencode/schema/agent"
 import { Model } from "@opencode/schema/model"
@@ -8,17 +14,21 @@ import { ACPError } from "./error"
 
 const DEFAULT_VARIANT_VALUE = "default"
 
+/** Selection — documented for Open MAGO Kit API/type reference. */
 export type Selection = {
   readonly model?: Model.Ref
   readonly modeID?: Agent.ID
 }
 
+/** Change — documented for Open MAGO Kit API/type reference. */
 export type Change = { readonly model: Model.Ref } | { readonly modeID: Agent.ID }
 
+/** currentModel — documented for Open MAGO Kit API/type reference. */
 export function currentModel(catalog: Catalog, selection: Selection) {
   return selection.model ?? catalog.defaultModel
 }
 
+/** configOptions — documented for Open MAGO Kit API/type reference. */
 export function configOptions(catalog: Catalog, selection: Selection): SessionConfigOption[] {
   const model = currentModel(catalog, selection)
   const variants = findModel(catalog.models, model)?.variants.map((variant) => variant.id) ?? []
@@ -70,6 +80,7 @@ export function configOptions(catalog: Catalog, selection: Selection): SessionCo
   ]
 }
 
+/** availableCommands — documented for Open MAGO Kit API/type reference. */
 export function availableCommands(catalog: Catalog) {
   return [
     ...catalog.commands.map((command) => ({ name: command.name, description: command.description ?? "" })),
@@ -78,6 +89,7 @@ export function availableCommands(catalog: Catalog) {
   ]
 }
 
+/** resolveChange — documented for Open MAGO Kit API/type reference. */
 export const resolveChange = Effect.fnUntraced(function* (
   catalog: Catalog,
   selection: Selection,
@@ -104,6 +116,7 @@ export const resolveChange = Effect.fnUntraced(function* (
   }
 })
 
+/** parseModelSelection — documented for Open MAGO Kit API/type reference. */
 export function parseModelSelection(value: string, models: ReadonlyArray<Model.Info>): Model.Ref {
   const exact = models.find((model) => advertisedModel(model) === value)
   if (exact) return { providerID: exact.providerID, id: exact.id }

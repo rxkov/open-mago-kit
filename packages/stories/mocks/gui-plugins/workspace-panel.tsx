@@ -1,3 +1,9 @@
+/**
+ * @file packages/stories/mocks/gui-plugins/workspace-panel.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query"
 import { File } from "@opencode/session-ui/file"
 import { FileComponentProvider } from "@opencode/ui/context/file"
@@ -14,8 +20,10 @@ import type { ComposerDelivery, Layout, PanelFrame, Storage } from "../../../plu
 import { createStoryHostApis } from "../../src/plugin"
 import { createWorkspace, type ChangesScenario } from "./workspace"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { ChangesScenario } from "./workspace"
 
+/** CommentDelivery — documented for Open MAGO Kit API/type reference. */
 export type CommentDelivery = "Send" | "Steer" | "Queue" | "Unavailable"
 
 /** The composer delivery a story's Delivery control names. */

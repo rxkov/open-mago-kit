@@ -1,8 +1,15 @@
+/**
+ * @file packages/app/src/shell/titlebar/recent-sessions-model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { OpenCodeEvent, SessionInfo } from "@opencode/client/promise"
 import { ServerConnection } from "@/runtime/server/registry"
 
 const separator = "\u0000"
 
+/** RECENT_PAGE_LIMIT — documented for Open MAGO Kit API/type reference. */
 export const RECENT_PAGE_LIMIT = 50
 
 /** Bounds a hanging server request; matches the Home session list's fetch deadline. */
@@ -11,6 +18,7 @@ export const RECENT_PAGE_TIMEOUT_MS = 30_000
 /** Coalesces the events that reload a server's first page, like the iOS app's session list. */
 export const RECENT_RELOAD_DELAY_MS = 250
 
+/** RecentSession — documented for Open MAGO Kit API/type reference. */
 export type RecentSession = {
   /** `${server}\u0000${sessionID}`, the same key the pin order stores. */
   key: string
@@ -18,11 +26,13 @@ export type RecentSession = {
   session: SessionInfo
 }
 
+/** recentSessionKey — documented for Open MAGO Kit API/type reference. */
 export function recentSessionKey(server: string, sessionID: string) {
   return `${server}${separator}${sessionID}`
 }
 
 // Tabs and saved pins address a connection. For display, two routes to the same endpoint refer to one session.
+/** recentSessionEndpoints — documented for Open MAGO Kit API/type reference. */
 export function recentSessionEndpoints(connections: readonly ServerConnection.Any[], ownUrl: string | undefined) {
   return new Map<string, string>(
     connections.map((conn) => {
@@ -34,6 +44,7 @@ export function recentSessionEndpoints(connections: readonly ServerConnection.An
   )
 }
 
+/** splitRecentSessionKey — documented for Open MAGO Kit API/type reference. */
 export function splitRecentSessionKey(key: string) {
   const index = key.indexOf(separator)
 
@@ -47,6 +58,7 @@ export function addPin(pins: readonly string[], key: string) {
   return pins.includes(key) ? [...pins] : [...pins, key]
 }
 
+/** removePin — documented for Open MAGO Kit API/type reference. */
 export function removePin(pins: readonly string[], key: string, endpoints: ReadonlyMap<string, string>) {
   const target = splitRecentSessionKey(key)
 
@@ -99,10 +111,12 @@ export function compareRecentSessions(a: RecentSession, b: RecentSession) {
   return a.key < b.key ? -1 : a.key > b.key ? 1 : 0
 }
 
+/** sortRecentSessions — documented for Open MAGO Kit API/type reference. */
 export function sortRecentSessions(items: readonly RecentSession[]) {
   return [...items].sort(compareRecentSessions)
 }
 
+/** RECENT_WINDOW_MS — documented for Open MAGO Kit API/type reference. */
 export const RECENT_WINDOW_MS = 7 * 24 * 60 * 60 * 1000
 
 /** Rows Recent shows at first, and how many more each Show more reveals. */
@@ -151,6 +165,7 @@ export type RecentPageState =
   | ({ readonly status: "ready" } & RecentPageBase)
   | ({ readonly status: "failed"; readonly kind: RecentPageKind } & RecentPageBase)
 
+/** RecentPageEvent — documented for Open MAGO Kit API/type reference. */
 export type RecentPageEvent =
   | { readonly type: "load"; readonly kind: "first" | "next" | "refresh"; readonly attempt: number }
   | { readonly type: "reload"; readonly attempt: number }
@@ -165,11 +180,13 @@ export type RecentPageEvent =
   | { readonly type: "timed-out"; readonly attempt: number }
   | { readonly type: "removed" }
 
+/** RecentPageEffect — documented for Open MAGO Kit API/type reference. */
 export type RecentPageEffect =
   | { readonly type: "fetch"; readonly attempt: number; readonly cursor: string | undefined }
   | { readonly type: "timer.start"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "timer.cancel" }
 
+/** RecentPageTransition — documented for Open MAGO Kit API/type reference. */
 export type RecentPageTransition = {
   readonly state: RecentPageState
   readonly effects: readonly RecentPageEffect[]
@@ -177,6 +194,7 @@ export type RecentPageTransition = {
 
 type LoadingRecentPageState = Extract<RecentPageState, { status: "loading" }>
 
+/** INITIAL_RECENT_PAGE_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_RECENT_PAGE_STATE: RecentPageState = {
   status: "idle",
   sessions: [],
@@ -351,10 +369,12 @@ export function transitionRecentPage(
   return unchanged(state)
 }
 
+/** recentPageLoaded — documented for Open MAGO Kit API/type reference. */
 export function recentPageLoaded(state: RecentPageState | undefined) {
   return !!state && (state.status === "ready" || state.status === "failed")
 }
 
+/** recentPageFailed — documented for Open MAGO Kit API/type reference. */
 export function recentPageFailed(state: RecentPageState | undefined) {
   return state?.status === "failed"
 }
@@ -364,6 +384,7 @@ export function recentPageLoadingMore(state: RecentPageState | undefined) {
   return state?.status === "loading" && state.kind === "next"
 }
 
+/** recentPageHasMore — documented for Open MAGO Kit API/type reference. */
 export function recentPageHasMore(state: RecentPageState | undefined) {
   if (!state || state.exhausted || !state.cursor) return false
 
@@ -464,6 +485,7 @@ export function partitionRecentSessions(input: {
   return { pinned, recent: sortRecentSessions([...recent.values()]) }
 }
 
+/** recentRowUnread — documented for Open MAGO Kit API/type reference. */
 export function recentRowUnread(unread: boolean, loading: boolean, muted: boolean) {
   return unread && !loading && !muted
 }

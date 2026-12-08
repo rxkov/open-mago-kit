@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/fade-in-text.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA, type OptimizedBuffer, type RenderContext, type TextOptions } from "@opentui/core"
 import { extend, type JSX } from "@opentui/solid"
 import { splitProps } from "solid-js"
@@ -98,6 +104,7 @@ type Props = Omit<JSX.IntrinsicElements["text"], "ref"> & {
   sweepWidth?: number
 }
 
+/** FadeInText — documented for Open MAGO Kit API/type reference. */
 export function FadeInText(props: Props) {
   const config = useConfig().data
   const [local, text] = splitProps(props, ["animate", "backdrop", "sweepOffset", "sweepWidth"])

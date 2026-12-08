@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/routes/session-ui-navigate-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { SessionInfo } from "@opencode/client/promise"
 import { ServerConnection } from "@/runtime/server/registry"

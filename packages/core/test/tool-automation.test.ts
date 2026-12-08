@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/tool-automation.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, spyOn } from "bun:test"
 import { DateTime, Effect, Layer, Stream } from "effect"
 import { Agent } from "@opencode/core/agent"

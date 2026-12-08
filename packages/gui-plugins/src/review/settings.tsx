@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/settings.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { usePlugin } from "@opencode/plugin/gui"
 import type Review from "./index"
 

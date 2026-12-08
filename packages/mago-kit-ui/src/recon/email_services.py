@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""
+Module: packages/mago-kit-ui/src/recon/email_services.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 import hashlib
 import socket
 from urllib import parse

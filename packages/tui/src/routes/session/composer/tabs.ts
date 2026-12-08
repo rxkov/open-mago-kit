@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/composer/tabs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, on, untrack } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { Plugin } from "@opencode/plugin/tui"
@@ -12,6 +18,7 @@ const rank = (id: string) => {
 }
 
 // What a session has running, for the picker tabs and the prompt footer.
+/** busyCounts — documented for Open MAGO Kit API/type reference. */
 export function busyCounts(input: {
   data: Plugin.Context["data"]
   sessionID: string
@@ -34,6 +41,7 @@ export function busyCounts(input: {
 }
 
 // The tab the picker opens on when nothing asks for one: the first that has something running, else Subagents.
+/** busyTab — documented for Open MAGO Kit API/type reference. */
 export function busyTab(input: { scripts: number; subagents: number; shells: number }) {
   if (input.scripts) return "scripts"
   if (input.subagents) return "subagents"
@@ -43,6 +51,7 @@ export function busyTab(input: { scripts: number; subagents: number; shells: num
 
 // The picker's tabs in a fixed order, and which one is active. Tabs that come and go while it is open, like Scripts,
 // leave the active tab alone unless they remove it.
+/** createComposerTabs — documented for Open MAGO Kit API/type reference. */
 export function createComposerTabs(input: { open: () => boolean; defaultTab: () => string | undefined }) {
   const [store, setStore] = createStore({
     tabs: {} as Record<string, ComposerTab>,

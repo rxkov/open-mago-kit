@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/plugin/command.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigCommandPlugin from "./command.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -20,6 +26,7 @@ import { ConfigEntryObserver } from "./entry-observer.js"
 const decodeCommand = SchemaParser.decodeUnknownResult(ConfigCommand.Info)
 const formatIssue = SchemaIssue.makeFormatterDefault()
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.config.command",
   effect: Effect.fn(function* (ctx) {

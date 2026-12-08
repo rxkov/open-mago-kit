@@ -1,9 +1,16 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/D131/plugins.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `/plugins` with more server plugins than the list has rows for (`plugins.pty.ts`).
 import type { PtyCase } from "../../pty/run"
 
 const location = { directory: "/work", project: { id: "proj_test", directory: "/work", canonical: "/work" } }
 const names = "alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma".split(" ")
 
+/** plugins — documented for Open MAGO Kit API/type reference. */
 export function plugins(config: object): PtyCase {
   return {
     args: [],

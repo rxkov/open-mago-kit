@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/tabs/pins.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { Persistence } from "@/runtime/persistence/schema"
 import { TAB_GROUP_COLORS, type TabGroupColor } from "@/shell/titlebar/tab-groups"
@@ -24,21 +30,28 @@ const PinnedGroup = Persistence.struct({
   sessions: Persistence.array(SessionRef),
 })
 
+/** PinsStateSchema — documented for Open MAGO Kit API/type reference. */
 export const PinsStateSchema = Persistence.struct({
   items: Persistence.array(Schema.Union([PinnedSession, PinnedGroup])),
   collapsed: Persistence.record(Schema.Boolean),
 })
 
+/** PinsState — documented for Open MAGO Kit API/type reference. */
 export type PinsState = typeof PinsStateSchema.Type
 
+/** PinRef — documented for Open MAGO Kit API/type reference. */
 export type PinRef = typeof SessionRef.Type
 
+/** PinItem — documented for Open MAGO Kit API/type reference. */
 export type PinItem = PinsState["items"][number]
 
+/** PinGroup — documented for Open MAGO Kit API/type reference. */
 export type PinGroup = Extract<PinItem, { type: "group" }>
 
+/** EMPTY_PINS — documented for Open MAGO Kit API/type reference. */
 export const EMPTY_PINS: PinsState = { items: [], collapsed: {} }
 
+/** pinKey — documented for Open MAGO Kit API/type reference. */
 export const pinKey = (ref: PinRef) => `${ref.server}\0${ref.sessionId}`
 
 const same = (a: PinRef, b: PinRef) => a.server === b.server && a.sessionId === b.sessionId
@@ -50,6 +63,7 @@ export function groupOf(state: PinsState, ref: PinRef) {
   )
 }
 
+/** isPinned — documented for Open MAGO Kit API/type reference. */
 export function isPinned(state: PinsState, ref: PinRef) {
   return state.items.some((item) =>
     item.type === "session" ? same(item, ref) : item.sessions.some((session) => same(session, ref)),
@@ -63,6 +77,7 @@ export function pinnedRefs(state: PinsState): PinRef[] {
   )
 }
 
+/** pin — documented for Open MAGO Kit API/type reference. */
 export function pin(state: PinsState, ref: PinRef): PinsState {
   if (isPinned(state, ref)) return state
 
@@ -154,6 +169,7 @@ export function unpinGroup(state: PinsState, groupId: string): PinsState {
   )
 }
 
+/** updateGroup — documented for Open MAGO Kit API/type reference. */
 export function updateGroup(
   state: PinsState,
   groupId: string,

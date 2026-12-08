@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/automations/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { displayName } from "@opencode/ui/project-avatar"
 import { useMutation, useQueryClient } from "@tanstack/solid-query"
 import { createEffect, createMemo, startTransition } from "solid-js"
@@ -12,6 +18,7 @@ import type { AutomationInfo } from "@opencode/client/promise"
 import { compareAutomations, triggerLabel } from "./format"
 import { useAutomationSource, type AutomationEntry } from "./source"
 
+/** createAutomationsController — documented for Open MAGO Kit API/type reference. */
 export function createAutomationsController() {
   const source = useAutomationSource()
   const tabs = useTabs()
@@ -169,4 +176,5 @@ export function createAutomationsController() {
 
 const statuses: AutomationInfo["status"][] = ["active", "paused", "done"]
 
+/** AutomationItem — documented for Open MAGO Kit API/type reference. */
 export type AutomationItem = ReturnType<ReturnType<typeof createAutomationsController>["entries"]>[number]

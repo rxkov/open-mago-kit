@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/flag-channel.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Agent } from "@opencode/core/agent"
 import { App } from "@opencode/core/app"

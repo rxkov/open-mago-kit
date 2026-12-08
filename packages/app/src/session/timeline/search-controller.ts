@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/search-controller.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageInfo } from "@opencode/client/promise"
 import { useCommand } from "@/shell/commands/command"
 import { useLanguage } from "@/runtime/i18n/language"
@@ -111,6 +117,7 @@ type TimelineSearchInput = {
   pauseAutoScroll: () => void
 }
 
+/** createTimelineSearchController — documented for Open MAGO Kit API/type reference. */
 export function createTimelineSearchController(input: TimelineSearchInput) {
   const command = useCommand()
   const data = useData()
@@ -130,6 +137,7 @@ export function createTimelineSearchController(input: TimelineSearchInput) {
   return controller
 }
 
+/** createTranscriptSearch — documented for Open MAGO Kit API/type reference. */
 export function createTranscriptSearch(
   input: TimelineSearchInput & { messages: (id: string) => readonly SessionMessageInfo[] },
 ) {
@@ -361,4 +369,5 @@ export function createTranscriptSearch(
   }
 }
 
+/** TimelineSearchController — documented for Open MAGO Kit API/type reference. */
 export type TimelineSearchController = ReturnType<typeof createTimelineSearchController>

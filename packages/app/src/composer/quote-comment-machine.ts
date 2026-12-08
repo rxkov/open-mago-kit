@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/quote-comment-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, getOwner, onCleanup, untrack } from "solid-js"
 import type { ComposerQuoteAnchor } from "@opencode/plugin/gui"
 import type { QuoteSource } from "./quote-source"
@@ -38,6 +44,7 @@ export type QuoteCommentState =
     }
   | { readonly status: "disposed" }
 
+/** QuoteCommentEvent — documented for Open MAGO Kit API/type reference. */
 export type QuoteCommentEvent =
   | { readonly type: "opened"; readonly key: string; readonly anchor?: ComposerQuoteAnchor }
   | { readonly type: "closed" }
@@ -48,6 +55,7 @@ export type QuoteCommentEvent =
   | { readonly type: "retained"; readonly keys: readonly string[] }
   | { readonly type: "disposed" }
 
+/** QuoteCommentEffect — documented for Open MAGO Kit API/type reference. */
 export type QuoteCommentEffect = {
   readonly type: "send.run"
   readonly attempt: number
@@ -55,11 +63,13 @@ export type QuoteCommentEffect = {
   readonly draft: string
 }
 
+/** QuoteCommentTransition — documented for Open MAGO Kit API/type reference. */
 export type QuoteCommentTransition = {
   readonly state: QuoteCommentState
   readonly effects: readonly QuoteCommentEffect[]
 }
 
+/** QuoteCommentView — documented for Open MAGO Kit API/type reference. */
 export type QuoteCommentView = {
   readonly draft: string
   readonly sending: boolean
@@ -68,10 +78,12 @@ export type QuoteCommentView = {
   readonly canDismissOutside: boolean
 }
 
+/** INITIAL_QUOTE_COMMENT_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_QUOTE_COMMENT_STATE: QuoteCommentState = Object.freeze({ status: "closed", issued: 0 })
 
 const NO_EFFECTS: readonly QuoteCommentEffect[] = Object.freeze([])
 
+/** transitionQuoteComment — documented for Open MAGO Kit API/type reference. */
 export function transitionQuoteComment(state: QuoteCommentState, event: QuoteCommentEvent): QuoteCommentTransition {
   if (state.status === "disposed") return stay(state)
 
@@ -137,6 +149,7 @@ export function selectQuoteCommentKey(state: QuoteCommentState) {
   return state.status === "closed" || state.status === "disposed" ? undefined : state.key
 }
 
+/** selectQuoteCommentAnchor — documented for Open MAGO Kit API/type reference. */
 export function selectQuoteCommentAnchor(state: QuoteCommentState) {
   return state.status === "closed" || state.status === "disposed" ? undefined : state.anchor
 }
@@ -149,6 +162,7 @@ export function selectQuoteHighlightKey(
   return key && sources[key]?.length ? key : undefined
 }
 
+/** selectQuoteCommentView — documented for Open MAGO Kit API/type reference. */
 export function selectQuoteCommentView(state: QuoteCommentState, key: string, saved: string): QuoteCommentView {
   const current = state.status !== "closed" && state.status !== "disposed" && state.key === key ? state : undefined
   const draft = current?.draft ?? saved
@@ -162,8 +176,10 @@ export function selectQuoteCommentView(state: QuoteCommentState, key: string, sa
   }
 }
 
+/** QuoteCommentController — documented for Open MAGO Kit API/type reference. */
 export type QuoteCommentController = ReturnType<typeof createQuoteCommentController>
 
+/** createQuoteCommentController — documented for Open MAGO Kit API/type reference. */
 export function createQuoteCommentController() {
   const [state, setState] = createSignal(INITIAL_QUOTE_COMMENT_STATE)
   // Handed from `send` to the `send.run` effect it causes in the same dispatch.

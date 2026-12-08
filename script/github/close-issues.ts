@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file script/github/close-issues.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import { parseArgs } from "util"
 
@@ -9,6 +15,7 @@ const msg = `Closing this issue because it has been waiting for more information
 
 const teamAssociations = new Set(["OWNER", "MEMBER"])
 
+/** Issue — documented for Open MAGO Kit API/type reference. */
 export type Issue = {
   number: number
   state?: string
@@ -19,11 +26,13 @@ export type Issue = {
   pull_request?: unknown
 }
 
+/** Comment — documented for Open MAGO Kit API/type reference. */
 export type Comment = {
   user: { login: string; type?: string } | null
   author_association?: string
 }
 
+/** TimelineEvent — documented for Open MAGO Kit API/type reference. */
 export type TimelineEvent = {
   event?: string
   source?: {
@@ -34,12 +43,14 @@ export type TimelineEvent = {
   }
 }
 
+/** labelNames — documented for Open MAGO Kit API/type reference. */
 export function labelNames(issue: Issue) {
   return (issue.labels ?? [])
     .map((label) => (typeof label === "string" ? label : (label.name ?? "")).toLowerCase())
     .filter(Boolean)
 }
 
+/** isTeamActor — documented for Open MAGO Kit API/type reference. */
 export function isTeamActor(
   user: { login: string } | null | undefined,
   association: string | undefined,
@@ -49,6 +60,7 @@ export function isTeamActor(
   return (login ? teamMembers.has(login) : false) || (association ? teamAssociations.has(association) : false)
 }
 
+/** shouldCloseIssue — documented for Open MAGO Kit API/type reference. */
 export function shouldCloseIssue(
   issue: Issue,
   cutoff: Date,

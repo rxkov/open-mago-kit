@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin-browser/test/egress-connect.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { EgressPolicy } from "../src/egress-policy.js"
 

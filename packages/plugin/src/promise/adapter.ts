@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/promise/adapter.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Tool } from "@opencode/schema/tool"
 import type { Rpc } from "@opencode/schema/rpc"
 import type { OpenCodeEvent } from "@opencode/client"

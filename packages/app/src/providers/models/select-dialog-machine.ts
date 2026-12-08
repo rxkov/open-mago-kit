@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/models/select-dialog-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // ── Desktop model dialog: the variant flyout beside the highlighted row ────────
 
 /** How long the pointer rests on a row before its flyout opens, unless a flyout was just open. */
@@ -12,14 +18,19 @@ export const FLYOUT_WARM_MS = 300
 /** How long the arrow keys rest on a row before the flyout moves to it, so holding one down does not flicker. */
 export const FLYOUT_KEYBOARD_DELAY_MS = 100
 
+/** FLYOUT_WIDTH_PX — documented for Open MAGO Kit API/type reference. */
 export const FLYOUT_WIDTH_PX = 160
 
+/** FLYOUT_GAP_PX — documented for Open MAGO Kit API/type reference. */
 export const FLYOUT_GAP_PX = 6
 
+/** FlyoutPoint — documented for Open MAGO Kit API/type reference. */
 export type FlyoutPoint = { readonly x: number; readonly y: number }
 
+/** FlyoutPosition — documented for Open MAGO Kit API/type reference. */
 export type FlyoutPosition = { readonly left: number; readonly top: number }
 
+/** FlyoutRect — documented for Open MAGO Kit API/type reference. */
 export type FlyoutRect = {
   readonly left: number
   readonly right: number
@@ -36,6 +47,7 @@ type Apex = { x: number; y: number }
  */
 type FlyoutInput = "keyboard" | "pointer"
 
+/** DialogFlyoutState — documented for Open MAGO Kit API/type reference. */
 export type DialogFlyoutState =
   /** `input` is what moved the highlight last; `warm` holds for a moment after a flyout closes under the pointer. */
   | {
@@ -77,6 +89,7 @@ export type DialogFlyoutState =
     }
   | { readonly status: "disposed" }
 
+/** DialogFlyoutEvent — documented for Open MAGO Kit API/type reference. */
 export type DialogFlyoutEvent =
   /**
    * Arrow keys, typing or a favorite toggled; `id` is the highlighted row as the key is pressed, and `repeat` that the
@@ -116,6 +129,7 @@ export type DialogFlyoutEvent =
   | { readonly type: "warm.expired"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** DialogFlyoutEffect — documented for Open MAGO Kit API/type reference. */
 export type DialogFlyoutEffect =
   | { readonly type: "activate"; readonly id: string }
   | {
@@ -128,6 +142,7 @@ export type DialogFlyoutEffect =
   /** Measure row `id` and answer with `placed`. */
   | { readonly type: "place"; readonly attempt: number; readonly id: string }
 
+/** DialogFlyoutTransition — documented for Open MAGO Kit API/type reference. */
 export type DialogFlyoutTransition = {
   readonly state: DialogFlyoutState
   readonly effects: readonly DialogFlyoutEffect[]
@@ -139,10 +154,12 @@ const NO_EFFECTS: readonly DialogFlyoutEffect[] = []
 
 const CANCEL: readonly DialogFlyoutEffect[] = [{ type: "cancel" }]
 
+/** createDialogFlyoutState — documented for Open MAGO Kit API/type reference. */
 export function createDialogFlyoutState(): DialogFlyoutState {
   return { status: "closed", attempt: 0, input: "keyboard", warm: false }
 }
 
+/** transitionDialogFlyout — documented for Open MAGO Kit API/type reference. */
 export function transitionDialogFlyout(state: DialogFlyoutState, event: DialogFlyoutEvent): DialogFlyoutTransition {
   if (state.status === "disposed") return same(state)
 
@@ -544,6 +561,7 @@ export function selectFlyoutFollowsPointer(state: DialogFlyoutState) {
   return state.status !== "disposed" && !keyboardDriven(state)
 }
 
+/** selectFlyoutPosition — documented for Open MAGO Kit API/type reference. */
 export function selectFlyoutPosition(state: DialogFlyoutState) {
   if (state.status !== "open" && state.status !== "aiming") return undefined
 
@@ -598,8 +616,10 @@ function side(point: FlyoutPoint, ax: number, ay: number, bx: number, by: number
 /** Longer than the drawer's 200ms close transition: the deferred action runs even if its end is never reported. */
 export const DRAWER_CLOSE_TIMEOUT_MS = 600
 
+/** ModelDrawerAction — documented for Open MAGO Kit API/type reference. */
 export type ModelDrawerAction = "select" | "manage" | "connect"
 
+/** ModelDrawerState — documented for Open MAGO Kit API/type reference. */
 export type ModelDrawerState =
   /** Never opened: the drawer is not mounted yet. */
   | { readonly status: "unloaded" }
@@ -609,6 +629,7 @@ export type ModelDrawerState =
   | { readonly status: "closing"; readonly attempt: number; readonly action: ModelDrawerAction | undefined }
   | { readonly status: "disposed" }
 
+/** ModelDrawerEvent — documented for Open MAGO Kit API/type reference. */
 export type ModelDrawerEvent =
   | { readonly type: "opened" }
   | { readonly type: "dismissed" }
@@ -617,11 +638,13 @@ export type ModelDrawerEvent =
   | { readonly type: "close.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** ModelDrawerEffect — documented for Open MAGO Kit API/type reference. */
 export type ModelDrawerEffect =
   | { readonly type: "schedule-close-timeout"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "cancel-close-timeout" }
   | { readonly type: "run-action"; readonly action: ModelDrawerAction }
 
+/** ModelDrawerTransition — documented for Open MAGO Kit API/type reference. */
 export type ModelDrawerTransition = {
   readonly state: ModelDrawerState
   readonly effects: readonly ModelDrawerEffect[]
@@ -629,10 +652,12 @@ export type ModelDrawerTransition = {
 
 const NO_DRAWER_EFFECTS: readonly ModelDrawerEffect[] = []
 
+/** createModelDrawerState — documented for Open MAGO Kit API/type reference. */
 export function createModelDrawerState(): ModelDrawerState {
   return { status: "unloaded" }
 }
 
+/** transitionModelDrawer — documented for Open MAGO Kit API/type reference. */
 export function transitionModelDrawer(state: ModelDrawerState, event: ModelDrawerEvent): ModelDrawerTransition {
   if (state.status === "disposed") return { state, effects: NO_DRAWER_EFFECTS }
 
@@ -685,14 +710,17 @@ function closed(
   }
 }
 
+/** selectDrawerLoaded — documented for Open MAGO Kit API/type reference. */
 export function selectDrawerLoaded(state: ModelDrawerState) {
   return state.status !== "unloaded"
 }
 
+/** selectDrawerOpen — documented for Open MAGO Kit API/type reference. */
 export function selectDrawerOpen(state: ModelDrawerState) {
   return state.status === "open"
 }
 
+/** selectDrawerRestoreTrigger — documented for Open MAGO Kit API/type reference. */
 export function selectDrawerRestoreTrigger(state: ModelDrawerState) {
   if (state.status === "closing") return state.action === undefined
 

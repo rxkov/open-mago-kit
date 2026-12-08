@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin-browser/test/rpc.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Browser } from "../src/rpc.js"
 import { Result, Schema } from "effect"

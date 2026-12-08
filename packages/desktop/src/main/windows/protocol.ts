@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/windows/protocol.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { net, protocol } from "electron"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
@@ -20,12 +26,14 @@ export type ProtocolDetails = {
   readonly error?: Error | string
 }
 
+/** ProtocolReport — documented for Open MAGO Kit API/type reference. */
 export type ProtocolReport = (level: "warning" | "error", message: string, data: ProtocolDetails) => void
 
 // The entry module registers the handler the moment the first window exists, before logging is up,
 // so problems go to the console until the logging layer installs a reporter.
 let report: ProtocolReport = (level, message, data) => console[level === "error" ? "error" : "warn"](message, data)
 
+/** setProtocolReporter — documented for Open MAGO Kit API/type reference. */
 export function setProtocolReporter(reporter: ProtocolReport) {
   report = reporter
 }
@@ -75,6 +83,7 @@ const perform = (command: ProtocolBurstCommand) => {
   }
 }
 
+/** rendererAssetsServed — documented for Open MAGO Kit API/type reference. */
 export function rendererAssetsServed(options: { quietMs: number; capMs: number }) {
   return new Promise<void>((reply) => dispatch({ type: "wait.requested", ...options, reply }))
 }
@@ -84,6 +93,7 @@ export function cancelRendererAssetsServed() {
   dispatch({ type: "cancelled" })
 }
 
+/** registerRendererProtocol — documented for Open MAGO Kit API/type reference. */
 export function registerRendererProtocol(rendererRoot: string) {
   if (protocol.isProtocolHandled(rendererProtocol)) return
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/windows/security.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { BrowserWindow, Session } from "electron"
 import { SidecarCredentials } from "../service/sidecar-credentials"
 import { addRendererHeaders, hasHeader, upsertHeader } from "./headers"
@@ -11,6 +17,7 @@ const wiredHeaderSessions = new WeakSet<Session>()
 
 // App windows share Electron's default session, where setPermission*Handler replaces the previous
 // handler. One pair of handlers per session evaluates against the live renderer WebContents set.
+/** allowRendererPermissions — documented for Open MAGO Kit API/type reference. */
 export function allowRendererPermissions(win: BrowserWindow) {
   if (win.isDestroyed() || win.webContents.isDestroyed()) return
   const webContents = win.webContents
@@ -79,6 +86,7 @@ export function receivesPluginPort(win: { isDestroyed(): boolean; webContents: {
   return !win.isDestroyed() && !win.webContents.isDestroyed() && isRendererUrl(win.webContents.mainFrame.url)
 }
 
+/** wireNavigationPolicy — documented for Open MAGO Kit API/type reference. */
 export function wireNavigationPolicy(win: BrowserWindow, openExternalURL: (url: string) => void) {
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (!isRendererUrl(url)) openExternalURL(url)
@@ -92,6 +100,7 @@ export function wireNavigationPolicy(win: BrowserWindow, openExternalURL: (url: 
   })
 }
 
+/** wireRendererHeaders — documented for Open MAGO Kit API/type reference. */
 export function wireRendererHeaders(win: BrowserWindow) {
   const session = win.webContents.session
 

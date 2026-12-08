@@ -1,12 +1,20 @@
+/**
+ * @file packages/app/src/shell/tabs/closed.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionTab, Tab, TabInfo } from "./tabs"
 import type { TabStorage } from "./schema"
 
+/** ClosedTab — documented for Open MAGO Kit API/type reference. */
 export type ClosedTab = typeof TabStorage.ClosedTab.Type
 
 const CLOSED_TAB_LIMIT = 100
 
 // Only session tabs are recorded; closing a draft tab deletes its persisted
 // state, so a reopened draft would come back empty anyway.
+/** pushClosedTab — documented for Open MAGO Kit API/type reference. */
 export function pushClosedTab(stack: ClosedTab[], tab: Tab, index: number, info?: TabInfo): ClosedTab[] {
   if (tab.type !== "session") return stack
 
@@ -17,6 +25,7 @@ export function pushClosedTab(stack: ClosedTab[], tab: Tab, index: number, info?
   return [...stack.filter((item) => !sameTab(item.tab, tab)), entry].slice(-CLOSED_TAB_LIMIT)
 }
 
+/** listClosedTabs — documented for Open MAGO Kit API/type reference. */
 export function listClosedTabs(stack: ClosedTab[], tabs: Tab[]) {
   const seen = new Set<string>()
 
@@ -30,10 +39,12 @@ export function listClosedTabs(stack: ClosedTab[], tabs: Tab[]) {
   })
 }
 
+/** TakenClosedTab — documented for Open MAGO Kit API/type reference. */
 export type TakenClosedTab = { entry?: ClosedTab; stack: ClosedTab[] }
 
 // Pops the most recently closed tab that is not open again,
 // discarding stale entries along the way.
+/** takeClosedTab — documented for Open MAGO Kit API/type reference. */
 export function takeClosedTab(stack: ClosedTab[], tabs: Tab[], target?: SessionTab): TakenClosedTab {
   if (target) {
     const index = stack.findLastIndex((entry) => sameTab(entry.tab, target))
@@ -56,18 +67,21 @@ export function takeClosedTab(stack: ClosedTab[], tabs: Tab[], target?: SessionT
 }
 
 // When the tab takeClosedTab would pop closed; tabs closed before times were recorded count as oldest.
+/** latestClosedTime — documented for Open MAGO Kit API/type reference. */
 export function latestClosedTime(stack: ClosedTab[], tabs: Tab[]) {
   const entry = stack.findLast((item) => !isOpen(tabs, item.tab))
 
   return entry ? (entry.closed ?? 0) : undefined
 }
 
+/** removeClosedTabs — documented for Open MAGO Kit API/type reference. */
 export function removeClosedTabs(stack: ClosedTab[], server: SessionTab["server"], sessionIDs: string[]) {
   const removed = new Set(sessionIDs)
 
   return stack.filter((entry) => entry.tab.server !== server || !removed.has(entry.tab.sessionId))
 }
 
+/** nextTabAfterClose — documented for Open MAGO Kit API/type reference. */
 export function nextTabAfterClose(tabs: Tab[], index: number, active: boolean) {
   if (!active) return undefined
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/context/i18n/km.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "បរិបទ",
   "mobile.title": "ការប្រើប្រាស់",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/quote-text.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** About 5k tokens. */
 export const QUOTE_MAX_LENGTH = 20_000
 
@@ -55,6 +61,7 @@ export function timelineSelection(selection: Selection, root: HTMLElement): Time
   }
 }
 
+/** selectionRects — documented for Open MAGO Kit API/type reference. */
 export function selectionRects(selection: TimelineSelection) {
   const outer = document.createRange()
   const start = documentPoint(selection.start, true)
@@ -80,6 +87,7 @@ export function characterRect(point: Point, before: boolean) {
   return rect.height > 0 ? rect : undefined
 }
 
+/** narrowSelection — documented for Open MAGO Kit API/type reference. */
 export function narrowSelection(selection: TimelineSelection, start: Point, end: Point): TimelineSelection {
   const range = document.createRange()
   const outerStart = documentPoint(start, false)
@@ -90,6 +98,7 @@ export function narrowSelection(selection: TimelineSelection, start: Point, end:
   return { range, start, end, backward: selection.backward }
 }
 
+/** shadowRanges — documented for Open MAGO Kit API/type reference. */
 export function shadowRanges(selection: TimelineSelection) {
   const hosts = selection.range.commonAncestorContainer
 

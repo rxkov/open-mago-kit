@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/analysis.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { analyzeCpu, analyzeTrace, parseHeap } from "./analysis"
 

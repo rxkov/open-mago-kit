@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/byos-options.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { docsUrl } from "~/lib/docs"
 import { providerLogo } from "~/lib/providers"
 

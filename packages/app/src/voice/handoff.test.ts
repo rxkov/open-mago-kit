@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/voice/handoff.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { parseVoiceDelegation } from "@/session/timeline/voice-delegation"
 import { continuedHeader, formatHandoff, header } from "./handoff"

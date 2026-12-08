@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/composer.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story("outsets the Send ring without changing the scrolling toolbar rings", async ({ mount, page }) => {

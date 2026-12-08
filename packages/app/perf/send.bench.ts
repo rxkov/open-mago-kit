@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/perf/send.bench.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // How long a prompt takes to leave the window: from Enter until its request reaches the server, in a 20-turn session.
 // Nothing here waits on a server, so the time is the composer's own: its submit machine, what the plugins prepare for
 // the session's next step, the selection's commit and the request it builds. At 1366x768.

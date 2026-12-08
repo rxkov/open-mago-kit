@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/storage/store.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { Option, Schema } from "effect"
@@ -10,6 +16,7 @@ const SettingsFile = Schema.fromJsonString(Schema.Record(Schema.String, Schema.J
 
 const cache = new Map<string, SettingsStore>()
 
+/** SettingsStore — documented for Open MAGO Kit API/type reference. */
 export type SettingsStore = ReturnType<typeof createSettingsStore>
 
 // Main-process settings only (onboarding, default server, window list, appearance, plugin storage).
@@ -23,6 +30,7 @@ export type SettingsStore = ReturnType<typeof createSettingsStore>
 // to run before app.setPath("userData", ...) has executed, which would result in files being
 // written to the default directory (e.g. bad: %APPDATA%\@opencode\desktop\opencode.settings vs
 // good: %APPDATA%\ai.opencode.desktop.dev\opencode.settings).
+/** getStore — documented for Open MAGO Kit API/type reference. */
 export function getStore(name = SETTINGS_STORE) {
   const cached = cache.get(name)
 
@@ -33,6 +41,7 @@ export function getStore(name = SETTINGS_STORE) {
   return next
 }
 
+/** createSettingsStore — documented for Open MAGO Kit API/type reference. */
 export function createSettingsStore(file: string) {
   let data = read(file)
 

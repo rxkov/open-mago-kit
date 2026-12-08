@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/OT/tab-end.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // gh-triage-2012: a tab is two cells in the editor. On `ab\tcd`, Left then Down moves the cursor to the end of the
 // text, so `X` goes after `d`. A client that measures the end with its own width count stops before `d`.
 import { definePty } from "../../pty/run"

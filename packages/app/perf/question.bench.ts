@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/perf/question.bench.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The new question dock with its motion on: five questions, switched with the arrow keys while each switch is still
 // moving, so the frame loop steps the switch, the dock's heights and the footer every frame. At 1440×900.
 import { bench, web } from "@hona/strobe"

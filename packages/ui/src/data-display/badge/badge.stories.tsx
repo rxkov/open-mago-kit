@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/data-display/badge/badge.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Badge, type BadgeProps } from "./badge"
 
 type Args = Pick<BadgeProps, "appearance" | "variant"> & { children: string; highContrast: boolean }
@@ -37,8 +43,10 @@ export default {
   render: Preview,
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {}
 
+/** Appearances — documented for Open MAGO Kit API/type reference. */
 export const Appearances = {
   render: (args: Args) => (
     <div class="flex items-center gap-2">
@@ -52,6 +60,7 @@ export const Appearances = {
   ),
 }
 
+/** Subtle — documented for Open MAGO Kit API/type reference. */
 export const Subtle = {
   args: { variant: "subtle", children: "12" },
   render: (args: Args) => (
@@ -62,6 +71,7 @@ export const Subtle = {
   ),
 }
 
+/** HighContrast — documented for Open MAGO Kit API/type reference. */
 export const HighContrast = {
   args: { highContrast: true },
   render: (args: Args) => (
@@ -72,4 +82,5 @@ export const HighContrast = {
   ),
 }
 
+/** Accent — documented for Open MAGO Kit API/type reference. */
 export const Accent = { args: { variant: "accent", children: "New" } }

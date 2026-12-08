@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/revert.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageUser } from "@opencode/client/promise"
 import { toaster } from "@opencode/ui/toast"
 import { createMemo, createSignal, onCleanup, untrack } from "solid-js"
@@ -27,6 +33,7 @@ import { selectSessionUserMessages, selectUnansweredPrompt } from "./session-dom
 
 const IDLE = createSessionRevertState()
 
+/** createSessionRevert — documented for Open MAGO Kit API/type reference. */
 export function createSessionRevert(input: {
   session: SessionModel
   setActiveMessage: (messageID: string | undefined) => void
@@ -337,4 +344,5 @@ type Run = {
   settled: PromiseWithResolvers<void>
 }
 
+/** SessionRevert — documented for Open MAGO Kit API/type reference. */
 export type SessionRevert = ReturnType<typeof createSessionRevert>

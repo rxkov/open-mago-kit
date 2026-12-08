@@ -1,8 +1,15 @@
+/**
+ * @file packages/app/src/voice/fixtures/history.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageInfo } from "@opencode/client/promise"
 
 // Recorded from this implementation session's GET /message on 2026-10-22.
 // IDs, text, agent and model are redacted. Timing, order, finish and idle
 // boundaries are preserved; empty tool-only steps are omitted.
+/** history — documented for Open MAGO Kit API/type reference. */
 export const history = [
   { id: "msg_recorded_0", type: "user", time: { created: 1792694671208 }, text: "Request 0" },
   {
@@ -48,4 +55,5 @@ export const history = [
 
 // The second muted transport probe's recorded output transcript, coalesced
 // from its eight deltas. No input-transcript event was observed in that probe.
+/** speech — documented for Open MAGO Kit API/type reference. */
 export const speech = { at: 10_210, end: 12_170, text: "Yes, your mic is working. I can hear you clearly." }

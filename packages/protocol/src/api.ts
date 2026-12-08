@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/api.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Context } from "effect"
 import { HttpApi, HttpApiGroup, HttpApiMiddleware, OpenApi } from "effect/http-api"
 import { SchemaErrorMiddleware } from "./middleware/schema-error.js"
@@ -116,6 +122,7 @@ type ApiGroups<
 
 type EventGroupFor<Definitions extends ReadonlyArray<Definition>> = ReturnType<typeof makeEventGroup<Definitions>>
 
+/** Api — documented for Open MAGO Kit API/type reference. */
 export type Api<
   LocationId extends HttpApiMiddleware.AnyId,
   LocationService,
@@ -210,6 +217,7 @@ const makeApiFromGroup = <
     .middleware(Authorization)
     .middleware(SchemaErrorMiddleware)
 
+/** makeApi — documented for Open MAGO Kit API/type reference. */
 export const makeApi = <
   const Definitions extends ReadonlyArray<Definition>,
   LocationId extends HttpApiMiddleware.AnyId,
@@ -239,6 +247,7 @@ export const makeApi = <
     options.sessionLocationMiddleware,
   )
 
+/** makeDefaultApi — documented for Open MAGO Kit API/type reference. */
 export const makeDefaultApi = <
   LocationId extends HttpApiMiddleware.AnyId,
   LocationService,

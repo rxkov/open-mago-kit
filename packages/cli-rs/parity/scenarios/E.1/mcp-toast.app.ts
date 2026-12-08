@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.1/mcp-toast.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // An MCP server of the default location that failed shows a toast once (T12).
 import { defineApp, HOME_PLACEHOLDER, location } from "../../lib/app"
 

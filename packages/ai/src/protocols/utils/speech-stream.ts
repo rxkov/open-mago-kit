@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/utils/speech-stream.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { Media } from "../../media.js"
 import type { MediaProtocol } from "../../route/media-protocol.js"
@@ -11,11 +17,13 @@ import {
 } from "../../speech.js"
 import { concatBytes } from "../../utils/bytes.js"
 
+/** Audio — documented for Open MAGO Kit API/type reference. */
 export interface Audio {
   /** Appended in place: the route creates fresh state for each response through `initial`. */
   readonly chunks: Array<Uint8Array>
 }
 
+/** StepResult — documented for Open MAGO Kit API/type reference. */
 export type StepResult<State> = readonly [State, ReadonlyArray<SpeechEvent>]
 
 /** Empty chunks (keep-alive records) emit nothing. */
@@ -25,11 +33,13 @@ export const delta = <State extends Audio>(state: State, chunk: Uint8Array): Ste
   return [state, [SpeechAudioDeltaEvent.make({ chunk })]]
 }
 
+/** step — documented for Open MAGO Kit API/type reference. */
 export const step =
   <State extends Audio>(onRecord: (state: State, frame: string) => Effect.Effect<StepResult<State>, AIError>) =>
   (state: State, frame: string | Uint8Array) =>
     typeof frame === "string" ? onRecord(state, frame) : Effect.succeed(delta(state, frame))
 
+/** timestamps — documented for Open MAGO Kit API/type reference. */
 export const timestamps = (
   texts: ReadonlyArray<string>,
   starts: ReadonlyArray<number>,
@@ -43,6 +53,7 @@ export const timestamps = (
         }),
       ]
 
+/** voiceID — documented for Open MAGO Kit API/type reference. */
 export const voiceID = (voice: SpeechVoice | undefined) => (typeof voice === "object" ? voice.id : voice)
 
 const CONTAINER_MEDIA_TYPES: Readonly<Record<string, string>> = {
@@ -53,6 +64,7 @@ const CONTAINER_MEDIA_TYPES: Readonly<Record<string, string>> = {
   flac: "audio/flac",
 }
 
+/** container — documented for Open MAGO Kit API/type reference. */
 export const container = (format: string, sampleRate?: number) => ({
   mediaType: CONTAINER_MEDIA_TYPES[format],
   info: { format, sampleRate },
@@ -65,13 +77,16 @@ const PCM_MEDIA_TYPES = {
   pcm_alaw: "audio/alaw",
 } as const
 
+/** PcmEncoding — documented for Open MAGO Kit API/type reference. */
 export type PcmEncoding = keyof typeof PCM_MEDIA_TYPES
 
+/** pcm — documented for Open MAGO Kit API/type reference. */
 export const pcm = (encoding: PcmEncoding, sampleRate: number | undefined, mediaType?: string) => ({
   mediaType: mediaType ?? PCM_MEDIA_TYPES[encoding],
   info: { format: "pcm", encoding, sampleRate, channels: 1 },
 })
 
+/** sampleRate — documented for Open MAGO Kit API/type reference. */
 export const sampleRate = (mediaType: string | undefined) => {
   const rate = /rate=(\d+)/i.exec(mediaType ?? "")?.[1]
   return rate === undefined ? undefined : Number(rate)
@@ -102,6 +117,7 @@ export const finish = (
   ])
 }
 
+/** headerUsage — documented for Open MAGO Kit API/type reference. */
 export const headerUsage = (type: "characters" | "credits", value: string | undefined): MediaUsage | undefined => {
   const amount = Number(value)
   if (!Number.isFinite(amount)) return undefined

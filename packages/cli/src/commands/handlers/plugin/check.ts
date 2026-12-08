@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/plugin/check.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { EOL } from "node:os"
 import { Effect, Option } from "effect"
 import { Commands } from "../../commands"

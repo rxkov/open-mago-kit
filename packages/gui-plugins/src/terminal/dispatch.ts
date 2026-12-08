@@ -1,4 +1,10 @@
 /**
+ * @file packages/gui-plugins/src/terminal/dispatch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * The driver loop of a terminal machine: applies one event at a time and runs its effects. An effect may dispatch
  * synchronously; its event waits until the current one has applied. An event the machine ignores (the same state)
  * writes nothing. Nothing that throws stalls the queue: each effect runs on its own, a throwing effect reports

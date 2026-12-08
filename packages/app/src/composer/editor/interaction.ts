@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/editor/interaction.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Predicate } from "effect"
 import { createEffect, createMemo, createSignal, on, onCleanup, untrack, type Accessor } from "solid-js"
 import { unwrap } from "solid-js/store"
@@ -44,6 +50,7 @@ import {
 
 const MENTION_CONTEXT_CLOSED: MentionSearchEvent = Object.freeze({ type: "context.closed" })
 
+/** ComposerSelectControl — documented for Open MAGO Kit API/type reference. */
 export type ComposerSelectControl = {
   options: Accessor<ComposerOption[]>
   current: Accessor<string>
@@ -51,6 +58,7 @@ export type ComposerSelectControl = {
   keybind?: Accessor<string[]>
 }
 
+/** ComposerEditorView — documented for Open MAGO Kit API/type reference. */
 export type ComposerEditorView = {
   draftOnly?: boolean
   placeholder?: Accessor<string>
@@ -97,6 +105,7 @@ const HISTORY_RESET: ComposerInteractionEvent = Object.freeze({ type: "history.r
 
 const NO_IDS: readonly string[] = Object.freeze([])
 
+/** createComposerEditor — documented for Open MAGO Kit API/type reference. */
 export function createComposerEditor(input: {
   store: ComposerStateStoreInput
   history?: ComposerHistory
@@ -853,8 +862,10 @@ export function createComposerEditor(input: {
   }
 }
 
+/** ComposerEditorModel — documented for Open MAGO Kit API/type reference. */
 export type ComposerEditorModel = ReturnType<typeof createComposerEditor>
 
+/** shouldHandlePasteAsAttachment — documented for Open MAGO Kit API/type reference. */
 export function shouldHandlePasteAsAttachment(clipboard: DataTransfer | null, readClipboardImage: boolean) {
   if (Array.from(clipboard?.items ?? []).some((item) => item.kind === "file")) return true
 

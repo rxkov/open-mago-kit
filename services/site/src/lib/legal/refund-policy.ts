@@ -1,5 +1,12 @@
+/**
+ * @file services/site/src/lib/legal/refund-policy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { LegalDocumentContent } from "~/lib/legal"
 
+/** refundPolicy — documented for Open MAGO Kit API/type reference. */
 export const refundPolicy: LegalDocumentContent = {
   path: "/legal/refund-policy",
   title: "Refund Policy",

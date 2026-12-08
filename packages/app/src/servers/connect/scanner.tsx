@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/servers/connect/scanner.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import QrScanner from "qr-scanner"
 import { createMemo, createSignal, onCleanup, onMount, Show, untrack } from "solid-js"
 import { Button } from "@opencode/ui/button"
@@ -16,6 +22,7 @@ import "./scanner.css"
 
 // Redeems with the form's own redeem, so the form keeps the token and a failed connection check retries without the
 // spent code; the form gets back a link it can show, and fills it in.
+/** PairingScanner — documented for Open MAGO Kit API/type reference. */
 export function PairingScanner(props: {
   redeem: RedeemPairing
   onScan: (link: string) => void

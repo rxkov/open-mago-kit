@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/selection/picker.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useDialog } from "@opencode/ui/context/dialog"
 import { uuid } from "@opencode/util/uuid"
 import { ServerConnection, useServers } from "@/runtime/server/registry"
@@ -20,6 +26,7 @@ type DirectoryPickerInput = {
   onSelect: (result: string | string[] | null) => void
 }
 
+/** useDirectoryPicker — documented for Open MAGO Kit API/type reference. */
 export function useDirectoryPicker() {
   const platform = usePlatform()
   const servers = useServers()

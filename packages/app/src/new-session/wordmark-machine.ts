@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/wordmark-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PinBoardHandle } from "./pin-board"
 import type { LodgerBall } from "./wordmark"
 
@@ -35,6 +41,7 @@ export type WordmarkState =
   | { readonly status: "return"; readonly board: PinBoardHandle | undefined }
   | { readonly status: "pack"; readonly board: PinBoardHandle | undefined; readonly cue: number }
 
+/** WordmarkEvent — documented for Open MAGO Kit API/type reference. */
 export type WordmarkEvent =
   | { readonly type: "board.mounted"; readonly board: PinBoardHandle }
   | { readonly type: "grab" }
@@ -56,8 +63,10 @@ export type WordmarkEvent =
   /** Brick Breaker finished its exit and unmounts. */
   | { readonly type: "game.done" }
 
+/** WordmarkEffect — documented for Open MAGO Kit API/type reference. */
 export type WordmarkEffect = { readonly type: "focus.composer" }
 
+/** WordmarkTransition — documented for Open MAGO Kit API/type reference. */
 export type WordmarkTransition = {
   readonly state: WordmarkState
   readonly effects: readonly WordmarkEffect[]
@@ -75,10 +84,12 @@ const NONE: readonly WordmarkEffect[] = Object.freeze([])
 
 const FOCUS: readonly WordmarkEffect[] = Object.freeze([Object.freeze({ type: "focus.composer" as const })])
 
+/** createWordmarkState — documented for Open MAGO Kit API/type reference. */
 export function createWordmarkState(pins: boolean) {
   return pins ? BOARD : HIDDEN
 }
 
+/** transitionWordmark — documented for Open MAGO Kit API/type reference. */
 export function transitionWordmark(state: WordmarkState, event: WordmarkEvent): WordmarkTransition {
   return { state: next(state, event), effects: event.type === "game.done" && state.status === "game" ? FOCUS : NONE }
 }
@@ -150,12 +161,14 @@ export function selectPinBoard(state: WordmarkState, logo: HTMLDivElement | unde
   }
 }
 
+/** selectBrickBreaker — documented for Open MAGO Kit API/type reference. */
 export function selectBrickBreaker(state: WordmarkState) {
   if (state.status !== "game") return
 
   return { board: state.board, ball: state.ball }
 }
 
+/** selectWordmarkFlatVisible — documented for Open MAGO Kit API/type reference. */
 export function selectWordmarkFlatVisible(state: WordmarkState) {
   if (state.status === "show") return state.cue < 2
 
@@ -179,10 +192,12 @@ export function selectWordmarkLifted(state: WordmarkState) {
   return state.status === "carry" || state.status === "return"
 }
 
+/** selectWordmarkDropOver — documented for Open MAGO Kit API/type reference. */
 export function selectWordmarkDropOver(state: WordmarkState) {
   return state.status === "carry" && state.over
 }
 
+/** selectWordmarkAnimating — documented for Open MAGO Kit API/type reference. */
 export function selectWordmarkAnimating(state: WordmarkState) {
   if (state.status === "game") return state.ballStage === "returning"
 

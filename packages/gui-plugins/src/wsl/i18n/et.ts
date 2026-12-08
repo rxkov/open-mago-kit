@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/wsl/i18n/et.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "server.add": "Lisa WSL server",
   "server.label": "WSL",

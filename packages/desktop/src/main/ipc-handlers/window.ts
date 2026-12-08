@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/ipc-handlers/window.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { app, BrowserWindow, systemPreferences } from "electron"
 import { Effect } from "effect"
 import { WindowRpcs } from "../../shared/ipc-rpc"
@@ -19,6 +25,7 @@ import { requestAttention } from "../windows/attention"
 import { focusWindow, showWindow } from "../windows/focus"
 import { sender } from "./context"
 
+/** windowHandlers — documented for Open MAGO Kit API/type reference. */
 export const windowHandlers = WindowRpcs.toLayer(
   Effect.gen(function* () {
     const handoff = yield* IpcPortHandoff

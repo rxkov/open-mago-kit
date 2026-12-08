@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/viewport-controls-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Viewport } from "./ipc"
 import type { Device } from "./viewport-presets"
 
@@ -7,6 +13,7 @@ type Fixed = Extract<Viewport, { mode: "fixed" }>
 
 type Context = { viewport?: Viewport; autoWidth: number; autoHeight: number; zoomed: boolean }
 
+/** ViewportControlsState — documented for Open MAGO Kit API/type reference. */
 export type ViewportControlsState =
   | ({ attempt: number; draft?: Dimensions } & (
       | { status: "ready" }
@@ -16,12 +23,14 @@ export type ViewportControlsState =
     ))
   | { status: "disposed" }
 
+/** ViewportAction — documented for Open MAGO Kit API/type reference. */
 export type ViewportAction =
   | { type: "edited"; axis: keyof Dimensions; value: string }
   | { type: "rotated" }
   | { type: "preset.selected"; device?: Device }
   | { type: "scale.selected"; scale?: Fixed["scale"] }
 
+/** ViewportControlsEvent — documented for Open MAGO Kit API/type reference. */
 export type ViewportControlsEvent =
   | (ViewportAction & { context: Context })
   | { type: "blurred" }
@@ -31,8 +40,10 @@ export type ViewportControlsEvent =
 
 type Transition = { state: ViewportControlsState; apply?: { attempt: number; viewport: Viewport } }
 
+/** initialViewportControls — documented for Open MAGO Kit API/type reference. */
 export const initialViewportControls: ViewportControlsState = { status: "ready", attempt: 0 }
 
+/** validDimension — documented for Open MAGO Kit API/type reference. */
 export function validDimension(value: string) {
   return /^\d+$/.test(value) && Number(value) >= 1 && Number(value) <= 4096
 }
@@ -41,6 +52,7 @@ function invalidFields(fields: Dimensions) {
   return !validDimension(fields.width) || !validDimension(fields.height)
 }
 
+/** viewportControlsView — documented for Open MAGO Kit API/type reference. */
 export function viewportControlsView(state: ViewportControlsState, context: Context) {
   // A scale change or rotation can follow an edit before its native size reaches the window.
   const optimistic = state.status === "applying" || (state.status === "applied" && state.report === context.viewport)
@@ -58,6 +70,7 @@ export function viewportControlsView(state: ViewportControlsState, context: Cont
   return { fixed, fields, invalid, error: state.status === "failed" && !invalid }
 }
 
+/** transitionViewportControls — documented for Open MAGO Kit API/type reference. */
 export function transitionViewportControls(state: ViewportControlsState, event: ViewportControlsEvent): Transition {
   if (state.status === "disposed") return { state }
 

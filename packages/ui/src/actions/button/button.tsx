@@ -1,8 +1,15 @@
+/**
+ * @file packages/ui/src/actions/button/button.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Root } from "@kobalte/core/button"
 import { type ComponentProps, Show, splitProps } from "solid-js"
 import { Icon, type IconProps } from "@opencode/ui/icon"
 import "./button.css"
 
+/** ButtonProps — documented for Open MAGO Kit API/type reference. */
 export interface ButtonProps
   extends Omit<ComponentProps<typeof Root>, "type">,
     Pick<ComponentProps<"button">, "class" | "classList" | "children" | "type"> {
@@ -28,6 +35,7 @@ export interface ButtonProps
 }
 
 // A native button with the attributes Kobalte's Button sets on one, without its per-instance computations.
+/** Button — documented for Open MAGO Kit API/type reference. */
 export function Button(props: ButtonProps) {
   const [split, rest] = splitProps(props, ["variant", "size", "icon", "flush", "class", "classList", "disabled"])
 

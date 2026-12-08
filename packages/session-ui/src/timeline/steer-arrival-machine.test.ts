@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/steer-arrival-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   DISPOSED_STEER_ARRIVAL_EVENT,

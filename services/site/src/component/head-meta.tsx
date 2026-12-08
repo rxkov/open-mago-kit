@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/head-meta.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Meta, MetaContext, MetaProvider } from "@solidjs/meta"
 import { type JSX, Show } from "solid-js"
 import { escape, isServer, ssr, useAssets } from "solid-js/web"
@@ -47,6 +53,7 @@ export function LiveMeta(props: { name: string; media?: string; content: string 
   )
 }
 
+/** HeadMetaProvider — documented for Open MAGO Kit API/type reference. */
 export function HeadMetaProvider(props: { children: JSX.Element }) {
   if (!isServer) return <MetaProvider>{props.children}</MetaProvider>
   return <ServerMetaProvider>{props.children}</ServerMetaProvider>

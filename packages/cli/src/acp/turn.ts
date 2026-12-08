@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/acp/turn.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { CancelNotification, PromptRequest, PromptResponse, RequestError } from "@agentclientprotocol/sdk"
 import type { OpenCodeClient, OpenCodeEvent } from "@opencode/client/effect"
 import type { Session } from "@opencode/schema/session"
@@ -30,11 +36,14 @@ import { ACPPrompt } from "./prompt"
 import type { ACPSessions, Attached } from "./sessions"
 import { ACPTranslate } from "./translate"
 
+/** SteeringRequest — documented for Open MAGO Kit API/type reference. */
 export type SteeringRequest = { readonly sessionId: string; readonly prompt: PromptRequest["prompt"] }
+/** SteeringResponse — documented for Open MAGO Kit API/type reference. */
 export type SteeringResponse =
   | { readonly outcome: "injected" }
   | { readonly outcome: "promptRequired"; readonly reason: "noRunningTurn" }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly prompt: (input: PromptRequest, signal: AbortSignal) => Effect.Effect<PromptResponse, ACPError.Failure>
   /** Redirects a running turn; an idle session is left alone so a steer never starts a turn. */
@@ -68,6 +77,7 @@ type Background = {
   readonly fiber?: Fiber.Fiber<unknown, unknown>
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = Effect.fnUntraced(function* (input: {
   readonly client: OpenCodeClient
   readonly connection: ACPConnection.Interface

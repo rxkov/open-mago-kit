@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/component-tests/session-compaction.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 const rows = "current-session-timeline-rows"

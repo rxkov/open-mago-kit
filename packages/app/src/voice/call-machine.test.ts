@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/voice/call-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { ServerConnection } from "@/runtime/server/registry"
 import {

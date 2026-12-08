@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/domain/home.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Client } from "@planetscale/database"
 import { Effect } from "effect"
 import { Resource } from "../resource"
@@ -6,10 +12,15 @@ import { RETIRED_STAT_PROVIDERS, statProvider } from "./model-normalization"
 import { isMissingRetentionTable } from "./retention"
 import { DATA_SITE_TIERS, normalizeTier, startOfIsoWeek, type StatGrain } from "./stat"
 
+/** UsageProduct — documented for Open MAGO Kit API/type reference. */
 export type UsageProduct = "All Users" | "Zen" | "Go" | "Enterprise"
+/** TokenProduct — documented for Open MAGO Kit API/type reference. */
 export type TokenProduct = "Zen" | "Go" | "Enterprise"
+/** UsageRange — documented for Open MAGO Kit API/type reference. */
 export type UsageRange = "1D" | "1W" | "2W" | "1M" | "2M" | "3M" | "YTD" | "ALL"
+/** UsagePoint — documented for Open MAGO Kit API/type reference. */
 export type UsagePoint = { date: string; start: string; end: string; segments: { model: string; value: number }[] }
+/** MarketDay — documented for Open MAGO Kit API/type reference. */
 export type MarketDay = {
   date: string
   start: string
@@ -17,6 +28,7 @@ export type MarketDay = {
   total: number
   authors: { author: string; share: number; tokens: number }[]
 }
+/** LeaderboardEntry — documented for Open MAGO Kit API/type reference. */
 export type LeaderboardEntry = {
   model: string
   provider: string
@@ -25,9 +37,13 @@ export type LeaderboardEntry = {
   change: number | null
   rank: number
 }
+/** TokenCostEntry — documented for Open MAGO Kit API/type reference. */
 export type TokenCostEntry = { model: string; total: number; input: number; output: number; cached: number }
+/** CacheRatioEntry — documented for Open MAGO Kit API/type reference. */
 export type CacheRatioEntry = { model: string; ratio: number; cached: number; uncached: number; total: number }
+/** SessionCostEntry — documented for Open MAGO Kit API/type reference. */
 export type SessionCostEntry = { model: string; cost: number; tokens: number }
+/** RetentionEntry — documented for Open MAGO Kit API/type reference. */
 export type RetentionEntry = {
   model: string
   provider: string
@@ -37,7 +53,9 @@ export type RetentionEntry = {
   retainedUserWeeks: number
   rank: number | null
 }
+/** CountryEntry — documented for Open MAGO Kit API/type reference. */
 export type CountryEntry = { country: string; continent: string; tokens: number; share: number; rank: number }
+/** NewModelDay — documented for Open MAGO Kit API/type reference. */
 export type NewModelDay = {
   date: string
   tokens: number
@@ -48,6 +66,7 @@ export type NewModelDay = {
   rank: number
 }
 // A model used in the recent window, with the day it first had usage. The site decides which ones are new.
+/** NewModelCandidate — documented for Open MAGO Kit API/type reference. */
 export type NewModelCandidate = {
   model: string
   provider: string
@@ -60,6 +79,7 @@ export type NewModelCandidate = {
   // Distinct users per ISO week, keyed by the week's Monday. Weeks are the widest grain with distinct counts.
   weekly: { week: string; users: number }[]
 }
+/** ModelUsagePoint — documented for Open MAGO Kit API/type reference. */
 export type ModelUsagePoint = {
   date: string
   start: string
@@ -69,7 +89,9 @@ export type ModelUsagePoint = {
   sessions: number
   cost: number
 }
+/** ModelMixEntry — documented for Open MAGO Kit API/type reference. */
 export type ModelMixEntry = { label: string; tokens: number; share: number }
+/** ModelPeerEntry — documented for Open MAGO Kit API/type reference. */
 export type ModelPeerEntry = {
   model: string
   provider: string
@@ -79,6 +101,7 @@ export type ModelPeerEntry = {
   share: number
   slug: string
 }
+/** LabUsageModelEntry — documented for Open MAGO Kit API/type reference. */
 export type LabUsageModelEntry = {
   model: string
   provider: string
@@ -87,6 +110,7 @@ export type LabUsageModelEntry = {
   share: number
   slug: string
 }
+/** StatsModelData — documented for Open MAGO Kit API/type reference. */
 export type StatsModelData = {
   updatedAt: string | null
   model: string
@@ -115,6 +139,7 @@ export type StatsModelData = {
   country: CountryEntry[]
   peers: ModelPeerEntry[]
 }
+/** StatsLabData — documented for Open MAGO Kit API/type reference. */
 export type StatsLabData = {
   updatedAt: string | null
   provider: string
@@ -130,6 +155,7 @@ export type StatsLabData = {
   weeklyUsage: ModelUsagePoint[]
   models: LabUsageModelEntry[]
 }
+/** StatsModelComparisonEntry — documented for Open MAGO Kit API/type reference. */
 export type StatsModelComparisonEntry = {
   updatedAt: string | null
   model: string
@@ -146,14 +172,17 @@ export type StatsModelComparisonEntry = {
   usage: ModelUsagePoint[]
   weeklyUsage: ModelUsagePoint[]
 }
+/** StatsModelComparisonInput — documented for Open MAGO Kit API/type reference. */
 export type StatsModelComparisonInput = {
   provider: string
   model: string
 }
+/** StatsModelComparisonData — documented for Open MAGO Kit API/type reference. */
 export type StatsModelComparisonData = {
   updatedAt: string | null
   models: (StatsModelComparisonEntry | null)[]
 }
+/** StatsHomeData — documented for Open MAGO Kit API/type reference. */
 export type StatsHomeData = {
   updatedAt: string | null
   usage: Record<UsageProduct, Record<UsageRange, UsagePoint[]>>
@@ -169,6 +198,7 @@ export type StatsHomeData = {
   newModels: NewModelCandidate[]
 }
 
+/** StatsDataError — documented for Open MAGO Kit API/type reference. */
 export class StatsDataError extends Error {
   override name = "StatsDataError"
 
@@ -208,6 +238,7 @@ type CountryTotalRow = {
   tokens: number
   updatedAt: number
 }
+/** RetentionMetricRow — documented for Open MAGO Kit API/type reference. */
 export type RetentionMetricRow = {
   cohortDate: string
   updatedAt: number
@@ -239,6 +270,7 @@ type CachedQuery = { expiresAt: number; value: RawRow[] }
 
 const queryCache = new Map<string, CachedQuery>()
 
+/** getStatsHomeData — documented for Open MAGO Kit API/type reference. */
 export function getStatsHomeData(): Effect.Effect<StatsHomeData, StatsDataError> {
   return Effect.tryPromise({
     try: async () => {
@@ -255,6 +287,7 @@ export function getStatsHomeData(): Effect.Effect<StatsHomeData, StatsDataError>
   })
 }
 
+/** getStatsModelData — documented for Open MAGO Kit API/type reference. */
 export function getStatsModelData(
   model: string,
   provider?: string,
@@ -289,6 +322,7 @@ export function getStatsModelData(
   })
 }
 
+/** getStatsLabData — documented for Open MAGO Kit API/type reference. */
 export function getStatsLabData(provider: string): Effect.Effect<StatsLabData | null, StatsDataError> {
   return Effect.tryPromise({
     try: async () => {
@@ -304,6 +338,7 @@ export function getStatsLabData(provider: string): Effect.Effect<StatsLabData | 
 }
 
 // When each model's stats last changed, the same date its page reports as Last-Modified.
+/** getStatsModelUpdates — documented for Open MAGO Kit API/type reference. */
 export function getStatsModelUpdates() {
   return Effect.tryPromise({
     try: async () =>
@@ -445,6 +480,7 @@ function dateValue(value: unknown) {
   return value instanceof Date ? value : new Date(stringValue(value))
 }
 
+/** getStatsModelsComparisonData — documented for Open MAGO Kit API/type reference. */
 export function getStatsModelsComparisonData(
   models: readonly StatsModelComparisonInput[],
 ): Effect.Effect<StatsModelComparisonData, StatsDataError> {
@@ -471,6 +507,7 @@ export function getStatsModelsComparisonData(
   })
 }
 
+/** getStatsModelComparisonData — documented for Open MAGO Kit API/type reference. */
 export const getStatsModelComparisonData = (
   firstProvider: string,
   firstModel: string,
@@ -482,6 +519,7 @@ export const getStatsModelComparisonData = (
     { provider: secondProvider, model: secondModel },
   ])
 
+/** buildStatsHomeData — documented for Open MAGO Kit API/type reference. */
 export function buildStatsHomeData(
   modelRows: ModelStatMetric[],
   weekRows: ModelStatMetric[],
@@ -818,6 +856,7 @@ function emptyStatsHomeData(): StatsHomeData {
   }
 }
 
+/** buildRetentionEntries — documented for Open MAGO Kit API/type reference. */
 export function buildRetentionEntries(rows: RetentionMetricRow[]): RetentionEntry[] {
   const cohortDates = [...new Set(rows.map((row) => row.cohortDate))].toSorted().slice(-RETENTION_COHORT_WEEKS)
   const aggregate = rows
@@ -1246,6 +1285,7 @@ function createRangeRecord<T>(value: (range: UsageRange) => T): Record<UsageRang
   }
 }
 
+/** normalizeStatRows — documented for Open MAGO Kit API/type reference. */
 export function normalizeStatRows(rows: ModelStatMetric[]) {
   const current = new Set(
     rows
@@ -1383,6 +1423,7 @@ function resolveProviderName(providerParam: string, rows: StatMetricRow[]) {
     .toSorted((a, b) => b.totalTokens - a.totalTokens || a.provider.localeCompare(b.provider))[0]?.provider
 }
 
+/** modelSlug — documented for Open MAGO Kit API/type reference. */
 export function modelSlug(value: string) {
   return value
     .trim()

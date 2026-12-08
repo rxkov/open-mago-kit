@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/static-render.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { getRequestEvent } from "solid-js/web"
 
 /** Whether the Worker is rendering a static page (src/static/render.tsx), which never hydrates. */

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/logo-settings.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Match, Switch } from "solid-js"
 import { replayLogos } from "./logo-wall"
 import { logoEasings, setLogoTuning, setSiteSetting, siteSettings, toggles } from "./settings"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/utils/mock-server.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Page } from "@playwright/test"
 import type { OpenCodeEvent, AutomationInfo, SessionMessageInfo } from "@opencode/client/promise"
 import { Permission } from "@opencode/schema/permission"
@@ -26,9 +32,11 @@ import { installSseTransport } from "./sse-transport"
 type Resolvable<T> = T | (() => T)
 
 // A hook's replacement response.
+/** MockAnswer — documented for Open MAGO Kit API/type reference. */
 export type MockAnswer = { status: number; body: unknown }
 
 // The legacy `/provider` catalog: `all` lists providers with `id`, `name` and `models` keyed by model ID.
+/** MockProviderCatalog — documented for Open MAGO Kit API/type reference. */
 export type MockProviderCatalog = {
   all?: readonly unknown[]
   connected?: readonly string[]
@@ -37,15 +45,19 @@ export type MockProviderCatalog = {
 
 // A session in any shape a scenario seeds, current or legacy (`directory`, `path`); `currentSession` reads it.
 // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- scenarios seed arbitrary session fields
+/** MockSession — documented for Open MAGO Kit API/type reference. */
 export type MockSession = { id: string } & Record<string, unknown>
 
+/** MockMcpStatus — documented for Open MAGO Kit API/type reference. */
 export type MockMcpStatus = { status: string; error?: string }
 
+/** MockFileContent — documented for Open MAGO Kit API/type reference. */
 export type MockFileContent =
   | string
   | { type?: string; content: string; encoding?: string; mimeType?: string }
   | undefined
 
+/** MockServerConfig — documented for Open MAGO Kit API/type reference. */
 export interface MockServerConfig {
   server?: string
   // The machine name `/api/info` reports; omitted like a server that predates it.
@@ -202,6 +214,7 @@ type MockStreamWindow = Window & {
   __mockServerStreams?: Record<string, MockStream>
 }
 
+/** mockOpenCodeServer — documented for Open MAGO Kit API/type reference. */
 export async function mockOpenCodeServer(page: Page, config: MockServerConfig) {
   const server = config.server ?? SERVER
 
@@ -453,6 +466,7 @@ export async function mockOpenCodeServer(page: Page, config: MockServerConfig) {
 }
 
 // Answers every Location-scoped request for `directory` as the server does once that folder is deleted.
+/** mockMissingLocation — documented for Open MAGO Kit API/type reference. */
 export function mockMissingLocation(page: Page, directory: string) {
   return page.route(
     (url) => url.pathname.startsWith("/api/") && url.searchParams.get("location[directory]") === directory,
@@ -468,6 +482,7 @@ export function mockMissingLocation(page: Page, directory: string) {
 }
 
 // Answers the first model list as a cold Location does when its plugins outlast the server's wait.
+/** mockPluginsActivating — documented for Open MAGO Kit API/type reference. */
 export function mockPluginsActivating(page: Page) {
   const pending = { model: true }
 
@@ -490,6 +505,7 @@ export function mockPluginsActivating(page: Page) {
 }
 
 // Mocks several servers on one page. Each origin gets its own handler and its own SSE transport for events.
+/** mockServers — documented for Open MAGO Kit API/type reference. */
 export async function mockServers(page: Page, servers: Record<string, Omit<MockServerConfig, "server" | "events">>) {
   return Object.fromEntries(
     await Promise.all(
@@ -1659,6 +1675,7 @@ function currentPermissions(values: readonly unknown[]) {
   })
 }
 
+/** currentSession — documented for Open MAGO Kit API/type reference. */
 export function currentSession(session: MockSession, fallbackDirectory?: string) {
   const seed = decodeSession(session)
 

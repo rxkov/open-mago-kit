@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/mcp-codemode-defaults.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { McpCodeModeDefaultsPlugin } from "@opencode/core/plugin/mcp-codemode-defaults"
 import type { Mcp } from "@opencode/schema/mcp"

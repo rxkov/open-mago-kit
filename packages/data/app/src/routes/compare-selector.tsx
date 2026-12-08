@@ -1,7 +1,14 @@
+/**
+ * @file packages/data/app/src/routes/compare-selector.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, For } from "solid-js"
 import { comparisonHref, modelRefFromCatalog } from "./compare-cards"
 import type { ModelCatalogEntry } from "./model-catalog"
 
+/** ComparisonSelector — documented for Open MAGO Kit API/type reference. */
 export function ComparisonSelector(props: {
   models: ModelCatalogEntry[]
   firstId?: string

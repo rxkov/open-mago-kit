@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/U.4c-markdown.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixtures of `TextPart`'s <markdown> options (routes/session/message-parts.tsx) beyond U.4a's rendered
 // prose: U.4a's prose with markers shown (`session.markdown` is `raw`), a grid table with `cellPaddingX: 1`, and

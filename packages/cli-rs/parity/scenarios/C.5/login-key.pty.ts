@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.5/login-key.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `auth login <integration>` with an API key: a masked prompt, then the key connect.
 import { definePty } from "../../pty/run"
 import { integrationRoutes, sink } from "./fixture"

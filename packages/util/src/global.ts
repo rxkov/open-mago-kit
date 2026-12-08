@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/global.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "path"
 import fs from "fs"
 import os from "os"
@@ -26,12 +32,15 @@ const paths = {
   tmp,
 }
 
+/** Path — documented for Open MAGO Kit API/type reference. */
 export const Path = paths
 
 Flock.setGlobal({ state })
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Global") {}
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly home: string
   readonly data: string
@@ -44,6 +53,7 @@ export interface Interface {
   readonly repos: string
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make(input: Partial<Interface> = {}): Interface {
   // The acquired service canonicalizes default tmp; use it instead of Path.tmp for path comparisons.
   return {
@@ -79,8 +89,10 @@ const layer = Layer.effect(
   Effect.suspend(() => acquire({ config: process.env.OPENCODE_CONFIG_DIR ?? Path.config })),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer: layer, deps: [] })
 
+/** layerWith — documented for Open MAGO Kit API/type reference. */
 export const layerWith = (input: Partial<Interface>) => Layer.effect(Service, acquire(input))
 
 export * as Global from "./global.js"

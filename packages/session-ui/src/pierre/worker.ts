@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/pierre/worker.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { WorkerPoolManager } from "@pierre/diffs/worker"
 import DiffsWorkerUrl from "@pierre/diffs/worker/worker.js?worker&url"
 import { highlightOptions } from "./index"
@@ -31,6 +37,7 @@ let plain: WorkerPoolManager | undefined
 
 let diff: WorkerPoolManager | undefined
 
+/** getWorkerPool — documented for Open MAGO Kit API/type reference. */
 export function getWorkerPool(lineDiffType: "none" | "word-line" = "word-line"): WorkerPoolManager | undefined {
   if (typeof window === "undefined") return
 

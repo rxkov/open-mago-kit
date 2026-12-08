@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/json.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `run --format json --thinking`: text, reasoning, a read tool and the step, as JSON lines on stdout.
 import { defineCli } from "../../cli/run"
 import { event, server, textStep } from "./fixture"

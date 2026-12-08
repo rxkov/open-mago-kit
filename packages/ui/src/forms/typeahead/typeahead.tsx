@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/forms/typeahead/typeahead.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createResizeObserver } from "@solid-primitives/resize-observer"
 import { createEffect, createMemo, createSignal, For, type JSX, on, onCleanup, Show, untrack } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
@@ -21,6 +27,7 @@ import {
   type TypeaheadEvent,
 } from "./machine"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { createTypeahead } from "./controller"
 
 /** A search field over results from `source` that keeps rows on screen while a query is pending. */

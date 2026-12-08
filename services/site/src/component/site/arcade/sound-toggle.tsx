@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade/sound-toggle.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useI18n } from "~/context/i18n"
 import "./sound-toggle.css"
 import { Show } from "solid-js"
@@ -30,6 +36,7 @@ export function SoundToggle() {
 }
 
 // A speaker on the 16px icon grid, drawn like the theme icons: waves when on, a cross when muted.
+/** SpeakerIcon — documented for Open MAGO Kit API/type reference. */
 export function SpeakerIcon(props: { on: boolean }) {
   return (
     <svg

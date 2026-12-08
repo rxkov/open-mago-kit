@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/facts.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant } from "@opencode/client/promise"
 import { getFilename } from "@opencode/util/path"
 import { Option, Predicate, Schema } from "effect"
@@ -19,8 +25,10 @@ type Content = SessionMessageAssistant["content"][number]
 
 type Tool = Extract<Content, { type: "tool" }>
 
+/** FactMode — documented for Open MAGO Kit API/type reference. */
 export type FactMode = "explore" | "edit" | "run" | "tool"
 
+/** FactVerb — documented for Open MAGO Kit API/type reference. */
 export type FactVerb = "started" | "ran" | "finished" | "stopped" | "updated"
 
 /** Work that reports back where it ends: a background shell or a subagent. */
@@ -57,6 +65,7 @@ export type PlaceFact = {
   changes: number
 }
 
+/** CallFact — documented for Open MAGO Kit API/type reference. */
 export type CallFact = PlaceFact & {
   path?: string
   provider?: string
@@ -67,6 +76,7 @@ export type CallFact = PlaceFact & {
   matches?: number
 }
 
+/** FileFact — documented for Open MAGO Kit API/type reference. */
 export type FileFact = {
   kind: "file"
   id: string
@@ -82,6 +92,7 @@ export type FileFact = {
   via: "direct" | "script"
 }
 
+/** Fact — documented for Open MAGO Kit API/type reference. */
 export type Fact =
   | CallFact
   | FileFact
@@ -362,8 +373,10 @@ export function toolStopped(tool: Tool) {
   return isInterruptedError(tool.state.error) || tool.state.error.message === "Command cancelled"
 }
 
+/** ShellVerb — documented for Open MAGO Kit API/type reference. */
 export type ShellVerb = Exclude<FactVerb, "updated">
 
+/** Summary — documented for Open MAGO Kit API/type reference. */
 export type Summary = {
   /** Every call, a user's shell command included. */
   calls: number

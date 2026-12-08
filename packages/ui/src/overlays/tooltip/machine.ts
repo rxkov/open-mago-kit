@@ -1,4 +1,10 @@
 /**
+ * @file packages/ui/src/overlays/tooltip/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Every tooltip trigger runs this machine, so it never allocates: each reachable state, event and transition is a
  * frozen module singleton, and an event that changes nothing returns the state it was given.
  */
@@ -27,6 +33,7 @@ export type TooltipState =
     }
   | { readonly status: "disposed" }
 
+/** TooltipEvent — documented for Open MAGO Kit API/type reference. */
 export type TooltipEvent =
   | { readonly type: "props.synced"; readonly forceOpen: boolean | undefined; readonly disabled: boolean }
   /** The pointer entered or left the trigger. Touch never hovers. */
@@ -43,8 +50,10 @@ export type TooltipEvent =
   | { readonly type: "kobalte.changed"; readonly open: boolean }
   | { readonly type: "disposed" }
 
+/** TooltipEffect — documented for Open MAGO Kit API/type reference. */
 export type TooltipEffect = "replay" | "schedule-leave" | "cancel-opening" | "hide"
 
+/** TooltipTransition — documented for Open MAGO Kit API/type reference. */
 export type TooltipTransition = {
   readonly state: TooltipState
   readonly effects: readonly TooltipEffect[]
@@ -114,44 +123,59 @@ const CANCEL_OPENING = withEffect(DISMISSED[0], "cancel-opening")
 
 const HIDE = withEffect(DISMISSED[0], "hide")
 
+/** POINTER_ENTERED — documented for Open MAGO Kit API/type reference. */
 export const POINTER_ENTERED: TooltipEvent = Object.freeze({ type: "pointer.entered" })
 
+/** POINTER_LEFT — documented for Open MAGO Kit API/type reference. */
 export const POINTER_LEFT: TooltipEvent = Object.freeze({ type: "pointer.left" })
 
+/** POINTER_INSIDE — documented for Open MAGO Kit API/type reference. */
 export const POINTER_INSIDE: TooltipEvent = Object.freeze({ type: "pointer.moved", inside: true })
 
+/** POINTER_OUTSIDE — documented for Open MAGO Kit API/type reference. */
 export const POINTER_OUTSIDE: TooltipEvent = Object.freeze({ type: "pointer.moved", inside: false })
 
+/** FOCUSED — documented for Open MAGO Kit API/type reference. */
 export const FOCUSED: TooltipEvent = Object.freeze({ type: "focused" })
 
+/** TRIGGER_PRESSED — documented for Open MAGO Kit API/type reference. */
 export const TRIGGER_PRESSED: TooltipEvent = Object.freeze({ type: "trigger.pressed" })
 
+/** LEAVE_SETTLED — documented for Open MAGO Kit API/type reference. */
 export const LEAVE_SETTLED: TooltipEvent = Object.freeze({ type: "leave.settled" })
 
+/** POPUP_EXPANDED — documented for Open MAGO Kit API/type reference. */
 export const POPUP_EXPANDED: TooltipEvent = Object.freeze({ type: "popup.changed", expanded: true })
 
+/** POPUP_COLLAPSED — documented for Open MAGO Kit API/type reference. */
 export const POPUP_COLLAPSED: TooltipEvent = Object.freeze({ type: "popup.changed", expanded: false })
 
+/** KOBALTE_OPENED — documented for Open MAGO Kit API/type reference. */
 export const KOBALTE_OPENED: TooltipEvent = Object.freeze({ type: "kobalte.changed", open: true })
 
+/** KOBALTE_CLOSED — documented for Open MAGO Kit API/type reference. */
 export const KOBALTE_CLOSED: TooltipEvent = Object.freeze({ type: "kobalte.changed", open: false })
 
+/** DISPOSED_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_EVENT: TooltipEvent = Object.freeze({ type: "disposed" })
 
 const PROPS = [undefined, false, true].flatMap((forceOpen) =>
   [false, true].map((disabled): TooltipEvent => Object.freeze({ type: "props.synced", forceOpen, disabled })),
 )
 
+/** syncPropsEvent — documented for Open MAGO Kit API/type reference. */
 export function syncPropsEvent(forceOpen: boolean | undefined, disabled: boolean) {
   return PROPS[(forceOpen === undefined ? 0 : forceOpen ? 4 : 2) + bit(disabled)]
 }
 
+/** createTooltipState — documented for Open MAGO Kit API/type reference. */
 export function createTooltipState(forceOpen: boolean | undefined, disabled: boolean): TooltipState {
   if (forceOpen === undefined) return unmounted(disabled)
 
   return controlled(forceOpen, false, false, disabled)
 }
 
+/** transitionTooltip — documented for Open MAGO Kit API/type reference. */
 export function transitionTooltip(state: TooltipState, event: TooltipEvent): TooltipTransition {
   const result = next(state, event)
 
@@ -165,6 +189,7 @@ export function selectTooltipMounted(state: TooltipState) {
   return state.status !== "unmounted" && state.status !== "disposed"
 }
 
+/** selectTooltipOpen — documented for Open MAGO Kit API/type reference. */
 export function selectTooltipOpen(state: TooltipState) {
   if (state.status === "open") return true
 
@@ -173,10 +198,12 @@ export function selectTooltipOpen(state: TooltipState) {
   return false
 }
 
+/** selectTooltipForceOpen — documented for Open MAGO Kit API/type reference. */
 export function selectTooltipForceOpen(state: TooltipState) {
   return state.status === "controlled" ? state.open : undefined
 }
 
+/** selectTooltipDismissed — documented for Open MAGO Kit API/type reference. */
 export function selectTooltipDismissed(state: TooltipState) {
   return state.status === "dismissed"
 }

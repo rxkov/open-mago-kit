@@ -1,9 +1,16 @@
+/**
+ * @file packages/tui/src/feature-plugins/home/footer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/plugin/tui"
 import { createMemo, Match, Show, Switch } from "solid-js"
 import { useTerminalDimensions } from "@opentui/solid"
 import { usePlugin } from "../../plugin/context"
 import { Slot } from "../../plugin/render"
 
+/** homeFooterVisibility — documented for Open MAGO Kit API/type reference. */
 export function homeFooterVisibility(width: number) {
   return {
     mcpCommand: width >= 64,

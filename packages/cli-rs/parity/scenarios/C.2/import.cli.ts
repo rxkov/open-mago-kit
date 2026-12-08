@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.2/import.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `session import <file> --directory sub/..`: the file's `location` is replaced in place by the
 // resolved location, and the server's session ID is printed.
 import { defineCli } from "../../cli/run"

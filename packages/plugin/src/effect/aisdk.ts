@@ -1,7 +1,14 @@
+/**
+ * @file packages/plugin/src/effect/aisdk.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { LanguageModelV3 } from "@ai-sdk/provider"
 import type { Model } from "@opencode/schema/model"
 import type { ModelHooks } from "./registration.js"
 
+/** AISDKHooks — documented for Open MAGO Kit API/type reference. */
 export interface AISDKHooks {
   sdk: {
     readonly model: Model.Info
@@ -17,6 +24,7 @@ export interface AISDKHooks {
   }
 }
 
+/** AISDKDomain — documented for Open MAGO Kit API/type reference. */
 export interface AISDKDomain {
   readonly hook: ModelHooks<AISDKHooks>
 }

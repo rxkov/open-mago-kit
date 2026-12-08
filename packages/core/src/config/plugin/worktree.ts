@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/plugin/worktree.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigWorktreePlugin from "./worktree.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -10,6 +16,7 @@ import { AbsolutePath } from "../../schema.js"
 import { WorktreeStrategies } from "../../worktree/strategies.js"
 import { ConfigEntryObserver } from "./entry-observer.js"
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.config.worktree",
   effect: Effect.fn(function* (ctx) {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider-gitlab.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { AISDK } from "@opencode/core/aisdk"
 import { beforeEach, describe, expect, mock } from "bun:test"
 import { Effect } from "effect"

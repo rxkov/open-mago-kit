@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/process.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ServerProcess from "./process"
 
 import { NodeHttpServer } from "@effect/platform-node"
@@ -29,6 +35,7 @@ import { ServerInfo } from "./server-info"
 import { Status } from "./service-status"
 import type { ServerOptions } from "./options"
 
+/** Lifecycle — documented for Open MAGO Kit API/type reference. */
 export interface Lifecycle<E = never, R = never> {
   readonly onListen: (
     address: NetAddress.SocketAddress,
@@ -42,6 +49,7 @@ type App = Effect.Effect<
   HttpServerRequest.HttpServerRequest | Scope.Scope
 >
 
+/** Transform — documented for Open MAGO Kit API/type reference. */
 export type Transform = (app: App) => App
 
 const errorResponseLogger = HttpMiddleware.make((app) =>
@@ -52,6 +60,7 @@ const errorResponseLogger = HttpMiddleware.make((app) =>
   ),
 )
 
+/** start — documented for Open MAGO Kit API/type reference. */
 export const start = Effect.fn("ServerProcess.start")(function* <E, R>(
   options: ServerOptions,
   lifecycle?: Lifecycle<E, R>,

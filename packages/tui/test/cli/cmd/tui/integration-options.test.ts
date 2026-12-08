@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/cmd/tui/integration-options.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { IntegrationInfo } from "@opencode/client"
 import {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/electron-sign-in-copy.fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createServer, type ServerResponse } from "node:http"
 import { connect, type Socket } from "node:net"
 import electron, { type Session } from "electron"

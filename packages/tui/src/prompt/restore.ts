@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/prompt/restore.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useRenderer } from "@opentui/solid"
 import { useClient } from "../context/client"
 import { useToast } from "../ui/toast"

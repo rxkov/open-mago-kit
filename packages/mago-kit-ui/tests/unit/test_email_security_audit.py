@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_email_security_audit.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from recon.email_security_audit import audit_email_security
 
 

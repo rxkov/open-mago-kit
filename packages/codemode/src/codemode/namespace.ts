@@ -1,3 +1,9 @@
+/**
+ * @file packages/codemode/src/codemode/namespace.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Tools } from "./tools.js"
 
 /** A tool namespace with optional model-visible metadata. */
@@ -13,6 +19,7 @@ export type Options<R = never> = {
   readonly tools: Tools<R>
 }
 
+/** isNamespace — documented for Open MAGO Kit API/type reference. */
 export const isNamespace = <R = never>(value: Namespace<R> | Tools<R>): value is Namespace<R> =>
   Object.hasOwn(value, "_tag") && value._tag === "CodeModeNamespace"
 

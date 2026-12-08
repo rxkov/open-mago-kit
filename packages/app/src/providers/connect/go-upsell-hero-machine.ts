@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/connect/go-upsell-hero-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** The longest step one frame may advance the art, so a stalled tab resumes where it paused instead of skipping. */
 export const HERO_MAX_DT_MS = 100
 
@@ -14,6 +20,7 @@ export type HeroLoopState =
   | { readonly status: "still"; readonly attempt: number; readonly time: number }
   | { readonly status: "disposed" }
 
+/** HeroLoopEvent — documented for Open MAGO Kit API/type reference. */
 export type HeroLoopEvent =
   | { readonly type: "synced"; readonly reduced: boolean; readonly hidden: boolean; readonly now: number }
   /** Reused by the driver for every frame. */
@@ -22,10 +29,12 @@ export type HeroLoopEvent =
 
 const DISPOSED: HeroLoopState = Object.freeze({ status: "disposed" })
 
+/** createHeroLoopState — documented for Open MAGO Kit API/type reference. */
 export function createHeroLoopState(input: { reduced: boolean; hidden: boolean; now: number }): HeroLoopState {
   return enter({ attempt: 1, time: 0 }, input)
 }
 
+/** transitionHeroLoop — documented for Open MAGO Kit API/type reference. */
 export function transitionHeroLoop(state: HeroLoopState, event: HeroLoopEvent): HeroLoopState {
   if (state.status === "disposed") return state
 

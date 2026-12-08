@@ -1,3 +1,9 @@
+/**
+ * @file packages/theme/src/tui/v1-migrate-new-designs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA } from "@opentui/core"
 import { oklchToHex } from "./color.js"
 import type { HueDefinition, Mode, ModeDefinition, ThemeDefinition, ThemeDocument } from "./index.js"
@@ -21,6 +27,7 @@ import {
 
 // Temporary V1 migration for the "new-designs" experiment. It lays V1 colors out on the opencode theme's steps and
 // replaces migrateV1 once the experiment ships.
+/** migrateV1NewDesigns — documented for Open MAGO Kit API/type reference. */
 export function migrateV1NewDesigns(theme: ThemeV1Json): ThemeDocument {
   const light = resolveV1(theme, "light")
   const dark = resolveV1(theme, "dark")

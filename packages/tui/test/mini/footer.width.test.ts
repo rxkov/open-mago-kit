@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/mini/footer.width.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { footerStatuslinePolicy, type FooterStatuslineGroup } from "../../src/mini/footer.width"
 import { stringWidth } from "../../src/util/string-width"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/servers/connect/controller.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type Accessor, createEffect, createMemo, createSignal, on, onCleanup, untrack } from "solid-js"
 import { useLanguage } from "@/runtime/i18n/language"
 import { usePlatform } from "@/runtime/platform/platform"
@@ -17,6 +23,7 @@ import {
 import { useRedeemPairing } from "./redeem"
 import { redeemPairingLink } from "./pairing"
 
+/** ServerConnectControllerOptions — documented for Open MAGO Kit API/type reference. */
 export type ServerConnectControllerOptions =
   | { readonly surface: "screen"; readonly target: Extract<ServerConnectTarget, { kind: "connect" }> }
   | {
@@ -53,6 +60,7 @@ function useServerConnectIO(): ServerConnectIO {
   }
 }
 
+/** createServerConnectController — documented for Open MAGO Kit API/type reference. */
 export function createServerConnectController(options: ServerConnectControllerOptions, io = useServerConnectIO()) {
   const language = useLanguage()
   // Shared with the scanner, so a retry after a failed check reuses the token of a spent one-time code.

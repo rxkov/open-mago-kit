@@ -1,3 +1,9 @@
+/**
+ * @file packages/simulation/src/recording.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createWriteStream, type WriteStream } from "node:fs"
 import { mkdir } from "node:fs/promises"
 import { dirname } from "node:path"
@@ -5,6 +11,7 @@ import { Writable } from "node:stream"
 import { finished } from "node:stream/promises"
 import { Schema } from "effect"
 
+/** Header — documented for Open MAGO Kit API/type reference. */
 export const Header = Schema.Struct({
   type: Schema.Literal("header"),
   version: Schema.Literal(1),
@@ -12,34 +19,44 @@ export const Header = Schema.Struct({
   rows: Schema.Number,
   encoding: Schema.Literal("base64"),
 })
+/** Header — documented for Open MAGO Kit API/type reference. */
 export interface Header extends Schema.Schema.Type<typeof Header> {}
 
+/** Output — documented for Open MAGO Kit API/type reference. */
 export const Output = Schema.Struct({
   type: Schema.Literal("output"),
   at_ms: Schema.Number,
   data: Schema.String,
 })
+/** Output — documented for Open MAGO Kit API/type reference. */
 export interface Output extends Schema.Schema.Type<typeof Output> {}
 
+/** Resize — documented for Open MAGO Kit API/type reference. */
 export const Resize = Schema.Struct({
   type: Schema.Literal("resize"),
   at_ms: Schema.Number,
   cols: Schema.Number,
   rows: Schema.Number,
 })
+/** Resize — documented for Open MAGO Kit API/type reference. */
 export interface Resize extends Schema.Schema.Type<typeof Resize> {}
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = Schema.Union([Header, Output, Resize])
+/** Event — documented for Open MAGO Kit API/type reference. */
 export type Event = Schema.Schema.Type<typeof Event>
 
+/** Pointer — documented for Open MAGO Kit API/type reference. */
 export const Pointer = Schema.Struct({
   atMs: Schema.Number,
   action: Schema.Literals(["move", "down", "up", "click", "scroll"]),
   x: Schema.Number,
   y: Schema.Number,
 })
+/** Pointer — documented for Open MAGO Kit API/type reference. */
 export interface Pointer extends Schema.Schema.Type<typeof Pointer> {}
 
+/** Timeline — documented for Open MAGO Kit API/type reference. */
 export class Timeline extends Writable {
   readonly isTTY = true
   readonly path: string

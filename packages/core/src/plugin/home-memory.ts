@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/home-memory.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as HomeMemoryPlugin from "./home-memory.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -51,6 +57,7 @@ Work only inside ${directory}${skills ? ` and ${skills}` : ""}. Finish with a sh
 ${transcripts}
 </conversations>`
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.home-memory",
   effect: Effect.fn("HomeMemoryPlugin")(function* (ctx) {

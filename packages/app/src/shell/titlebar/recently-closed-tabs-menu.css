@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/app/src/shell/titlebar/recently-closed-tabs-menu.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 .recently-closed-search > [data-component="text-input-v2"] {
   width: 100%;
   background: transparent;

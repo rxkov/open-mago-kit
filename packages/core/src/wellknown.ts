@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/wellknown.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as WellKnown from "./wellknown.js"
 
 import { Integration } from "@opencode/schema/integration"
@@ -9,39 +15,50 @@ import { httpClient } from "@opencode/util/effect/app-node-platform"
 import { Bus } from "./bus.js"
 import { KV } from "./kv.js"
 
+/** Auth — documented for Open MAGO Kit API/type reference. */
 export interface Auth extends Schema.Schema.Type<typeof Auth> {}
+/** Auth — documented for Open MAGO Kit API/type reference. */
 export const Auth = Schema.Struct({
   command: Schema.Array(Schema.String),
   env: Schema.String,
 }).annotate({ identifier: "WellKnown.Auth" })
 
+/** RemoteConfig — documented for Open MAGO Kit API/type reference. */
 export interface RemoteConfig extends Schema.Schema.Type<typeof RemoteConfig> {}
+/** RemoteConfig — documented for Open MAGO Kit API/type reference. */
 export const RemoteConfig = Schema.Struct({
   url: Schema.String,
   headers: Schema.optional(Schema.Record(Schema.String, Schema.String)),
 }).annotate({ identifier: "WellKnown.RemoteConfig" })
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export interface Config extends Schema.Schema.Type<typeof Config> {}
+/** Config — documented for Open MAGO Kit API/type reference. */
 export const Config = Schema.Record(Schema.String, Schema.Json).annotate({ identifier: "WellKnown.Config" })
 
+/** Manifest — documented for Open MAGO Kit API/type reference. */
 export interface Manifest extends Schema.Schema.Type<typeof Manifest> {}
+/** Manifest — documented for Open MAGO Kit API/type reference. */
 export const Manifest = Schema.Struct({
   auth: Schema.optional(Auth),
   config: Schema.optional(Schema.NullOr(Config)),
   remote_config: Schema.optional(RemoteConfig),
 }).annotate({ identifier: "WellKnown.Manifest" })
 
+/** ResolveInput — documented for Open MAGO Kit API/type reference. */
 export interface ResolveInput {
   readonly origin: string
   readonly variables?: Readonly<Record<string, string>>
 }
 
+/** Entry — documented for Open MAGO Kit API/type reference. */
 export interface Entry {
   readonly origin: string
   readonly integrationID: Integration.ID
   readonly manifest: Manifest
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly entries: () => Effect.Effect<readonly Entry[], Error>
   readonly snapshot: () => readonly Entry[]
@@ -56,14 +73,17 @@ export interface Interface {
   readonly clearCached: (origin: string) => Effect.Effect<void>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/WellKnown") {}
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = {
   Updated: Bus.ephemeral({ type: "wellknown.updated", schema: {} }),
 }
 
 const requestTimeout = "15 seconds"
 
+/** inspect — documented for Open MAGO Kit API/type reference. */
 export const inspect = Effect.fn("WellKnown.inspect")(function* (origin: string) {
   const url = `${origin.replace(/\/+$/, "")}/.well-known/opencode`
   const http = HttpClient.filterStatusOk(yield* HttpClient.HttpClient)
@@ -74,6 +94,7 @@ export const inspect = Effect.fn("WellKnown.inspect")(function* (origin: string)
   )
 })
 
+/** resolve — documented for Open MAGO Kit API/type reference. */
 export const resolve = Effect.fn("WellKnown.resolve")(function* (input: ResolveInput) {
   const manifest = yield* inspect(input.origin)
   return yield* resolveEntry(
@@ -227,4 +248,5 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [httpClient, KV.node, Bus.node] })

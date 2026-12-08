@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/voice/tools.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo, SessionMessageInfo } from "@opencode/client/promise"
 import { SessionMessage } from "@opencode/schema/session-message"
 import type { ServerCtx } from "@/runtime/server/runtime"
@@ -10,6 +16,7 @@ import { folder, matchModels, SessionSearch } from "./search"
 
 type Request = { id: string; sessionID: string; transcript: string[] }
 
+/** VoiceTools — documented for Open MAGO Kit API/type reference. */
 export class VoiceTools {
   readonly replies = new ReplyWatch()
   private observed = new Map<string, Map<string, string[]>>()

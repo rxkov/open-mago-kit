@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/video-editor/server.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { spawn } from "node:child_process"
 import { existsSync, openSync } from "node:fs"
 import { copyFile, mkdir, readdir, readFile, rename, stat, writeFile } from "node:fs/promises"
@@ -25,6 +31,7 @@ const types: Record<string, string> = {
   ".mp4": "video/mp4",
 }
 
+/** handle — documented for Open MAGO Kit API/type reference. */
 export async function handle(event: APIEvent) {
   const url = new URL(event.request.url)
   const parts = url.pathname

@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file services/site/script/local-mono-fonts.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Lists the monospaced font families installed on this Mac (the post table's isFixedPitch, read with
 // fontkit) and writes their names to src/lib/local-mono-fonts.json, for Settings › Mono font's
 // "Installed on this Mac" group. Only the names are kept; the fonts are never copied. fontkit

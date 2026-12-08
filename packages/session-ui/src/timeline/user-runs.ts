@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/user-runs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant, SessionMessageInfo } from "@opencode/client/promise"
 import { Predicate } from "effect"
 import type { TimelineRow } from "./timeline-row"

@@ -1,13 +1,22 @@
+/**
+ * @file packages/server/src/cors.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Context } from "effect"
 
 const opencodeOrigin = /^https:\/\/([a-z0-9-]+\.)*opencode\.ai$/
 
+/** CorsOptions — documented for Open MAGO Kit API/type reference. */
 export type CorsOptions = { readonly cors?: ReadonlyArray<string> }
 
+/** CorsConfig — documented for Open MAGO Kit API/type reference. */
 export const CorsConfig = Context.Reference<CorsOptions | undefined>("@opencode/ServerCorsConfig", {
   defaultValue: () => undefined,
 })
 
+/** isAllowedCorsOrigin — documented for Open MAGO Kit API/type reference. */
 export function isAllowedCorsOrigin(input: string | undefined, opts?: CorsOptions) {
   if (!input) return true
   if (input.startsWith("http://localhost:")) return true
@@ -19,6 +28,7 @@ export function isAllowedCorsOrigin(input: string | undefined, opts?: CorsOption
   return opts?.cors?.includes(input) ?? false
 }
 
+/** isAllowedRequestOrigin — documented for Open MAGO Kit API/type reference. */
 export function isAllowedRequestOrigin(input: string | undefined, host: string | undefined, opts?: CorsOptions) {
   if (!input) return true
   if (host && sameHost(input, host)) return true

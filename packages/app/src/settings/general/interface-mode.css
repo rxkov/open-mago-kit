@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/app/src/settings/general/interface-mode.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The tab layout cards and the navigation prototype's Tabs and List cards: a window that shows only its navigation,
    fading into the name. */
 :is([data-component="interface-mode"], [data-component="navigation-mode"]) {

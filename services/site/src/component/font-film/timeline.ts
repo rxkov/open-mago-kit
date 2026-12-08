@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/component/font-film/timeline.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * The edit of "OpenCode. Six letters.", the film on /font. Every cue comes from the narration,
  * David's takes cut into one file per line: each line's length and the onsets of its phrases
  * (`beats`, seconds from the line's start), measured by font-film/segment.ts. Lines have ids, so
@@ -64,6 +70,7 @@ const script = [
   { id: "yours", text: "Download it… and the typeface is yours alone.", length: 3.14, beats: [1.13, 2.18] },
 ]
 
+/** CueID — documented for Open MAGO Kit API/type reference. */
 export type CueID = (typeof script)[number]["id"]
 
 const LEAD = 0.6
@@ -96,6 +103,7 @@ export const cues = script.reduce<{ id: CueID; text: string; start: number; end:
 /** A cue by id. */
 export const cue = (id: CueID) => cues.find((item) => item.id === id)!
 
+/** duration — documented for Open MAGO Kit API/type reference. */
 export const duration = Math.ceil(Math.max(TARGET, cues[cues.length - 1].end + TAIL) * fps) / fps
 
 /** Cuts land a few frames before the voice, the way an editor cuts on the breath. */
@@ -121,6 +129,7 @@ const plan = [
   { id: "yours", cue: "yours", label: "Yours" },
 ] as const satisfies readonly { id: string; cue: CueID; beat?: number; label: string }[]
 
+/** shots — documented for Open MAGO Kit API/type reference. */
 export const shots = plan.map((shot, index) => {
   const at = (item: (typeof plan)[number]) => {
     const beat = "beat" in item ? Number(item.beat) : 0
@@ -130,8 +139,10 @@ export const shots = plan.map((shot, index) => {
   return { id: shot.id, label: shot.label, start: at(shot), end: next ? at(next) : duration }
 })
 
+/** ShotID — documented for Open MAGO Kit API/type reference. */
 export type ShotID = (typeof shots)[number]["id"]
 
+/** shotAt — documented for Open MAGO Kit API/type reference. */
 export function shotAt(time: number) {
   return shots.find((shot) => time < shot.end) ?? shots[shots.length - 1]
 }

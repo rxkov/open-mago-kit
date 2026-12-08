@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/tool.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Per-tool display rules shared across `opencode run` output paths.
 //
 // Each known tool (shell, edit, write, subagent, etc.) has a ToolRule that controls
@@ -30,6 +36,7 @@ import { isRecord } from "../util/record"
 import { parseTodos, todoMarker } from "../util/todo"
 import type { RunEntryBody, StreamCommit, ToolSnapshot } from "./types"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { canonicalToolName } from "../util/tool-display"
 
 type ToolView = {
@@ -156,6 +163,7 @@ function text(v: unknown): string {
   return typeof v === "string" ? v : ""
 }
 
+/** toolOutputText — documented for Open MAGO Kit API/type reference. */
 export function toolOutputText(name: string, content: ReadonlyArray<{ type: string; text?: string }> | undefined) {
   if (!content) return ""
   // V2 shell content appends model-only status after the user-visible command output.
@@ -241,6 +249,7 @@ function normalizeMetadata(name: string, value: unknown) {
   }
 }
 
+/** normalizeTool — documented for Open MAGO Kit API/type reference. */
 export function normalizeTool(tool: SessionMessageAssistantTool): SessionMessageAssistantTool {
   const name = canonicalToolName(tool.name)
   if (tool.state.status === "streaming") return { ...tool, name }
@@ -321,6 +330,7 @@ function fallbackFinal(ctx: ToolFrame): string {
   return `${ctx.name} completed · ${time}`
 }
 
+/** toolPath — documented for Open MAGO Kit API/type reference. */
 export function toolPath(input?: string, opts: { home?: boolean; directory?: string } = {}): string {
   return formatPath(input, {
     base: opts.directory ?? process.cwd(),
@@ -1172,6 +1182,7 @@ function runShell(p: ToolProps): ToolInline {
   }
 }
 
+/** toolView — documented for Open MAGO Kit API/type reference. */
 export function toolView(name?: string): ToolView {
   return (
     rule(name ? canonicalToolName(name) : undefined)?.view ?? {
@@ -1181,6 +1192,7 @@ export function toolView(name?: string): ToolView {
   )
 }
 
+/** toolStructuredFinal — documented for Open MAGO Kit API/type reference. */
 export function toolStructuredFinal(commit: StreamCommit): boolean {
   const state = commit.toolState ?? commit.part?.state.status
   return (
@@ -1191,6 +1203,7 @@ export function toolStructuredFinal(commit: StreamCommit): boolean {
   )
 }
 
+/** toolInlineInfo — documented for Open MAGO Kit API/type reference. */
 export function toolInlineInfo(part: SessionMessageAssistantTool, directory?: string): ToolInline {
   const ctx = frame(part, directory)
   const draw = rule(ctx.name)?.run
@@ -1205,6 +1218,7 @@ export function toolInlineInfo(part: SessionMessageAssistantTool, directory?: st
   return fallbackInline(ctx)
 }
 
+/** toolScroll — documented for Open MAGO Kit API/type reference. */
 export function toolScroll(phase: ToolPhase, ctx: ToolFrame): string {
   const draw = rule(ctx.name)?.scroll?.[phase]
   try {
@@ -1310,6 +1324,7 @@ function shellOutput(command: string, raw: string): string | undefined {
   return `\n${body}`
 }
 
+/** toolEntryBody — documented for Open MAGO Kit API/type reference. */
 export function toolEntryBody(
   commit: StreamCommit,
   raw: string,
@@ -1379,6 +1394,7 @@ export function toolEntryBody(
   return textBody(toolScroll(commit.phase, ctx))
 }
 
+/** toolFiletype — documented for Open MAGO Kit API/type reference. */
 export function toolFiletype(input?: string): string | undefined {
   if (!input) {
     return undefined

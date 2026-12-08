@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/connection.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   canAcceptOutput,
   createConnectionState,
@@ -9,6 +15,7 @@ import {
 } from "./connection-machine"
 import { terminalWriter } from "./writer"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { TerminalFailure, TerminalSize } from "./connection-machine"
 
 const REPLAY_DRAINED: ConnectionEvent = { type: "replay.drained" }
@@ -25,6 +32,7 @@ const DISPOSED: ConnectionEvent = { type: "disposed" }
 // socket output, canonical resizes and the end of the replay apply in order through one queue. Input goes live once
 // the replay completes, and size frames take control at the pane's size. The protocol lives in `./connection-machine`;
 // binary output skips it and goes straight to the writer.
+/** terminalConnection — documented for Open MAGO Kit API/type reference. */
 export function terminalConnection(input: {
   attachmentID: string
   write: (data: Uint8Array, done: VoidFunction) => void

@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/source.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { readFileSync, readdirSync } from "node:fs"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import path from "node:path"
@@ -5,6 +11,7 @@ import { Hash } from "@opencode/util/hash"
 
 // Keep source fingerprints and import attempts together. Filesystem events
 // should reload changed local graphs, not repeat unchanged evaluations.
+/** createPluginSources — documented for Open MAGO Kit API/type reference. */
 export function createPluginSources(watch: (file: string) => Promise<void>) {
   const sources = new Map<string, Source>()
   const cleanups: Array<() => void> = []
@@ -58,6 +65,7 @@ function digest(file: string, directory: boolean) {
   }
 }
 
+/** localSource — documented for Open MAGO Kit API/type reference. */
 export function localSource(spec: string, directory: string) {
   if (spec.startsWith("file://")) return new URL(spec)
   if (spec.startsWith("./") || spec.startsWith("../") || path.isAbsolute(spec))

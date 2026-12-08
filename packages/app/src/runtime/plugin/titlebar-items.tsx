@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/titlebar-items.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, For, Show } from "solid-js"
 import { syncSpinPhase } from "@opencode/ui/hooks"
 import { Icon } from "@opencode/ui/icon"
@@ -22,6 +28,7 @@ export function useTitlebarItems() {
   }
 }
 
+/** TitlebarItems — documented for Open MAGO Kit API/type reference. */
 export function TitlebarItems(props: { items: ReturnType<typeof useTitlebarItems>; vertical?: boolean }) {
   return (
     <For each={props.items.ids()}>

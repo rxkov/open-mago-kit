@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/run/noninteractive.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   ClientError,
   type EventSubscribeOutput,

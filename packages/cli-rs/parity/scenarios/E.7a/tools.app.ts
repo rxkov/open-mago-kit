@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.7a/tools.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Core tool rows (V05a): a finished shell with its output, an edit with a unified diff and an LSP error, and a
 // read of a line range, each call in its own row (`session.grouping: none`).
 import { defineApp, session } from "../../lib/app"

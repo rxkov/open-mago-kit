@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/panel.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, Match, onCleanup, Show, Switch, untrack, type JSX } from "solid-js"
 import { Loader } from "@opencode/ui/loader"
 import { Dynamic } from "solid-js/web"

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/textjs/src/picker.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { initYoga } from "@textjs/core"
 import { Box, renderToConsole, Select, Text, useInput, type SelectOption } from "@textjs/react"
 
@@ -10,6 +16,7 @@ declare const __TEXTJS_YOGA__: string
 
 type Input = { options: SelectOption<string>[]; selected?: string; dark: boolean }
 
+/** pick — documented for Open MAGO Kit API/type reference. */
 export async function pick(input: Input) {
   await initYoga({ wasm: new URL(__TEXTJS_YOGA__, import.meta.url) })
   return new Promise<string | undefined>((resolve) => {

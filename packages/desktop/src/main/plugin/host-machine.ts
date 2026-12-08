@@ -1,18 +1,28 @@
+/**
+ * @file packages/desktop/src/main/plugin/host-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { BuiltinCatalog } from "@opencode/plugin/gui/builtin"
 import type { Messages } from "@opencode/plugin/gui/main"
 import { Predicate } from "effect"
 
+/** WATCH_RETRY_MS — documented for Open MAGO Kit API/type reference. */
 export const WATCH_RETRY_MS = 1_000
 
+/** LIST_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const LIST_TIMEOUT_MS = 30_000
 
 /** How long a locale's catalog may load before the plugin falls back to English. */
 export const CATALOG_TIMEOUT_MS = 5_000
 
+/** HostCatalogLoader — documented for Open MAGO Kit API/type reference. */
 export type HostCatalogLoader = () => Promise<{ readonly default: Messages }>
 
 // A plugin instance's copy in the app locale. While a locale loads the instance keeps the copy it had; `ready` is the
 // instance's setup waiting for its first copy, and is undefined once the instance runs.
+/** HostCatalog — documented for Open MAGO Kit API/type reference. */
 export type HostCatalog =
   | {
       readonly status: "loading"
@@ -30,12 +40,14 @@ export type HostEndpoint = {
 }
 
 // The event stream of the app's own server: a stream that ends while its endpoint stays retries after a pause.
+/** HostWatch — documented for Open MAGO Kit API/type reference. */
 export type HostWatch =
   | { readonly status: "idle" }
   | { readonly status: "streaming"; readonly attempt: number }
   | { readonly status: "retrying"; readonly attempt: number }
 
 // One listing of the server's plugins at a time; a change during a listing lists once more (`queued`).
+/** HostList — documented for Open MAGO Kit API/type reference. */
 export type HostList =
   | { readonly status: "idle" }
   | { readonly status: "listing"; readonly attempt: number; readonly queued: boolean }
@@ -49,6 +61,7 @@ type HostShared<Owner> = {
   readonly catalogs: ReadonlyMap<Owner, HostCatalog>
 }
 
+/** HostState — documented for Open MAGO Kit API/type reference. */
 export type HostState<Owner = unknown> =
   | ({ readonly status: "stopped" } & HostShared<Owner>)
   | ({
@@ -59,6 +72,7 @@ export type HostState<Owner = unknown> =
     } & HostShared<Owner>)
 
 // `quitting` is the app lifecycle's answer when the event happened.
+/** HostEvent — documented for Open MAGO Kit API/type reference. */
 export type HostEvent<Listing, Owner = unknown> =
   | { readonly type: "started"; readonly endpoint: HostEndpoint | undefined; readonly quitting: boolean }
   | { readonly type: "resumed"; readonly endpoint: HostEndpoint | undefined; readonly quitting: boolean }
@@ -85,6 +99,7 @@ export type HostEvent<Listing, Owner = unknown> =
   | { readonly type: "catalog.failed"; readonly owner: Owner; readonly attempt: number }
   | { readonly type: "catalog.timed-out"; readonly owner: Owner; readonly attempt: number }
 
+/** HostCommand — documented for Open MAGO Kit API/type reference. */
 export type HostCommand<Listing, Owner = unknown> =
   | { readonly type: "subscribe-credentials" }
   | { readonly type: "unsubscribe-credentials" }
@@ -112,6 +127,7 @@ export type HostCommand<Listing, Owner = unknown> =
   | { readonly type: "cancel-catalog-timer"; readonly owner: Owner }
   | { readonly type: "resolve-catalog-ready"; readonly replies: readonly (() => void)[] }
 
+/** HostTransition — documented for Open MAGO Kit API/type reference. */
 export type HostTransition<Listing, Owner = unknown> = {
   readonly state: HostState<Owner>
   readonly commands: readonly HostCommand<Listing, Owner>[]
@@ -119,10 +135,12 @@ export type HostTransition<Listing, Owner = unknown> = {
 
 type Following<Owner> = Extract<HostState<Owner>, { status: "following" }>
 
+/** createHostState — documented for Open MAGO Kit API/type reference. */
 export function createHostState<Owner = unknown>(locale: string): HostState<Owner> {
   return { status: "stopped", nextAttempt: 1, menubarQueued: false, locale, catalogs: new Map() }
 }
 
+/** transitionHost — documented for Open MAGO Kit API/type reference. */
 export function transitionHost<Listing, Owner = unknown>(
   state: HostState<Owner>,
   event: HostEvent<Listing, Owner>,
@@ -258,6 +276,7 @@ export function isCurrentHostWatch<Owner>(state: HostState<Owner>, attempt: numb
   return state.status === "following" && state.watch.status === "streaming" && state.watch.attempt === attempt
 }
 
+/** sameHostEndpoint — documented for Open MAGO Kit API/type reference. */
 export function sameHostEndpoint(a: HostEndpoint | undefined, b: HostEndpoint | undefined) {
   return a?.url === b?.url && a?.authorization === b?.authorization
 }

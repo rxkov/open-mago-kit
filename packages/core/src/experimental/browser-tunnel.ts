@@ -1,10 +1,18 @@
+/**
+ * @file packages/core/src/experimental/browser-tunnel.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as BrowserTunnelGateway from "./browser-tunnel.js"
 
 import { randomBytes } from "node:crypto"
 import { StreamWire } from "@opencode/plugin-browser/experimental/stream"
 import { BrowserTunnelHost } from "@opencode/plugin-browser/experimental/tunnel-host"
 
+/** BinarySocket — documented for Open MAGO Kit API/type reference. */
 export type BinarySocket = BrowserTunnelHost.BinarySocket
+/** MAX_WS_FRAME_BYTES — documented for Open MAGO Kit API/type reference. */
 export const MAX_WS_FRAME_BYTES = StreamWire.MAX_WS_FRAME_BYTES
 import type { Location } from "@opencode/schema/location"
 import type { Session } from "@opencode/schema/session"
@@ -20,6 +28,7 @@ type TicketEntry = {
   readonly expiresAt: number
 }
 
+/** ConsumeInput — documented for Open MAGO Kit API/type reference. */
 export interface ConsumeInput {
   readonly ticket: string
   readonly location: Location.Ref
@@ -28,6 +37,7 @@ export interface ConsumeInput {
   readonly protocol: number
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly issueTicket: (
     binding: BrowserTunnelHost.TicketBinding,
@@ -40,6 +50,7 @@ export interface Interface {
   readonly hostForLocation: (enabled: Effect.Effect<boolean>) => BrowserTunnelHost.Interface
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/BrowserTunnelGateway") {}
 
 function attachmentKey(sessionID: Session.ID, connectionID: string, generation: number) {
@@ -50,6 +61,7 @@ function sameLocation(a: Location.Ref, b: Location.Ref) {
   return a.directory === b.directory && a.workspaceID === b.workspaceID
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = (ttl: Duration.Input = DEFAULT_TTL) =>
   Effect.gen(function* () {
     const ttlMs = Math.max(1_000, Duration.toMillis(Duration.fromInputUnsafe(ttl)))
@@ -157,4 +169,5 @@ export const make = (ttl: Duration.Input = DEFAULT_TTL) =>
 
 const layer = Layer.effect(Service, make())
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [] })

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/timeline-actions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Accessor } from "solid-js"
 import type { SessionUserActions } from "@opencode/session-ui/actions"
 

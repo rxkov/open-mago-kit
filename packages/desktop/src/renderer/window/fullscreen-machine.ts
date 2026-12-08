@@ -1,8 +1,16 @@
+/**
+ * @file packages/desktop/src/renderer/window/fullscreen-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `seeded` turns on with the first answer or main event, so a late boot read cannot overwrite a newer event.
+/** FullscreenState — documented for Open MAGO Kit API/type reference. */
 export type FullscreenState =
   | { readonly status: "unseeded" }
   | { readonly status: "seeded"; readonly fullscreen: boolean }
 
+/** FullscreenEvent — documented for Open MAGO Kit API/type reference. */
 export type FullscreenEvent =
   | { readonly type: "fullscreen.seeded"; readonly fullscreen: boolean }
   | { readonly type: "fullscreen.seed-failed" }
@@ -14,10 +22,12 @@ const WINDOWED: FullscreenState = Object.freeze({ status: "seeded", fullscreen: 
 
 const FULLSCREEN: FullscreenState = Object.freeze({ status: "seeded", fullscreen: true })
 
+/** createFullscreenState — documented for Open MAGO Kit API/type reference. */
 export function createFullscreenState() {
   return UNSEEDED
 }
 
+/** transitionFullscreen — documented for Open MAGO Kit API/type reference. */
 export function transitionFullscreen(state: FullscreenState, event: FullscreenEvent): FullscreenState {
   if (event.type === "fullscreen.changed") return event.fullscreen ? FULLSCREEN : WINDOWED
 
@@ -29,6 +39,7 @@ export function transitionFullscreen(state: FullscreenState, event: FullscreenEv
   return event.fullscreen ? FULLSCREEN : WINDOWED
 }
 
+/** selectWindowFullscreen — documented for Open MAGO Kit API/type reference. */
 export function selectWindowFullscreen(state: FullscreenState) {
   return state.status === "seeded" && state.fullscreen
 }

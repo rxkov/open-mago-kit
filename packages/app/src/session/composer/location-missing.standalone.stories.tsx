@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/location-missing.standalone.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo, SessionMoveInput, WorktreeDirectory } from "@opencode/client/promise"
 import { Button } from "@opencode/ui/button"
 import { createSignal, onMount, Show } from "solid-js"
@@ -150,12 +156,17 @@ export default {
   render: (args: Args) => <Replay {...args} />,
 }
 
+/** MissingWorktree — documented for Open MAGO Kit API/type reference. */
 export const MissingWorktree = {}
 
+/** DirectoryOnly — documented for Open MAGO Kit API/type reference. */
 export const DirectoryOnly = { args: { git: false } }
 
+/** NoWorktrees — documented for Open MAGO Kit API/type reference. */
 export const NoWorktrees = { args: { worktrees: "none" } }
 
+/** ManyWorktrees — documented for Open MAGO Kit API/type reference. */
 export const ManyWorktrees = { args: { worktrees: "many" } }
 
+/** RetryMove — documented for Open MAGO Kit API/type reference. */
 export const RetryMove = { args: { failFirstMove: true } }

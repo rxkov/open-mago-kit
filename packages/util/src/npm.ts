@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/npm.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Npm from "./npm.js"
 
 import path from "path"
@@ -10,6 +16,7 @@ import { makeGlobalNode } from "./effect/app-node.js"
 import { filesystem } from "./effect/app-node-platform.js"
 import { NpmConfig } from "./npm-config.js"
 
+/** InstallFailedError — documented for Open MAGO Kit API/type reference. */
 export class InstallFailedError extends Schema.TaggedError<InstallFailedError>()("NpmInstallFailedError", {
   add: Schema.Array(Schema.String).pipe(Schema.optional),
   dir: Schema.String,
@@ -25,6 +32,7 @@ export class InstallFailedError extends Schema.TaggedError<InstallFailedError>()
   }
 }
 
+/** Package — documented for Open MAGO Kit API/type reference. */
 export interface Package {
   readonly directory: string
   readonly name: string
@@ -32,6 +40,7 @@ export interface Package {
   readonly revision?: string
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly add: (pkg: string) => Effect.Effect<Package, InstallFailedError | EffectFlock.LockError>
   readonly resolve: (pkg: string) => Effect.Effect<Package>
@@ -51,23 +60,28 @@ export interface Interface {
   readonly which: (pkg: string, bin?: string) => Effect.Effect<string | undefined>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Npm") {}
 
 const illegal = process.platform === "win32" ? new Set(["<", ">", ":", '"', "|", "?", "*"]) : undefined
 
+/** sanitize — documented for Open MAGO Kit API/type reference. */
 export function sanitize(pkg: string) {
   if (!illegal) return pkg
   return Array.from(pkg, (char) => (illegal.has(char) || char.charCodeAt(0) < 32 ? "_" : char)).join("")
 }
 
+/** isRegistryPackage — documented for Open MAGO Kit API/type reference. */
 export async function isRegistryPackage(pkg: string) {
   return (await parse(pkg))?.type === "registry"
 }
 
+/** isInstallablePackage — documented for Open MAGO Kit API/type reference. */
 export async function isInstallablePackage(pkg: string) {
   return (await parse(pkg)) !== undefined
 }
 
+/** cacheKey — documented for Open MAGO Kit API/type reference. */
 export async function cacheKey(pkg: string) {
   return key(pkg, await parse(pkg))
 }
@@ -551,6 +565,7 @@ const unsupported = (what: string, pkg: string) =>
     }),
   )
 
+/** unsupportedLayer — documented for Open MAGO Kit API/type reference. */
 export const unsupportedLayer = Layer.succeed(
   Service,
   Service.of({
@@ -564,6 +579,7 @@ export const unsupportedLayer = Layer.succeed(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({
   service: Service,
   layer: layer,

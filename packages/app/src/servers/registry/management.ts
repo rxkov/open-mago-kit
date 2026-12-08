@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/src/servers/registry/management.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ServerConnection } from "@/runtime/server/registry"
 
+/** replaceServerConnection — documented for Open MAGO Kit API/type reference. */
 export function replaceServerConnection(
   originalKey: ServerConnection.Key,
   next: ServerConnection.Http,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/digitalocean.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { IntegrationOAuthMethodRegistration } from "@opencode/plugin/effect/integration"
 import { define } from "@opencode/plugin/effect/plugin"
 import { Clock, Deferred, Effect, Exit, Option, Schema } from "effect"
@@ -116,6 +122,7 @@ const oauth = {
     }),
 } satisfies IntegrationOAuthMethodRegistration
 
+/** DigitalOceanPlugin — documented for Open MAGO Kit API/type reference. */
 export const DigitalOceanPlugin = define({
   id: "opencode.provider.digitalocean",
   effect: Effect.fn(function* (ctx) {

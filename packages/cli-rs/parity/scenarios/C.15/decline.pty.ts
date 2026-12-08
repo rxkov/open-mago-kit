@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.15/decline.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `mcp add --wizard`: optional flags left out, a repeatable key=value flag (a count below its minimum is an
 // error), a boolean, the arguments, and No at the confirmation, so nothing is written.
 import { definePty } from "../../pty/run"

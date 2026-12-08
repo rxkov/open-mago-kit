@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/mini.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Service, type Endpoint } from "@opencode/client/effect/service"
 import { ClientError, OpenCode, type OpenCodeClient } from "@opencode/client/promise"
 import type { MiniFrontendInput } from "@opencode/tui/mini"
@@ -8,6 +14,7 @@ import { createMiniHost, INTERACTIVE_INPUT_ERROR, usingInteractiveStdin } from "
 import { parseSessionTargetModel, resolveSessionTarget, type SessionTargetPreparation } from "./session-target"
 import { Env } from "./env"
 
+/** MiniCommandInput — documented for Open MAGO Kit API/type reference. */
 export type MiniCommandInput = {
   server: {
     endpoint: Endpoint
@@ -31,6 +38,7 @@ type Model = MiniFrontendInput["model"]
 
 class MiniInputError extends Error {}
 
+/** runMini — documented for Open MAGO Kit API/type reference. */
 export async function runMini(input: MiniCommandInput) {
   try {
     validate(input)
@@ -182,6 +190,7 @@ export async function resolveMiniTarget<A>(input: {
   }
 }
 
+/** validateMiniTerminal — documented for Open MAGO Kit API/type reference. */
 export function validateMiniTerminal() {
   if (!process.stdout.isTTY) fail("opencode mini requires a TTY stdout")
 }

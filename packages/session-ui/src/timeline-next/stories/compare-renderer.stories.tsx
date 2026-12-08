@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/stories/compare-renderer.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TextShimmer } from "@opencode/ui/text-shimmer"
 import { Show, createEffect, createMemo, createSignal, onCleanup, onMount } from "solid-js"
 import { BackgroundMoveHint } from "../../../../app/src/session/timeline/message-timeline"
@@ -42,6 +48,7 @@ const padding = "px-4 md:px-6"
 
 type ScrollTo = { type: "timeline-compare:scroll-to"; anchor: string; offset: number }
 
+/** Renderer — documented for Open MAGO Kit API/type reference. */
 export const Renderer = {
   args: { preview: "waiting" },
   argTypes: { preview: { options: ["waiting", "current", "new"] } },

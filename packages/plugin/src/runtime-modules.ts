@@ -1,11 +1,19 @@
+/**
+ * @file packages/plugin/src/runtime-modules.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { existsSync, realpathSync } from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 
+/** RuntimeModuleLoader — documented for Open MAGO Kit API/type reference. */
 export type RuntimeModuleLoader = () => Record<string, unknown> | Promise<Record<string, unknown>>
 
 const runtimePackages = ["effect", "@opencode/plugin"] as const
 
+/** resolveHostPackageRoots — documented for Open MAGO Kit API/type reference. */
 export function resolveHostPackageRoots(from = import.meta.dir, packages: readonly string[] = runtimePackages) {
   return packages.flatMap((pkgName) => {
     const dir = path.dirname(Bun.resolveSync(`${pkgName}/package.json`, from))
@@ -13,6 +21,7 @@ export function resolveHostPackageRoots(from = import.meta.dir, packages: readon
   })
 }
 
+/** loadRuntimeModules — documented for Open MAGO Kit API/type reference. */
 export function loadRuntimeModules(): Readonly<Record<string, RuntimeModuleLoader>> {
   const entries = discoverPluginRuntimeSpecifiers()
   const effectEntry = entries.get("effect")
@@ -22,6 +31,7 @@ export function loadRuntimeModules(): Readonly<Record<string, RuntimeModuleLoade
   )
 }
 
+/** discoverPluginRuntimeSpecifiers — documented for Open MAGO Kit API/type reference. */
 export function discoverPluginRuntimeSpecifiers(
   from = import.meta.dir,
   packages: readonly string[] = runtimePackages,
@@ -66,6 +76,7 @@ export function discoverPluginRuntimeSpecifiers(
   return entries
 }
 
+/** pluginRuntimeLoaderCode — documented for Open MAGO Kit API/type reference. */
 export function pluginRuntimeLoaderCode(specifier: string, entries: ReadonlyMap<string, string>) {
   if (specifier.startsWith("effect/")) {
     const slash = specifier.lastIndexOf("/")
@@ -85,6 +96,7 @@ export function pluginRuntimeLoaderCode(specifier: string, entries: ReadonlyMap<
   return `() => require(${JSON.stringify(specifier)})`
 }
 
+/** createLoader — documented for Open MAGO Kit API/type reference. */
 export function createLoader(resolved: string): RuntimeModuleLoader {
   let cached: Record<string, unknown> | undefined
   let pending: Promise<Record<string, unknown>> | undefined

@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/windows/taskbar-badge-icon.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Windows 11 critical red disc (#C42B1C) with a white anti-aliased count (1..9, 9+).
 const DISC_RED = 0xc4
 
@@ -20,6 +26,7 @@ const GLYPHS: readonly (readonly string[])[] = [
   [".##.....", "#..#..#.", ".###.###", "...#..#.", ".##....."],
 ]
 
+/** TaskbarBadgeBitmap — documented for Open MAGO Kit API/type reference. */
 export type TaskbarBadgeBitmap = {
   readonly width: number
   readonly height: number

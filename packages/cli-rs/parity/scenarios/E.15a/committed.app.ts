@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.15a/committed.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The committed source without base metadata (F15): the server reports no base, so the viewer asks for one instead
 // of requesting a diff, at the full-screen route's size of 100 columns with no file tree to show.
 import { defineApp, HOME_PLACEHOLDER, location } from "../../lib/app"

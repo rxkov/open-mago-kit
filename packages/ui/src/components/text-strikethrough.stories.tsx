@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/text-strikethrough.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, onMount } from "solid-js"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
 import { createStore } from "solid-js/store"
@@ -214,6 +220,7 @@ export default {
   },
 }
 
+/** Playground — documented for Open MAGO Kit API/type reference. */
 export const Playground = {
   render: (args: { active: boolean; text: string; visualDuration: number }) => {
     const [active, setActive] = createSignal(args.active)

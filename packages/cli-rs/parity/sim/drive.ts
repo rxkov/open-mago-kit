@@ -1,10 +1,18 @@
+/**
+ * @file packages/cli-rs/parity/sim/drive.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A JSON-RPC client for an `OPENCODE_DRIVE` UI endpoint (packages/protocol/src/simulation.ts), shared by P-TUI
 // (parity/sim/run.ts) and the H.4 proof.
 import { Schema } from "effect"
 import { JsonRpc } from "@opencode/protocol/simulation"
 
+/** DriveClient — documented for Open MAGO Kit API/type reference. */
 export type DriveClient = Awaited<ReturnType<typeof connectDrive>>
 
+/** connectDrive — documented for Open MAGO Kit API/type reference. */
 export async function connectDrive(url: string, label: string) {
   const socket = new WebSocket(url)
   await new Promise((resolve, reject) => {

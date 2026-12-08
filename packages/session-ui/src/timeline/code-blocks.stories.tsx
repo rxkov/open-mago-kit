@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/code-blocks.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import type { SessionDocument } from "../document"
 import { MarkdownProvider } from "../context/markdown"
@@ -38,6 +44,7 @@ const reply = [
   "```",
 ].join("\n")
 
+/** LongLines — documented for Open MAGO Kit API/type reference. */
 export const LongLines = {
   args: { wrap: false },
   render: (args: { wrap: boolean }) => <CodeBlockTimeline wrap={args.wrap} />,

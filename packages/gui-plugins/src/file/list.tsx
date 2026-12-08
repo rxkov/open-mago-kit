@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/list.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createFileTreeIconResolver, getBuiltInSpriteSheet } from "@pierre/trees"
 import { createMemo, createSignal, For, Show } from "solid-js"
 import { createVirtualizer, defaultRangeExtractor } from "@tanstack/solid-virtual"
@@ -22,6 +28,7 @@ function virtualScrollElement(root: HTMLElement | undefined) {
 
 // Drives the highlight/selection of the flat search-result list from the filter
 // input's keyboard events.
+/** applyFileListKeyDown — documented for Open MAGO Kit API/type reference. */
 export function applyFileListKeyDown(
   event: KeyboardEvent,
   files: readonly string[],
@@ -51,6 +58,7 @@ export function applyFileListKeyDown(
 
 // Flat list for filtered search results: reuses data-component and row data-slots
 // so file-tree.css styles its rows and sticky change badges.
+/** SessionFileList — documented for Open MAGO Kit API/type reference. */
 export default function SessionFileList(props: {
   session: MountedSession
   screen: SessionScreen

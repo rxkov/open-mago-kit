@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/catalog.shared.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   AgentListOutput,
   CommandListOutput,
@@ -45,6 +51,7 @@ function runCommand(input: CurrentCommand): RunCommand {
   }
 }
 
+/** runProviders — documented for Open MAGO Kit API/type reference. */
 export function runProviders(providers: CurrentProvider[], models: CurrentModel[]): RunProvider[] {
   const grouped = new Map<string, RunProvider>()
 
@@ -76,11 +83,13 @@ export function runProviders(providers: CurrentProvider[], models: CurrentModel[
   return [...grouped.values()]
 }
 
+/** loadRunAgents — documented for Open MAGO Kit API/type reference. */
 export async function loadRunAgents(sdk: OpenCodeClient, ref: LocationRef, signal?: AbortSignal): Promise<RunAgent[]> {
   const result = await sdk.agent.list(location(ref), ...requestOptions(signal))
   return result.data.map(runAgent)
 }
 
+/** loadRunCommands — documented for Open MAGO Kit API/type reference. */
 export async function loadRunCommands(
   sdk: OpenCodeClient,
   ref: LocationRef,
@@ -90,6 +99,7 @@ export async function loadRunCommands(
   return commands.data.map(runCommand)
 }
 
+/** loadRunReferences — documented for Open MAGO Kit API/type reference. */
 export async function loadRunReferences(
   sdk: OpenCodeClient,
   ref: LocationRef,
@@ -99,6 +109,7 @@ export async function loadRunReferences(
   return result.data.filter((reference) => !reference.hidden)
 }
 
+/** loadRunProviders — documented for Open MAGO Kit API/type reference. */
 export async function loadRunProviders(
   sdk: OpenCodeClient,
   ref: LocationRef,
@@ -111,6 +122,7 @@ export async function loadRunProviders(
   return runProviders([...providers.data], [...models.data])
 }
 
+/** requestOptions — documented for Open MAGO Kit API/type reference. */
 export function requestOptions(signal?: AbortSignal): [] | [{ signal: AbortSignal }] {
   return signal ? [{ signal }] : []
 }

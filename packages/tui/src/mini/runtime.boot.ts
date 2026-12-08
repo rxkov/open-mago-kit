@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/runtime.boot.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Boot-time resolution for direct interactive mode.
 //
 // These functions run concurrently at startup to gather everything the runtime
@@ -11,10 +17,12 @@ import { resolveCurrentSession, sessionHistory } from "./session.shared"
 import type { MiniSettings, RunInput, RunPrompt, RunProvider, RunTuiConfig } from "./types"
 import { pickVariant } from "./variant.shared"
 
+/** ModelInfo — documented for Open MAGO Kit API/type reference. */
 export type ModelInfo = {
   providers: RunProvider[]
 }
 
+/** SessionInfo — documented for Open MAGO Kit API/type reference. */
 export type SessionInfo = {
   first: boolean
   history: RunPrompt[]
@@ -45,6 +53,7 @@ async function loadModelInfo(sdk: RunInput["sdk"], location: LocationRef, signal
 }
 
 // Fetches available providers and variants.
+/** resolveModelInfo — documented for Open MAGO Kit API/type reference. */
 export async function resolveModelInfo(
   sdk: RunInput["sdk"],
   location: LocationRef,
@@ -53,11 +62,13 @@ export async function resolveModelInfo(
   return loadModelInfo(sdk, location, signal).catch(() => emptyModelInfo())
 }
 
+/** resolveModelInfoStrict — documented for Open MAGO Kit API/type reference. */
 export function resolveModelInfoStrict(sdk: RunInput["sdk"], location: LocationRef, signal?: AbortSignal) {
   return loadModelInfo(sdk, location, signal)
 }
 
 // Fetches session messages to determine if this is the first turn and build prompt history.
+/** resolveSessionInfo — documented for Open MAGO Kit API/type reference. */
 export async function resolveSessionInfo(
   sdk: RunInput["sdk"],
   sessionID: string,
@@ -75,6 +86,7 @@ export async function resolveSessionInfo(
 }
 
 // Reads TUI config once for direct mode keymap setup and display preferences.
+/** resolveRunTuiConfig — documented for Open MAGO Kit API/type reference. */
 export async function resolveRunTuiConfig(
   config?: RunTuiConfig | Promise<RunTuiConfig>,
   platform: NodeJS.Platform = "linux",
@@ -84,6 +96,7 @@ export async function resolveRunTuiConfig(
     .catch(() => defaultRunTuiConfig(platform))
 }
 
+/** resolveMiniSettings — documented for Open MAGO Kit API/type reference. */
 export function resolveMiniSettings(config?: { mini?: Partial<MiniSettings> }): MiniSettings {
   return {
     thinking: config?.mini?.thinking ?? "show",

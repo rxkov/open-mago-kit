@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/context/client.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { OpenCodeClient, OpenCodeEvent } from "@opencode/client"
 import { createClientConnection, createPersistentPtyClient } from "@opencode/client/solid"
 import { createGlobalEmitter } from "@solid-primitives/event-bus"
@@ -13,6 +19,7 @@ type ManagedService = {
 
 type ClientEventMap = { [Type in OpenCodeEvent["type"]]: Extract<OpenCodeEvent, { type: Type }> }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const {
   use: useClient,
   provider: ClientProvider,

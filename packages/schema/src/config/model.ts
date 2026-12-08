@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/config/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigModel from "./model.js"
 
 import { Schema, SchemaGetter } from "effect"
@@ -17,7 +23,9 @@ const Explicit = Schema.Struct({
 
 const Short = Schema.String.check(Schema.isPattern(/^[^/#]+\/[^#]+(?:#[^#]+)?$/u))
 
+/** Selection — documented for Open MAGO Kit API/type reference. */
 export interface Selection extends Schema.Schema.Type<typeof Explicit> {}
+/** Selection — documented for Open MAGO Kit API/type reference. */
 export const Selection = Schema.Union([Short, Explicit])
   .pipe(
     Schema.decodeTo(Explicit, {

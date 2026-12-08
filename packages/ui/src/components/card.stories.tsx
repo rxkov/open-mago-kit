@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/card.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Card, CardActions, CardDescription, CardTitle, type CardProps } from "./card"
 import { Button } from "@opencode/ui/button"
 
@@ -77,26 +83,31 @@ export default {
   },
 }
 
+/** Normal — documented for Open MAGO Kit API/type reference. */
 export const Normal = {}
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export const Error = {
   args: {
     variant: "error",
   },
 }
 
+/** Warning — documented for Open MAGO Kit API/type reference. */
 export const Warning = {
   args: {
     variant: "warning",
   },
 }
 
+/** Success — documented for Open MAGO Kit API/type reference. */
 export const Success = {
   args: {
     variant: "success",
   },
 }
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = {
   args: {
     variant: "info",

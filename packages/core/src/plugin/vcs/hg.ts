@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/vcs/hg.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as VcsHgPlugin from "./hg.js"
 
 import path from "path"
@@ -23,6 +29,7 @@ import {
   PATCH_CONTEXT_LINES,
 } from "../../vcs/patch.js"
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.vcs.hg",
   effect: Effect.fn("VcsHgPlugin")(function* (ctx) {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/patchmark/test/fuzz-differential.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { generate, mutate, normalizeHtml, patchmark, referenceCore, referenceGfm, rng } from "./fuzz"
 import { isKnownGfmDivergence } from "./fuzz-known"

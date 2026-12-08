@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/cwd.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionCwd from "./cwd.js"
 
 import { Effect, Option } from "effect"
@@ -12,6 +18,7 @@ import { read, readStored, write, writeStored } from "./cwd-store.js"
 import { CwdError } from "./error.js"
 import type { SessionSchema } from "./schema.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { read, readStored, write, writeStored }
 
 /** A session cwd bound to its environment: where it is, and the files and commands it resolves against. */
@@ -69,6 +76,7 @@ export const make = Effect.gen(function* () {
   return { current: resolve }
 })
 
+/** current — documented for Open MAGO Kit API/type reference. */
 export const current = Effect.fn("SessionCwd.current")(function* (sessionID: SessionSchema.ID) {
   const resolver = yield* make
   return yield* resolver.current(sessionID)

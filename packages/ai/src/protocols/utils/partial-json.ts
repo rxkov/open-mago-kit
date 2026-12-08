@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/utils/partial-json.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /*
  * Adapted from partial-json by the Promplate Dev Team:
  * https://github.com/promplate/partial-json-parser-js
@@ -30,7 +36,9 @@ import { decodeJson } from "../../utils/json.js"
 import { Allow } from "./partial-json-options.js"
 export * from "./partial-json-options.js"
 
+/** PartialJSON — documented for Open MAGO Kit API/type reference. */
 export class PartialJSON extends Error {}
+/** MalformedJSON — documented for Open MAGO Kit API/type reference. */
 export class MalformedJSON extends Error {}
 
 const decodeJsonString = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.String))
@@ -280,4 +288,5 @@ const _parseJSON = (jsonString: string, allow: number) => {
   return parseAny()
 }
 
+/** parse — documented for Open MAGO Kit API/type reference. */
 export const parse = parseJSON

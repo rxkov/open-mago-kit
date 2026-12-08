@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.2/export-redirect-term.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `session export > out.json` and SIGTERM while the picker (on stderr) is open: the shutdown leaves the
 // redirected stdout empty. The cursor the picker hid is shown again on stderr, the terminal it hid it on.
 // A shell runs the CLI with stdout redirected and sends the signal once the picker has the terminal in

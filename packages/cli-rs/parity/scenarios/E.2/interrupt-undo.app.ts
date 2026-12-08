@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.2/interrupt-undo.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Interrupting a running session before the model answers with text or a tool call takes the prompt back (#65505):
 // Esc arms the interrupt, the second Esc interrupts, waits, stages a files:false revert, commits it, and puts the
 // prompt back in the composer.

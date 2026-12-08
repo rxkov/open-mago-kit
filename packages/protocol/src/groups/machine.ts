@@ -1,7 +1,14 @@
+/**
+ * @file packages/protocol/src/groups/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiSchema, OpenApi } from "effect/http-api"
 import { ConflictError, ForbiddenError, InvalidRequestError, MachineNotFoundError } from "../errors.js"
 
+/** MACHINE_LINK_PATH — documented for Open MAGO Kit API/type reference. */
 export const MACHINE_LINK_PATH = "/api/experimental/machine/link"
 
 const EXPERIMENTAL = "Behind the machines flag. Experimental: may change without compatibility guarantees."
@@ -14,6 +21,7 @@ const annotations = (identifier: string, summary: string, description: string) =
     transform: (operation) => ({ ...operation, tags: ["experimental"] }),
   })
 
+/** MachineInfo — documented for Open MAGO Kit API/type reference. */
 export const MachineInfo = Schema.Struct({
   id: Schema.String,
   online: Schema.Boolean,
@@ -29,27 +37,34 @@ export const MachineInfo = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "Machine.Info" })
+/** MachineInfo — documented for Open MAGO Kit API/type reference. */
 export type MachineInfo = typeof MachineInfo.Type
 
+/** MachineReach — documented for Open MAGO Kit API/type reference. */
 export const MachineReach = Schema.Struct({
   type: Schema.Literal("url"),
   url: Schema.String,
 }).annotate({ identifier: "Machine.Reach" })
+/** MachineReach — documented for Open MAGO Kit API/type reference. */
 export type MachineReach = typeof MachineReach.Type
 
+/** MachineAddPayload — documented for Open MAGO Kit API/type reference. */
 export const MachineAddPayload = Schema.Struct({
   name: Schema.String,
   reach: Schema.Array(MachineReach),
   replace: Schema.optional(Schema.Boolean),
 }).annotate({ identifier: "Machine.AddPayload" })
+/** MachineAddPayload — documented for Open MAGO Kit API/type reference. */
 export type MachineAddPayload = typeof MachineAddPayload.Type
 
+/** MachineInvite — documented for Open MAGO Kit API/type reference. */
 export const MachineInvite = Schema.Struct({
   name: Schema.String,
   join: Schema.String,
   expires: Schema.Int,
   reach: Schema.Array(Schema.Union([MachineReach, Schema.Struct({ type: Schema.Literal("iroh") })])),
 }).annotate({ identifier: "Machine.Invite" })
+/** MachineInvite — documented for Open MAGO Kit API/type reference. */
 export type MachineInvite = typeof MachineInvite.Type
 
 /**

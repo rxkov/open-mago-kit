@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/event-feed.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as EventFeed from "./event-feed"
 
 import { Bus } from "@opencode/core/bus"
@@ -5,21 +11,26 @@ import { Event } from "@opencode/schema/event"
 import { isOpenCodeEvent, type OpenCodeEvent } from "@opencode/protocol/groups/event"
 import { Cause, Context, Effect, Exit, Layer, Queue, Schema, Scope, Stream } from "effect"
 
+/** SubscriberCapacity — documented for Open MAGO Kit API/type reference. */
 export const SubscriberCapacity = 4_096
 
+/** SubscriberOverflowError — documented for Open MAGO Kit API/type reference. */
 export class SubscriberOverflowError extends Schema.TaggedError<SubscriberOverflowError>()(
   "EventFeed.SubscriberOverflow",
   { capacity: Schema.Int },
 ) {}
 
+/** EncodingError — documented for Open MAGO Kit API/type reference. */
 export class EncodingError extends Schema.TaggedError<EncodingError>()("EventFeed.EncodingError", {
   eventID: Event.ID,
   eventType: Schema.String,
   cause: Schema.Defect(),
 }) {}
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export type Error = SubscriberOverflowError | EncodingError
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /** Opens a stream of encoded events, with the random ID that addresses it, e.g. to subscribe it to more events. */
   readonly subscribe: (
@@ -38,12 +49,15 @@ export interface Extension {
   ) => Effect.Effect<void, never, Scope.Scope>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/server/EventFeed") {}
 
+/** frame — documented for Open MAGO Kit API/type reference. */
 export function frame(event: OpenCodeEvent) {
   return `data: ${JSON.stringify(event)}\n\n`
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = Effect.fn("EventFeed.make")(function* (
   observe: (subscriber: Bus.Subscriber) => Effect.Effect<Bus.Unsubscribe>,
   options?: {
@@ -141,6 +155,7 @@ export const make = Effect.fn("EventFeed.make")(function* (
   })
 })
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = <R>(...extensions: ReadonlyArray<Effect.Effect<Extension, never, R>>) =>
   Layer.effect(
     Service,

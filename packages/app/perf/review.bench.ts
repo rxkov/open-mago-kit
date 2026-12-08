@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/perf/review.bench.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The review pane on a large change: 1 to 10,000 changed files of 100 changed lines each (4 KB to 40 MB of patches),
 // 100 files to a folder, at 1366×768.
 import { bench, web } from "@hona/strobe"

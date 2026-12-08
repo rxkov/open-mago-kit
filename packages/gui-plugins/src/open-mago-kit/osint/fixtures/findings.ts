@@ -1,5 +1,12 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/osint/fixtures/findings.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { OsintFinding } from "../types"
 
+/** osintFindings — documented for Open MAGO Kit API/type reference. */
 export const osintFindings: readonly OsintFinding[] = [
   { id: "FND-001", severity: "critical", title: "Credenciais expostas em leak público", category: "breach", module: "osint_leak_scanner", source: "mago-intel", target: "mago.team", evidence: "3 matches em paste index; token redacted: [REDACTED]", redacted: true, occurredAt: "2026-05-15T09:12:00Z", pivots: ["email_osint", "hibp_breach"] },
   { id: "FND-002", severity: "high", title: "Subdomínio com CNAME dangling", category: "domain", module: "subdomain_takeover", source: "mago-intel", target: "staging.mago.team", evidence: "CNAME -> abandoned-service.example", redacted: false, occurredAt: "2026-05-15T09:18:00Z", pivots: ["dns_deep", "httpx_probe"] },

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/spacing.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant, SessionMessageInfo } from "@opencode/client/promise"
 import { Predicate } from "effect"
 import { TimelineRow } from "../timeline/timeline-row"

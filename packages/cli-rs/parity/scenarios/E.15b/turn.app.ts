@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.15b/turn.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The last turn's diff (F15, DLG47): in a session, `d` opens the diff source dialog with "Last turn" offered,
 // selecting it loads `/api/session/:id/diff`, `m` marks a file reviewed, and a turn that runs and ends loads the
 // diff again, which starts the reviewed marks over.

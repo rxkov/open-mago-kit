@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/footer.permission.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Permission UI body for the direct-mode footer.
 //
 // Renders inside the footer when the reducer pushes a FooterView of type
@@ -140,6 +146,7 @@ export function RejectField(props: {
   )
 }
 
+/** RunPermissionBody — documented for Open MAGO Kit API/type reference. */
 export function RunPermissionBody(props: {
   request: MiniPermissionRequest
   directory?: () => string

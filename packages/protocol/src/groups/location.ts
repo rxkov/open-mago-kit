@@ -1,8 +1,15 @@
+/**
+ * @file packages/protocol/src/groups/location.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Location } from "@opencode/schema/location"
 import { Context, Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiMiddleware, HttpApiSchema, OpenApi } from "effect/http-api"
 import { ServiceUnavailableError } from "../errors.js"
 
+/** LocationQuery — documented for Open MAGO Kit API/type reference. */
 export const LocationQuery = Schema.Struct({
   location: Schema.optional(
     Schema.Struct({
@@ -14,6 +21,7 @@ export const LocationQuery = Schema.Struct({
   }),
 }).annotate({ identifier: "LocationQuery" })
 
+/** locationQueryOpenApi — documented for Open MAGO Kit API/type reference. */
 export const locationQueryOpenApi = OpenApi.annotations({
   transform: (operation) => {
     const parameters = operation.parameters
@@ -31,6 +39,7 @@ export const locationQueryOpenApi = OpenApi.annotations({
 
 // Middleware is applied per endpoint: reload acts on every loaded location and
 // must not boot the caller's location first.
+/** makeLocationGroup — documented for Open MAGO Kit API/type reference. */
 export const makeLocationGroup = <LocationId extends HttpApiMiddleware.AnyId, LocationService>(
   locationMiddleware: Context.Key<LocationId, LocationService>,
 ) =>

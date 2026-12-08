@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/subagent-depth.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SubagentDepth from "./subagent-depth.js"
 
 import { Effect } from "effect"

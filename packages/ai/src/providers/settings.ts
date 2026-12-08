@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/settings.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ProviderPackage } from "../provider-package.js"
 import { AuthOptions, type ProviderAuthOption } from "../route/auth-options.js"
 import type { Auth } from "../route/auth.js"
@@ -18,6 +24,7 @@ export function toConfig<Settings extends ProviderPackage.Settings>(
   http: { body: NonNullable<Settings["body"]> } | undefined
   providerOptions: { [Key in keyof Settings as Key extends Connection ? never : Key]: Settings[Key] }
 }
+/** toConfig — documented for Open MAGO Kit API/type reference. */
 export function toConfig({ apiKey, baseURL, body, headers, ...providerOptions }: ProviderPackage.Settings = {}) {
   return {
     apiKey,
@@ -39,10 +46,12 @@ export function bearerRouteDefaults<Input extends BearerInput>(
   envVar: string | ReadonlyArray<string>,
   baseURL: string,
 ): Omit<Input, "apiKey" | "auth" | "baseURL"> & { endpoint: { baseURL: string }; auth: Auth.Definition }
+/** bearerRouteDefaults — documented for Open MAGO Kit API/type reference. */
 export function bearerRouteDefaults<Input extends BearerInput>(
   input: Input,
   envVar: string | ReadonlyArray<string>,
 ): Omit<Input, "apiKey" | "auth" | "baseURL"> & { endpoint: { baseURL: string } | undefined; auth: Auth.Definition }
+/** bearerRouteDefaults — documented for Open MAGO Kit API/type reference. */
 export function bearerRouteDefaults(input: BearerInput, envVar: string | ReadonlyArray<string>, baseURL?: string) {
   const { apiKey: _apiKey, auth: _auth, baseURL: endpoint, ...defaults } = input
   const resolved = endpoint ?? baseURL

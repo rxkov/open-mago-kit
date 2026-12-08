@@ -1,3 +1,9 @@
+/**
+ * @file packages/patchmark/scripts/fuzz-differential.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Differential fuzzing: patchmark one-shot HTML vs commonmark.js (core) and micromark + GFM (gfm: true).
 // Usage: bun scripts/fuzz-differential.ts [coreCases=100000] [gfmCases=30000] [seed=1]
 import { generate, mutate, normalizeHtml, patchmark, referenceCore, referenceGfm, rng } from "../test/fuzz"

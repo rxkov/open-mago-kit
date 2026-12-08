@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file packages/http-recorder/script/verify-package.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { mkdtemp, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
@@ -15,6 +21,7 @@ const reject = async (command: ReadonlyArray<string>, cwd: string) => {
   if ((await process.exited) === 0) throw new Error(`${command.join(" ")} unexpectedly succeeded`)
 }
 
+/** verifyPackage — documented for Open MAGO Kit API/type reference. */
 export const verifyPackage = async (archive: string) => {
   const directory = await mkdtemp(path.join(tmpdir(), "http-recorder-consumer-"))
   try {

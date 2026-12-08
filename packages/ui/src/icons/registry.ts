@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/icons/registry.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { observeReducedMotion, prefersReducedMotion } from "../motion/reduced"
 
 /**

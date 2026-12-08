@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/native/install-cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { dialog } from "electron"
 import { Cause, Effect, Exit, FiberSet } from "effect"
 import { DesktopCli } from "../service/desktop-cli"

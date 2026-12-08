@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/data-display/project-avatar/procedural-world.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Project icon styles of the world: landscapes and materials, creatures, small objects and emblems. See procedural.ts
 // for the contract.
 
@@ -1560,4 +1566,5 @@ const EMBLEMS: Definition[] = [
   },
 ]
 
+/** WORLD — documented for Open MAGO Kit API/type reference. */
 export const WORLD: Definition[] = [...NATURE, ...CREATURES, ...OBJECTS, ...EMBLEMS]

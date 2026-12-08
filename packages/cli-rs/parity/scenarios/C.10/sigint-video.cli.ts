@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/sigint-video.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // SIGINT while a video job runs (#63666): the API can't cancel a video job, so the run interrupts the session
 // and exits with 130 instead of waiting for the job, as it does for image and Code Mode jobs.
 import { defineCli } from "../../cli/run"

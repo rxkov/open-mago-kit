@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/app/src/session/composer/composer-lane.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* Every pill in the composer lane shares one capsule: its surface, overlays, focus ring and touch size. */
 [data-composer-pill] {
   pointer-events: auto;

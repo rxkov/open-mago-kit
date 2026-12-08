@@ -1,3 +1,9 @@
+/**
+ * @file services/data/sync.config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { bindings, defineConfig, exports, triggers } from "cf/config"
 import { stage, stageAccount } from "./stage"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/files/apps.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { execFile } from "node:child_process"
 import { homedir } from "node:os"
 import util from "node:util"
@@ -8,6 +14,7 @@ const execFilePromise = util.promisify(execFile)
 
 let hex: Promise<boolean> | undefined
 
+/** checkAppExists — documented for Open MAGO Kit API/type reference. */
 export const checkAppExists = Effect.fn("DesktopFiles.checkAppExists")(function* (appName: string) {
   if (appName === "hex") {
     return yield* Effect.promise(() => (hex ??= detectHex(hexPaths(process.platform, homedir(), process.env))))
@@ -20,6 +27,7 @@ export const checkAppExists = Effect.fn("DesktopFiles.checkAppExists")(function*
   return yield* checkMacosApp(appName)
 })
 
+/** resolveAppPath — documented for Open MAGO Kit API/type reference. */
 export const resolveAppPath = Effect.fn("DesktopFiles.resolveAppPath")(function* (appName: string) {
   if (process.platform !== "win32") return appName
 

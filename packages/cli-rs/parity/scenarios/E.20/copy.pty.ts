@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.20/copy.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Copy-on-select (T13, CB01): a mouse drag over text typed into the home prompt copies it, and the terminal
 // receives the text as OSC 52 (`clipboard.ts:53-61`). The sandbox has no display, so the host clipboard is
 // unavailable on both sides and OSC 52 is the only destination; the real clipboard is never written. The mouse

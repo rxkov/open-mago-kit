@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/group-labels.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { useI18n } from "@opencode/ui/context/i18n"
 import { storyTool } from "../storybook/current-session-scenarios"

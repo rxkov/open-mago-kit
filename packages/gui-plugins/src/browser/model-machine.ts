@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/model-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The window's browser model, loaded when the first session opens. Each load takes the next attempt number, so a load
 // the plugin's cleanup or a retry overtook never hands out its model.
 
@@ -18,6 +24,7 @@ export type BrowserModelState<M> =
   | { readonly status: "failed"; readonly issued: number; readonly error: string }
   | { readonly status: "disposed" }
 
+/** BrowserModelEvent — documented for Open MAGO Kit API/type reference. */
 export type BrowserModelEvent<M> =
   /** The first session opened. */
   | { readonly type: "load.requested" }
@@ -28,15 +35,19 @@ export type BrowserModelEvent<M> =
   | { readonly type: "load.failed"; readonly attempt: number; readonly error: string }
   | { readonly type: "disposed" }
 
+/** BrowserModelEffect — documented for Open MAGO Kit API/type reference. */
 export type BrowserModelEffect = { readonly type: "load-model"; readonly attempt: number }
 
+/** BrowserModelTransition — documented for Open MAGO Kit API/type reference. */
 export type BrowserModelTransition<M> = {
   readonly state: BrowserModelState<M>
   readonly effects: readonly BrowserModelEffect[]
 }
 
+/** createBrowserModelState — documented for Open MAGO Kit API/type reference. */
 export const createBrowserModelState = <M>(): BrowserModelState<M> => ({ status: "unloaded", issued: 0 })
 
+/** transitionBrowserModel — documented for Open MAGO Kit API/type reference. */
 export function transitionBrowserModel<M>(
   state: BrowserModelState<M>,
   event: BrowserModelEvent<M>,
@@ -68,6 +79,7 @@ export function isLoadingBrowserModel<M>(state: BrowserModelState<M>, attempt: n
   return state.status === "loading" && state.attempt === attempt
 }
 
+/** selectBrowserModel — documented for Open MAGO Kit API/type reference. */
 export function selectBrowserModel<M>(state: BrowserModelState<M>) {
   return state.status === "loaded" ? state.model : undefined
 }

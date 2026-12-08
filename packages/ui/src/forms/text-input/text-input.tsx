@@ -1,8 +1,15 @@
+/**
+ * @file packages/ui/src/forms/text-input/text-input.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type ComponentProps, type JSX, Show, splitProps } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
 import { useI18n } from "../../context/i18n"
 import "./text-input.css"
 
+/** TextInputProps — documented for Open MAGO Kit API/type reference. */
 export interface TextInputProps extends Omit<ComponentProps<"input">, "type"> {
   /** Icon or adornment shown before the field value. */
   leadingIcon?: JSX.Element
@@ -31,6 +38,7 @@ export interface TextInputProps extends Omit<ComponentProps<"input">, "type"> {
   type?: ComponentProps<"input">["type"]
 }
 
+/** TextInput — documented for Open MAGO Kit API/type reference. */
 export function TextInput(props: TextInputProps) {
   const i18n = useI18n()
 

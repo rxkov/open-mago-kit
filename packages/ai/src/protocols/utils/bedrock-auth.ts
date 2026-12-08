@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/utils/bedrock-auth.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { AwsV4Signer } from "aws4fetch"
 import { Effect } from "effect"
 import { Headers } from "effect/http"
@@ -19,6 +25,7 @@ export interface Credentials {
 /** Static credentials or an effect resolved before every request. */
 export type CredentialSource = Credentials | Effect.Effect<Credentials, AIError>
 
+/** DefaultChainOptions — documented for Open MAGO Kit API/type reference. */
 export interface DefaultChainOptions {
   readonly region: string
   /** Shared config profile passed to the AWS default chain. */
@@ -113,18 +120,21 @@ export const sigV4 = (
 /** Bedrock route auth defaults to SigV4 and expects credentials from route configuration. */
 export const auth = sigV4(undefined)
 
+/** resolveRegion — documented for Open MAGO Kit API/type reference. */
 export const resolveRegion = (input: {
   readonly region?: string
   readonly credentials?: { readonly region: string }
 }) =>
   input.region ?? input.credentials?.region ?? process.env.AWS_REGION ?? process.env.AWS_DEFAULT_REGION ?? "us-east-1"
 
+/** ResolveAuthInput — documented for Open MAGO Kit API/type reference. */
 export interface ResolveAuthInput {
   readonly apiKey?: string
   readonly credentials?: Credentials
   readonly profile?: string
 }
 
+/** ResolveAuthOptions — documented for Open MAGO Kit API/type reference. */
 export interface ResolveAuthOptions {
   readonly service?: string
   readonly name?: string

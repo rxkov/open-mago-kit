@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/ui/dialog.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useRenderer, useTerminalDimensions } from "@opentui/solid"
 import {
   batch,
@@ -21,18 +27,23 @@ import { useClipboard } from "../context/clipboard"
 import { useConfig, useNewDesigns } from "../config"
 import { copy, copyOnSelectRelease } from "../util/selection"
 
+/** DialogSize — documented for Open MAGO Kit API/type reference. */
 export type DialogSize = "medium" | "large" | "xlarge"
 
+/** DIALOG_INSET — documented for Open MAGO Kit API/type reference. */
 export const DIALOG_INSET = 3
 // List rows reserve a 1-cell gutter for the ▌ bar / ● marker.
+/** DIALOG_LIST_INSET — documented for Open MAGO Kit API/type reference. */
 export const DIALOG_LIST_INSET = DIALOG_INSET + 1
 
+/** dialogWidth — documented for Open MAGO Kit API/type reference. */
 export function dialogWidth(size: DialogSize) {
   if (size === "xlarge") return 116
   if (size === "large") return 88
   return 60
 }
 
+/** Dialog — documented for Open MAGO Kit API/type reference. */
 export function Dialog(
   props: ParentProps<{
     size?: DialogSize
@@ -89,6 +100,7 @@ export function Dialog(
   )
 }
 
+/** DialogHeader — documented for Open MAGO Kit API/type reference. */
 export function DialogHeader(
   props: ParentProps<{
     title?: JSX.Element
@@ -189,6 +201,7 @@ export function DialogLayout(
   )
 }
 
+/** DialogButton — documented for Open MAGO Kit API/type reference. */
 export type DialogButton = { label: string; run: () => void }
 
 /**
@@ -247,6 +260,7 @@ export function DialogBleed(props: ParentProps) {
   )
 }
 
+/** DialogFooterAction — documented for Open MAGO Kit API/type reference. */
 export type DialogFooterAction = {
   title: string
   /** Literal key label, e.g. "enter". */
@@ -268,12 +282,14 @@ export type DialogFooterActions = {
   primary?: DialogFooterAction[]
 }
 
+/** DialogFooterProps — documented for Open MAGO Kit API/type reference. */
 export type DialogFooterProps = ParentProps<{
   actions?: DialogFooterActions
   /** Side padding in cells, e.g. DIALOG_INSET or DIALOG_LIST_INSET. Omit when the parent already pads. */
   inset?: number
 }>
 
+/** DialogFooter — documented for Open MAGO Kit API/type reference. */
 export function DialogFooter(props: DialogFooterProps) {
   const dimensions = useTerminalDimensions()
   const shortcuts = Keymap.useShortcuts()
@@ -506,10 +522,12 @@ function init() {
   }
 }
 
+/** DialogContext — documented for Open MAGO Kit API/type reference. */
 export type DialogContext = ReturnType<typeof init>
 
 const ctx = createContext<DialogContext>()
 
+/** DialogProvider — documented for Open MAGO Kit API/type reference. */
 export function DialogProvider(props: ParentProps) {
   const value = init()
   const renderer = useRenderer()
@@ -551,6 +569,7 @@ export function DialogProvider(props: ParentProps) {
   )
 }
 
+/** useDialog — documented for Open MAGO Kit API/type reference. */
 export function useDialog() {
   const value = useContext(ctx)
   if (!value) {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/shell-panel.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, setSystemTime, test } from "bun:test"
 import { createRoot, createSignal } from "solid-js"
 import type { SessionActivityItem } from "@/session/composer/activity-chips"

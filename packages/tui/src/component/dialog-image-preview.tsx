@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-image-preview.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useTerminalDimensions } from "@opentui/solid"
 import { createMemo, createSignal } from "solid-js"
 import { Keymap } from "../context/keymap"
@@ -10,6 +16,7 @@ type ImagePreviewItem = Readonly<{
   mention?: Readonly<{ text: string }>
 }>
 
+/** DialogImagePreview — documented for Open MAGO Kit API/type reference. */
 export function DialogImagePreview(props: { images: readonly ImagePreviewItem[]; initial: number }) {
   const dialog = useDialog()
   const dimensions = useTerminalDimensions()

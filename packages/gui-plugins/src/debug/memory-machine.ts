@@ -1,4 +1,10 @@
 /**
+ * @file packages/gui-plugins/src/debug/memory-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Main's memory diagnostics. `on` writes one sample per interval to the run's JSONL file: `waiting` for the timer,
  * then `sampling` while the sample is collected and appended. A sample of an earlier attempt, or of a run that turned
  * off, writes nothing. `probing` lists the `WebContents.id`s whose renderer probe has not settled, across runs, so a
@@ -16,6 +22,7 @@ export type MemoryDiagnosticsState =
     }
   | { readonly status: "disposed" }
 
+/** MemoryDiagnosticsEvent — documented for Open MAGO Kit API/type reference. */
 export type MemoryDiagnosticsEvent =
   /** Whether diagnostics should run: the environment asks for them, or the debug bar's stored toggle does. */
   | { readonly type: "synced"; readonly enabled: boolean }
@@ -27,6 +34,7 @@ export type MemoryDiagnosticsEvent =
   | { readonly type: "sample.failed"; readonly attempt: number; readonly error: string }
   | { readonly type: "disposed" }
 
+/** MemoryDiagnosticsEffect — documented for Open MAGO Kit API/type reference. */
 export type MemoryDiagnosticsEffect =
   /** Opens the run's file and, where the platform has it, the heap snapshot signal. */
   | { readonly type: "log.start"; readonly run: number }
@@ -37,15 +45,18 @@ export type MemoryDiagnosticsEffect =
   | { readonly type: "sample.write"; readonly attempt: number; readonly line: string }
   | { readonly type: "sample.report"; readonly error: string }
 
+/** MemoryDiagnosticsTransition — documented for Open MAGO Kit API/type reference. */
 export type MemoryDiagnosticsTransition = {
   readonly state: MemoryDiagnosticsState
   readonly effects: readonly MemoryDiagnosticsEffect[]
 }
 
+/** createMemoryDiagnosticsState — documented for Open MAGO Kit API/type reference. */
 export function createMemoryDiagnosticsState(): MemoryDiagnosticsState {
   return { status: "off", issued: 0, probing: new Set() }
 }
 
+/** transitionMemoryDiagnostics — documented for Open MAGO Kit API/type reference. */
 export function transitionMemoryDiagnostics(
   state: MemoryDiagnosticsState,
   event: MemoryDiagnosticsEvent,
@@ -135,6 +146,7 @@ function stop(run: number): MemoryDiagnosticsEffect[] {
  */
 export type DebugBarVisibility = "hidden" | "shown" | "pinned"
 
+/** debugBarView — documented for Open MAGO Kit API/type reference. */
 export function debugBarView(
   bar: { readonly visible: boolean; readonly motion: boolean },
   memory: { readonly on: boolean } | undefined,

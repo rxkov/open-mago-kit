@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Layer } from "effect"
 import { GenerateHandler } from "./handlers/generate"
 import { VoiceHandler } from "./handlers/voice"
@@ -35,6 +41,7 @@ import { SpaceStore } from "./space-store"
 import { MigrationHandler } from "./handlers/migration"
 import { ConfigHandler } from "./handlers/config"
 
+/** handlers — documented for Open MAGO Kit API/type reference. */
 export const handlers = Layer.mergeAll(
   ServerHandler,
   DebugHandler,

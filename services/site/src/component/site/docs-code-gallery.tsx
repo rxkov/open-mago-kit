@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/docs-code-gallery.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, For, Show, type JSX } from "solid-js"
 import { CodeCollapse, CodeFrame, CodeLines, CopyButton } from "./code-frame"
 import { FileTree, FileTypeIcon } from "./file-type-icon"

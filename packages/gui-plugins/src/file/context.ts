@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/context.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createContext, useContext, type Accessor } from "solid-js"
 import type { Browser } from "@opencode/plugin/gui/browser"
 import type { Changes } from "@opencode/plugin/gui/review"
@@ -51,8 +57,10 @@ export interface FileShared {
   open(session: MountedSession, path: string, options?: OpenOptions): void
 }
 
+/** FileContext — documented for Open MAGO Kit API/type reference. */
 export const FileContext = createContext<FileShared>()
 
+/** useShared — documented for Open MAGO Kit API/type reference. */
 export function useShared() {
   const value = useContext(FileContext)
 

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/logo-walls.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { logoMetrics } from "~/component/site/logo-metrics"
 
 /**

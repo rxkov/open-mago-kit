@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/session-timeline.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, createMemo } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { SessionDocument } from "../document"
@@ -7,8 +13,10 @@ import type { TimelineDetail } from "./detail"
 import { createReactiveTimelineProjection, TimelineRow, type ReasoningMode } from "./projection"
 import { createSessionTimelineRowRenderer, type SessionUserPresentation } from "./session-timeline-row"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { SessionUserPresentation } from "./session-timeline-row"
 
+/** SessionTimelineProps — documented for Open MAGO Kit API/type reference. */
 export type SessionTimelineProps = {
   document: SessionDocument
   presentation?: Record<string, SessionUserPresentation | undefined>
@@ -22,6 +30,7 @@ export type SessionTimelineProps = {
   class?: string
 }
 
+/** SessionTimeline — documented for Open MAGO Kit API/type reference. */
 export function SessionTimeline(props: SessionTimelineProps) {
   const data = useData()
 

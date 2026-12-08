@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/footer.width.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Locale } from "../util/locale"
 import { stringWidth } from "../util/string-width"
 
@@ -7,6 +13,7 @@ type FooterAction = {
   expanded?: string
 }
 
+/** FooterStatuslineGroup — documented for Open MAGO Kit API/type reference. */
 export type FooterStatuslineGroup = {
   id:
     | "spinner"
@@ -23,6 +30,7 @@ export type FooterStatuslineGroup = {
   parts: Array<{ text: string; tone: "text" | "muted" | "agent" | "status" }>
 }
 
+/** footerStatuslinePolicy — documented for Open MAGO Kit API/type reference. */
 export function footerStatuslinePolicy(input: {
   width: number
   mono?: boolean

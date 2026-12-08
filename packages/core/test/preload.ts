@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/preload.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import fs from "fs"
 import os from "os"
 import path from "path"

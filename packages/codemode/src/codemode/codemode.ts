@@ -1,3 +1,9 @@
+/**
+ * @file packages/codemode/src/codemode/codemode.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { type Extension, isAsync, isConstructible } from "./extension.js"
 import { scanProgram, scanTools } from "./scan.js"
@@ -15,9 +21,13 @@ import {
   toBytes,
 } from "psychoscript/effect"
 
+/** SuspendError — documented for Open MAGO Kit API/type reference. */
 export const SuspendError: typeof Language.SuspendError = Language.SuspendError
+/** SuspendError — documented for Open MAGO Kit API/type reference. */
 export type SuspendError = Language.SuspendError
+/** export — documented for Open MAGO Kit API/type reference. */
 export { fromBytes, scanProgram, scanTools, SnapshotError, toBytes }
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { Snapshot, SnapshotHeader }
 
 /** A tool call admitted during an execution. */
@@ -48,6 +58,7 @@ export type ExecutionLimits = {
   readonly maxOutputBytes?: number
 }
 
+/** ResolvedExecutionLimits — documented for Open MAGO Kit API/type reference. */
 export type ResolvedExecutionLimits = {
   readonly timeoutMs: number | undefined
   readonly maxToolCalls: number | undefined
@@ -109,8 +120,10 @@ export type DataValue = Schema.Json
 
 /** Schema for a host tool input containing CodeMode source. */
 export const Input = Schema.Struct({ code: Schema.String })
+/** Input — documented for Open MAGO Kit API/type reference. */
 export type Input = typeof Input.Type
 
+/** DiagnosticKind — documented for Open MAGO Kit API/type reference. */
 export const DiagnosticKind = Schema.Literals([
   "ParseError",
   "UnsupportedSyntax",
@@ -127,6 +140,7 @@ export const DiagnosticKind = Schema.Literals([
 /** Stable categories produced by program, schema, tool, limit, and truncation diagnostics. */
 export type DiagnosticKind = typeof DiagnosticKind.Type
 
+/** Diagnostic — documented for Open MAGO Kit API/type reference. */
 export const Diagnostic = Schema.Struct({
   kind: DiagnosticKind,
   message: Schema.String,
@@ -137,6 +151,7 @@ export const Diagnostic = Schema.Struct({
 export type Diagnostic = typeof Diagnostic.Type
 
 const ToolCallSchema = Schema.Struct({ name: Schema.String })
+/** Success — documented for Open MAGO Kit API/type reference. */
 export const Success = Schema.Struct({
   ok: Schema.Literal(true),
   value: Schema.Json,
@@ -148,6 +163,7 @@ export const Success = Schema.Struct({
 /** Successful execution after the result has crossed the plain-data boundary. */
 export type Success = typeof Success.Type
 
+/** Failure — documented for Open MAGO Kit API/type reference. */
 export const Failure = Schema.Struct({
   ok: Schema.Literal(false),
   error: Diagnostic,

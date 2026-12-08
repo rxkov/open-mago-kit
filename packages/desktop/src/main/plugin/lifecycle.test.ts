@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/plugin/lifecycle.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, describe, expect, jest, test } from "bun:test"
 import { createDriver } from "../lifecycle/machine"
 import { createLifecycle, type Instance, type Revision } from "./lifecycle"

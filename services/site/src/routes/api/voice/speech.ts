@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/routes/api/voice/speech.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { APIEvent } from "@solidjs/start/server"
 import { z } from "zod"
 import { voiceMode } from "~/component/site/voice/flag"
@@ -7,6 +13,7 @@ import { voiceMode } from "~/component/site/voice/flag"
 const voice = process.env.VOICE_DEMO_VOICE ?? "SAz9YHcvj6GT2YYXdXww"
 const body = z.object({ text: z.string().trim().min(1).max(800) })
 
+/** POST — documented for Open MAGO Kit API/type reference. */
 export async function POST(event: APIEvent) {
   // Voice mode is off for launch (voice/flag.ts): no route, no model or speech calls.
   if (!voiceMode) return new Response("Not found", { status: 404 })

@@ -1,7 +1,14 @@
+/**
+ * @file packages/tui/src/context/program-status.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ProgramStatus, ProgramStatusKind } from "@opentui/core"
 import { createHash } from "node:crypto"
 import { createEffect, onCleanup } from "solid-js"
 
+/** PendingSession — documented for Open MAGO Kit API/type reference. */
 export type PendingSession = { id: string; title?: string } & (
   | { state: "blocked"; kind: ProgramStatusKind; message?: string }
   | { state: "working" }
@@ -14,6 +21,7 @@ const decoder = new TextDecoder()
 
 // Mirrors pending session state into OSC 7501 records: one root summary plus one child record per
 // pending session. Terminals drop working and blocked records when the process exits.
+/** createProgramStatus — documented for Open MAGO Kit API/type reference. */
 export function createProgramStatus(input: {
   renderer: { setProgramStatus(status: ProgramStatus): boolean }
   sessions: () => PendingSession[]
@@ -42,6 +50,7 @@ export function createProgramStatus(input: {
   onCleanup(() => send(ROOT, { state: "clear" }))
 }
 
+/** programStatusReports — documented for Open MAGO Kit API/type reference. */
 export function programStatusReports(sessions: PendingSession[]) {
   return new Map<string, ProgramStatus>([
     [ROOT, root(sessions)],

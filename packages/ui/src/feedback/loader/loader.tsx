@@ -1,7 +1,14 @@
+/**
+ * @file packages/ui/src/feedback/loader/loader.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { splitProps, type ComponentProps } from "solid-js"
 import { syncSpinPhase } from "../../hooks/spin-phase"
 import "./loader.css"
 
+/** Loader — documented for Open MAGO Kit API/type reference. */
 export function Loader(props: ComponentProps<"svg">) {
   const [local, rest] = splitProps(props, ["class", "classList", "width", "height"])
 

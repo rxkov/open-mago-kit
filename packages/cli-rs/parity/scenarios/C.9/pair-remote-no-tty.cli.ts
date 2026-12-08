@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.9/pair-remote-no-tty.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `pair --remote` for the first time without a terminal and without --yes: the warning, and exit 1. Nothing is
 // written and no tunnel is created.
 import { defineCli } from "../../cli/run"

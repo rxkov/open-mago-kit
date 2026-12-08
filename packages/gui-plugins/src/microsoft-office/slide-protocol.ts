@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/slide-protocol.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Method } from "./worker-rpc"
 
 /** The longest side a decoded picture keeps: enough for a full-width slide on a high-density screen. */
@@ -26,6 +32,7 @@ export type VectorBitmap = {
   readonly bitmap: ImageBitmap | undefined
 }
 
+/** SlidePainted — documented for Open MAGO Kit API/type reference. */
 export type SlidePainted =
   | {
       readonly kind: "painted"

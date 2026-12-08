@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/toast.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, sourceURL, story } from "../../stories/playwright/story"
 
 const toastModule = sourceURL(new URL("../../ui/src/feedback/toast/toast.tsx", import.meta.url))

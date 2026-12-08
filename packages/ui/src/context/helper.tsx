@@ -1,5 +1,12 @@
+/**
+ * @file packages/ui/src/context/helper.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createContext, createMemo, Show, useContext, type ParentProps, type Accessor } from "solid-js"
 
+/** createSimpleContext — documented for Open MAGO Kit API/type reference. */
 export function createSimpleContext<T, Props extends Record<string, any>>(
   input: {
     name: string

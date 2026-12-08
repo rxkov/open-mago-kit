@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/project/controller.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo } from "solid-js"
 import { useDirectoryPicker } from "@/workspaces/selection/picker"
 import { type ServerCtx, useGlobal } from "@/runtime/server/runtime"
@@ -10,6 +16,7 @@ import { workspaceSelectionDestination } from "@/workspaces/paths"
 import { useTabs } from "@/shell/tabs/tabs"
 import type { PromptProjectControls, PromptServer } from "./selector"
 
+/** createComposerProjectControls — documented for Open MAGO Kit API/type reference. */
 export function createComposerProjectControls(props: { draftId: string; worktree: () => string }) {
   const servers = useServers()
   const serverSDK = useServerSDK()

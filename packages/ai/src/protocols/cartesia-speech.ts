@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/cartesia-speech.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { classifyProviderFailure } from "../provider-error.js"
 import { Framing } from "../route/framing.js"
@@ -9,9 +15,13 @@ import { ProviderShared, optionalNull } from "./shared.js"
 import { SpeechStream } from "./utils/speech-stream.js"
 
 const route = MediaProtocol.identity({ id: "cartesia-speech", name: "Cartesia", provider: "cartesia" })
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.cartesia.ai"
+/** API_VERSION — documented for Open MAGO Kit API/type reference. */
 export const API_VERSION = "2026-08-14"
+/** BYTES_PATH — documented for Open MAGO Kit API/type reference. */
 export const BYTES_PATH = "/tts/bytes"
+/** SSE_PATH — documented for Open MAGO Kit API/type reference. */
 export const SSE_PATH = "/tts/sse"
 const DEFAULT_SAMPLE_RATE = 44100
 const DEFAULT_BIT_RATE = 128000
@@ -20,8 +30,10 @@ const DEFAULT_BIT_RATE = 128000
 // 1. Public model input
 // ---------------------------------------------------------------------------
 
+/** CartesiaEncoding — documented for Open MAGO Kit API/type reference. */
 export type CartesiaEncoding = SpeechStream.PcmEncoding
 
+/** CartesiaSpeechOptions — documented for Open MAGO Kit API/type reference. */
 export type CartesiaSpeechOptions = {
   readonly sampleRate?: 8000 | 16000 | 22050 | 24000 | 44100 | 48000
   readonly bitRate?: 32000 | 64000 | 96000 | 128000 | 192000
@@ -33,6 +45,7 @@ export type CartesiaSpeechOptions = {
   readonly pronunciation_dict_id?: string
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = SpeechRequest<SpeechModel<CartesiaSpeechOptions>>
 
 // ---------------------------------------------------------------------------
@@ -156,6 +169,7 @@ const finish = Effect.fnUntraced(function* (state: State, context: MediaProtocol
 // 7. Protocol and route
 // ---------------------------------------------------------------------------
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = MediaProtocol.stream<Request, SpeechEvent, string | Uint8Array, State>(route, {
   unsupported: ["instructions"],
   body: { from: fromRequest },
@@ -165,6 +179,7 @@ export const protocol = MediaProtocol.stream<Request, SpeechEvent, string | Uint
   finish,
 })
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = (input: MediaRoute.ModelInput) =>
   SpeechModel.fromRoute<CartesiaSpeechOptions, string | Uint8Array, State>(
     {
@@ -176,6 +191,7 @@ export const model = (input: MediaRoute.ModelInput) =>
     input,
   )
 
+/** CartesiaSpeech — documented for Open MAGO Kit API/type reference. */
 export const CartesiaSpeech = {
   protocol,
   model,

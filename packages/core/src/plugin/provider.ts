@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { AmazonBedrockPlugin } from "./provider/amazon-bedrock.js"
 import { AzurePlugin } from "./provider/azure.js"
 import { CerebrasPlugin } from "./provider/cerebras.js"
@@ -30,6 +36,7 @@ import { XAIPlugin } from "./provider/xai.js"
 import { ZenmuxPlugin } from "./provider/zenmux.js"
 import type { PluginInternal } from "./internal.js"
 
+/** ProviderPlugins — documented for Open MAGO Kit API/type reference. */
 export const ProviderPlugins: PluginInternal.InternalPlugin[] = [
   AmazonBedrockPlugin,
   AzurePlugin,

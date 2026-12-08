@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider-model.types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   Anthropic,
   Google,

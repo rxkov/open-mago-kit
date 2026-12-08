@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/mcp/add.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { EOL } from "node:os"
 import path from "node:path"
 import { readFile, stat, writeFile } from "node:fs/promises"
@@ -37,6 +43,7 @@ export default Runtime.handler(
   }),
 )
 
+/** resolveConfigPath — documented for Open MAGO Kit API/type reference. */
 export async function resolveConfigPath(directory: string) {
   const candidates = [
     path.join(directory, "opencode.json"),

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/layout/project-icon.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   displayName,
   getProjectAvatarGenerated,
@@ -15,6 +21,7 @@ type ProjectIconProps = Omit<ProjectAvatarProps, "fallback" | "src" | "variant">
   icon?: LocalProject["icon"]
 }
 
+/** ProjectIcon — documented for Open MAGO Kit API/type reference. */
 export function ProjectIcon(props: ProjectIconProps) {
   const [local, rest] = splitProps(props, ["project", "fallback", "icon"])
   const icon = () => local.icon ?? local.project.icon

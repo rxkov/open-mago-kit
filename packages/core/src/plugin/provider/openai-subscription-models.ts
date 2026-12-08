@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/openai-subscription-models.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as OpenAISubscriptionModels from "./openai-subscription-models.js"
 
 import { Event } from "@opencode/schema/config"

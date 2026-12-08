@@ -1,5 +1,12 @@
+/**
+ * @file services/site/src/i18n/content/da.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ContentOverlay } from "./source"
 
+/** content — documented for Open MAGO Kit API/type reference. */
 export const content = {
   products: {
     desktop: {

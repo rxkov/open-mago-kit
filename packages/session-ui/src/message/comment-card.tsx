@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/message/comment-card.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, Match, onCleanup, onMount, Show, Switch } from "solid-js"
 import { FileIcon } from "@opencode/ui/file-icon"
 import { Icon } from "@opencode/ui/icon"
@@ -15,6 +21,7 @@ export type CommentCardTarget =
   | { type: "note"; label: string; icon: string; title?: string; subtitle?: string }
   | { type: "quote"; text: string; source?: { label: string; icon: string } }
 
+/** commentCardTarget — documented for Open MAGO Kit API/type reference. */
 export function commentCardTarget(
   comment:
     | { type?: "file"; path: string; selection?: { startLine: number; endLine: number } }
@@ -33,12 +40,14 @@ const QUOTE_PREVIEW_LENGTH = 200
 
 const QUOTE_TOOLTIP_LENGTH = 600
 
+/** quoteTooltip — documented for Open MAGO Kit API/type reference. */
 export function quoteTooltip(quote: { text: string; comment?: string }) {
   const text = quote.text.length > QUOTE_TOOLTIP_LENGTH ? `${quote.text.slice(0, QUOTE_TOOLTIP_LENGTH)}…` : quote.text
 
   return quote.comment ? `${quote.comment}\n\n${text}` : text
 }
 
+/** CommentCard — documented for Open MAGO Kit API/type reference. */
 export function CommentCard(props: {
   comment: string
   target: CommentCardTarget

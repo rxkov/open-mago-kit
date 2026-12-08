@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/editor/actions.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { createStore } from "solid-js/store"
 import { Skill } from "@opencode/schema/skill"

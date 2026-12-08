@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/aisdk.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as AISDK from "./aisdk.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -51,6 +57,7 @@ type ToolResultContent = Extract<AssistantContent[number], { type: "tool-result"
 
 const decodeJsonRecord = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Record(Schema.String, Schema.Json)))
 
+/** SDKEvent — documented for Open MAGO Kit API/type reference. */
 export interface SDKEvent {
   readonly model: RuntimeInfo
   readonly package: string
@@ -58,6 +65,7 @@ export interface SDKEvent {
   sdk?: SDK
 }
 
+/** LanguageEvent — documented for Open MAGO Kit API/type reference. */
 export interface LanguageEvent {
   readonly model: RuntimeInfo
   readonly sdk: SDK
@@ -235,6 +243,7 @@ function throughMiddleware(
 
 const HEADER_TIMEOUT_MESSAGE = "Response headers timed out"
 
+/** InitError — documented for Open MAGO Kit API/type reference. */
 export class InitError extends Schema.TaggedError<InitError>()("AISDK.InitError", {
   providerID: Provider.ID,
   cause: Schema.Defect(),
@@ -244,6 +253,7 @@ function initError(providerID: Provider.ID) {
   return Effect.catchCause((cause) => Effect.fail(new InitError({ providerID, cause: Cause.squash(cause) })))
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly hook: {
     readonly sdk: (
@@ -259,8 +269,10 @@ export interface Interface {
   readonly model: (model: RuntimeInfo) => Effect.Effect<LanguageModel, InitError>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/AISDK") {}
 
+/** locationLayer — documented for Open MAGO Kit API/type reference. */
 export const locationLayer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -1060,4 +1072,5 @@ function providerErrorMessage(error: APICallError) {
   return error.message.trim() !== "" ? error.message : (message ?? (code === undefined ? prefix : `${prefix}: ${code}`))
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({ service: Service, layer: locationLayer, deps: [httpFetch] })

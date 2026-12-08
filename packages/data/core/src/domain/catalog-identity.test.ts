@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/domain/catalog-identity.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { catalogIdentity } from "./catalog-identity"
 

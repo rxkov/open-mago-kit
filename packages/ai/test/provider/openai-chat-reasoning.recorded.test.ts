@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/openai-chat-reasoning.recorded.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
 import { ai, LLMEvent, LLMResponse } from "../../src/effect.js"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/test/layout-audit/harness.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { orthogonalPathPoints, segmentBetween, type DiagramPoint } from "../../core/geometry.js"
 import { SpatialIndex, spatialPathClaim, spatialRectClaim } from "../../core/spatial.js"
 import { diagramTextWidth } from "../../core/text.js"
@@ -14,8 +20,10 @@ import type { StateTransitionRenderPlan } from "../../state/routing.js"
 import { isHiddenCompositeMarker } from "../../state/visible-model.js"
 import { layoutFixtures, type LayoutFixture } from "./fixtures.js"
 
+/** auditViewports — documented for Open MAGO Kit API/type reference. */
 export const auditViewports = [60, 80, 120] as const
 
+/** LayoutMetrics — documented for Open MAGO Kit API/type reference. */
 export type LayoutMetrics = {
   width: number
   height: number
@@ -27,6 +35,7 @@ export type LayoutMetrics = {
   overflow: number
 }
 
+/** LayoutAudit — documented for Open MAGO Kit API/type reference. */
 export type LayoutAudit = {
   fixture: LayoutFixture
   viewport: (typeof auditViewports)[number]
@@ -437,10 +446,12 @@ function auditState(fixture: LayoutFixture, viewport: (typeof auditViewports)[nu
   return { fixture, viewport, output, metrics: metrics(size.width, size.height, routes, viewport), violations }
 }
 
+/** auditFixture — documented for Open MAGO Kit API/type reference. */
 export function auditFixture(fixture: LayoutFixture, viewport: (typeof auditViewports)[number] = 120): LayoutAudit {
   return fixture.kind === "flowchart" ? auditFlowchart(fixture, viewport) : auditState(fixture, viewport)
 }
 
+/** auditAllFixtures — documented for Open MAGO Kit API/type reference. */
 export function auditAllFixtures(): LayoutAudit[] {
   return layoutFixtures().flatMap((fixture, index) => {
     if (fixture.curated) return auditViewports.map((viewport) => auditFixture(fixture, viewport))
@@ -457,6 +468,7 @@ function percentile(values: readonly number[], ratio: number): number {
   return [...values].sort((left, right) => left - right)[Math.ceil(values.length * ratio) - 1] ?? 0
 }
 
+/** summarizeAudits — documented for Open MAGO Kit API/type reference. */
 export function summarizeAudits(audits: readonly LayoutAudit[]) {
   const summarize = (selected: readonly LayoutAudit[]) => ({
     runs: selected.length,
@@ -513,6 +525,7 @@ export function summarizeAudits(audits: readonly LayoutAudit[]) {
   }
 }
 
+/** worstAudits — documented for Open MAGO Kit API/type reference. */
 export function worstAudits(audits: readonly LayoutAudit[], metric: keyof LayoutMetrics, limit = 10): LayoutAudit[] {
   return [...audits]
     .sort(

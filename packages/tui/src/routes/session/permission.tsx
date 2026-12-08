@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/permission.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createStore } from "solid-js/store"
 import { createMemo, For, Match, Show, Switch } from "solid-js"
 import { Portal, useRenderer, useTerminalDimensions, type JSX } from "@opentui/solid"
@@ -110,6 +116,7 @@ function EditBody(props: { file?: string; diff?: string; patch?: string }) {
   )
 }
 
+/** PermissionPrompt — documented for Open MAGO Kit API/type reference. */
 export function PermissionPrompt(props: { request: PermissionRequest; directory?: string }) {
   const data = useData()
   const toast = useToast()
@@ -265,6 +272,7 @@ export function PermissionPrompt(props: { request: PermissionRequest; directory?
   )
 }
 
+/** permissionSemanticLabel — documented for Open MAGO Kit API/type reference. */
 export function permissionSemanticLabel(action: string, title?: string) {
   return `Permission required: ${title ?? action}`
 }
@@ -404,6 +412,7 @@ function RejectPrompt(props: {
   )
 }
 
+/** SessionQuestion — documented for Open MAGO Kit API/type reference. */
 export function SessionQuestion<const T extends Record<string, string>>(props: {
   title: string
   semanticLabel?: string

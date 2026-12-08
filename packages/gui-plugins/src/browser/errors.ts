@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/errors.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Browser } from "@opencode/plugin-browser/rpc"
 import { CAPTURE_DEADLINE_MS, FULL_PAGE_DEADLINE_MS } from "./capture"
 import { FileVerificationError } from "./file-verification"
@@ -92,10 +98,12 @@ export function keepsOpenedTab(error: Error, origin: "agent" | "user") {
   return origin === "user" && !(error instanceof CodedError) && pageReports(error)
 }
 
+/** missingArtifact — documented for Open MAGO Kit API/type reference. */
 export function missingArtifact() {
   return new CodedError(Browser.FailureCode.previewUnavailable, "This artifact is no longer available on this session’s server.")
 }
 
+/** protocolError — documented for Open MAGO Kit API/type reference. */
 export function protocolError(method: string, cause: unknown) {
   const detail = message(cause)
 
@@ -135,6 +143,7 @@ export function protocolError(method: string, cause: unknown) {
   return new Error(text, { cause })
 }
 
+/** browserFailure — documented for Open MAGO Kit API/type reference. */
 export function browserFailure(action: Browser.Action, cause: unknown): Extract<Browser.Outcome, { type: "failure" }> {
   if (cause instanceof FileVerificationError) return { type: "failure", code: cause._tag, message: cause.message }
   const detail = message(cause, 1_700)

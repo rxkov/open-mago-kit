@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/reference.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Reference from "./reference.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -10,18 +16,27 @@ import { RepositoryCache } from "./repository-cache.js"
 import { AbsolutePath } from "./schema.js"
 import { State } from "./state.js"
 
+/** LocalSource — documented for Open MAGO Kit API/type reference. */
 export const LocalSource = Reference.LocalSource
+/** LocalSource — documented for Open MAGO Kit API/type reference. */
 export type LocalSource = Reference.LocalSource
 
+/** GitSource — documented for Open MAGO Kit API/type reference. */
 export const GitSource = Reference.GitSource
+/** GitSource — documented for Open MAGO Kit API/type reference. */
 export type GitSource = Reference.GitSource
 
+/** Source — documented for Open MAGO Kit API/type reference. */
 export const Source = Reference.Source
+/** Source — documented for Open MAGO Kit API/type reference. */
 export type Source = Reference.Source
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Event } from "@opencode/schema/reference"
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Reference.Info
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = Reference.Info
 
 type Data = {
@@ -35,10 +50,12 @@ type Editor = {
   get(name: string): Source | undefined
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   readonly list: () => Effect.Effect<Info[]>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Reference") {}
 
 const layer = Layer.effect(
@@ -122,6 +139,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

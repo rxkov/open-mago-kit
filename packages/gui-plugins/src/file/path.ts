@@ -1,6 +1,13 @@
+/**
+ * @file packages/gui-plugins/src/file/path.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { encodeFilePath } from "@opencode/util/path"
 import type { Files } from "@opencode/plugin/gui"
 
+/** pathToFileUrl — documented for Open MAGO Kit API/type reference. */
 export function pathToFileUrl(filepath: string): string {
   return `file://${encodeFilePath(filepath)}`
 }
@@ -8,10 +15,13 @@ export function pathToFileUrl(filepath: string): string {
 /** A file tab id is "//" and the encoded path, so its stored key stays the `file://<path>` it was before plugins. */
 export const fileTabId = (file: Files, path: string) => `//${encodeFilePath(file.resolve(path))}`
 
+/** fileTabPath — documented for Open MAGO Kit API/type reference. */
 export const fileTabPath = (file: Files, id: string) => file.resolve(`file:${id}`)
 
+/** isFileTab — documented for Open MAGO Kit API/type reference. */
 export const isFileTab = (id: string) => id.startsWith("//")
 
+/** resolveOpenInAppPath — documented for Open MAGO Kit API/type reference. */
 export function resolveOpenInAppPath(root: string, path: string) {
   if (!path) return root
 
@@ -29,6 +39,7 @@ export function resolveOpenInAppPath(root: string, path: string) {
   return `${root.replace(/[\\/]+$/, "")}${separator}${windowsRoot ? relative.replaceAll(separator === "\\" ? "/" : "\\", separator) : relative}`
 }
 
+/** openInAppParentPath — documented for Open MAGO Kit API/type reference. */
 export function openInAppParentPath(path: string) {
   const value = path.replace(/[\\/]+$/, "")
   const index = Math.max(value.lastIndexOf("/"), value.lastIndexOf("\\"))

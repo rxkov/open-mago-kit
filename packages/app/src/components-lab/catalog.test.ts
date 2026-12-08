@@ -1,11 +1,20 @@
+/**
+ * @file packages/app/src/components-lab/catalog.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { choice, knob, text, toggle } from "knobs"
 import { knobArgs, labEntry, labFields, stateArgs } from "./catalog"
 
 const source = `
 export default { title: "Lab/Docks" }
+/** Empty — documented for Open MAGO Kit API/type reference. */
 export const Empty = {}
+/** QueueThree — documented for Open MAGO Kit API/type reference. */
 export const QueueThree = { name: "Queue 3", args: { queued: 3 } }
+/** Answered — documented for Open MAGO Kit API/type reference. */
 export const Answered = { args: { queued: 2, question: false } }
 `
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/oracle/P.3-mermaid.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-ORACLE for P.3: every Mermaid source in the merman tests, rendered by the TypeScript plugin's own code-block
 // renderer (`createMermaidCodeBlockRenderer`, as `plugin.ts` registers it) with the `opencode` dark palette at a
 // few terminal widths. Writes parity/fixtures/P.3/corpus.json; crates/mermaid/tests/all/oracle.rs renders the same

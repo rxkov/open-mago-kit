@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/layout-audit.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { auditAllFixtures, auditFixture, summarizeAudits, worstAudits } from "./test/layout-audit/harness.js"
 import { layoutFixtures } from "./test/layout-audit/fixtures.js"

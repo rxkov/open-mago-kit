@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as AnthropicMessages from "./anthropic-messages.js"
 export * as BedrockConverse from "./bedrock-converse.js"
 export * as CloudflareRunDecisions from "./cloudflare-run-decisions.js"

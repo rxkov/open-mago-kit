@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/markdown-pages.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { changelogEntryPageMarkdown, changelogMarkdown } from "~/lib/changelog-markdown"
 import { domMarkdown } from "~/lib/dom-markdown"
 import { homeMarkdown } from "~/lib/home-markdown"
@@ -20,4 +26,5 @@ export const markdownPages = {
   changelogEntryPageMarkdown,
 }
 
+/** MarkdownPages — documented for Open MAGO Kit API/type reference. */
 export type MarkdownPages = typeof markdownPages

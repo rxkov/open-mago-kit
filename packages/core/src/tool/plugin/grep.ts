@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/grep.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as GrepTool from "./grep.js"
 
 import type { Context } from "@opencode/plugin/effect/plugin"
@@ -12,8 +18,10 @@ import { Ripgrep } from "../../ripgrep.js"
 import { RelativePath } from "../../schema.js"
 import { ToolSearch } from "../search.js"
 
+/** name — documented for Open MAGO Kit API/type reference. */
 export const name = "grep"
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = Schema.Struct({
   pattern: FileSystem.GrepInput.fields.pattern
     .check(Schema.isMinLength(1, { message: "Pattern must not be empty" }))
@@ -37,6 +45,7 @@ export const Input = Schema.Struct({
   }),
 })
 
+/** Output — documented for Open MAGO Kit API/type reference. */
 export const Output = Schema.Array(FileSystem.Match)
 type EncodedOutput = typeof Output.Encoded
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/perf/fixtures/events.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { OpenCodeEvent } from "@opencode/client/promise"
 import type { Page } from "@playwright/test"
 

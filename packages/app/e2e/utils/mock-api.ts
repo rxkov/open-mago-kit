@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/utils/mock-api.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Predicate, Schema, SchemaGetter } from "effect"
 import { HttpApi, HttpApiEndpoint, HttpApiGroup, HttpApiSchema } from "effect/http-api"
 import { PersistentPty } from "@opencode/schema/persistent-pty"
@@ -48,48 +54,57 @@ const PtyParams = { ptyID: Pty.ID }
 
 const NoContent = HttpApiSchema.NoContent
 
+/** MockNotFound — documented for Open MAGO Kit API/type reference. */
 export class MockNotFound extends Schema.TaggedError<MockNotFound>()("MockNotFound", {
   message: Schema.String,
 }) {}
 
+/** MockBadRequest — documented for Open MAGO Kit API/type reference. */
 export class MockBadRequest extends Schema.TaggedError<MockBadRequest>()("MockBadRequest", {
   message: Schema.String,
 }) {}
 
+/** MockInternal — documented for Open MAGO Kit API/type reference. */
 export class MockInternal extends Schema.TaggedError<MockInternal>()("MockInternal", {
   message: Schema.String,
 }) {}
 
 // The server's error for an unknown shell command; the timeline shows that shell's output as missing.
+/** MockShellNotFound — documented for Open MAGO Kit API/type reference. */
 export class MockShellNotFound extends Schema.TaggedError<MockShellNotFound>()("ShellNotFoundError", {
   id: Schema.String,
   message: Schema.String,
 }) {}
 
 // The server's error for an unknown PTY, or one owned by another workspace.
+/** MockPtyNotFound — documented for Open MAGO Kit API/type reference. */
 export class MockPtyNotFound extends Schema.TaggedError<MockPtyNotFound>()("PtyNotFoundError", {
   ptyID: Schema.String,
   message: Schema.String,
 }) {}
 
 // The server's error when a service it needs, such as the opencode-pty daemon, cannot run.
+/** MockServiceUnavailable — documented for Open MAGO Kit API/type reference. */
 export class MockServiceUnavailable extends Schema.TaggedError<MockServiceUnavailable>()("ServiceUnavailableError", {
   message: Schema.String,
   service: Schema.optional(Schema.String),
 }) {}
 
 // The server's error for a feature the connected opencode-pty daemon lacks, such as `rename`.
+/** MockPtyFeatureUnsupported — documented for Open MAGO Kit API/type reference. */
 export class MockPtyFeatureUnsupported extends Schema.TaggedError<MockPtyFeatureUnsupported>()(
   "PtyFeatureUnsupportedError",
   { feature: Schema.String, message: Schema.String },
 ) {}
 
 // The server's error for a request without its password.
+/** MockUnauthorized — documented for Open MAGO Kit API/type reference. */
 export class MockUnauthorized extends Schema.TaggedError<MockUnauthorized>()("UnauthorizedError", {
   message: Schema.String,
 }) {}
 
 // A mutation the scenario did not configure a handler for.
+/** MockUnsupported — documented for Open MAGO Kit API/type reference. */
 export class MockUnsupported extends Schema.TaggedError<MockUnsupported>()("MockUnsupported", {
   message: Schema.String,
 }) {}
@@ -595,4 +610,5 @@ const Group = HttpApiGroup.make("mock")
     }),
   )
 
+/** MockApi — documented for Open MAGO Kit API/type reference. */
 export const MockApi = HttpApi.make("mock").add(Group)

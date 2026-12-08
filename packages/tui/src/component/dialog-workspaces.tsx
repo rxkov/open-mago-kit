@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-workspaces.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useTerminalDimensions } from "@opentui/solid"
 import { TextAttributes } from "@opentui/core"
 import { createEffect, createMemo, createResource, createSignal, onCleanup, onMount, Show } from "solid-js"
@@ -20,6 +26,7 @@ import type { WorktreeListOutput } from "@opencode/client"
 import { useRoute } from "../context/route"
 import { DialogWorktreeName } from "./dialog-worktree-name"
 
+/** WorkspaceSelection — documented for Open MAGO Kit API/type reference. */
 export type WorkspaceSelection =
   | { type: "directory"; directory: string; subdirectory: boolean }
   | { type: "new"; name: string }
@@ -36,6 +43,7 @@ type DialogWorkspacesProps = {
   initialRemoving?: string
 }
 
+/** DialogWorkspaces — documented for Open MAGO Kit API/type reference. */
 export function DialogWorkspaces(props: DialogWorkspacesProps) {
   const dialog = useDialog()
   const client = useClient()

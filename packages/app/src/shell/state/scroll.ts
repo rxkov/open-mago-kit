@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/state/scroll.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createStore, produce } from "solid-js/store"
 import {
   INITIAL_SCROLL_PERSISTENCE_STATE,
@@ -7,6 +13,7 @@ import {
   type ScrollPersistenceEvent,
 } from "./scroll-machine"
 
+/** SessionScroll — documented for Open MAGO Kit API/type reference. */
 export type SessionScroll = {
   x: number
   y: number
@@ -20,6 +27,7 @@ type Options = {
   onFlush: (sessionKey: string, scroll: ScrollMap) => void
 }
 
+/** createScrollPersistence — documented for Open MAGO Kit API/type reference. */
 export function createScrollPersistence(opts: Options) {
   const wait = opts.debounceMs ?? 200
   const [cache, setCache] = createStore<Record<string, ScrollMap>>({})

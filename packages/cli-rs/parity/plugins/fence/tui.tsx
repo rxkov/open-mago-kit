@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/plugins/fence/tui.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The Pr `fence` test plugin, TypeScript side: a Markdown code-block renderer for `parity` fences that draws each
 // line of the fence after a label. parity/scenarios/Pr/fence.app.ts loads this directory through the cli.json
 // `plugins` entry; the Rust TUI skips that entry and registers its Rust twin, a renderer claim of the fence

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/sheet.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type JSX, onCleanup, onMount } from "solid-js"
 import { detectPlatform } from "~/lib/platform"
 import { touchDevice } from "~/lib/user-agent"
@@ -5,6 +11,7 @@ import { onCloseMenus } from "./menu-open"
 import type { SheetControl } from "./sheet-motion"
 import "./sheet.css"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { SheetControl } from "./sheet-motion"
 
 /** Touch phones and tablets get sheets, with the device preview's platform. */

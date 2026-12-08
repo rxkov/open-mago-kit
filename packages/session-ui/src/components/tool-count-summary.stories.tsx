@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/tool-count-summary.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { createEffect } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -74,11 +80,13 @@ export default {
   },
 }
 
+/** Exploring — documented for Open MAGO Kit API/type reference. */
 export const Exploring = {
   args: { reads: 2, searches: 1, lists: 0, active: true },
   render: (args: Counts) => <ContextProgress {...args} />,
 }
 
+/** Completed — documented for Open MAGO Kit API/type reference. */
 export const Completed = {
   args: { reads: 5, searches: 3, lists: 1, active: false },
   render: (args: Counts) => (

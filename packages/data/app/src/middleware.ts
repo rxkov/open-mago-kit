@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/middleware.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMiddleware } from "@solidjs/start/middleware"
 import {
   compareMarkdown,

@@ -1,4 +1,11 @@
+/**
+ * @file packages/ai/src/testing.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as TestLLM from "./testing.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { compileRequest } from "./route/client.js"
 
 import {
@@ -21,16 +28,19 @@ import {
 } from "./schema/index.js"
 import { Context, Deferred, Effect, Latch, Layer, Queue, Scope, Stream } from "effect"
 
+/** Response — documented for Open MAGO Kit API/type reference. */
 export type Response =
   | readonly LLMEvent[]
   | Stream.Stream<LLMEvent, AIError>
   | CompactionResponse
   | CompactionCheckpointResponse
 
+/** Gate — documented for Open MAGO Kit API/type reference. */
 export type Gate = Readonly<{ started: Effect.Effect<void>; release: Effect.Effect<void> }>
 
 type ClientInterface = Context.Service.Shape<typeof LLMClient.Service>
 
+/** Responder — documented for Open MAGO Kit API/type reference. */
 export type Responder = (request: LLMRequest) => Response
 
 interface Controls {
@@ -46,16 +56,20 @@ interface Controls {
   readonly gate: () => Effect.Effect<Gate, never, Scope.Scope>
 }
 
+/** TestInterface — documented for Open MAGO Kit API/type reference. */
 export interface TestInterface extends ClientInterface, Controls {}
 
+/** Test — documented for Open MAGO Kit API/type reference. */
 export class Test extends Context.Service<Test, TestInterface>()("@opencode/ai/TestLLM/Test") {}
 
+/** LayerOptions — documented for Open MAGO Kit API/type reference. */
 export interface LayerOptions {
   readonly transformRequest?: (request: LLMRequest) => LLMRequest
   /** Used after the one-shot response queue is exhausted. Omit to defect on unexpected requests. */
   readonly fallback?: Response
 }
 
+/** complete — documented for Open MAGO Kit API/type reference. */
 export const complete = (
   options: {
     readonly reason: FinishReasonDetails
@@ -75,8 +89,10 @@ export const complete = (
   LLMEvent.finish({ reason: options.reason, providerMetadata: options.providerMetadata }),
 ]
 
+/** stop — documented for Open MAGO Kit API/type reference. */
 export const stop = (...events: readonly LLMEvent[]) => complete({ reason: { normalized: "stop" } }, ...events)
 
+/** toolCalls — documented for Open MAGO Kit API/type reference. */
 export const toolCalls = (...events: readonly LLMEvent[]) =>
   complete({ reason: { normalized: "tool-calls" } }, ...events)
 
@@ -86,19 +102,24 @@ const textEvents = (value: string, id: string) => [
   LLMEvent.textEnd({ id }),
 ]
 
+/** text — documented for Open MAGO Kit API/type reference. */
 export const text = (value: string, id: string) => stop(...textEvents(value, id))
 
+/** textWithUsage — documented for Open MAGO Kit API/type reference. */
 export const textWithUsage = (value: string, id: string, inputTokens: number) =>
   complete(
     { reason: { normalized: "stop" }, usage: { inputTokens, nonCachedInputTokens: inputTokens } },
     ...textEvents(value, id),
   )
 
+/** toolCall — documented for Open MAGO Kit API/type reference. */
 export const toolCall = (id: string, name: string, input: unknown) => toolCalls(LLMEvent.toolCall({ id, name, input }))
 
+/** failAfter — documented for Open MAGO Kit API/type reference. */
 export const failAfter = (error: AIError, ...events: readonly LLMEvent[]) =>
   Stream.fromIterable(events).pipe(Stream.concat(Stream.fail(error)))
 
+/** hangAfter — documented for Open MAGO Kit API/type reference. */
 export const hangAfter = (...events: readonly LLMEvent[]) => Stream.concat(Stream.fromIterable(events), Stream.never)
 
 const make = (options: LayerOptions) =>

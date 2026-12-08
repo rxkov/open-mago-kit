@@ -1,7 +1,14 @@
+/**
+ * @file packages/core/src/effect/keyed-mutex.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as KeyedMutex from "./keyed-mutex.js"
 
 import { Effect, Semaphore } from "effect"
 
+/** KeyedMutex — documented for Open MAGO Kit API/type reference. */
 export interface KeyedMutex<in Key> {
   readonly size: Effect.Effect<number>
   readonly withLock: (key: Key) => <A, E, R>(effect: Effect.Effect<A, E, R>) => Effect.Effect<A, E, R>

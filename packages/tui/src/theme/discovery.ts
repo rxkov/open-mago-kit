@@ -1,6 +1,13 @@
+/**
+ * @file packages/tui/src/theme/discovery.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { readdir, readFile } from "node:fs/promises"
 import path from "node:path"
 
+/** discoverThemes — documented for Open MAGO Kit API/type reference. */
 export async function discoverThemes(directories: string[]) {
   const result: Record<string, unknown> = {}
   for (const directory of directories) {

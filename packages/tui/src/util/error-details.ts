@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/util/error-details.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function errorDetails(input: { title: string; error: string; context?: string; diagnosticRef?: string }) {
   const text = [
     input.title,

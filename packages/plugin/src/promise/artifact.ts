@@ -1,7 +1,14 @@
+/**
+ * @file packages/plugin/src/promise/artifact.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Artifact } from "@opencode/schema/artifact"
 import type { Session } from "@opencode/schema/session"
 import type { Transform } from "./registration.js"
 
+/** ArtifactProviderCreateInput — documented for Open MAGO Kit API/type reference. */
 export interface ArtifactProviderCreateInput {
   readonly id: Artifact.ID
   readonly title: string
@@ -10,6 +17,7 @@ export interface ArtifactProviderCreateInput {
   readonly sessionID?: Session.ID
 }
 
+/** ArtifactProviderUpdateInput — documented for Open MAGO Kit API/type reference. */
 export interface ArtifactProviderUpdateInput {
   readonly title: string
   readonly entry: string
@@ -17,10 +25,12 @@ export interface ArtifactProviderUpdateInput {
   readonly sessionID?: Session.ID
 }
 
+/** ArtifactProviderResult — documented for Open MAGO Kit API/type reference. */
 export interface ArtifactProviderResult {
   readonly url?: string
 }
 
+/** ArtifactProviderDefinition — documented for Open MAGO Kit API/type reference. */
 export interface ArtifactProviderDefinition {
   readonly id: string
   readonly name: string
@@ -42,6 +52,7 @@ export interface ArtifactProviderDefinition {
   readonly delete: (id: Artifact.ID, context: { readonly signal: AbortSignal }) => Promise<void>
 }
 
+/** ArtifactEditor — documented for Open MAGO Kit API/type reference. */
 export interface ArtifactEditor {
   add(definition: ArtifactProviderDefinition): void
   remove(id: string): void
@@ -51,6 +62,7 @@ export interface ArtifactEditor {
   }
 }
 
+/** ExperimentalArtifactDomain — documented for Open MAGO Kit API/type reference. */
 export interface ExperimentalArtifactDomain {
   readonly transform: Transform<ArtifactEditor>
   readonly reload: () => Promise<void>

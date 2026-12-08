@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/plugin/session-search.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigSessionSearchPlugin from "./session-search.js"
 
 import { define } from "@opencode/plugin/effect/plugin"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/commands/suspend-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The hold behind `keybinds(false)`. `suspend()` leases start at 1, so they never collide with it.
 const TOGGLE_HOLD = 0
 
@@ -9,13 +15,16 @@ export type KeybindSuspendState =
   | { readonly status: "active"; readonly issued: number }
   | { readonly status: "suspended"; readonly issued: number; readonly holds: readonly number[] }
 
+/** KeybindSuspendEvent — documented for Open MAGO Kit API/type reference. */
 export type KeybindSuspendEvent =
   | { readonly type: "suspend" }
   | { readonly type: "resume"; readonly hold: number }
   | { readonly type: "keybinds"; readonly enabled: boolean }
 
+/** INITIAL_KEYBIND_SUSPEND_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_KEYBIND_SUSPEND_STATE: KeybindSuspendState = Object.freeze({ status: "active", issued: 0 })
 
+/** transitionKeybindSuspend — documented for Open MAGO Kit API/type reference. */
 export function transitionKeybindSuspend(state: KeybindSuspendState, event: KeybindSuspendEvent): KeybindSuspendState {
   const holds = state.status === "suspended" ? state.holds : []
 
@@ -41,6 +50,7 @@ export function transitionKeybindSuspend(state: KeybindSuspendState, event: Keyb
   return { status: "suspended", issued: state.issued, holds: rest }
 }
 
+/** selectKeybindsSuspended — documented for Open MAGO Kit API/type reference. */
 export function selectKeybindsSuspended(state: KeybindSuspendState) {
   return state.status === "suspended"
 }

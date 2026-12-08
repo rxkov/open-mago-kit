@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider-vllm.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Bus } from "@opencode/core/bus"
 import { Config } from "@opencode/core/config"
 import { Integration } from "@opencode/core/integration"

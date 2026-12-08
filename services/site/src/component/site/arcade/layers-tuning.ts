@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade/layers-tuning.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createStore, reconcile, unwrap } from "solid-js/store"
 import { z } from "zod"
 
@@ -20,6 +26,7 @@ const range = (label: string, min: number, max: number, step: number, value: num
   unit,
 })
 
+/** layerControls — documented for Open MAGO Kit API/type reference. */
 export const layerControls = {
   beam: {
     title: "Moon beam",
@@ -57,6 +64,7 @@ export const layerControls = {
 } as const
 
 type Controls = typeof layerControls
+/** LayerValues — documented for Open MAGO Kit API/type reference. */
 export type LayerValues = { [G in keyof Controls]: { [K in keyof Controls[G]["items"]]: number } }
 
 const defaults = () =>
@@ -69,6 +77,7 @@ const defaults = () =>
 
 const storageKey = "opencode-arcade-layers-v1"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const [layerValues, setLayerValues] = createStore<LayerValues>(defaults())
 
 /** Reads saved values over the defaults, keeping each one inside its control's range. */
@@ -90,16 +99,19 @@ export function loadLayerValues() {
   setLayerValues(reconcile(next))
 }
 
+/** setLayerValue — documented for Open MAGO Kit API/type reference. */
 export function setLayerValue(group: keyof Controls, key: string, value: number) {
   setLayerValues(group, key as never, value as never)
   localStorage.setItem(storageKey, JSON.stringify(unwrap(layerValues)))
 }
 
+/** resetLayerValues — documented for Open MAGO Kit API/type reference. */
 export function resetLayerValues() {
   setLayerValues(reconcile(defaults()))
   localStorage.removeItem(storageKey)
 }
 
+/** layerValuesJson — documented for Open MAGO Kit API/type reference. */
 export const layerValuesJson = () => JSON.stringify(unwrap(layerValues), null, 2)
 
 function readJson(text: string | null) {

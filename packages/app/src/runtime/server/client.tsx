@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/client.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { OpenCodeEvent } from "@opencode/client/promise"
 import { createClientConnection, type ClientConnectionStatus } from "@opencode/client/solid"
 import { createGlobalEmitter } from "@solid-primitives/event-bus"
@@ -16,6 +22,7 @@ import { createEndpointSyncState, transitionEndpointSync, type EndpointSyncEvent
 
 type OpenCodeEventMap = { [Type in OpenCodeEvent["type"]]: Extract<OpenCodeEvent, { type: Type }> }
 
+/** OpenCodeEventStream — documented for Open MAGO Kit API/type reference. */
 export type OpenCodeEventStream = {
   on<Type extends OpenCodeEvent["type"]>(type: Type, handler: (event: OpenCodeEventMap[Type]) => void): VoidFunction
   listen(handler: (event: OpenCodeEvent) => void): VoidFunction
@@ -25,6 +32,7 @@ type OpenCodeEventSource = OpenCodeEventStream & {
   location(directory: string): OpenCodeEventStream
 }
 
+/** createOpenCodeEventSource — documented for Open MAGO Kit API/type reference. */
 export function createOpenCodeEventSource() {
   const emitter = createGlobalEmitter<OpenCodeEventMap>()
 
@@ -60,6 +68,7 @@ export function createOpenCodeEventSource() {
   }
 }
 
+/** ServerConnectionStatus — documented for Open MAGO Kit API/type reference. */
 export type ServerConnectionStatus = ClientConnectionStatus
 
 type ServerSDKBase = {
@@ -236,6 +245,7 @@ export interface ServerTransport {
   dispose(): void
 }
 
+/** createServerTransport — documented for Open MAGO Kit API/type reference. */
 export function createServerTransport(input: {
   http: ServerConnection.HttpBase
   fetch?: typeof globalThis.fetch
@@ -275,10 +285,12 @@ export function createServerTransport(input: {
   }
 }
 
+/** ServerSDK — documented for Open MAGO Kit API/type reference. */
 export type ServerSDK = ServerSDKBase & {
   ensureDirSdkContext: (directory: string) => ReturnType<typeof createDirSdkContext>
 }
 
+/** createServerSdkContext — documented for Open MAGO Kit API/type reference. */
 export function createServerSdkContext(server: ServerConnection.Any, scope: ServerScope): ServerSDK {
   const sdk = createServerSdkContextBase(server, scope)
 
@@ -287,12 +299,14 @@ export function createServerSdkContext(server: ServerConnection.Any, scope: Serv
   })
 }
 
+/** useServerSDK — documented for Open MAGO Kit API/type reference. */
 export const useServerSDK = () => {
   const server = useServer()
 
   return server.ctx.sdk
 }
 
+/** LocationContext — documented for Open MAGO Kit API/type reference. */
 export type LocationContext = {
   directory: string
   event: OpenCodeEventStream

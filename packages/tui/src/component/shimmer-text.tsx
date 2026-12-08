@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/shimmer-text.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA, type OptimizedBuffer, type RenderContext, type TextOptions } from "@opentui/core"
 import { extend, type JSX } from "@opentui/solid"
 import { splitProps } from "solid-js"
@@ -58,6 +64,7 @@ declare module "@opentui/solid" {
 
 type Props = Omit<JSX.IntrinsicElements["text"], "ref"> & { shimmer: RGBA }
 
+/** ShimmerText — documented for Open MAGO Kit API/type reference. */
 export function ShimmerText(props: Props) {
   const [local, text] = splitProps(props, ["shimmer"])
   return <shimmer_text {...text} shimmer={local.shimmer} />

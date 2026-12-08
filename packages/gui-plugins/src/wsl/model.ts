@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/wsl/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import fuzzysort from "fuzzysort"
 import type { WslInstalledDistro, WslOnlineDistro, WslOpencodeCheck, WslServersState } from "./contract"
 import {
@@ -12,6 +18,7 @@ import {
   type WslDialogState,
 } from "./dialog-machine"
 
+/** AddServerText — documented for Open MAGO Kit API/type reference. */
 export type AddServerText = {
   key: string
   params?: Record<string, string>
@@ -19,11 +26,13 @@ export type AddServerText = {
 
 type DistroStatusTone = "success" | "warning" | "muted"
 
+/** DistroStatus — documented for Open MAGO Kit API/type reference. */
 export type DistroStatus = {
   label: AddServerText
   tone: DistroStatusTone
 }
 
+/** AddServerPrimaryButton — documented for Open MAGO Kit API/type reference. */
 export type AddServerPrimaryButton = {
   variant: "neutral" | "contrast"
   label: AddServerText
@@ -33,8 +42,10 @@ export type AddServerPrimaryButton = {
   width: string | null
 }
 
+/** AddServerRuntimeState — documented for Open MAGO Kit API/type reference. */
 export type AddServerRuntimeState = "loading" | "pendingRestart" | "checking" | "unavailable" | "ready"
 
+/** AddableProbePlan — documented for Open MAGO Kit API/type reference. */
 export type AddableProbePlan = {
   key: string
   distros: string[]
@@ -42,10 +53,12 @@ export type AddableProbePlan = {
 
 type AutoProbePlan = { key: "runtime"; action: "probeRuntime" } | { key: "distros"; action: "refreshDistros" }
 
+/** AddServerProbePlan — documented for Open MAGO Kit API/type reference. */
 export type AddServerProbePlan =
   | { kind: "auto"; key: string; plan: AutoProbePlan }
   | { kind: "addable"; key: string; plan: AddableProbePlan }
 
+/** WslAddServerView — documented for Open MAGO Kit API/type reference. */
 export type WslAddServerView = "main" | "catalog"
 
 function isHiddenDistro(name: string) {
@@ -71,6 +84,7 @@ function wslDistroReady(state: WslServersState | undefined, name: string) {
   return probe.canExecute && probe.hasBash && probe.hasCurl
 }
 
+/** addServerViewModel — documented for Open MAGO Kit API/type reference. */
 export function addServerViewModel(input: {
   state: WslServersState | undefined
   dialog: WslDialogState
@@ -353,6 +367,7 @@ function autoProbePlan(input: { state: WslServersState | undefined; busy: boolea
   return { key: "distros", action: "refreshDistros" } satisfies AutoProbePlan
 }
 
+/** addServerProbePlan — documented for Open MAGO Kit API/type reference. */
 export function addServerProbePlan(input: {
   state: WslServersState | undefined
   view: WslAddServerView

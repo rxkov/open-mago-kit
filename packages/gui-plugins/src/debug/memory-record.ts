@@ -1,11 +1,19 @@
+/**
+ * @file packages/gui-plugins/src/debug/memory-record.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ProcessMetric } from "electron"
 import { Schema } from "effect"
 
+/** RendererMemory — documented for Open MAGO Kit API/type reference. */
 export const RendererMemory = Schema.Struct({
   jsHeap: Schema.NullOr(Schema.Struct({ used: Schema.Number, total: Schema.Number, limit: Schema.Number })),
   domElements: Schema.Number,
 })
 
+/** RendererRecord — documented for Open MAGO Kit API/type reference. */
 export type RendererRecord = {
   id: number
   pid: number
@@ -14,6 +22,7 @@ export type RendererRecord = {
   error?: string
 }
 
+/** memoryRecord — documented for Open MAGO Kit API/type reference. */
 export function memoryRecord(metrics: ProcessMetric[], renderers: RendererRecord[], preciseJsHeap: boolean) {
   return {
     timestamp: new Date().toISOString(),

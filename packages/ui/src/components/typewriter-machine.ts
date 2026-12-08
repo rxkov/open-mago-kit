@@ -1,7 +1,15 @@
+/**
+ * @file packages/ui/src/components/typewriter-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const TYPEWRITER_INITIAL_DELAY_MS = 200
 
+/** TYPEWRITER_LINGER_MS — documented for Open MAGO Kit API/type reference. */
 export const TYPEWRITER_LINGER_MS = 2_000
 
+/** TypewriterCursor — documented for Open MAGO Kit API/type reference. */
 export type TypewriterCursor = "none" | "solid" | "blinking"
 
 /**
@@ -22,26 +30,32 @@ export type TypewriterState =
   | { readonly status: "done"; readonly attempts: number; readonly text: string }
   | { readonly status: "disposed" }
 
+/** TypewriterEvent — documented for Open MAGO Kit API/type reference. */
 export type TypewriterEvent =
   | { readonly type: "sync"; readonly text: string | undefined; readonly reducedMotion: boolean }
   | { readonly type: "typing.step"; readonly attempt: number }
   | { readonly type: "linger.ended"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** TypewriterEffect — documented for Open MAGO Kit API/type reference. */
 export type TypewriterEffect =
   | { readonly type: "none" }
   | { readonly type: "clear" }
   | { readonly type: "schedule"; readonly kind: "initial" | "step" | "linger"; readonly attempt: number }
 
+/** TypewriterTransition — documented for Open MAGO Kit API/type reference. */
 export type TypewriterTransition = {
   readonly state: TypewriterState
   readonly effect: TypewriterEffect
 }
 
+/** INITIAL_EMPTY_TYPEWRITER_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_EMPTY_TYPEWRITER_STATE: TypewriterState = Object.freeze({ status: "empty", attempts: 0 })
 
+/** DISPOSED_TYPEWRITER_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_TYPEWRITER_STATE: TypewriterState = Object.freeze({ status: "disposed" })
 
+/** DISPOSED_TYPEWRITER_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_TYPEWRITER_EVENT: TypewriterEvent = Object.freeze({ type: "disposed" })
 
 const NONE: TypewriterEffect = Object.freeze({ type: "none" })
@@ -57,6 +71,7 @@ export function typingStepDelayMs(roll: number, jitter: number) {
   return 30 + jitter * 50
 }
 
+/** transitionTypewriter — documented for Open MAGO Kit API/type reference. */
 export function transitionTypewriter(state: TypewriterState, event: TypewriterEvent): TypewriterTransition {
   if (state.status === "disposed") return { state, effect: NONE }
   const timed = state.status === "typing" || state.status === "lingering"
@@ -117,6 +132,7 @@ function sync(
   }
 }
 
+/** selectTypewriterDisplayed — documented for Open MAGO Kit API/type reference. */
 export function selectTypewriterDisplayed(state: TypewriterState) {
   if (state.status === "empty" || state.status === "disposed") return ""
 
@@ -125,6 +141,7 @@ export function selectTypewriterDisplayed(state: TypewriterState) {
   return state.text
 }
 
+/** selectTypewriterCursor — documented for Open MAGO Kit API/type reference. */
 export function selectTypewriterCursor(state: TypewriterState): TypewriterCursor {
   if (state.status === "typing") return "solid"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/promise-tool.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Agent } from "@opencode/core/agent"
 import { Permission } from "@opencode/core/permission"

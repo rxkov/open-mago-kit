@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.1/models.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `models`: `provider/model` lines in `localeCompare` order (case and punctuation included), for the
 // working directory. Fields the client does not read stay out of the fixture: it must not decode them.
 import { defineCli } from "../../cli/run"

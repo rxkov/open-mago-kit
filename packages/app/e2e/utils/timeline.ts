@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/utils/timeline.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   JsonValue,
   OpenCodeEvent,
@@ -18,18 +24,25 @@ import { mockOpenCodeServer, type MockServerConfig } from "./mock-server"
 import { installSseTransport } from "./sse-transport"
 import { expectSessionReady } from "./waits"
 
+/** directory — documented for Open MAGO Kit API/type reference. */
 export const directory = "C:/OpenCode/TimelineStability"
 
+/** projectID — documented for Open MAGO Kit API/type reference. */
 export const projectID = "proj_timeline_stability"
 
+/** sessionID — documented for Open MAGO Kit API/type reference. */
 export const sessionID = "ses_timeline_stability"
 
+/** userID — documented for Open MAGO Kit API/type reference. */
 export const userID = "msg_1000_timeline_user"
 
+/** assistantID — documented for Open MAGO Kit API/type reference. */
 export const assistantID = "msg_1001_timeline_assistant"
 
+/** title — documented for Open MAGO Kit API/type reference. */
 export const title = "Timeline visual stability"
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = { providerID: "opencode", modelID: "claude-opus-4-6", variant: "max" }
 
 const tokens = { input: 100, output: 200, reasoning: 0, cache: { read: 0, write: 0 } }
@@ -132,14 +145,19 @@ type TimelineServerInput = Partial<
   >
 >
 
+/** TimelineMessage — documented for Open MAGO Kit API/type reference. */
 export type TimelineMessage = SessionMessageUser | SessionMessageAssistant
 
+/** TimelineEvent — documented for Open MAGO Kit API/type reference. */
 export type TimelineEvent = OpenCodeEvent | readonly OpenCodeEvent[]
 
+/** EventPayload — documented for Open MAGO Kit API/type reference. */
 export type EventPayload = OpenCodeEvent
 
+/** ToolStatus — documented for Open MAGO Kit API/type reference. */
 export type ToolStatus = ToolSeed["state"]["status"]
 
+/** PartSeed — documented for Open MAGO Kit API/type reference. */
 export type PartSeed<Owner extends "user" | "assistant"> = Owner extends "user"
   ? TextSeed | FileSeed | AgentSeed
   : TextSeed | ReasoningSeed | ToolSeed
@@ -207,6 +225,7 @@ function runningTest() {
   }
 }
 
+/** setupTimeline — documented for Open MAGO Kit API/type reference. */
 export async function setupTimeline(
   page: Page,
   input: {
@@ -346,6 +365,7 @@ function describeEvent(event: OpenCodeEvent) {
   return event.type
 }
 
+/** event — documented for Open MAGO Kit API/type reference. */
 export function event(
   type: "session.status",
   data: Extract<OpenCodeEvent, { type: "session.status" }>["data"],
@@ -353,42 +373,52 @@ export function event(
   return makeEvent(type, data)
 }
 
+/** inboxEnqueued — documented for Open MAGO Kit API/type reference. */
 export function inboxEnqueued(data: Extract<OpenCodeEvent, { type: "session.inbox.enqueued" }>["data"]) {
   return makeEvent("session.inbox.enqueued", data)
 }
 
+/** inboxDelivered — documented for Open MAGO Kit API/type reference. */
 export function inboxDelivered(data: Extract<OpenCodeEvent, { type: "session.inbox.delivered" }>["data"]) {
   return makeEvent("session.inbox.delivered", data)
 }
 
+/** compactionStarted — documented for Open MAGO Kit API/type reference. */
 export function compactionStarted(data: Extract<OpenCodeEvent, { type: "session.compaction.started" }>["data"]) {
   return makeEvent("session.compaction.started", data)
 }
 
+/** compactionDelta — documented for Open MAGO Kit API/type reference. */
 export function compactionDelta(data: Extract<OpenCodeEvent, { type: "session.compaction.delta" }>["data"]) {
   return makeEvent("session.compaction.delta", data)
 }
 
+/** compactionEnded — documented for Open MAGO Kit API/type reference. */
 export function compactionEnded(data: Extract<OpenCodeEvent, { type: "session.compaction.ended" }>["data"]) {
   return makeEvent("session.compaction.ended", data)
 }
 
+/** compactionFailed — documented for Open MAGO Kit API/type reference. */
 export function compactionFailed(data: Extract<OpenCodeEvent, { type: "session.compaction.failed" }>["data"]) {
   return makeEvent("session.compaction.failed", data)
 }
 
+/** toolInputStarted — documented for Open MAGO Kit API/type reference. */
 export function toolInputStarted(data: Extract<OpenCodeEvent, { type: "session.tool.input.started" }>["data"]) {
   return makeEvent("session.tool.input.started", data)
 }
 
+/** toolInputEnded — documented for Open MAGO Kit API/type reference. */
 export function toolInputEnded(data: Extract<OpenCodeEvent, { type: "session.tool.input.ended" }>["data"]) {
   return makeEvent("session.tool.input.ended", data)
 }
 
+/** toolCalled — documented for Open MAGO Kit API/type reference. */
 export function toolCalled(data: Extract<OpenCodeEvent, { type: "session.tool.called" }>["data"]) {
   return makeEvent("session.tool.called", data)
 }
 
+/** validateTimelineEvent — documented for Open MAGO Kit API/type reference. */
 export function validateTimelineEvent(input: OpenCodeEvent | JsonValue): OpenCodeEvent {
   const header = Schema.decodeUnknownSync(Schema.Struct({ type: Schema.String }))(input)
   const definition = EventManifest.ServerDefinitions.find((definition) => definition.type === header.type)
@@ -399,6 +429,7 @@ export function validateTimelineEvent(input: OpenCodeEvent | JsonValue): OpenCod
   return Schema.decodeUnknownSync(definition)(input) as OpenCodeEvent
 }
 
+/** validateTimelineMessages — documented for Open MAGO Kit API/type reference. */
 export function validateTimelineMessages(input: readonly TimelineMessage[]): TimelineMessage[] {
   const messages = input.map((message): TimelineMessage => {
     const decoded = Schema.decodeUnknownSync(SessionMessage.Info)(message)
@@ -435,6 +466,7 @@ export function validateTimelineMessages(input: readonly TimelineMessage[]): Tim
   return messages
 }
 
+/** waitForVisualSettle — documented for Open MAGO Kit API/type reference. */
 export async function waitForVisualSettle(page: Page, selectors: string[], stableFrames = 3) {
   await page.waitForFunction(
     ({ selectors, stableFrames }) => {
@@ -476,6 +508,7 @@ export async function waitForVisualSettle(page: Page, selectors: string[], stabl
   )
 }
 
+/** historyMessages — documented for Open MAGO Kit API/type reference. */
 export function historyMessages(count: number): TimelineMessage[] {
   return Array.from({ length: count }, (_, index) => {
     const value = String(index).padStart(4, "0")
@@ -501,6 +534,7 @@ export function historyMessages(count: number): TimelineMessage[] {
   }).flat()
 }
 
+/** partUpdated — documented for Open MAGO Kit API/type reference. */
 export function partUpdated(part: PartSeed<"assistant">): readonly OpenCodeEvent[] {
   const messageID = part.messageID ?? assistantID
   const startedParts = scenario().startedParts
@@ -560,6 +594,7 @@ export function partUpdated(part: PartSeed<"assistant">): readonly OpenCodeEvent
   return toolEvents(part, messageID)
 }
 
+/** renderedPartID — documented for Open MAGO Kit API/type reference. */
 export function renderedPartID(partID: string) {
   const ref = scenario().partRefs.get(partID)
 
@@ -568,6 +603,7 @@ export function renderedPartID(partID: string) {
   return `${ref.messageID}:${ref.type}:${ref.ordinal}`
 }
 
+/** partDelta — documented for Open MAGO Kit API/type reference. */
 export function partDelta(partID: string, delta: string, messageID = assistantID) {
   const ref = scenario().partRefs.get(partID)
 
@@ -581,6 +617,7 @@ export function partDelta(partID: string, delta: string, messageID = assistantID
   })
 }
 
+/** messageUpdated — documented for Open MAGO Kit API/type reference. */
 export function messageUpdated(info: SessionMessageAssistant) {
   if (info.error)
     return makeEvent("session.step.failed", {
@@ -600,6 +637,7 @@ export function messageUpdated(info: SessionMessageAssistant) {
   })
 }
 
+/** status — documented for Open MAGO Kit API/type reference. */
 export function status(type: SessionStatus["type"], attempt = 1, id = sessionID) {
   if (type === "busy") return makeEvent("session.execution.started", { sessionID: id })
 
@@ -614,6 +652,7 @@ export function status(type: SessionStatus["type"], attempt = 1, id = sessionID)
   })
 }
 
+/** stepStarted — documented for Open MAGO Kit API/type reference. */
 export function stepStarted(message: SessionMessageAssistant) {
   return makeEvent("session.step.started", {
     sessionID,
@@ -624,6 +663,7 @@ export function stepStarted(message: SessionMessageAssistant) {
   })
 }
 
+/** userMessage — documented for Open MAGO Kit API/type reference. */
 export function userMessage(
   parts?: PartSeed<"user">[],
   input: { id?: string; summary?: JsonValue; created?: number } = {},
@@ -674,6 +714,7 @@ export function userMessage(
   return message
 }
 
+/** assistantMessage — documented for Open MAGO Kit API/type reference. */
 export function assistantMessage(
   parts: PartSeed<"assistant">[] = [],
   input: {
@@ -713,22 +754,26 @@ export function assistantMessage(
   return message
 }
 
+/** userText — documented for Open MAGO Kit API/type reference. */
 export function userText(text: string, input: Partial<Omit<TextSeed, "type" | "text">> = {}): TextSeed {
   return { id: "prt_user_text", type: "text", text, ...input }
 }
 
+/** textPart — documented for Open MAGO Kit API/type reference. */
 export function textPart(id: string, text: string): TextSeed {
   partRef(id, assistantID, "text")
 
   return { id, type: "text", text }
 }
 
+/** reasoningPart — documented for Open MAGO Kit API/type reference. */
 export function reasoningPart(id: string, text: string): ReasoningSeed {
   partRef(id, assistantID, "reasoning")
 
   return { id, type: "reasoning", text, time: { start: 1700000001000 } }
 }
 
+/** toolPart — documented for Open MAGO Kit API/type reference. */
 export function toolPart(
   id: string,
   tool: string,
@@ -736,6 +781,7 @@ export function toolPart(
   input: JsonRecord,
   options?: ToolOptions<"streaming">,
 ): ToolSeed
+/** toolPart — documented for Open MAGO Kit API/type reference. */
 export function toolPart(
   id: string,
   tool: string,
@@ -743,6 +789,7 @@ export function toolPart(
   input: JsonRecord,
   options?: ToolOptions<"running">,
 ): ToolSeed
+/** toolPart — documented for Open MAGO Kit API/type reference. */
 export function toolPart(
   id: string,
   tool: string,
@@ -750,6 +797,7 @@ export function toolPart(
   input: JsonRecord,
   options?: ToolOptions<"completed">,
 ): ToolSeed
+/** toolPart — documented for Open MAGO Kit API/type reference. */
 export function toolPart(
   id: string,
   tool: string,
@@ -757,6 +805,7 @@ export function toolPart(
   input: JsonRecord,
   options?: ToolOptions<"error">,
 ): ToolSeed
+/** toolPart — documented for Open MAGO Kit API/type reference. */
 export function toolPart(
   id: string,
   tool: string,
@@ -806,6 +855,7 @@ export function toolPart(
   }
 }
 
+/** shell — documented for Open MAGO Kit API/type reference. */
 export function shell(id: string, state: ToolStatus, output = "", command = `echo ${id}`): ToolSeed {
   if (state === "streaming") return toolPart(id, "shell", state, { command })
 
@@ -816,10 +866,12 @@ export function shell(id: string, state: ToolStatus, output = "", command = `ech
   return toolPart(id, "shell", state, { command }, { title: command, output })
 }
 
+/** completedAssistantInfo — documented for Open MAGO Kit API/type reference. */
 export function completedAssistantInfo(info: SessionMessageAssistant): SessionMessageAssistant {
   return { ...info, time: { ...info.time, completed: 1700000003000 } }
 }
 
+/** project — documented for Open MAGO Kit API/type reference. */
 export function project() {
   return {
     id: projectID,
@@ -831,6 +883,7 @@ export function project() {
   }
 }
 
+/** session — documented for Open MAGO Kit API/type reference. */
 export function session(input: Partial<Session> = {}): Session {
   return {
     id: sessionID,

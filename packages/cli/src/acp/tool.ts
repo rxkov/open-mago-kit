@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/acp/tool.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { isAbsolute, resolve } from "node:path"
 import type { ToolCall, ToolCallContent, ToolCallLocation, ToolCallUpdate, ToolKind } from "@agentclientprotocol/sdk"
 import type { Tool } from "@opencode/schema/tool"
@@ -5,8 +11,10 @@ import { readDisplayText } from "@opencode/tui/mini/tool"
 import { Patch } from "@opencode/util/patch"
 import { Result } from "effect"
 
+/** ToolInput — documented for Open MAGO Kit API/type reference. */
 export type ToolInput = Record<string, unknown>
 
+/** DiffSource — documented for Open MAGO Kit API/type reference. */
 export type DiffSource = {
   readonly toolName: string
   readonly input: ToolInput
@@ -38,6 +46,7 @@ function toToolKind(toolName: string): ToolKind {
   }
 }
 
+/** toLocations — documented for Open MAGO Kit API/type reference. */
 export function toLocations(toolName: string, input: ToolInput, cwd: string): ToolCallLocation[] {
   switch (canonicalName(toolName)) {
     case "shell":
@@ -64,6 +73,7 @@ export function toLocations(toolName: string, input: ToolInput, cwd: string): To
   }
 }
 
+/** pendingToolCall — documented for Open MAGO Kit API/type reference. */
 export function pendingToolCall(input: {
   readonly toolCallId: string
   readonly toolName: string
@@ -81,6 +91,7 @@ export function pendingToolCall(input: {
   }
 }
 
+/** runningToolUpdate — documented for Open MAGO Kit API/type reference. */
 export function runningToolUpdate(input: {
   readonly toolCallId: string
   readonly toolName: string
@@ -97,6 +108,7 @@ export function runningToolUpdate(input: {
   }
 }
 
+/** completedToolUpdate — documented for Open MAGO Kit API/type reference. */
 export function completedToolUpdate(input: {
   readonly toolCallId: string
   readonly toolName: string
@@ -124,6 +136,7 @@ export function completedToolUpdate(input: {
   }
 }
 
+/** errorToolUpdate — documented for Open MAGO Kit API/type reference. */
 export function errorToolUpdate(input: {
   readonly toolCallId: string
   readonly toolName: string
@@ -184,16 +197,19 @@ const V1Aliases = new Map([
   ["apply_patch", "patch"],
 ])
 
+/** canonicalName — documented for Open MAGO Kit API/type reference. */
 export function canonicalName(toolName: string) {
   const name = toolName.toLocaleLowerCase()
   return V1Aliases.get(name) ?? name
 }
 
 // Sessions migrated from V1 keep their original `filePath` tool inputs.
+/** filePath — documented for Open MAGO Kit API/type reference. */
 export function filePath(input: ToolInput) {
   return stringValue(input.path) ?? stringValue(input.filePath)
 }
 
+/** patchHunks — documented for Open MAGO Kit API/type reference. */
 export function patchHunks(input: ToolInput) {
   const patchText = stringValue(input.patchText)
   if (!patchText) return []
@@ -201,10 +217,12 @@ export function patchHunks(input: ToolInput) {
   return Result.isSuccess(parsed) ? parsed.success : []
 }
 
+/** absolutePath — documented for Open MAGO Kit API/type reference. */
 export function absolutePath(path: string, cwd: string) {
   return isAbsolute(path) ? path : resolve(cwd, path)
 }
 
+/** stringValue — documented for Open MAGO Kit API/type reference. */
 export function stringValue(value: unknown) {
   return typeof value === "string" ? value : undefined
 }

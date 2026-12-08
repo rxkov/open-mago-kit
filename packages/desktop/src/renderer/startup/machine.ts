@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/startup/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { LayoutRoute, Locale } from "@opencode/app/desktop"
 import type { ServerReadyData } from "../../shared/ipc-contract"
 import { localServerStartupError } from "./initialization"
@@ -14,8 +20,10 @@ export const HYDRATION_TIMEOUT_MS = 30_000
 /** Fallback for the 300 ms opacity transition on `startup-overlay`. */
 export const FADE_TIMEOUT_MS = 350
 
+/** StartupTimer — documented for Open MAGO Kit API/type reference. */
 export type StartupTimer = "sidecar" | "hydration" | "fade"
 
+/** LocaleGate — documented for Open MAGO Kit API/type reference. */
 export type LocaleGate = { readonly settled: false } | { readonly settled: true; readonly value: Locale | undefined }
 
 /** Only the first-launch onboarding preview (`OPENCODE_TEST_ONBOARDING` on `/`) waits for the wordmark to draw. */
@@ -81,6 +89,7 @@ export type StartupState =
     }
   | { readonly status: "disposed" }
 
+/** StartupEvent — documented for Open MAGO Kit API/type reference. */
 export type StartupEvent =
   | { readonly type: "theme.applied" }
   | { readonly type: "first-launch.settled"; readonly pending: boolean }
@@ -102,6 +111,7 @@ export type StartupEvent =
   | { readonly type: "boundary.tripped" }
   | { readonly type: "disposed" }
 
+/** StartupEffect — documented for Open MAGO Kit API/type reference. */
 export type StartupEffect =
   | { readonly type: "check-first-launch" }
   | { readonly type: "preload-locale" }
@@ -111,6 +121,7 @@ export type StartupEffect =
   | { readonly type: "start-timer"; readonly timer: StartupTimer; readonly timeoutMs: number }
   | { readonly type: "cancel-timer" }
 
+/** StartupTransition — documented for Open MAGO Kit API/type reference. */
 export type StartupTransition = {
   readonly state: StartupState
   readonly effects: readonly StartupEffect[]
@@ -126,6 +137,7 @@ const TIMEOUTS: Record<StartupTimer, number> = {
   fade: FADE_TIMEOUT_MS,
 }
 
+/** createStartupState — documented for Open MAGO Kit API/type reference. */
 export function createStartupState(input: {
   readonly initialUrl: string
   readonly route: LayoutRoute
@@ -162,6 +174,7 @@ export function createStartupState(input: {
   }
 }
 
+/** transitionStartup — documented for Open MAGO Kit API/type reference. */
 export function transitionStartup(state: StartupState, event: StartupEvent): StartupTransition {
   const next = step(state, event)
 
@@ -409,10 +422,12 @@ export function selectStartupRevealed(state: StartupState) {
   return state.status === "fading" || state.status === "revealed"
 }
 
+/** selectInterfaceMounted — documented for Open MAGO Kit API/type reference. */
 export function selectInterfaceMounted(state: StartupState) {
   return state.status === "hydrating" || state.status === "fading" || state.status === "revealed"
 }
 
+/** selectSidecar — documented for Open MAGO Kit API/type reference. */
 export function selectSidecar(state: StartupState) {
   return state.status === "failed" || state.status === "disposed" ? undefined : state.sidecar
 }
@@ -422,22 +437,26 @@ export function selectFirstLaunch(state: StartupState) {
   return (state.status === "hydrating" || state.status === "fading" || state.status === "revealed") && state.firstLaunch
 }
 
+/** selectOverlayMounted — documented for Open MAGO Kit API/type reference. */
 export function selectOverlayMounted(state: StartupState) {
   if (state.status === "booting") return state.firstLaunch !== undefined
 
   return state.status === "hydrating" || state.status === "fading"
 }
 
+/** selectOverlayFading — documented for Open MAGO Kit API/type reference. */
 export function selectOverlayFading(state: StartupState) {
   return state.status === "fading"
 }
 
+/** selectFirstLaunchSplash — documented for Open MAGO Kit API/type reference. */
 export function selectFirstLaunchSplash(state: StartupState) {
   if (state.status !== "booting" && state.status !== "hydrating" && state.status !== "fading") return false
 
   return state.firstLaunch === true && state.initialUrl === "/"
 }
 
+/** selectSplashDeep — documented for Open MAGO Kit API/type reference. */
 export function selectSplashDeep(state: StartupState) {
   if (state.status !== "booting" && state.status !== "hydrating" && state.status !== "fading") return false
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/file-tree-store.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, test, vi } from "bun:test"
 import { createComputed, createRoot } from "solid-js"
 import type { FileNode } from "@/runtime/server/types"

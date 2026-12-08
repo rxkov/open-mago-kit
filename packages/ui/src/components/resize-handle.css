@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/ui/src/components/resize-handle.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-component="resize-handle"] {
   position: absolute;
   z-index: 10;

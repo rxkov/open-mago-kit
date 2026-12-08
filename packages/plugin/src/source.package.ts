@@ -1,6 +1,13 @@
+/**
+ * @file packages/plugin/src/source.package.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { existsSync } from "node:fs"
 import path from "node:path"
 
+/** missingPackageTarget — documented for Open MAGO Kit API/type reference. */
 export function missingPackageTarget(specifier: string, importer: string) {
   if (specifier.startsWith("#")) return undefined
   const parts = specifier.split("/")

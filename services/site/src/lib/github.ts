@@ -1,9 +1,17 @@
+/**
+ * @file services/site/src/lib/github.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { query } from "@solidjs/router"
 import { employees, faces, pinned } from "~/lib/contributor-faces"
 import { githubSnapshot, type GithubRepo } from "~/lib/github-snapshot"
 
+/** Contributor — documented for Open MAGO Kit API/type reference. */
 export type Contributor = { login: string; avatar: string }
 
+/** RepoStats — documented for Open MAGO Kit API/type reference. */
 export type RepoStats = {
   stars?: number
   /** Everyone with a commit on the default branch, including authors without a GitHub account (as GitHub counts them on the repo page). */
@@ -49,6 +57,7 @@ function stats(live: Live): RepoStats {
   return { stars: live.stars, contributors: live.contributors, people }
 }
 
+/** github — documented for Open MAGO Kit API/type reference. */
 export const github = query(async () => {
   "use server"
   const stats = await loadRepoStats()

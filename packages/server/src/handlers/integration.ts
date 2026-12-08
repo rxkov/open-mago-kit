@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/integration.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Integration } from "@opencode/core/integration"
 import { Effect } from "effect"
 import { HttpApiBuilder, HttpApiSchema } from "effect/http-api"
@@ -24,6 +30,7 @@ const isMcp = (integration: { readonly metadata?: { readonly source?: unknown } 
   integration?.metadata?.source === "mcp"
 
 // `integration.connect` decides which integrations are listed and can be connected. Credential creation shares it.
+/** requireConnectable — documented for Open MAGO Kit API/type reference. */
 export const requireConnectable = Effect.fnUntraced(function* (integrationID: Integration.ID) {
   const integrations = yield* Integration.Service
   if (isMcp(yield* integrations.get(integrationID))) return
@@ -47,6 +54,7 @@ const authorize = <A, R>(effect: Effect.Effect<A, Integration.AuthorizationError
     ),
   )
 
+/** IntegrationHandler — documented for Open MAGO Kit API/type reference. */
 export const IntegrationHandler = HttpApiBuilder.group(Api, "server.integration", (handlers) =>
   Effect.gen(function* () {
     return handlers

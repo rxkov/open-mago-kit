@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/sync.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Config, Project } from "@/runtime/server/types"
 import { getOwner, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -199,8 +205,10 @@ function createServerSyncContextInner(serverSDK: ServerSDK, data: Data) {
   }
 }
 
+/** createServerSyncContext — documented for Open MAGO Kit API/type reference. */
 export function createServerSyncContext(serverSDK: ServerSDK, data: Data) {
   return createServerSyncContextInner(serverSDK, data)
 }
 
+/** ServerSync — documented for Open MAGO Kit API/type reference. */
 export type ServerSync = ReturnType<typeof createServerSyncContext>

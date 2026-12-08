@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/motion.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, Index, onCleanup, onMount, Show } from "solid-js"
 import { Portal } from "solid-js/web"
 import { Option, Schema } from "effect"

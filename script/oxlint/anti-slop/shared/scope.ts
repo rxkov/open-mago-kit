@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/shared/scope.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ESTree, Scope, SourceCode, Variable } from "@oxlint/plugins";
 
 /** Resolve an identifier to its binding by walking lexical scopes upward. */

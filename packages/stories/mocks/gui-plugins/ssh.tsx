@@ -1,3 +1,9 @@
+/**
+ * @file packages/stories/mocks/gui-plugins/ssh.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useDialog } from "@opencode/ui/context/dialog"
 import { showToast } from "@opencode/ui/toast"
 import { createContext, createEffect, createSignal, For, onCleanup, Show, untrack, useContext } from "solid-js"
@@ -24,9 +30,13 @@ import "@/settings/settings.css"
 // plugin's renderer runs in the app's plugin host; only its main process and the HostApis it reads are
 // stood in for. Every piece below renders the renderer's contributions as the app does.
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { useLanguage }
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { SshItem }
+/** SshState — documented for Open MAGO Kit API/type reference. */
 export type SshState = { servers: readonly SshItem[] }
+/** SshPlatform — documented for Open MAGO Kit API/type reference. */
 export type SshPlatform = {
   getState(): Promise<SshState>
   subscribe(callback: (state: SshState) => void): () => void
@@ -81,6 +91,7 @@ function createSshMain(platform: SshPlatform): SshIpc {
   }
 }
 
+/** SshProvider — documented for Open MAGO Kit API/type reference. */
 export function SshProvider(props: ParentProps) {
   const platform = useContext(SshPlatformContext)
   const ipc = platform && createSshMain(platform)
@@ -121,6 +132,7 @@ function SshHost(props: ParentProps) {
   )
 }
 
+/** useSsh — documented for Open MAGO Kit API/type reference. */
 export function useSsh() {
   const ipc = useContext(SshIpcContext)
   const servers = usePluginServers()
@@ -134,6 +146,7 @@ export function useSsh() {
   }
 }
 
+/** useSshAuthenticate — documented for Open MAGO Kit API/type reference. */
 export function useSshAuthenticate() {
   return ServerConnection.authenticate
 }
@@ -180,6 +193,7 @@ function PresetDialogSsh(props: { config: SshConfig; connect?: boolean }) {
 }
 
 namespace StoryServerConnection {
+  /** Ssh — documented for Open MAGO Kit API/type reference. */
   export type Ssh = {
     type: "ssh"
     id?: string
@@ -190,6 +204,7 @@ namespace StoryServerConnection {
     connecting?: boolean
     authenticationRequired?: boolean
   }
+  /** key — documented for Open MAGO Kit API/type reference. */
   export const key = (conn: Ssh) => ServerConnection.Key.make(`ssh:${conn.id ?? conn.host}`)
 }
 
@@ -211,6 +226,7 @@ function StoryHomeProjectsView(
 }
 
 // The cover the SSH plugin contributes over a session of a server that is not ready.
+/** SshConnectionPanel — documented for Open MAGO Kit API/type reference. */
 export function SshConnectionPanel(props: { item: SshItem; pending?: boolean; onReconnect: () => void }) {
   const servers = usePluginServers()
   return (
@@ -223,6 +239,7 @@ export function SshConnectionPanel(props: { item: SshItem; pending?: boolean; on
 }
 
 // The settings page's rows for the servers the SSH plugin contributes.
+/** SshServerSettings — documented for Open MAGO Kit API/type reference. */
 export function SshServerSettings(props: { filter: string; id?: string; domain: ServerCollectionController }) {
   const servers = usePluginServers()
   const keys = () =>
@@ -238,6 +255,7 @@ export function SshServerSettings(props: { filter: string; id?: string; domain: 
   return <For each={keys()}>{(key) => <PluginServerRow server={key} controller={props.domain} />}</For>
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export {
   StoryDialogSsh as DialogSsh,
   StoryHomeProjectsView as HomeProjectsView,

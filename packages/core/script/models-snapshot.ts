@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/script/models-snapshot.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { BunPlugin } from "bun"
 import { Effect, Schema } from "effect"
 import { ModelsDev } from "../src/models-dev"
@@ -5,8 +11,10 @@ import { ModelsDev } from "../src/models-dev"
 // A floor, not equality: guards against an error page or a truncated body
 // that still parses as a small object.
 const MINIMUM_PROVIDERS = 100
+/** committedSnapshot — documented for Open MAGO Kit API/type reference. */
 export const committedSnapshot = new URL("../src/models-dev/snapshot.txt", import.meta.url)
 
+/** fetchModelsSnapshot — documented for Open MAGO Kit API/type reference. */
 export async function fetchModelsSnapshot() {
   const source = process.env.OPENCODE_MODELS_URL || "https://models.opencode.ai"
   const url = `${source}${ModelsDev.catalogPath}`
@@ -64,6 +72,7 @@ async function validateModelsSnapshot(text: string) {
   return { text, providers }
 }
 
+/** bundledModelsSnapshot — documented for Open MAGO Kit API/type reference. */
 export async function bundledModelsSnapshot() {
   const file = process.env.OPENCODE_MODELS_SNAPSHOT
   if (!file) return Bun.file(committedSnapshot).text()
@@ -72,6 +81,7 @@ export async function bundledModelsSnapshot() {
   return snapshot.text
 }
 
+/** modelsSnapshotPlugin — documented for Open MAGO Kit API/type reference. */
 export function modelsSnapshotPlugin(text: string): BunPlugin {
   return {
     name: "opencode-models-snapshot",

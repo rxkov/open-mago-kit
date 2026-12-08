@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.1/mono.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `mini.mono = true`: the replayed transcript in ASCII (`>` prompts, `[O]` header, ` - ` separators).
 import { definePty } from "../../pty/run"
 import { config, server } from "./fixture"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/session-tabs.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   BoxRenderable,
   CliRenderEvents,
@@ -55,20 +61,24 @@ import { SPINNER_FRAMES } from "./spinner-frames"
 import { SessionTabsRailControls, SessionTabHalfRow } from "./session-tabs-rail"
 import "./title-shimmer"
 
+/** TAB_SPINNERS — documented for Open MAGO Kit API/type reference. */
 export const TAB_SPINNERS = {
   dots: { frames: SPINNER_FRAMES, interval: 80 },
   arcs: { frames: ["◜", "◝", "◞", "◟"], interval: 120 },
   quadrants: { frames: ["◴", "◷", "◶", "◵"], interval: 120 },
   line: { frames: ["|", "/", "-", "\\"], interval: 120 },
 }
+/** TabSpinner — documented for Open MAGO Kit API/type reference. */
 export type TabSpinner = keyof typeof TAB_SPINNERS
 
+/** TAB_UNREAD_MARKERS — documented for Open MAGO Kit API/type reference. */
 export const TAB_UNREAD_MARKERS = {
   "small-dot": "•",
   dot: "●",
   square: "▪",
   "large-square": "■",
 }
+/** TabUnreadMarker — documented for Open MAGO Kit API/type reference. */
 export type TabUnreadMarker = keyof typeof TAB_UNREAD_MARKERS
 
 // A long title fades out over its last cells instead of cutting hard.
@@ -99,9 +109,11 @@ type TabContextMenuState = {
 }
 
 type ContextController = ReturnType<typeof useSessionTabs>
+/** SessionTabsStatus — documented for Open MAGO Kit API/type reference. */
 export type SessionTabsStatus = Omit<ReturnType<ContextController["status"]>, "unread"> & {
   unread: SessionTabUnread | undefined
 }
+/** EMPTY_SESSION_TAB_STATUS — documented for Open MAGO Kit API/type reference. */
 export const EMPTY_SESSION_TAB_STATUS: SessionTabsStatus = {
   unread: undefined,
   promptPulse: 0,
@@ -109,6 +121,7 @@ export const EMPTY_SESSION_TAB_STATUS: SessionTabsStatus = {
   busy: false,
   renaming: false,
 }
+/** SessionTabsController — documented for Open MAGO Kit API/type reference. */
 export type SessionTabsController = Pick<ContextController, "tabs" | "current" | "select" | "close" | "move"> & {
   newTab?: () => boolean
   add?: () => void
@@ -275,6 +288,7 @@ function heldSessionTabLayout(hold: MouseCloseHold, tabs: readonly SessionTab[])
   }
 }
 
+/** createMarquee — documented for Open MAGO Kit API/type reference. */
 export function createMarquee(animations: () => boolean) {
   const [offset, setOffset] = createSignal(0)
   const [active, setActive] = createSignal<string>()
@@ -331,6 +345,7 @@ export function createMarquee(animations: () => boolean) {
   return { offset, active, enter, leave, reset, leading: () => leading.value().opacity }
 }
 
+/** createTabMarquee — documented for Open MAGO Kit API/type reference. */
 export function createTabMarquee(animations: () => boolean) {
   const [hovered, setHovered] = createSignal<string>()
   const marquee = createMarquee(animations)
@@ -500,6 +515,7 @@ function TabContextMenu(props: { state: TabContextMenuState; tabs: SessionTabsCo
   )
 }
 
+/** SessionTabs — documented for Open MAGO Kit API/type reference. */
 export function SessionTabs(
   props: {
     controller?: SessionTabsController

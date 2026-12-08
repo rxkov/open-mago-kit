@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/file-verification.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** The host cannot verify file handles. This is not a missing file or a permission decision. */
 export class FileVerificationError extends Error {
   static readonly code = "file_verification_unavailable"

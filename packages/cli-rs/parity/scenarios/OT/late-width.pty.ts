@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/OT/late-width.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A width-method change after startup (record 692). The terminal's DECRPM 2027 reply arrives once the home screen and
 // its prompt exist. It says the terminal does not cluster graphemes (mode 0), so text is measured by code point from
 // then on (wcwidth). `👍🏽` (a thumb and a skin tone) is then 4 cells, not 2. The prompt's textarea was created before

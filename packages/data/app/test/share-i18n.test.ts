@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/test/share-i18n.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { translate } from "../src/i18n"
 import { packCard, unpackCard } from "../src/share/embed"

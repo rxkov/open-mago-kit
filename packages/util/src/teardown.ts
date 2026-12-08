@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/teardown.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Teardown from "./teardown.js"
 
 // Work that shutdown may be waiting on: layers releasing their resources and child processes that have not

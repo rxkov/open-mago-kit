@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/migration/20260603001617_session_message_projection_indexes.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import type { DatabaseMigration } from "../migration.js"
 

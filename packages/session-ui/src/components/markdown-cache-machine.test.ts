@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-cache-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   INITIAL_MARKDOWN_CACHE_STATE,

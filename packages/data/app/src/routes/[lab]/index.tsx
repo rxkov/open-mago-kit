@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/routes/[lab]/index.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Meta, Title } from "@solidjs/meta"
 import { ProviderIcon } from "@opencode/ui/provider-icon"
 import {
@@ -61,6 +67,7 @@ type LabModelTooltipState = {
   y: number
 }
 
+/** StatsLab — documented for Open MAGO Kit API/type reference. */
 export default function StatsLab() {
   const i18n = useI18n()
   const language = useLanguage()

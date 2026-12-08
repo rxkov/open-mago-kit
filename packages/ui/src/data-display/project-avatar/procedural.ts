@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/data-display/project-avatar/procedural.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Experimental generators for the default project avatar, compared side by side in the components lab. Each keeps the
 // mesh's contract (see generated.ts): the values that define an icon are resolved once from a key, so a stored icon
 // never changes, and drawing is a CPU pass on a 2D canvas clipped to the same rounded tile. Most styles paint a small
@@ -36,6 +42,7 @@ import {
 import { MACHINE } from "./procedural-machine"
 import { WORLD } from "./procedural-world"
 
+/** ProjectIconStyle — documented for Open MAGO Kit API/type reference. */
 export type ProjectIconStyle = {
   readonly id: string
   readonly name: string
@@ -1480,11 +1487,13 @@ export const PROJECT_ICON_FAMILIES = [
   "Tiling and curves",
 ]
 
+/** PROJECT_ICON_STYLES — documented for Open MAGO Kit API/type reference. */
 export const PROJECT_ICON_STYLES: readonly ProjectIconStyle[] = [
   MESH,
   ...[...DEFINITIONS, ...CRAFT, ...WORLD, ...MACHINE].map(define),
 ].toSorted((a, b) => PROJECT_ICON_FAMILIES.indexOf(a.family) - PROJECT_ICON_FAMILIES.indexOf(b.family))
 
+/** projectIconStyle — documented for Open MAGO Kit API/type reference. */
 export function projectIconStyle(id: string) {
   return PROJECT_ICON_STYLES.find((style) => style.id === id) ?? MESH
 }

@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/app/src/shell/search-list.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* Outranks the deeply nested base dialog header rule. */
 [data-component="dialog-v2"]
   [data-slot="dialog-container"]

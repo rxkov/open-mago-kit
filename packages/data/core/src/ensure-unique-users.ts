@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/ensure-unique-users.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Client } from "@planetscale/database"
 import { Resource } from "./resource"
 

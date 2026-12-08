@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/fa.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "تغییر وضعیت نوار اشکال‌زدایی",
   providerAriaLabel: "عیب‌یابی عملکرد ارائه‌دهنده",

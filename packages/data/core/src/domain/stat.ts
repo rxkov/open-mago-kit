@@ -1,11 +1,21 @@
+/**
+ * @file packages/data/core/src/domain/stat.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { sql } from "drizzle-orm"
 
+/** UPSERT_CHUNK_SIZE — documented for Open MAGO Kit API/type reference. */
 export const UPSERT_CHUNK_SIZE = 500
+/** DATA_SITE_TIERS — documented for Open MAGO Kit API/type reference. */
 export const DATA_SITE_TIERS = ["Go", "go", "Free", "free"]
 const DAY_MS = 86_400_000
 
+/** StatGrain — documented for Open MAGO Kit API/type reference. */
 export type StatGrain = "day" | "week"
 
+/** StatBaseAggregate — documented for Open MAGO Kit API/type reference. */
 export type StatBaseAggregate = {
   grain: StatGrain
   period_key: string
@@ -34,6 +44,7 @@ export type StatBaseAggregate = {
   sample_count: number
 }
 
+/** StatBaseRow — documented for Open MAGO Kit API/type reference. */
 export type StatBaseRow = {
   grain: string
   period_key: string
@@ -64,6 +75,7 @@ export type StatBaseRow = {
   sample_count?: number
 }
 
+/** toStatBaseRow — documented for Open MAGO Kit API/type reference. */
 export function toStatBaseRow(data: StatBaseAggregate) {
   return {
     grain: data.grain,
@@ -96,6 +108,7 @@ export function toStatBaseRow(data: StatBaseAggregate) {
   }
 }
 
+/** synthesizeAllTierRows — documented for Open MAGO Kit API/type reference. */
 export function synthesizeAllTierRows<T extends StatBaseRow>(rows: T[], dimensionKey: (row: T) => string) {
   return [
     ...rows,
@@ -109,6 +122,7 @@ export function synthesizeAllTierRows<T extends StatBaseRow>(rows: T[], dimensio
   ]
 }
 
+/** collapseRows — documented for Open MAGO Kit API/type reference. */
 export function collapseRows<T extends StatBaseRow>(rows: T[], dimensionKey: (row: T) => string) {
   return Object.values(
     rows.reduce<Record<string, T>>((result, row) => {
@@ -121,6 +135,7 @@ export function collapseRows<T extends StatBaseRow>(rows: T[], dimensionKey: (ro
   )
 }
 
+/** combineRows — documented for Open MAGO Kit API/type reference. */
 export function combineRows<T extends StatBaseRow>(left: T, right: T): T {
   return {
     ...left,
@@ -148,10 +163,12 @@ export function combineRows<T extends StatBaseRow>(left: T, right: T): T {
   }
 }
 
+/** isMissingUniqueUsersColumn — documented for Open MAGO Kit API/type reference. */
 export function isMissingUniqueUsersColumn(cause: unknown): boolean {
   return errorText(cause).includes("Unknown column 'unique_users'")
 }
 
+/** withUniqueUsersFallback — documented for Open MAGO Kit API/type reference. */
 export async function withUniqueUsersFallback<T>(write: (includeUniqueUsers: boolean) => Promise<T>) {
   try {
     return await write(true)
@@ -161,6 +178,7 @@ export async function withUniqueUsersFallback<T>(write: (includeUniqueUsers: boo
   }
 }
 
+/** omitUniqueUsers — documented for Open MAGO Kit API/type reference. */
 export function omitUniqueUsers<T extends { unique_users?: number }>(rows: T[]) {
   return rows.map((row) => {
     const result = { ...row }
@@ -169,13 +187,16 @@ export function omitUniqueUsers<T extends { unique_users?: number }>(rows: T[]) 
   })
 }
 
+/** statPeriodKey — documented for Open MAGO Kit API/type reference. */
 export function statPeriodKey(row: StatBaseRow) {
   return [row.grain, row.period_key, row.dataset, row.tier, row.client, row.source].join("\u0000")
 }
 
 // One synced period. The sync writes only the all-client, all-source rows.
+/** StatPeriodScope — documented for Open MAGO Kit API/type reference. */
 export type StatPeriodScope = { grain: StatGrain; periodKey: string; dataset: string }
 
+/** statRowScope — documented for Open MAGO Kit API/type reference. */
 export function statRowScope(rows: StatBaseRow[]) {
   if (rows.length === 0) return
   return {
@@ -187,21 +208,25 @@ export function statRowScope(rows: StatBaseRow[]) {
   }
 }
 
+/** periodKeyFor — documented for Open MAGO Kit API/type reference. */
 export function periodKeyFor(grain: StatGrain, periodStart: Date) {
   if (grain === "week") return isoWeekId(periodStart)
   return utcDateId(periodStart)
 }
 
+/** startOfUtcDay — documented for Open MAGO Kit API/type reference. */
 export function startOfUtcDay(value: Date) {
   return new Date(Date.UTC(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate()))
 }
 
+/** startOfIsoWeek — documented for Open MAGO Kit API/type reference. */
 export function startOfIsoWeek(value: Date) {
   return new Date(
     Date.UTC(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate() - (value.getUTCDay() || 7) + 1),
   )
 }
 
+/** isoWeekId — documented for Open MAGO Kit API/type reference. */
 export function isoWeekId(value: Date) {
   const thursday = new Date(
     Date.UTC(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate() + 4 - (value.getUTCDay() || 7)),
@@ -213,10 +238,12 @@ function utcDateId(value: Date) {
   return `${value.getUTCFullYear()}-${String(value.getUTCMonth() + 1).padStart(2, "0")}-${String(value.getUTCDate()).padStart(2, "0")}`
 }
 
+/** rankBy — documented for Open MAGO Kit API/type reference. */
 export function rankBy<T extends StatBaseRow>(rows: T[], value: (row: T) => number) {
   return new Map(rows.toSorted((a, b) => value(b) - value(a)).map((row, index) => [row, index + 1]))
 }
 
+/** rankRowsWithMarketShare — documented for Open MAGO Kit API/type reference. */
 export function rankRowsWithMarketShare<T extends StatBaseRow>(
   rows: T[],
   groupKey: (row: T) => string = statPeriodKey,
@@ -248,11 +275,13 @@ export function rankRowsWithMarketShare<T extends StatBaseRow>(
   })
 }
 
+/** share — documented for Open MAGO Kit API/type reference. */
 export function share(value: number | null | undefined, total: number) {
   if (total <= 0) return null
   return Number(((value ?? 0) / total).toFixed(6))
 }
 
+/** chunks — documented for Open MAGO Kit API/type reference. */
 export function chunks<T>(items: T[], size: number) {
   return Array.from({ length: Math.ceil(items.length / size) }, (_, index) =>
     items.slice(index * size, (index + 1) * size),
@@ -263,6 +292,7 @@ function unique(values: string[]) {
   return [...new Set(values)]
 }
 
+/** inserted — documented for Open MAGO Kit API/type reference. */
 export function inserted(column: string) {
   return sql.raw(`values(\`${column}\`)`)
 }
@@ -276,6 +306,7 @@ function errorText(cause: unknown): string {
   return String(cause)
 }
 
+/** weightedAverage — documented for Open MAGO Kit API/type reference. */
 export function weightedAverage(
   left: number | null | undefined,
   leftWeight = 0,
@@ -288,6 +319,7 @@ export function weightedAverage(
   return Number((((left ?? 0) * leftWeight + (right ?? 0) * rightWeight) / totalWeight).toFixed(2))
 }
 
+/** normalizeTier — documented for Open MAGO Kit API/type reference. */
 export function normalizeTier(value: string) {
   const normalized = value.toLowerCase()
   if (normalized === "paid" || normalized === "zen") return "Zen"
@@ -298,6 +330,7 @@ export function normalizeTier(value: string) {
   return value
 }
 
+/** normalizeCountry — documented for Open MAGO Kit API/type reference. */
 export function normalizeCountry(value: string | undefined) {
   if (!value || value.length !== 2) return "ZZ"
   return value.toUpperCase()

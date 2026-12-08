@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/tabs.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { apiManifest } from "./manifest"
 import { answerQuery, matchesQuery, reveals, tabInfo, type TabSnapshot } from "./tabs"

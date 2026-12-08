@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/windows/recovery-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, describe, expect, jest, test } from "bun:test"
 import {
   createRecoveryDriver,

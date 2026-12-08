@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/panel-motion.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, it } from "bun:test"
 import { panelOpacity, panelSpring } from "./panel-motion"
 

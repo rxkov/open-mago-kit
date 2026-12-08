@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/link-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ImportedCookie } from "./cookie"
 
 /** The two cookie stores a link keeps in step: the profile's and a remote server's partition. */
@@ -128,6 +134,7 @@ export type MirrorState =
   | { readonly status: "following" }
   | { readonly status: "stopped" }
 
+/** MirrorEvent — documented for Open MAGO Kit API/type reference. */
 export type MirrorEvent =
   | { readonly type: "changed"; readonly change: CookieChange }
   /** Both stores' lists are read and compared. */
@@ -139,14 +146,17 @@ export type MirrorEvent =
 /** Reconciles the key of `change` from what both stores hold now. */
 export type MirrorEffect = { readonly type: "reconcile"; readonly change: CookieChange }
 
+/** MirrorTransition — documented for Open MAGO Kit API/type reference. */
 export type MirrorTransition = { readonly state: MirrorState; readonly effects: readonly MirrorEffect[] }
 
+/** initialMirrorState — documented for Open MAGO Kit API/type reference. */
 export const initialMirrorState: MirrorState = { status: "copying", planned: false, waiting: [] }
 
 const FOLLOWING: MirrorState = { status: "following" }
 
 const STOPPED: MirrorState = { status: "stopped" }
 
+/** transitionMirror — documented for Open MAGO Kit API/type reference. */
 export function transitionMirror(state: MirrorState, event: MirrorEvent): MirrorTransition {
   if (state.status === "stopped") return { state, effects: [] }
 

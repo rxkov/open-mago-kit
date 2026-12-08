@@ -1,3 +1,9 @@
+/**
+ * @file packages/http-recorder/src/cassette/store.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Context, Effect, FileSystem, Layer, Schema, Semaphore } from "effect"
 import { existsSync, rmSync } from "node:fs"
 import path from "node:path"
@@ -6,6 +12,7 @@ import { CassetteSchema, encodeCassette, type Cassette, type CassetteMetadata, t
 
 const DEFAULT_RECORDINGS_DIR = path.resolve(process.cwd(), "test", "fixtures", "recordings")
 
+/** CassetteNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class CassetteNotFoundError extends Schema.TaggedError<CassetteNotFoundError>()("CassetteNotFoundError", {
   cassetteName: Schema.String,
 }) {
@@ -14,6 +21,7 @@ export class CassetteNotFoundError extends Schema.TaggedError<CassetteNotFoundEr
   }
 }
 
+/** InvalidCassetteError — documented for Open MAGO Kit API/type reference. */
 export class InvalidCassetteError extends Schema.TaggedError<InvalidCassetteError>()("InvalidCassetteError", {
   cassetteName: Schema.String,
   description: Schema.String,
@@ -23,6 +31,7 @@ export class InvalidCassetteError extends Schema.TaggedError<InvalidCassetteErro
   }
 }
 
+/** UnsafeCassetteError — documented for Open MAGO Kit API/type reference. */
 export class UnsafeCassetteError extends Schema.TaggedError<UnsafeCassetteError>()("UnsafeCassetteError", {
   cassetteName: Schema.String,
   findings: Schema.Array(SecretFindingSchema),
@@ -34,6 +43,7 @@ export class UnsafeCassetteError extends Schema.TaggedError<UnsafeCassetteError>
   }
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly read: (
     name: string,
@@ -47,6 +57,7 @@ export interface Interface {
   readonly list: () => Effect.Effect<ReadonlyArray<string>>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/http-recorder/Cassette") {}
 
 const cassettePath = (directory: string, name: string) => {
@@ -60,9 +71,11 @@ const cassettePath = (directory: string, name: string) => {
   return target
 }
 
+/** hasCassetteSync — documented for Open MAGO Kit API/type reference. */
 export const hasCassetteSync = (name: string, options: { readonly directory?: string } = {}) =>
   existsSync(cassettePath(options.directory ?? DEFAULT_RECORDINGS_DIR, name))
 
+/** removeCassetteSync — documented for Open MAGO Kit API/type reference. */
 export const removeCassetteSync = (name: string, options: { readonly directory?: string } = {}) =>
   rmSync(cassettePath(options.directory ?? DEFAULT_RECORDINGS_DIR, name), { force: true })
 
@@ -85,6 +98,7 @@ const invalidCassette = (name: string, error: unknown) =>
 const failIfUnsafe = (name: string, findings: ReadonlyArray<SecretFinding>) =>
   findings.length === 0 ? Effect.void : Effect.fail(new UnsafeCassetteError({ cassetteName: name, findings }))
 
+/** fileSystem — documented for Open MAGO Kit API/type reference. */
 export const fileSystem = (
   options: { readonly directory?: string } = {},
 ): Layer.Layer<Service, never, FileSystem.FileSystem> =>
@@ -163,6 +177,7 @@ export const fileSystem = (
     }),
   )
 
+/** memory — documented for Open MAGO Kit API/type reference. */
 export const memory = (initial: Record<string, ReadonlyArray<Interaction>> = {}): Layer.Layer<Service> =>
   Layer.sync(Service, () => {
     const stored = new Map<string, Interaction[]>(

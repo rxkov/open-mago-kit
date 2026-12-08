@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/service/sidecar-probe.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { app } from "electron"
@@ -12,6 +18,7 @@ import { registrationFile } from "./registration-file"
 // which set the environment the CLI expects.
 let probe: Promise<Endpoint | undefined> | undefined
 
+/** startSidecarProbe — documented for Open MAGO Kit API/type reference. */
 export function startSidecarProbe() {
   if (!app.isPackaged) return
   const version = CHANNEL === "beta" ? undefined : bundledVersion()

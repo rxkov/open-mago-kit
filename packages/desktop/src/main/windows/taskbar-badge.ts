@@ -1,6 +1,13 @@
+/**
+ * @file packages/desktop/src/main/windows/taskbar-badge.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { nativeImage, screen, type BrowserWindow, type NativeImage } from "electron"
 import { renderTaskbarBadgeBitmap } from "./taskbar-badge-icon"
 
+/** TaskbarBadgeWindow — documented for Open MAGO Kit API/type reference. */
 export type TaskbarBadgeWindow = Pick<BrowserWindow, "isDestroyed" | "getBounds" | "setOverlayIcon">
 
 type Badge = { readonly count: number; readonly description: string; readonly scale: number }

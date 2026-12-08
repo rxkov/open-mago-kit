@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/message-parts.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, Match, Show, Switch } from "solid-js"
 import { RGBA, TextAttributes, type MouseEvent } from "@opentui/core"
 import { useRenderer, type JSX } from "@opentui/solid"
@@ -17,6 +23,7 @@ import { generateThinkingSyntax } from "./thinking-syntax"
 import { canonicalToolName } from "../../util/tool-display"
 import { useSessionLinks } from "../../ui/session-link"
 
+/** INLINE_TOOL_ICON_WIDTH — documented for Open MAGO Kit API/type reference. */
 export const INLINE_TOOL_ICON_WIDTH = 2
 
 const toolDisplays = new Set([
@@ -36,11 +43,13 @@ const toolDisplays = new Set([
   "skill",
 ])
 
+/** toolDisplay — documented for Open MAGO Kit API/type reference. */
 export function toolDisplay(tool: string) {
   const normalized = canonicalToolName(tool)
   return toolDisplays.has(normalized) ? normalized : "generic"
 }
 
+/** ReasoningPart — documented for Open MAGO Kit API/type reference. */
 export function ReasoningPart(props: {
   last: boolean
   part: SessionMessageAssistantReasoning
@@ -143,6 +152,7 @@ export function ReasoningBody(props: { content: string; streaming: boolean; sour
   )
 }
 
+/** reasoningContent — documented for Open MAGO Kit API/type reference. */
 export function reasoningContent(part: SessionMessageAssistantReasoning) {
   // OpenRouter encrypts some reasoning blocks; drop the placeholder.
   return part.text.replace("[REDACTED]", "").trim()
@@ -197,6 +207,7 @@ function ReasoningHeader(props: {
   )
 }
 
+/** TextPart — documented for Open MAGO Kit API/type reference. */
 export function TextPart(props: {
   last: boolean
   part: SessionMessageAssistantText
@@ -226,6 +237,7 @@ export function TextPart(props: {
   )
 }
 
+/** InlineToolRow — documented for Open MAGO Kit API/type reference. */
 export function InlineToolRow(props: {
   icon: string
   iconColor?: RGBA

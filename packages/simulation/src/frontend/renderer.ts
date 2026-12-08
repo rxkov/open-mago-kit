@@ -1,3 +1,9 @@
+/**
+ * @file packages/simulation/src/frontend/renderer.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { CliRenderer, CliRendererConfig } from "@opentui/core"
 import { createTestRenderer, type TestRendererSetup } from "@opentui/core/testing"
 import { Writable } from "node:stream"
@@ -18,6 +24,7 @@ export interface Viewport {
   readonly rows: number
 }
 
+/** create — documented for Open MAGO Kit API/type reference. */
 export const create = Effect.fn("SimulationRenderer.create")(function* (
   options: CliRendererConfig,
   path?: string,
@@ -68,18 +75,22 @@ export const create = Effect.fn("SimulationRenderer.create")(function* (
   return setup.renderer
 })
 
+/** recordResize — documented for Open MAGO Kit API/type reference. */
 export function recordResize(renderer: CliRenderer, cols: number, rows: number) {
   recordings.get(renderer)?.resize(cols, rows)
 }
 
+/** recordPointer — documented for Open MAGO Kit API/type reference. */
 export function recordPointer(renderer: CliRenderer, action: Pointer["action"], x: number, y: number) {
   recordings.get(renderer)?.pointer(action, x, y)
 }
 
+/** setupFor — documented for Open MAGO Kit API/type reference. */
 export function setupFor(renderer: CliRenderer): TestRendererSetup | undefined {
   return setups.get(renderer)
 }
 
+/** finish — documented for Open MAGO Kit API/type reference. */
 export function finish(renderer: CliRenderer) {
   const recording = recordings.get(renderer)
   if (!recording) return Effect.fail(new Error("UI recording is not available"))

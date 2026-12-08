@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/instructions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionInstructions from "./instructions.js"
 
 import { relative } from "path"
@@ -17,6 +23,7 @@ const InjectedMetadata = Schema.Struct({
   instruction: Schema.Struct({ paths: Schema.Array(Schema.String) }),
 })
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly load: (input: {
     readonly sessionID: SessionSchema.ID
@@ -24,6 +31,7 @@ export interface Interface {
   }) => Effect.Effect<void, MessageDecodeError | FSUtil.Error>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/SessionInstructions") {}
 
 const layer = Layer.effect(
@@ -119,6 +127,7 @@ function describePath(root: string, path: string) {
   return FSUtil.contains(root, path) ? relative(root, path) : path
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   name: "session-instructions",
   layer,

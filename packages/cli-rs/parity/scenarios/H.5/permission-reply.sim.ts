@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/H.5/permission-reply.sim.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // MS1 end to end: a new session from home, one prompt, a streamed reply with one shell call that asks for
 // permission, the permission allowed with a click, and the final reply.
 import { HOME_PLACEHOLDER } from "../../lib/app"

@@ -1,12 +1,21 @@
+/**
+ * @file packages/data/core/src/database.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Client } from "@planetscale/database"
 import { drizzle } from "drizzle-orm/planetscale-serverless"
 import { Config, ConfigProvider, Effect, Layer, Option, Schema } from "effect"
 import * as Context from "effect/Context"
 import { Resource } from "./resource"
 
+/** DatabaseUrl — documented for Open MAGO Kit API/type reference. */
 export const DatabaseUrl = Schema.NonEmptyString.pipe(Schema.brand("DatabaseUrl"))
+/** DatabaseUrl — documented for Open MAGO Kit API/type reference. */
 export type DatabaseUrl = typeof DatabaseUrl.Type
 
+/** DatabaseSettings — documented for Open MAGO Kit API/type reference. */
 export class DatabaseSettings extends Schema.Class<DatabaseSettings>("DatabaseSettings")({
   url: DatabaseUrl,
 }) {}
@@ -22,6 +31,7 @@ const config = Config.all({
   ),
 }).pipe(Config.map(decodeDatabaseSettings))
 
+/** DatabaseConfig — documented for Open MAGO Kit API/type reference. */
 export class DatabaseConfig extends Context.Service<DatabaseConfig, DatabaseSettings>()(
   "@opencode/data/DatabaseConfig",
 ) {
@@ -46,8 +56,10 @@ function makeDrizzle(settings: DatabaseSettings) {
   })
 }
 
+/** Drizzle — documented for Open MAGO Kit API/type reference. */
 export type Drizzle = ReturnType<typeof makeDrizzle>
 
+/** DrizzleClient — documented for Open MAGO Kit API/type reference. */
 export class DrizzleClient extends Context.Service<DrizzleClient, Drizzle>()("@opencode/data/DrizzleClient") {
   static readonly layer: Layer.Layer<DrizzleClient, never, DatabaseConfig> = Layer.effect(
     DrizzleClient,
@@ -55,6 +67,7 @@ export class DrizzleClient extends Context.Service<DrizzleClient, Drizzle>()("@o
   )
 }
 
+/** DatabaseError — documented for Open MAGO Kit API/type reference. */
 export class DatabaseError extends Error {
   readonly _tag = "DatabaseError"
 
@@ -77,6 +90,8 @@ function rootCause(cause: unknown): unknown {
   return cause instanceof Error && cause.cause !== undefined ? rootCause(cause.cause) : cause
 }
 
+/** catchDbError — documented for Open MAGO Kit API/type reference. */
 export const catchDbError = Effect.mapError((cause) => DatabaseError.make({ cause }))
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.mergeAll(DatabaseConfig.layer, DrizzleClient.layer.pipe(Layer.provide(DatabaseConfig.layer)))

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/viewport-native.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PaneEvent, Viewport } from "./ipc"
 import { viewportScale } from "./viewport-layout"
 

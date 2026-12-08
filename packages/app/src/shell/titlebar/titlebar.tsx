@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/titlebar.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, Match, on, onCleanup, Show, Switch, untrack } from "solid-js"
 import { Portal } from "solid-js/web"
 import { useLocation } from "@solidjs/router"
@@ -58,13 +64,16 @@ import {
   VerticalTabGroupsControls,
 } from "./tab-groups-ui"
 
+/** newTabCommand — documented for Open MAGO Kit API/type reference. */
 export const newTabCommand = { id: "tab.new", keybind: "mod+t,mod+n" }
 
 /** Search projects: a draft searches in place; everywhere else it opens a new draft with the project picker open. */
 export const projectSearchCommand = { id: "project.select", keybind: "mod+shift+o" }
 
+/** goBackCommand — documented for Open MAGO Kit API/type reference. */
 export const goBackCommand = { id: "common.goBack", keybind: "mod+[" }
 
+/** goForwardCommand — documented for Open MAGO Kit API/type reference. */
 export const goForwardCommand = { id: "common.goForward", keybind: "mod+]" }
 
 const titlebarHeight = 36
@@ -117,6 +126,7 @@ function SidebarAction(props: {
   )
 }
 
+/** Titlebar — documented for Open MAGO Kit API/type reference. */
 export function Titlebar(props: { verticalTabs?: { mount?: HTMLElement } }) {
   const platform = usePlatform()
   const command = useCommand()

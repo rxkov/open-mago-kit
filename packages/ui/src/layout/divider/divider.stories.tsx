@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/layout/divider/divider.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Divider } from "./divider"
 
 const docs = `### Overview
@@ -27,6 +33,7 @@ export default {
   },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {
   render: () => (
     <div style={{ display: "flex", "flex-direction": "column", gap: "16px", padding: "16px" }}>

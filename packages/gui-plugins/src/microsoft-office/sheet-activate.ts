@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/sheet-activate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SheetInfo, WorkbookHandle } from "@betteroffice/xlsx"
 import { attempt } from "./sheet-cells"
 

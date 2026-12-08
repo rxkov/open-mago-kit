@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.2/import-missing.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A file that does not exist: the read fails before the command connects. The error escapes the TS
 // handler (C40-handler-errors); only the first stderr line is compared.
 import { defineCli } from "../../cli/run"

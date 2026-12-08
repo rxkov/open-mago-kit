@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/models/manage.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { Dialog, DialogBody, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
 import { Icon } from "@opencode/ui/icon"
@@ -19,6 +25,7 @@ import "./manage.css"
 
 type ModelItem = ReturnType<ReturnType<typeof useLocal>["model"]["list"]>[number]
 
+/** DialogManageModels — documented for Open MAGO Kit API/type reference. */
 export const DialogManageModels: Component = () => {
   const local = useLocal()
   const language = useLanguage()

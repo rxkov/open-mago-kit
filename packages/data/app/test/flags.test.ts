@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/test/flags.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, test } from "bun:test"
 import { enabledDataFlags } from "../src/lib/flags"
 

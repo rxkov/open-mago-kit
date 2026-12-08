@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/inbox.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { Persistence } from "@/runtime/persistence/schema"
 import {
@@ -504,6 +510,7 @@ function DeleteDialog(props: { title: string | undefined; onConfirm: () => void 
   )
 }
 
+/** InboxSessionList — documented for Open MAGO Kit API/type reference. */
 export function InboxSessionList(props: {
   loading?: boolean
   announcement?: string
@@ -762,6 +769,7 @@ function SectionHeader(props: {
   )
 }
 
+/** InboxDraftCard — documented for Open MAGO Kit API/type reference. */
 export function InboxDraftCard(props: {
   project?: LocalProject
   directory: string
@@ -815,6 +823,7 @@ export function InboxDraftCard(props: {
   )
 }
 
+/** InboxSessionMenuItems — documented for Open MAGO Kit API/type reference. */
 export function InboxSessionMenuItems(props: {
   server: ServerConnection.Key
   session: SessionInfo
@@ -845,6 +854,7 @@ export function InboxSessionMenuItems(props: {
   )
 }
 
+/** InboxSessionCard — documented for Open MAGO Kit API/type reference. */
 export function InboxSessionCard(props: {
   ref?: (element: HTMLButtonElement) => void
   project?: LocalProject

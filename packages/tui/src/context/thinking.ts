@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/context/thinking.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type ThinkingMode = "show" | "hide"
 
 const MODES: readonly ThinkingMode[] = ["show", "hide"] as const
@@ -6,6 +12,7 @@ const MODES: readonly ThinkingMode[] = ["show", "hide"] as const
 // title block: "**Inspecting PR workflow**\n\n<body>". Treat that first block,
 // or a complete title still awaiting its body while streaming, as disclosure
 // metadata so the TUI can style its header independently from the markdown body.
+/** reasoningSummary — documented for Open MAGO Kit API/type reference. */
 export function reasoningSummary(text: string) {
   const content = text.trim()
   const match = content.match(/^\*\*([^*\n]+)\*\*(?:\r?\n\r?\n|$)/)
@@ -14,6 +21,7 @@ export function reasoningSummary(text: string) {
 }
 
 // Cycle order matches the slash command: show → hide → show.
+/** nextThinkingMode — documented for Open MAGO Kit API/type reference. */
 export function nextThinkingMode(current: ThinkingMode): ThinkingMode {
   const idx = MODES.indexOf(current)
   return MODES[(idx + 1) % MODES.length] ?? "show"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/claude/sdk.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ClaudeSDK from "./sdk.js"
 
 const importSdk = () => import("#claude-agent-sdk")
@@ -5,6 +11,7 @@ const importSdk = () => import("#claude-agent-sdk")
 // Loaded on first use, so opencode starts without loading the SDK.
 let sdk: ReturnType<typeof importSdk> | undefined
 
+/** load — documented for Open MAGO Kit API/type reference. */
 export function load() {
   sdk ??= importSdk().catch((cause) => {
     // Let the next request try again, for example after the SDK is installed.

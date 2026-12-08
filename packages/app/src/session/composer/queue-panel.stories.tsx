@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/queue-panel.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, on } from "solid-js"
 import { createStore } from "solid-js/store"
 import { SessionQueuePanel } from "./queue-panel"
@@ -75,12 +81,17 @@ export default {
   },
 }
 
+/** Short — documented for Open MAGO Kit API/type reference. */
 export const Short = { args: { count: 3 } }
 
+/** Scrolling — documented for Open MAGO Kit API/type reference. */
 export const Scrolling = { args: { count: 6 } }
 
+/** WithContext — documented for Open MAGO Kit API/type reference. */
 export const WithContext = { args: { count: 4, context: true } }
 
+/** Parked — documented for Open MAGO Kit API/type reference. */
 export const Parked = { args: { working: false } }
 
+/** PendingAdmission — documented for Open MAGO Kit API/type reference. */
 export const PendingAdmission = { args: { pending: true } }

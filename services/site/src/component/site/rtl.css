@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/rtl.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* Right to left (Arabic at /ar) and Arabic script. The layout uses logical properties, so it mirrors
    on its own; this file holds what they can't express. Left-to-right pages never match these rules
    except the variables, which equal the fallbacks the rules that read them use. Arabic type (font,

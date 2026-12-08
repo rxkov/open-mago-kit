@@ -1,8 +1,15 @@
+/**
+ * @file packages/gui-plugins/src/ssh/remote-cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as RemoteCli from "./remote-cli"
 
 import { Effect, Schema } from "effect"
 import { HttpClient, HttpClientResponse } from "effect/http"
 
+/** Failure — documented for Open MAGO Kit API/type reference. */
 export class Failure extends Schema.TaggedError<Failure>()("RemoteCliFailure", {
   code: Schema.Literals(["platform", "version", "install"]),
   detail: Schema.String,
@@ -12,10 +19,12 @@ export class Failure extends Schema.TaggedError<Failure>()("RemoteCliFailure", {
   }
 }
 
+/** quote — documented for Open MAGO Kit API/type reference. */
 export function quote(value: string) {
   return `'${value.replaceAll("'", "'\\''")}'`
 }
 
+/** requireVersion — documented for Open MAGO Kit API/type reference. */
 export function requireVersion(version: string) {
   if (version !== "local" && !/^[0-9][a-zA-Z0-9.+-]*$/.test(version))
     throw new Failure({ code: "version", detail: version })
@@ -23,6 +32,7 @@ export function requireVersion(version: string) {
   return version
 }
 
+/** discoverScript — documented for Open MAGO Kit API/type reference. */
 export function discoverScript(options: { fromPath?: boolean; cache?: { directory: string; prefix: string } } = {}) {
   return `cli=${options.fromPath ? "$(command -v opencode || true)" : '""'}
 if [ -z "$cli" ] && [ -x "$HOME/.opencode/bin/opencode" ]; then cli="$HOME/.opencode/bin/opencode"; fi
@@ -40,10 +50,12 @@ fi
 }
 
 // Adapters supply a quoted shell expression, including remote HOME or wslpath expansion.
+/** versionScript — documented for Open MAGO Kit API/type reference. */
 export function versionScript(command: string) {
   return `if [ -x ${command} ]; then ${command} --version 2>/dev/null || true; fi\n`
 }
 
+/** parseVersion — documented for Open MAGO Kit API/type reference. */
 export function parseVersion(output: string) {
   const line = output
     .split(/\r?\n/)
@@ -59,6 +71,7 @@ export function parseVersion(output: string) {
   return version
 }
 
+/** probeScript — documented for Open MAGO Kit API/type reference. */
 export const probeScript = `set -eu
 os=$(uname -s | tr '[:upper:]' '[:lower:]')
 arch=$(uname -m)
@@ -72,6 +85,7 @@ fi
 printf 'OPENCODE_REMOTE_TARGET=%s\\n' "$target"
 `
 
+/** archiveUrl — documented for Open MAGO Kit API/type reference. */
 export function archiveUrl(target: string, version: string) {
   if (!/^(linux|darwin)-(x64-baseline|arm64)(-musl)?$/.test(target))
     throw new Failure({ code: "platform", detail: target })
@@ -81,6 +95,7 @@ export function archiveUrl(target: string, version: string) {
 
 type Source = { type: "download"; url: string } | { type: "archive" } | { type: "installer"; binary?: string }
 
+/** installScript — documented for Open MAGO Kit API/type reference. */
 export function installScript(input: { version: string; directory?: string; source: Source }) {
   const version = requireVersion(input.version)
 
@@ -123,6 +138,7 @@ function verifyScript(command: string, version: string) {
 
 const Beta = Schema.Struct({ version: Schema.String.check(Schema.isPattern(/^0\.0\.0-beta-\d+(?:\.\d+)?$/)) })
 
+/** latestBeta — documented for Open MAGO Kit API/type reference. */
 export const latestBeta = Effect.fn("RemoteCli.latestBeta")(function* () {
   const http = yield* HttpClient.HttpClient
 

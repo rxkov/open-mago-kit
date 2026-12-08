@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/groq.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import type { ProviderPackage } from "../provider-package.js"
 import { OpenAIChat } from "../protocols/openai-chat.js"
@@ -10,9 +16,11 @@ import { ProviderID, type ModelID, type LLMRequest, type RequestOptions } from "
 import type { OpenAIProviderOptionsInput } from "./openai-options.js"
 import { bearerRouteDefaults, toConfig } from "./settings.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("groq")
 const baseURL = "https://api.groq.com/openai/v1"
 
+/** ProviderOptions — documented for Open MAGO Kit API/type reference. */
 export type ProviderOptions = Pick<OpenAIProviderOptionsInput, "reasoningEffort"> & {
   /** Controls visible reasoning on GPT-OSS; other models always use parsed reasoning. */
   readonly includeReasoning?: boolean
@@ -21,12 +29,14 @@ export type ProviderOptions = Pick<OpenAIProviderOptionsInput, "reasoningEffort"
   readonly user?: string
 }
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = Omit<RequestOptions, "providerOptions"> &
   ProviderAuthOption<"optional"> & {
     readonly baseURL?: string
     readonly providerOptions?: ProviderOptions
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = ProviderPackage.Settings &
   ProviderOptions & {
     readonly apiKey?: string | false
@@ -38,6 +48,7 @@ const Options = Schema.Struct({
   user: Schema.optional(Schema.String),
 })
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = Protocol.make({
   id: "groq-chat",
   body: {
@@ -63,6 +74,7 @@ export const protocol = Protocol.make({
   stream: OpenAIChat.protocol.stream,
 })
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export const route = Route.make({
   id: "groq-chat",
   provider: id,
@@ -72,6 +84,7 @@ export const route = Route.make({
   framing: OpenAIChat.framing,
 })
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   const configured = route.with(bearerRouteDefaults(input, "GROQ_API_KEY", baseURL))
   return {
@@ -90,8 +103,10 @@ export const configure = (input: Config = {}) => {
   }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = configure()
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, ProviderOptions> = (modelID, settings) =>
   configure(toConfig(settings)).model(modelID)
 

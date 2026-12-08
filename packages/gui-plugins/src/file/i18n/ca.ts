@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/ca.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "Tots els fitxers",
   "tab.notFound": "No s'ha trobat el fitxer: {{name}}",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/prompt-open-url.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Effect, Exit } from "effect"
 import { openUrl } from "../src/ui/prompt"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/uuid.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, test } from "bun:test"
 import { uuid } from "./uuid.js"
 

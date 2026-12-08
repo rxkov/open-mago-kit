@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/scoped-cache.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 type ScopedCacheOptions<T> = {
   maxEntries?: number
   ttlMs?: number
@@ -10,6 +16,7 @@ type Entry<T> = {
   touchedAt: number
 }
 
+/** createScopedCache — documented for Open MAGO Kit API/type reference. */
 export function createScopedCache<T>(createValue: (key: string) => T, options: ScopedCacheOptions<T> = {}) {
   const store = new Map<string, Entry<T>>()
   const now = options.now ?? Date.now

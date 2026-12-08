@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/playwright-config.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import path from "node:path"
 

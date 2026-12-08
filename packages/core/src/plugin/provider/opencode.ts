@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/opencode.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { isDeepStrictEqual } from "node:util"
 import { Duration, Effect, Equal, FiberHandle, Option, Schema, Scope, Semaphore, Stream } from "effect"
 import type { IntegrationOAuthMethodRegistration } from "@opencode/plugin/effect/integration"
@@ -179,6 +185,7 @@ function oauth(http: HttpClient.HttpClient) {
   } satisfies IntegrationOAuthMethodRegistration
 }
 
+/** OpencodePlugin — documented for Open MAGO Kit API/type reference. */
 export const OpencodePlugin = define<
   | HttpClient.HttpClient
   | Bus.Service

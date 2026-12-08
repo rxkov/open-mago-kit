@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/component-tests/patch-group.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story("keeps file disclosures keyboard-accessible as the file list changes", async ({ mount }) => {

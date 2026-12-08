@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/src/runtime/i18n/desktop-native.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { flow, Option, Schema } from "effect"
 
+/** DESKTOP_NATIVE_LOCALES — documented for Open MAGO Kit API/type reference. */
 export const DESKTOP_NATIVE_LOCALES = [
   "en",
   "zh",
@@ -66,8 +73,10 @@ export const DESKTOP_NATIVE_LOCALES = [
   "uz",
 ] as const
 
+/** DesktopNativeLocale — documented for Open MAGO Kit API/type reference. */
 export type DesktopNativeLocale = (typeof DESKTOP_NATIVE_LOCALES)[number]
 
+/** DESKTOP_NATIVE_LABELS — documented for Open MAGO Kit API/type reference. */
 export const DESKTOP_NATIVE_LABELS: Record<DesktopNativeLocale, string> = {
   en: "English",
   zh: "简体中文",
@@ -134,6 +143,7 @@ export const DESKTOP_NATIVE_LABELS: Record<DesktopNativeLocale, string> = {
   uz: "Oʻzbekcha",
 }
 
+/** DESKTOP_NATIVE_LOCALE_TAGS — documented for Open MAGO Kit API/type reference. */
 export const DESKTOP_NATIVE_LOCALE_TAGS: Record<DesktopNativeLocale, string> = {
   en: "en",
   zh: "zh-Hans",
@@ -200,6 +210,7 @@ export const DESKTOP_NATIVE_LOCALE_TAGS: Record<DesktopNativeLocale, string> = {
   uz: "uz-Latn-UZ",
 }
 
+/** detectDesktopNativeLocale — documented for Open MAGO Kit API/type reference. */
 export function detectDesktopNativeLocale(languages: readonly string[]): DesktopNativeLocale {
   for (const language of languages) {
     const source = locale(language)
@@ -231,6 +242,7 @@ function locale(value: string) {
 // Bun's ICU currently reports Punjabi's Arabic script as the invalid "Aran" code.
 const normalizeScript = (script?: string) => (script === "Aran" ? "Arab" : script)
 
+/** DESKTOP_NATIVE_ENGLISH — documented for Open MAGO Kit API/type reference. */
 export const DESKTOP_NATIVE_ENGLISH = {
   "desktop.microphoneUsage": "OpenCode uses your microphone for voice calls and lets websites you allow in the browser pane use it.",
   "desktop.cameraUsage": "OpenCode lets websites you allow in the browser pane use your camera.",
@@ -319,17 +331,23 @@ export const DESKTOP_NATIVE_ENGLISH = {
   "desktop.contextMenu.spellcheckLanguages": "Spellcheck Languages",
 } as const
 
+/** DesktopNativeKey — documented for Open MAGO Kit API/type reference. */
 export type DesktopNativeKey = keyof typeof DESKTOP_NATIVE_ENGLISH
 
+/** DesktopNativeMessages — documented for Open MAGO Kit API/type reference. */
 export type DesktopNativeMessages = Record<DesktopNativeKey, string>
 
+/** DesktopNativeBundle — documented for Open MAGO Kit API/type reference. */
 export type DesktopNativeBundle = { locale: DesktopNativeLocale; messages: DesktopNativeMessages }
 
 // SAFETY: DESKTOP_NATIVE_ENGLISH is a const literal, so its own keys are exactly DesktopNativeKey.
+/** DESKTOP_NATIVE_KEYS — documented for Open MAGO Kit API/type reference. */
 export const DESKTOP_NATIVE_KEYS = Object.keys(DESKTOP_NATIVE_ENGLISH) as DesktopNativeKey[]
 
+/** DESKTOP_NATIVE_MAX_PAYLOAD_BYTES — documented for Open MAGO Kit API/type reference. */
 export const DESKTOP_NATIVE_MAX_PAYLOAD_BYTES = 64 * 1024
 
+/** createDesktopNativeBundle — documented for Open MAGO Kit API/type reference. */
 export function createDesktopNativeBundle(
   locale: DesktopNativeLocale,
   translate: (key: DesktopNativeKey) => string,
@@ -355,6 +373,7 @@ const decodeDesktopNativeBundle = Schema.decodeUnknownOption(DesktopNativeBundle
 /** Validates a bundle the renderer sent over IPC: a supported locale, exactly the native keys, and a bounded size. */
 export const parseDesktopNativeBundle = flow(decodeDesktopNativeBundle, Option.getOrUndefined)
 
+/** formatDesktopNativeMessage — documented for Open MAGO Kit API/type reference. */
 export function formatDesktopNativeMessage(message: string, params?: Record<string, string | number>) {
   if (!params) return message
 

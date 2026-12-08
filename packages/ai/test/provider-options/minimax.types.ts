@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider-options/minimax.types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ai } from "../../src/effect.js"
 import { MiniMax } from "../../src/providers.js"
 

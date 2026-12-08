@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/regression/mcp-workspace-toggle.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test, type Page } from "@playwright/test"
 import { holdRoute, NO_PROVIDER, sessionHref } from "../utils/app"
 import type { MockServerConfig } from "../utils/mock-server"

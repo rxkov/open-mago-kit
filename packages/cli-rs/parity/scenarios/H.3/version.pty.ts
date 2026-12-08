@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/H.3/version.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `--version` under a terminal: the same line on screen, no OSC sequences, exit 0.
 import { definePty } from "../../pty/run"
 

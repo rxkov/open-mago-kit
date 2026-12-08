@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/deep-links/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as DeepLinks from "./index"
 
 import type { BrowserWindow } from "electron"
@@ -7,6 +13,7 @@ import { emitIpcEvent } from "../ipc-events"
 import { getWindowByID, onMainWindow } from "../windows"
 import { createDeepLinkState, transitionDeepLinks, type DeepLinkEvent } from "./machine"
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly receive: (urls: readonly string[]) => void
   readonly ready: (windowID: string, clientID: number) => void

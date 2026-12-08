@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.3/narrow-full.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `stats --year 2020 --full --limit 2` on a 60-column terminal: the compact detail layouts and the
 // "+N more" lines.
 import { definePty } from "../../pty/run"

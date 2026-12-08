@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.5/login-paste.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // OAuth that also takes the redirect URL (`paste`, #61706): while the browser flow waits, a prompt asks for the URL
 // the browser was redirected to. The pasted URL completes the attempt, whose status then settles the login.
 import type { Logged } from "../../lib/fake-server"

@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/ui/src/feedback/toast/toast.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 .toast-v2-region {
   z-index: 1000;
   max-width: min(320px, calc(100vw - 64px));

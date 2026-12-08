@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/migration-status-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { ExperimentalMigrationV1StatusOutput } from "@opencode/client/promise"
 import {

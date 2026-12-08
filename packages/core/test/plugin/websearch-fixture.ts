@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/websearch-fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Layer } from "effect"
 import { HttpClient, HttpClientResponse } from "effect/http"
 import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
@@ -16,12 +22,15 @@ interface WebSearchRequest {
   readonly body: unknown
 }
 
+/** requests — documented for Open MAGO Kit API/type reference. */
 export const requests: WebSearchRequest[] = []
+/** signals — documented for Open MAGO Kit API/type reference. */
 export const signals: AbortSignal[] = []
 let responseBody = ""
 let responseStatus = 200
 let responseHeaders: Record<string, string> = {}
 
+/** resetWebSearchFixture — documented for Open MAGO Kit API/type reference. */
 export function resetWebSearchFixture(body: string, status = 200) {
   requests.length = 0
   signals.length = 0
@@ -30,6 +39,7 @@ export function resetWebSearchFixture(body: string, status = 200) {
   responseHeaders = {}
 }
 
+/** setResponseHeaders — documented for Open MAGO Kit API/type reference. */
 export function setResponseHeaders(headers: Record<string, string>) {
   responseHeaders = headers
 }
@@ -53,6 +63,7 @@ const http = Layer.succeed(
   ),
 )
 
+/** webSearchIntegrationTest — documented for Open MAGO Kit API/type reference. */
 export const webSearchIntegrationTest = testEffect(
   Layer.merge(
     AppNodeBuilder.build(LayerNode.group([Integration.node, Credential.node, Bus.node, Form.node, WebSearch.node]), [

@@ -1,5 +1,12 @@
+/**
+ * @file packages/data/app/src/i18n/th.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Key } from "../i18n"
 
+/** dict — documented for Open MAGO Kit API/type reference. */
 export const dict = {
   "app.title": "อันดับการใช้งานโมเดล AI | ข้อมูล OpenCode",
   "app.description":

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/islands/card-video.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { cardVideo } from "~/component/site/card-video"
 import { siteSettings } from "~/component/site/settings"
 import { browserPlatform } from "~/lib/user-agent"

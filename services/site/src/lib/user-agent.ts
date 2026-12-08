@@ -1,8 +1,16 @@
+/**
+ * @file services/site/src/lib/user-agent.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The visitor's platform from what the browser says, with no framework code, so the static pages'
 // script (src/client) can read it too. lib/platform.ts adds the server's view and the device preview's
 // override, and is what the app reads.
 
+/** platforms — documented for Open MAGO Kit API/type reference. */
 export const platforms = ["ios", "android", "macos", "windows", "linux"] as const
+/** Platform — documented for Open MAGO Kit API/type reference. */
 export type Platform = (typeof platforms)[number]
 
 /** The platform from a user agent alone, so the server and the first client render agree. */

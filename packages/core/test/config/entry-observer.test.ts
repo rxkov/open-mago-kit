@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/config/entry-observer.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Config } from "@opencode/core/config"
 import { Document, Info, type Entry } from "@opencode/schema/config"

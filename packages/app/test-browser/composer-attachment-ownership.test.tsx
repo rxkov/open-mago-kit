@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/composer-attachment-ownership.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { createStore, unwrap } from "solid-js/store"

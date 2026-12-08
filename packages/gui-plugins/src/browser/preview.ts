@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/preview.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { previewScheme } from "./scheme"
 import { fileURLWithin, localFileURL } from "./policy"
 import { remotePath } from "./remote-address"
@@ -12,6 +18,7 @@ export function previewAddress(address: string, host: string | undefined, roots:
   return `${previewScheme}://${host}${file.slice("file://".length)}`
 }
 
+/** previewFile — documented for Open MAGO Kit API/type reference. */
 export function previewFile(address: string, host: string | undefined, roots: readonly string[], remote?: string) {
   const prefix = `${previewScheme}://${host}/`
 

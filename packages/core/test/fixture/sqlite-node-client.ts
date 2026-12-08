@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/sqlite-node-client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Bundled for Node by sqlite-node.test.ts and run with `node <dir>`, so #sqlite
 // resolves to the node:sqlite client that the standalone Node build ships.
 import { join } from "node:path"

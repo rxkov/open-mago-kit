@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/import-prompt.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Icon } from "@opencode/ui/icon"
 import { IconButton } from "@opencode/ui/icon-button"
 import { Menu } from "@opencode/ui/menu"

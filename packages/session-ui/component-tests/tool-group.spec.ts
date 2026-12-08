@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/component-tests/tool-group.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Locator } from "@playwright/test"
 import { expect, story } from "../../stories/playwright/story"
 

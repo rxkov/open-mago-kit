@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/mistral-chat.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { Auth } from "../route/auth.js"
 import { Route } from "../route/client.js"
@@ -28,7 +34,9 @@ import { ToolStream } from "./utils/tool-stream.js"
 
 const ADAPTER = "mistral-chat"
 const DONE = "[DONE]" as const
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.mistral.ai/v1"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/chat/completions"
 
 const MistralTextContent = Schema.Struct({
@@ -105,6 +113,7 @@ const MistralTool = Schema.Struct({
 type MistralTool = Schema.Schema.Type<typeof MistralTool>
 
 const ReasoningEffort = ProviderShared.knownString<"none" | "minimal" | "low" | "medium" | "high" | "xhigh">()
+/** ReasoningEffort — documented for Open MAGO Kit API/type reference. */
 export type ReasoningEffort = typeof ReasoningEffort.Type
 
 const MistralOptions = Schema.Struct({
@@ -116,8 +125,10 @@ const MistralOptions = Schema.Struct({
   promptMode: Schema.optional(Schema.Literal("reasoning")),
   promptCacheKey: Schema.optional(Schema.String),
 })
+/** ProviderOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type ProviderOptionsInput = typeof MistralOptions.Type & { readonly [key: string]: unknown }
 
+/** MistralBody — documented for Open MAGO Kit API/type reference. */
 export const MistralBody = Schema.Struct({
   model: Schema.String,
   messages: Schema.Array(MistralMessage),
@@ -144,6 +155,7 @@ export const MistralBody = Schema.Struct({
   reasoning_effort: Schema.optional(Schema.String),
   prompt_mode: Schema.optional(Schema.Literal("reasoning")),
 })
+/** MistralBody — documented for Open MAGO Kit API/type reference. */
 export type MistralBody = Schema.Schema.Type<typeof MistralBody>
 
 const MistralUsageDetails = Schema.StructWithRest(Schema.Struct({ cached_tokens: optionalNull(Schema.Number) }), [
@@ -426,6 +438,7 @@ interface ActiveContent {
   readonly thinkingUnits?: MistralThinkingUnit[]
 }
 
+/** ParserState — documented for Open MAGO Kit API/type reference. */
 export interface ParserState {
   readonly tools: ToolStream.State<ToolKey>
   readonly pendingTools: Partial<Record<ToolKey, PendingTool>>
@@ -731,6 +744,7 @@ const finishEvents = Effect.fnUntraced(function* (state: ParserState) {
   return events
 })
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = Protocol.make({
   id: ADAPTER,
   body: { schema: MistralBody, from: fromRequest },
@@ -752,9 +766,12 @@ export const protocol = Protocol.make({
   },
 })
 
+/** framing — documented for Open MAGO Kit API/type reference. */
 export const framing = Framing.sseWithDone
+/** httpTransport — documented for Open MAGO Kit API/type reference. */
 export const httpTransport = HttpTransport.sseJson.with<MistralBody>().with({ framing })
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export const route = Route.make({
   id: ADAPTER,
   provider: "mistral",

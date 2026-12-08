@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/subagent-completion.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SubagentCompletion from "./subagent-completion.js"
 
 import { Effect } from "effect"
@@ -7,8 +13,10 @@ import type { SessionBackground } from "./background.js"
 import type { SessionMessage } from "./message.js"
 import type { SessionSchema } from "./schema.js"
 
+/** NO_TEXT — documented for Open MAGO Kit API/type reference. */
 export const NO_TEXT = "Subagent completed without a text response."
 
+/** RunningBackgroundItem — documented for Open MAGO Kit API/type reference. */
 export type RunningBackgroundItem = SessionBackground.OutstandingItem
 
 /** A Session handle narrow enough for both Session.Service and SessionExecution to deliver a report. */
@@ -22,6 +30,7 @@ export interface SyntheticSession<E = never> {
   }) => Effect.Effect<unknown, E>
 }
 
+/** text — documented for Open MAGO Kit API/type reference. */
 export function text(message: SessionMessage.Info | undefined) {
   if (message?.type !== "assistant") return NO_TEXT
   return (
@@ -44,6 +53,7 @@ export const truncate = (value: string, max: number) => {
 
 const STILL_RUNNING = "\n\nBackground work still running:\n"
 
+/** formatBody — documented for Open MAGO Kit API/type reference. */
 export function formatBody(
   body: string,
   childSessionID: SessionSchema.ID,
@@ -63,6 +73,7 @@ export function line(item: RunningBackgroundItem, owner: SessionSchema.ID) {
   return `- subagent (${item.agent}, sessionID: ${item.childSessionID}): ${clean(item.description)}`
 }
 
+/** deliver — documented for Open MAGO Kit API/type reference. */
 export const deliver = Effect.fnUntraced(function* <E>(
   sessions: SyntheticSession<E>,
   jobs: Pick<Job.Interface, "completeBackground">,

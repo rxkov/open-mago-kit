@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/commands.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { BuiltinCommand } from "@opencode/plugin/gui/builtin"
 import { pluginCommandItems } from "./commands"

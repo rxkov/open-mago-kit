@@ -1,6 +1,13 @@
+/**
+ * @file packages/tui/src/util/signal.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, on, onCleanup, type Accessor } from "solid-js"
 import { createAnimatable, tween } from "../ui/animation"
 
+/** createDebouncedSignal — documented for Open MAGO Kit API/type reference. */
 export function createDebouncedSignal<T>(value: T, ms: number): [Accessor<T>, (value: T) => void] {
   const [get, set] = createSignal(value)
   let timer: ReturnType<typeof setTimeout> | undefined
@@ -17,6 +24,7 @@ export function createDebouncedSignal<T>(value: T, ms: number): [Accessor<T>, (v
   return [get, debounced]
 }
 
+/** createFadeIn — documented for Open MAGO Kit API/type reference. */
 export function createFadeIn(show: Accessor<boolean>, enabled: Accessor<boolean>) {
   const alpha = createAnimatable(
     { value: show() ? 1 : 0 },

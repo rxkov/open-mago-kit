@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/P.luau/hello.luau-pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A Luau plugin under a real terminal: the quick start in Luau on the Rust side
 // (`crates/plugin/examples/luau/hello`; Luau plugins are on by default) against its TypeScript twin
 // (`parity/plugins/luau-hello/tui.tsx`), in one `plugins` directory: its line closes the home footer, and `/hello` shows

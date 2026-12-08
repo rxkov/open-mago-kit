@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/navigation/menu/menu.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DropdownMenu, type DropdownMenuTriggerProps } from "@kobalte/core/dropdown-menu"
 import { ContextMenu } from "@kobalte/core/context-menu"
 import type { PolymorphicProps } from "@kobalte/core/polymorphic"
@@ -73,6 +79,7 @@ const CheckMark: Component = () => (
   </svg>
 )
 
+/** MenuAppearance — documented for Open MAGO Kit API/type reference. */
 export type MenuAppearance = "standard" | "compact"
 
 type MenuContextValue = {
@@ -120,6 +127,7 @@ function ItemBody(
   )
 }
 
+/** MenuItemProps — documented for Open MAGO Kit API/type reference. */
 export interface MenuItemProps extends ComponentProps<typeof DropdownMenu.Item> {
   shortcut?: JSX.Element | string
   badge?: JSX.Element | string
@@ -143,6 +151,7 @@ function MenuItem(props: ParentProps<MenuItemProps>) {
   )
 }
 
+/** MenuItemRowProps — documented for Open MAGO Kit API/type reference. */
 export interface MenuItemRowProps extends ComponentProps<typeof DropdownMenu.Group> {
   /** The row's name, set where an item's label is. It names the group for assistive technology. */
   label: JSX.Element
@@ -185,6 +194,7 @@ function MenuItemRow(props: ParentProps<MenuItemRowProps>) {
   )
 }
 
+/** MenuCheckboxItemProps — documented for Open MAGO Kit API/type reference. */
 export interface MenuCheckboxItemProps extends ComponentProps<typeof DropdownMenu.CheckboxItem> {
   shortcut?: JSX.Element | string
   badge?: JSX.Element | string
@@ -216,6 +226,7 @@ function MenuCheckboxItem(props: ParentProps<MenuCheckboxItemProps>) {
   )
 }
 
+/** MenuRadioItemProps — documented for Open MAGO Kit API/type reference. */
 export interface MenuRadioItemProps extends ComponentProps<typeof DropdownMenu.RadioItem> {
   shortcut?: JSX.Element | string
   badge?: JSX.Element | string
@@ -247,11 +258,13 @@ function MenuRadioItem(props: ParentProps<MenuRadioItemProps>) {
   )
 }
 
+/** MenuSubTriggerProps — documented for Open MAGO Kit API/type reference. */
 export interface MenuSubTriggerProps extends ComponentProps<typeof DropdownMenu.SubTrigger> {
   shortcut?: JSX.Element | string
   badge?: JSX.Element | string
 }
 
+/** MenuSubProps — documented for Open MAGO Kit API/type reference. */
 export interface MenuSubProps extends ComponentProps<typeof DropdownMenu.Sub> {
   placement?:
     | "top"
@@ -483,6 +496,7 @@ function MenuContent(props: ComponentProps<typeof DropdownMenu.Content>) {
   )
 }
 
+/** MenuProps — documented for Open MAGO Kit API/type reference. */
 export interface MenuProps extends ComponentProps<typeof DropdownMenu> {
   appearance?: MenuAppearance
 }
@@ -529,6 +543,7 @@ function MenuRoot(props: MenuProps) {
   )
 }
 
+/** MenuContextProps — documented for Open MAGO Kit API/type reference. */
 export interface MenuContextProps extends ComponentProps<typeof ContextMenu> {
   appearance?: MenuAppearance
 }
@@ -581,6 +596,7 @@ const MenuContext = Object.assign(MenuContextRoot, {
   Content: MenuContextContent,
 })
 
+/** Menu — documented for Open MAGO Kit API/type reference. */
 export const Menu = Object.assign(MenuRoot, {
   Trigger: MenuTrigger,
   Portal: DropdownMenu.Portal,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/saved-tabs.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Schema } from "effect"
 import { forgetTabs, SavedTabs, savedTab, saveIcon, saveTabs, tabIcon, tabTitle } from "./saved-tabs"

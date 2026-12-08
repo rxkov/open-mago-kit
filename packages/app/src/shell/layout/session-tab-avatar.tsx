@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/layout/session-tab-avatar.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { LocalProject } from "@/shell/state/layout"
 import {
   displayName,
@@ -9,6 +15,7 @@ import {
 
 // The project avatar never changes while a session works: callers show `ActivityRing` at the row's trailing edge, as
 // session tabs do.
+/** SessionTabAvatarView — documented for Open MAGO Kit API/type reference. */
 export function SessionTabAvatarView(props: {
   project?: LocalProject
   directory: string

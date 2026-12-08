@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/vite.js
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import solidPlugin from "vite-plugin-solid"
@@ -83,6 +89,7 @@ const skipComponentsLab = {
   },
 }
 
+/** channel — documented for Open MAGO Kit API/type reference. */
 export const channel = (() => {
   const raw = process.env.OPENCODE_CHANNEL
 
@@ -135,6 +142,7 @@ export default [
   solidPlugin(),
 ]
 
+/** inlineThemePreload — documented for Open MAGO Kit API/type reference. */
 export function inlineThemePreload(html) {
   return html.replace(
     /<script id="oc-theme-preload-script" src="(?:\.\/|\/)oc-theme-preload\.js"><\/script>/,

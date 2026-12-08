@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/ui/animation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { CliRenderer } from "@opentui/core"
 import { useRenderer } from "@opentui/solid"
 import { createEffect, createSignal, onCleanup, type Accessor } from "solid-js"
@@ -37,6 +43,7 @@ const clocks = new Map<CliRenderer, { tasks: Set<AnimationTask>; stop: () => voi
 
 const smoothstep = (progress: number) => progress * progress * (3 - 2 * progress)
 
+/** spring — documented for Open MAGO Kit API/type reference. */
 export function spring(options: { visualDuration: number; restDelta?: number; restSpeed?: number }): Transition {
   return {
     type: "spring",
@@ -46,6 +53,7 @@ export function spring(options: { visualDuration: number; restDelta?: number; re
   }
 }
 
+/** tween — documented for Open MAGO Kit API/type reference. */
 export function tween(options: { duration: number; ease?: Ease }): Transition {
   return {
     type: "tween",
@@ -54,6 +62,7 @@ export function tween(options: { duration: number; ease?: Ease }): Transition {
   }
 }
 
+/** createAnimatable — documented for Open MAGO Kit API/type reference. */
 export function createAnimatable<T extends AnimatableTarget>(
   initial: T,
   options: {

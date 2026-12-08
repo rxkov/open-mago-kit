@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.5/report.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Subagents always run in the background (#63382), and each time a child goes idle its report wakes the parent
 // (#63209). With `mini.tools: show`, a prompt's turn launches a subagent: the launch completes while the child
 // still runs, so the scrollback shows the subagent card, not the launch instructions (#63389). Then the child goes

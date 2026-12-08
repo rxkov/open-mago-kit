@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/notifications/focus-lock-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   INITIAL_FOCUS_LOCK_STATE,

@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/src/shell/state/helpers.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Predicate } from "effect"
 import type { Accessor } from "solid-js"
 import type { ServerConnection } from "@/runtime/server/registry"
 import { SessionStateKey, type ServerScope } from "@/runtime/server/scope"
 import type { Tab } from "@/shell/tabs/tabs"
 
+/** ensureSessionKey — documented for Open MAGO Kit API/type reference. */
 export function ensureSessionKey(key: string, touch: (key: string) => void, seed: (key: string) => void) {
   touch(key)
   seed(key)
@@ -11,6 +18,7 @@ export function ensureSessionKey(key: string, touch: (key: string) => void, seed
   return key
 }
 
+/** createSessionKeyReader — documented for Open MAGO Kit API/type reference. */
 export function createSessionKeyReader(sessionKey: string | Accessor<string>, ensure: (key: string) => void) {
   const key = Predicate.isString(sessionKey) ? () => sessionKey : sessionKey
 

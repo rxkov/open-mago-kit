@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/automation.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Automation } from "@opencode/core/automation"
 import { Plugin } from "@opencode/core/plugin"

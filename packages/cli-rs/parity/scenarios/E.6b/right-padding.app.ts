@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.6b/right-padding.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Messages and tool blocks keep two columns free on the right (#62104): a user message long enough to wrap, a
 // write whose path is cut to fit, an apply_patch with a deleted file whose path is cut, and the revert banner
 // with a long file path, at a narrow width.

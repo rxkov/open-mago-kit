@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/test/model.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Schema } from "effect"
 import { Model } from "../src/model.js"

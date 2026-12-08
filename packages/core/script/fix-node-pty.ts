@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file packages/core/script/fix-node-pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import fs from "fs/promises"
 import path from "path"

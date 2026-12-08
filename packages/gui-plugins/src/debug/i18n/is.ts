@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/is.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "Sýna eða fela villuleitarstiku",
   providerAriaLabel: "Afkastagreining þjónustuveitu",

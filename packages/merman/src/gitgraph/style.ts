@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/gitgraph/style.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA } from "@opentui/core"
 import { rgba, type DiagramRgb } from "../core/color/style.js"
 import type { GitGraphCellStyle } from "./types.js"
@@ -13,8 +19,10 @@ const BRANCH_RGB = [
   [180, 180, 210],
 ] as const satisfies readonly DiagramRgb[]
 
+/** GitGraphStyleColors — documented for Open MAGO Kit API/type reference. */
 export type GitGraphStyleColors = Required<Record<GitGraphCellStyle, RGBA>>
 
+/** resolveGitGraphStyleColors — documented for Open MAGO Kit API/type reference. */
 export function resolveGitGraphStyleColors(
   colors: Partial<Record<"primary" | "secondary" | "muted" | "warning" | "text", RGBA | undefined>> = {},
 ): GitGraphStyleColors {

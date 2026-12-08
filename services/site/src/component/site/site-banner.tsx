@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/site-banner.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useArea } from "~/i18n/content"
 import { announcementsSource } from "~/i18n/content/areas/announcements"
 import { useI18n } from "~/context/i18n"

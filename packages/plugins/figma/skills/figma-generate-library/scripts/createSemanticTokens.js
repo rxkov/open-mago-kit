@@ -1,4 +1,10 @@
 /**
+ * @file packages/plugins/figma/skills/figma-generate-library/scripts/createSemanticTokens.js
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * createSemanticTokens
  *
  * Creates a batch of Figma variables in the given collection, one per entry in

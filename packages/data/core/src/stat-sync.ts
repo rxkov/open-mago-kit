@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/stat-sync.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DateTime, Effect } from "effect"
 import { Resource } from "./resource"
 import { DatabaseError } from "./database"
@@ -28,8 +34,11 @@ import { isDeterministicR2SqlError, R2Sql, R2SqlQueryError } from "./r2-sql"
 import { syncRange } from "./sync-range"
 
 // Plans cross a Workflow step boundary, so every value is plain JSON.
+/** DataSyncPeriod — documented for Open MAGO Kit API/type reference. */
 export type DataSyncPeriod = { grain: StatGrain; key: string; start: string; end: string }
+/** DataSyncRetentionPeriod — documented for Open MAGO Kit API/type reference. */
 export type DataSyncRetentionPeriod = { start: string; end: string; returnStart: string; returnEnd: string }
+/** DataSyncPlan — documented for Open MAGO Kit API/type reference. */
 export type DataSyncPlan = {
   startedAt: string
   history: boolean
@@ -39,9 +48,12 @@ export type DataSyncPlan = {
   periods: DataSyncPeriod[]
   retentionPeriods: DataSyncRetentionPeriod[]
 }
+/** DataSyncResult — documented for Open MAGO Kit API/type reference. */
 export type DataSyncResult = { ok: true; rows: number; startedAt: string; periodStart: string; periodEnd: string }
+/** DataSyncError — documented for Open MAGO Kit API/type reference. */
 export type DataSyncError = R2SqlQueryError | DatabaseError | CatalogUnavailableError
 
+/** CatalogUnavailableError — documented for Open MAGO Kit API/type reference. */
 export class CatalogUnavailableError extends Error {
   readonly _tag = "CatalogUnavailableError"
 
@@ -56,6 +68,7 @@ const STATS_CURSOR = ["dimension", "tier", "provider", "model", "country"]
 // Each stat period and retention cohort is independent: ranks, upserts and
 // deletes stay inside one (grain, period_key) or one cohort. A run is one plan
 // and one write per period and cohort, so each can be retried on its own.
+/** syncData — documented for Open MAGO Kit API/type reference. */
 export const syncData = Effect.fn("StatSync.sync")(function* (options?: { history?: boolean }) {
   const plan = yield* planDataSync(yield* DateTime.nowAsDate, { history: options?.history ?? false })
   const periods = yield* Effect.forEach(plan.periods, (period) => syncStatPeriod(period, plan.catalog), {
@@ -86,6 +99,7 @@ export const syncData = Effect.fn("StatSync.sync")(function* (options?: { histor
   } satisfies DataSyncResult
 })
 
+/** planDataSync — documented for Open MAGO Kit API/type reference. */
 export const planDataSync = Effect.fn("StatSync.plan")(function* (
   startedAt: Date,
   options: { history: boolean; loadCatalog?: typeof loadCatalogIdentity },
@@ -144,6 +158,7 @@ export const planDataSync = Effect.fn("StatSync.plan")(function* (
   return plan
 })
 
+/** syncStatPeriod — documented for Open MAGO Kit API/type reference. */
 export const syncStatPeriod = Effect.fn("StatSync.period")(function* (
   period: DataSyncPeriod,
   snapshot: CatalogSnapshot,
@@ -232,6 +247,7 @@ export const syncStatPeriod = Effect.fn("StatSync.period")(function* (
   return result
 })
 
+/** syncRetentionCohort — documented for Open MAGO Kit API/type reference. */
 export const syncRetentionCohort = Effect.fn("StatSync.retentionCohort")(function* (
   period: DataSyncRetentionPeriod,
   snapshot: CatalogSnapshot,
@@ -275,6 +291,7 @@ export const syncRetentionCohort = Effect.fn("StatSync.retentionCohort")(functio
 // A rejected R2 SQL query fails the same way on every attempt, and each attempt
 // repeats its spend. Return the failure as a result so a Workflow step stores it
 // instead of retrying, and a replay reads it instead of running the query again.
+/** deterministicFailureAsResult — documented for Open MAGO Kit API/type reference. */
 export function deterministicFailureAsResult<A, E, R>(effect: Effect.Effect<A, E, R>) {
   return effect.pipe(
     Effect.catchIf(

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/usage.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ModelInfo, SessionMessageAssistant } from "@opencode/client"
 import { TextAttributes } from "@opentui/core"
 import { createEffect, createMemo, createSignal, For, Match, onCleanup, onMount, Show, Switch } from "solid-js"
@@ -288,6 +294,7 @@ export function useLimitNotice(message: () => SessionMessageAssistant) {
   })
 }
 
+/** UsageLimitNotice — documented for Open MAGO Kit API/type reference. */
 export function UsageLimitNotice(props: {
   notice: { title: string; body: string; key?: string; link?: { label: string; href: string } }
 }) {

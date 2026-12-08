@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/windows/recovery-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Delay between JavaScript call-stack samples while a renderer is unresponsive. */
 export const SAMPLE_INTERVAL_MS = 1_000
 
@@ -7,6 +13,7 @@ export const SAMPLE_PERIOD_MS = 15_000
 /** Bounds a debug-log export, so a hung export never leaves the window without a recovery prompt. */
 export const EXPORT_TIMEOUT_MS = 30_000
 
+/** RecoveryAction — documented for Open MAGO Kit API/type reference. */
 export type RecoveryAction = "relaunch" | "export-logs" | "keep-waiting" | "quit"
 
 /** What went wrong with the renderer. A higher-priority incident replaces a lower one: terminated > load-failed > unresponsive. */
@@ -52,6 +59,7 @@ export type RecoveryState =
   /** The window closed, or the user chose Relaunch or Quit. */
   | { readonly status: "closed" }
 
+/** RecoveryEvent — documented for Open MAGO Kit API/type reference. */
 export type RecoveryEvent =
   | {
       readonly type: "load.failed"
@@ -79,10 +87,13 @@ export type RecoveryEvent =
   | { readonly type: "sample.window-elapsed"; readonly attempt: number }
   | { readonly type: "window.closed" }
 
+/** RecoveryErrorKind — documented for Open MAGO Kit API/type reference. */
 export type RecoveryErrorKind = "dialog" | "export" | "export-timeout" | "sample" | "command"
 
+/** RecoveryFailure — documented for Open MAGO Kit API/type reference. */
 export type RecoveryFailure = { readonly kind: RecoveryErrorKind; readonly error?: unknown }
 
+/** RecoveryCommand — documented for Open MAGO Kit API/type reference. */
 export type RecoveryCommand =
   | { readonly type: "reveal" }
   | { readonly type: "open-dialog"; readonly attempt: number }
@@ -99,11 +110,13 @@ export type RecoveryCommand =
   | { readonly type: "relaunch" }
   | { readonly type: "quit" }
 
+/** RecoveryTransition — documented for Open MAGO Kit API/type reference. */
 export type RecoveryTransition = {
   readonly state: RecoveryState
   readonly commands: readonly RecoveryCommand[]
 }
 
+/** RecoveryDialogView — documented for Open MAGO Kit API/type reference. */
 export type RecoveryDialogView = {
   readonly attempt: number
   readonly incident: RecoveryIncident
@@ -127,10 +140,12 @@ const FATAL_ACTIONS: readonly RecoveryAction[] = Object.freeze(["relaunch", "exp
 
 const PRIORITY = { unresponsive: 1, "load-failed": 2, terminated: 3 } satisfies Record<RecoveryIncident["kind"], number>
 
+/** initialRecoveryState — documented for Open MAGO Kit API/type reference. */
 export function initialRecoveryState(): RecoveryState {
   return INITIAL
 }
 
+/** transitionRecovery — documented for Open MAGO Kit API/type reference. */
 export function transitionRecovery(state: RecoveryState, event: RecoveryEvent): RecoveryTransition {
   if (state.status === "closed") return unchanged(state)
 

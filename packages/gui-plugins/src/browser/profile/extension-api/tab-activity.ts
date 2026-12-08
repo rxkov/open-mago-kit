@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/tab-activity.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** A popup is about one window's selected tab, even when that window is minimized and none of its tabs are visible. */
 export function createTabActivity() {
   const listeners = new Set<{ windowId: number; tabId?: number; leave: () => void }>()

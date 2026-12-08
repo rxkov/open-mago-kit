@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/vi.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "Xem lại",
   "tab.count.one": "{{count}} tệp đã thay đổi",

@@ -1,12 +1,21 @@
+/**
+ * @file packages/tui/src/prompt/traits.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { EditorTraits } from "@opentui/core"
 
+/** PromptMode — documented for Open MAGO Kit API/type reference. */
 export type PromptMode = "normal" | "shell"
 
+/** PromptTraitsInput — documented for Open MAGO Kit API/type reference. */
 export interface PromptTraitsInput {
   mode: PromptMode
   autocompleteVisible: boolean
 }
 
+/** PromptTraits — documented for Open MAGO Kit API/type reference. */
 export type PromptTraits = EditorTraits & {
   owner: "opencode"
   role: "prompt"

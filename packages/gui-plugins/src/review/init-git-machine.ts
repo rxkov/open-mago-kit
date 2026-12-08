@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/init-git-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long `vcs.init`, and then the cache refresh after it, may each run before the button is released. */
 export const REVIEW_INIT_GIT_TIMEOUT_MS = 30_000
 
@@ -8,6 +14,7 @@ export type ReviewInitGitEntry =
   /** The repository exists; the session, project and location caches refresh so the review shows it. */
   | { readonly status: "syncing"; readonly attempt: number }
 
+/** ReviewInitGitState — documented for Open MAGO Kit API/type reference. */
 export type ReviewInitGitState =
   | {
       readonly status: "active"
@@ -17,6 +24,7 @@ export type ReviewInitGitState =
     }
   | { readonly status: "disposed" }
 
+/** ReviewInitGitEvent — documented for Open MAGO Kit API/type reference. */
 export type ReviewInitGitEvent =
   /** The user asked to create a repository; `ready` when the session's location and server are known. */
   | { readonly type: "init.requested"; readonly sessionKey: string; readonly ready: boolean }
@@ -40,6 +48,7 @@ export type ReviewInitGitEvent =
   | { readonly type: "sync.timed-out"; readonly sessionKey: string; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** ReviewInitGitEffect — documented for Open MAGO Kit API/type reference. */
 export type ReviewInitGitEffect =
   | { readonly type: "vcs.init"; readonly sessionKey: string; readonly attempt: number; readonly timeoutMs: number }
   | { readonly type: "caches.sync"; readonly sessionKey: string; readonly attempt: number; readonly timeoutMs: number }
@@ -51,6 +60,7 @@ export type ReviewInitGitEffect =
       readonly message?: string
     }
 
+/** ReviewInitGitTransition — documented for Open MAGO Kit API/type reference. */
 export type ReviewInitGitTransition = {
   readonly state: ReviewInitGitState
   readonly effects: readonly ReviewInitGitEffect[]
@@ -58,10 +68,12 @@ export type ReviewInitGitTransition = {
 
 const NONE: readonly ReviewInitGitEffect[] = []
 
+/** createReviewInitGitState — documented for Open MAGO Kit API/type reference. */
 export function createReviewInitGitState(): ReviewInitGitState {
   return { status: "active", issued: 0, sessions: {} }
 }
 
+/** transitionReviewInitGit — documented for Open MAGO Kit API/type reference. */
 export function transitionReviewInitGit(state: ReviewInitGitState, event: ReviewInitGitEvent): ReviewInitGitTransition {
   if (state.status === "disposed") return unchanged(state)
 

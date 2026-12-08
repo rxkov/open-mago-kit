@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/src/runtime/server/errors.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Predicate } from "effect"
 
+/** ConfigInvalidError — documented for Open MAGO Kit API/type reference. */
 export type ConfigInvalidError = {
   name: "ConfigInvalidError"
   data: {
@@ -9,6 +16,7 @@ export type ConfigInvalidError = {
   }
 }
 
+/** ProviderModelNotFoundError — documented for Open MAGO Kit API/type reference. */
 export type ProviderModelNotFoundError = {
   name: "ProviderModelNotFoundError"
   data: {
@@ -29,6 +37,7 @@ function tr(translator: Translator | undefined, key: string, text: string, vars?
   return out
 }
 
+/** formatServerError — documented for Open MAGO Kit API/type reference. */
 export function formatServerError(cause: unknown, translate?: Translator, fallback?: string) {
   const unwrapped = unwrapNamedError(cause)
 
@@ -61,6 +70,7 @@ function unwrapNamedError(cause: unknown) {
   return cause.cause
 }
 
+/** isSessionNotFoundError — documented for Open MAGO Kit API/type reference. */
 export function isSessionNotFoundError(cause: unknown, sessionID: string) {
   const unwrapped = unwrapNamedError(cause)
 
@@ -92,6 +102,7 @@ function isProviderModelNotFoundErrorLike(error: unknown): error is ProviderMode
   )
 }
 
+/** parseReadableConfigInvalidError — documented for Open MAGO Kit API/type reference. */
 export function parseReadableConfigInvalidError(errorInput: ConfigInvalidError, translator?: Translator) {
   const file = errorInput.data.path && errorInput.data.path !== "config" ? errorInput.data.path : "config"
   const detail = errorInput.data.message?.trim() ?? ""

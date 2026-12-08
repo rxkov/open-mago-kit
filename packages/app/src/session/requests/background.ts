@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/requests/background.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   JobInfo,
   JsonValue,
@@ -27,6 +33,7 @@ type Task = Subagent | { id: string; type: "shell"; label: string; started: numb
 type Script = { id: string; type: "script"; label: string; started: number }
 
 // The turn's foreground work. A script blocks along with the shells it is running.
+/** BlockingTask — documented for Open MAGO Kit API/type reference. */
 export type BlockingTask = {
   partID: string
   id?: string
@@ -49,6 +56,7 @@ const decodeCall = Schema.decodeUnknownOption(
 // Tool input and metadata are open JSON, so a field of the wrong type reads as absent.
 const text = (value: JsonValue | undefined) => Option.getOrUndefined(decodeString(value))
 
+/** createSessionBackground — documented for Open MAGO Kit API/type reference. */
 export function createSessionBackground(input: {
   sessionID: () => string | undefined
   messages: (id: string) => SessionMessageInfo[]
@@ -307,6 +315,7 @@ function executeShellCommands(calls: JsonValue | undefined) {
 
 // Applies the job.updated events that arrived while the list request was in flight on top of its response, which may
 // predate them.
+/** mergeJobList — documented for Open MAGO Kit API/type reference. */
 export function mergeJobList<T extends Pick<JobInfo, "id"> & { status: string }>(
   listed: readonly T[],
   updates: ReadonlyMap<string, T>,

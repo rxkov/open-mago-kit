@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/placement-reactivity.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { isServer } from "solid-js/web"
 import { timelinePresets } from "../timeline/detail"

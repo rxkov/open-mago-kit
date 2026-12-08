@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/script/picker.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import picker from "@brendonovich/vite-plugin-opencode"
 import MagicString from "magic-string"
 import { existsSync } from "node:fs"
@@ -6,6 +12,7 @@ import { parseSync, Visitor } from "vite"
 
 const attribute = "data-opencode-picker-source"
 
+/** pickerPlugin — documented for Open MAGO Kit API/type reference. */
 export function pickerPlugin() {
   const plugin = picker()
   const client = "/__vite_opencode_picker_client.js"

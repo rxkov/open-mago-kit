@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/electron-sign-in-copy.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { realpathSync } from "node:fs"
 import { mkdtemp, rm } from "node:fs/promises"

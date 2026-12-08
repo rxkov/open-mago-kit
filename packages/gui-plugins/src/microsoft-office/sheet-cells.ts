@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/sheet-cells.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { XlsxAnchor } from "@betteroffice/xlsx"
 import { selectionAt, type CellAddr, type CellRange, type Selection } from "@betteroffice/xlsx/headless"
 

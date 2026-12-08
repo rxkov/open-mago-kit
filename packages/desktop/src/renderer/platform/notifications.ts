@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/platform/notifications.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Platform } from "@opencode/app/desktop"
 import type { ElectronAPI } from "../api-types"
 
@@ -16,6 +22,7 @@ const activeNotifications = new Set<Notification>()
 // What each Windows toast main posted for this window runs when clicked, by tag.
 const toasts = new Map<string, () => void>()
 
+/** createDesktopNotify — documented for Open MAGO Kit API/type reference. */
 export function createDesktopNotify(
   api: DesktopNotifyAPI,
   os?: "macos" | "windows" | "linux",

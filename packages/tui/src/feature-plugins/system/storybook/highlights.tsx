@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/storybook/highlights.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Plugin } from "@opencode/plugin/tui"
 import { useTerminalDimensions } from "@opentui/solid"
 import { onMount } from "solid-js"
@@ -64,6 +70,7 @@ function HighlightsStory(props: { context: Plugin.Context }) {
   )
 }
 
+/** highlightsStory — documented for Open MAGO Kit API/type reference. */
 export const highlightsStory: Story = {
   id: "highlights",
   title: "Release highlights",

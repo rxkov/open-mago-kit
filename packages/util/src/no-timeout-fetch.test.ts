@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/no-timeout-fetch.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterAll, expect, test } from "bun:test"
 import { noTimeoutFetch } from "./no-timeout-fetch.js"
 

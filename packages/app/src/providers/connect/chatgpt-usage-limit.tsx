@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/connect/chatgpt-usage-limit.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { Dialog, DialogTitle } from "@opencode/ui/dialog"
@@ -7,6 +13,7 @@ import { Show, createSignal } from "solid-js"
 import { useLanguage } from "@/runtime/i18n/language"
 import { usePlatform } from "@/runtime/platform/platform"
 
+/** DialogChatGPTUsageLimit — documented for Open MAGO Kit API/type reference. */
 export function DialogChatGPTUsageLimit(props: { workspace?: boolean }) {
   const dialog = useDialog()
   const language = useLanguage()

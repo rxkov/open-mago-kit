@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/persisted-consumers.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { ModelSelectionSchema } from "@/providers/models/selection"

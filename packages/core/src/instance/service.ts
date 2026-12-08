@@ -1,4 +1,11 @@
+/**
+ * @file packages/core/src/instance/service.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Instance from "./service.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { Services } from "../instance.js"
 
 import { Context, type Effect } from "effect"
@@ -16,6 +23,8 @@ export interface Interface {
   readonly live?: (session: Session.Info) => Effect.Effect<boolean>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Instance") {}
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = LayerNode.unbound(Service, Node.tags.values.global)

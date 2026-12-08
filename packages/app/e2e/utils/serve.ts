@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/utils/serve.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { stat } from "node:fs/promises"
 import path from "node:path"
 import { parseArgs } from "node:util"

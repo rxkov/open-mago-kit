@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-update.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createResource, createSignal, Match, onCleanup, Show, Switch } from "solid-js"
 import { Keymap } from "../context/keymap"
 import { useTheme } from "../context/theme"
@@ -6,6 +12,7 @@ import { DialogButtons, DialogHeader, DialogLayout, useDialog } from "../ui/dial
 import { errorMessage } from "../util/error"
 import { Spinner } from "./spinner"
 
+/** DialogUpdate — documented for Open MAGO Kit API/type reference. */
 export function DialogUpdate(props: {
   check?: (signal: AbortSignal) => Promise<string | undefined>
   state: () => UpdateState | undefined

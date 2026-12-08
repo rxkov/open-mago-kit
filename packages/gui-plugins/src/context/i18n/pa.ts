@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/context/i18n/pa.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "تناظر",
   "mobile.title": "ورتوں",

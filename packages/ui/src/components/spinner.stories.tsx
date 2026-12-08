@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/spinner.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Spinner } from "./spinner"
 
 const docs = `### Overview
@@ -37,4 +43,5 @@ export default {
   },
 }
 
+/** SoftRadar — documented for Open MAGO Kit API/type reference. */
 export const SoftRadar = {}

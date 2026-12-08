@@ -1,7 +1,15 @@
+/**
+ * @file packages/ai/src/protocols/utils/mistral-tool-id.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { LLMRequest } from "../../schema/index.js"
 
+/** valid — documented for Open MAGO Kit API/type reference. */
 export const valid = /^[A-Za-z0-9]{9}$/
 
+/** hash — documented for Open MAGO Kit API/type reference. */
 export const hash = (value: string) => {
   const hash = (seed: number) => {
     let result = seed
@@ -11,6 +19,7 @@ export const hash = (value: string) => {
   return `${hash(2166136261).padStart(7, "0")}${hash(2246822519).padStart(7, "0")}`.slice(-9)
 }
 
+/** normalizer — documented for Open MAGO Kit API/type reference. */
 export const normalizer = (request: LLMRequest) => {
   const ids = request.messages.flatMap((message) =>
     message.content.flatMap((part) => (part.type === "tool-call" || part.type === "tool-result" ? [part.id] : [])),

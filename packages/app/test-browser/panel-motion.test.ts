@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/panel-motion.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, expect, it } from "bun:test"
 import { batch, createRoot, createSignal } from "solid-js"
 import { createPanelMotion, guardClosingFocus, holdLandingWidth, panelsMoving } from "../src/shell/panel-motion"

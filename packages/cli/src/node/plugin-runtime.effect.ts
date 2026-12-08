@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/node/plugin-runtime.effect.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   Agent,
   Command,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/mobile.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, For, lazy, Show, Suspense, type JSX } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Tabs } from "@opencode/ui/tabs"
@@ -14,6 +20,7 @@ const MobilePanelDrawer = lazy(async () => {
   return { default: MobilePanelDrawer }
 })
 
+/** MobileEntry — documented for Open MAGO Kit API/type reference. */
 export type MobileEntry = RegionEntry & { readonly mobile: NonNullable<Panel["mobile"]> }
 
 /** Panels that offer a narrow-screen view, keyed `${plugin}:${panel id}`. */
@@ -44,6 +51,7 @@ export function createMobileViews() {
   }
 }
 
+/** MobileViews — documented for Open MAGO Kit API/type reference. */
 export type MobileViews = ReturnType<typeof createMobileViews>
 
 /** The narrow-screen view switcher: the conversation, each tab view, and a More drawer with the other views. */

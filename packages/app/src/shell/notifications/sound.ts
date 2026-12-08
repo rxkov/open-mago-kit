@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/notifications/sound.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 let files: Record<string, () => Promise<string>> | undefined
 
 let loads: Record<SoundID, () => Promise<string>> | undefined
@@ -12,6 +18,7 @@ function getFiles() {
   return files
 }
 
+/** SOUND_OPTIONS — documented for Open MAGO Kit API/type reference. */
 export const SOUND_OPTIONS = [
   { id: "alert-01", label: "sound.option.alert01" },
   { id: "alert-02", label: "sound.option.alert02" },
@@ -95,6 +102,7 @@ function soundSrc(id: string | undefined) {
   return next
 }
 
+/** playSound — documented for Open MAGO Kit API/type reference. */
 export function playSound(src: string | undefined) {
   if (typeof Audio === "undefined") return
 
@@ -108,6 +116,7 @@ export function playSound(src: string | undefined) {
   }
 }
 
+/** playSoundById — documented for Open MAGO Kit API/type reference. */
 export function playSoundById(id: string | undefined) {
   return soundSrc(id).then((src) => playSound(src))
 }

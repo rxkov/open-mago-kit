@@ -1,3 +1,9 @@
+/**
+ * @file services/site/script/og.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Renders the link preview card (1200×630 PNG) for every public page into public/og/ and writes
 // src/lib/og-images.json, which maps each page's path to its card (src/lib/og.ts, ShareMeta).
 // Runs before `vite dev` and `vite build`. A card's file name ends in a hash of its PNG, so a new

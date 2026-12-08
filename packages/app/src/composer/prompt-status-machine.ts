@@ -1,4 +1,10 @@
 /**
+ * @file packages/app/src/composer/prompt-status-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Who owns a Session's busy status while this client's prompts to it are in flight.
  * - `server`: the server's `session.execution.*` events own the status.
  * - `optimistic`: a prompt dispatched to an idle Session marked it running before the server said so, and no prompt
@@ -7,6 +13,7 @@
  */
 export type PromptStatusState = { readonly type: "server" } | { readonly type: "optimistic"; readonly latest: string }
 
+/** PromptStatusEvent — documented for Open MAGO Kit API/type reference. */
 export type PromptStatusEvent =
   /** `working` is whether the Session already showed as running when the prompt went out. */
   | { readonly type: "dispatched"; readonly id: string; readonly working: boolean }
@@ -14,17 +21,21 @@ export type PromptStatusEvent =
   | { readonly type: "admitted" }
   | { readonly type: "failed"; readonly id: string }
 
+/** PromptStatusEffect — documented for Open MAGO Kit API/type reference. */
 export type PromptStatusEffect = { readonly type: "status.set"; readonly status: "running" | "idle" }
 
+/** PromptStatusTransition — documented for Open MAGO Kit API/type reference. */
 export type PromptStatusTransition = {
   readonly state: PromptStatusState
   readonly effects: readonly PromptStatusEffect[]
 }
 
+/** SERVER_PROMPT_STATUS — documented for Open MAGO Kit API/type reference. */
 export const SERVER_PROMPT_STATUS: PromptStatusState = Object.freeze({ type: "server" })
 
 const NO_EFFECTS: readonly PromptStatusEffect[] = Object.freeze([])
 
+/** transitionPromptStatus — documented for Open MAGO Kit API/type reference. */
 export function transitionPromptStatus(state: PromptStatusState, event: PromptStatusEvent): PromptStatusTransition {
   if (event.type === "dispatched") {
     if (!event.working)

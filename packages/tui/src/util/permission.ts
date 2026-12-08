@@ -1,8 +1,15 @@
+/**
+ * @file packages/tui/src/util/permission.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Locale } from "./locale"
 import { canonicalToolName, finiteNumber, webSearchProviderLabel } from "./tool-display"
 
 type Dict = Record<string, unknown>
 
+/** PermissionPresentation — documented for Open MAGO Kit API/type reference. */
 export type PermissionPresentation = {
   icon: string
   title: string
@@ -12,6 +19,7 @@ export type PermissionPresentation = {
   file?: string
 }
 
+/** PermissionPresentationInput — documented for Open MAGO Kit API/type reference. */
 export type PermissionPresentationInput = {
   action: string
   resources: ReadonlyArray<unknown>
@@ -20,6 +28,7 @@ export type PermissionPresentationInput = {
   toolMetadata?: unknown
 }
 
+/** permissionPresentation — documented for Open MAGO Kit API/type reference. */
 export function permissionPresentation(
   source: PermissionPresentationInput,
   formatPath: (value: string) => string = (value) => value,
@@ -151,6 +160,7 @@ function wildcardDirectory(value: string) {
   return prefix.replace(/[\\/]+$/, "")
 }
 
+/** permissionAlwaysLines — documented for Open MAGO Kit API/type reference. */
 export function permissionAlwaysLines(input: { action: string; save?: ReadonlyArray<string> }): string[] {
   const save = input.save ?? []
   if (save.length === 1 && save[0] === "*") {
@@ -159,6 +169,7 @@ export function permissionAlwaysLines(input: { action: string; save?: ReadonlyAr
   return ["This will always allow the following patterns for this project.", ...save.map((item) => `- ${item}`)]
 }
 
+/** permissionOptionLabel — documented for Open MAGO Kit API/type reference. */
 export function permissionOptionLabel(option: "once" | "always" | "reject" | "confirm" | "cancel") {
   if (option === "once") return "Allow once"
   if (option === "always") return "Always allow"

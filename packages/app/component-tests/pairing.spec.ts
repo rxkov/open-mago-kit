@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/pairing.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story("the connect screen can retry a failed health check after scanning a one-time QR code", async ({ mount }) => {

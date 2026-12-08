@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.6a/reasoning-open.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // An opened reasoning block whose text is Markdown: TS draws it in rendered mode with Core's Markdown, as an answer is
 // drawn, in the reasoning colors (#63989's `ReasoningBody`); Rust draws it with its Markdown widget (V04).
 import { defineApp, session } from "../../lib/app"

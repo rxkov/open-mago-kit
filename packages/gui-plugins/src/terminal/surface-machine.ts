@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/surface-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** A terminal the panel keeps mounted. Each mount takes its own snapshot and socket. */
 export type Surface = {
   readonly session: string
@@ -32,6 +38,7 @@ export type SurfaceState =
       readonly surfaces: readonly Surface[]
     }
 
+/** SurfaceEvent — documented for Open MAGO Kit API/type reference. */
 export type SurfaceEvent =
   /** The routed session, its list, or the panel changed. */
   | {
@@ -54,8 +61,10 @@ export type SurfaceEvent =
 /** Creates the session's first terminal. */
 export type SurfaceEffect = { readonly type: "create-terminal" }
 
+/** SurfaceTransition — documented for Open MAGO Kit API/type reference. */
 export type SurfaceTransition = { readonly state: SurfaceState; readonly effects: readonly SurfaceEffect[] }
 
+/** initialSurfaceState — documented for Open MAGO Kit API/type reference. */
 export const initialSurfaceState: SurfaceState = { status: "idle", issued: 0, seeded: null }
 
 const NONE: readonly Surface[] = []
@@ -83,10 +92,12 @@ export function surfaceMounts(state: SurfaceState) {
   return state.status === "ready" ? state.surfaces.map((surface) => surface.mount) : MOUNTS
 }
 
+/** surfaceAt — documented for Open MAGO Kit API/type reference. */
 export function surfaceAt(state: SurfaceState, mount: number) {
   return state.status === "ready" ? state.surfaces.find((surface) => surface.mount === mount) : undefined
 }
 
+/** surfaceShown — documented for Open MAGO Kit API/type reference. */
 export function surfaceShown(state: SurfaceState, surface: Surface) {
   return state.status === "ready" && state.session === surface.session && state.active === surface.id
 }

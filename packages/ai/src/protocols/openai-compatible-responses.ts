@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/openai-compatible-responses.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Route } from "../route/client.js"
 import { Endpoint } from "../route/endpoint.js"
 import { OpenResponses } from "./open-responses.js"

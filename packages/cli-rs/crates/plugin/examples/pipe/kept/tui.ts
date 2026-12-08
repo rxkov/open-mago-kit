@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/crates/plugin/examples/pipe/kept/tui.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // JS counterpart to `../kept.rs` for mount and subtree reuse checks.
 
 export default {

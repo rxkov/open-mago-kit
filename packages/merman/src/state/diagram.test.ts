@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/state/diagram.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import stringWidth from "string-width"
 import { spatialPathClaim } from "../core/spatial.js"

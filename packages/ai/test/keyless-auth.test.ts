@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/keyless-auth.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterAll, beforeAll, describe, expect, test } from "bun:test"
 import { ai } from "../src/index.js"
 import { Anthropic, OpenAICompatible } from "../src/providers.js"

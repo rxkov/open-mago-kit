@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin-browser/src/connection.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as BrowserConnection from "./connection.js"
 
 import { hostname } from "node:os"
@@ -32,6 +38,7 @@ type Attachment = {
   disposed: boolean
 }
 
+/** Connection — documented for Open MAGO Kit API/type reference. */
 export type Connection = Effect.Success<ReturnType<typeof make>>
 
 /** The server process that wrote a session's grant, stored as `grant:<sessionID>` until its revoke succeeds. */
@@ -76,6 +83,7 @@ export const reconcileStaleGrants = Effect.fn("BrowserConnection.reconcileStaleG
   yield* page()
 })
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = Effect.fn("BrowserConnection.make")(function* (
   ctx: Pick<Context, "agent" | "rpc" | "session" | "location" | "event" | "permission" | "storage">,
 ) {

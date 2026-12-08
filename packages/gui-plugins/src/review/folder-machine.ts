@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/folder-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileDiffInfo } from "@opencode/client/promise"
 import { expandReviewFolders, isReviewFolder, normalizePath } from "./kinds"
 
@@ -15,6 +21,7 @@ export type ReviewFolderSource = {
   readonly defaultBranch: string
 }
 
+/** ReviewFolderContext — documented for Open MAGO Kit API/type reference. */
 export type ReviewFolderContext = {
   /** Defined while Git or Branch changes show; undefined while the review waits, has no repository, or shows a turn. */
   readonly source: ReviewFolderSource | undefined
@@ -25,6 +32,7 @@ export type ReviewFolderContext = {
   readonly expanded: ReadonlySet<string>
 }
 
+/** ReviewFolderItem — documented for Open MAGO Kit API/type reference. */
 export type ReviewFolderItem =
   /** The first load runs. `stale`: files changed meanwhile, so one more request follows its answer. */
   | { readonly status: "loading"; readonly attempt: number; readonly stale: boolean; readonly failures: number }
@@ -35,6 +43,7 @@ export type ReviewFolderItem =
   /** The first load failed or timed out; collapsing the folder drops it, so expanding it again retries. */
   | { readonly status: "error"; readonly attempt: number }
 
+/** ReviewFolderState — documented for Open MAGO Kit API/type reference. */
 export type ReviewFolderState =
   | { readonly status: "inactive"; readonly issued: number }
   | {
@@ -49,6 +58,7 @@ export type ReviewFolderState =
     }
   | { readonly status: "disposed"; readonly issued: number }
 
+/** ReviewFolderEvent — documented for Open MAGO Kit API/type reference. */
 export type ReviewFolderEvent =
   | { readonly type: "context.changed"; readonly context: ReviewFolderContext }
   /** Files changed in the directory. */
@@ -65,6 +75,7 @@ export type ReviewFolderEvent =
   | { readonly type: "fetch.timed-out"; readonly folder: string; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** ReviewFolderEffect — documented for Open MAGO Kit API/type reference. */
 export type ReviewFolderEffect =
   /** Starts a folder's request after `delay` milliseconds. */
   | {
@@ -76,6 +87,7 @@ export type ReviewFolderEffect =
     }
   | { readonly type: "abort"; readonly attempt: number }
 
+/** ReviewFolderTransition — documented for Open MAGO Kit API/type reference. */
 export type ReviewFolderTransition = {
   readonly state: ReviewFolderState
   readonly effects: readonly ReviewFolderEffect[]
@@ -83,10 +95,12 @@ export type ReviewFolderTransition = {
 
 type Active = Extract<ReviewFolderState, { status: "active" }>
 
+/** INITIAL_REVIEW_FOLDER_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_REVIEW_FOLDER_STATE: ReviewFolderState = { status: "inactive", issued: 0 }
 
 const NONE: readonly ReviewFolderEffect[] = []
 
+/** transitionReviewFolders — documented for Open MAGO Kit API/type reference. */
 export function transitionReviewFolders(state: ReviewFolderState, event: ReviewFolderEvent): ReviewFolderTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -211,6 +225,7 @@ export function reviewFolderLabels(
   )
 }
 
+/** sameReviewFolderSource — documented for Open MAGO Kit API/type reference. */
 export function sameReviewFolderSource(a: ReviewFolderSource, b: ReviewFolderSource) {
   return (
     a.serverID === b.serverID &&

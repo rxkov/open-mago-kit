@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/vendor/eslint-stylistic/padding-line-ast.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Local replacements for the upstream helper imports. See UPSTREAM.md.
 import type { ESTree, SourceCode, Token as SyntaxToken, Comment, Location } from "@oxlint/plugins";
 

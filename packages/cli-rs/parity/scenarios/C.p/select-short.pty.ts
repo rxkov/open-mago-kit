@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.p/select-short.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A terminal shorter than the list limits the window to its rows minus four.
 import { definePty } from "../../pty/run"
 import { demo, press } from "./demo"

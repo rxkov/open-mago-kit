@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/U.3-select-scroll.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixtures for DialogSelect's scrolling (packages/tui/src/ui/dialog-select.tsx `scrollToSelection`):
 // crates/ui/tests/all/dialogs.rs. A list of 30 options in three categories, one with a detail row, at 72x30 (a list

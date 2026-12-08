@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/state/note.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { DiagramPoint } from "../core/geometry.js"
 import type { StateDiagramNote } from "./types.js"
 
@@ -19,11 +25,13 @@ interface TargetBounds {
   centerY: number
 }
 
+/** StateDiagramNoteConnector — documented for Open MAGO Kit API/type reference. */
 export interface StateDiagramNoteConnector {
   points: readonly DiagramPoint[]
   connectorY: number
 }
 
+/** stateDiagramNoteConnector — documented for Open MAGO Kit API/type reference. */
 export function stateDiagramNoteConnector(
   bounds: NoteBounds,
   target: TargetBounds,

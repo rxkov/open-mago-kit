@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/handler-policy.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Session } from "@opencode/core/session"
 import { SessionMessage } from "@opencode/core/session/message"
 import { SessionNotFoundError, UnknownError } from "@opencode/protocol/errors"

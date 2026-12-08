@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/ui/session-link.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TextAttributes, type MarkdownInlineHook, type MarkdownRenderable } from "@opentui/core"
 import { useRenderer } from "@opentui/solid"
 import { createEffect, createSignal, untrack } from "solid-js"

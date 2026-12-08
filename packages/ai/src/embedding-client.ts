@@ -1,22 +1,33 @@
+/**
+ * @file packages/ai/src/embedding-client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Context, Effect, Layer } from "effect"
 import type { EmbeddingModel, EmbeddingOptions, EmbeddingRequest, EmbeddingResponse } from "./embedding.js"
 import { RequestExecutor } from "./route/executor.js"
 import { AIError, InvalidProviderOutputError } from "./schema/index.js"
 
+/** Execute — documented for Open MAGO Kit API/type reference. */
 export type Execute = RequestExecutor.Interface["execute"]
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly generate: <Options extends EmbeddingOptions>(
     request: EmbeddingRequest<EmbeddingModel<Options>>,
   ) => Effect.Effect<EmbeddingResponse, AIError>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/AI/EmbeddingClient") {}
 
+/** generate — documented for Open MAGO Kit API/type reference. */
 export const generate = <Options extends EmbeddingOptions>(
   request: EmbeddingRequest<EmbeddingModel<Options>>,
 ): Effect.Effect<EmbeddingResponse, AIError, Service> => Effect.flatMap(Service, (client) => client.generate(request))
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer: Layer.Layer<Service, never, RequestExecutor.Service> = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -36,8 +47,10 @@ export const layer: Layer.Layer<Service, never, RequestExecutor.Service> = Layer
     })
   }),
 )
+/** fetchLayer — documented for Open MAGO Kit API/type reference. */
 export const fetchLayer = layer.pipe(Layer.provideMerge(RequestExecutor.fetchLayer))
 
+/** EmbeddingClient — documented for Open MAGO Kit API/type reference. */
 export const EmbeddingClient = {
   Service,
   layer,

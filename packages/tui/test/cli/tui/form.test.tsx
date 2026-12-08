@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/tui/form.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import type { OpenCodeEvent } from "@opencode/client"
 import { InputRenderable, TextareaRenderable } from "@opentui/core"

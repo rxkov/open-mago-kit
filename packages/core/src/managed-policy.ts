@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/managed-policy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ManagedPolicy from "./managed-policy.js"
 
 import { Document, type Entry } from "@opencode/schema/config"
@@ -34,6 +40,7 @@ export function match<Policy extends ConfigPolicy.Info>(
   return policies.findLast((policy) => policy.action === action && Wildcard.match(resource, policy.resource))
 }
 
+/** decision — documented for Open MAGO Kit API/type reference. */
 export function decision(policies: readonly ConfigPolicy.Info[], action: ConfigPolicy.Action, resource: string) {
   return match(policies, action, resource)?.effect ?? "allow"
 }

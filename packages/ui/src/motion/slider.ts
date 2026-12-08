@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/motion/slider.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export interface SliderSpec {
   min: number
   max: number
@@ -24,6 +30,7 @@ export function sliderStops(spec: SliderSpec): number {
   return Math.ceil((spec.max - spec.min) / spec.step - 1e-10) + 1
 }
 
+/** sliderValue — documented for Open MAGO Kit API/type reference. */
 export function sliderValue(spec: SliderSpec, value: number): number {
   validate(spec)
   const nearest = spec.min + Math.round((value - spec.min) / spec.step) * spec.step
@@ -32,10 +39,12 @@ export function sliderValue(spec: SliderSpec, value: number): number {
   return Number(clamp(result, spec.min, spec.max).toPrecision(14))
 }
 
+/** sliderFraction — documented for Open MAGO Kit API/type reference. */
 export function sliderFraction(spec: SliderSpec, value: number): number {
   return spec.max === spec.min ? 0 : clamp((value - spec.min) / (spec.max - spec.min), 0, 1)
 }
 
+/** sliderStep — documented for Open MAGO Kit API/type reference. */
 export function sliderStep(spec: SliderSpec, value: number, direction: -1 | 1, count = 1): number {
   const last = sliderStops(spec) - 1
   const current = value >= spec.max ? last : Math.round((value - spec.min) / spec.step)

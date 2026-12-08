@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/video-generate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as VideoGenerateTool from "./video-generate.js"
 
 import path from "path"
@@ -23,7 +29,9 @@ import { SessionMessage } from "../../session/message.js"
 import { SessionSchema } from "../../session/schema.js"
 import { VideoGeneration } from "../../video-generation.js"
 
+/** name — documented for Open MAGO Kit API/type reference. */
 export const name = "generate_video"
+/** MAX_INPUT_BYTES — documented for Open MAGO Kit API/type reference. */
 export const MAX_INPUT_BYTES = 100 * 1024 * 1024
 const CHUNK = 4 * 1024 * 1024
 const URL_TYPES: Record<string, string> = {
@@ -37,6 +45,7 @@ const URL_TYPES: Record<string, string> = {
   flac: "audio/flac",
 }
 
+/** description — documented for Open MAGO Kit API/type reference. */
 export const description = [
   "Generates a video from a prompt, optionally starting or ending on given images and guided by reference images, videos or audio.",
   "Only call this when the user asks for a video: videos are slow and expensive.",
@@ -45,6 +54,7 @@ export const description = [
 
 const source = Schema.String.check(Schema.isMinLength(1))
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = Schema.Struct({
   prompt: Schema.String.check(Schema.isMinLength(1)).annotate({
     description:
@@ -83,6 +93,7 @@ export const Input = Schema.Struct({
   }),
 })
 
+/** Output — documented for Open MAGO Kit API/type reference. */
 export const Output = Schema.String
 
 /** The completion notice for a background video job, tagged with its job ID like `<background-result kind="image" id=…>` notices. */
@@ -171,6 +182,7 @@ export const track = Effect.fnUntraced(function* (input: {
   }).pipe(Effect.forkIn(input.scope, { startImmediately: true }))
 })
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.video-generate",
   effect: Effect.fn("VideoGenerateTool.Plugin")(function* (ctx: Context) {

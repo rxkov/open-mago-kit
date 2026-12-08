@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/middleware.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMiddleware } from "@solidjs/start/middleware"
 // Every language, before any route (pages, API and Markdown) translates.
 import "~/i18n/server"

@@ -1,6 +1,13 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/worker-rpc-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Both ends of an Office worker's call protocol as pure machines: the window's calls waiting for replies, and the
 // worker's queue, which runs one call at a time. `worker-rpc.ts` drives them: it posts the messages and runs handlers.
 
+/** RpcRequest — documented for Open MAGO Kit API/type reference. */
 export type RpcRequest = {
   readonly id: number
   readonly method: string
@@ -11,6 +18,7 @@ export type RpcRequest = {
 /** Withdraws a call whose caller aborted it. */
 export type RpcCancel = { readonly cancel: number }
 
+/** RpcResponse — documented for Open MAGO Kit API/type reference. */
 export type RpcResponse =
   /** `transferred` lists the objects the reply moved, so a reply nobody waits for can close its bitmaps. */
   | { readonly id: number; readonly ok: true; readonly value: unknown; readonly transferred: readonly Transferable[] }
@@ -26,12 +34,14 @@ export type WorkerRejectReason =
   | { readonly kind: "superseded" | "error"; readonly message: string }
   | WorkerClientFailure
 
+/** WorkerRpcClientState — documented for Open MAGO Kit API/type reference. */
 export type WorkerRpcClientState =
   /** The worker answers; `pending` holds the ids of the calls waiting for a reply. */
   | { readonly status: "live"; readonly pending: ReadonlySet<number> }
   /** The worker is gone: every call, pending or later, rejects with `failure`. */
   | { readonly status: "closed"; readonly failure: WorkerClientFailure }
 
+/** WorkerRpcClientEvent — documented for Open MAGO Kit API/type reference. */
 export type WorkerRpcClientEvent =
   /** `aborted` when the caller's signal aborted before the call. */
   | {
@@ -48,6 +58,7 @@ export type WorkerRpcClientEvent =
   | { readonly type: "worker.crashed"; readonly message: string }
   | { readonly type: "closed" }
 
+/** WorkerRpcClientEffect — documented for Open MAGO Kit API/type reference. */
 export type WorkerRpcClientEffect =
   | { readonly type: "post-request"; readonly request: RpcRequest; readonly transfer: readonly Transferable[] }
   | { readonly type: "post-cancel"; readonly id: number }
@@ -59,11 +70,13 @@ export type WorkerRpcClientEffect =
   /** Tells the viewer its worker crashed. */
   | { readonly type: "notify-crash" }
 
+/** WorkerRpcClientTransition — documented for Open MAGO Kit API/type reference. */
 export type WorkerRpcClientTransition = {
   readonly state: WorkerRpcClientState
   readonly effects: readonly WorkerRpcClientEffect[]
 }
 
+/** WorkerRpcServerState — documented for Open MAGO Kit API/type reference. */
 export type WorkerRpcServerState =
   /** No call runs or waits. `attempt` is the last one claimed, so a timer of an earlier phase is stale. */
   | { readonly status: "idle"; readonly attempt: number }
@@ -81,6 +94,7 @@ export type WorkerRpcServerState =
       readonly queue: readonly RpcRequest[]
     }
 
+/** WorkerRpcServerEvent — documented for Open MAGO Kit API/type reference. */
 export type WorkerRpcServerEvent =
   | { readonly type: "request.received"; readonly request: RpcRequest }
   | { readonly type: "cancel.received"; readonly id: number }
@@ -101,6 +115,7 @@ export type WorkerRpcServerEvent =
       readonly transferred: readonly Transferable[]
     }
 
+/** WorkerRpcServerEffect — documented for Open MAGO Kit API/type reference. */
 export type WorkerRpcServerEffect =
   | { readonly type: "schedule-turn"; readonly attempt: number }
   | { readonly type: "run-handler"; readonly attempt: number; readonly request: RpcRequest }
@@ -108,6 +123,7 @@ export type WorkerRpcServerEffect =
   | { readonly type: "reply"; readonly response: RpcResponse; readonly transfer: readonly Transferable[] }
   | { readonly type: "close-bitmaps"; readonly transferred: readonly Transferable[] }
 
+/** WorkerRpcServerTransition — documented for Open MAGO Kit API/type reference. */
 export type WorkerRpcServerTransition = {
   readonly state: WorkerRpcServerState
   readonly effects: readonly WorkerRpcServerEffect[]
@@ -119,6 +135,7 @@ const ABORTED: WorkerRejectReason = { kind: "aborted" }
 
 const CLOSED: WorkerClientFailure = { kind: "closed", message: "The Office engine was closed" }
 
+/** transitionWorkerRpcClient — documented for Open MAGO Kit API/type reference. */
 export function transitionWorkerRpcClient(
   state: WorkerRpcClientState,
   event: WorkerRpcClientEvent,
@@ -201,6 +218,7 @@ export function transitionWorkerRpcClient(
   }
 }
 
+/** transitionWorkerRpcServer — documented for Open MAGO Kit API/type reference. */
 export function transitionWorkerRpcServer(
   state: WorkerRpcServerState,
   event: WorkerRpcServerEvent,

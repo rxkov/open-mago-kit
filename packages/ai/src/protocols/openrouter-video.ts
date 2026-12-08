@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/openrouter-video.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import type { HttpClientResponse } from "effect/http"
 import { Media } from "../media.js"
@@ -8,7 +14,9 @@ import { VideoModel, VideoResponse, seconds, type VideoRequest } from "../video.
 import { ProviderShared, optionalNull } from "./shared.js"
 
 const route = MediaProtocol.identity({ id: "openrouter-video", name: "OpenRouter Video", provider: "openrouter" })
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/videos"
 
 // ---------------------------------------------------------------------------
@@ -36,6 +44,7 @@ export type OpenRouterVideoOptions = {
   readonly session_id?: string
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = VideoRequest<VideoModel<OpenRouterVideoOptions>>
 
 // ---------------------------------------------------------------------------
@@ -44,6 +53,7 @@ export type Request = VideoRequest<VideoModel<OpenRouterVideoOptions>>
 
 /** The provider's job ID; it is all a later status, result or cancel call needs. */
 export const Token = Schema.String
+/** Token — documented for Open MAGO Kit API/type reference. */
 export type Token = Schema.Schema.Type<typeof Token>
 
 const StartResponse = Schema.Struct({ id: Schema.String, status: optionalNull(Schema.String) })
@@ -199,6 +209,7 @@ const decodeResult = Effect.fn("OpenRouterVideo.decodeResult")(function* (
 const jobPath = (token: Token) => `${PATH}/${encodeURIComponent(token)}`
 
 // OpenRouter has no cancel endpoint; `cancelled` only appears when it stops a job itself.
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = MediaProtocol.queued<Request, VideoResponse, Token>(route, {
   token: Token,
   start: { body: { from: fromRequest }, decode: decodeStart },
@@ -206,9 +217,11 @@ export const protocol = MediaProtocol.queued<Request, VideoResponse, Token>(rout
   result: { path: jobPath, decode: decodeResult },
 })
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = (input: MediaRoute.ModelInput) =>
   VideoModel.fromRoute<OpenRouterVideoOptions>({ protocol, baseURL: DEFAULT_BASE_URL, path: PATH }, input)
 
+/** OpenRouterVideo — documented for Open MAGO Kit API/type reference. */
 export const OpenRouterVideo = {
   protocol,
   model,

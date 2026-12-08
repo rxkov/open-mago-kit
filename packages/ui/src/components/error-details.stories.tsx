@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/error-details.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, on, onCleanup, Show } from "solid-js"
 import { Button } from "@opencode/ui/button"
 import { ErrorDetails } from "./error-details"
@@ -63,10 +69,14 @@ export default {
   },
 }
 
+/** ConnectionError — documented for Open MAGO Kit API/type reference. */
 export const ConnectionError = {}
 
+/** LongDiagnostics — documented for Open MAGO Kit API/type reference. */
 export const LongDiagnostics = { args: { lines: 24 } }
 
+/** Retrying — documented for Open MAGO Kit API/type reference. */
 export const Retrying = { args: { phase: "retrying" } }
 
+/** Recovered — documented for Open MAGO Kit API/type reference. */
 export const Recovered = { args: { phase: "connected" } }

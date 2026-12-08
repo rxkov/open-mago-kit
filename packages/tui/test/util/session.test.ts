@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/util/session.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { JobInfo, SessionMessageInfo } from "@opencode/client"
 import { describe, expect, test } from "bun:test"
 import { sessionFamily, ownedJobs, scriptLabel } from "../../src/util/session"

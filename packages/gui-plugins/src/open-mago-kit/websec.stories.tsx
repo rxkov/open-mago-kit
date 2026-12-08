@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/websec.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import { WebSecWorkbench, type WebSecFinding, type WebSecRequest, type WebSecScreen, type WebSecTranslate } from "./websec"
 import webSecStyles from "./websec.css?inline"
@@ -253,14 +259,20 @@ export default {
   },
 }
 
+/** HttpHistory — documented for Open MAGO Kit API/type reference. */
 export const HttpHistory = { args: { screen: "history" } }
 
+/** InterceptQueue — documented for Open MAGO Kit API/type reference. */
 export const InterceptQueue = { args: { screen: "intercept" } }
 
+/** Repeater — documented for Open MAGO Kit API/type reference. */
 export const Repeater = { args: { screen: "repeater" } }
 
+/** SiteMap — documented for Open MAGO Kit API/type reference. */
 export const SiteMap = { args: { screen: "sitemap" } }
 
+/** Scanner — documented for Open MAGO Kit API/type reference. */
 export const Scanner = { args: { screen: "scanner" } }
 
+/** Fuzzer — documented for Open MAGO Kit API/type reference. */
 export const Fuzzer = { args: { screen: "fuzzer" } }

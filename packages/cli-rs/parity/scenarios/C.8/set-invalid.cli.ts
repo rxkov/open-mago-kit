@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.8/set-invalid.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Validation and usage errors of `set` and `unset`; none of them changes the file.
 import { defineCli } from "../../cli/run"
 import { env, script, writeConfig } from "./fixture"

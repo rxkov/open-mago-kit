@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/cache.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   createComponent,
   createComputed,
@@ -17,6 +23,7 @@ import { useWorkspaceLocation, WorkspaceLocationContext } from "@/workspaces/loc
 import { createTimelineCacheEntryState, transitionTimelineCacheEntry } from "./cache-machine"
 import type { TimelineSessionSource } from "./controller"
 
+/** createTimelineCache — documented for Open MAGO Kit API/type reference. */
 export function createTimelineCache(
   session: TimelineSessionSource,
   render: (source: TimelineSessionSource, active: Accessor<boolean>) => JSX.Element,

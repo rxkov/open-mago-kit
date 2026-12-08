@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/providers/console-link.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Icon } from "@opencode/ui/icon"
 import type { SkillInfo } from "@opencode/client/promise"
 import { createEffect, onCleanup } from "solid-js"

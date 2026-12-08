@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""
+Module: packages/mago-kit-ui/src/osint/cpf/cpf_stages_judicial.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from osint.cpf.cpf_lookup import format_cpf
 from osint.cpf.cpf_services import _fetch_html
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/migration/20260423070820_add_icon_url_override.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import type { DatabaseMigration } from "../migration.js"
 

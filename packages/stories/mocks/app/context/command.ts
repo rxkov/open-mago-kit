@@ -1,3 +1,9 @@
+/**
+ * @file packages/stories/mocks/app/context/command.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ParentProps } from "solid-js"
 import {
   formatKeybindParts,
@@ -6,6 +12,7 @@ import {
   type CommandOption,
 } from "../../../../app/src/shell/commands/command"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export {
   COMMAND_SEARCH_ID,
   DEFAULT_PALETTE_KEYBIND,
@@ -32,10 +39,12 @@ const keybinds: Record<string, string> = {
   "project.open": "mod+o",
 }
 
+/** CommandProvider — documented for Open MAGO Kit API/type reference. */
 export function CommandProvider(props: ParentProps) {
   return props.children
 }
 
+/** useCommand — documented for Open MAGO Kit API/type reference. */
 export function useCommand() {
   const options: CommandOption[] = []
 

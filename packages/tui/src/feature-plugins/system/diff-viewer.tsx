@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/diff-viewer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import type { FileDiffInfo, LocationRef } from "@opencode/client"
 import type { Vcs } from "@opencode/schema/vcs"
@@ -56,6 +62,7 @@ type DiffView = "split" | "unified"
 type SelectedHunk = { readonly fileIndex: number; readonly hunkIndex: number; readonly scrollTop: number }
 type FileMenuState = { readonly fileIndex: number; readonly x: number; readonly y: number }
 
+/** DiffFile — documented for Open MAGO Kit API/type reference. */
 export type DiffFile = {
   readonly file: string
   readonly patch?: string
@@ -303,6 +310,7 @@ function DiffBaseDialog(props: {
 
 type DiffPreferences = { tree?: boolean; single?: boolean; view?: "auto" | DiffView; fullscreen?: boolean }
 
+/** DiffViewerContent — documented for Open MAGO Kit API/type reference. */
 export function DiffViewerContent(props: {
   context: Plugin.Context
   files: readonly DiffFile[]

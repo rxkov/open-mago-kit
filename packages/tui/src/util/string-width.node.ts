@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/util/string-width.node.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import measure from "string-width"
 import stripAnsi from "strip-ansi"
 import { eastAsianWidth } from "get-east-asian-width"
@@ -6,6 +12,7 @@ const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" })
 const textEmoji = /^\p{Emoji}\p{Mark}*$/u
 const emojiPresentation = /^\p{Emoji_Presentation}/u
 
+/** stringWidth — documented for Open MAGO Kit API/type reference. */
 export function stringWidth(value: string) {
   return Array.from(graphemes.segment(stripAnsi(value))).reduce((total, part) => {
     const width = measure(part.segment)

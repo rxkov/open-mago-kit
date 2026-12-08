@@ -1,8 +1,15 @@
+/**
+ * @file packages/core/test/fixture/config-nodes.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Layer } from "effect"
 import { makeGlobalNode } from "@opencode/util/effect/app-node"
 import { Credential } from "@opencode/core/credential"
 import { WellKnown } from "@opencode/core/wellknown"
 
+/** emptyCredentialNode — documented for Open MAGO Kit API/type reference. */
 export const emptyCredentialNode = makeGlobalNode({
   service: Credential.Service,
   layer: Layer.succeed(
@@ -21,6 +28,7 @@ export const emptyCredentialNode = makeGlobalNode({
   deps: [],
 })
 
+/** emptyWellknownNode — documented for Open MAGO Kit API/type reference. */
 export const emptyWellknownNode = makeGlobalNode({
   service: WellKnown.Service,
   layer: Layer.succeed(

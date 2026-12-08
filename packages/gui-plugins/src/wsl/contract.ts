@@ -1,10 +1,19 @@
+/**
+ * @file packages/gui-plugins/src/wsl/contract.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { Ipc } from "@opencode/plugin/gui"
 
+/** WslServerConfig — documented for Open MAGO Kit API/type reference. */
 export const WslServerConfig = Schema.Struct({ id: Schema.String, distro: Schema.String })
 
+/** WslServerConfig — documented for Open MAGO Kit API/type reference. */
 export type WslServerConfig = typeof WslServerConfig.Type
 
+/** WslServerRuntime — documented for Open MAGO Kit API/type reference. */
 export const WslServerRuntime = Schema.Union([
   Schema.Struct({ kind: Schema.Literal("starting") }),
   Schema.Struct({
@@ -16,33 +25,42 @@ export const WslServerRuntime = Schema.Union([
   Schema.Struct({ kind: Schema.Literal("stopped") }),
 ])
 
+/** WslServerRuntime — documented for Open MAGO Kit API/type reference. */
 export type WslServerRuntime = typeof WslServerRuntime.Type
 
 /** The one job a distro runs; a distro missing from `distroJobs` runs none. */
 export const WslDistroJob = Schema.Literals(["probing", "installing", "updating", "starting", "removing"])
 
+/** WslDistroJob — documented for Open MAGO Kit API/type reference. */
 export type WslDistroJob = typeof WslDistroJob.Type
 
+/** WslRuntimeCheck — documented for Open MAGO Kit API/type reference. */
 export const WslRuntimeCheck = Schema.Struct({
   available: Schema.Boolean,
   version: Schema.NullOr(Schema.String),
   error: Schema.NullOr(Schema.String),
 })
 
+/** WslRuntimeCheck — documented for Open MAGO Kit API/type reference. */
 export type WslRuntimeCheck = typeof WslRuntimeCheck.Type
 
+/** WslInstalledDistro — documented for Open MAGO Kit API/type reference. */
 export const WslInstalledDistro = Schema.Struct({
   name: Schema.String,
   version: Schema.NullOr(Schema.Number),
   isDefault: Schema.Boolean,
 })
 
+/** WslInstalledDistro — documented for Open MAGO Kit API/type reference. */
 export type WslInstalledDistro = typeof WslInstalledDistro.Type
 
+/** WslOnlineDistro — documented for Open MAGO Kit API/type reference. */
 export const WslOnlineDistro = Schema.Struct({ name: Schema.String, label: Schema.String })
 
+/** WslOnlineDistro — documented for Open MAGO Kit API/type reference. */
 export type WslOnlineDistro = typeof WslOnlineDistro.Type
 
+/** WslDistroProbe — documented for Open MAGO Kit API/type reference. */
 export const WslDistroProbe = Schema.Struct({
   name: Schema.String,
   canExecute: Schema.Boolean,
@@ -51,8 +69,10 @@ export const WslDistroProbe = Schema.Struct({
   error: Schema.NullOr(Schema.String),
 })
 
+/** WslDistroProbe — documented for Open MAGO Kit API/type reference. */
 export type WslDistroProbe = typeof WslDistroProbe.Type
 
+/** WslOpencodeCheck — documented for Open MAGO Kit API/type reference. */
 export const WslOpencodeCheck = Schema.Struct({
   distro: Schema.String,
   resolvedPath: Schema.NullOr(Schema.String),
@@ -62,12 +82,16 @@ export const WslOpencodeCheck = Schema.Struct({
   error: Schema.NullOr(Schema.String),
 })
 
+/** WslOpencodeCheck — documented for Open MAGO Kit API/type reference. */
 export type WslOpencodeCheck = typeof WslOpencodeCheck.Type
 
+/** WslServerItem — documented for Open MAGO Kit API/type reference. */
 export const WslServerItem = Schema.Struct({ config: WslServerConfig, runtime: WslServerRuntime })
 
+/** WslServerItem — documented for Open MAGO Kit API/type reference. */
 export type WslServerItem = typeof WslServerItem.Type
 
+/** WslServersState — documented for Open MAGO Kit API/type reference. */
 export const WslServersState = Schema.Struct({
   runtime: Schema.NullOr(WslRuntimeCheck),
   installed: Schema.Array(WslInstalledDistro),
@@ -80,6 +104,7 @@ export const WslServersState = Schema.Struct({
   distroJobs: Schema.Record(Schema.String, WslDistroJob),
 })
 
+/** WslServersState — documented for Open MAGO Kit API/type reference. */
 export type WslServersState = typeof WslServersState.Type
 
 const Name = Schema.Struct({ name: Schema.NonEmptyString })

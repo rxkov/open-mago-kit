@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/E.16-models.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixtures for the model, agent, variant, speed, usage, model usage, and Go upsell dialogs (E.16):
 // crates/tui/tests/all/models.rs. Each dialog opens over the real TUI providers, LocalProvider included, against
@@ -101,6 +107,7 @@ const budget = (id: string, extra: Record<string, unknown>) => ({
 })
 
 // The routes both sides serve, by path.
+/** server — documented for Open MAGO Kit API/type reference. */
 export const server = {
   "/api/model": [
     model("anthropic", "claude-sonnet", "Claude Sonnet", 3, { variants: ["low", "high"] }),
@@ -155,6 +162,7 @@ export const server = {
   },
 } as const
 
+/** preferences — documented for Open MAGO Kit API/type reference. */
 export const preferences = {
   recent: [{ providerID: "anthropic", modelID: "claude-haiku" }],
   favorite: [{ providerID: "openai", modelID: "gpt-5" }],

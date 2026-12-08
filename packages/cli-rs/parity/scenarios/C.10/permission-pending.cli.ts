@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/permission-pending.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A request already pending when the prompt is admitted (the list after the prompt) is rejected too;
 // `--yolo` is the hidden spelling of `--auto`.
 import { defineCli } from "../../cli/run"

@@ -1,14 +1,25 @@
+/**
+ * @file packages/session-ui/src/timeline/detail.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageInfo } from "@opencode/client/promise"
 import { shellResultFailed } from "../message/current-tool-state"
 
+/** timelineCategories — documented for Open MAGO Kit API/type reference. */
 export const timelineCategories = ["shell", "edit", "thinking", "subagents", "notices", "tools", "commentary"] as const
 
+/** TimelineCategory — documented for Open MAGO Kit API/type reference. */
 export type TimelineCategory = (typeof timelineCategories)[number]
 
+/** TimelinePlacement — documented for Open MAGO Kit API/type reference. */
 export type TimelinePlacement = "separate" | "grouped" | "hidden"
 
+/** TimelineExpansion — documented for Open MAGO Kit API/type reference. */
 export type TimelineExpansion = "collapsed" | "expanded"
 
+/** TimelineDetail — documented for Open MAGO Kit API/type reference. */
 export type TimelineDetail = {
   shell: { placement: TimelinePlacement; details: TimelineExpansion }
   edit: { placement: TimelinePlacement; details: TimelineExpansion }
@@ -19,6 +30,7 @@ export type TimelineDetail = {
   commentary: { placement: TimelinePlacement }
 }
 
+/** timelinePresets — documented for Open MAGO Kit API/type reference. */
 export const timelinePresets = [
   {
     id: "everything",
@@ -82,6 +94,7 @@ export const timelinePresets = [
   },
 ] as const satisfies readonly { id: string; value: TimelineDetail }[]
 
+/** timelinePreset — documented for Open MAGO Kit API/type reference. */
 export function timelinePreset(value: TimelineDetail) {
   return timelinePresets.find((preset) =>
     timelineCategories.every((category) => {
@@ -98,6 +111,7 @@ export function timelinePreset(value: TimelineDetail) {
   )
 }
 
+/** timelineNoticeRequired — documented for Open MAGO Kit API/type reference. */
 export function timelineNoticeRequired(message: SessionMessageInfo) {
   if (message.type === "compaction") return message.status !== "completed"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/commands/export-session.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSimpleContext } from "@opencode/ui/context"
 import { createSignal, onCleanup, untrack } from "solid-js"
 import { useLanguage } from "@/runtime/i18n/language"

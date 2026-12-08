@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/prompt-location.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileSystem } from "@opencode/core/filesystem"
 import { Bus } from "@opencode/core/bus"
 import { Image } from "@opencode/core/image"
@@ -12,6 +18,7 @@ import { LayerNode } from "@opencode/util/effect/layer-node"
 import { Effect, Layer, LayerMap } from "effect"
 
 // Plain-prompt unit fixtures use virtual directories.
+/** promptLocationNode — documented for Open MAGO Kit API/type reference. */
 export const promptLocationNode = makeGlobalNode({
   service: LocationServiceMap.Service,
   layer: Layer.effect(

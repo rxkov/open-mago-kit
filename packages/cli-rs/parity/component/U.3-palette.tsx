@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/U.3-palette.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixtures for the command palette (packages/tui/src/component/command-palette.tsx) and the help dialog
 // (packages/tui/src/ui/dialog-help.tsx): crates/ui/tests/all/dialogs.rs registers the same global layer of palette

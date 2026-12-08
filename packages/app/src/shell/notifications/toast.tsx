@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/notifications/toast.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Icon, type IconProps } from "@opencode/ui/icon"
 import { Toast, showToast, type ToastOptions } from "@opencode/ui/toast"
 import { createEffect, type JSX } from "solid-js"
@@ -9,6 +15,7 @@ type AppToastOptions = Omit<ToastOptions, "icon"> & {
   icon?: IconProps["name"]
 }
 
+/** ToastRegion — documented for Open MAGO Kit API/type reference. */
 export function ToastRegion() {
   const language = useLanguage()
 
@@ -39,6 +46,7 @@ function showAppToast(options: AppToastOptions | string) {
   })
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { showAppToast as showToast }
 
 function resolveIcon(icon: IconProps["name"] | undefined, variant: ToastOptions["variant"]) {

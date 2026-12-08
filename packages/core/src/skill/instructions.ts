@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/skill/instructions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SkillInstructions from "./instructions.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -45,11 +51,13 @@ const update = Instructions.listUpdate<Summary>({
   },
 })
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /** Lists skills the given policy does not deny; callers pass the session's effective permission policy. */
   readonly load: (policy: PermissionPolicy.Policy) => Effect.Effect<Instructions.List>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/SkillInstructions") {}
 
 const layer = Layer.effect(
@@ -81,4 +89,5 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({ service: Service, layer, deps: [Skill.node] })

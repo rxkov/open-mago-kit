@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/ui/pane-resize-handle.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { BoxRenderable } from "@opentui/core"
 import { testRender } from "@opentui/solid"

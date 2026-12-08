@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/v1-migration.bun.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as V1Migration from "./v1-migration.bun.js"
 
 import { Cause, Effect, Fiber, Layer, Option, Schema, Semaphore } from "effect"
@@ -20,6 +26,7 @@ import { Project } from "../project.js"
 import { AbsolutePath } from "../schema.js"
 import { ProjectTable } from "../project/sql.js"
 
+/** SourceMessage — documented for Open MAGO Kit API/type reference. */
 export type SourceMessage = {
   readonly id: string
   readonly session_id: string
@@ -28,6 +35,7 @@ export type SourceMessage = {
   readonly data: string
 }
 
+/** SourcePart — documented for Open MAGO Kit API/type reference. */
 export type SourcePart = {
   readonly id: string
   readonly message_id: string
@@ -37,12 +45,14 @@ export type SourcePart = {
   readonly data: string
 }
 
+/** TransformInput — documented for Open MAGO Kit API/type reference. */
 export type TransformInput = {
   readonly session: typeof SessionTable.$inferSelect
   readonly messages: ReadonlyArray<SourceMessage>
   readonly parts: ReadonlyArray<SourcePart>
 }
 
+/** Warning — documented for Open MAGO Kit API/type reference. */
 export type Warning = {
   readonly reason: string
   readonly sessionID: string
@@ -51,6 +61,7 @@ export type Warning = {
   readonly observedType?: string
 }
 
+/** TransformResult — documented for Open MAGO Kit API/type reference. */
 export type TransformResult = {
   readonly messages: ReadonlyArray<{
     readonly id: string
@@ -84,6 +95,7 @@ type Progress = {
   readonly denominator?: number
 }
 
+/** Status — documented for Open MAGO Kit API/type reference. */
 export type Status =
   | { readonly status: "required" | "completed" }
   | { readonly status: "running"; readonly progress: Progress }
@@ -224,6 +236,7 @@ const decodeMessage = Schema.decodeUnknownOption(SessionV1.Info)
 const decodePart = Schema.decodeUnknownOption(SessionV1.Part)
 let runtimeState: RuntimeState = { status: "idle" }
 
+/** transformSession — documented for Open MAGO Kit API/type reference. */
 export function transformSession(input: TransformInput): TransformResult {
   const warnings: Warning[] = []
   const messages = input.messages
@@ -497,6 +510,7 @@ export function transformSession(input: TransformInput): TransformResult {
   }
 }
 
+/** status — documented for Open MAGO Kit API/type reference. */
 export function status(): Effect.Effect<Status, never, Database.Service> {
   return Effect.gen(function* () {
     const db = (yield* Database.Service).db
@@ -509,6 +523,7 @@ export function status(): Effect.Effect<Status, never, Database.Service> {
   })
 }
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effectDiscard(
   Effect.gen(function* () {
     runtimeState = { status: "running", progress: { label: "Clearing old events" } }
@@ -538,6 +553,7 @@ function updateProgress(progress: Progress) {
   if (runtimeState.status === "running") runtimeState = { status: "running", progress }
 }
 
+/** run — documented for Open MAGO Kit API/type reference. */
 export function run(
   options: Options = {},
 ): Effect.Effect<RunResult, never, Database.Service | Global.Service | Project.Service | FSUtil.Service> {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/test/solid-pty-protocol.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Option } from "effect"
 import { decodePersistentPtyMessage, persistentPtyFrame } from "../src/solid"

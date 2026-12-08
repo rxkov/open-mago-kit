@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/session-ui/src/components/markdown.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* Matches the composer's session mention (packages/app/src/composer/editor/editor.css). */
 .markdown-session-link {
   display: inline;

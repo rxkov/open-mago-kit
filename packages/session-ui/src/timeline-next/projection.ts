@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/projection.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   ModelRef,
   SessionMessageAssistant,
@@ -254,6 +260,7 @@ export function resolveContent(message: SessionMessageInfo | undefined, partID: 
   return contentEntries(message).find((entry) => entry.id === partID)?.content
 }
 
+/** contentEntries — documented for Open MAGO Kit API/type reference. */
 export function contentEntries(message: SessionMessageAssistant) {
   const ordinals = { text: 0, reasoning: 0 }
 
@@ -803,6 +810,7 @@ function noticeGroup(detail: TimelineDetail, message: SessionMessageInfo, event?
   return placeNotice(message, detail, "next") === "grouped" ? ("context" as const) : undefined
 }
 
+/** reuseTimelineRows — documented for Open MAGO Kit API/type reference. */
 export function reuseTimelineRows(previous: TimelineRow.TimelineRow[] | undefined, rows: TimelineRow.TimelineRow[]) {
   if (!previous?.length) return rows
   const byKey = new Map(previous.map((row) => [TimelineRow.key(row), row] as const))

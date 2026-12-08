@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/security-txt.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 
 // Served at /.well-known/security.txt by src/middleware.ts.

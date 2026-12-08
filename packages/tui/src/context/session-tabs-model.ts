@@ -1,16 +1,26 @@
+/**
+ * @file packages/tui/src/context/session-tabs-model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type SessionTab = {
   sessionID: string
   title?: string
 }
 
+/** SessionTabUnread — documented for Open MAGO Kit API/type reference. */
 export type SessionTabUnread = "activity" | "error"
 
+/** NEW_SESSION_TAB_TITLE — documented for Open MAGO Kit API/type reference. */
 export const NEW_SESSION_TAB_TITLE = "New session"
 
+/** sessionTabNumberLabel — documented for Open MAGO Kit API/type reference. */
 export function sessionTabNumberLabel(index: number) {
   return String(index + 1)
 }
 
+/** sessionTabDetail — documented for Open MAGO Kit API/type reference. */
 export function sessionTabDetail(
   project: string,
   current: string | undefined,
@@ -21,21 +31,28 @@ export function sessionTabDetail(
   return branch && project ? `${project} ⎇ ${branch}` : (branch ?? project)
 }
 
+/** SessionTabHistory — documented for Open MAGO Kit API/type reference. */
 export type SessionTabHistory = {
   entries: readonly string[]
   index: number
 }
 
+/** sessionTabComplete — documented for Open MAGO Kit API/type reference. */
 export function sessionTabComplete(unread: SessionTabUnread | undefined, busy: boolean) {
   return unread === "activity" && !busy
 }
 
+/** SESSION_TAB_WIDTH — documented for Open MAGO Kit API/type reference. */
 export const SESSION_TAB_WIDTH = 22
+/** SESSION_TAB_MAX_WIDTH — documented for Open MAGO Kit API/type reference. */
 export const SESSION_TAB_MAX_WIDTH = 32
+/** SESSION_TAB_MIN_WIDTH — documented for Open MAGO Kit API/type reference. */
 export const SESSION_TAB_MIN_WIDTH = 8
 // Overflow markers reserve one gap cell beside the arrow and count, e.g. "‹12 " and " 12›".
+/** sessionTabOverflowWidth — documented for Open MAGO Kit API/type reference. */
 export const sessionTabOverflowWidth = (count: number) => String(count).length + 2
 
+/** openSessionTab — documented for Open MAGO Kit API/type reference. */
 export function openSessionTab(tabs: SessionTab[], tab: SessionTab): SessionTab[] {
   const index = tabs.findIndex((item) => item.sessionID === tab.sessionID)
   if (index === -1) return [...tabs, tab]
@@ -43,6 +60,7 @@ export function openSessionTab(tabs: SessionTab[], tab: SessionTab): SessionTab[
   return tabs.map((item, position) => (position === index ? { ...item, title: tab.title } : item))
 }
 
+/** closeSessionTab — documented for Open MAGO Kit API/type reference. */
 export function closeSessionTab(tabs: SessionTab[], sessionID: string, lastIndex?: number) {
   const index = tabs.findIndex((tab) => tab.sessionID === sessionID)
   // Like openSessionTab and moveSessionTab, a no-op returns the same reference so callers can
@@ -56,6 +74,7 @@ export function closeSessionTab(tabs: SessionTab[], sessionID: string, lastIndex
   }
 }
 
+/** ClosedSessionTab — documented for Open MAGO Kit API/type reference. */
 export type ClosedSessionTab = {
   tab: SessionTab
   index: number
@@ -63,6 +82,7 @@ export type ClosedSessionTab = {
 
 const CLOSED_SESSION_TAB_LIMIT = 25
 
+/** recordClosedSessionTab — documented for Open MAGO Kit API/type reference. */
 export function recordClosedSessionTab(
   stack: readonly ClosedSessionTab[],
   tab: SessionTab,
@@ -92,6 +112,7 @@ export function reopenSessionTab(stack: readonly ClosedSessionTab[], tabs: reado
   return { stack: remaining, tabs: undefined, sessionID: undefined }
 }
 
+/** moveSessionTab — documented for Open MAGO Kit API/type reference. */
 export function moveSessionTab(tabs: SessionTab[], sessionID: string, index: number): SessionTab[] {
   const from = tabs.findIndex((tab) => tab.sessionID === sessionID)
   const to = Math.max(0, Math.min(tabs.length - 1, index))
@@ -101,6 +122,7 @@ export function moveSessionTab(tabs: SessionTab[], sessionID: string, index: num
   return next
 }
 
+/** cycleSessionTab — documented for Open MAGO Kit API/type reference. */
 export function cycleSessionTab(
   tabs: readonly SessionTab[],
   active: string | undefined,
@@ -120,12 +142,14 @@ export function cycleSessionTab(
 // session switch forever; the oldest entries fall off first.
 const SESSION_TAB_HISTORY_LIMIT = 100
 
+/** recordSessionTabHistory — documented for Open MAGO Kit API/type reference. */
 export function recordSessionTabHistory(history: SessionTabHistory, sessionID: string): SessionTabHistory {
   if (history.entries[history.index] === sessionID) return history
   const entries = [...history.entries.slice(0, history.index + 1), sessionID].slice(-SESSION_TAB_HISTORY_LIMIT)
   return { entries, index: entries.length - 1 }
 }
 
+/** moveSessionTabHistory — documented for Open MAGO Kit API/type reference. */
 export function moveSessionTabHistory(
   history: SessionTabHistory,
   tabs: readonly SessionTab[],
@@ -145,6 +169,7 @@ export function moveSessionTabHistory(
   return { history: { ...history, index: target.index }, sessionID: target.sessionID }
 }
 
+/** SessionTabMotionValues — documented for Open MAGO Kit API/type reference. */
 export type SessionTabMotionValues = {
   widths: number[]
   selections: number[]
@@ -177,6 +202,7 @@ export function seedSessionTabMotion(
   }
 }
 
+/** adaptiveSessionTabLayout — documented for Open MAGO Kit API/type reference. */
 export function adaptiveSessionTabLayout(
   tabs: readonly SessionTab[],
   active: string | undefined,

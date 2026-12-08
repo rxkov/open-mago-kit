@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/acp/translate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PromptResponse, SessionUpdate } from "@agentclientprotocol/sdk"
 import type { OpenCodeEvent } from "@opencode/client/effect"
 import type { Session } from "@opencode/schema/session"
@@ -18,10 +24,13 @@ import {
 
 const RetryMeta = "opencode/retry"
 
+/** TurnStart — documented for Open MAGO Kit API/type reference. */
 export type TurnStart = { readonly type: "input" | "compaction"; readonly id: SessionMessage.ID }
 
+/** Terminal — documented for Open MAGO Kit API/type reference. */
 export type Terminal = "succeeded" | "failed" | "interrupted"
 
+/** TurnContext — documented for Open MAGO Kit API/type reference. */
 export type TurnContext = {
   readonly sessionID: Session.ID
   readonly cwd: string
@@ -46,6 +55,7 @@ type RetryStatus = {
 
 type Child = ACPChild.Session & { readonly turnID?: string }
 
+/** TurnState — documented for Open MAGO Kit API/type reference. */
 export type TurnState = {
   readonly started: boolean
   readonly tools: ReadonlyMap<string, Tool>
@@ -66,6 +76,7 @@ type PermissionEvent = Extract<OpenCodeEvent, { type: "permission.asked" }>
 type FormEvent = Extract<OpenCodeEvent, { type: "form.created" }>
 type CreatedEvent = Extract<OpenCodeEvent, { type: "session.created" }>
 
+/** Output — documented for Open MAGO Kit API/type reference. */
 export type Output =
   | { readonly _tag: "SessionUpdate"; readonly update: SessionUpdate; readonly diff?: DiffSource }
   | { readonly _tag: "ChildUpdate"; readonly update: ACPChild.Update; readonly diff?: DiffSource }
@@ -78,12 +89,14 @@ export type Output =
   | { readonly _tag: "FormAsk"; readonly form: FormEvent["data"]["form"]; readonly child?: Child }
   | { readonly _tag: "AskSettled"; readonly id: string }
 
+/** Folded — documented for Open MAGO Kit API/type reference. */
 export type Folded = {
   readonly state: TurnState
   readonly outputs: ReadonlyArray<Output>
   readonly terminal?: Terminal
 }
 
+/** initial — documented for Open MAGO Kit API/type reference. */
 export const initial: TurnState = {
   started: false,
   tools: new Map(),
@@ -95,6 +108,7 @@ export const initial: TurnState = {
   asks: new Set(),
 }
 
+/** fold — documented for Open MAGO Kit API/type reference. */
 export function fold(state: TurnState, event: OpenCodeEvent, ctx: TurnContext): Folded {
   if (event.type === "session.created") return childCreated(state, event, ctx)
 
@@ -147,10 +161,12 @@ export function pending(state: TurnState) {
   return state.openChildren.size > 0 || state.shells.size > 0
 }
 
+/** projectChild — documented for Open MAGO Kit API/type reference. */
 export function projectChild(ctx: TurnContext, child: Child) {
   return !ctx.childUpdates && ctx.start !== undefined && child.turnID === ctx.start.id
 }
 
+/** failure — documented for Open MAGO Kit API/type reference. */
 export function failure(state: TurnState) {
   const error = state.stepError ?? state.executionError
   if (error?.type === "provider.auth") return new ACPError.AuthRequiredError()
@@ -166,6 +182,7 @@ export function failure(state: TurnState) {
   return undefined
 }
 
+/** response — documented for Open MAGO Kit API/type reference. */
 export function response(state: TurnState, sessionID: string, terminal: Terminal): PromptResponse {
   const tokens = state.usage?.turn
   const usage = tokens
@@ -186,6 +203,7 @@ export function response(state: TurnState, sessionID: string, terminal: Terminal
 }
 
 // Child compactions are left to the background consumer.
+/** abandon — documented for Open MAGO Kit API/type reference. */
 export function abandon(state: TurnState, ctx: TurnContext): Folded {
   const compaction = state.compactions.get(ctx.sessionID)
   return {
@@ -212,6 +230,7 @@ export function abandon(state: TurnState, ctx: TurnContext): Folded {
   }
 }
 
+/** reasoningMessageID — documented for Open MAGO Kit API/type reference. */
 export function reasoningMessageID(messageID: string, ordinal: number) {
   return `${messageID}:reasoning:${ordinal}`
 }

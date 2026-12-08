@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/tui/reasoning-body.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { testRender } from "@opentui/solid"
 import { createSignal } from "solid-js"

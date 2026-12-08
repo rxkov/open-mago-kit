@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/message/user-message-quotes.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, For, onCleanup, onMount, Show } from "solid-js"
 import { FileIcon } from "@opencode/ui/file-icon"
 import { Icon } from "@opencode/ui/icon"
@@ -11,6 +17,7 @@ type Reference = Exclude<SessionUserComment, Quote>
 
 // Quote text and comments set no `dir`: the bubble's `dir="auto"` skips elements that set their own, so a bubble of
 // only quotes would miss their language. `unicode-bidi: plaintext` gives each paragraph its direction instead.
+/** UserMessageQuotes — documented for Open MAGO Kit API/type reference. */
 export function UserMessageQuotes(props: { comments: SessionUserComment[] }) {
   return (
     <div data-slot="user-message-quotes">

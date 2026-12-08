@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/vite.node.config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "node:path"
 import { readFile } from "node:fs/promises"
 import { createRequire } from "node:module"
@@ -134,21 +140,32 @@ function nodePrelude(input: NodeBuildInput) {
   const opencodePtyAsset = input.target.opencodePtyAsset
   const promiseModule = `const sdk = globalThis[Symbol.for("opencode.plugin.v2.promise")]
 if (!sdk) throw new Error("OpenCode Promise plugin SDK is unavailable")
+/** Agent — documented for Open MAGO Kit API/type reference. */
 export const Agent = sdk.Agent
+/** Command — documented for Open MAGO Kit API/type reference. */
 export const Command = sdk.Command
+/** Connection — documented for Open MAGO Kit API/type reference. */
 export const Connection = sdk.Connection
+/** Credential — documented for Open MAGO Kit API/type reference. */
 export const Credential = sdk.Credential
+/** Integration — documented for Open MAGO Kit API/type reference. */
 export const Integration = sdk.Integration
+/** Model — documented for Open MAGO Kit API/type reference. */
 export const Model = sdk.Model
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = sdk.Plugin
+/** Provider — documented for Open MAGO Kit API/type reference. */
 export const Provider = sdk.Provider
+/** Reference — documented for Open MAGO Kit API/type reference. */
 export const Reference = sdk.Reference
+/** Skill — documented for Open MAGO Kit API/type reference. */
 export const Skill = sdk.Skill`
   const effectModule = promiseModule
     .replace("opencode.plugin.v2.promise", "opencode.plugin.v2.effect")
     .replace("Promise plugin", "Effect plugin")
   const promisePluginModule = `const sdk = globalThis[Symbol.for("opencode.plugin.v2.promise")]
 if (!sdk) throw new Error("OpenCode Promise plugin SDK is unavailable")
+/** define — documented for Open MAGO Kit API/type reference. */
 export const define = sdk.Plugin.define`
   const effectPluginModule = promisePluginModule
     .replace("opencode.plugin.v2.promise", "opencode.plugin.v2.effect")
@@ -156,6 +173,7 @@ export const define = sdk.Plugin.define`
   const promiseToolModule = `export {}`
   const effectToolModule = `const sdk = globalThis[Symbol.for("opencode.plugin.v2.effect")]
 if (!sdk) throw new Error("OpenCode Effect plugin SDK is unavailable")
+/** Error — documented for Open MAGO Kit API/type reference. */
 export const Error = sdk.Tool.Error
 `
   return `#!/usr/bin/env -S node ${nodeExecArgv.join(" ")}
@@ -247,6 +265,7 @@ globalThis.__OPENCODE_PHOTON_WASM_PATH = process.env.OPENCODE_PHOTON_WASM_PATH
 if (process.platform === "linux") process.env.OPENTUI_LIBC = "glibc"`
 }
 
+/** NodeBuildInput — documented for Open MAGO Kit API/type reference. */
 export type NodeBuildInput = {
   readonly version: string
   readonly channel: string
@@ -256,6 +275,7 @@ export type NodeBuildInput = {
   readonly target: NodeTarget
 }
 
+/** mainConfig — documented for Open MAGO Kit API/type reference. */
 export function mainConfig(input: NodeBuildInput): UserConfig {
   return defineConfig({
     root: dir,

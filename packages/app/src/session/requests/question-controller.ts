@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/requests/question-controller.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, onCleanup, runWithOwner, untrack } from "solid-js"
 import type { FormInfo } from "@opencode/client/promise"
 import type { ServerSDK } from "@/runtime/server/client"
@@ -19,6 +25,7 @@ import { questionCache } from "./question-state"
 
 // The answers, the question shown and the reply of one question dock, shared by both dock variants. Focus, the
 // custom field's editing and minimizing stay with each variant.
+/** createQuestionDock — documented for Open MAGO Kit API/type reference. */
 export function createQuestionDock(input: {
   sdk: Pick<ServerSDK, "scope" | "api" | "event">
   language: { t: (key: "common.requestFailed") => string }
@@ -127,4 +134,5 @@ export function createQuestionDock(input: {
   }
 }
 
+/** QuestionDock — documented for Open MAGO Kit API/type reference. */
 export type QuestionDock = ReturnType<typeof createQuestionDock>

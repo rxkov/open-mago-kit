@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/openai-freeform.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Option, Schema } from "effect"
 import {
   JsonSchema,
@@ -15,6 +21,7 @@ import { toolsUpdate } from "../tool-updates.js"
 // https://platform.openai.com/docs/guides/function-calling#custom-tools
 // Calls keep the normal `{ field: raw }` input everywhere else; only the wire carries raw text.
 
+/** Custom — documented for Open MAGO Kit API/type reference. */
 export interface Custom {
   /** The tool's required string parameter, which the raw text fills. */
   readonly field: string
@@ -37,6 +44,7 @@ interface OptionField {
 
 // The other parameters go on a first line as a JSON object, `// @options: {"timeout": 5000}`, then the field's text.
 // It is a JavaScript comment, so the line reads naturally before code.
+/** PREFIX — documented for Open MAGO Kit API/type reference. */
 export const PREFIX = "// @options:"
 
 /**
@@ -215,6 +223,7 @@ const field = (custom: Custom | undefined) => custom?.field ?? "input"
 /** The opening fragment, `{"field":"`, followed by the escaped first text. */
 export const streamStart = (custom: Custom | undefined, raw = "") =>
   `{${encodeJson(field(custom))}:"${streamDelta(raw)}`
+/** streamDelta — documented for Open MAGO Kit API/type reference. */
 export const streamDelta = (raw: string) => encodeJson(raw).slice(1, -1)
 const STREAM_END = '"}'
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/page-find.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { WebContents } from "electron"
 import type { FindAction, FindView } from "./ipc"
 import { findView, initialFind, transitionFind } from "./find-machine"

@@ -1,7 +1,14 @@
+/**
+ * @file packages/tui/src/component/reconnecting.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA } from "@opentui/core"
 import { useTheme } from "../context/theme"
 import { Spinner } from "./spinner"
 
+/** Reconnecting — documented for Open MAGO Kit API/type reference. */
 export function Reconnecting(props: { managed?: boolean }) {
   const theme = useTheme()
 

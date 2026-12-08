@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/files/tree-store.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { getOwner, onCleanup, untrack } from "solid-js"
 import { createStore, reconcile, unwrap } from "solid-js/store"
 import type { FileNode } from "@/runtime/server/types"
@@ -22,6 +28,7 @@ type TreeStoreOptions = {
   onError: (message: string) => void
 }
 
+/** createFileTreeStore — documented for Open MAGO Kit API/type reference. */
 export function createFileTreeStore(options: TreeStoreOptions) {
   const [tree, setTree] = createStore({ current: createFileTreeState() })
   const timers = new Map<number, ReturnType<typeof setTimeout>>()

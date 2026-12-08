@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/agent.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Agent from "./agent.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -6,19 +12,29 @@ import { Agent } from "@opencode/schema/agent"
 import { Bus } from "./bus.js"
 import { State } from "./state.js"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Agent.ID
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = typeof ID.Type
+/** Name — documented for Open MAGO Kit API/type reference. */
 export const Name = Agent.Name
+/** Name — documented for Open MAGO Kit API/type reference. */
 export type Name = Agent.Name
+/** defaultID — documented for Open MAGO Kit API/type reference. */
 export const defaultID = ID.make("build")
 
+/** Color — documented for Open MAGO Kit API/type reference. */
 export const Color = Agent.Color
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Agent.Info
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = Agent.Info
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Event } from "@opencode/schema/agent"
 
+/** Selection — documented for Open MAGO Kit API/type reference. */
 export interface Selection {
   readonly id: ID
   readonly info: Info | undefined
@@ -29,6 +45,7 @@ type Data = {
   default?: ID
 }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export type Editor = {
   list: () => readonly Types.DeepMutable<Info>[]
   get: (id: ID) => Types.DeepMutable<Info> | undefined
@@ -37,6 +54,7 @@ export type Editor = {
   remove: (id: ID) => void
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   readonly get: (id: ID) => Effect.Effect<Info | undefined>
   readonly resolve: (id?: ID | string) => Effect.Effect<Info | undefined>
@@ -44,6 +62,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly list: () => Effect.Effect<Info[]>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Agent") {}
 
 const layer = Layer.effect(
@@ -112,4 +131,5 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({ service: Service, layer, deps: [Bus.node] })

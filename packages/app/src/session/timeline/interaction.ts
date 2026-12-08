@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/interaction.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createResizeObserver } from "@solid-primitives/resize-observer"
 import { useLocation } from "@solidjs/router"
 import { createEffect, createMemo, createSignal, on, onCleanup, untrack, type Accessor } from "solid-js"
@@ -471,4 +477,5 @@ export function createSessionTimelineInteraction(session: SessionModel, visible:
   }
 }
 
+/** SessionTimelineInteraction — documented for Open MAGO Kit API/type reference. */
 export type SessionTimelineInteraction = ReturnType<typeof createSessionTimelineInteraction>

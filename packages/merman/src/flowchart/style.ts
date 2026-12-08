@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/flowchart/style.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA, type StyledText } from "@opentui/core"
 import type { DiagramCanvas } from "../core/canvas.js"
 import { renderDiagramGridStyledTextByStyle } from "../core/render-grid.js"
@@ -10,6 +16,7 @@ import {
   type DiagramRgb,
 } from "../core/color/style.js"
 
+/** FlowchartBaseCellStyle — documented for Open MAGO Kit API/type reference. */
 export type FlowchartBaseCellStyle =
   | "node"
   | "nodeBorder"
@@ -19,16 +26,25 @@ export type FlowchartBaseCellStyle =
   | "label"
   | "group"
   | "groupLabel"
+/** FlowchartNodeEdgeFadeStyle — documented for Open MAGO Kit API/type reference. */
 export type FlowchartNodeEdgeFadeStyle = `nodeEdgeFade${DiagramFadeStep}`
+/** FlowchartDatabaseEdgeFadeStyle — documented for Open MAGO Kit API/type reference. */
 export type FlowchartDatabaseEdgeFadeStyle = `databaseEdgeFade${DiagramFadeStep}`
+/** FlowchartEdgeFadeStyle — documented for Open MAGO Kit API/type reference. */
 export type FlowchartEdgeFadeStyle = FlowchartNodeEdgeFadeStyle | FlowchartDatabaseEdgeFadeStyle
+/** FlowchartCellStyle — documented for Open MAGO Kit API/type reference. */
 export type FlowchartCellStyle = FlowchartBaseCellStyle | FlowchartEdgeFadeStyle
+/** FlowchartCellMetadata — documented for Open MAGO Kit API/type reference. */
 export interface FlowchartCellMetadata {
   attributes?: number
 }
+/** FlowchartGrid — documented for Open MAGO Kit API/type reference. */
 export type FlowchartGrid = DiagramCanvas<FlowchartCellStyle, FlowchartCellMetadata>
+/** FlowchartStyleColors — documented for Open MAGO Kit API/type reference. */
 export type FlowchartStyleColors = Required<Record<FlowchartCellStyle, RGBA>>
+/** FlowchartStyleBackgroundColors — documented for Open MAGO Kit API/type reference. */
 export type FlowchartStyleBackgroundColors = Partial<Record<FlowchartCellStyle, RGBA>>
+/** DEFAULT_THEME_RGB — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_THEME_RGB = {
   node: [228, 239, 232],
   nodeBorder: [141, 163, 151],
@@ -40,9 +56,12 @@ export const DEFAULT_THEME_RGB = {
   groupLabel: [76, 99, 89],
 } as const satisfies Record<FlowchartBaseCellStyle, DiagramRgb>
 
+/** NODE_EDGE_FADE_STYLES — documented for Open MAGO Kit API/type reference. */
 export const NODE_EDGE_FADE_STYLES = numberedStyleKeys("nodeEdgeFade", DIAGRAM_FADE_STEPS)
+/** DATABASE_EDGE_FADE_STYLES — documented for Open MAGO Kit API/type reference. */
 export const DATABASE_EDGE_FADE_STYLES = numberedStyleKeys("databaseEdgeFade", DIAGRAM_FADE_STEPS)
 
+/** resolveFlowchartStyleColors — documented for Open MAGO Kit API/type reference. */
 export function resolveFlowchartStyleColors(
   colors: Partial<Record<FlowchartCellStyle, RGBA | undefined>> = {},
 ): FlowchartStyleColors {
@@ -65,6 +84,7 @@ export function resolveFlowchartStyleColors(
   }
 }
 
+/** renderGridStyledText — documented for Open MAGO Kit API/type reference. */
 export function renderGridStyledText(
   grid: FlowchartGrid,
   colors: FlowchartStyleColors,

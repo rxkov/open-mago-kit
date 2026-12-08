@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/session-native-compaction.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { LLMClient, LanguageModel, Message, ToolDefinition } from "@opencode/ai/effect"
 import { OpenAI } from "@opencode/ai/providers"

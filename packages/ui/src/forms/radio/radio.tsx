@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/forms/radio/radio.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   Description,
   ErrorMessage,
@@ -13,6 +19,7 @@ import { Show, splitProps, type JSX } from "solid-js"
 import type { ComponentProps, ParentProps } from "solid-js"
 import "./radio.css"
 
+/** RadioGroupProps — documented for Open MAGO Kit API/type reference. */
 export interface RadioGroupProps extends ParentProps<ComponentProps<typeof Root>> {
   label?: JSX.Element
   description?: JSX.Element
@@ -21,6 +28,7 @@ export interface RadioGroupProps extends ParentProps<ComponentProps<typeof Root>
   surface?: "base" | "layer-1"
 }
 
+/** RadioGroup — documented for Open MAGO Kit API/type reference. */
 export function RadioGroup(props: RadioGroupProps) {
   const [local, others] = splitProps(props, [
     "class",
@@ -58,12 +66,14 @@ export function RadioGroup(props: RadioGroupProps) {
   )
 }
 
+/** RadioItemProps — documented for Open MAGO Kit API/type reference. */
 export interface RadioItemProps extends ComponentProps<typeof Item> {
   label: JSX.Element
   description?: JSX.Element
   hideLabel?: boolean
 }
 
+/** RadioItem — documented for Open MAGO Kit API/type reference. */
 export function RadioItem(props: RadioItemProps) {
   const [local, others] = splitProps(props, ["class", "classList", "label", "description", "hideLabel"])
 

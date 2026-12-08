@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/OT/extmark-step.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Left from the end of a paste label after a CJK character puts the cursor on the character's first cell (column 17;
 // OpenTUI #2050, on both sides since 0.9.4). The next key goes in front of the character.
 import { definePty } from "../../pty/run"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.p/select-narrow.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A terminal narrower than the rows: frames wrap and redraw from the first changed line.
 import { definePty } from "../../pty/run"
 import { demo, press } from "./demo"

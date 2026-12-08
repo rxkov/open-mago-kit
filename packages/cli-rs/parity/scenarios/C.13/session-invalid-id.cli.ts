@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.13/session-invalid-id.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `-s bad_id`: the session lookup gets a declared error (400); the command fails with its message
 // without the tag, as `errorMessage` prints it.
 import { defineCli } from "../../cli/run"

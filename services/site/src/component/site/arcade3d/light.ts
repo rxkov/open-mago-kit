@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade3d/light.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   AdditiveBlending,
   BufferGeometry,
@@ -22,12 +28,14 @@ export const maxDust = 20000
 // Out of every 160 motes, one is a fibre: a longer, curled thread.
 const fibreEvery = 160
 
+/** MoonlightInput — documented for Open MAGO Kit API/type reference. */
 export type MoonlightInput = {
   window: Vector3[]
   patch: Vector3[]
   quality: "high" | "lite"
 }
 
+/** MoonlightFrame — documented for Open MAGO Kit API/type reference. */
 export type MoonlightFrame = {
   time: number
   /** 0–1: clouds over the moon (1 is clear). */
@@ -38,6 +46,7 @@ export type MoonlightFrame = {
   disturb: { position: Vector3; velocity: Vector3 }
 }
 
+/** MoonlightLook — documented for Open MAGO Kit API/type reference. */
 export type MoonlightLook = {
   color: Color
   shaft: number
@@ -47,6 +56,7 @@ export type MoonlightLook = {
   dust: { count: number; size: number; speed: number; glint: number; outside: number; dof: number; pointer: number }
 }
 
+/** createMoonlight — documented for Open MAGO Kit API/type reference. */
 export function createMoonlight(scene: Scene, input: MoonlightInput) {
   const windowCentre = input.window.reduce((sum, point) => sum.add(point), new Vector3()).divideScalar(4)
   const basePatchCentre = input.patch.reduce((sum, point) => sum.add(point), new Vector3()).divideScalar(4)

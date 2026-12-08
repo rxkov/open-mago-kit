@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/acp/config-option.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Agent } from "@opencode/schema/agent"
 import { Model } from "@opencode/schema/model"

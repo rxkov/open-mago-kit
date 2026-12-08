@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/islands/press.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { copied, copyUrl } from "../copy"
 import { $, $$, on, target } from "../dom"
 import { setFaq } from "../faq"

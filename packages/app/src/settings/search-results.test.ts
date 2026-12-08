@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/search-results.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { dict } from "@opencode/ui/i18n/en"
 import en from "@/runtime/i18n/en"

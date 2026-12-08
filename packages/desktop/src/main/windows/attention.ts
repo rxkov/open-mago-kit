@@ -1,5 +1,12 @@
+/**
+ * @file packages/desktop/src/main/windows/attention.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { BrowserWindow } from "electron"
 
+/** AttentionWindow — documented for Open MAGO Kit API/type reference. */
 export type AttentionWindow = Pick<BrowserWindow, "isDestroyed" | "isFocused" | "getNativeWindowHandle">
 
 // FLASHWINFO on 64-bit Windows: cbSize at 0, the HWND at 8 after padding, then dwFlags, uCount and dwTimeout.

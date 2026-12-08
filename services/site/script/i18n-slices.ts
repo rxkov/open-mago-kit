@@ -1,3 +1,9 @@
+/**
+ * @file services/site/script/i18n-slices.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Splits the translations by where the browser needs them, for the static pages' script
 // (script/static-client.ts, i18nSlices). The source files stay as they are (src/i18n/<locale>.ts,
 // src/i18n/content/<locale>.ts); this reads them and the script's import graph and works out, for each
@@ -200,6 +206,7 @@ const locales = Object.fromEntries(
   ),
 ) as Record<Locale, { slices: Record<string, Payload>; full: Payload }>
 
+/** result — documented for Open MAGO Kit API/type reference. */
 export const result = {
   shared,
   // By path with forward slashes, as Vite writes module ids on every platform.

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/project-avatar-hover.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, expect, test } from "bun:test"
 import { createRequire } from "node:module"
 import { createComponent, render } from "solid-js/web"

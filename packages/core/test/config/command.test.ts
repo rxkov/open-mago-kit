@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/config/command.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import fs from "fs/promises"
 import path from "path"
 import { describe, expect } from "bun:test"

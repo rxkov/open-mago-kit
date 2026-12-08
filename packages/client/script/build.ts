@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file packages/client/script/build.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import { $ } from "bun"
 import path from "node:path"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/promise/integration.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ConnectionInfo } from "@opencode/client"
 import type { IntegrationApi } from "@opencode/client/promise/api"
 import { Connection } from "@opencode/schema/connection"
@@ -7,6 +13,7 @@ import type { Transform } from "./registration.js"
 
 type IntegrationRef = { id: string; name: string }
 
+/** IntegrationOAuthMethod — documented for Open MAGO Kit API/type reference. */
 export interface IntegrationOAuthMethod {
   readonly id: string
   readonly type: "oauth"
@@ -14,6 +21,7 @@ export interface IntegrationOAuthMethod {
   readonly form?: Form.Fields
 }
 
+/** IntegrationCommandMethod — documented for Open MAGO Kit API/type reference. */
 export interface IntegrationCommandMethod {
   readonly id: string
   readonly type: "command"
@@ -21,12 +29,14 @@ export interface IntegrationCommandMethod {
   readonly command: ReadonlyArray<string>
 }
 
+/** IntegrationKeyMethod — documented for Open MAGO Kit API/type reference. */
 export interface IntegrationKeyMethod {
   readonly type: "key"
   readonly label?: string
   readonly form?: Form.Fields
 }
 
+/** IntegrationExternalMethod — documented for Open MAGO Kit API/type reference. */
 export interface IntegrationExternalMethod {
   readonly id: string
   readonly type: "external"
@@ -34,11 +44,13 @@ export interface IntegrationExternalMethod {
   readonly form?: Form.Fields
 }
 
+/** IntegrationEnvMethod — documented for Open MAGO Kit API/type reference. */
 export interface IntegrationEnvMethod {
   readonly type: "env"
   readonly names: ReadonlyArray<string>
 }
 
+/** IntegrationMethod — documented for Open MAGO Kit API/type reference. */
 export type IntegrationMethod =
   | IntegrationOAuthMethod
   | IntegrationCommandMethod
@@ -46,6 +58,7 @@ export type IntegrationMethod =
   | IntegrationExternalMethod
   | IntegrationEnvMethod
 
+/** IntegrationOAuthAuthorization — documented for Open MAGO Kit API/type reference. */
 export type IntegrationOAuthAuthorization = {
   readonly url: string
   readonly instructions: string
@@ -66,6 +79,7 @@ export type IntegrationOAuthAuthorization = {
     }
 )
 
+/** IntegrationOAuthMethodRegistration — documented for Open MAGO Kit API/type reference. */
 export type IntegrationOAuthMethodRegistration = {
   readonly integrationID: string
   readonly method: IntegrationOAuthMethod
@@ -76,6 +90,7 @@ export type IntegrationOAuthMethodRegistration = {
   readonly label?: (credential: Credential.OAuth) => string | undefined
 }
 
+/** IntegrationMethodRegistration — documented for Open MAGO Kit API/type reference. */
 export type IntegrationMethodRegistration =
   | IntegrationOAuthMethodRegistration
   | { readonly integrationID: string; readonly method: IntegrationCommandMethod }
@@ -86,6 +101,7 @@ export type IntegrationMethodRegistration =
   | { readonly integrationID: string; readonly method: IntegrationExternalMethod }
   | { readonly integrationID: string; readonly method: IntegrationEnvMethod }
 
+/** IntegrationEditor — documented for Open MAGO Kit API/type reference. */
 export interface IntegrationEditor {
   list(): readonly IntegrationRef[]
   get(id: string): IntegrationRef | undefined
@@ -98,6 +114,7 @@ export interface IntegrationEditor {
   }
 }
 
+/** IntegrationDomain — documented for Open MAGO Kit API/type reference. */
 export interface IntegrationDomain extends Omit<IntegrationApi, "wellknown"> {
   readonly transform: Transform<IntegrationEditor>
   readonly reload: () => Promise<void>

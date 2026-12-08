@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/windows/headers.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { addRendererHeaders, documentPolicyHeader, jsCallStacksDocumentPolicy } from "./headers"
 

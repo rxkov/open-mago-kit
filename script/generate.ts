@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file script/generate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import { $ } from "bun"
 

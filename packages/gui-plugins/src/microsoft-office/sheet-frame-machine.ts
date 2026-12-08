@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/sheet-frame-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SheetFrame, SheetFrameRequest, SheetViewport } from "./sheet-protocol"
 
 /** How long after the last scroll a frame of the screen alone replaces the frames with a margin, in milliseconds. */
@@ -47,6 +53,7 @@ export type SheetFrameState =
     }
   | { readonly status: "disposed" }
 
+/** SheetFrameEvent — documented for Open MAGO Kit API/type reference. */
 export type SheetFrameEvent =
   /** The first paint with a size. */
   | { readonly type: "sheet.opened"; readonly width: number; readonly height: number }
@@ -66,6 +73,7 @@ export type SheetFrameEvent =
   | { readonly type: "frame.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** SheetFrameEffect — documented for Open MAGO Kit API/type reference. */
 export type SheetFrameEffect =
   /** Sizes the view and scrolls to where the workbook last showed the sheet, or to a link's target. */
   | { readonly type: "open-sheet"; readonly width: number; readonly height: number }
@@ -85,6 +93,7 @@ export type SheetFrameEffect =
   /** Ends the timers and withdraws every frame still running. */
   | { readonly type: "release" }
 
+/** SheetFrameTransition — documented for Open MAGO Kit API/type reference. */
 export type SheetFrameTransition = { readonly state: SheetFrameState; readonly effects: readonly SheetFrameEffect[] }
 
 const NONE: readonly SheetFrameEffect[] = []
@@ -97,10 +106,12 @@ const SCROLLED: readonly SheetFrameEffect[] = [
 
 const REPAINT: readonly SheetFrameEffect[] = [{ type: "schedule-paint" }]
 
+/** createSheetFrameState — documented for Open MAGO Kit API/type reference. */
 export function createSheetFrameState(): SheetFrameState {
   return { status: "opening", scroll: "settled" }
 }
 
+/** transitionSheetFrame — documented for Open MAGO Kit API/type reference. */
 export function transitionSheetFrame(state: SheetFrameState, event: SheetFrameEvent): SheetFrameTransition {
   if (state.status === "disposed")
     return { state, effects: event.type === "frame.succeeded" ? [{ type: "close-frame", frame: event.frame }] : NONE }

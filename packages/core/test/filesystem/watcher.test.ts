@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/filesystem/watcher.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { $ } from "bun"
 import { describe, expect } from "bun:test"
 import fs from "fs/promises"

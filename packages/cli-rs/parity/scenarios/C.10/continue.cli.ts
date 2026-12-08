@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/continue.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `-c -m demo/other#high --agent plan --title kept --archived`: the latest session of the directory is
 // resumed, so neither the title nor the archive flag is applied; the agent and model are switched.
 import { defineCli } from "../../cli/run"

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/voice-answers.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { androidSoon } from "~/component/site/product-data"
 import { docsUrl } from "~/lib/docs"
 import { installs } from "~/lib/install-commands"
@@ -7,7 +13,9 @@ import { installs } from "~/lib/install-commands"
 // public/voice/<id>.mp3 (script/voice-audio.md). `speech` is what is read out when the shown text
 // has symbols or commands that read badly.
 
+/** VoiceLink — documented for Open MAGO Kit API/type reference. */
 export type VoiceLink = { label: string; href: string }
+/** VoiceAnswer — documented for Open MAGO Kit API/type reference. */
 export type VoiceAnswer = {
   id: string
   /** Ways people ask it. Matching compares the question's words with these. */
@@ -21,8 +29,10 @@ export type VoiceAnswer = {
   unrecorded?: boolean
 }
 
+/** hexUrl — documented for Open MAGO Kit API/type reference. */
 export const hexUrl = "https://anoma.ly/hex"
 
+/** voiceAnswers — documented for Open MAGO Kit API/type reference. */
 export const voiceAnswers: VoiceAnswer[] = [
   {
     id: "what-is",
@@ -258,6 +268,7 @@ export const voiceAnswers: VoiceAnswer[] = [
   },
 ]
 
+/** fallbackAnswer — documented for Open MAGO Kit API/type reference. */
 export const fallbackAnswer: VoiceAnswer = {
   id: "fallback",
   asks: [],

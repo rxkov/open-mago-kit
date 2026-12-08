@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/src/composer/model-label.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { consoleProviderGroup, consoleProviderName } from "@/providers/catalog/console"
 
+/** ComposerModelLabel — documented for Open MAGO Kit API/type reference. */
 export type ComposerModelLabel = { provider?: string; model: string }
 
 type Provider = {
@@ -10,12 +17,14 @@ type Provider = {
   models: Readonly<Record<string, { id: string; name: string; speed?: { base: string } }>>
 }
 
+/** composerModelLabelKey — documented for Open MAGO Kit API/type reference. */
 export function composerModelLabelKey(providerID: string, modelID: string) {
   return JSON.stringify([providerID, modelID])
 }
 
 // Native Console models need no provider. A managed provider drops its workspace, and says it routes through
 // MAGO KIT only when the same provider is also connected directly.
+/** composerProviderName — documented for Open MAGO Kit API/type reference. */
 export function composerProviderName(
   providerID: string,
   catalog: ReadonlyMap<string, Provider>,
@@ -46,6 +55,7 @@ export function composerProviderName(
   return direct ? `MAGO KIT / ${name}` : name
 }
 
+/** composerModelLabels — documented for Open MAGO Kit API/type reference. */
 export function composerModelLabels(
   catalog: ReadonlyMap<string, Provider>,
   connected?: readonly string[],

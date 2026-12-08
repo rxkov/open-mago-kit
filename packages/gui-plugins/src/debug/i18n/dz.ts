@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/dz.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "རྐྱེན་སེལ་ཕྲ་རིང་སྟོན་ནི་ཡང་ན་སྦ་ནི།",
   providerAriaLabel: "བྱིན་མིའི་ལཱ་ཤུགས་བརྟག་དཔྱད།",

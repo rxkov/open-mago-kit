@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/ipc-transport.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { MessagePortMain, WebContents } from "electron"
 import { Context, Effect, Layer, Option, Queue, Schema, Stream } from "effect"
 import { RpcMessage, RpcServer } from "effect/rpc"
@@ -29,6 +35,7 @@ type Handoff = {
   readonly onDisconnect: (listener: (clientId: number) => void) => () => void
 }
 
+/** IpcPortHandoff — documented for Open MAGO Kit API/type reference. */
 export class IpcPortHandoff extends Context.Service<IpcPortHandoff, Handoff>()("opencode/desktop/IpcPortHandoff") {}
 
 type TransportEvent = IpcTransportEvent<WebContents, MessagePortMain, Queue.Queue<DesktopEvent>, DesktopEvent>
@@ -40,6 +47,7 @@ type PortListeners = { readonly onMessage: (event: Electron.MessageEvent) => voi
 // Messages cross the port by structured clone, like Effect's worker protocol: no serialization
 // layer, so binary payloads stay binary and nothing is packed into a shared buffer. Electron's
 // MessagePortMain can only transfer ports, so byte payloads are cloned in both directions.
+/** IpcServerProtocolLive — documented for Open MAGO Kit API/type reference. */
 export const IpcServerProtocolLive = Layer.unwrap(
   Effect.gen(function* () {
     const runSync = Effect.runSyncWith(yield* Effect.context())

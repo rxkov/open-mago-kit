@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/animated-number-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const ANIMATED_NUMBER_TRACK_LENGTH = 30
 
 /** Added to the measured transition time before a roll or resize that never reported its end settles anyway. */
@@ -32,11 +38,13 @@ export type AnimatedNumberEvent =
   | { readonly type: "resize.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** AnimatedDigitState — documented for Open MAGO Kit API/type reference. */
 export type AnimatedDigitState =
   | { readonly status: "static"; readonly attempt: number; readonly digit: number; readonly step: number }
   | { readonly status: "rolling"; readonly attempt: number; readonly digit: number; readonly step: number }
   | { readonly status: "disposed" }
 
+/** AnimatedDigitEvent — documented for Open MAGO Kit API/type reference. */
 export type AnimatedDigitEvent =
   | { readonly type: "digit.changed"; readonly digit: number; readonly direction: 1 | -1; readonly canAnimate: boolean }
   | { readonly type: "roll.ended" }
@@ -46,6 +54,7 @@ export type AnimatedDigitEvent =
 /** `watch` arms the fallback for an eased change; `clear` drops it once the change has settled. */
 export type AnimatedNumberEffect = { readonly type: "watch"; readonly attempt: number } | { readonly type: "clear" }
 
+/** AnimatedNumberTransition — documented for Open MAGO Kit API/type reference. */
 export type AnimatedNumberTransition<State> = {
   readonly state: State
   readonly effects: readonly AnimatedNumberEffect[]
@@ -57,10 +66,12 @@ const CLEAR: readonly AnimatedNumberEffect[] = Object.freeze([Object.freeze({ ty
 
 const DISPOSED = Object.freeze({ status: "disposed" as const })
 
+/** createAnimatedNumberState — documented for Open MAGO Kit API/type reference. */
 export function createAnimatedNumberState(value: number): AnimatedNumberState {
   return { status: "static", attempt: 0, value, direction: 1, places: digits(value) + 1 }
 }
 
+/** transitionAnimatedNumber — documented for Open MAGO Kit API/type reference. */
 export function transitionAnimatedNumber(
   state: AnimatedNumberState,
   event: AnimatedNumberEvent,
@@ -109,10 +120,12 @@ export function transitionAnimatedNumber(
   }
 }
 
+/** createAnimatedDigitState — documented for Open MAGO Kit API/type reference. */
 export function createAnimatedDigitState(digit: number): AnimatedDigitState {
   return { status: "static", attempt: 0, digit, step: digit + 10 }
 }
 
+/** transitionAnimatedDigit — documented for Open MAGO Kit API/type reference. */
 export function transitionAnimatedDigit(
   state: AnimatedDigitState,
   event: AnimatedDigitEvent,
@@ -153,26 +166,32 @@ export function transitionAnimatedDigit(
   }
 }
 
+/** selectAnimatedNumberValue — documented for Open MAGO Kit API/type reference. */
 export function selectAnimatedNumberValue(state: AnimatedNumberState) {
   return state.status === "disposed" ? 0 : state.value
 }
 
+/** selectAnimatedNumberDirection — documented for Open MAGO Kit API/type reference. */
 export function selectAnimatedNumberDirection(state: AnimatedNumberState) {
   return state.status === "disposed" ? 1 : state.direction
 }
 
+/** selectAnimatedNumberPlaces — documented for Open MAGO Kit API/type reference. */
 export function selectAnimatedNumberPlaces(state: AnimatedNumberState) {
   return state.status === "disposed" ? 1 : state.places
 }
 
+/** selectAnimatedNumberResizing — documented for Open MAGO Kit API/type reference. */
 export function selectAnimatedNumberResizing(state: AnimatedNumberState) {
   return state.status === "resizing"
 }
 
+/** selectAnimatedDigitRolling — documented for Open MAGO Kit API/type reference. */
 export function selectAnimatedDigitRolling(state: AnimatedDigitState) {
   return state.status === "rolling"
 }
 
+/** selectAnimatedDigitStep — documented for Open MAGO Kit API/type reference. */
 export function selectAnimatedDigitStep(state: AnimatedDigitState) {
   return state.status === "disposed" ? 10 : state.step
 }

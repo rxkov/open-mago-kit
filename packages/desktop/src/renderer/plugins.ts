@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/plugins.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Predicate } from "effect"
 import type { Bridge, BridgeMessage } from "@opencode/plugin/gui/host"
 import type { PluginFailure } from "../shared/ipc-rpc/plugins"

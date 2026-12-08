@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/anthropic.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Auth } from "../route/auth.js"
 import { AuthOptions, type ProviderAuthOption } from "../route/auth-options.js"
 import type { ProviderPackage } from "../provider-package.js"
@@ -5,20 +11,27 @@ import { ProviderConfigurationError, ProviderID, type ModelID, type RequestOptio
 import { AnthropicMessages } from "../protocols/anthropic-messages.js"
 import { AnthropicCompatible } from "./anthropic-compatible.js"
 
+/** AnthropicOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type AnthropicOptionsInput = AnthropicMessages.OptionsInput
+/** AnthropicProviderOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type AnthropicProviderOptionsInput = AnthropicMessages.ProviderOptionsInput
+/** AnthropicThinkingInput — documented for Open MAGO Kit API/type reference. */
 export type AnthropicThinkingInput = AnthropicMessages.ThinkingInput
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("anthropic")
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [AnthropicMessages.route]
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = RequestOptions &
   ProviderAuthOption<"optional"> & {
     readonly baseURL?: string
     readonly providerOptions?: AnthropicMessages.ProviderOptionsInput
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = ProviderPackage.Settings &
   AnthropicMessages.ProviderOptionsInput &
   (
@@ -31,6 +44,7 @@ export type Settings = ProviderPackage.Settings &
 const auth = (options: ProviderAuthOption<"optional">) =>
   AuthOptions.apiKey(options, "ANTHROPIC_API_KEY", Auth.header("x-api-key"))
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   const { apiKey: _, auth: _auth, baseURL, ...rest } = input
   const compatible = AnthropicCompatible.configure({
@@ -46,7 +60,9 @@ export const configure = (input: Config = {}) => {
   }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = configure()
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, AnthropicMessages.ProviderOptionsInput> = (
   modelID,
   { apiKey, authToken, baseURL, body, headers, ...providerOptions }: Settings = {},

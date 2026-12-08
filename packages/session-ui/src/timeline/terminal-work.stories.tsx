@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/terminal-work.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant, SessionMessageShell } from "@opencode/client/promise"
 import { Match } from "effect"
 import { createEffect, createMemo, createSignal, Show } from "solid-js"
@@ -36,6 +42,7 @@ export default {
   },
 }
 
+/** RunningTests — documented for Open MAGO Kit API/type reference. */
 export const RunningTests = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -48,6 +55,7 @@ export const RunningTests = {
   ),
 }
 
+/** RunningAUserCommand — documented for Open MAGO Kit API/type reference. */
 export const RunningAUserCommand = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -60,6 +68,7 @@ export const RunningAUserCommand = {
   ),
 }
 
+/** UserCommandCompleted — documented for Open MAGO Kit API/type reference. */
 export const UserCommandCompleted = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -72,6 +81,7 @@ export const UserCommandCompleted = {
   ),
 }
 
+/** LiveUserCommand — documented for Open MAGO Kit API/type reference. */
 export const LiveUserCommand = {
   args: { outcome: "exited", output: true, expanded: true },
   argTypes: { outcome: { control: "select", options: ["exited", "nonzero", "timeout", "killed"] } },
@@ -158,6 +168,7 @@ const CollapsedShell = {
   ),
 }
 
+/** TestsPassed — documented for Open MAGO Kit API/type reference. */
 export const TestsPassed = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -170,6 +181,7 @@ export const TestsPassed = {
   ),
 }
 
+/** ExpandedShell — documented for Open MAGO Kit API/type reference. */
 export const ExpandedShell = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -182,6 +194,7 @@ export const ExpandedShell = {
   ),
 }
 
+/** ExecuteCode — documented for Open MAGO Kit API/type reference. */
 export const ExecuteCode = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -194,6 +207,7 @@ export const ExecuteCode = {
   ),
 }
 
+/** ExecuteManyCalls — documented for Open MAGO Kit API/type reference. */
 export const ExecuteManyCalls = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -206,6 +220,7 @@ export const ExecuteManyCalls = {
   ),
 }
 
+/** ExecuteLongDetails — documented for Open MAGO Kit API/type reference. */
 export const ExecuteLongDetails = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -218,6 +233,7 @@ export const ExecuteLongDetails = {
   ),
 }
 
+/** ExecuteGrouped — documented for Open MAGO Kit API/type reference. */
 export const ExecuteGrouped = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -229,6 +245,7 @@ export const ExecuteGrouped = {
   ),
 }
 
+/** ExecuteFailed — documented for Open MAGO Kit API/type reference. */
 export const ExecuteFailed = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -320,6 +337,7 @@ export const ExecuteFailed = {
   ),
 }
 
+/** TestFailed — documented for Open MAGO Kit API/type reference. */
 export const TestFailed = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -431,6 +449,7 @@ function InteractiveCommandStory(props: {
   )
 }
 
+/** TerminalCommands — documented for Open MAGO Kit API/type reference. */
 export const TerminalCommands = {
   args: { scenario: "command", expanded: false, streaming: false, existingGroup: false, tool: "shell" },
   argTypes: {
@@ -450,6 +469,7 @@ export const TerminalCommands = {
   ),
 }
 
+/** FixedAndPassed — documented for Open MAGO Kit API/type reference. */
 export const FixedAndPassed = {
   render: () => (
     <CurrentSessionTimelineStory

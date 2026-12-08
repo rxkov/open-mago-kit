@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/code-frame.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useI18n } from "~/context/i18n"
 import { createEffect, createSignal, For, onCleanup, Show, type JSX } from "solid-js"
 import { FileTypeIcon } from "./file-type-icon"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.3/compact.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The permission and form footers in a short, narrow, monochrome terminal: the compact layouts, without padding
 // and scrollbars, and ASCII glyphs.
 import { definePty } from "../../pty/run"

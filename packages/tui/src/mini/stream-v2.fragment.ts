@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/stream-v2.fragment.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type FragmentRef = {
   messageID: string
   partID: string
@@ -8,18 +14,22 @@ type FragmentState = {
   projected?: string
 }
 
+/** FragmentUpdate — documented for Open MAGO Kit API/type reference. */
 export type FragmentUpdate = FragmentRef & {
   key: string
   previous: string
   text: string
 }
 
+/** FragmentRestore — documented for Open MAGO Kit API/type reference. */
 export type FragmentRestore = { type: "append"; suffix: string } | { type: "covered" } | { type: "conflict" }
 
+/** fragmentRef — documented for Open MAGO Kit API/type reference. */
 export function fragmentRef(messageID: string, kind: "text" | "reasoning", ordinal: number): FragmentRef {
   return { messageID, partID: `${kind}:${ordinal}` }
 }
 
+/** createFragmentReconciler — documented for Open MAGO Kit API/type reference. */
 export function createFragmentReconciler() {
   const fragments = new Map<string, FragmentState>()
   const key = (fragment: FragmentRef) => `${fragment.messageID}\u0000${fragment.partID}`
@@ -80,4 +90,5 @@ export function createFragmentReconciler() {
   }
 }
 
+/** FragmentReconciler — documented for Open MAGO Kit API/type reference. */
 export type FragmentReconciler = ReturnType<typeof createFragmentReconciler>

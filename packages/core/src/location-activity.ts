@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/location-activity.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as LocationActivity from "./location-activity.js"
 
 import { Clock, Context, Duration, Effect, Layer, Option, RcMap, Schema } from "effect"
@@ -15,8 +21,10 @@ import { makeGlobalNode } from "@opencode/util/effect/app-node"
 
 const isSessionEvent = Schema.is(SessionEvent.Durable)
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, {}>()("@opencode/LocationActivity") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export function layer(options: { readonly timeToLive?: Duration.Input; readonly sweepInterval?: Duration.Input } = {}) {
   return Layer.effect(
     Service,
@@ -123,6 +131,7 @@ export function layer(options: { readonly timeToLive?: Duration.Input; readonly 
   )
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({
   service: Service,
   layer: layer(),

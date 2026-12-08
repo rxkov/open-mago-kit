@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/design-copy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import type { CopyId } from "./design-mode"
 
@@ -8,10 +14,13 @@ import type { CopyId } from "./design-mode"
  */
 
 export const [designMode, setDesignModeState] = createSignal(false)
+/** export — documented for Open MAGO Kit API/type reference. */
 export const [editing, setEditing] = createSignal<CopyId>()
 // The page's own copy per id, as last rendered, so edits can be compared with it.
+/** fallbacks — documented for Open MAGO Kit API/type reference. */
 export const fallbacks: Partial<Record<CopyId, string>> = {}
 // Picks the chosen copy variant; Design mode sets it once it has loaded the saved choices.
+/** export — documented for Open MAGO Kit API/type reference. */
 export const [chooser, setCopyChooser] = createSignal<(id: CopyId, fallback: string) => string>()
 
 /** The chosen copy variant for `id`, or `fallback` (the page's own copy) by default. */

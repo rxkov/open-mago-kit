@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/splash.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Entry and exit splash banners for direct interactive mode scrollback.
 //
 // The entry header is a single flex row; the exit banner retains its cell-based
@@ -33,6 +39,7 @@ type SplashWriterInput = SplashInput & {
   showSession?: boolean
 }
 
+/** SplashMeta — documented for Open MAGO Kit API/type reference. */
 export type SplashMeta = {
   title: string
   session_id: string
@@ -238,6 +245,7 @@ function buildExit(input: SplashWriterInput, ctx: ScrollbackRenderContext): Scro
   }
 }
 
+/** splashMeta — documented for Open MAGO Kit API/type reference. */
 export function splashMeta(input: SplashInput): SplashMeta {
   return {
     title: title(input.title, input.mono),
@@ -245,6 +253,7 @@ export function splashMeta(input: SplashInput): SplashMeta {
   }
 }
 
+/** entrySplash — documented for Open MAGO Kit API/type reference. */
 export function entrySplash(input: {
   version: string
   detail?: string
@@ -273,6 +282,7 @@ export function entrySplash(input: {
   }
 }
 
+/** entrySplashLayout — documented for Open MAGO Kit API/type reference. */
 export function entrySplashLayout(input: { width: number; version: string; detail?: string; mono?: boolean }) {
   const detail = input.detail ?? ""
   const segments = detail.split(/[/\\]/).filter(Boolean)
@@ -302,6 +312,7 @@ export function entrySplashLayout(input: { width: number; version: string; detai
   return layout
 }
 
+/** exitSplash — documented for Open MAGO Kit API/type reference. */
 export function exitSplash(input: SplashWriterInput): ScrollbackWriter {
   return (ctx) => buildExit(input, ctx)
 }

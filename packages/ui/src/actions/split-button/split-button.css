@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/ui/src/actions/split-button/split-button.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-component="split-button-v2"] {
   display: inline-flex;
   align-items: stretch;

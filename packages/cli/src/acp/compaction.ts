@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/acp/compaction.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionUpdate } from "@agentclientprotocol/sdk"
 import type { OpenCodeEvent } from "@opencode/client/effect"
 import type { SessionError } from "@opencode/schema/session-error"
@@ -22,6 +28,7 @@ type Compaction =
       readonly error: SessionError.Error
     }
 
+/** Tracked — documented for Open MAGO Kit API/type reference. */
 export type Tracked = ReadonlyMap<string, Started>
 
 type LifecycleEvent = Extract<
@@ -36,6 +43,7 @@ type OpeningEvent = Extract<
 const Cancelled = new Set(["aborted", "compaction.interrupted"])
 
 // Without child updates, a child's standard update would read as the parent's own.
+/** usesStandardUpdates — documented for Open MAGO Kit API/type reference. */
 export function usesStandardUpdates(
   ctx: { readonly compaction: boolean; readonly childUpdates: boolean },
   child: boolean,
@@ -43,6 +51,7 @@ export function usesStandardUpdates(
   return ctx.compaction && (!child || ctx.childUpdates)
 }
 
+/** apply — documented for Open MAGO Kit API/type reference. */
 export function apply(event: LifecycleEvent, tracked: Tracked, standardUpdates: boolean) {
   const sessionID = event.data.sessionID
   if (event.type === "session.compaction.started") {
@@ -74,11 +83,13 @@ export function apply(event: LifecycleEvent, tracked: Tracked, standardUpdates: 
   }
 }
 
+/** chunk — documented for Open MAGO Kit API/type reference. */
 export function chunk(started: Started | undefined, text: string, standardUpdates: boolean): SessionUpdate | undefined {
   if (!started || !standardUpdates) return undefined
   return { sessionUpdate: "compaction_summary_chunk", compactionId: started.messageId, content: { type: "text", text } }
 }
 
+/** abandon — documented for Open MAGO Kit API/type reference. */
 export function abandon(started: Started, standardUpdates: boolean) {
   return update(
     { ...started, status: "failed", error: { type: "aborted", message: "Compaction cancelled" } },
@@ -87,6 +98,7 @@ export function abandon(started: Started, standardUpdates: boolean) {
 }
 
 // Nothing on this connection would settle a replayed running compaction.
+/** replay — documented for Open MAGO Kit API/type reference. */
 export function replay(message: Extract<SessionMessage.Info, { type: "compaction" }>, standardUpdates: boolean) {
   if (message.status === "running") return undefined
   const base = { messageId: message.id, reason: message.reason }

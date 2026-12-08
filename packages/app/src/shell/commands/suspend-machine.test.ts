@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/commands/suspend-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import {
   INITIAL_KEYBIND_SUSPEND_STATE,

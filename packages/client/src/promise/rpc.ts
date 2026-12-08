@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/src/promise/rpc.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Rpc } from "@opencode/schema/rpc"
 import type { make, RequestOptions } from "./generated/client.js"
 import { isRpcError, isRpcInternalError } from "./generated/types.js"
@@ -5,16 +11,19 @@ import type { EventSubscribeOutput, LocationGetInput, RpcCallInput } from "./gen
 
 type RpcEvent = Extract<EventSubscribeOutput, { type: `rpc.${string}` }>
 
+/** RpcCallOptions — documented for Open MAGO Kit API/type reference. */
 export interface RpcCallOptions extends RequestOptions {
   readonly location?: LocationGetInput["location"]
 }
 
+/** RpcArguments — documented for Open MAGO Kit API/type reference. */
 export type RpcArguments<Input, Options> = unknown extends Input
   ? [input: Input, options?: Options]
   : undefined extends Input
     ? [input?: Input, options?: Options]
     : [input: Input, options?: Options]
 
+/** RpcClient — documented for Open MAGO Kit API/type reference. */
 export type RpcClient<D extends Rpc.PortableDefinition, Options = RpcCallOptions> = {
   readonly [Name in keyof D["methods"]]: (
     ...args: RpcArguments<Rpc.Input<D["methods"][Name]["input"]>, Options>
@@ -41,15 +50,18 @@ type RpcEventPayloadFor<
   data: Rpc.EventData<D["events"][Name]["schema"]>
 }
 
+/** RpcEventPayload — documented for Open MAGO Kit API/type reference. */
 export type RpcEventPayload<
   D extends Rpc.PortableDefinition,
   Name extends keyof D["events"] & string = keyof D["events"] & string,
 > = { [K in Name]: RpcEventPayloadFor<D, K> }[Name]
 
+/** RpcApi — documented for Open MAGO Kit API/type reference. */
 export interface RpcApi<Options = RpcCallOptions> {
   <D extends Rpc.PortableDefinition>(definition: D): RpcClient<D, Options>
 }
 
+/** makeRpc — documented for Open MAGO Kit API/type reference. */
 export function makeRpc(
   raw: ReturnType<typeof make>,
   events: { subscribe(options?: Pick<RequestOptions, "signal">): AsyncIterable<EventSubscribeOutput> },

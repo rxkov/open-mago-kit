@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.13b/shell-cut.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The shell output dialog keeps the newest 64 KiB, counted in UTF-16 code units, and starts it on a whole character
 // (#63967): the output is an emoji and then 65,535 units, so the 65,536-unit tail would start on the emoji's second
 // half. Every read answers the whole output, so each poll appends it again and the tail stays the same text; Home

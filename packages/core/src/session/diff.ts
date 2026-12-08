@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/diff.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionDiff from "./diff.js"
 
 import { and, asc, desc, eq, gt, lt, sql } from "drizzle-orm"
@@ -12,6 +18,7 @@ import { SessionMessage } from "./message.js"
 import { SessionSchema } from "./schema.js"
 import { SessionMessageTable } from "./sql.js"
 
+/** TurnRangeError — documented for Open MAGO Kit API/type reference. */
 export class TurnRangeError extends Schema.TaggedError<TurnRangeError>()("Session.TurnRangeError", {
   sessionID: SessionSchema.ID,
   field: Schema.Literals(["from", "to"]),

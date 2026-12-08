@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/native/spellcheck-languages.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { defaultSpellcheckLanguages } from "./spellcheck-languages"
 

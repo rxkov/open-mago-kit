@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/dialog-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** One dialog a plugin opened, from `ctx.dialogs.open` until its `ended` callback runs, once. */
 export type PluginDialogState =
   /** The handle exists; the open has not been requested yet. */
@@ -8,6 +14,7 @@ export type PluginDialogState =
   | { readonly status: "shown" }
   | { readonly status: "closed" }
 
+/** PluginDialogEvent — documented for Open MAGO Kit API/type reference. */
 export type PluginDialogEvent =
   /** `aborted`: the plugin, or the scope that opened the dialog, already went away. */
   | { readonly type: "open"; readonly aborted: boolean }
@@ -17,6 +24,7 @@ export type PluginDialogEvent =
   /** The stack closed or dropped the dialog: Escape, a click outside, a replacing dialog, or its root going away. */
   | { readonly type: "dismissed" }
 
+/** PluginDialogEffect — documented for Open MAGO Kit API/type reference. */
 export type PluginDialogEffect =
   /** Ties the dialog to the plugin or scope that opened it. */
   | { readonly type: "register" }
@@ -29,6 +37,7 @@ export type PluginDialogEffect =
   | { readonly type: "close" }
   | { readonly type: "ended" }
 
+/** PluginDialogTransition — documented for Open MAGO Kit API/type reference. */
 export type PluginDialogTransition = {
   readonly state: PluginDialogState
   readonly effects: readonly PluginDialogEffect[]
@@ -42,10 +51,12 @@ const shown: PluginDialogState = { status: "shown" }
 
 const closed: PluginDialogState = { status: "closed" }
 
+/** createPluginDialogState — documented for Open MAGO Kit API/type reference. */
 export function createPluginDialogState() {
   return created
 }
 
+/** transitionPluginDialog — documented for Open MAGO Kit API/type reference. */
 export function transitionPluginDialog(state: PluginDialogState, event: PluginDialogEvent): PluginDialogTransition {
   if (state.status === "created") {
     if (event.type !== "open") return step(state)

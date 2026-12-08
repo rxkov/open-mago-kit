@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/panel-keys.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { BuiltinPanel } from "@opencode/plugin/gui/builtin"
 
 /** The key the host stores a panel tab under. */

@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/session/fork-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 import type { ContextItem, Prompt } from "@/composer/schema"
 
+/** FORK_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const FORK_TIMEOUT_MS = 30_000
 
 /**
@@ -15,6 +22,7 @@ export type SessionForkDraft = {
   readonly context: readonly ContextItem[]
 }
 
+/** SessionForkState — documented for Open MAGO Kit API/type reference. */
 export type SessionForkState =
   | { readonly status: "idle"; readonly surface: SessionForkSurface; readonly attempt: number }
   | {
@@ -27,6 +35,7 @@ export type SessionForkState =
     }
   | { readonly status: "closed"; readonly surface: SessionForkSurface; readonly attempt: number }
 
+/** SessionForkEvent — documented for Open MAGO Kit API/type reference. */
 export type SessionForkEvent =
   | {
       readonly type: "fork.requested"
@@ -42,6 +51,7 @@ export type SessionForkEvent =
   /** The dialog started closing, or the owner was disposed. */
   | { readonly type: "disposed" }
 
+/** SessionForkEffect — documented for Open MAGO Kit API/type reference. */
 export type SessionForkEffect =
   | {
       readonly type: "fork.start"
@@ -61,15 +71,18 @@ export type SessionForkEffect =
   | { readonly type: "fork.fail"; readonly attempt: number; readonly message?: string }
   | { readonly type: "dialog.close" }
 
+/** SessionForkTransition — documented for Open MAGO Kit API/type reference. */
 export type SessionForkTransition = {
   readonly state: SessionForkState
   readonly effects: readonly SessionForkEffect[]
 }
 
+/** createSessionForkState — documented for Open MAGO Kit API/type reference. */
 export function createSessionForkState(surface: SessionForkSurface): SessionForkState {
   return { status: "idle", surface, attempt: 0 }
 }
 
+/** transitionSessionFork — documented for Open MAGO Kit API/type reference. */
 export function transitionSessionFork(state: SessionForkState, event: SessionForkEvent): SessionForkTransition {
   if (state.status === "closed") return unchanged(state)
 
@@ -153,6 +166,7 @@ export function transitionSessionFork(state: SessionForkState, event: SessionFor
   }
 }
 
+/** selectSessionForkView — documented for Open MAGO Kit API/type reference. */
 export function selectSessionForkView(state: SessionForkState) {
   return {
     disabled: state.status !== "idle",

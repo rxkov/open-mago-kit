@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/effect/provider.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ProviderApi } from "@opencode/client/effect/api"
 import type { Model } from "@opencode/schema/model"
 import type { Provider } from "@opencode/schema/provider"
@@ -12,6 +18,7 @@ export interface ProviderRecord {
   readonly sourceConnection?: ConnectionInfo
 }
 
+/** ProviderEditor — documented for Open MAGO Kit API/type reference. */
 export interface ProviderEditor {
   list(): readonly ProviderRecord[]
   get(providerID: string): ProviderRecord | undefined
@@ -27,6 +34,7 @@ export interface ProviderEditor {
   }
 }
 
+/** ProviderDomain — documented for Open MAGO Kit API/type reference. */
 export interface ProviderDomain extends ProviderApi<unknown> {
   readonly transform: Transform<ProviderEditor>
   readonly reload: () => Effect.Effect<void>

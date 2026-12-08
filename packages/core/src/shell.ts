@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/shell.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Shell from "./shell.js"
 
 import path from "path"
@@ -39,6 +45,7 @@ import { Config } from "./config.js"
 import { ToolOutput } from "./tool-output.js"
 import { ShellResult } from "./shell/result.js"
 
+/** NotFoundError — documented for Open MAGO Kit API/type reference. */
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()("Shell.NotFoundError", {
   id: Shell.ID,
 }) {}
@@ -46,7 +53,9 @@ export class NotFoundError extends Schema.TaggedError<NotFoundError>()("Shell.No
 // Keep recent exited processes observable in memory, including their file-backed output.
 // The process-local cap complements the time-based sweep, which also cleans files left by restarts.
 const EXITED_LIMIT = 25
+/** RETENTION — documented for Open MAGO Kit API/type reference. */
 export const RETENTION = Duration.days(7)
+/** DIRECTORY — documented for Open MAGO Kit API/type reference. */
 export const DIRECTORY = "shell"
 const SPAN_COMMAND_LIMIT = 200
 const STOP_GRACE = Duration.seconds(3)
@@ -55,6 +64,7 @@ const COUNT_NEWLINES_LIMIT = 16 * 1024 * 1024
 const LINE_START_SCAN_LIMIT = 1024 * 1024
 
 type Info = Shell.Info
+/** StopReason — documented for Open MAGO Kit API/type reference. */
 export type StopReason = "timeout" | "killed"
 /** The tool call that started a command, so a server that took over can settle it. */
 export const ToolCall = Schema.Struct({
@@ -62,6 +72,7 @@ export const ToolCall = Schema.Struct({
   assistantMessageID: Schema.String,
   callID: Schema.String,
 })
+/** ToolCall — documented for Open MAGO Kit API/type reference. */
 export type ToolCall = typeof ToolCall.Type
 
 type CreateInput = Shell.CreateInput & {
@@ -183,8 +194,10 @@ export interface Interface {
   readonly handoffPrepared: () => boolean
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Shell") {}
 
+/** cleanup — documented for Open MAGO Kit API/type reference. */
 export const cleanup = Effect.fn("Shell.cleanup")(function* () {
   const fs = yield* FSUtil.Service
   const global = yield* Global.Service
@@ -261,6 +274,7 @@ interface Runs<E> {
   readonly remove: (id: Shell.ID) => Effect.Effect<void>
 }
 
+/** DaemonInterface — documented for Open MAGO Kit API/type reference. */
 export interface DaemonInterface {
   /**
    * A Location's daemon commands. The first call for a Location in this server takes its commands back from the daemon.
@@ -663,6 +677,7 @@ const daemonLayer = Layer.effect(
   }),
 )
 
+/** daemonNode — documented for Open MAGO Kit API/type reference. */
 export const daemonNode = makeGlobalNode({
   service: Daemon,
   layer: daemonLayer,
@@ -1255,6 +1270,7 @@ function formatSize(bytes: number) {
   return kb > 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${Math.round(kb)} KB`
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer: layer(),

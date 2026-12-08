@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/vite.pwa.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createHash } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import { resolve } from "node:path"
@@ -13,6 +19,7 @@ export function onDemandAsset(path: string) {
   return officeAsset.test(path)
 }
 
+/** serviceWorker — documented for Open MAGO Kit API/type reference. */
 export function serviceWorker(directory: string) {
   return VitePWA({
     strategies: "generateSW",

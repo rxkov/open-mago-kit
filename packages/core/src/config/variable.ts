@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/variable.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigVariable from "./variable.js"
 
 import os from "os"

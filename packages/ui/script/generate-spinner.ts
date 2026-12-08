@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/script/generate-spinner.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { deflateSync } from "node:zlib"
 import { radarDots, radarFps, radarFrameCount, radarOpacity } from "../src/components/spinner-radar"
 

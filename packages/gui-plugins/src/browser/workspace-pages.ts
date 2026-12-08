@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/workspace-pages.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { relative } from "node:path"
 import { homedir } from "node:os"
 import { fileURLToPath } from "node:url"

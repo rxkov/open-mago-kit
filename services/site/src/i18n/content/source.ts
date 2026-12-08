@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/i18n/content/source.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Translate } from "~/i18n"
 import { byos } from "~/lib/byos"
 import { brandContent } from "~/lib/brand-content"
@@ -41,6 +47,8 @@ export function contentSource(t: Translate) {
   }
 }
 
+/** Content — documented for Open MAGO Kit API/type reference. */
 export type Content = ReturnType<typeof contentSource>
 
+/** ContentOverlay — documented for Open MAGO Kit API/type reference. */
 export type ContentOverlay = Overlay<Content>

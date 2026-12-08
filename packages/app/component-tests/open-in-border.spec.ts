@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/open-in-border.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 for (const theme of ["light", "dark"]) {

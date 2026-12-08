@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/routes/compare-cards.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ProviderIcon } from "@opencode/ui/provider-icon"
 import { For, Show } from "solid-js"
 import { providerIconId } from "../lib/provider-icon"
@@ -6,6 +12,7 @@ import type { Locale } from "../lib/language"
 import { ShareButton, type ShareDraft } from "../share/share"
 import { catalogSlug, formatCatalogLabName, type ModelCatalogEntry } from "./model-catalog"
 
+/** ComparisonModelRef — documented for Open MAGO Kit API/type reference. */
 export type ComparisonModelRef = {
   name: string
   lab: string
@@ -14,6 +21,7 @@ export type ComparisonModelRef = {
   metric?: string
 }
 
+/** ComparisonPair — documented for Open MAGO Kit API/type reference. */
 export type ComparisonPair = {
   first: ComparisonModelRef
   second: ComparisonModelRef
@@ -21,6 +29,7 @@ export type ComparisonPair = {
   description?: string
 }
 
+/** modelRefFromCatalog — documented for Open MAGO Kit API/type reference. */
 export function modelRefFromCatalog(entry: Pick<ModelCatalogEntry, "name" | "lab" | "slug">): ComparisonModelRef {
   return {
     name: entry.name,
@@ -30,17 +39,20 @@ export function modelRefFromCatalog(entry: Pick<ModelCatalogEntry, "name" | "lab
   }
 }
 
+/** comparisonHref — documented for Open MAGO Kit API/type reference. */
 export function comparisonHref(first: ComparisonModelRef, second: ComparisonModelRef) {
   return `${import.meta.env.BASE_URL}compare/${catalogSlug(first.lab)}/${catalogSlug(first.slug)}/${catalogSlug(
     second.lab,
   )}/${catalogSlug(second.slug)}`
 }
 
+/** canonicalComparisonHref — documented for Open MAGO Kit API/type reference. */
 export function canonicalComparisonHref(first: ComparisonModelRef, second: ComparisonModelRef) {
   const models = [first, second].toSorted((a, b) => modelKey(a).localeCompare(modelKey(b)))
   return comparisonHref(models[0], models[1])
 }
 
+/** uniqueComparisonPairs — documented for Open MAGO Kit API/type reference. */
 export function uniqueComparisonPairs(pairs: ComparisonPair[]) {
   return pairs.reduce<{ keys: Set<string>; pairs: ComparisonPair[] }>(
     (result, pair) => {
@@ -54,6 +66,7 @@ export function uniqueComparisonPairs(pairs: ComparisonPair[]) {
   ).pairs
 }
 
+/** ComparisonCardsSection — documented for Open MAGO Kit API/type reference. */
 export function ComparisonCardsSection(props: {
   pairs: ComparisonPair[]
   title?: string

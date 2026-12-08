@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/acp/additional-directories.subprocess.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { NewSessionResponse, PromptResponse } from "@agentclientprotocol/sdk"
 import { describe, expect, test } from "bun:test"
 import fs from "node:fs/promises"

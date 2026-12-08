@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.11b/worktrees.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `/worktrees` on home (P16, P17, DLG26, DLG27): the worktrees dialog lists the project's checkouts, the first
 // delete press marks a worktree and a move clears the mark, `ctrl+a` names a new worktree, and Enter stages it
 // for the first submit, which the footer shows as "(new worktree)".

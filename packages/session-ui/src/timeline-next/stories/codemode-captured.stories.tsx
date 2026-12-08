@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/stories/codemode-captured.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { Collapsible } from "@opencode/ui/collapsible"
 import { SegmentedControl, SegmentedControlItem } from "@opencode/ui/segmented-control"
@@ -87,6 +93,7 @@ const steps = (name: CodeModeScenario): Step[] => {
   ]
 }
 
+/** Captured — documented for Open MAGO Kit API/type reference. */
 export const Captured = {
   render: () => {
     const query = new URLSearchParams(location.search)

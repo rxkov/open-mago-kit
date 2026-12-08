@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/session-message-handoffs.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, describe, expect, jest, test } from "bun:test"
 import { createRoot, createSignal } from "solid-js"
 import type { ServerConnectionStatus } from "@/runtime/server/client"

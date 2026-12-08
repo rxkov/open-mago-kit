@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/acp/agent.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   agent,
   RequestError,
@@ -23,6 +29,7 @@ import { ACPTurn } from "./turn"
 type HandlerContext<Params> = AgentHandlerContext<Params> & { readonly requestId?: JsonRpcId }
 
 // Untraced so request spans parent to the caller's span instead of a setup span that has already ended.
+/** connect — documented for Open MAGO Kit API/type reference. */
 export const connect = Effect.fnUntraced(function* (client: OpenCodeClient, stream: Stream) {
   const run = Effect.runPromiseWith(yield* Effect.context<Scope.Scope>())
   const catalog = yield* ACPCatalog.make(client)

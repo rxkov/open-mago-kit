@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/osint/osint.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Badge } from "@opencode/ui/badge"
 import { Button } from "@opencode/ui/button"
 import { TextInput } from "@opencode/ui/text-input"
@@ -9,6 +15,7 @@ const screens: readonly OsintScreen[] = ["overview", "catalog", "run", "findings
 
 const categories: readonly OsintCategory[] = ["domain", "network", "web", "identity", "footprint", "breach", "threat", "cloud", "geo", "media", "business"]
 
+/** OsintWorkbench — documented for Open MAGO Kit API/type reference. */
 export function OsintWorkbench(props: OsintWorkbenchProps & { onAddContext?: (note: { title: string; body: string; source: string }) => void; notes?: readonly OsintContextNote[] }) {
   const [screen, setScreen] = createSignal<OsintScreen>(props.screen ?? "overview")
   const [query, setQuery] = createSignal("")

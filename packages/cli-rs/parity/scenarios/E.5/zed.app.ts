@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.5/zed.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Zed editor context (P08): in a Zed terminal with no IDE server, the TUI reads the active editor and its selections
 // from Zed's database, here a temporary one whose only workspace is `/`. The byte range 18..29 runs from line 2 into
 // line 3, and an `index.*` file shows with its directory.

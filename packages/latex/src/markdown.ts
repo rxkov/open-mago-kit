@@ -1,3 +1,9 @@
+/**
+ * @file packages/latex/src/markdown.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   CodeRenderable,
   RenderableEvents,
@@ -14,6 +20,7 @@ import stringWidth from "string-width"
 import { renderLatex } from "./render"
 import { LatexParseError, type MathLayout } from "./types"
 
+/** LatexOptions — documented for Open MAGO Kit API/type reference. */
 export type LatexOptions = {
   text: ColorInput
   subdued: ColorInput
@@ -24,6 +31,7 @@ type LatexFrame = {
   layout: MathLayout
 }
 
+/** createLatexCodeBlockRenderer — documented for Open MAGO Kit API/type reference. */
 export function createLatexCodeBlockRenderer(
   context: RenderContext,
   options: () => LatexOptions,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/lib/effect.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { test, type TestOptions } from "bun:test"
 import { Cause, Effect, Exit, Layer } from "effect"
 import type * as Scope from "effect/Scope"
@@ -44,7 +50,9 @@ const make = <R, E>(testLayer: Layer.Layer<R, E>, liveLayer: Layer.Layer<R, E>) 
 const testEnv = Layer.mergeAll(TestConsole.layer, TestClock.layer())
 const liveEnv = TestConsole.layer
 
+/** it — documented for Open MAGO Kit API/type reference. */
 export const it = make(testEnv, liveEnv)
 
+/** testEffect — documented for Open MAGO Kit API/type reference. */
 export const testEffect = <R, E>(layer: Layer.Layer<R, E>) =>
   make(Layer.provideMerge(layer, testEnv), Layer.provideMerge(layer, liveEnv))

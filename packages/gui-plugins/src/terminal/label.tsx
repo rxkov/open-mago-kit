@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/label.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show, type JSX } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
 import { Menu } from "@opencode/ui/menu"

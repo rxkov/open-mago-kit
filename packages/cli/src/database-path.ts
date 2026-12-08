@@ -1,6 +1,13 @@
+/**
+ * @file packages/cli/src/database-path.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "node:path"
 import { OPENCODE_CHANNEL } from "./version"
 
+/** databasePath — documented for Open MAGO Kit API/type reference. */
 export function databasePath(data: string) {
   const filename =
     process.env.OPENCODE_DB ??

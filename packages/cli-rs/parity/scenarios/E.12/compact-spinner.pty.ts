@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.12/compact-spinner.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A busy tab's spinner in the compact rail steps on its own (W04, `TabIndicator` in `session-tabs.tsx:190-198`):
 // `-s ses_a` opens a session, a select opens `ses_b` beside it, a drag of the rail's handle (SGR reports, 1-based
 // cells) makes the rail compact, and `ses_a` starts working in the background. With no input and no more events, the

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/font/field.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { onCleanup, onMount } from "solid-js"
 import { fontContent, letters, modules, type Letter } from "~/lib/font-content"
 import { Plate, prefersReducedMotion } from "./plate"

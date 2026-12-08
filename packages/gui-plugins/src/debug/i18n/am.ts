@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/am.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "የማረሚያ አሞሌን ቀይር",
   providerAriaLabel: "የአቅራቢ አፈጻጸም ምርመራ",

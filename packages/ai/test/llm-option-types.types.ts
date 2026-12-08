@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/llm-option-types.types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema, Stream } from "effect"
 import {
   ai,

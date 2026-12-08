@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/utils/app-direction.fixture.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { MemoryRouter, createMemoryHistory } from "@solidjs/router"
 import { createSignal, Show } from "solid-js"
 import { render } from "solid-js/web"

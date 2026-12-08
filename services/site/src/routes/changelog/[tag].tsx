@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/routes/changelog/[tag].tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Link, Meta, Title } from "@solidjs/meta"
 import { useParams } from "@solidjs/router"
 import { HttpStatusCode } from "@solidjs/start"

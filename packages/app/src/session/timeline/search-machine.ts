@@ -1,15 +1,24 @@
+/**
+ * @file packages/app/src/session/timeline/search-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageInfo } from "@opencode/client/promise"
 import { Timeline } from "@opencode/session-ui/timeline/projection"
 
 // Frames a seek waits for the match's virtualized row and its async Markdown to mount.
+/** TIMELINE_SEARCH_SEEK_LIMIT — documented for Open MAGO Kit API/type reference. */
 export const TIMELINE_SEARCH_SEEK_LIMIT = 12
 
+/** TimelineSearchMatch — documented for Open MAGO Kit API/type reference. */
 export type TimelineSearchMatch = {
   readonly revealID: string
   readonly partID: string
   readonly occurrence: number
 }
 
+/** SearchablePart — documented for Open MAGO Kit API/type reference. */
 export type SearchablePart = {
   readonly revealID: string
   readonly partID: string
@@ -27,11 +36,13 @@ type SearchFields = {
 }
 
 // `attempt` advances each time a seek starts, so a probe result from an earlier seek is ignored.
+/** TimelineSearchState — documented for Open MAGO Kit API/type reference. */
 export type TimelineSearchState =
   | { readonly status: "closed"; readonly attempt: number }
   | (SearchFields & { readonly status: "open" })
   | (SearchFields & { readonly status: "seeking"; readonly retries: number; readonly unfolded: boolean })
 
+/** TimelineSearchEvent — documented for Open MAGO Kit API/type reference. */
 export type TimelineSearchEvent =
   | { readonly type: "open"; readonly sessionID: string | undefined }
   | { readonly type: "close" }
@@ -52,6 +63,7 @@ export type TimelineSearchEvent =
   | { readonly type: "seek.ready"; readonly attempt: number; readonly top: number }
   | { readonly type: "disposed" }
 
+/** TimelineSearchEffect — documented for Open MAGO Kit API/type reference. */
 export type TimelineSearchEffect =
   | { readonly type: "focus-input" }
   | { readonly type: "blur-input" }
@@ -69,11 +81,13 @@ export type TimelineSearchEffect =
   | { readonly type: "scroll"; readonly top: number }
   | { readonly type: "cancel-frames" }
 
+/** TimelineSearchTransition — documented for Open MAGO Kit API/type reference. */
 export type TimelineSearchTransition = {
   readonly state: TimelineSearchState
   readonly effects: readonly TimelineSearchEffect[]
 }
 
+/** TimelineSearchView — documented for Open MAGO Kit API/type reference. */
 export type TimelineSearchView = {
   readonly visible: boolean
   readonly value: string
@@ -108,14 +122,17 @@ const CLOSED_VIEW: TimelineSearchView = Object.freeze({
   activeOccurrence: undefined,
 })
 
+/** createTimelineSearchState — documented for Open MAGO Kit API/type reference. */
 export function createTimelineSearchState(): TimelineSearchState {
   return { status: "closed", attempt: 0 }
 }
 
+/** normalizeSearchQuery — documented for Open MAGO Kit API/type reference. */
 export function normalizeSearchQuery(value: string) {
   return value.trim().toLowerCase()
 }
 
+/** transitionTimelineSearch — documented for Open MAGO Kit API/type reference. */
 export function transitionTimelineSearch(
   state: TimelineSearchState,
   event: TimelineSearchEvent,
@@ -181,6 +198,7 @@ export function transitionTimelineSearch(
   return changed({ ...state, retries: state.retries + 1 }, [schedule(state, !state.unfolded)])
 }
 
+/** timelineSearchView — documented for Open MAGO Kit API/type reference. */
 export function timelineSearchView(state: TimelineSearchState): TimelineSearchView {
   if (state.status === "closed") return CLOSED_VIEW
   const match = state.matches[state.activeIndex]
@@ -198,6 +216,7 @@ export function timelineSearchView(state: TimelineSearchState): TimelineSearchVi
 }
 
 // User and assistant text in timeline order. A match reveals the turn that its user or shell message starts.
+/** extractSearchableParts — documented for Open MAGO Kit API/type reference. */
 export function extractSearchableParts(messages: readonly SessionMessageInfo[]) {
   const parts: SearchablePart[] = []
   let revealID = ""
@@ -223,6 +242,7 @@ export function extractSearchableParts(messages: readonly SessionMessageInfo[]) 
 }
 
 // `query` is already normalized.
+/** findMatchesInParts — documented for Open MAGO Kit API/type reference. */
 export function findMatchesInParts(parts: readonly SearchablePart[], query: string) {
   if (!query) return EMPTY_MATCHES
 

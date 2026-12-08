@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/cohere.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Effect } from "effect"
 import { ai, isRetryable, LLMClient, LLMEvent, Media, Message, SystemPart } from "../../src/effect.js"

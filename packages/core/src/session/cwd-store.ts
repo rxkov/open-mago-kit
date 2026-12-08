@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/cwd-store.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionCwdStore from "./cwd-store.js"
 
 import { eq } from "drizzle-orm"
@@ -12,6 +18,7 @@ import { SessionTable } from "./sql.js"
 const metadataKey = "$opencode_experimental_cwd"
 const decodePlace = Schema.decodeUnknownOption(Environment.Place)
 
+/** readStored — documented for Open MAGO Kit API/type reference. */
 export function readStored(metadata: SessionSchema.Metadata | null | undefined): {
   readonly cwd: Environment.Place | undefined
   readonly metadata: SessionSchema.Metadata | undefined
@@ -23,6 +30,7 @@ export function readStored(metadata: SessionSchema.Metadata | null | undefined):
   return { cwd, metadata: Object.keys(rest).length > 0 ? rest : undefined }
 }
 
+/** writeStored — documented for Open MAGO Kit API/type reference. */
 export function writeStored(
   metadata: SessionSchema.Metadata | null | undefined,
   cwd: Environment.Place | undefined,
@@ -33,6 +41,7 @@ export function writeStored(
   return Object.keys(next).length > 0 ? next : null
 }
 
+/** read — documented for Open MAGO Kit API/type reference. */
 export const read = Effect.fn("SessionCwd.read")(function* (db: Database.Interface["db"], sessionID: SessionSchema.ID) {
   const row = yield* db
     .select({ metadata: SessionTable.metadata })
@@ -43,6 +52,7 @@ export const read = Effect.fn("SessionCwd.read")(function* (db: Database.Interfa
   return readStored(row?.metadata).cwd
 })
 
+/** write — documented for Open MAGO Kit API/type reference. */
 export const write = Effect.fn("SessionCwd.write")(function* (
   db: Database.Interface["db"],
   sessionID: SessionSchema.ID,

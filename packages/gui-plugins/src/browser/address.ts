@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/address.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { destinationOrigin, localAddress } from "./policy"
 
 /** Where text that is not an address goes. Shared with the system browser's default so results look familiar. */

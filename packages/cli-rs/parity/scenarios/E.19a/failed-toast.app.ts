@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.19a/failed-toast.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A failed execution of the open session shows the notifications plugin's error toast (F09): "Session failed" and
 // the error message, without an action, since the session is already open.
 import { defineApp, session } from "../../lib/app"

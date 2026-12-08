@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/failure.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { FileVerificationError } from "./file-verification"
 import { commandFailure, loadFailure } from "./failure"

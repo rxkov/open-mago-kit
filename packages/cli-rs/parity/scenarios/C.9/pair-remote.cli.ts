@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.9/pair-remote.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `pair --remote` with remote access already on: no consent and no tunnel setup; the link is the tunnel URL from
 // `/api/info` whose host is `<route>.<tunnel hostname>`, with its QR code and no SSH hint.
 import { defineCli } from "../../cli/run"

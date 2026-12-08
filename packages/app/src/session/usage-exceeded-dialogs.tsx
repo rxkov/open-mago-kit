@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/usage-exceeded-dialogs.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useWorkspaceLocation } from "@/workspaces/location"
 import { Persist, persisted } from "@/runtime/persistence/storage"
 import type { SessionStepFailed } from "@opencode/client/promise"
@@ -23,6 +29,7 @@ const MAX_RETRY_AFTER_MS = 45 * 86_400_000
 const CHATGPT_USAGE_LIMIT_WINDOW = 86_400_000 // 24 hrs
 
 // When a usage limit resets, or undefined when the refusal's delay is missing or out of range.
+/** limitResetAt — documented for Open MAGO Kit API/type reference. */
 export function limitResetAt(created: number, retryAfterMs: number | undefined) {
   if (
     retryAfterMs === undefined ||
@@ -40,6 +47,7 @@ export function limitResetAt(created: number, retryAfterMs: number | undefined) 
   return at
 }
 
+/** formatLimitReset — documented for Open MAGO Kit API/type reference. */
 export function formatLimitReset(locale: string, created: number, retryAfterMs: number | undefined) {
   const at = limitResetAt(created, retryAfterMs)
 
@@ -54,11 +62,13 @@ export function formatLimitReset(locale: string, created: number, retryAfterMs: 
   ).format(at)
 }
 
+/** GoUpsellState — documented for Open MAGO Kit API/type reference. */
 export const GoUpsellState = Persistence.struct({
   [GO_UPSELL_FREE_TIER_LAST_SEEN_AT]: Schema.NullOr(Schema.Finite),
   [GO_UPSELL_FREE_TIER_DONT_SHOW]: Schema.NullOr(Schema.Finite),
 })
 
+/** useUsageExceededDialogs — documented for Open MAGO Kit API/type reference. */
 export function useUsageExceededDialogs(input?: {
   selection?: () => ModelSelection | undefined
   onDone?: () => void

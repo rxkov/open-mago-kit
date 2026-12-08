@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/lib/providers.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Model providers shown on the home page (What is OpenCode? and the subscriptions section), in the
  * order they appear. Each ID is a provider in OpenCode's bundled models.dev catalog
  * (packages/core/src/models-dev/snapshot.txt, 226 providers); Ollama and LM Studio also run locally.
@@ -45,6 +51,8 @@ export const providerMarks = [
   { id: "morph", name: "Morph" },
 ] as const
 
+/** ProviderMark — documented for Open MAGO Kit API/type reference. */
 export type ProviderMark = (typeof providerMarks)[number]
 
+/** providerLogo — documented for Open MAGO Kit API/type reference. */
 export const providerLogo = (id: string) => `/providers/${id}.svg`

@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/runtime.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { loadRuntimeModules, resolveHostPackageRoots, type RuntimeModuleLoader } from "./runtime-modules.js"
 
 const foreignPkgSuffix = String.raw`(?:node_modules[/\\](@opencode[/\\]plugin|effect)|(@opencode[/\\]plugin|effect)@[^/\\]+@@@\d+)`
@@ -5,10 +11,12 @@ const foreignPkgPattern = new RegExp(String.raw`^(.*[/\\]${foreignPkgSuffix})[/\
 
 let installed: Readonly<Record<string, RuntimeModuleLoader>> | undefined
 
+/** provides — documented for Open MAGO Kit API/type reference. */
 export function provides(specifier: string) {
   return installed !== undefined && Object.hasOwn(installed, specifier)
 }
 
+/** ensurePluginRuntime — documented for Open MAGO Kit API/type reference. */
 export function ensurePluginRuntime() {
   if (typeof Bun === "undefined") return {}
   if (installed) return installed
@@ -37,6 +45,7 @@ export function ensurePluginRuntime() {
   return modules
 }
 
+/** createForeignPackageFilter — documented for Open MAGO Kit API/type reference. */
 export function createForeignPackageFilter(rootsInput: Iterable<string> = resolveHostPackageRoots()) {
   const suffix = String.raw`[/\\]${foreignPkgSuffix}[/\\].*\.[cm]?[jt]sx?(?:[?#].*)?$`
   const roots = [...new Set(rootsInput)]

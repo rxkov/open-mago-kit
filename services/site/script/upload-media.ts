@@ -1,3 +1,9 @@
+/**
+ * @file services/site/script/upload-media.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Uploads the heavy media in public/ (src/lib/media.ts `inBucket`) to the existing files bucket,
 // which the /files route serves (services/files), under site/2026-11 at the same path, and writes
 // media-manifest.txt. Not part of the build.

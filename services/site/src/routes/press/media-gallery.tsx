@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/routes/press/media-gallery.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Marked } from "~/component/site/marked"
 import { useI18n } from "~/context/i18n-context"
 import "./media-gallery.css"

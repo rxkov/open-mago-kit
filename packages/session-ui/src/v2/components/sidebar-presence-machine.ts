@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/v2/components/sidebar-presence-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** The CSS slide's 200ms, plus slack, after which a close lands even when no `transitionend` arrives. */
 export const SIDEBAR_EXIT_TIMEOUT_MS = 300
 
@@ -12,14 +18,17 @@ export type SidebarPresenceState =
   | { readonly status: "closing"; readonly attempt: number }
   | { readonly status: "closed"; readonly attempt: number }
 
+/** SidebarPresenceEvent — documented for Open MAGO Kit API/type reference. */
 export type SidebarPresenceEvent =
   /** `animate` is false while the preference hydrates and under reduced motion. */
   | { readonly type: "open.changed"; readonly open: boolean; readonly animate: boolean }
   | { readonly type: "exit.ended" }
   | { readonly type: "exit.timed-out"; readonly attempt: number }
 
+/** SidebarPresenceEffect — documented for Open MAGO Kit API/type reference. */
 export type SidebarPresenceEffect = { readonly type: "exit.timer"; readonly attempt: number }
 
+/** SidebarPresenceTransition — documented for Open MAGO Kit API/type reference. */
 export type SidebarPresenceTransition = {
   readonly state: SidebarPresenceState
   readonly effects: readonly SidebarPresenceEffect[]
@@ -27,10 +36,12 @@ export type SidebarPresenceTransition = {
 
 const NO_EFFECTS: readonly SidebarPresenceEffect[] = []
 
+/** createSidebarPresenceState — documented for Open MAGO Kit API/type reference. */
 export function createSidebarPresenceState(open: boolean): SidebarPresenceState {
   return { status: open ? "open" : "closed", attempt: 0 }
 }
 
+/** transitionSidebarPresence — documented for Open MAGO Kit API/type reference. */
 export function transitionSidebarPresence(
   state: SidebarPresenceState,
   event: SidebarPresenceEvent,

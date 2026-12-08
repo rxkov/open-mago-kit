@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/location-services.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Context, Duration, Effect, Exit, Layer, LayerMap, MutableHashMap, Option, Scope } from "effect"
 import { LayerNode } from "@opencode/util/effect/layer-node"
 import { Instance } from "./instance.js"
@@ -5,12 +11,15 @@ import { Location } from "./location.js"
 import { LocationLifecycle } from "./location-lifecycle.js"
 import { LocationServiceMap } from "./location-service-map.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { LocationServiceMap } from "./location-service-map.js"
 
+/** LocationServices — documented for Open MAGO Kit API/type reference. */
 export type LocationServices = Instance.Services
 
 const HELD_WARNING_AFTER = "30 seconds"
 
+/** buildLocationServiceMap — documented for Open MAGO Kit API/type reference. */
 export function buildLocationServiceMap(
   replacements: LayerNode.Replacements = [],
 ): Layer.Layer<LocationServiceMap.Service> {

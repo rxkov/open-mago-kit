@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/routes/sitemap.xml.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { getStatsHomeData, getStatsModelUpdates } from "@opencode/data-core/domain/home"
 import { runtime } from "@opencode/data-core/runtime"
 import {
@@ -16,6 +22,7 @@ type SitemapEntry = {
   lastmod?: string
 }
 
+/** GET — documented for Open MAGO Kit API/type reference. */
 export async function GET() {
   const [catalog, stats, updates] = await Promise.all([
     loadModelCatalog(),

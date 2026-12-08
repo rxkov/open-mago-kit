@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/not-promoted.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The execution ends but the prompt never reaches the message list: "Prompt was not promoted", exit 1.
 import { defineCli } from "../../cli/run"
 import { server } from "./fixture"

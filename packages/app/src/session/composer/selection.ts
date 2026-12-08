@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/selection.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function resolveSessionComposerSelection(
   info: { agent?: string; model?: { id: string; providerID: string; variant?: string } } | undefined,
   metadata: Record<string, unknown> | undefined,

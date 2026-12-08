@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin-browser/src/files.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as BrowserFiles from "./files.js"
 
 import { Browser } from "./rpc.js"
@@ -14,6 +20,7 @@ import { createHash } from "node:crypto"
 import { fileURLToPath } from "node:url"
 
 // Match core FileAccess's lexical resources; the plugin SDK exposes permission.assert, not FileAccess.Service.
+/** authorize — documented for Open MAGO Kit API/type reference. */
 export const authorize = Effect.fn("BrowserFiles.authorize")(function* (
   ctx: Pick<Context, "permission" | "location">, tool: Tool.Context, action: "read" | "edit", paths: readonly string[],
 ) {
@@ -27,14 +34,17 @@ export const authorize = Effect.fn("BrowserFiles.authorize")(function* (
   yield* ctx.permission.assert({ ...invocation, action, resources, save: outside.length || resources.some((r) => /[*?]/.test(r)) ? [] : resources })
 })
 
+/** uploadPath — documented for Open MAGO Kit API/type reference. */
 export function uploadPath(directory: string, input: string) {
   const path = FSUtil.windowsPath(input)
   return resolve(directory, path === "~" ? Global.Path.home : /^~\//.test(path) || (process.platform === "win32" && path.startsWith("~\\")) ? join(Global.Path.home, path.slice(2)) : path)
 }
 
+/** physical — documented for Open MAGO Kit API/type reference. */
 export const physical = (paths: readonly string[]) => Effect.tryPromise({ try: () => Promise.all(paths.map((path) => realpath(path))), catch: (error) => failure("read", error) })
 
 // Files cross machines as bytes. Only this endpoint interprets its local paths.
+/** read — documented for Open MAGO Kit API/type reference. */
 export const read = Effect.fn("BrowserFiles.read")((paths: readonly string[], names: readonly string[]) =>
   Effect.tryPromise({
     try: async () => {
@@ -155,11 +165,13 @@ export function exportRoot(sessionID: string) {
   return join(Global.Path.cache, "browser-exports", createHash("sha256").update(sessionID).digest("hex"))
 }
 
+/** exportPaths — documented for Open MAGO Kit API/type reference. */
 export function exportPaths(files: readonly Browser.File[], root: string) {
   const directory = join(root, crypto.randomUUID())
   return { directory, paths: files.map((file, index) => join(directory, String(index), captureName(file.name))) }
 }
 
+/** save — documented for Open MAGO Kit API/type reference. */
 export const save = Effect.fn("BrowserFiles.save")((files: readonly Browser.File[], plan: ReturnType<typeof exportPaths>) =>
   Effect.tryPromise({
     try: async () => {
@@ -185,6 +197,7 @@ export const save = Effect.fn("BrowserFiles.save")((files: readonly Browser.File
 )
 
 // `.`/`..` escape the per-file directory and Windows resolves device names such as CON.txt regardless of directory.
+/** captureName — documented for Open MAGO Kit API/type reference. */
 export function captureName(name: string) {
   const sanitized = name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-160)
   if (!sanitized || /^\.{1,2}$/.test(sanitized) || /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?$/i.test(sanitized))

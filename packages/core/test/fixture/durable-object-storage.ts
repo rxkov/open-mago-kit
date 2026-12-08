@@ -1,9 +1,16 @@
+/**
+ * @file packages/core/test/fixture/durable-object-storage.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Database } from "bun:sqlite"
 import type { DurableObjectStorage } from "@opencode/core/database/sqlite.workerd"
 
 // Emulates the Durable Object storage API over bun:sqlite so the workerd
 // adapter and the workerd server profile can be verified without workerd or
 // Cloudflare runtime dependencies.
+/** makeDurableObjectStorage — documented for Open MAGO Kit API/type reference. */
 export const makeDurableObjectStorage = () => {
   const native = new Database(":memory:")
   // Durable Object SQLite compiles with SQLITE_DEFAULT_FOREIGN_KEYS=1 and rejects toggling it via PRAGMA.

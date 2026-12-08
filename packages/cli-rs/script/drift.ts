@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/drift.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Fails when a generated file or a committed parity fixture no longer matches the TypeScript it came from.
 // Runs every generator in script/gen and every fixture-writing P-ORACLE in parity/oracle, then lists each file
 // under packages/cli-rs whose content changed. Needs `bun install`.

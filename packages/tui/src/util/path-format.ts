@@ -1,5 +1,12 @@
+/**
+ * @file packages/tui/src/util/path-format.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "path"
 
+/** abbreviateHome — documented for Open MAGO Kit API/type reference. */
 export function abbreviateHome(input: string, home: string) {
   if (!home) return input
   const paths = windowsPath(home) ? path.win32 : path.posix
@@ -9,6 +16,7 @@ export function abbreviateHome(input: string, home: string) {
   return "~/" + relative.split(paths.sep).join("/")
 }
 
+/** formatPath — documented for Open MAGO Kit API/type reference. */
 export function formatPath(
   input: string | undefined,
   options: { base: string; home?: string; forwardSlashes?: boolean },

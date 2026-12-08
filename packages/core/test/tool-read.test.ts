@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/tool-read.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { beforeEach, describe, expect } from "bun:test"
 import fs from "fs/promises"
 import path from "path"

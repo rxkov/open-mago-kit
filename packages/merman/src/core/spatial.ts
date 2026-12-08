@@ -1,13 +1,22 @@
+/**
+ * @file packages/merman/src/core/spatial.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { orthogonalPathPoints, type DiagramBounds, type DiagramPoint } from "./geometry.js"
 
+/** SpatialRole — documented for Open MAGO Kit API/type reference. */
 export type SpatialRole = "body" | "boundary" | "terminal" | "route" | "label"
 
+/** SpatialSpan — documented for Open MAGO Kit API/type reference. */
 export interface SpatialSpan {
   readonly y: number
   readonly fromX: number
   readonly toX: number
 }
 
+/** SpatialClaim — documented for Open MAGO Kit API/type reference. */
 export interface SpatialClaim {
   readonly id: string
   readonly owner: string
@@ -15,22 +24,26 @@ export interface SpatialClaim {
   readonly spans: readonly SpatialSpan[]
 }
 
+/** SpatialContact — documented for Open MAGO Kit API/type reference. */
 export interface SpatialContact {
   owner: string
   points: readonly DiagramPoint[]
 }
 
+/** SpatialConflict — documented for Open MAGO Kit API/type reference. */
 export interface SpatialConflict {
   moving: SpatialClaim
   existing: SpatialClaim
   point: DiagramPoint
 }
 
+/** SpatialClearance — documented for Open MAGO Kit API/type reference. */
 export interface SpatialClearance {
   x: number
   y: number
 }
 
+/** SpatialCollisionPolicy — documented for Open MAGO Kit API/type reference. */
 export interface SpatialCollisionPolicy {
   contacts?: readonly SpatialContact[]
   clearance?: number | SpatialClearance | Partial<Record<SpatialRole, number | SpatialClearance>>
@@ -44,6 +57,7 @@ function assertFiniteInteger(value: number, name: string): void {
   if (!Number.isFinite(value) || !Number.isInteger(value)) throw new RangeError(`${name} must be a finite integer`)
 }
 
+/** spatialRectSpans — documented for Open MAGO Kit API/type reference. */
 export function spatialRectSpans(bounds: Pick<DiagramBounds, "left" | "top" | "width" | "height">): SpatialSpan[] {
   assertFiniteInteger(bounds.left, "bounds.left")
   assertFiniteInteger(bounds.top, "bounds.top")
@@ -55,6 +69,7 @@ export function spatialRectSpans(bounds: Pick<DiagramBounds, "left" | "top" | "w
   )
 }
 
+/** spatialPathSpans — documented for Open MAGO Kit API/type reference. */
 export function spatialPathSpans(points: readonly DiagramPoint[]): SpatialSpan[] {
   for (const [index, point] of points.entries()) {
     assertFiniteInteger(point.x, `points[${index}].x`)
@@ -96,6 +111,7 @@ export function spatialPathSpans(points: readonly DiagramPoint[]): SpatialSpan[]
     })
 }
 
+/** spatialRectClaim — documented for Open MAGO Kit API/type reference. */
 export function spatialRectClaim(
   id: string,
   owner: string,
@@ -105,6 +121,7 @@ export function spatialRectClaim(
   return { id, owner, role, spans: spatialRectSpans(bounds) }
 }
 
+/** spatialPathClaim — documented for Open MAGO Kit API/type reference. */
 export function spatialPathClaim(
   id: string,
   owner: string,
@@ -159,6 +176,7 @@ function inflateSpan(span: SpatialSpan, clearance: SpatialClearance): SpatialSpa
   return { y: span.y, fromX: span.fromX - clearance.x, toX: span.toX + clearance.x }
 }
 
+/** SpatialIndex — documented for Open MAGO Kit API/type reference. */
 export class SpatialIndex {
   static empty(): SpatialIndex {
     return new SpatialIndex([])

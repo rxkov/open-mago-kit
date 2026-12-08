@@ -1,3 +1,9 @@
+/**
+ * @file packages/script/test/highlights.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import path from "path"
 import { parse } from "../src/highlights"

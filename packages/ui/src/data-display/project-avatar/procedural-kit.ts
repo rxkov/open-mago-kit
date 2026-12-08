@@ -1,12 +1,21 @@
+/**
+ * @file packages/ui/src/data-display/project-avatar/procedural-kit.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Shared pieces of the experimental project icon styles in procedural.ts: the style definition, the pixel grid that
 // most styles paint, and color, random and dithering helpers. Only the components lab imports these modules.
 
 import { PALETTES, valueNoise } from "./generated"
 
+/** Params — documented for Open MAGO Kit API/type reference. */
 export type Params = Readonly<Record<string, number>>
 
+/** Random — documented for Open MAGO Kit API/type reference. */
 export type Random = () => number
 
+/** Definition — documented for Open MAGO Kit API/type reference. */
 export type Definition = {
   id: string
   name: string
@@ -19,6 +28,7 @@ export type Definition = {
   | { vector: (ctx: CanvasRenderingContext2D, px: number, p: Params, t: number) => void }
 )
 
+/** Pixels — documented for Open MAGO Kit API/type reference. */
 export class Pixels {
   readonly cells: Int32Array
 
@@ -92,6 +102,7 @@ export class Pixels {
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 
+/** stars — documented for Open MAGO Kit API/type reference. */
 export function stars(pixels: Pixels, rand: Random, sky: number, count: number) {
   Array.from({ length: count }, () =>
     pixels.set(Math.floor(rand() * pixels.n), Math.floor(rand() * pixels.n), mix(sky, 0xffffff, 0.3 + rand() * 0.5)),
@@ -106,19 +117,23 @@ export function palette(random: Random) {
   )
 }
 
+/** prefixed — documented for Open MAGO Kit API/type reference. */
 export function prefixed(prefix: string, values: readonly number[]) {
   return Object.fromEntries(values.map((value, i) => [`${prefix}${i}`, value]))
 }
 
+/** colors — documented for Open MAGO Kit API/type reference. */
 export function colors(p: Params, prefix = "c", count = 5) {
   return Array.from({ length: count }, (_, i) => p[`${prefix}${i}`])
 }
 
+/** ramped — documented for Open MAGO Kit API/type reference. */
 export function ramped(list: number[]) {
   return list.toSorted((a, b) => luma(a) - luma(b))
 }
 
 // A color from `list` that stands out against `against`, or the one that stands out most.
+/** legible — documented for Open MAGO Kit API/type reference. */
 export function legible(random: Random, list: number[], against: number) {
   const contrast = (color: number) => Math.abs(luma(color) - luma(against))
   const clear = list.filter((color) => contrast(color) > 0.4)
@@ -126,6 +141,7 @@ export function legible(random: Random, list: number[], against: number) {
   return clear.length ? pick(random, clear) : list.toSorted((a, b) => contrast(b) - contrast(a))[0]
 }
 
+/** pick — documented for Open MAGO Kit API/type reference. */
 export function pick<T>(random: Random, list: readonly T[]) {
   return list[Math.floor(random() * list.length)]
 }
@@ -140,6 +156,7 @@ export function int(random: Random, low: number, high: number) {
   return low + Math.floor(random() * (high - low + 1))
 }
 
+/** shuffle — documented for Open MAGO Kit API/type reference. */
 export function shuffle<T>(random: Random, list: readonly T[]) {
   return list
     .map((value) => ({ value, order: random() }))
@@ -147,25 +164,30 @@ export function shuffle<T>(random: Random, list: readonly T[]) {
     .map((entry) => entry.value)
 }
 
+/** retry — documented for Open MAGO Kit API/type reference. */
 export function retry<T>(make: () => T, ok: (value: T) => boolean): T {
   const value = make()
 
   return ok(value) ? value : retry(make, ok)
 }
 
+/** seed — documented for Open MAGO Kit API/type reference. */
 export function seed(random: Random) {
   return Math.floor(random() * 4294967296)
 }
 
+/** ones — documented for Open MAGO Kit API/type reference. */
 export function ones(bits: number) {
   return bits.toString(2).replaceAll("0", "").length
 }
 
+/** threshold — documented for Open MAGO Kit API/type reference. */
 export function threshold(x: number, y: number) {
   return (BAYER[(y & 3) * 4 + (x & 3)] + 0.5) / 16
 }
 
 // Ordered dithering: which of `levels` steps a value in [0, 1] takes at this cell.
+/** dither — documented for Open MAGO Kit API/type reference. */
 export function dither(value: number, levels: number, x: number, y: number) {
   return Math.min(levels - 1, Math.floor(clamp01(value) * (levels - 1) + threshold(x, y)))
 }
@@ -182,6 +204,7 @@ export function fbm(x: number, y: number) {
   return 0.65 * valueNoise(x, y) + 0.35 * valueNoise(x * 2.1 + 5.2, y * 2.1 + 1.3)
 }
 
+/** mix — documented for Open MAGO Kit API/type reference. */
 export function mix(a: number, b: number, t: number) {
   const k = clamp01(t)
   const channel = (shift: number) => Math.round(((a >> shift) & 255) * (1 - k) + ((b >> shift) & 255) * k)
@@ -189,10 +212,12 @@ export function mix(a: number, b: number, t: number) {
   return (channel(16) << 16) | (channel(8) << 8) | channel(0)
 }
 
+/** shade — documented for Open MAGO Kit API/type reference. */
 export function shade(color: number, amount: number) {
   return mix(0x000000, color, amount)
 }
 
+/** tint — documented for Open MAGO Kit API/type reference. */
 export function tint(color: number, amount: number) {
   return mix(color, 0xffffff, amount)
 }
@@ -213,30 +238,36 @@ export function hsl(h: number, s: number, l: number) {
   return (channel(0) << 16) | (channel(8) << 8) | channel(4)
 }
 
+/** luma — documented for Open MAGO Kit API/type reference. */
 export function luma(color: number) {
   return (0.2126 * ((color >> 16) & 255) + 0.7152 * ((color >> 8) & 255) + 0.0722 * (color & 255)) / 255
 }
 
+/** css — documented for Open MAGO Kit API/type reference. */
 export function css(color: number, alpha = 1) {
   if (alpha < 1) return `rgba(${(color >> 16) & 255}, ${(color >> 8) & 255}, ${color & 255}, ${alpha})`
 
   return `#${color.toString(16).padStart(6, "0")}`
 }
 
+/** ease — documented for Open MAGO Kit API/type reference. */
 export function ease(value: number) {
   const k = clamp01(value)
 
   return k * k * (3 - 2 * k)
 }
 
+/** smoothstep — documented for Open MAGO Kit API/type reference. */
 export function smoothstep(edge0: number, edge1: number, value: number) {
   return ease((value - edge0) / (edge1 - edge0))
 }
 
+/** clamp01 — documented for Open MAGO Kit API/type reference. */
 export function clamp01(value: number) {
   return Math.min(1, Math.max(0, value))
 }
 
+/** normalize — documented for Open MAGO Kit API/type reference. */
 export function normalize(x: number, y: number, z: number) {
   const length = Math.hypot(x, y, z)
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/decision.recorded.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
 import { ai, type DecisionModel, type DecisionOptions } from "../../src/effect.js"

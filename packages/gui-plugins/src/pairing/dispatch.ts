@@ -1,4 +1,10 @@
 /**
+ * @file packages/gui-plugins/src/pairing/dispatch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * The driver loop of a machine: applies one event at a time and runs its effects. An effect may dispatch
  * synchronously; its event waits until the current one has applied. A transition or effect that throws never stalls
  * the queue: a throwing effect reports `failed(effect)` back to the machine, and an error without such an event, or

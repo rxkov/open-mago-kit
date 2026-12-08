@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/google-vertex-predict-embeddings.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { EmbeddingResponse, EmbeddingUsage, type EmbeddingRequest } from "../embedding.js"
 import { EmbeddingRoute } from "../route/embedding.js"
@@ -74,6 +80,7 @@ const fromRequest = Effect.fn("GoogleVertexPredictEmbeddings.fromRequest")(funct
 
 const decodeDocument = MediaProtocol.identity({ id: ID, name: NAME, provider: "google-vertex" }).decodeJson(Response)
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = EmbeddingRoute.protocol({
   id: ID,
   name: NAME,
@@ -99,6 +106,7 @@ export const protocol = EmbeddingRoute.protocol({
   },
 })
 
+/** GoogleVertexPredictEmbeddings — documented for Open MAGO Kit API/type reference. */
 export const GoogleVertexPredictEmbeddings = {
   protocol,
 } as const

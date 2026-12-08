@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/product-details.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The product pages' own copy, apart from product-data.ts so the pages that only list the products
 // (every page loads the nav and the carousel's data) don't download it.
 

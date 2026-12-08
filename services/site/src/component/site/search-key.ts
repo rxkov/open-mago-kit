@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/search-key.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The search shortcut, with no Solid, so the hydrated pages (search.tsx, search-palette.tsx), the static
 // pages (src/client/entry.ts) and the docs (src/docs/client.ts) open search on the same keys.
 

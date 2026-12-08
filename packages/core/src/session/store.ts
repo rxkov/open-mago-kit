@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/store.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionStore from "./store.js"
 
 import { and, asc, desc, eq, gt, isNotNull, isNull, lt, notInArray, or, sql, type SQL } from "drizzle-orm"
@@ -38,9 +44,12 @@ const ListProjectInput = Schema.Struct({
 
 const ListAllInput = Schema.Struct(ListInputBase)
 
+/** ListInput — documented for Open MAGO Kit API/type reference. */
 export const ListInput = Schema.Union([ListDirectoryInput, ListProjectInput, ListAllInput])
+/** ListInput — documented for Open MAGO Kit API/type reference. */
 export type ListInput = typeof ListInput.Type
 
+/** MessagesInput — documented for Open MAGO Kit API/type reference. */
 export type MessagesInput = {
   sessionID: Session.ID
   limit?: number
@@ -52,6 +61,7 @@ export type MessagesInput = {
   }
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly get: (sessionID: Session.ID) => Effect.Effect<Session.Info | undefined>
   readonly list: (input?: ListInput) => Effect.Effect<Session.Info[]>
@@ -99,6 +109,7 @@ export interface Interface {
   readonly countResume: (sessionID: Session.ID) => Effect.Effect<number | undefined>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/SessionStore") {}
 
 const layer = Layer.effect(
@@ -303,6 +314,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [Database.node] })
 
 // SQLite's LIKE folds case for ASCII only, and none of our drivers (bun, node, Durable Objects) ships ICU or lets us

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/source-logo-nav.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { siteLinks } from "~/component/site/links"
 import { navDefaults } from "~/component/site/settings"
 import { translator } from "~/i18n"

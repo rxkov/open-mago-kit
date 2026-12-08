@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/sequence/style.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA } from "@opentui/core"
 import {
   createColorRampTheme,
@@ -8,6 +14,7 @@ import {
 } from "../core/color/style.js"
 import type { FadeStyle, LifelineRampStyle, SequenceCellStyle } from "./types.js"
 
+/** SequenceStyleColors — documented for Open MAGO Kit API/type reference. */
 export interface SequenceStyleColors {
   participant?: RGBA
   lifeline?: RGBA
@@ -20,6 +27,7 @@ export interface SequenceStyleColors {
   noteBg?: RGBA
 }
 
+/** SEQUENCE_FADE_STEPS — documented for Open MAGO Kit API/type reference. */
 export const SEQUENCE_FADE_STEPS = DIAGRAM_FADE_STEPS
 const LIFELINE_RAMP_STYLES = [
   "lifelineRamp1",
@@ -39,6 +47,7 @@ const DEFAULT_THEME_RGB = {
   noteBg: [36, 56, 47],
 } as const satisfies Record<string, DiagramRgb>
 
+/** resolveSequenceStyleColors — documented for Open MAGO Kit API/type reference. */
 export function resolveSequenceStyleColors(
   colors: SequenceStyleColors = {},
 ): Required<SequenceStyleColors> & Record<FadeStyle | LifelineRampStyle, RGBA> {
@@ -62,6 +71,7 @@ export function resolveSequenceStyleColors(
   }
 }
 
+/** sequenceStyleColor — documented for Open MAGO Kit API/type reference. */
 export function sequenceStyleColor(
   style: SequenceCellStyle | undefined,
   colors: Required<SequenceStyleColors> & Record<FadeStyle | LifelineRampStyle, RGBA>,
@@ -71,6 +81,7 @@ export function sequenceStyleColor(
   return style ? colors[style] : undefined
 }
 
+/** sequenceStyleBackgroundColor — documented for Open MAGO Kit API/type reference. */
 export function sequenceStyleBackgroundColor(
   style: SequenceCellStyle | undefined,
   colors: Required<SequenceStyleColors>,

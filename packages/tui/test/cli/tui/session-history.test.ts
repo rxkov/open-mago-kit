@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/tui/session-history.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { createHistoryPrepend } from "../../../src/routes/session/history"
 

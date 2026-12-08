@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/stream.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Thin bridge between transport output and the footer API.
 //
 // Transports produce immutable StreamCommit[] rows and typed mutable-footer
@@ -128,6 +134,7 @@ function traceSubagentState(state: FooterSubagentState) {
 }
 
 // Forwards transport output to the footer: commits go to scrollback, patches update the status bar.
+/** writeSessionOutput — documented for Open MAGO Kit API/type reference. */
 export function writeSessionOutput(input: OutputInput, out: StreamOutput): void {
   for (const commit of out.commits) {
     input.trace?.write("ui.commit", commit)

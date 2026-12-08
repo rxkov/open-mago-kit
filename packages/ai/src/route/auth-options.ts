@@ -1,8 +1,16 @@
+/**
+ * @file packages/ai/src/route/auth-options.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Config, Redacted } from "effect"
 import { Auth } from "./auth.js"
 
+/** ApiKeyMode — documented for Open MAGO Kit API/type reference. */
 export type ApiKeyMode = "optional" | "required"
 
+/** AuthOverride — documented for Open MAGO Kit API/type reference. */
 export type AuthOverride = {
   readonly auth: Auth.Definition
   readonly apiKey?: never
@@ -11,16 +19,19 @@ export type AuthOverride = {
 /** `false` marks a provider that needs no key: no env lookup and no auth header from the package. */
 export type ApiKey = string | Redacted.Redacted<string> | Config.Config<string | Redacted.Redacted<string>> | false
 
+/** OptionalApiKeyAuth — documented for Open MAGO Kit API/type reference. */
 export type OptionalApiKeyAuth = {
   readonly apiKey?: ApiKey
   readonly auth?: never
 }
 
+/** RequiredApiKeyAuth — documented for Open MAGO Kit API/type reference. */
 export type RequiredApiKeyAuth = {
   readonly apiKey: ApiKey
   readonly auth?: never
 }
 
+/** ProviderAuthOption — documented for Open MAGO Kit API/type reference. */
 export type ProviderAuthOption<Mode extends ApiKeyMode> =
   | AuthOverride
   | (Mode extends "optional" ? OptionalApiKeyAuth : RequiredApiKeyAuth)

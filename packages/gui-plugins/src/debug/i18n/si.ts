@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/si.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "නිදොස් කිරීමේ තීරුව ටොගල් කරන්න",
   providerAriaLabel: "සපයන්නාගේ කාර්යසාධන රෝග නිර්ණය",

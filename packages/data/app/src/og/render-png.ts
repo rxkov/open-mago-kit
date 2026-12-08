@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/og/render-png.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { initWasm, Resvg } from "@resvg/resvg-wasm"
 import satori, { init } from "satori/standalone"
 import { height, ogCardElement, width, type OgCard } from "./card"
@@ -5,6 +11,7 @@ import { height, ogCardElement, width, type OgCard } from "./card"
 // Renders a card to PNG with Satori (layout and text to SVG paths) and resvg (SVG to PNG). Workers can't compile
 // Wasm from bytes at runtime, so both engines take precompiled modules: the OG Worker imports them as Wasm modules
 // (src/og/worker.ts) and local dev compiles them from node_modules (src/lib/resource.node.ts).
+/** OgAssets — documented for Open MAGO Kit API/type reference. */
 export type OgAssets = {
   layout: WebAssembly.Module
   resvg: WebAssembly.Module
@@ -16,6 +23,7 @@ export type OgAssets = {
 // Each engine initialises once per isolate.
 let ready: Promise<unknown> | undefined
 
+/** renderOgPng — documented for Open MAGO Kit API/type reference. */
 export async function renderOgPng(card: OgCard, assets: OgAssets) {
   ready ??= Promise.all([init(assets.layout), initWasm(assets.resvg)])
   await ready

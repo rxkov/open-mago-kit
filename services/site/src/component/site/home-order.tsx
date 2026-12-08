@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/home-order.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./home-order.css"
 import { createEffect, createSignal, For, onCleanup, onMount, Show } from "solid-js"
 import {
@@ -93,6 +99,7 @@ export const homeOrderScript = import.meta.env.DEV
  * script and then the store rewrite the same element).
  */
 export const homeOrderStyleId = styleId
+/** homeOrderDefaultCss — documented for Open MAGO Kit API/type reference. */
 export const homeOrderDefaultCss = orderRules(
   homeSections,
   {
@@ -135,10 +142,12 @@ export function useHomeOrder() {
   })
 }
 
+/** homeOrderChanged — documented for Open MAGO Kit API/type reference. */
 export function homeOrderChanged() {
   return siteSettings.homeOrder.some((id, index) => id !== homeSections[index])
 }
 
+/** resetHomeOrder — documented for Open MAGO Kit API/type reference. */
 export function resetHomeOrder() {
   setSiteSetting("homeOrder", [...homeSections])
 }

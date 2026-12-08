@@ -1,3 +1,9 @@
+/**
+ * @file packages/patchmark/test/slow-inputs.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { createMarkdownStream, renderBlocksToHtml } from "../src/index"
 

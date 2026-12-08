@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/host.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/plugin/effect"
 import type { IntegrationMethod } from "@opencode/plugin/effect/integration"
 import { Agent } from "@opencode/core/agent"
@@ -16,6 +22,7 @@ type Overrides = Partial<Omit<Plugin.Context, "options" | "session" | "event">> 
   readonly session?: Partial<Plugin.Context["session"]>
   readonly event?: { readonly subscribe: () => EventSource }
 }
+/** host — documented for Open MAGO Kit API/type reference. */
 export function host(overrides: Overrides = {}): Plugin.Context {
   return {
     app: overrides.app ?? { name: "test", version: "test", channel: "test" },
@@ -210,6 +217,7 @@ export function host(overrides: Overrides = {}): Plugin.Context {
   }
 }
 
+/** agentHost — documented for Open MAGO Kit API/type reference. */
 export function agentHost(agent: Agent.Interface): Plugin.Context["agent"] {
   return {
     get: (input) =>
@@ -253,6 +261,7 @@ export function agentHost(agent: Agent.Interface): Plugin.Context["agent"] {
   }
 }
 
+/** providerHost — documented for Open MAGO Kit API/type reference. */
 export function providerHost(providers: Provider.Interface): Plugin.Context["provider"] {
   return {
     list: () => providers.available().pipe(Effect.map(located)),
@@ -294,6 +303,7 @@ export const noProviders: Plugin.Context["provider"] = {
   reload: () => Effect.die("unused provider.reload"),
 }
 
+/** modelHost — documented for Open MAGO Kit API/type reference. */
 export function modelHost(models: Model.Interface): Plugin.Context["model"] {
   return {
     list: () => models.available().pipe(Effect.map(located)),
@@ -320,6 +330,7 @@ export function modelHost(models: Model.Interface): Plugin.Context["model"] {
   }
 }
 
+/** integrationHost — documented for Open MAGO Kit API/type reference. */
 export function integrationHost(integration: Integration.Interface): Plugin.Context["integration"] {
   return {
     list: () => Effect.die("unused integration.list"),
@@ -461,6 +472,7 @@ export function integrationHost(integration: Integration.Interface): Plugin.Cont
   }
 }
 
+/** webSearchHost — documented for Open MAGO Kit API/type reference. */
 export function webSearchHost(websearch: WebSearch.Interface): Plugin.Context["websearch"] {
   const location = Location.Info.make({
     directory: AbsolutePath.make("/tmp/websearch-test"),

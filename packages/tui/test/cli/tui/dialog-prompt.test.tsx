@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/tui/dialog-prompt.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { TextareaRenderable } from "@opentui/core"
 import { testRender } from "@opentui/solid"

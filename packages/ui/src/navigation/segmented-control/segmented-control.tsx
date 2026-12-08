@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/navigation/segmented-control/segmented-control.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { animate, motion, useMotionValue, type Transition } from "@kitlangton/solid-motion"
 import {
   createContext,
@@ -27,6 +33,7 @@ import {
 
 type OnChange = (value: string | null) => void
 
+/** SEGMENTED_CONTROL_SPRING — documented for Open MAGO Kit API/type reference. */
 export const SEGMENTED_CONTROL_SPRING: Transition = {
   type: "spring",
   visualDuration: 0.15,
@@ -52,6 +59,7 @@ function useSegmentedControlContext() {
   return ctx
 }
 
+/** OffsetElement — documented for Open MAGO Kit API/type reference. */
 export type OffsetElement = {
   offsetLeft: number
   offsetWidth: number
@@ -63,6 +71,7 @@ function isOffsetElement(node: Element | OffsetElement | null): node is OffsetEl
   return node !== null && "offsetLeft" in node && "offsetParent" in node
 }
 
+/** measureOffset — documented for Open MAGO Kit API/type reference. */
 export function measureOffset(root: OffsetElement, button: OffsetElement) {
   let offset = 0
   let node: OffsetElement | null = button
@@ -79,6 +88,7 @@ export function measureOffset(root: OffsetElement, button: OffsetElement) {
   return { x: offset, width: button.offsetWidth }
 }
 
+/** SegmentedControlProps — documented for Open MAGO Kit API/type reference. */
 export type SegmentedControlProps = Omit<ComponentProps<"div">, "onChange"> &
   ParentProps<{
     /** Selected value when controlled (including `null` when empty). Omit key for uncontrolled. */
@@ -93,6 +103,7 @@ export type SegmentedControlProps = Omit<ComponentProps<"div">, "onChange"> &
     transition?: Transition
   }>
 
+/** SegmentedControl — documented for Open MAGO Kit API/type reference. */
 export function SegmentedControl(props: SegmentedControlProps) {
   const isControlled = createMemo(() => Object.hasOwn(props, "value"))
   const merged = mergeProps({ allowDeselect: false, disabled: false }, props)
@@ -258,6 +269,7 @@ export function SegmentedControl(props: SegmentedControlProps) {
   )
 }
 
+/** SegmentedControlItemProps — documented for Open MAGO Kit API/type reference. */
 export type SegmentedControlItemProps = Omit<ComponentProps<"button">, "type" | "children"> &
   ParentProps<{
     value: string
@@ -279,6 +291,7 @@ function invokeButtonHandler<E extends Event>(
   }
 }
 
+/** SegmentedControlItem — documented for Open MAGO Kit API/type reference. */
 export function SegmentedControlItem(props: SegmentedControlItemProps) {
   const merged = mergeProps({ disabled: false }, props)
 

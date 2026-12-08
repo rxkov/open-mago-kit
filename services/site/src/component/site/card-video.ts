@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/component/site/card-video.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * What a card video does (CardVideo in products.tsx draws it, in the app and on the static pages):
  * it rests on its first frame and plays on hover or focus, so the still turns into motion without a
  * jump. On leave it either plays back to the start quickly ("hover · reverse") or the still fades

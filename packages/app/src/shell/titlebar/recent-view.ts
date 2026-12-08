@@ -1,27 +1,43 @@
+/**
+ * @file packages/app/src/shell/titlebar/recent-view.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { Persistence } from "@/runtime/persistence/schema"
 
+/** RECENT_GROUP_BYS — documented for Open MAGO Kit API/type reference. */
 export const RECENT_GROUP_BYS = ["date", "status", "project", "server"] as const
 
+/** RECENT_SORT_BYS — documented for Open MAGO Kit API/type reference. */
 export const RECENT_SORT_BYS = ["updated", "created", "name"] as const
 
+/** RECENT_DIRECTIONS — documented for Open MAGO Kit API/type reference. */
 export const RECENT_DIRECTIONS = ["desc", "asc"] as const
 
 /** The order Status lists its groups in: what needs you first, then what's running, then what you haven't read. */
 export const RECENT_STATUSES = ["attention", "working", "unread", "read"] as const
 
+/** RECENT_DATES — documented for Open MAGO Kit API/type reference. */
 export const RECENT_DATES = ["today", "yesterday", "week", "older"] as const
 
+/** RecentGroupBy — documented for Open MAGO Kit API/type reference. */
 export type RecentGroupBy = (typeof RECENT_GROUP_BYS)[number] | "none"
 
+/** RecentSortBy — documented for Open MAGO Kit API/type reference. */
 export type RecentSortBy = (typeof RECENT_SORT_BYS)[number]
 
+/** RecentDirection — documented for Open MAGO Kit API/type reference. */
 export type RecentDirection = (typeof RECENT_DIRECTIONS)[number]
 
+/** RecentStatus — documented for Open MAGO Kit API/type reference. */
 export type RecentStatus = (typeof RECENT_STATUSES)[number]
 
+/** RecentDate — documented for Open MAGO Kit API/type reference. */
 export type RecentDate = (typeof RECENT_DATES)[number]
 
+/** RecentViewState — documented for Open MAGO Kit API/type reference. */
 export const RecentViewState = Persistence.struct({
   groupBy: Schema.Literals(["none", ...RECENT_GROUP_BYS]),
   sortBy: Schema.Literals(RECENT_SORT_BYS),
@@ -32,8 +48,10 @@ export const RecentViewState = Persistence.struct({
   collapsed: Persistence.array(Schema.String),
 })
 
+/** RecentView — documented for Open MAGO Kit API/type reference. */
 export type RecentView = (typeof RecentViewState)["Type"]
 
+/** DEFAULT_RECENT_VIEW — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_RECENT_VIEW: RecentView = {
   groupBy: "none",
   sortBy: "updated",
@@ -43,6 +61,7 @@ export const DEFAULT_RECENT_VIEW: RecentView = {
   collapsed: [],
 }
 
+/** RecentViewRow — documented for Open MAGO Kit API/type reference. */
 export type RecentViewRow = {
   key: string
   title: string
@@ -54,6 +73,7 @@ export type RecentViewRow = {
   server: string
 }
 
+/** RecentGroup — documented for Open MAGO Kit API/type reference. */
 export type RecentGroup<R extends RecentViewRow> = {
   key: string
   id: string
@@ -124,6 +144,7 @@ export function recentGroups<R extends RecentViewRow>(
   return fixed({ ...view, emptyGroups: false }, order, sorted, (row) => row.project?.key ?? NO_PROJECT)
 }
 
+/** NO_PROJECT — documented for Open MAGO Kit API/type reference. */
 export const NO_PROJECT = "none"
 
 function fixed<R extends RecentViewRow>(

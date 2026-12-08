@@ -1,10 +1,18 @@
+/**
+ * @file packages/desktop/src/renderer/ipc-client-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { RpcMessage } from "effect/rpc"
 
 /** How long a renderer waits for main to post its IPC port before failing the calls waiting on it. */
 export const PORT_HANDSHAKE_TIMEOUT_MS = 30_000
 
+/** IpcCloseReason — documented for Open MAGO Kit API/type reference. */
 export type IpcCloseReason = "timeout" | "disposed"
 
+/** IpcPending — documented for Open MAGO Kit API/type reference. */
 export type IpcPending = {
   // SAFETY: the reply is the RPC's success value as the trusted main process encoded it; callers narrow it at `invoke`.
   // oxlint-disable-next-line anti-slop/no-unknown-parameters -- see SAFETY above
@@ -14,10 +22,12 @@ export type IpcPending = {
   readonly chunk?: (values: ReadonlyArray<unknown>) => void
 }
 
+/** IpcQueuedRequest — documented for Open MAGO Kit API/type reference. */
 export type IpcQueuedRequest = { readonly id: number; readonly message: RpcMessage.RequestEncoded }
 
 // `timed-out` still waits for the port: main posts it once the document's load event fires, which a
 // slow subresource can hold back. Calls fail fast there; streams queue and start when the port arrives.
+/** IpcClientState — documented for Open MAGO Kit API/type reference. */
 export type IpcClientState<Port> =
   | {
       readonly status: "awaiting-port" | "timed-out"
@@ -28,8 +38,10 @@ export type IpcClientState<Port> =
   | { readonly status: "connected"; readonly port: Port; readonly pending: ReadonlyMap<number, IpcPending> }
   | { readonly status: "closed" }
 
+/** IpcExit — documented for Open MAGO Kit API/type reference. */
 export type IpcExit = { readonly ok: true; readonly value: unknown } | { readonly ok: false; readonly error: unknown }
 
+/** IpcClientEvent — documented for Open MAGO Kit API/type reference. */
 export type IpcClientEvent<Port> =
   | {
       readonly type: "request.started"
@@ -44,6 +56,7 @@ export type IpcClientEvent<Port> =
   | { readonly type: "server.defected"; readonly error: unknown }
   | { readonly type: "disposed" }
 
+/** IpcClientCommand — documented for Open MAGO Kit API/type reference. */
 export type IpcClientCommand<Port> =
   | { readonly type: "cancel-handshake-timer" }
   | { readonly type: "unlisten-window" }
@@ -54,6 +67,7 @@ export type IpcClientCommand<Port> =
   | { readonly type: "resolve"; readonly entry: IpcPending; readonly value: unknown }
   | { readonly type: "reject"; readonly entries: readonly IpcPending[]; readonly error: unknown }
 
+/** IpcClientTransition — documented for Open MAGO Kit API/type reference. */
 export type IpcClientTransition<Port> = {
   readonly state: IpcClientState<Port>
   readonly commands: readonly IpcClientCommand<Port>[]
@@ -64,6 +78,7 @@ export function createIpcClientState<Port>(): IpcClientState<Port> {
   return { status: "awaiting-port", queued: [], pending: new Map() }
 }
 
+/** transitionIpcClient — documented for Open MAGO Kit API/type reference. */
 export function transitionIpcClient<Port>(
   state: IpcClientState<Port>,
   event: IpcClientEvent<Port>,
@@ -199,6 +214,7 @@ export function selectPendingChunk<Port>(state: IpcClientState<Port>, requestId:
   return state.status === "closed" ? undefined : state.pending.get(requestId)?.chunk
 }
 
+/** ipcClosedError — documented for Open MAGO Kit API/type reference. */
 export function ipcClosedError(reason: IpcCloseReason) {
   return new Error(reason === "timeout" ? "Desktop IPC port handshake timed out" : "Desktop IPC connection closed")
 }

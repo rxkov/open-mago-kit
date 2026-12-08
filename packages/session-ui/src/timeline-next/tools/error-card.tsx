@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/tools/error-card.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Badge } from "@opencode/ui/badge"
 import { Card, CardDescription } from "@opencode/ui/card"
 import { Collapsible } from "@opencode/ui/collapsible"
@@ -6,6 +12,7 @@ import { type ComponentProps, createMemo, onMount, Show, splitProps } from "soli
 import { createStore } from "solid-js/store"
 import { createDisclosure } from "../../components/disclosure"
 
+/** ErrorCardProps — documented for Open MAGO Kit API/type reference. */
 export interface ErrorCardProps extends Omit<ComponentProps<typeof Card>, "children" | "variant"> {
   tool: string
   error: string

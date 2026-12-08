@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/storybook/codemode-snapshots/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageInfo } from "@opencode/client/promise"
 import type { SessionDocument } from "../../document"
 
@@ -13,6 +19,7 @@ export type CodeModeToolPart = Extract<
   { type: "tool" }
 >
 
+/** CodeModeState — documented for Open MAGO Kit API/type reference. */
 export type CodeModeState = {
   file: string
   /** `called`, `first-progress`, `progress`, `files-N` or `final`. */
@@ -35,6 +42,7 @@ const captures = new Map(
   ]),
 )
 
+/** codeModeScenarios — documented for Open MAGO Kit API/type reference. */
 export const codeModeScenarios = [
   { name: "running", description: "Sleeps between writes, so files grow 1, 2, 3 while it runs and 4 at the end." },
   {
@@ -55,6 +63,7 @@ export const codeModeScenarios = [
   { name: "direct-patch", description: "Two direct patch calls, each with metadata.files." },
 ] as const
 
+/** CodeModeScenario — documented for Open MAGO Kit API/type reference. */
 export type CodeModeScenario = (typeof codeModeScenarios)[number]["name"]
 
 function capture(name: CodeModeScenario) {
@@ -65,11 +74,13 @@ function capture(name: CodeModeScenario) {
   return found
 }
 
+/** codeModeSession — documented for Open MAGO Kit API/type reference. */
 export const codeModeSession = (name: CodeModeScenario) => capture(name).session
 
 /** The session's messages in time order. */
 export const codeModeMessages = (name: CodeModeScenario) => [...capture(name).messages.data].reverse()
 
+/** codeModeStates — documented for Open MAGO Kit API/type reference. */
 export const codeModeStates = (name: CodeModeScenario) => capture(name).states
 
 /**
@@ -157,6 +168,7 @@ export type CodeModeMetadata = {
   truncated?: boolean
 }
 
+/** codeModeMetadata — documented for Open MAGO Kit API/type reference. */
 export function codeModeMetadata(part: CodeModeToolPart): CodeModeMetadata {
   const state = part.state
 

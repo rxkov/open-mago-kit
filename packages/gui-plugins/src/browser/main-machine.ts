@@ -1,7 +1,14 @@
+/**
+ * @file packages/gui-plugins/src/browser/main-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The main-process pane, loaded when a window first registers one. Each load takes the next attempt number, so a
 // load that failed returns to `unloaded` and the next register tries again, and a load the plugin's cleanup overtook
 // never hands out its pane.
 
+/** MainPaneState — documented for Open MAGO Kit API/type reference. */
 export type MainPaneState<Pane> =
   /** `issued` is the last attempt handed out. */
   | { readonly status: "unloaded"; readonly issued: number }
@@ -9,6 +16,7 @@ export type MainPaneState<Pane> =
   | { readonly status: "loaded"; readonly pane: Pane }
   | { readonly status: "disposed" }
 
+/** MainPaneEvent — documented for Open MAGO Kit API/type reference. */
 export type MainPaneEvent<Pane> =
   /** A window registers a binding and needs the pane. */
   | { readonly type: "load.requested" }
@@ -17,12 +25,14 @@ export type MainPaneEvent<Pane> =
   /** The plugin instance is going away. */
   | { readonly type: "disposed" }
 
+/** MainPaneEffect — documented for Open MAGO Kit API/type reference. */
 export type MainPaneEffect<Pane> =
   | { readonly type: "load-pane"; readonly attempt: number }
   | { readonly type: "resolve-load"; readonly attempt: number; readonly pane: Pane }
   | { readonly type: "reject-load"; readonly attempt: number; readonly cause: unknown }
   | { readonly type: "dispose-pane"; readonly pane: Pane }
 
+/** MainPaneTransition — documented for Open MAGO Kit API/type reference. */
 export type MainPaneTransition<Pane> = {
   readonly state: MainPaneState<Pane>
   readonly effects: readonly MainPaneEffect<Pane>[]
@@ -34,8 +44,10 @@ export type PaneLookup<Pane> =
   | { readonly kind: "pending"; readonly attempt: number }
   | { readonly kind: "unavailable" }
 
+/** createMainPaneState — documented for Open MAGO Kit API/type reference. */
 export const createMainPaneState = <Pane>(): MainPaneState<Pane> => ({ status: "unloaded", issued: 0 })
 
+/** transitionMainPane — documented for Open MAGO Kit API/type reference. */
 export function transitionMainPane<Pane>(
   state: MainPaneState<Pane>,
   event: MainPaneEvent<Pane>,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/forms/field/field.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   createContext,
   createEffect,
@@ -45,6 +51,7 @@ const CONTROL_SELECTOR = [
   "[data-component='inline-input']",
 ].join(", ")
 
+/** FieldProps — documented for Open MAGO Kit API/type reference. */
 export interface FieldProps extends ComponentProps<"div"> {
   invalid?: boolean
 }
@@ -158,6 +165,7 @@ function FieldLabelInfoIcon() {
   )
 }
 
+/** FieldLabelProps — documented for Open MAGO Kit API/type reference. */
 export interface FieldLabelProps extends ComponentProps<"label"> {
   /** When set, shows the info icon with a tooltip containing this text. */
   tooltip?: string
@@ -263,6 +271,7 @@ function FieldControl(props: ParentProps<ComponentProps<"div">>) {
   )
 }
 
+/** Field — documented for Open MAGO Kit API/type reference. */
 export const Field = Object.assign(FieldRoot, {
   Label: FieldLabel,
   Prefix: FieldPrefix,

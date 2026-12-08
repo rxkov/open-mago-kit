@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/get-started.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { byos } from "~/lib/byos"
 import { docsUrl } from "~/lib/docs"
 
@@ -17,6 +23,7 @@ import { docsUrl } from "~/lib/docs"
 /** The free models the site names (models.dev's opencode provider has the full, live list). */
 export const freeModels = ["Big Pickle", "DeepSeek V4.1 Flash Free"]
 
+/** getStarted — documented for Open MAGO Kit API/type reference. */
 export function getStarted(route: (path: string) => string) {
   const links = {
     download: route("/product"),

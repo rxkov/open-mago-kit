@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/dev/tui.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createRequire } from "node:module"
 import path from "node:path"
 import { Effect, Exit, Fiber } from "effect"
@@ -8,6 +14,7 @@ import { host, type Run } from "./host.js"
 
 const require = createRequire(import.meta.url)
 
+/** run — documented for Open MAGO Kit API/type reference. */
 export const run: Run = Effect.fn("Tui.vite")(function* (input: Parameters<Run>[0]) {
   const fork = Effect.runForkWith(yield* Effect.context<Effect.Services<ReturnType<Run>>>())
   const finished = Promise.withResolvers<Exit.Exit<void, unknown>>()

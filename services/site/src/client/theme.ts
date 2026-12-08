@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/theme.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { startThemeSwitch, type Theme } from "~/component/site/theme-switch"
 import { site, t } from "./dom"
 
@@ -10,6 +16,7 @@ const dark = matchMedia("(prefers-color-scheme: dark)")
 let barColor: string | undefined
 let show: ReturnType<typeof startThemeSwitch> | undefined
 
+/** startTheme — documented for Open MAGO Kit API/type reference. */
 export function startTheme() {
   show = startThemeSwitch(
     site,

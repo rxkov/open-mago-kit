@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/lifecycle/configure.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { randomUUID } from "node:crypto"
 import { mkdirSync, rmSync } from "node:fs"
 import { enableCompileCache } from "node:module"
@@ -18,6 +24,7 @@ const DEFAULT_V8_MAX_OLD_SPACE_MB = 2048
 // Runs synchronously from the entry module, before Chromium is ready: command-line switches only
 // take effect before ready, the single-instance lock is scoped to userData, and the early window
 // needs userData to find the persisted window list and state.
+/** configureApplication — documented for Open MAGO Kit API/type reference. */
 export function configureApplication() {
   try {
     process.chdir(homedir())
@@ -83,6 +90,7 @@ export function configureApplication() {
   enableCompileCache(path.join(app.getPath("userData"), "compile-cache"))
 }
 
+/** acquireApplicationLock — documented for Open MAGO Kit API/type reference. */
 export function acquireApplicationLock() {
   if (app.requestSingleInstanceLock()) return true
   app.quit()

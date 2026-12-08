@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/domain/geo.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { and, asc, eq, inArray, or } from "drizzle-orm"
 import { Effect, Layer } from "effect"
 import * as Context from "effect/Context"
@@ -21,13 +27,16 @@ import {
   type StatPeriodScope,
 } from "./stat"
 
+/** GeoStatRow — documented for Open MAGO Kit API/type reference. */
 export type GeoStatRow = typeof geoStat.$inferInsert
+/** GeoStatAggregate — documented for Open MAGO Kit API/type reference. */
 export type GeoStatAggregate = StatBaseAggregate & {
   provider: string
   model: string
   country: string
   continent: string
 }
+/** GeoStatMetric — documented for Open MAGO Kit API/type reference. */
 export type GeoStatMetric = {
   periodKey: string
   updatedAt: Date
@@ -40,6 +49,7 @@ export type GeoStatMetric = {
 }
 
 export declare namespace GeoStatRepo {
+  /** Service — documented for Open MAGO Kit API/type reference. */
   export interface Service {
     readonly listDaily: (opts?: {
       readonly provider?: string
@@ -65,6 +75,7 @@ export declare namespace GeoStatRepo {
   }
 }
 
+/** GeoStatRepo — documented for Open MAGO Kit API/type reference. */
 export class GeoStatRepo extends Context.Service<GeoStatRepo, GeoStatRepo.Service>()("@opencode/data/GeoStatRepo") {
   static readonly layer: Layer.Layer<GeoStatRepo, never, DrizzleClient> = Layer.effect(
     GeoStatRepo,
@@ -296,6 +307,7 @@ export class GeoStatRepo extends Context.Service<GeoStatRepo, GeoStatRepo.Servic
   )
 }
 
+/** rowsFromAggregates — documented for Open MAGO Kit API/type reference. */
 export function rowsFromAggregates(aggregates: GeoStatAggregate[]) {
   return rankRowsWithMarketShare(
     [

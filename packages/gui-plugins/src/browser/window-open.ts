@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/window-open.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { popupActivated } from "./refusal-notice"
 
 /**
@@ -29,6 +35,7 @@ export function clickDisposition(
   return input.shift ? "new-window" : undefined
 }
 
+/** WindowOpening — documented for Open MAGO Kit API/type reference. */
 export type WindowOpening =
   /** An artifact opens no tab by itself: its link is offered in a notice, as a click on it is. */
   | { readonly type: "ask" }

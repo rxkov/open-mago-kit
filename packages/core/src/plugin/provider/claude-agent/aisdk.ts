@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/aisdk.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ClaudeAISDK from "./aisdk.js"
 
 import type { Context } from "@opencode/plugin/effect/plugin"
@@ -8,6 +14,7 @@ import type { ClaudeSessions } from "./claude/sessions.js"
 import { ClaudeAgentLanguageModel } from "./language-model/claude-agent-language-model.js"
 import { ClaudeProvider } from "./provider.js"
 
+/** register — documented for Open MAGO Kit API/type reference. */
 export const register = Effect.fn("ClaudeAISDK.register")(function* (ctx: Context, sessions: ClaudeSessions.Interface) {
   const context = yield* Effect.context<never>()
   const run = Effect.runPromiseWith(context)

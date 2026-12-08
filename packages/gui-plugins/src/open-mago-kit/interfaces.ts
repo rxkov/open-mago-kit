@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/interfaces.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const magoSurfaceSlugs = [
   "design-system",
   "mt",
@@ -30,6 +36,7 @@ export const magoSurfaceSlugs = [
   "osint-graph",
 ] as const
 
+/** magoCliCommands — documented for Open MAGO Kit API/type reference. */
 export const magoCliCommands = [
   "db",
   "evidence",
@@ -62,6 +69,7 @@ export const magoCliCommands = [
   "shell",
 ] as const
 
+/** magoCockpitKeys — documented for Open MAGO Kit API/type reference. */
 export const magoCockpitKeys = [
   "1",
   "2",
@@ -107,6 +115,7 @@ export const magoCockpitKeys = [
   "q",
 ] as const
 
+/** magoToolIds — documented for Open MAGO Kit API/type reference. */
 export const magoToolIds = [
   "keylog",
   "hashdump",
@@ -124,10 +133,14 @@ export const magoToolIds = [
   "asn-pivot",
 ] as const
 
+/** MagoSurfaceSlug — documented for Open MAGO Kit API/type reference. */
 export type MagoSurfaceSlug = (typeof magoSurfaceSlugs)[number]
 
+/** MagoCliCommand — documented for Open MAGO Kit API/type reference. */
 export type MagoCliCommand = (typeof magoCliCommands)[number]
 
+/** MagoCockpitKey — documented for Open MAGO Kit API/type reference. */
 export type MagoCockpitKey = (typeof magoCockpitKeys)[number]
 
+/** MagoToolId — documented for Open MAGO Kit API/type reference. */
 export type MagoToolId = (typeof magoToolIds)[number]

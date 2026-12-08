@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/data-display/accordion/accordion.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, Show } from "solid-js"
 import { Accordion } from "./accordion"
 
@@ -69,8 +75,11 @@ export default {
   },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {}
 
+/** Multiple — documented for Open MAGO Kit API/type reference. */
 export const Multiple = { args: { multiple: true, collapsible: false, value: "both" } }
 
+/** NonCollapsible — documented for Open MAGO Kit API/type reference. */
 export const NonCollapsible = { args: { collapsible: false, secondItem: false } }

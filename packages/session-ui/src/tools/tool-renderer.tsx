@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/tools/tool-renderer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Current Session tool presentation grouped by visual family.
 import {
   type Accessor,
@@ -94,6 +100,7 @@ import {
 import { LinkedText } from "../components/linked-text"
 import { ToolResultImages, type ToolImage } from "./tool-result-images"
 
+/** ShellSubmessage — documented for Open MAGO Kit API/type reference. */
 export function ShellSubmessage(props: { text: string; animate?: boolean }) {
   let widthRef: HTMLSpanElement | undefined
   let valueRef: HTMLSpanElement | undefined
@@ -142,6 +149,7 @@ function optional<S extends Schema.ConstraintCodec<unknown, unknown>>(schema: S)
   return Schema.catchDecoding<typeof field>(() => Effect.succeed(Option.none()))(field)
 }
 
+/** toolInput — documented for Open MAGO Kit API/type reference. */
 export const toolInput = Schema.decodeUnknownSync(
   Schema.Struct({
     path: optional(Schema.String),
@@ -169,6 +177,7 @@ export const toolInput = Schema.decodeUnknownSync(
   }).pipe(Schema.catchDecoding(() => Effect.succeed(Option.some({})))),
 )
 
+/** toolMetadata — documented for Open MAGO Kit API/type reference. */
 export const toolMetadata = Schema.decodeUnknownSync(
   Schema.Struct({
     name: optional(Schema.String),
@@ -242,6 +251,7 @@ function DiagnosticsDisplay(props: { diagnostics: readonly Diagnostic[] }): JSX.
   )
 }
 
+/** displayDirectory — documented for Open MAGO Kit API/type reference. */
 export function displayDirectory(path: string | undefined) {
   const data = useData()
 
@@ -260,6 +270,7 @@ import { factsOf, sameFileFact, summarize, type FileFact } from "../timeline/fac
 import { contextGroupLabel, webSearchProviderLabel } from "./context-group-label"
 import type { FileRun } from "./file-runs"
 
+/** taskAgentName — documented for Open MAGO Kit API/type reference. */
 export function taskAgentName(raw: string | undefined, list?: readonly { name: string }[]) {
   if (!raw) return undefined
   const key = raw.toLowerCase()
@@ -281,10 +292,12 @@ function skillToolName(input: ToolInput, metadata: ToolMetadata) {
   return metadata.name ?? input.id ?? input.name
 }
 
+/** currentSkillName — documented for Open MAGO Kit API/type reference. */
 export function currentSkillName(tool: SessionMessageAssistantTool) {
   return skillToolName(toolInput(currentToolInput(tool)), toolMetadata(currentToolMetadata(tool)))
 }
 
+/** urls — documented for Open MAGO Kit API/type reference. */
 export function urls(text: string | undefined) {
   if (!text) return []
 
@@ -293,6 +306,7 @@ export function urls(text: string | undefined) {
   ]
 }
 
+/** sessionLink — documented for Open MAGO Kit API/type reference. */
 export function sessionLink(id: string | undefined, href?: (id: string) => string | undefined) {
   if (!id) return undefined
 
@@ -312,6 +326,7 @@ function taskSession(
     .sort((a, b) => (b.time.created ?? 0) - (a.time.created ?? 0))[0]?.id
 }
 
+/** ExaOutput — documented for Open MAGO Kit API/type reference. */
 export function ExaOutput(props: { output?: string }) {
   const i18n = useI18n()
   const [showAll, setShowAll] = createSignal(false)
@@ -369,12 +384,14 @@ export function ExaOutput(props: { output?: string }) {
   )
 }
 
+/** ContextGroupPart — documented for Open MAGO Kit API/type reference. */
 export type ContextGroupPart =
   | SessionMessageAssistantTool
   | (SessionMessageAssistantReasoning & { id: string; streaming?: boolean })
   | { type: "notice" | "shell" | "text"; id: string; render: () => JSX.Element }
   | { type: "file"; id: string; file: FileFact; render: () => JSX.Element }
 
+/** CurrentContextToolGroup — documented for Open MAGO Kit API/type reference. */
 export function CurrentContextToolGroup(props: {
   parts: ContextGroupPart[]
   busy: boolean
@@ -815,6 +832,7 @@ export function CurrentContextToolGroup(props: {
   )
 }
 
+/** CurrentReadToolGroup — documented for Open MAGO Kit API/type reference. */
 export function CurrentReadToolGroup(props: {
   tools: SessionMessageAssistantTool[]
   open?: boolean
@@ -940,6 +958,7 @@ export function CurrentReadToolGroup(props: {
   )
 }
 
+/** CurrentFileToolGroup — documented for Open MAGO Kit API/type reference. */
 export function CurrentFileToolGroup(props: {
   tools: SessionMessageAssistantTool[]
   fileOpen?: (path: string) => boolean | undefined
@@ -1077,6 +1096,7 @@ const ScriptOutputContext = createContext<ScriptOutputPlacement>({
   outputAfter: () => undefined,
 })
 
+/** ScriptOutputProvider — documented for Open MAGO Kit API/type reference. */
 export const ScriptOutputProvider = ScriptOutputContext.Provider
 
 // What a script returned, shown as its Output row. A failure shows on its failing row instead.
@@ -1270,8 +1290,10 @@ export function ScriptChanges(props: {
   )
 }
 
+/** FileRun — documented for Open MAGO Kit API/type reference. */
 export { fileRuns, runDisclosureKey, type FileRun } from "./file-runs"
 
+/** scrollParent — documented for Open MAGO Kit API/type reference. */
 export function scrollParent(element: HTMLElement): HTMLElement | undefined {
   const parent = element.parentElement
 
@@ -1286,6 +1308,7 @@ function isFileChangeTool(tool: SessionMessageAssistantTool) {
   return tool.state.status !== "error" && (tool.name === "edit" || tool.name === "write" || tool.name === "patch")
 }
 
+/** samePatchFile — documented for Open MAGO Kit API/type reference. */
 export function samePatchFile(a: FileDiffInfo, b: FileDiffInfo) {
   return (
     a === b ||
@@ -1328,6 +1351,7 @@ function currentContextToolTrigger(tool: SessionMessageAssistantTool, i18n: Retu
 
 // SAFETY: tool input and metadata are open per-tool records. GenericTool shows arbitrary input keys, and
 // renderers decode the fields they read with `toolInput` and `toolMetadata`.
+/** ToolProps — documented for Open MAGO Kit API/type reference. */
 export interface ToolProps {
   /** The call's part id, where the timeline passes it. */
   id?: string
@@ -1375,11 +1399,13 @@ function getTool(name: string) {
   return state[name]?.render
 }
 
+/** ToolRegistry — documented for Open MAGO Kit API/type reference. */
 export const ToolRegistry = {
   register: registerTool,
   render: getTool,
 }
 
+/** FileTool — documented for Open MAGO Kit API/type reference. */
 export function FileTool(props: ToolProps & { title: string; count: number; children?: JSX.Element }) {
   const i18n = useI18n()
 
@@ -1403,6 +1429,7 @@ export function FileTool(props: ToolProps & { title: string; count: number; chil
   )
 }
 
+/** FileAccordionGroup — documented for Open MAGO Kit API/type reference. */
 export function FileAccordionGroup(props: { children: JSX.Element }) {
   return (
     <div
@@ -1536,6 +1563,7 @@ function ToolFileAccordion(props: {
   )
 }
 
+/** ToolDisplay — documented for Open MAGO Kit API/type reference. */
 export function ToolDisplay(
   props: ToolProps & {
     id: string
@@ -1635,6 +1663,7 @@ export function ToolDisplay(
 
 // Each branch must stay in sync with its tool trigger's subtitle expression so
 // failed rows read like their non-error counterparts ("Shell sleep 30").
+/** toolErrorSubtitle — documented for Open MAGO Kit API/type reference. */
 export function toolErrorSubtitle(props: ToolProps, i18n: UiI18n) {
   const input = toolInput(props.input)
   const metadata = toolMetadata(props.metadata)
@@ -1670,6 +1699,7 @@ export function toolErrorSubtitle(props: ToolProps, i18n: UiI18n) {
   return undefined
 }
 
+/** toolDisplayError — documented for Open MAGO Kit API/type reference. */
 export function toolDisplayError(props: ToolProps & { error?: string }) {
   // Code Mode failures render inline in the execution's call list.
   if (props.tool === "execute") return undefined
@@ -2127,6 +2157,7 @@ ToolRegistry.register({
   },
 })
 
+/** ConsoleOutput — documented for Open MAGO Kit API/type reference. */
 export function ConsoleOutput(props: { command?: string; output: string }) {
   const i18n = useI18n()
 
@@ -2167,6 +2198,7 @@ export function ConsoleOutput(props: { command?: string; output: string }) {
 }
 
 // The button sits beside its section's <pre>, not inside it, so selecting and copying text never picks it up.
+/** ConsoleCopy — documented for Open MAGO Kit API/type reference. */
 export function ConsoleCopy(props: { text: string; label: string }) {
   const i18n = useI18n()
   const copy = createCopyFeedback()
@@ -2675,6 +2707,7 @@ ToolRegistry.register({
   },
 })
 
+/** SessionShellMessage — documented for Open MAGO Kit API/type reference. */
 export function SessionShellMessage(props: {
   message: SessionMessageShell
   defaultOpen?: boolean

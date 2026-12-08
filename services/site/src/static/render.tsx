@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/static/render.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { createMiddleware } from "@solidjs/start/middleware"
 import { Route, Router } from "@solidjs/router"
 import type { Component } from "solid-js"

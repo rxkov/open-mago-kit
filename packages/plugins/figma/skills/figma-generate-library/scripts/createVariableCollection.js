@@ -1,4 +1,10 @@
 /**
+ * @file packages/plugins/figma/skills/figma-generate-library/scripts/createVariableCollection.js
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * createVariableCollection
  *
  * Creates a new Figma variable collection with the specified name and modes.

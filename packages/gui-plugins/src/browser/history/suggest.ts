@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/history/suggest.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { HistoryPage } from "./ipc"
 import { matchQuality, MISS, parseQuery, searchText } from "./match"
 import { completion, pageKey } from "./page"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/forms/field/field.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, Show, type ParentProps } from "solid-js"
 import { Field } from "./field"
 import { InlineInput } from "@opencode/ui/inline-input"
@@ -69,6 +75,7 @@ export default {
   },
 }
 
+/** TextInputExample — documented for Open MAGO Kit API/type reference. */
 export const TextInputExample = {
   args: { tooltip: "Additional context" },
   render: (props: typeof args) => (
@@ -80,6 +87,7 @@ export const TextInputExample = {
   ),
 }
 
+/** TextInputDirectChild — documented for Open MAGO Kit API/type reference. */
 export const TextInputDirectChild = {
   render: (props: typeof args) => (
     <Example {...props}>
@@ -88,6 +96,7 @@ export const TextInputDirectChild = {
   ),
 }
 
+/** TextareaExample — documented for Open MAGO Kit API/type reference. */
 export const TextareaExample = {
   render: (props: typeof args) => (
     <Example {...props}>
@@ -96,6 +105,7 @@ export const TextareaExample = {
   ),
 }
 
+/** InlineInputExample — documented for Open MAGO Kit API/type reference. */
 export const InlineInputExample = {
   render: (props: typeof args) => (
     <Example {...props}>
@@ -104,6 +114,7 @@ export const InlineInputExample = {
   ),
 }
 
+/** Invalid — documented for Open MAGO Kit API/type reference. */
 export const Invalid = {
   args: { invalid: true },
   render: (props: typeof args) => (
@@ -113,6 +124,7 @@ export const Invalid = {
   ),
 }
 
+/** Controlled — documented for Open MAGO Kit API/type reference. */
 export const Controlled = {
   args: { label: "Amount", prefix: "" },
   render: (props: typeof args) => {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/disk/preview-scope.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { homedir } from "node:os"
 import { lstat, realpath } from "node:fs/promises"
 import { createHash } from "node:crypto"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/database.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Database from "./database.js"
 
 import { EffectDrizzleSqlite } from "./drizzle.js"
@@ -14,15 +20,19 @@ import { makeGlobalNode } from "@opencode/util/effect/app-node"
 const makeDatabase = EffectDrizzleSqlite.makeWithDefaults()
 type DatabaseShape = Effect.Success<typeof makeDatabase>
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   db: DatabaseShape
 }
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export const Options = Schema.Struct({
   path: Schema.optional(Schema.String),
 })
+/** Options — documented for Open MAGO Kit API/type reference. */
 export type Options = typeof Options.Type
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/storage/Database") {}
 
 // The bootstrap lock is scoped to the database being built, never to this
@@ -67,6 +77,7 @@ function lockFor(filename: string) {
   return lock
 }
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export function layer(options: Options = { path: ":memory:" }) {
   return Layer.unwrap(
     Effect.gen(function* () {
@@ -106,10 +117,12 @@ async function restrictToOwner(filename: string) {
 // here still goes through the pragma guards and migrations; Global is required
 // because migrations may read it (the v1 import). The lock is created per build
 // because every Durable Object builds this layer over its own storage.
+/** layerFromClient — documented for Open MAGO Kit API/type reference. */
 export const layerFromClient: Layer.Layer<Service, never, SqlClient.SqlClient | Global.Service> = databaseLayer(
   Semaphore.make(1),
 )
 
+/** configured — documented for Open MAGO Kit API/type reference. */
 export function configured(options?: Options) {
   return makeGlobalNode({ service: Service, layer: layer(options), deps: [Global.node] })
 }
@@ -123,4 +136,5 @@ export function configuredClient(client: Layer.Layer<SqlClient.SqlClient>) {
   })
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = configured({ path: ":memory:" })

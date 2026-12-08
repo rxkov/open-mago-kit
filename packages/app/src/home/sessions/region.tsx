@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/src/home/sessions/region.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { HomeScrollController } from "../scroll"
 import type { HomeSessionSearchController } from "./search"
 import type { HomeSessionsController } from "./controller"
 import { HomeSessionsView } from "./view"
 import { Show, type JSX } from "solid-js"
 
+/** HomeSessions — documented for Open MAGO Kit API/type reference. */
 export function HomeSessions(props: {
   sessions: HomeSessionsController
   search: HomeSessionSearchController

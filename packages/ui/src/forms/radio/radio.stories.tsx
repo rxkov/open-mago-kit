@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/forms/radio/radio.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import { RadioGroup, RadioItem, type RadioGroupProps } from "./radio"
 
@@ -46,6 +52,7 @@ export default {
   },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {
   render: (args: RadioGroupProps) => (
     <RadioGroup {...args} defaultValue="daily" name="frequency">
@@ -56,6 +63,7 @@ export const Basic = {
   ),
 }
 
+/** Controlled — documented for Open MAGO Kit API/type reference. */
 export const Controlled = {
   args: { label: "Controlled" },
   render: (args: RadioGroupProps) => {
@@ -76,6 +84,7 @@ export const Controlled = {
   },
 }
 
+/** States — documented for Open MAGO Kit API/type reference. */
 export const States = {
   args: { label: "Default" },
   render: (args: RadioGroupProps) => (
@@ -110,6 +119,7 @@ export const States = {
   ),
 }
 
+/** HiddenItemLabels — documented for Open MAGO Kit API/type reference. */
 export const HiddenItemLabels = {
   args: { label: "Notification frequency", description: "Daily or weekly" },
   render: (args: RadioGroupProps) => (
@@ -120,6 +130,7 @@ export const HiddenItemLabels = {
   ),
 }
 
+/** Surfaces — documented for Open MAGO Kit API/type reference. */
 export const Surfaces = {
   render: () => (
     <div style={{ display: "grid", "grid-template-columns": "repeat(2, max-content)", gap: "32px" }}>

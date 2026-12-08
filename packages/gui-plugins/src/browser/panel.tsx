@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/panel.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Popover } from "@kobalte/core/popover"
 import { Button } from "@opencode/ui/button"
 import { Icon } from "@opencode/ui/icon"
@@ -114,6 +120,7 @@ type ElementRef = { element?: HTMLElement }
 /** The site information's two controls that lead to its other view; each takes the keyboard when the view changes. */
 type SiteViews = { open?: HTMLButtonElement; back?: HTMLButtonElement }
 
+/** SessionBrowserPane — documented for Open MAGO Kit API/type reference. */
 export default function SessionBrowserPane(props: {
   tab: Accessor<PanelTab>
   session: MountedSession

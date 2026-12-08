@@ -1,3 +1,9 @@
+/**
+ * @file packages/codemode/src/codemode/openapi/spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { fromSchemaOpenApi3_0, fromSchemaOpenApi3_1 } from "effect/JsonSchema"
 import type { JsonSchema } from "../tool.js"
 import type {
@@ -10,19 +16,23 @@ import type {
   SecurityScheme,
 } from "./types.js"
 
+/** methods — documented for Open MAGO Kit API/type reference. */
 export const methods = new Set(["get", "put", "post", "delete", "options", "head", "patch", "trace"])
 const parameterLocations = ["path", "query", "header"] as const
 const ignoredHeaderParameters = new Set(["accept", "content-type", "authorization"])
 
+/** isRecord — documented for Open MAGO Kit API/type reference. */
 export const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value)
 
 const asArray = (value: unknown): ReadonlyArray<unknown> => (Array.isArray(value) ? value : [])
 
+/** nonEmptyString — documented for Open MAGO Kit API/type reference. */
 export const nonEmptyString = (value: unknown): string | undefined =>
   typeof value === "string" && value !== "" ? value : undefined
 
 // Spec- and model-controlled keys must not resolve inherited properties.
+/** own — documented for Open MAGO Kit API/type reference. */
 export const own = <T>(record: Readonly<Record<string, T>>, key: string): T | undefined =>
   Object.hasOwn(record, key) ? record[key] : undefined
 
@@ -33,6 +43,7 @@ const resolvePointer = (root: unknown, ref: string): unknown =>
     .map((segment) => segment.replaceAll("~1", "/").replaceAll("~0", "~"))
     .reduce<unknown>((item, segment) => (isRecord(item) ? own(item, segment) : undefined), root)
 
+/** resolve — documented for Open MAGO Kit API/type reference. */
 export const resolve = (document: Document, value: unknown): unknown => {
   const next = (current: unknown, seen: ReadonlySet<string>): unknown => {
     if (!isRecord(current)) return current
@@ -134,6 +145,7 @@ const solveCycles = <T>(
 // Most documents have no directional keywords; one cached scan skips projection entirely.
 const directionalDocuments = new WeakMap<Document, boolean>()
 
+/** hasDirectionalSchemas — documented for Open MAGO Kit API/type reference. */
 export const hasDirectionalSchemas = (document: Document): boolean => {
   const cached = directionalDocuments.get(document)
   if (cached !== undefined) return cached
@@ -260,6 +272,7 @@ const projectSchema = (document: Document, value: unknown, direction: SchemaDire
     hasDirectionalSchemas(document) ? directionalSchema(document, { value, root: value }, direction) : value,
   )
 
+/** componentDefinitions — documented for Open MAGO Kit API/type reference. */
 export const componentDefinitions = (
   document: Document,
   direction: SchemaDirection,
@@ -448,6 +461,7 @@ const operationBody = (
   }
 }
 
+/** operationInput — documented for Open MAGO Kit API/type reference. */
 export const operationInput = (
   document: Document,
   pathItem: Record<string, unknown>,
@@ -481,6 +495,7 @@ export const operationInput = (
   }
 }
 
+/** inputSchema — documented for Open MAGO Kit API/type reference. */
 export const inputSchema = (
   fields: ReadonlyArray<InputField>,
   definitions: Readonly<Record<string, JsonSchema>>,
@@ -517,6 +532,7 @@ const successfulResponses = (
   return { ok: true, value: responses }
 }
 
+/** operationOutput — documented for Open MAGO Kit API/type reference. */
 export const operationOutput = (
   document: Document,
   operation: Record<string, unknown>,
@@ -588,6 +604,7 @@ const fallbackOperationId = (method: string, path: string): string =>
     })
     .join("")
 
+/** operationPath — documented for Open MAGO Kit API/type reference. */
 export const operationPath = (
   method: string,
   path: string,
@@ -629,6 +646,7 @@ const isOperationPathAvailable = (
   return segments.slice(0, -1).every((_, index) => !used.has(segments.slice(0, index + 1).join(".")))
 }
 
+/** specServerUrl — documented for Open MAGO Kit API/type reference. */
 export const specServerUrl = (source: Record<string, unknown>): Parsed<string> => {
   const server = asArray(source.servers).find(isRecord)
   const url = server === undefined ? undefined : nonEmptyString(server.url)
@@ -639,6 +657,7 @@ export const specServerUrl = (source: Record<string, unknown>): Parsed<string> =
   return validateBaseUrl(url)
 }
 
+/** validateBaseUrl — documented for Open MAGO Kit API/type reference. */
 export const validateBaseUrl = (value: string): Parsed<string> => {
   if (!/^https?:\/\//i.test(value)) return { ok: false, reason: `server URL '${value}' is not an absolute HTTP(S) URL` }
   const url = URL.parse(value)
@@ -651,6 +670,7 @@ export const validateBaseUrl = (value: string): Parsed<string> => {
   return { ok: true, value }
 }
 
+/** securityRequirements — documented for Open MAGO Kit API/type reference. */
 export const securityRequirements = (value: unknown): Parsed<ReadonlyArray<SecurityRequirement>> => {
   if (value === undefined) return { ok: true, value: [] }
   if (!Array.isArray(value)) return { ok: false, reason: "security declaration is not an array" }
@@ -671,6 +691,7 @@ export const securityRequirements = (value: unknown): Parsed<ReadonlyArray<Secur
   return { ok: true, value: requirements }
 }
 
+/** operationSecurityRequirements — documented for Open MAGO Kit API/type reference. */
 export const operationSecurityRequirements = (
   value: unknown,
   defaults: Parsed<ReadonlyArray<SecurityRequirement>>,
@@ -700,6 +721,7 @@ export const operationSecurityRequirements = (
   }
 }
 
+/** securitySchemes — documented for Open MAGO Kit API/type reference. */
 export const securitySchemes = (document: Document): Readonly<Record<string, SecurityScheme>> => {
   const components = isRecord(document.components) ? document.components : {}
   const declared = isRecord(components.securitySchemes) ? components.securitySchemes : {}

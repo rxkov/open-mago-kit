@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/updater/main.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { existsSync } from "node:fs"
 import { join } from "node:path"
 import { dialog } from "electron"

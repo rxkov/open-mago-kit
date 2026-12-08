@@ -1,13 +1,25 @@
+/**
+ * @file packages/protocol/src/groups/experimental/browser-tunnel.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { HttpApiEndpoint, OpenApi } from "effect/http-api"
 import { ForbiddenError } from "../../errors.js"
 import { isWebSocketUpgrade } from "../machine.js"
 
+/** BROWSER_TUNNEL_PATH — documented for Open MAGO Kit API/type reference. */
 export const BROWSER_TUNNEL_PATH = "/api/experimental/browser/tunnel"
+/** BROWSER_TUNNEL_TICKET_HEADER — documented for Open MAGO Kit API/type reference. */
 export const BROWSER_TUNNEL_TICKET_HEADER = "x-opencode-browser-ticket"
+/** BROWSER_TUNNEL_SESSION_HEADER — documented for Open MAGO Kit API/type reference. */
 export const BROWSER_TUNNEL_SESSION_HEADER = "x-opencode-browser-session"
+/** BROWSER_TUNNEL_CONNECTION_HEADER — documented for Open MAGO Kit API/type reference. */
 export const BROWSER_TUNNEL_CONNECTION_HEADER = "x-opencode-browser-connection"
+/** BROWSER_TUNNEL_PROTOCOL_HEADER — documented for Open MAGO Kit API/type reference. */
 export const BROWSER_TUNNEL_PROTOCOL_HEADER = "x-opencode-browser-protocol"
+/** BROWSER_TUNNEL_PROTOCOL_VERSION — documented for Open MAGO Kit API/type reference. */
 export const BROWSER_TUNNEL_PROTOCOL_VERSION = 1
 
 /**

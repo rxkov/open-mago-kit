@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/composer-docks.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   activePermissionRequest,
   activeQuestionRequest,
@@ -245,25 +251,35 @@ export default {
   render: (args: DockArgs) => <ComposerDocksPreview {...args} />,
 }
 
+/** Empty — documented for Open MAGO Kit API/type reference. */
 export const Empty = {}
 
+/** QueueOne — documented for Open MAGO Kit API/type reference. */
 export const QueueOne = { args: { queue: 1 } }
 
+/** QueueThree — documented for Open MAGO Kit API/type reference. */
 export const QueueThree = { args: { queue: 3 } }
 
+/** Question — documented for Open MAGO Kit API/type reference. */
 export const Question = { args: { question: true } }
 
+/** QuestionAndPermission — documented for Open MAGO Kit API/type reference. */
 export const QuestionAndPermission = { args: { question: true, permission: true } }
 
+/** WebSearch — documented for Open MAGO Kit API/type reference. */
 export const WebSearch = { args: { websearch: true } }
 
+/** WebSearchRetry — documented for Open MAGO Kit API/type reference. */
 export const WebSearchRetry = { args: { websearch: true, providers: "loadFailed" } }
 
+/** PermissionResponding — documented for Open MAGO Kit API/type reference. */
 export const PermissionResponding = { args: { permission: true, responding: true } }
 
+/** Subagent — documented for Open MAGO Kit API/type reference. */
 export const Subagent = { args: { subagent: true } }
 
 // Opens a question, then answers it and dismisses the next one: the closes a reviewer should watch.
+/** AnsweredAndDismissed — documented for Open MAGO Kit API/type reference. */
 export const AnsweredAndDismissed = {
   args: { question: true, queue: 2 },
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {

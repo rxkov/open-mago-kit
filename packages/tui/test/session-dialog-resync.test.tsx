@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/session-dialog-resync.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { SessionMessageInfo } from "@opencode/client"
 import { createAppFixture } from "./fixture/app"

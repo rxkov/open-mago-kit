@@ -1,6 +1,13 @@
+/**
+ * @file packages/session-ui/src/sources/experiment.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { motionTuning } from "@opencode/ui/motion-tuning"
 import { createStore } from "solid-js/store"
 
+/** SiteIconMode — documented for Open MAGO Kit API/type reference. */
 export type SiteIconMode = "letters" | "site"
 
 const enabled = motionTuning.toggle("sources.enabled", {

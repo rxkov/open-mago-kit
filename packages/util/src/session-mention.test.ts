@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/session-mention.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { parseSessionMention, serializeSessionMention, sessionMentions } from "./session-mention.js"
 

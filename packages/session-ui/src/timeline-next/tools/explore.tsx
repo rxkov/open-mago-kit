@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/tools/explore.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useI18n } from "@opencode/ui/context/i18n"
 import { Icon } from "@opencode/ui/icon"
 import { TextShimmer } from "@opencode/ui/text-shimmer"
@@ -23,6 +29,7 @@ export function ListTool(props: ToolProps) {
   )
 }
 
+/** GlobTool — documented for Open MAGO Kit API/type reference. */
 export function GlobTool(props: ToolProps) {
   const i18n = useI18n()
   const input = createMemo(() => toolInput(props.input))
@@ -41,6 +48,7 @@ export function GlobTool(props: ToolProps) {
   )
 }
 
+/** GrepTool — documented for Open MAGO Kit API/type reference. */
 export function GrepTool(props: ToolProps) {
   const i18n = useI18n()
   const input = createMemo(() => toolInput(props.input))
@@ -62,6 +70,7 @@ export function GrepTool(props: ToolProps) {
   )
 }
 
+/** WebFetchTool — documented for Open MAGO Kit API/type reference. */
 export function WebFetchTool(props: ToolProps) {
   const i18n = useI18n()
   const pending = createMemo(() => props.status === "streaming" || props.status === "running")
@@ -99,6 +108,7 @@ export function WebFetchTool(props: ToolProps) {
 }
 
 // The body lists the result links, so a search that returned none has nothing to open.
+/** WebSearchTool — documented for Open MAGO Kit API/type reference. */
 export function WebSearchTool(props: ToolProps) {
   const i18n = useI18n()
 

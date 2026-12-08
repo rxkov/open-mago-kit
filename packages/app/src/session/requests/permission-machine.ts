@@ -1,12 +1,21 @@
+/**
+ * @file packages/app/src/session/requests/permission-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const PERMISSION_REPLY_TIMEOUT_MS = 15_000
 
+/** PERMISSION_REPLIED_LIMIT — documented for Open MAGO Kit API/type reference. */
 export const PERMISSION_REPLIED_LIMIT = 256
 
+/** PermissionDecision — documented for Open MAGO Kit API/type reference. */
 export type PermissionDecision = "once" | "always" | "reject"
 
 // One permission request's manual reply from the dock. `attempt` advances on each try, so a late failure or timeout
 // from an earlier click cannot move a newer one. `replied` is terminal: an answered request never re-enables or
 // resurfaces before `permission.replied` removes it from the store.
+/** PermissionReplyState — documented for Open MAGO Kit API/type reference. */
 export type PermissionReplyState =
   | { readonly status: "idle"; readonly attempt: number }
   | {
@@ -17,6 +26,7 @@ export type PermissionReplyState =
     }
   | { readonly status: "replied" }
 
+/** PermissionReplyEvent — documented for Open MAGO Kit API/type reference. */
 export type PermissionReplyEvent =
   | { readonly type: "decide"; readonly sessionID: string; readonly decision: PermissionDecision }
   | { readonly type: "reply.succeeded"; readonly attempt: number }
@@ -26,6 +36,7 @@ export type PermissionReplyEvent =
   | { readonly type: "resolved" }
   | { readonly type: "disposed" }
 
+/** PermissionReplyEffect — documented for Open MAGO Kit API/type reference. */
 export type PermissionReplyEffect =
   | {
       readonly type: "reply"
@@ -37,17 +48,20 @@ export type PermissionReplyEffect =
   | { readonly type: "abort" }
   | { readonly type: "toast-failed"; readonly error?: string }
 
+/** PermissionReplyTransition — documented for Open MAGO Kit API/type reference. */
 export type PermissionReplyTransition = {
   readonly state: PermissionReplyState
   readonly effects: readonly PermissionReplyEffect[]
 }
 
+/** INITIAL_PERMISSION_REPLY_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_PERMISSION_REPLY_STATE: PermissionReplyState = Object.freeze({ status: "idle", attempt: 0 })
 
 const NONE: readonly PermissionReplyEffect[] = []
 
 const ABORT: readonly PermissionReplyEffect[] = [{ type: "abort" }]
 
+/** transitionPermissionReply — documented for Open MAGO Kit API/type reference. */
 export function transitionPermissionReply(
   state: PermissionReplyState,
   event: PermissionReplyEvent,

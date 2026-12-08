@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/subagent-job.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SubagentJob from "./subagent-job.js"
 
 import { Context, Effect, Layer } from "effect"
@@ -8,12 +14,15 @@ import { SessionExecution } from "./execution.js"
 
 type Recovery = Extract<Job.Recovery, { kind: "subagent" }>
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly start: (recovery: Recovery) => Effect.Effect<Job.Info>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/SubagentJob") {}
 
+/** start — documented for Open MAGO Kit API/type reference. */
 export function start(
   jobs: Job.Interface,
   execution: SessionExecution.Interface,
@@ -52,8 +61,10 @@ const make = Effect.gen(function* () {
   })
 })
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(Service, make)
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node: LayerNode.Provider<Service, never, typeof Node.tags.values.global> = Node.makeGlobalNode({
   service: Service,
   layer,

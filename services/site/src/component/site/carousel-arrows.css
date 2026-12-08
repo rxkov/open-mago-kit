@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/carousel-arrows.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* A carousel's previous and next buttons (carousel-arrows.tsx): 24px targets side by side, the
    chevrons in the muted text colour, the ink on hover or press, and fainter at an end. */
 [data-site] [data-component="carousel-arrows"] {

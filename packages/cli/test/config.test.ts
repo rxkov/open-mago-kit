@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/config.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeFileSystem } from "@effect/platform-node"
 import { Flock } from "@opencode/util/flock"
 import { Global } from "@opencode/util/global"

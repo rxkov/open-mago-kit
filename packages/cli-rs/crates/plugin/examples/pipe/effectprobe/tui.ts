@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/crates/plugin/examples/pipe/effectprobe/tui.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Imports a deliberately unavailable package to check the loader diagnostic.
 import { Plugin } from "@opencode/plugin/tui"
 import { Option, Schema } from "effect"

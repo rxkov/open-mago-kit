@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/service-status.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Effect } from "effect"
 import { it } from "../../core/test/lib/effect"

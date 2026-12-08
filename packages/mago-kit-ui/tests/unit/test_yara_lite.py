@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_yara_lite.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from intel.yara_lite import parse_rules, scan_bytes
 
 RULE = r'''

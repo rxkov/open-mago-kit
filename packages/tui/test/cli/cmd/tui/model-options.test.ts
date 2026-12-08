@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/cmd/tui/model-options.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { go } from "fuzzysort"
 import { prioritizeFavorites, sortModelOptions } from "../../../../src/component/model-options"

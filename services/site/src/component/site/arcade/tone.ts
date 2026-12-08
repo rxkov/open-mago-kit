@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade/tone.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./tone.css"
 import { siteSettings } from "../settings"
 
@@ -11,6 +17,7 @@ export const toneInputs = (saturation: number, balance: number) => ({
   "--tone-cool": `${Math.max(0, -balance)}%`,
 })
 
+/** arcadeTone — documented for Open MAGO Kit API/type reference. */
 export const arcadeTone = () => toneInputs(siteSettings.arcadeSaturation, siteSettings.arcadeWhiteBalance)
 
 /** The page colour for the browser chrome: tone.css's --tone-backdrop (grey #1d1d1d, colour #161e21). */

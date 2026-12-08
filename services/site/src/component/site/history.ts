@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/history.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 
 /**
@@ -34,6 +40,7 @@ const pointer = { down: false }
 // Set while a group (several saves that make one step) is open.
 const open: { entries?: Entry[]; label?: string } = {}
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const [historyNotice, setHistoryNotice] = createSignal<{ text: string; id: number }>()
 
 /** Records changes from one save. `group` names the keys, so the same keys saved again can merge. */
@@ -94,6 +101,7 @@ export function historyGroup<T>(run: () => T, label?: string) {
   }
 }
 
+/** undo — documented for Open MAGO Kit API/type reference. */
 export function undo() {
   const entry = undoStack.pop()
   if (!entry) return false
@@ -103,6 +111,7 @@ export function undo() {
   return true
 }
 
+/** redo — documented for Open MAGO Kit API/type reference. */
 export function redo() {
   const entry = redoStack.pop()
   if (!entry) return false

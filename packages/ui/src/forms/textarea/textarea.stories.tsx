@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/forms/textarea/textarea.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal } from "solid-js"
 import { Field } from "@opencode/ui/field"
 import { Textarea, type TextareaProps } from "./textarea"
@@ -63,8 +69,10 @@ export default {
   },
 }
 
+/** Playground — documented for Open MAGO Kit API/type reference. */
 export const Playground = {}
 
+/** Surfaces — documented for Open MAGO Kit API/type reference. */
 export const Surfaces = {
   parameters: { frameHeight: "700px" },
   args: { placeholder: "Base (default)" },
@@ -78,6 +86,7 @@ export const Surfaces = {
   ),
 }
 
+/** Controlled — documented for Open MAGO Kit API/type reference. */
 export const Controlled = {
   args: { value: "Controlled value", placeholder: "Type here…" },
   render: (args: TextareaProps) => {
@@ -102,6 +111,7 @@ export const Controlled = {
   },
 }
 
+/** WithField — documented for Open MAGO Kit API/type reference. */
 export const WithField = {
   parameters: { frameHeight: "500px" },
   args: { placeholder: "Text" },
@@ -123,6 +133,7 @@ export const WithField = {
   ),
 }
 
+/** States — documented for Open MAGO Kit API/type reference. */
 export const States = {
   args: { placeholder: "Default" },
   render: (args: TextareaProps) => (

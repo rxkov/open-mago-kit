@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/voice/panel-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How far the panel may move from its home while staying inside the window. */
 export type PanelBounds = {
   readonly minX: number
@@ -6,8 +12,10 @@ export type PanelBounds = {
   readonly maxY: number
 }
 
+/** MutablePanelBounds — documented for Open MAGO Kit API/type reference. */
 export type MutablePanelBounds = { -readonly [K in keyof PanelBounds]: PanelBounds[K] }
 
+/** VoicePanelState — documented for Open MAGO Kit API/type reference. */
 export type VoicePanelState =
   /** The saved position has not loaded; nothing may move or write it yet. */
   | { readonly status: "hydrating" }
@@ -31,6 +39,7 @@ export type VoicePanelState =
     }
   | { readonly status: "disposed" }
 
+/** VoicePanelEvent — documented for Open MAGO Kit API/type reference. */
 export type VoicePanelEvent =
   | { readonly type: "hydrated"; readonly x: number; readonly y: number; readonly bounds: PanelBounds }
   | {
@@ -48,12 +57,14 @@ export type VoicePanelEvent =
   | { readonly type: "resize"; readonly bounds: PanelBounds }
   | { readonly type: "disposed" }
 
+/** HYDRATING_VOICE_PANEL_STATE — documented for Open MAGO Kit API/type reference. */
 export const HYDRATING_VOICE_PANEL_STATE: VoicePanelState = Object.freeze({ status: "hydrating" })
 
 const DISPOSED: VoicePanelState = Object.freeze({ status: "disposed" })
 
 const ORIGIN = Object.freeze({ x: 0, y: 0 })
 
+/** transitionVoicePanel — documented for Open MAGO Kit API/type reference. */
 export function transitionVoicePanel(state: VoicePanelState, event: VoicePanelEvent): VoicePanelState {
   if (state.status === "disposed") return state
 
@@ -124,6 +135,7 @@ export function voicePanelOffset(state: VoicePanelState): { readonly x: number; 
   return state.status === "idle" || state.status === "dragging" ? state : ORIGIN
 }
 
+/** voicePanelTransform — documented for Open MAGO Kit API/type reference. */
 export function voicePanelTransform(state: VoicePanelState) {
   const offset = voicePanelOffset(state)
 

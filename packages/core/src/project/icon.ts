@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/project/icon.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ProjectIcon from "./icon.js"
 
 import path from "path"
@@ -42,6 +48,7 @@ const composer = Schema.decodeUnknownOption(
   ),
 )
 
+/** refresh — documented for Open MAGO Kit API/type reference. */
 export const refresh = Effect.fn("ProjectIcon.refresh")(function* (
   fs: FSUtil.Interface,
   db: EffectDrizzleSqlite.EffectSQLiteDatabase,
@@ -54,6 +61,7 @@ export const refresh = Effect.fn("ProjectIcon.refresh")(function* (
   return yield* db.update(ProjectTable).set({ icon_url: image.url }).where(eq(ProjectTable.id, id)).returning().get()
 })
 
+/** discover — documented for Open MAGO Kit API/type reference. */
 export const discover = Effect.fn("ProjectIcon.discover")(function* (fs: FSUtil.Interface, directory: string) {
   const resolved = yield* fs.realPath(directory).pipe(Effect.orElseSucceed(() => undefined))
   if (!resolved) return

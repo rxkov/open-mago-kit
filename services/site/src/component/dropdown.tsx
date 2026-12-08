@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/dropdown.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { JSX, Show, createEffect, createUniqueId, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
 import { IconChevron } from "./icon"
@@ -14,6 +20,7 @@ interface DropdownProps {
   class?: string
 }
 
+/** Dropdown — documented for Open MAGO Kit API/type reference. */
 export function Dropdown(props: DropdownProps) {
   const [store, setStore] = createStore({
     isOpen: props.open ?? false,
@@ -88,6 +95,7 @@ interface DropdownItemProps {
   type?: "button" | "submit" | "reset"
 }
 
+/** DropdownItem — documented for Open MAGO Kit API/type reference. */
 export function DropdownItem(props: DropdownItemProps) {
   return (
     <button

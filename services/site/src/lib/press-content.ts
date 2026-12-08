@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/press-content.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { products, type ProductSlug } from "~/component/site/product-data"
 import { productDetails } from "~/component/site/product-details"
 import { config } from "~/config"
@@ -237,6 +243,7 @@ export function pressContent(t: Translate, route: (path: string) => string) {
   }
 }
 
+/** PressMediaItem — documented for Open MAGO Kit API/type reference. */
 export type PressMediaItem = {
   id: string
   kind: "image" | "video"

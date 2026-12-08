@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.3/pending.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The pending-prompts panel (`session.queued_prompts`, Ctrl+X Q) while a turn runs: `queued_prompt.delete`
 // (Ctrl+D) cancels the highlighted prompt, `queued_prompt.undo` (Ctrl+U) cancels it and puts it back in the
 // composer, and Enter steers a queued one. Each write answers 204 and the server's inbox event follows.

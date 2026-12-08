@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/servers/registry/row-menu.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Icon } from "@opencode/ui/icon"
 import { IconButton } from "@opencode/ui/icon-button"
 import { Menu } from "@opencode/ui/menu"
@@ -8,6 +14,7 @@ import { ServerConnection } from "@/runtime/server/registry"
 import { createShellOptions } from "@/settings/general/behavior"
 import type { ShellSettingsController } from "@/settings/general/controllers"
 
+/** ServerRowMenu — documented for Open MAGO Kit API/type reference. */
 export const ServerRowMenu: Component<{
   server: ServerConnection.Any
   domain: ServerActionsController
@@ -39,6 +46,7 @@ export const ServerRowMenu: Component<{
   )
 }
 
+/** serverMenuLabels — documented for Open MAGO Kit API/type reference. */
 export function serverMenuLabels(language: ReturnType<typeof useLanguage>) {
   return {
     more: language.t("common.moreOptions"),
@@ -53,6 +61,7 @@ export function serverMenuLabels(language: ReturnType<typeof useLanguage>) {
   }
 }
 
+/** ServerRowMenuView — documented for Open MAGO Kit API/type reference. */
 export const ServerRowMenuView: Component<{
   server: ServerConnection.Any
   labels: ReturnType<typeof serverMenuLabels>

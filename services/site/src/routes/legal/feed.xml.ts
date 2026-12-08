@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/routes/legal/feed.xml.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { config } from "~/config"
 import { legalFeedEntries } from "~/lib/legal-documents"
 

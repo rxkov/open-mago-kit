@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/session-identity-header.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 import type { MountedSession, SessionScreen } from "@opencode/plugin/gui"
 import { Icon } from "@opencode/ui/icon"
@@ -49,6 +55,7 @@ import "./session-identity-header.css"
 
 const SessionHeaderCollapse = createContext<() => number>(() => 0)
 
+/** SessionTitleHeader — documented for Open MAGO Kit API/type reference. */
 export function SessionTitleHeader(props: ParentProps<{ separateFade?: boolean }>) {
   return (
     <>
@@ -66,6 +73,7 @@ export function SessionTitleHeader(props: ParentProps<{ separateFade?: boolean }
   )
 }
 
+/** SessionHeaderFade — documented for Open MAGO Kit API/type reference. */
 export function SessionHeaderFade() {
   // Stuck timeline headers stack above this fade, so it only fades content scrolling under the bar.
   return (
@@ -76,6 +84,7 @@ export function SessionHeaderFade() {
   )
 }
 
+/** SessionHeaderLayout — documented for Open MAGO Kit API/type reference. */
 export function SessionHeaderLayout(
   props: ParentProps<{
     title: string | undefined
@@ -470,6 +479,7 @@ function lastSeparator(path: string) {
   return Math.max(0, path.lastIndexOf("/"), path.lastIndexOf("\\"))
 }
 
+/** SessionAncestorTrail — documented for Open MAGO Kit API/type reference. */
 export function SessionAncestorTrail(props: {
   sessionID: string
   parentID: string
@@ -536,6 +546,7 @@ export function SessionAncestorTrail(props: {
 
 // Opens a related session in the tab showing `from`, and records its parent so the tab's route stays consistent.
 // `reveal` names a tool call or shell the opened timeline scrolls to and expands.
+/** useOpenSessionRoute — documented for Open MAGO Kit API/type reference. */
 export function useOpenSessionRoute() {
   const server = useServer()
   const tabs = useTabs()
@@ -554,6 +565,7 @@ export function useOpenSessionRoute() {
   }
 }
 
+/** SessionIdentityHeader — documented for Open MAGO Kit API/type reference. */
 export function SessionIdentityHeader(props: { sessionID: string; session?: SessionInfo }) {
   const server = useServer()
   const tabs = useTabs()

@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/session-ui/src/components/session-compaction.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The quiet automatic compaction divider. Every state keeps the same box: only opacity, transforms, a light blur and
    the light's position move, so the timeline never shifts. */
 [data-component="session-compaction-message"][data-quiet] {

@@ -1,9 +1,16 @@
+/**
+ * @file services/legacy/src/api.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Hono } from "hono"
 import { jwtVerify, createRemoteJWKSet } from "jose"
 import { createAppAuth } from "@octokit/auth-app"
 import { Octokit } from "@octokit/rest"
 import { parseRepositoryClaim } from "./github"
 
+/** Env — documented for Open MAGO Kit API/type reference. */
 export interface Env {
   GITHUB_APP_ID?: string
   GITHUB_APP_PRIVATE_KEY?: string

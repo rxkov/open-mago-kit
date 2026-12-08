@@ -1,3 +1,9 @@
+/**
+ * @file packages/sdk/test/instances-lifecycle.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Instance } from "@opencode/core/instance/service"
 import { Session } from "@opencode/core/session"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/find-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FindAction, FindView } from "./ipc"
 
 type State =
@@ -7,6 +13,7 @@ type State =
 
 type Event = FindAction | { type: "issued"; id: number } | { type: "found"; result: Electron.Result }
 
+/** initialFind — documented for Open MAGO Kit API/type reference. */
 export const initialFind: State = { status: "closed", query: "" }
 
 /** Changing or closing the query invalidates even a final result that beats the next debounced search. */
@@ -36,6 +43,7 @@ export function transitionFind(state: State, event: Event): State {
   }
 }
 
+/** findView — documented for Open MAGO Kit API/type reference. */
 export function findView(state: State): FindView | null {
   if (state.status === "closed") return null
 

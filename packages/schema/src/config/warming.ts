@@ -1,8 +1,15 @@
+/**
+ * @file packages/schema/src/config/warming.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigWarming from "./warming.js"
 
 import { Schema } from "effect"
 import { optional } from "../schema.js"
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export class Info extends Schema.Class<Info>("Config.Warming")({
   prompt: Schema.String.pipe(optional).annotate({
     description: "Prompt sent for keep-alive requests",
@@ -18,4 +25,5 @@ export class Info extends Schema.Class<Info>("Config.Warming")({
   }),
 }) {}
 
+/** Warming — documented for Open MAGO Kit API/type reference. */
 export const Warming = Schema.Union([Schema.Boolean, Info])

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/acp/prompt.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ContentBlock } from "@agentclientprotocol/sdk"
 import type { Command } from "@opencode/schema/command"
 import type { Skill } from "@opencode/schema/skill"
@@ -10,6 +16,7 @@ import { linkReference, promptContentToParts, type PromptPart } from "./content"
 import { ACPError } from "./error"
 import type { ACPTranslate } from "./translate"
 
+/** Prepared — documented for Open MAGO Kit API/type reference. */
 export type Prepared = {
   readonly start: ACPTranslate.TurnStart
   readonly text: string
@@ -21,6 +28,7 @@ export type Prepared = {
   readonly skills: ReadonlyArray<{ readonly id: Skill.ID }>
 }
 
+/** prepare — documented for Open MAGO Kit API/type reference. */
 export const prepare = Effect.fnUntraced(function* (catalog: Catalog, content: readonly ContentBlock[]) {
   if (content.some((block) => block.type === "image" && !block.data && !block.uri)) {
     return yield* new ACPError.InvalidRequestError({ message: "image content has no data or uri", field: "prompt" })

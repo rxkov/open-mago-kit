@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/routes/sitemap-pages.xml.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { APIEvent } from "@solidjs/start/server"
 import fileRoutes from "solid-start:routes"
 import type { ChangelogData } from "~/lib/changelog"

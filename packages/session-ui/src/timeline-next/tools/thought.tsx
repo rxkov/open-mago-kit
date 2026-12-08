@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/tools/thought.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistantReasoning } from "@opencode/client/promise"
 import { useI18n } from "@opencode/ui/context/i18n"
 import { TextShimmer } from "@opencode/ui/text-shimmer"
@@ -5,6 +11,7 @@ import { createMemo, Index, Show } from "solid-js"
 import { BasicTool } from "../../components/basic-tool"
 import { PacedMarkdown } from "../../message/message-content"
 
+/** ThoughtPart — documented for Open MAGO Kit API/type reference. */
 export type ThoughtPart = SessionMessageAssistantReasoning & { id: string; streaming?: boolean }
 
 /**

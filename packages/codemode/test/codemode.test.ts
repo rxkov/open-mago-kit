@@ -1,3 +1,9 @@
+/**
+ * @file packages/codemode/test/codemode.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Cause, Effect, Schema } from "effect"
 import { CodeMode, Extension, Tool, toolError } from "../src/index.js"

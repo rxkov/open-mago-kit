@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/jobs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, getOwner, onCleanup, runWithOwner, untrack } from "solid-js"
 import { createKeyed, createLatest, usePlugin, type IpcClient } from "@opencode/plugin/gui"
 import type { Choice } from "./choices"

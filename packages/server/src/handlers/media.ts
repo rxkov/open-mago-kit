@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/media.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Database } from "@opencode/core/database/database"
 import { SessionBlob } from "@opencode/core/session/blob"
 import { FileNotFoundError } from "@opencode/protocol/errors"

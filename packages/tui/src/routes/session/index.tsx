@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/index.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   batch,
   createEffect,
@@ -136,7 +142,9 @@ import { SessionGroupView } from "./group-view"
 import { useEntryAnchor } from "./anchor-view"
 import { containsAnchor, createTimelineAnchors, groupID } from "./anchors"
 import { rowsAfter, rowsBefore, rowWeight } from "./mount-budget"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { InlineToolRow } from "./message-parts"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { toolDisplay } from "./message-parts"
 
 addDefaultParsers(parsers.parsers)
@@ -150,6 +158,7 @@ const BACKGROUND_TOOL_HINT_DELAY = 3_000
 const TRANSCRIPT_TAIL_ROWS = 40
 const TRANSCRIPT_BACKFILL_CHUNK = 60
 
+/** Session — documented for Open MAGO Kit API/type reference. */
 export function Session(props: {
   scrollRef?: (scroll: ScrollBoxRenderable | undefined) => void
   verticalTabsWidth: number
@@ -2804,6 +2813,7 @@ function GenericTool(props: ToolProps) {
   )
 }
 
+/** genericToolSummary — documented for Open MAGO Kit API/type reference. */
 export function genericToolSummary(tool: string, input: Record<string, unknown>) {
   const args = primitiveInputSummary(input).replace(/\s+/g, " ")
   return `${tool}${args ? ` ${args}` : ""}`
@@ -3356,6 +3366,7 @@ function Subagent(props: ToolProps) {
   )
 }
 
+/** subagentModelLabel — documented for Open MAGO Kit API/type reference. */
 export function subagentModelLabel(
   value: string | undefined,
   models: readonly Pick<ModelInfo, "providerID" | "id" | "name">[] | undefined,
@@ -3369,6 +3380,7 @@ export function subagentModelLabel(
   return `${name ?? reference}${variant ? ` (${variant})` : ""}`
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { executeCallSummary }
 
 function ExecuteCallView(props: { call: Accessor<ExecuteCall> }) {
@@ -3840,6 +3852,7 @@ export function changeCounts(file: { additions?: number; deletions?: number }) {
 
 // A script's changes, like a patch's files, but a change may have no patch and, where nothing could be derived
 // without reading the file, no counts.
+/** parseScriptChanges — documented for Open MAGO Kit API/type reference. */
 export function parseScriptChanges(value: unknown) {
   if (!Array.isArray(value)) return []
   return value.flatMap((item) => {
@@ -3863,6 +3876,7 @@ export function parseScriptChanges(value: unknown) {
   })
 }
 
+/** parseApplyPatchFiles — documented for Open MAGO Kit API/type reference. */
 export function parseApplyPatchFiles(value: unknown) {
   if (!Array.isArray(value)) return []
   return value.flatMap((item) => {
@@ -3890,6 +3904,7 @@ export function parseApplyPatchFiles(value: unknown) {
   })
 }
 
+/** parseQuestions — documented for Open MAGO Kit API/type reference. */
 export function parseQuestions(value: unknown) {
   if (!Array.isArray(value)) return []
   return value.flatMap((item) => {
@@ -3898,6 +3913,7 @@ export function parseQuestions(value: unknown) {
   })
 }
 
+/** parseQuestionAnswers — documented for Open MAGO Kit API/type reference. */
 export function parseQuestionAnswers(value: unknown) {
   if (!Array.isArray(value)) return
   return value.map((answer) =>
@@ -3905,6 +3921,7 @@ export function parseQuestionAnswers(value: unknown) {
   )
 }
 
+/** parseDiagnostics — documented for Open MAGO Kit API/type reference. */
 export function parseDiagnostics(value: unknown, filePath: string) {
   const diagnostics = recordValue(value)?.[filePath]
   if (!Array.isArray(diagnostics)) return []

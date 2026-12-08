@@ -1,9 +1,18 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.1/fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A fake server for `mini`: one session `ses_mini` with a short history, an event stream that stays open, and
 // the reads the split-footer transport makes when it hydrates. The splash is off in every case: it is M.4's.
 import type { Logged, Options, Route } from "../../lib/fake-server"
 
+/** directory — documented for Open MAGO Kit API/type reference. */
 export const directory = "/tmp/mini"
+/** location — documented for Open MAGO Kit API/type reference. */
 export const location = { directory, project: { id: "proj_test", directory, canonical: directory } }
+/** session — documented for Open MAGO Kit API/type reference. */
 export const session = (id = "ses_mini", extra: Record<string, unknown> = {}) => ({
   id,
   title: "Mini history",
@@ -17,6 +26,7 @@ export const session = (id = "ses_mini", extra: Record<string, unknown> = {}) =>
   ...extra,
 })
 
+/** user — documented for Open MAGO Kit API/type reference. */
 export const user = (id: string, text: string, created: number) => ({
   id,
   type: "user",
@@ -25,6 +35,7 @@ export const user = (id: string, text: string, created: number) => ({
   time: { created },
 })
 
+/** assistant — documented for Open MAGO Kit API/type reference. */
 export const assistant = (id: string, content: unknown[], created: number) => ({
   id,
   type: "assistant",
@@ -41,6 +52,7 @@ export const assistant = (id: string, content: unknown[], created: number) => ({
 // Oldest first: three turns, the second with reasoning and a list. The list follows its paragraph without a blank
 // line, so the reply is two of marked's tokens and mini commits it in one part; `M.1/table-gap` covers replies cut in
 // parts.
+/** history — documented for Open MAGO Kit API/type reference. */
 export const history = [
   user("msg_u1", "first question", 10),
   assistant("msg_a1", [{ type: "text", text: "First answer." }], 11),
@@ -58,6 +70,7 @@ export const history = [
 ]
 
 let counter = 0
+/** event — documented for Open MAGO Kit API/type reference. */
 export const event = (type: string, data: Record<string, unknown>, created = 100) => ({
   id: `evt_${type.replace(/\W/g, "")}${String(++counter).padStart(8, "0")}`,
   created,
@@ -66,6 +79,7 @@ export const event = (type: string, data: Record<string, unknown>, created = 100
   data: { sessionID: "ses_mini", ...data },
 })
 
+/** promptID — documented for Open MAGO Kit API/type reference. */
 export function promptID(requests: Logged[]) {
   const prompt = requests.findLast((entry) => entry.method === "POST" && entry.path.endsWith("/prompt"))
   return (prompt?.body as { id?: string } | undefined)?.id ?? "msg_missing"
@@ -82,6 +96,7 @@ function listed(entry: Logged, requests: Logged[], base: unknown[], extra: (requ
 
 // Plain-text entries only: prompts and errors. Core's Markdown wraps assistant text at the wrong column after a
 // resize (see `parity/deviations/M01-mini-shell.md`), so the resize case leaves Markdown out.
+/** plain — documented for Open MAGO Kit API/type reference. */
 export const plain = [
   user("msg_u1", "first question about a rather long topic", 10),
   {
@@ -102,6 +117,7 @@ type Script = {
   events?: (id: string) => unknown[]
 }
 
+/** server — documented for Open MAGO Kit API/type reference. */
 export function server(script: Script = {}): Options {
   const after = (requests: Logged[]) =>
     requests.some((entry) => entry.method === "POST" && entry.path.endsWith("/prompt"))
@@ -162,12 +178,14 @@ export function server(script: Script = {}): Options {
 }
 
 // `cli.json` for both sides: no splash (M.4), so the scrollback holds only the transcript.
+/** config — documented for Open MAGO Kit API/type reference. */
 export async function config(root: string, extra: Record<string, unknown> = {}) {
   const file = `${root}/home/.config/opencode/cli.json`
   await Bun.write(file, JSON.stringify({ mini: { splash: "hide", ...extra } }))
 }
 
 // The footer's status row ends with the command menu's hint in TS; the menu is M.3's.
+/** statusMask — documented for Open MAGO Kit API/type reference. */
 export const statusMask = {
   pattern: /^Build · model · demo( · ctrl\+p menu)?$/,
   reason: "the ctrl+p menu hint is M.3's",

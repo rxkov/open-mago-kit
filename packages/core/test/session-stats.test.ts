@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/session-stats.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Agent } from "@opencode/schema/agent"
 import { Model } from "@opencode/schema/model"

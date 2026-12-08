@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/composer-submit-loading.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { createRoot, createSignal } from "solid-js"
 import type { ActiveComposerAdapter, ComposerSession } from "@/composer/adapter"

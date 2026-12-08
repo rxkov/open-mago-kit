@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/windows-menu.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { makeEventListener } from "@solid-primitives/event-listener"
 import { For, onMount, type JSX } from "solid-js"
 import { Menu } from "@opencode/ui/menu"
@@ -27,10 +33,12 @@ const accelerators = DESKTOP_MENU.flatMap((menu) => menu.items ?? []).flatMap((e
   return [{ action: entry.action, keybind: parseKeybind(entry.accelerator.windows) }]
 })
 
+/** windowsMenuAccelerator — documented for Open MAGO Kit API/type reference. */
 export function windowsMenuAccelerator(event: KeyboardEvent) {
   return accelerators.find((entry) => matchKeybind(entry.keybind, event))?.action
 }
 
+/** WindowsAppMenu — documented for Open MAGO Kit API/type reference. */
 export function WindowsAppMenu(props: {
   command: ReturnType<typeof useCommand>
   platform: ReturnType<typeof usePlatform>

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/workspace/driver.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as WorkspaceDriver from "./driver.js"
 
 import { Workspace } from "@opencode/schema/workspace"
@@ -13,17 +19,21 @@ import type { Identity } from "../machine/identity.js"
  * owning driver reads inside.
  */
 export const Binding = Schema.Record(Schema.String, Schema.Json)
+/** Binding — documented for Open MAGO Kit API/type reference. */
 export type Binding = typeof Binding.Type
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export class Error extends Schema.TaggedError<Error>()("WorkspaceDriver.Error", {
   message: Schema.optional(Schema.String),
   cause: Schema.optional(Schema.Defect()),
 }) {}
 
+/** ProviderNotFound — documented for Open MAGO Kit API/type reference. */
 export class ProviderNotFound extends Schema.TaggedError<ProviderNotFound>()("WorkspaceDriver.ProviderNotFound", {
   provider: Schema.String,
 }) {}
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /**
    * Get-or-create the provider resource backing this logical workspace.
@@ -62,16 +72,20 @@ export interface Interface {
   }) => Effect.Effect<void, Error>
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = (driver: Interface) => driver
 
+/** Registry — documented for Open MAGO Kit API/type reference. */
 export interface Registry {
   readonly get: (provider: string) => Effect.Effect<Interface, ProviderNotFound>
 }
 
+/** RegistryService — documented for Open MAGO Kit API/type reference. */
 export class RegistryService extends Context.Service<RegistryService, Registry>()(
   "@opencode/WorkspaceDriverRegistry",
 ) {}
 
+/** registry — documented for Open MAGO Kit API/type reference. */
 export const registry = (drivers: Readonly<Record<string, Interface>>): Registry => ({
   get: (provider) => {
     const driver = Object.hasOwn(drivers, provider) ? drivers[provider] : undefined
@@ -79,6 +93,7 @@ export const registry = (drivers: Readonly<Record<string, Interface>>): Registry
   },
 })
 
+/** registryNode — documented for Open MAGO Kit API/type reference. */
 export const registryNode = (drivers: Readonly<Record<string, Interface>>) =>
   makeGlobalNode({
     service: RegistryService,
@@ -86,4 +101,5 @@ export const registryNode = (drivers: Readonly<Record<string, Interface>>) =>
     deps: [],
   })
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = registryNode({})

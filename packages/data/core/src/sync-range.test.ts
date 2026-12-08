@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/sync-range.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { buildRetentionQueries, buildStatsQueries } from "./domain/inference"
 import { syncRange } from "./sync-range"

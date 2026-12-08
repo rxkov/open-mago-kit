@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.2/list-pager.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `session list` on a terminal pages through `less -R -S`: long lines are cut, not wrapped, and `q`
 // quits with exit 0.
 import { definePty } from "../../pty/run"

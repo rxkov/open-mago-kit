@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/gui-plugins/src/browser/comment.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The comment editor over a picked element, floating above a still of the page. */
 @keyframes browser-comment-enter {
   from {

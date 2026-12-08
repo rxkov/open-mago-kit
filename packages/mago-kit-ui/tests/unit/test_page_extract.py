@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_page_extract.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from typing import ClassVar
 
 from web.page_extract import extract_page

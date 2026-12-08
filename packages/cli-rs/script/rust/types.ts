@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/rust/types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Emits Rust types from Effect schema representations.
 import type { SchemaRepresentation } from "effect"
 
@@ -12,6 +18,7 @@ const keywords = new Set(
   ),
 )
 
+/** pascal — documented for Open MAGO Kit API/type reference. */
 export function pascal(value: string) {
   const name = value
     .split(/[^A-Za-z0-9]+/)
@@ -21,6 +28,7 @@ export function pascal(value: string) {
   return /^[A-Za-z]/.test(name) ? name : `V${name}`
 }
 
+/** snake — documented for Open MAGO Kit API/type reference. */
 export function snake(value: string) {
   const name = value
     .replace(/([a-z0-9])([A-Z])/g, "$1_$2")

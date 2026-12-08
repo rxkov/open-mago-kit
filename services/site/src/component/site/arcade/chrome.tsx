@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade/chrome.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./chrome.css"
 import { Link, Meta } from "@solidjs/meta"
 import {
@@ -38,6 +44,7 @@ const [settings, setSettings] = createSignal(false)
 let settingsLoaded = false
 // Whether the small-screen menu sheet is open: the scene (arcade.tsx) ignores input and goes quiet under it.
 const [arcadeMenu, setArcadeMenu] = createSignal(false)
+/** export — documented for Open MAGO Kit API/type reference. */
 export { arcadeMenu }
 
 /**

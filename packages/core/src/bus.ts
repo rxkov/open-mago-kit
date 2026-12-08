@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/bus.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Bus from "./bus.js"
 
 import { Cause, Clock, Context, Effect, Layer, Option, PubSub, Schema, Stream } from "effect"
@@ -17,9 +23,12 @@ import { SessionLegacy } from "@opencode/schema/session-legacy"
 import type { SessionID } from "@opencode/schema/session-id"
 import { AbsolutePath } from "@opencode/schema/schema"
 
+/** Subscriber — documented for Open MAGO Kit API/type reference. */
 export type Subscriber<D extends Event.Definition = Event.Definition> = (event: Event.Payload<D>) => Effect.Effect<void>
+/** Unsubscribe — documented for Open MAGO Kit API/type reference. */
 export type Unsubscribe = Effect.Effect<void>
 
+/** latestSequence — documented for Open MAGO Kit API/type reference. */
 export const latestSequence = Effect.fn("Bus.latestSequence")(function* (
   db: Database.Interface["db"],
   aggregateID: string,
@@ -33,6 +42,7 @@ export const latestSequence = Effect.fn("Bus.latestSequence")(function* (
   return row?.seq ?? -1
 })
 
+/** reserveSequence — documented for Open MAGO Kit API/type reference. */
 export const reserveSequence = Effect.fn("Bus.reserveSequence")(function* (
   db: Database.Interface["db"],
   aggregateID: string,
@@ -49,6 +59,7 @@ export const reserveSequence = Effect.fn("Bus.reserveSequence")(function* (
     .pipe(Effect.orDie)
 })
 
+/** SerializedEvent — documented for Open MAGO Kit API/type reference. */
 export type SerializedEvent = {
   readonly id: Event.ID
   readonly type: string
@@ -58,6 +69,7 @@ export type SerializedEvent = {
   readonly data: Record<string, unknown>
 }
 
+/** InvalidDurableEventError — documented for Open MAGO Kit API/type reference. */
 export class InvalidDurableEventError extends Schema.TaggedError<InvalidDurableEventError>()(
   "Bus.InvalidDurableEvent",
   {
@@ -96,10 +108,14 @@ const decodeSerializedEvent = (event: SerializedEvent): Event.Payload => {
   }
 }
 
+/** versionedType — documented for Open MAGO Kit API/type reference. */
 export const versionedType = Event.versionedType
+/** durable — documented for Open MAGO Kit API/type reference. */
 export const durable = Event.durable
+/** ephemeral — documented for Open MAGO Kit API/type reference. */
 export const ephemeral = Event.ephemeral
 
+/** PublishOptions — documented for Open MAGO Kit API/type reference. */
 export interface PublishOptions<E = never> {
   readonly id?: Event.ID
   readonly metadata?: Record<string, unknown>
@@ -112,6 +128,7 @@ export interface PublishOptions<E = never> {
   readonly commit?: (seq: number) => Effect.Effect<void, E>
 }
 
+/** PublishInput — documented for Open MAGO Kit API/type reference. */
 export type PublishInput<D extends Event.DurableDefinition = Event.DurableDefinition, E = never> = readonly [
   definition: D,
   data: Event.Data<D>,
@@ -120,10 +137,12 @@ export type PublishInput<D extends Event.DurableDefinition = Event.DurableDefini
 
 type AnyPublishInput = PublishInput<Event.DurableDefinition, unknown>
 
+/** PublishResult — documented for Open MAGO Kit API/type reference. */
 export type PublishResult<I extends readonly AnyPublishInput[]> = {
   readonly [K in keyof I]: I[K] extends PublishInput<infer D, unknown> ? Event.Payload<D> : never
 }
 
+/** PublishError — documented for Open MAGO Kit API/type reference. */
 export type PublishError<I extends readonly AnyPublishInput[]> = I[number][2] extends infer O
   ? O extends { readonly commit?: infer C }
     ? C extends (seq: number) => Effect.Effect<void, infer E>
@@ -135,14 +154,17 @@ export type PublishError<I extends readonly AnyPublishInput[]> = I[number][2] ex
 /** Marker/event union emitted by `log`. */
 export type LogItem = Event.Payload | EventLog.Synced
 
+/** isSynced — documented for Open MAGO Kit API/type reference. */
 export const isSynced = (item: LogItem): item is EventLog.Synced => item.type === "log.synced"
 
+/** SubscribePayload — documented for Open MAGO Kit API/type reference. */
 export type SubscribePayload<D extends readonly Event.Definition[]> = D[number] extends infer Item
   ? Item extends Event.Definition
     ? Event.Payload<Item>
     : never
   : never
 
+/** Subscribe — documented for Open MAGO Kit API/type reference. */
 export interface Subscribe {
   /**
    * Volatile live channel: every event published from now on, nothing before or
@@ -161,6 +183,7 @@ export interface Subscribe {
 const isDefinition = (input: Event.Definition | readonly Event.Definition[]): input is Event.Definition =>
   !Array.isArray(input)
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly publish: <D extends Event.Definition, E = never>(
     definition: D,
@@ -194,6 +217,7 @@ export interface Interface {
   readonly claim: (aggregateID: string, ownerID: string) => Effect.Effect<void>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Bus") {}
 
 interface Options {
@@ -204,6 +228,7 @@ interface Options {
   readonly persist?: boolean
 }
 
+/** configured — documented for Open MAGO Kit API/type reference. */
 export function configured(options?: Options) {
   return makeGlobalNode({
     service: Service,
@@ -929,4 +954,5 @@ export function configured(options?: Options) {
   })
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = configured()

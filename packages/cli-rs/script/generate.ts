@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/generate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Runs every generator in script/gen in name order. Each writes its own output under crates/.
 const root = new URL("..", import.meta.url).pathname
 const scripts = Array.from(new Bun.Glob("script/gen/*.ts").scanSync({ cwd: root })).sort()

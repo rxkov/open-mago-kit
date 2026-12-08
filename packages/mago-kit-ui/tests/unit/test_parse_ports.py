@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_parse_ports.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from net.parse_ports import parse_ports
 
 

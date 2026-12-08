@@ -1,10 +1,18 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/tools/names.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ToolNames from "./names.js"
 
 import { createHash } from "node:crypto"
 import type { LanguageModelV3FunctionTool } from "@ai-sdk/provider"
 
+/** PREFIX — documented for Open MAGO Kit API/type reference. */
 export const PREFIX = "mcp__opencode__"
 
+/** short — documented for Open MAGO Kit API/type reference. */
 export function short(name: string) {
   const limit = 64 - PREFIX.length
   if (name.length <= limit && /^[a-zA-Z0-9_-]+$/.test(name)) return name
@@ -13,6 +21,7 @@ export function short(name: string) {
 }
 
 // Undefined for a tool we did not offer. Claude Code answers those calls itself, without our hooks or server.
+/** original — documented for Open MAGO Kit API/type reference. */
 export function original(name: string, tools: readonly LanguageModelV3FunctionTool[]) {
   return tools.find((tool) => PREFIX + short(tool.name) === name)?.name
 }
@@ -20,6 +29,7 @@ export function original(name: string, tools: readonly LanguageModelV3FunctionTo
 // Claude Code cuts each MCP tool description at this many characters.
 const DESCRIPTION_LIMIT = 2048
 
+/** description — documented for Open MAGO Kit API/type reference. */
 export function description(tool: LanguageModelV3FunctionTool) {
   const text = tool.description ?? ""
   if (tool.name !== "subagent" || text.length <= DESCRIPTION_LIMIT) return text.slice(0, DESCRIPTION_LIMIT)

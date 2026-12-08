@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/responses-routes.recorded.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Effect, Schema } from "effect"
 import { ai, LanguageModel, LLMEvent, toDefinitions } from "../../src/effect.js"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/recorded-golden.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { HttpRecorder } from "@opencode/http-recorder"
 import { describe } from "bun:test"
 import { Effect } from "effect"
@@ -99,6 +105,7 @@ const runTarget = (target: TargetInput) => {
   })
 }
 
+/** describeRecordedGoldenScenarios — documented for Open MAGO Kit API/type reference. */
 export const describeRecordedGoldenScenarios = (targets: ReadonlyArray<TargetInput>) => {
   targets.forEach(runTarget)
 }

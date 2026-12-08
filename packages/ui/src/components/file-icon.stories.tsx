@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/file-icon.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For } from "solid-js"
 import { FileIcon, type FileIconProps } from "./file-icon"
 
@@ -43,8 +49,10 @@ export default {
   },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {}
 
+/** Folder — documented for Open MAGO Kit API/type reference. */
 export const Folder = {
   args: {
     path: "src",
@@ -54,6 +62,7 @@ export const Folder = {
   },
 }
 
+/** Samples — documented for Open MAGO Kit API/type reference. */
 export const Samples = {
   args: { path: "README.md", mono: false },
   render: (args: Args) => {

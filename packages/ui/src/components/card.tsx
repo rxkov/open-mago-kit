@@ -1,12 +1,20 @@
+/**
+ * @file packages/ui/src/components/card.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type ComponentProps, Show, splitProps } from "solid-js"
 import { Icon, type IconProps } from "@opencode/ui/icon"
 
 type Variant = "normal" | "error" | "warning" | "success" | "info"
 
+/** CardProps — documented for Open MAGO Kit API/type reference. */
 export interface CardProps extends ComponentProps<"div"> {
   variant?: Variant
 }
 
+/** CardTitleProps — documented for Open MAGO Kit API/type reference. */
 export interface CardTitleProps extends ComponentProps<"div"> {
   variant?: Variant
 
@@ -43,6 +51,7 @@ function mix(style: ComponentProps<"div">["style"], value?: string) {
   return { ...style, "--card-accent": value }
 }
 
+/** Card — documented for Open MAGO Kit API/type reference. */
 export function Card(props: CardProps) {
   const [split, rest] = splitProps(props, ["variant", "style", "class", "classList"])
   const variant = () => split.variant ?? "normal"
@@ -77,6 +86,7 @@ export function Card(props: CardProps) {
   )
 }
 
+/** CardTitle — documented for Open MAGO Kit API/type reference. */
 export function CardTitle(props: CardTitleProps) {
   const [split, rest] = splitProps(props, ["variant", "icon", "class", "classList", "children"])
   const show = () => split.icon !== false && split.icon !== null
@@ -110,6 +120,7 @@ export function CardTitle(props: CardTitleProps) {
   )
 }
 
+/** CardDescription — documented for Open MAGO Kit API/type reference. */
 export function CardDescription(props: ComponentProps<"div">) {
   const [split, rest] = splitProps(props, ["class", "classList", "children"])
 
@@ -127,6 +138,7 @@ export function CardDescription(props: ComponentProps<"div">) {
   )
 }
 
+/** CardActions — documented for Open MAGO Kit API/type reference. */
 export function CardActions(props: ComponentProps<"div">) {
   const [split, rest] = splitProps(props, ["class", "classList", "children"])
 

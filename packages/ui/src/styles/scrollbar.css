@@ -1,4 +1,9 @@
 /*
+ * Styles: packages/ui/src/styles/scrollbar.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
+/*
   Shared scrollbar for every native scroll container, so a plain `overflow: auto` matches ScrollView's thumb:
   a 4px pill that shows while the container is hovered and darkens while it is hovered or dragged.
   Only pointer devices get it; touch devices keep their platform overlay scrollbars.

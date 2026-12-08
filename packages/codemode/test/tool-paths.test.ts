@@ -1,3 +1,9 @@
+/**
+ * @file packages/codemode/test/tool-paths.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Effect, Schema } from "effect"
 import { CodeMode, Namespace, Tool } from "../src/index.js"

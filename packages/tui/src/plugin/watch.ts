@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/plugin/watch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "path"
 import { existsSync, type FSWatcher } from "fs"
 import { lstat, realpath, stat } from "fs/promises"
@@ -14,6 +20,7 @@ import { safeWatch } from "../util/watch"
 // spurious onChange); all die with dispose(). Missing retryable targets are
 // polled until they can be armed without relying on a racy chain of ancestor
 // watches.
+/** createSourceWatcher — documented for Open MAGO Kit API/type reference. */
 export function createSourceWatcher(onChange: () => void) {
   const watchers = new Map<string, FSWatcher>()
   const watched = new Map<string, Set<string> | null>()

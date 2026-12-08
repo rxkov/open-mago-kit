@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-code-state.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { shouldResetCodeTokens } from "./markdown-code-state"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/home.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Prompt, type PromptRef } from "../component/prompt"
 import { createEffect, createMemo, createSignal, onMount, Show, untrack } from "solid-js"
 import { Logo } from "../component/logo"
@@ -22,6 +28,7 @@ const placeholder = {
   shell: ["ls -la", "git status", "pwd"],
 }
 
+/** Home — documented for Open MAGO Kit API/type reference. */
 export function Home() {
   const route = useRouteData("home")
   const promptRef = usePromptRef()

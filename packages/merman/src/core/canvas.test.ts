@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/core/canvas.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import stringWidth from "string-width"
 import { DiagramCanvas, DiagramCanvasSizeError, type DiagramCanvasCell } from "./canvas.js"

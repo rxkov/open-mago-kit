@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/connect/controller.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useDialog } from "@opencode/ui/context/dialog"
 import { createEffect, createMemo, createSignal, on, onCleanup, untrack } from "solid-js"
 import { consoleCatalogLoaded, consoleProviderGroup } from "@/providers/catalog/console"
@@ -29,6 +35,7 @@ import {
 } from "./dialog-machine"
 import { connectMethods, type ProviderConnectEffect, type ProviderConnectEvent } from "./machine"
 
+/** createProviderDialogController — documented for Open MAGO Kit API/type reference. */
 export function createProviderDialogController(options: {
   /** The Location a sign-in belongs to, fixed when the dialog opens. */
   directory: string | undefined
@@ -669,4 +676,5 @@ export function createProviderDialogController(options: {
   }
 }
 
+/** modelKey — documented for Open MAGO Kit API/type reference. */
 export const modelKey = (model: { providerID: string; id: string }) => `${model.providerID}:${model.id}`

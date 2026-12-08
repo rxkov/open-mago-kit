@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/lib/locale.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const LOCALES = [
   "en",
   "zh",
@@ -19,9 +25,12 @@ export const LOCALES = [
   "tr",
 ] as const
 
+/** Locale — documented for Open MAGO Kit API/type reference. */
 export type Locale = (typeof LOCALES)[number]
 
+/** LOCALE_COOKIE — documented for Open MAGO Kit API/type reference. */
 export const LOCALE_COOKIE = "oc_locale" as const
+/** LOCALE_HEADER — documented for Open MAGO Kit API/type reference. */
 export const LOCALE_HEADER = "x-opencode-locale" as const
 
 function fix(pathname: string) {
@@ -176,12 +185,14 @@ function docs(locale: Locale, pathname: string) {
   return `/docs/${value}${next.path.slice("/docs".length)}${next.suffix}`
 }
 
+/** parseLocale — documented for Open MAGO Kit API/type reference. */
 export function parseLocale(value: unknown): Locale | null {
   if (typeof value !== "string") return null
   if ((LOCALES as readonly string[]).includes(value)) return value as Locale
   return null
 }
 
+/** fromPathname — documented for Open MAGO Kit API/type reference. */
 export function fromPathname(pathname: string) {
   return parseLocale(fix(pathname).split("/")[1])
 }
@@ -195,6 +206,7 @@ function fromDocsPathname(pathname: string) {
   return DOCS_LOCALE[value as keyof typeof DOCS_LOCALE]
 }
 
+/** strip — documented for Open MAGO Kit API/type reference. */
 export function strip(pathname: string) {
   const locale = fromPathname(pathname)
   if (!locale) return fix(pathname)
@@ -205,6 +217,7 @@ export function strip(pathname: string) {
   return `/${next}`
 }
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export function route(locale: Locale, pathname: string) {
   const next = strip(pathname)
   if (next.startsWith("/docs")) return docs(locale, next)
@@ -217,19 +230,23 @@ export function route(locale: Locale, pathname: string) {
   return `/${locale}${next}`
 }
 
+/** label — documented for Open MAGO Kit API/type reference. */
 export function label(locale: Locale) {
   return LABEL[locale]
 }
 
+/** tag — documented for Open MAGO Kit API/type reference. */
 export function tag(locale: Locale) {
   return TAG[locale]
 }
 
+/** dir — documented for Open MAGO Kit API/type reference. */
 export function dir(locale: Locale) {
   if (locale === "ar") return "rtl"
   return "ltr"
 }
 
+/** localeFromRequest — documented for Open MAGO Kit API/type reference. */
 export function localeFromRequest(request: Request) {
   const fromHeader = parseLocale(request.headers.get(LOCALE_HEADER))
   if (fromHeader) return fromHeader
@@ -244,10 +261,12 @@ export function localeFromRequest(request: Request) {
   return "en" satisfies Locale
 }
 
+/** cookie — documented for Open MAGO Kit API/type reference. */
 export function cookie(locale: Locale) {
   return `${LOCALE_COOKIE}=${encodeURIComponent(locale)}; Path=/; Max-Age=31536000; SameSite=Lax`
 }
 
+/** clearCookie — documented for Open MAGO Kit API/type reference. */
 export function clearCookie() {
   return `${LOCALE_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`
 }

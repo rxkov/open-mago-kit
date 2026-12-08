@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/lib/clipboard.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Copies text with a hidden text field and the old copy command, keeping the focus where it was:
  * the fallback for embedded browsers that block the Clipboard API.
  */

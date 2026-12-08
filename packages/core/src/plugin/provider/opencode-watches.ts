@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/opencode-watches.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as OpencodeWatches from "./opencode-watches.js"
 
 import { ToolFailure } from "@opencode/ai/effect"
@@ -32,9 +38,11 @@ const POLL_RETRY_WEBSOCKET = Duration.minutes(10)
  * merge's checks, its merge and the runs it starts arrive seconds apart, often while the agent checks them itself.
  */
 export const SETTLE = Duration.seconds(15)
+/** MAX_SETTLE — documented for Open MAGO Kit API/type reference. */
 export const MAX_SETTLE = Duration.seconds(30)
 /** Wakes in 10 minutes, and since the user's last prompt, before updates wait for a person, so agents can't loop. */
 export const WINDOW_LIMIT = 5
+/** PROMPT_LIMIT — documented for Open MAGO Kit API/type reference. */
 export const PROMPT_LIMIT = 20
 /** What the agent reads with the last update that wakes it before the limits, and with each one held. */
 const PAUSED =

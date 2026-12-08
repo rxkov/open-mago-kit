@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/host-layout-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { OpenOptions, PanelState } from "@opencode/plugin/gui"
 
 /**
@@ -30,11 +36,13 @@ export type OpenSideRegion =
   | { readonly status: "open-for-panel"; readonly key: string }
   | { readonly status: "open-user" }
 
+/** SideRegionSessionState — documented for Open MAGO Kit API/type reference. */
 export type SideRegionSessionState = { readonly status: "closed" } | OpenSideRegion
 
 /** Each session's open side region, by session key; a session that is absent has its side region closed. */
 export type SideRegionState = ReadonlyMap<string, OpenSideRegion>
 
+/** SideRegionEvent — documented for Open MAGO Kit API/type reference. */
 export type SideRegionEvent =
   /** The sessions whose side region is open now, read from the shell tabs. */
   | { readonly type: "sync"; readonly opened: ReadonlySet<string> }
@@ -50,14 +58,18 @@ export type SideRegionEvent =
   /** `Layout.toggle` closed a visible panel; `empty` when the session's strip has no stored tab left. */
   | { readonly type: "panel.closed"; readonly session: string; readonly key: string; readonly empty: boolean }
 
+/** SideRegionEffect — documented for Open MAGO Kit API/type reference. */
 export type SideRegionEffect = { readonly type: "close.side"; readonly session: string }
 
+/** SideRegionTransition — documented for Open MAGO Kit API/type reference. */
 export type SideRegionTransition = { readonly state: SideRegionState; readonly effects: readonly SideRegionEffect[] }
 
+/** createSideRegionState — documented for Open MAGO Kit API/type reference. */
 export function createSideRegionState(): SideRegionState {
   return new Map()
 }
 
+/** transitionSideRegion — documented for Open MAGO Kit API/type reference. */
 export function transitionSideRegion(state: SideRegionState, event: SideRegionEvent): SideRegionTransition {
   if (event.type === "sync") {
     if (state.size === event.opened.size && Array.from(event.opened).every((key) => state.has(key)))
@@ -104,6 +116,7 @@ export function transitionSideRegion(state: SideRegionState, event: SideRegionEv
   return { state: new Map(state).set(event.session, { status: "open-user" }), effects: [] }
 }
 
+/** selectSideRegionSession — documented for Open MAGO Kit API/type reference. */
 export function selectSideRegionSession(state: SideRegionState, session: string): SideRegionSessionState {
   return state.get(session) ?? { status: "closed" }
 }
@@ -126,22 +139,27 @@ export type MobileViewState =
   | { readonly status: "pending"; readonly attempt: number; readonly session: string; readonly view: string }
   | { readonly status: "disposed" }
 
+/** MobileViewEvent — documented for Open MAGO Kit API/type reference. */
 export type MobileViewEvent =
   | { readonly type: "select"; readonly session: string; readonly view: string; readonly routed: string | undefined }
   | { readonly type: "route.changed"; readonly routed: string | undefined }
   | { readonly type: "expire"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** MobileViewEffect — documented for Open MAGO Kit API/type reference. */
 export type MobileViewEffect =
   | { readonly type: "schedule.expire"; readonly attempt: number; readonly timeoutMs: number }
   | { readonly type: "cancel.expire" }
 
+/** MobileViewTransition — documented for Open MAGO Kit API/type reference. */
 export type MobileViewTransition = { readonly state: MobileViewState; readonly effects: readonly MobileViewEffect[] }
 
+/** createMobileViewState — documented for Open MAGO Kit API/type reference. */
 export function createMobileViewState(): MobileViewState {
   return { status: "conversation", attempt: 0 }
 }
 
+/** transitionMobileView — documented for Open MAGO Kit API/type reference. */
 export function transitionMobileView(state: MobileViewState, event: MobileViewEvent): MobileViewTransition {
   if (state.status === "disposed") return { state, effects: [] }
   const cancel: MobileViewEffect[] = state.status === "pending" ? [{ type: "cancel.expire" }] : []
@@ -204,26 +222,31 @@ export type ProjectRequestState =
     }
   | { readonly status: "disposed" }
 
+/** ProjectRequestEvent — documented for Open MAGO Kit API/type reference. */
 export type ProjectRequestEvent =
   | { readonly type: "request"; readonly server: string; readonly title: string; readonly listed: boolean }
   | { readonly type: "server.listed"; readonly server: string }
   | { readonly type: "expire"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** ProjectRequestEffect — documented for Open MAGO Kit API/type reference. */
 export type ProjectRequestEffect =
   | { readonly type: "open.picker"; readonly server: string; readonly title: string }
   | { readonly type: "schedule.expire"; readonly attempt: number; readonly timeoutMs: number }
   | { readonly type: "cancel.expire" }
 
+/** ProjectRequestTransition — documented for Open MAGO Kit API/type reference. */
 export type ProjectRequestTransition = {
   readonly state: ProjectRequestState
   readonly effects: readonly ProjectRequestEffect[]
 }
 
+/** createProjectRequestState — documented for Open MAGO Kit API/type reference. */
 export function createProjectRequestState(): ProjectRequestState {
   return { status: "idle", attempt: 0 }
 }
 
+/** transitionProjectRequest — documented for Open MAGO Kit API/type reference. */
 export function transitionProjectRequest(
   state: ProjectRequestState,
   event: ProjectRequestEvent,

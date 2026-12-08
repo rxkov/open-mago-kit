@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/rename-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const INLINE_RENAME_TIMEOUT_MS = 15_000
 
 /** Account names save when clicking away; project rows discard, as Home session rows do. */
@@ -15,6 +21,7 @@ export type InlineRenameState =
   /** `saving`: a save that was in flight; when it lands the owner still hears the field closed. */
   | { readonly status: "disposed"; readonly saving: number | undefined }
 
+/** InlineRenameEvent — documented for Open MAGO Kit API/type reference. */
 export type InlineRenameEvent =
   | { readonly type: "menu.changed"; readonly open: boolean }
   | { readonly type: "started"; readonly value: string }
@@ -28,6 +35,7 @@ export type InlineRenameEvent =
   | { readonly type: "save.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** InlineRenameEffect — documented for Open MAGO Kit API/type reference. */
 export type InlineRenameEffect =
   /** `ifOwned`: only while focus is still on the field, its trigger or nowhere, so a late result never steals focus. */
   | { readonly type: "focus.input"; readonly select: boolean; readonly ifOwned: boolean }
@@ -39,17 +47,20 @@ export type InlineRenameEffect =
   | { readonly type: "toast.timeout" }
   | { readonly type: "closed.notify" }
 
+/** InlineRenameTransition — documented for Open MAGO Kit API/type reference. */
 export type InlineRenameTransition = {
   readonly state: InlineRenameState
   readonly effects: readonly InlineRenameEffect[]
 }
 
+/** INITIAL_INLINE_RENAME_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_INLINE_RENAME_STATE: InlineRenameState = Object.freeze({ status: "closed", issued: 0 })
 
 const DISPOSED: InlineRenameState = Object.freeze({ status: "disposed", saving: undefined })
 
 const NONE: readonly InlineRenameEffect[] = Object.freeze([])
 
+/** transitionInlineRename — documented for Open MAGO Kit API/type reference. */
 export function transitionInlineRename(state: InlineRenameState, event: InlineRenameEvent): InlineRenameTransition {
   if (state.status === "disposed") {
     // The list can remount the field while its save is in flight (a refresh rebuilds rows); the saved name still
@@ -114,18 +125,22 @@ export function transitionInlineRename(state: InlineRenameState, event: InlineRe
   }
 }
 
+/** selectInlineRenameOpen — documented for Open MAGO Kit API/type reference. */
 export function selectInlineRenameOpen(state: InlineRenameState) {
   return state.status === "editing" || state.status === "saving"
 }
 
+/** selectInlineRenameDraft — documented for Open MAGO Kit API/type reference. */
 export function selectInlineRenameDraft(state: InlineRenameState) {
   return state.status === "editing" || state.status === "saving" ? state.draft : ""
 }
 
+/** selectInlineRenameSaving — documented for Open MAGO Kit API/type reference. */
 export function selectInlineRenameSaving(state: InlineRenameState) {
   return state.status === "saving"
 }
 
+/** selectInlineRenameMenuOpen — documented for Open MAGO Kit API/type reference. */
 export function selectInlineRenameMenuOpen(state: InlineRenameState) {
   return state.status === "menu"
 }

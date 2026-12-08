@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/plugin/manager.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { pluginEnabled } from "@opencode/plugin/gui/host"
 import type { Database } from "../storage/database"
 import { plugin } from "../storage/schema"

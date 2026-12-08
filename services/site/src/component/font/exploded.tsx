@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/font/exploded.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount } from "solid-js"
 import { buildOrder, cellToFont, cells, fontContent, glyphNames, letters, type Letter } from "~/lib/font-content"
 import { useVisible } from "~/component/site/visible"

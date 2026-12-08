@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/spring-height.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   createEffect,
   createMemo,
@@ -89,6 +95,7 @@ const blur = motionTuning.number("docks.blur", {
   unit: "px",
 })
 
+/** queueStagger — documented for Open MAGO Kit API/type reference. */
 export const queueStagger = motionTuning.number("docks.stagger", {
   label: "Queue row stagger",
   group,
@@ -107,6 +114,7 @@ const surface =
 // The composer and the docks that stand in for it as one surface: a new face grows the region to its height on one
 // spring while the old face closes in its own box above or below it, so the two never draw over each other. Faces
 // present on mount rest immediately, as does a change to or from a face `instant` picks.
+/** ComposerMorph — documented for Open MAGO Kit API/type reference. */
 export function ComposerMorph<T extends { key: string }>(props: {
   face: T
   instant?: (face: T) => boolean
@@ -342,6 +350,7 @@ function styleFace(
 
 // Mounts its children when `when` turns truthy and grows them in; when it turns falsy they close and unmount. With
 // `instant` they mount and unmount at once.
+/** Grow — documented for Open MAGO Kit API/type reference. */
 export function Grow<T>(props: {
   when: T | undefined | null | false
   instant?: boolean
@@ -544,6 +553,7 @@ function finish(el: HTMLElement) {
 
 // Fades `rows` in one after another on the fade-in spring, `step` seconds apart, on the shared frame loop. Returns its
 // cancellation, which clears what it painted.
+/** cascade — documented for Open MAGO Kit API/type reference. */
 export function cascade(rows: HTMLElement[], step: number) {
   const springs = rows.map(() => Spring.fromDuration(0, fadeIn()))
 

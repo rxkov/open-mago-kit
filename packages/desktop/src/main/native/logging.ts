@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/native/logging.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as DesktopLogging from "./logging"
 
 import log from "electron-log/main.js"
@@ -42,12 +48,14 @@ let root = ""
 
 let run = ""
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly startNetwork: Effect.Effect<void>
   readonly startCrashReporter: Effect.Effect<void>
   readonly exportDebug: Effect.Effect<string>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("opencode/desktop/DesktopLogging") {}
 
 const serviceLayer = Layer.effect(
@@ -234,6 +242,7 @@ const nativeLoggerLayer = Layer.merge(
   Layer.succeed(References.MinimumLogLevel, "All"),
 )
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = serviceLayer.pipe(Layer.provideMerge(nativeLoggerLayer))
 
 function initLogging(fs: FileSystem.FileSystem, path: Path.Path) {
@@ -428,6 +437,7 @@ function isBrokenPipe(cause: unknown) {
   return Predicate.hasProperty(cause, "code") && cause.code === "EPIPE"
 }
 
+/** scoped — documented for Open MAGO Kit API/type reference. */
 export function scoped(name: string, effect: Effect.Effect<void>) {
   return effect.pipe(Effect.annotateLogs("scope", name))
 }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/acp/prompt-content.subprocess.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PromptResponse } from "@agentclientprotocol/sdk"
 import { describe, expect, test } from "bun:test"
 import path from "node:path"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/deep-links/machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   INITIAL_DEEP_LINK_STATE,

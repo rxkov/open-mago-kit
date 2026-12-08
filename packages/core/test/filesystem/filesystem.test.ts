@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/filesystem/filesystem.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, test, expect } from "bun:test"
 import { Effect, FileSystem, Layer } from "effect"
 import { LayerNodePlatform } from "@opencode/util/effect/app-node-platform"

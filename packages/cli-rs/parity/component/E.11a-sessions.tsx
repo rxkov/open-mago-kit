@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/E.11a-sessions.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixtures for the session list (packages/tui/src/component/dialog-session-list.tsx) and the open
 // dialog (component/dialog-open.tsx). crates/tui/tests/all/sessions.rs mounts the Rust TUI over the same

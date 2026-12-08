@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file script/check-greys.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Keeps the web surfaces' greys on one shared scale. Fails when a stylesheet uses a grey, black or
 // white that isn't on the scale, or types a scale grey straight into a rule instead of using a
 // token. Files with a fixed look of their own (the arcade, the video tools, print) are listed in

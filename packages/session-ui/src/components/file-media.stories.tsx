@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/file-media.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { FileComponentProvider } from "@opencode/ui/context/file"
 import { createMemo, createSignal, onCleanup, Show } from "solid-js"
@@ -99,14 +105,20 @@ export default {
   ),
 }
 
+/** ImagePreview — documented for Open MAGO Kit API/type reference. */
 export const ImagePreview = {}
 
+/** AudioPreview — documented for Open MAGO Kit API/type reference. */
 export const AudioPreview = { args: { kind: "audio" } }
 
+/** Loading — documented for Open MAGO Kit API/type reference. */
 export const Loading = { args: { state: "loading" } }
 
+/** Unavailable — documented for Open MAGO Kit API/type reference. */
 export const Unavailable = { args: { state: "unavailable" } }
 
+/** FailedRead — documented for Open MAGO Kit API/type reference. */
 export const FailedRead = { args: { state: "failed" } }
 
+/** Removed — documented for Open MAGO Kit API/type reference. */
 export const Removed = { args: { state: "deleted" } }

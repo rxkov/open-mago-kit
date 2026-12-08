@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/context/data.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   FileDiffInfo,
   SessionInfo,
@@ -8,6 +14,7 @@ import type {
 import { createSimpleContext } from "@opencode/ui/context"
 import { PreloadMultiFileDiffResult } from "@pierre/diffs/ssr"
 
+/** SessionSummary — documented for Open MAGO Kit API/type reference. */
 export type SessionSummary = Pick<SessionInfo, "id" | "parentID" | "title" | "time">
 
 type ProviderCatalog = {
@@ -52,12 +59,16 @@ export type TurnDiffSource = {
   load: (input: TurnDiffInput) => void
 }
 
+/** NavigateToSessionFn — documented for Open MAGO Kit API/type reference. */
 export type NavigateToSessionFn = (sessionID: string) => void
 
+/** SessionHrefFn — documented for Open MAGO Kit API/type reference. */
 export type SessionHrefFn = (sessionID: string) => string
 
+/** ReadMediaUrlFn — documented for Open MAGO Kit API/type reference. */
 export type ReadMediaUrlFn = (uri: string, mime: string, signal?: AbortSignal) => Promise<string | undefined>
 
+/** PeekMediaUrlFn — documented for Open MAGO Kit API/type reference. */
 export type PeekMediaUrlFn = (uri: string, mime: string) => string | undefined
 
 /** A file in the result of a call in a Session, by the call's ID and the file's position in the call's content. */
@@ -69,6 +80,7 @@ export type ToolFileSource = {
   peek: (input: ToolFileInput) => string | undefined
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const {
   use: useData,
   provider: DataProvider,

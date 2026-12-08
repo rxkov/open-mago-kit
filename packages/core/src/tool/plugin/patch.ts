@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/patch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PatchTool from "./patch.js"
 
 import type { Context } from "@opencode/plugin/effect/plugin"
@@ -19,14 +25,17 @@ import DESCRIPTION from "../patch.txt"
 import GRAMMAR from "../patch-grammar.txt"
 import { fileDiff } from "./file-diff.js"
 
+/** name — documented for Open MAGO Kit API/type reference. */
 export const name = "patch"
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = Schema.Struct({
   patchText: Schema.String.annotate({
     description: "The full patch text describing add, update, and delete operations",
   }),
 })
 
+/** Output — documented for Open MAGO Kit API/type reference. */
 export const Output = Schema.Record(Schema.String, Schema.Never)
 
 type Prepared =
@@ -49,6 +58,7 @@ type Prepared =
       readonly moveTarget?: FileAccess.Target
     })
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.patch",
   effect: Effect.fn("PatchTool.Plugin")(function* (ctx: Context) {

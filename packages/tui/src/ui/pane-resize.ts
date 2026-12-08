@@ -1,6 +1,13 @@
+/**
+ * @file packages/tui/src/ui/pane-resize.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { MouseButton, type MouseEvent } from "@opentui/core"
 import { createEffect, createSignal } from "solid-js"
 
+/** createPaneResize — documented for Open MAGO Kit API/type reference. */
 export function createPaneResize(options: {
   value: () => number
   defaultValue: () => number

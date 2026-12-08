@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/simulation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { Rpc, RpcGroup } from "effect/rpc"
 
@@ -5,23 +11,28 @@ const JsonRpcID = Schema.Union([Schema.String, Schema.Number, Schema.Null])
 const decodeJson = Schema.decodeUnknownSync(Schema.Json)
 
 export namespace JsonRpc {
+  /** RequestFields — documented for Open MAGO Kit API/type reference. */
   export const RequestFields = {
     jsonrpc: Schema.Literal("2.0"),
     id: Schema.optional(JsonRpcID),
   }
+  /** Request — documented for Open MAGO Kit API/type reference. */
   export const Request = Schema.Struct({
     ...RequestFields,
     method: Schema.String,
     params: Schema.optional(Schema.Json),
   })
+  /** Request — documented for Open MAGO Kit API/type reference. */
   export interface Request extends Schema.Schema.Type<typeof Request> {}
 
+  /** ErrorObject — documented for Open MAGO Kit API/type reference. */
   export const ErrorObject = Schema.Struct({
     code: Schema.Number,
     message: Schema.String,
     data: Schema.optional(Schema.Json),
   })
 
+  /** Response — documented for Open MAGO Kit API/type reference. */
   export const Response = Schema.Union(
     [
       Schema.Struct({
@@ -39,15 +50,19 @@ export namespace JsonRpc {
     ],
     { mode: "oneOf" },
   )
+  /** Response — documented for Open MAGO Kit API/type reference. */
   export type Response = Schema.Schema.Type<typeof Response>
 
+  /** decodeRequest — documented for Open MAGO Kit API/type reference. */
   export const decodeRequest = Schema.decodeUnknownSync(Request)
 
+  /** success — documented for Open MAGO Kit API/type reference. */
   export function success(id: Request["id"], result: unknown): Response | undefined {
     if (id === undefined) return undefined
     return { jsonrpc: "2.0", id, result: decodeJson(result) }
   }
 
+  /** failure — documented for Open MAGO Kit API/type reference. */
   export function failure(id: Request["id"], error: unknown): Response {
     return {
       jsonrpc: "2.0",
@@ -60,6 +75,7 @@ export namespace JsonRpc {
   }
 }
 
+/** SimulationRequestError — documented for Open MAGO Kit API/type reference. */
 export class SimulationRequestError extends Schema.TaggedError<SimulationRequestError>()("SimulationRequestError", {
   method: Schema.String,
   code: Schema.Number,
@@ -80,21 +96,30 @@ const request = <
 ) => Rpc.make(tag, { ...options, error: SimulationRequestError })
 
 export namespace Handshake {
+  /** ProtocolVersion — documented for Open MAGO Kit API/type reference. */
   export const ProtocolVersion = Schema.Literal(1)
+  /** ProtocolVersion — documented for Open MAGO Kit API/type reference. */
   export type ProtocolVersion = Schema.Schema.Type<typeof ProtocolVersion>
 
+  /** Capability — documented for Open MAGO Kit API/type reference. */
   export const Capability = Schema.NonEmptyString
+  /** Capability — documented for Open MAGO Kit API/type reference. */
   export type Capability = Schema.Schema.Type<typeof Capability>
 
+  /** EndpointRole — documented for Open MAGO Kit API/type reference. */
   export const EndpointRole = Schema.Literals(["ui", "backend"])
+  /** EndpointRole — documented for Open MAGO Kit API/type reference. */
   export type EndpointRole = Schema.Schema.Type<typeof EndpointRole>
 
+  /** Identity — documented for Open MAGO Kit API/type reference. */
   export const Identity = Schema.Struct({
     name: Schema.NonEmptyString,
     version: Schema.NonEmptyString,
   })
+  /** Identity — documented for Open MAGO Kit API/type reference. */
   export interface Identity extends Schema.Schema.Type<typeof Identity> {}
 
+  /** Params — documented for Open MAGO Kit API/type reference. */
   export const Params = Schema.Struct({
     client: Identity,
     expectedRole: EndpointRole,
@@ -105,29 +130,36 @@ export namespace Handshake {
     requiredCapabilities: Schema.Array(Capability).check(Schema.isUnique()),
     optionalCapabilities: Schema.Array(Capability).check(Schema.isUnique()),
   })
+  /** Params — documented for Open MAGO Kit API/type reference. */
   export interface Params extends Schema.Schema.Type<typeof Params> {}
 
+  /** Response — documented for Open MAGO Kit API/type reference. */
   export const Response = Schema.Struct({
     protocolVersion: ProtocolVersion,
     role: EndpointRole,
     server: Identity,
     capabilities: Schema.Array(Capability).check(Schema.isUnique()),
   })
+  /** Response — documented for Open MAGO Kit API/type reference. */
   export interface Response extends Schema.Schema.Type<typeof Response> {}
 
+  /** Request — documented for Open MAGO Kit API/type reference. */
   export const Request = Schema.Struct({
     ...JsonRpc.RequestFields,
     method: Schema.Literal("simulation.handshake"),
     params: Params,
   })
+  /** Request — documented for Open MAGO Kit API/type reference. */
   export interface Request extends Schema.Schema.Type<typeof Request> {}
 
+  /** DispatchAction — documented for Open MAGO Kit API/type reference. */
   export interface DispatchAction {
     readonly role: EndpointRole
     readonly server: Identity
     readonly capabilities: ReadonlyArray<Capability>
   }
 
+  /** RoleMismatchError — documented for Open MAGO Kit API/type reference. */
   export class RoleMismatchError extends Schema.TaggedError<RoleMismatchError>()(
     "SimulationHandshake.RoleMismatchError",
     {
@@ -137,6 +169,7 @@ export namespace Handshake {
     },
   ) {}
 
+  /** UnsupportedProtocolError — documented for Open MAGO Kit API/type reference. */
   export class UnsupportedProtocolError extends Schema.TaggedError<UnsupportedProtocolError>()(
     "SimulationHandshake.UnsupportedProtocolError",
     {
@@ -146,6 +179,7 @@ export namespace Handshake {
     },
   ) {}
 
+  /** MissingCapabilityError — documented for Open MAGO Kit API/type reference. */
   export class MissingCapabilityError extends Schema.TaggedError<MissingCapabilityError>()(
     "SimulationHandshake.MissingCapabilityError",
     {
@@ -154,6 +188,7 @@ export namespace Handshake {
     },
   ) {}
 
+  /** dispatch — documented for Open MAGO Kit API/type reference. */
   export function dispatch(action: DispatchAction, params: Params) {
     return Effect.gen(function* () {
       if (params.expectedRole !== action.role) {
@@ -195,6 +230,7 @@ export namespace Handshake {
 }
 
 export namespace Frontend {
+  /** Capabilities — documented for Open MAGO Kit API/type reference. */
   export const Capabilities = [
     "ui.type",
     "ui.press",
@@ -212,8 +248,10 @@ export namespace Frontend {
     "ui.capture",
     "ui.recording.finish",
   ] as const satisfies ReadonlyArray<Handshake.Capability>
+  /** Capability — documented for Open MAGO Kit API/type reference. */
   export type Capability = (typeof Capabilities)[number]
 
+  /** KeyModifiers — documented for Open MAGO Kit API/type reference. */
   export const KeyModifiers = Schema.Struct({
     ctrl: Schema.optional(Schema.Boolean),
     shift: Schema.optional(Schema.Boolean),
@@ -221,13 +259,16 @@ export namespace Frontend {
     super: Schema.optional(Schema.Boolean),
     hyper: Schema.optional(Schema.Boolean),
   })
+  /** KeyModifiers — documented for Open MAGO Kit API/type reference. */
   export interface KeyModifiers extends Schema.Schema.Type<typeof KeyModifiers> {}
 
+  /** SemanticClickTarget — documented for Open MAGO Kit API/type reference. */
   export const SemanticClickTarget = Schema.Struct({
     id: Schema.NonEmptyString,
     instance: Schema.optionalKey(Schema.NonEmptyString),
     element: Schema.Number.check(Schema.isInt(), Schema.isGreaterThan(0)),
   })
+  /** SemanticClickTarget — documented for Open MAGO Kit API/type reference. */
   export interface SemanticClickTarget extends Schema.Schema.Type<typeof SemanticClickTarget> {}
 
   const MousePosition = {
@@ -241,6 +282,7 @@ export namespace Frontend {
       }),
     ),
   }
+  /** MouseParams — documented for Open MAGO Kit API/type reference. */
   export const MouseParams = Schema.Union([
     Schema.Struct({ ...MousePosition, action: Schema.Literal("move") }),
     Schema.Struct({
@@ -254,8 +296,10 @@ export namespace Frontend {
       direction: Schema.Literals(["up", "down", "left", "right"]),
     }),
   ])
+  /** MouseParams — documented for Open MAGO Kit API/type reference. */
   export type MouseParams = Schema.Schema.Type<typeof MouseParams>
 
+  /** Action — documented for Open MAGO Kit API/type reference. */
   export const Action = Schema.Union([
     Schema.Struct({ type: Schema.Literal("ui.type"), text: Schema.String }),
     Schema.Struct({ type: Schema.Literal("ui.press"), key: Schema.String, modifiers: Schema.optional(KeyModifiers) }),
@@ -272,8 +316,10 @@ export namespace Frontend {
     }),
     Schema.Struct({ type: Schema.Literal("ui.resize"), cols: Schema.Number, rows: Schema.Number }),
   ])
+  /** Action — documented for Open MAGO Kit API/type reference. */
   export type Action = Schema.Schema.Type<typeof Action>
 
+  /** Element — documented for Open MAGO Kit API/type reference. */
   export const Element = Schema.Struct({
     id: Schema.String,
     num: Schema.Number,
@@ -286,8 +332,10 @@ export namespace Frontend {
     clickable: Schema.Boolean,
     editor: Schema.Boolean,
   })
+  /** Element — documented for Open MAGO Kit API/type reference. */
   export interface Element extends Schema.Schema.Type<typeof Element> {}
 
+  /** State — documented for Open MAGO Kit API/type reference. */
   export const State = Schema.Struct({
     focused: Schema.Struct({
       renderable: Schema.optional(Schema.Number),
@@ -295,8 +343,10 @@ export namespace Frontend {
     }),
     elements: Schema.Array(Element),
   })
+  /** State — documented for Open MAGO Kit API/type reference. */
   export interface State extends Schema.Schema.Type<typeof State> {}
 
+  /** SemanticNode — documented for Open MAGO Kit API/type reference. */
   export const SemanticNode = Schema.Struct({
     id: Schema.NonEmptyString,
     instance: Schema.optionalKey(Schema.NonEmptyString),
@@ -309,8 +359,10 @@ export namespace Frontend {
     expanded: Schema.optionalKey(Schema.Boolean),
     disabled: Schema.optionalKey(Schema.Boolean),
   })
+  /** SemanticNode — documented for Open MAGO Kit API/type reference. */
   export interface SemanticNode extends Schema.Schema.Type<typeof SemanticNode> {}
 
+  /** SemanticSnapshot — documented for Open MAGO Kit API/type reference. */
   export const SemanticSnapshot = Schema.Struct({
     format: Schema.Literal("opencode-ui-snapshot-v1"),
     nodes: Schema.Array(SemanticNode).check(
@@ -335,11 +387,15 @@ export namespace Frontend {
       }),
     ),
   })
+  /** SemanticSnapshot — documented for Open MAGO Kit API/type reference. */
   export interface SemanticSnapshot extends Schema.Schema.Type<typeof SemanticSnapshot> {}
 
+  /** Color — documented for Open MAGO Kit API/type reference. */
   export const Color = Schema.Tuple([Schema.Number, Schema.Number, Schema.Number, Schema.Number])
+  /** Color — documented for Open MAGO Kit API/type reference. */
   export type Color = Schema.Schema.Type<typeof Color>
 
+  /** CapturedImage — documented for Open MAGO Kit API/type reference. */
   export const CapturedImage = Schema.Struct({
     x: Schema.Number,
     y: Schema.Number,
@@ -349,8 +405,10 @@ export namespace Frontend {
     pixelHeight: Schema.Number,
     rgba: Schema.String.check(Schema.isBase64()),
   })
+  /** CapturedImage — documented for Open MAGO Kit API/type reference. */
   export interface CapturedImage extends Schema.Schema.Type<typeof CapturedImage> {}
 
+  /** CapturedFrame — documented for Open MAGO Kit API/type reference. */
   export const CapturedFrame = Schema.Struct({
     cols: Schema.Number,
     rows: Schema.Number,
@@ -370,45 +428,66 @@ export namespace Frontend {
     ),
     images: Schema.optionalKey(Schema.Array(CapturedImage)),
   })
+  /** CapturedFrame — documented for Open MAGO Kit API/type reference. */
   export interface CapturedFrame extends Schema.Schema.Type<typeof CapturedFrame> {}
 
+  /** RecordingFinish — documented for Open MAGO Kit API/type reference. */
   export const RecordingFinish = Schema.String
+  /** RecordingFinish — documented for Open MAGO Kit API/type reference. */
   export type RecordingFinish = Schema.Schema.Type<typeof RecordingFinish>
 
+  /** Matches — documented for Open MAGO Kit API/type reference. */
   export const Matches = Schema.Boolean
+  /** Matches — documented for Open MAGO Kit API/type reference. */
   export type Matches = Schema.Schema.Type<typeof Matches>
 
+  /** TypeParams — documented for Open MAGO Kit API/type reference. */
   export const TypeParams = Schema.Struct({ text: Schema.String })
+  /** TypeParams — documented for Open MAGO Kit API/type reference. */
   export interface TypeParams extends Schema.Schema.Type<typeof TypeParams> {}
 
+  /** MatchesParams — documented for Open MAGO Kit API/type reference. */
   export const MatchesParams = Schema.Struct({ text: Schema.String })
+  /** MatchesParams — documented for Open MAGO Kit API/type reference. */
   export interface MatchesParams extends Schema.Schema.Type<typeof MatchesParams> {}
 
+  /** PressParams — documented for Open MAGO Kit API/type reference. */
   export const PressParams = Schema.Struct({ key: Schema.String, modifiers: Schema.optional(KeyModifiers) })
+  /** PressParams — documented for Open MAGO Kit API/type reference. */
   export interface PressParams extends Schema.Schema.Type<typeof PressParams> {}
 
+  /** pressParams — documented for Open MAGO Kit API/type reference. */
   export const pressParams = (key: string, modifiers?: KeyModifiers): PressParams => ({
     key,
     ...(modifiers === undefined ? {} : { modifiers }),
   })
 
+  /** ArrowParams — documented for Open MAGO Kit API/type reference. */
   export const ArrowParams = Schema.Struct({ direction: Schema.Literals(["up", "down", "left", "right"]) })
+  /** ArrowParams — documented for Open MAGO Kit API/type reference. */
   export interface ArrowParams extends Schema.Schema.Type<typeof ArrowParams> {}
 
+  /** FocusParams — documented for Open MAGO Kit API/type reference. */
   export const FocusParams = Schema.Struct({ target: Schema.Number })
+  /** FocusParams — documented for Open MAGO Kit API/type reference. */
   export interface FocusParams extends Schema.Schema.Type<typeof FocusParams> {}
 
+  /** ClickParams — documented for Open MAGO Kit API/type reference. */
   export const ClickParams = Schema.Struct({
     target: Schema.Number,
     x: Schema.Number,
     y: Schema.Number,
     semantic: Schema.optionalKey(SemanticClickTarget),
   })
+  /** ClickParams — documented for Open MAGO Kit API/type reference. */
   export interface ClickParams extends Schema.Schema.Type<typeof ClickParams> {}
 
+  /** ResizeParams — documented for Open MAGO Kit API/type reference. */
   export const ResizeParams = Schema.Struct({ cols: Schema.Number, rows: Schema.Number })
+  /** ResizeParams — documented for Open MAGO Kit API/type reference. */
   export interface ResizeParams extends Schema.Schema.Type<typeof ResizeParams> {}
 
+  /** Request — documented for Open MAGO Kit API/type reference. */
   export const Request = Schema.Union([
     Handshake.Request,
     Schema.Struct({ ...JsonRpc.RequestFields, method: Schema.Literal("ui.type"), params: TypeParams }),
@@ -425,12 +504,16 @@ export namespace Frontend {
     }),
     Schema.Struct({ ...JsonRpc.RequestFields, method: Schema.Literal("ui.capture") }),
   ])
+  /** Request — documented for Open MAGO Kit API/type reference. */
   export type Request = Schema.Schema.Type<typeof Request>
+  /** decodeRequest — documented for Open MAGO Kit API/type reference. */
   export const decodeRequest = Schema.decodeUnknownSync(Request)
+  /** decodeRequestEffect — documented for Open MAGO Kit API/type reference. */
   export const decodeRequestEffect = Schema.decodeUnknownEffect(Schema.fromJsonString(Request))
 }
 
 export namespace Backend {
+  /** Capabilities — documented for Open MAGO Kit API/type reference. */
   export const Capabilities = [
     "llm.attach",
     "llm.chunk",
@@ -447,6 +530,7 @@ export namespace Backend {
     "tool.cancel",
   ] as const satisfies ReadonlyArray<Handshake.Capability>
 
+  /** Item — documented for Open MAGO Kit API/type reference. */
   export const Item = Schema.Union([
     Schema.Struct({ type: Schema.Literal("textDelta"), text: Schema.String }),
     Schema.Struct({ type: Schema.Literal("reasoningDelta"), text: Schema.String }),
@@ -470,11 +554,15 @@ export namespace Backend {
     }),
     Schema.Struct({ type: Schema.Literal("raw"), chunk: Schema.Json }),
   ])
+  /** Item — documented for Open MAGO Kit API/type reference. */
   export type Item = Schema.Schema.Type<typeof Item>
 
+  /** FinishReason — documented for Open MAGO Kit API/type reference. */
   export const FinishReason = Schema.Literals(["stop", "tool-calls", "length", "content-filter"])
+  /** FinishReason — documented for Open MAGO Kit API/type reference. */
   export type FinishReason = Schema.Schema.Type<typeof FinishReason>
 
+  /** ToolContent — documented for Open MAGO Kit API/type reference. */
   export const ToolContent = Schema.Union([
     Schema.Struct({ type: Schema.Literal("text"), text: Schema.String }),
     Schema.Struct({
@@ -484,6 +572,7 @@ export namespace Backend {
       name: Schema.optionalKey(Schema.String),
     }),
   ])
+  /** ToolContent — documented for Open MAGO Kit API/type reference. */
   export type ToolContent = Schema.Schema.Type<typeof ToolContent>
 
   const ProviderSafeName = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/
@@ -500,6 +589,7 @@ export namespace Backend {
     ),
   )
 
+  /** ToolRegistration — documented for Open MAGO Kit API/type reference. */
   export const ToolRegistration = Schema.Struct({
     name: ToolName,
     description: Schema.String,
@@ -513,8 +603,10 @@ export namespace Backend {
       }),
     ),
   })
+  /** ToolRegistration — documented for Open MAGO Kit API/type reference. */
   export interface ToolRegistration extends Schema.Schema.Type<typeof ToolRegistration> {}
 
+  /** ToolAttachParams — documented for Open MAGO Kit API/type reference. */
   export const ToolAttachParams = Schema.Struct({
     tools: Schema.Array(ToolRegistration).check(
       Schema.makeFilter((tools) => {
@@ -533,36 +625,49 @@ export namespace Backend {
       }),
     ),
   })
+  /** ToolAttachParams — documented for Open MAGO Kit API/type reference. */
   export interface ToolAttachParams extends Schema.Schema.Type<typeof ToolAttachParams> {}
 
+  /** exposedToolName — documented for Open MAGO Kit API/type reference. */
   export function exposedToolName(registration: ToolRegistration) {
     return registration.options?.namespace === undefined
       ? registration.name
       : `${registration.options.namespace.replaceAll(".", "_")}_${registration.name}`
   }
 
+  /** ToolProgress — documented for Open MAGO Kit API/type reference. */
   export const ToolProgress = Schema.Record(Schema.String, Schema.Json)
+  /** ToolProgress — documented for Open MAGO Kit API/type reference. */
   export interface ToolProgress extends Schema.Schema.Type<typeof ToolProgress> {}
 
+  /** ToolOutput — documented for Open MAGO Kit API/type reference. */
   export const ToolOutput = Schema.Struct({
     structured: Schema.Json,
     content: Schema.Array(ToolContent),
   })
+  /** ToolOutput — documented for Open MAGO Kit API/type reference. */
   export interface ToolOutput extends Schema.Schema.Type<typeof ToolOutput> {}
 
+  /** ToolUpdateParams — documented for Open MAGO Kit API/type reference. */
   export const ToolUpdateParams = Schema.Struct({
     id: Schema.String,
     sequence: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
     update: ToolProgress,
   })
+  /** ToolUpdateParams — documented for Open MAGO Kit API/type reference. */
   export interface ToolUpdateParams extends Schema.Schema.Type<typeof ToolUpdateParams> {}
 
+  /** ToolFinishParams — documented for Open MAGO Kit API/type reference. */
   export const ToolFinishParams = Schema.Struct({ id: Schema.String, output: ToolOutput })
+  /** ToolFinishParams — documented for Open MAGO Kit API/type reference. */
   export interface ToolFinishParams extends Schema.Schema.Type<typeof ToolFinishParams> {}
 
+  /** ToolFailParams — documented for Open MAGO Kit API/type reference. */
   export const ToolFailParams = Schema.Struct({ id: Schema.String, message: Schema.String })
+  /** ToolFailParams — documented for Open MAGO Kit API/type reference. */
   export interface ToolFailParams extends Schema.Schema.Type<typeof ToolFailParams> {}
 
+  /** ToolInvocation — documented for Open MAGO Kit API/type reference. */
   export const ToolInvocation = Schema.Struct({
     id: Schema.String,
     name: Schema.String,
@@ -574,38 +679,54 @@ export namespace Backend {
       id: Schema.String,
     }),
   })
+  /** ToolInvocation — documented for Open MAGO Kit API/type reference. */
   export interface ToolInvocation extends Schema.Schema.Type<typeof ToolInvocation> {}
 
+  /** ToolCancellation — documented for Open MAGO Kit API/type reference. */
   export const ToolCancellation = Schema.Struct({
     id: Schema.String,
     reason: Schema.Literal("interrupted"),
   })
+  /** ToolCancellation — documented for Open MAGO Kit API/type reference. */
   export interface ToolCancellation extends Schema.Schema.Type<typeof ToolCancellation> {}
 
+  /** Attached — documented for Open MAGO Kit API/type reference. */
   export const Attached = Schema.Struct({ attached: Schema.Literal(true) })
+  /** Attached — documented for Open MAGO Kit API/type reference. */
   export interface Attached extends Schema.Schema.Type<typeof Attached> {}
 
+  /** Ok — documented for Open MAGO Kit API/type reference. */
   export const Ok = Schema.Struct({ ok: Schema.Literal(true) })
+  /** Ok — documented for Open MAGO Kit API/type reference. */
   export interface Ok extends Schema.Schema.Type<typeof Ok> {}
 
+  /** ChunkParams — documented for Open MAGO Kit API/type reference. */
   export const ChunkParams = Schema.Struct({ id: Schema.String, items: Schema.Array(Item) })
+  /** ChunkParams — documented for Open MAGO Kit API/type reference. */
   export interface ChunkParams extends Schema.Schema.Type<typeof ChunkParams> {}
 
+  /** FinishParams — documented for Open MAGO Kit API/type reference. */
   export const FinishParams = Schema.Struct({
     id: Schema.String,
     reason: FinishReason.pipe(Schema.withDecodingDefault(Effect.succeed("stop" as const))),
   })
+  /** FinishParams — documented for Open MAGO Kit API/type reference. */
   export interface FinishParams extends Schema.Schema.Type<typeof FinishParams> {}
 
+  /** FinishPayload — documented for Open MAGO Kit API/type reference. */
   export const FinishPayload = Schema.Struct({
     id: Schema.String,
     reason: Schema.optionalKey(FinishReason),
   })
+  /** FinishPayload — documented for Open MAGO Kit API/type reference. */
   export interface FinishPayload extends Schema.Schema.Type<typeof FinishPayload> {}
 
+  /** DisconnectParams — documented for Open MAGO Kit API/type reference. */
   export const DisconnectParams = Schema.Struct({ id: Schema.String })
+  /** DisconnectParams — documented for Open MAGO Kit API/type reference. */
   export interface DisconnectParams extends Schema.Schema.Type<typeof DisconnectParams> {}
 
+  /** Request — documented for Open MAGO Kit API/type reference. */
   export const Request = Schema.Union([
     Handshake.Request,
     Schema.Struct({ ...JsonRpc.RequestFields, method: Schema.Literal("llm.chunk"), params: ChunkParams }),
@@ -620,24 +741,34 @@ export namespace Backend {
       method: Schema.Literals(["llm.attach", "llm.pending"]),
     }),
   ])
+  /** Request — documented for Open MAGO Kit API/type reference. */
   export type Request = Schema.Schema.Type<typeof Request>
+  /** decodeRequest — documented for Open MAGO Kit API/type reference. */
   export const decodeRequest = Schema.decodeUnknownSync(Request)
+  /** decodeRequestEffect — documented for Open MAGO Kit API/type reference. */
   export const decodeRequestEffect = Schema.decodeUnknownEffect(Schema.fromJsonString(Request))
 
+  /** ProviderInvocation — documented for Open MAGO Kit API/type reference. */
   export const ProviderInvocation = Schema.Struct({ id: Schema.String, url: Schema.String, body: Schema.Json })
+  /** ProviderInvocation — documented for Open MAGO Kit API/type reference. */
   export interface ProviderInvocation extends Schema.Schema.Type<typeof ProviderInvocation> {}
 
+  /** Pending — documented for Open MAGO Kit API/type reference. */
   export const Pending = Schema.Struct({ invocations: Schema.Array(ProviderInvocation) })
+  /** Pending — documented for Open MAGO Kit API/type reference. */
   export interface Pending extends Schema.Schema.Type<typeof Pending> {}
 
+  /** NetworkLogEntry — documented for Open MAGO Kit API/type reference. */
   export const NetworkLogEntry = Schema.Struct({
     time: Schema.Number,
     method: Schema.String,
     url: Schema.String,
     matched: Schema.Boolean,
   })
+  /** NetworkLogEntry — documented for Open MAGO Kit API/type reference. */
   export interface NetworkLogEntry extends Schema.Schema.Type<typeof NetworkLogEntry> {}
 
+  /** Notification — documented for Open MAGO Kit API/type reference. */
   export const Notification = Schema.Union([
     Schema.Struct({
       jsonrpc: Schema.Literal("2.0"),
@@ -655,11 +786,15 @@ export namespace Backend {
       params: ToolCancellation,
     }),
   ])
+  /** Notification — documented for Open MAGO Kit API/type reference. */
   export type Notification = Schema.Schema.Type<typeof Notification>
+  /** decodeNotification — documented for Open MAGO Kit API/type reference. */
   export const decodeNotification = Schema.decodeUnknownSync(Notification)
+  /** decodeNotificationEffect — documented for Open MAGO Kit API/type reference. */
   export const decodeNotificationEffect = Schema.decodeUnknownEffect(Schema.fromJsonString(Notification))
 }
 
+/** UiRpcs — documented for Open MAGO Kit API/type reference. */
 export const UiRpcs = RpcGroup.make(
   request("simulation.handshake", { payload: Handshake.Params, success: Handshake.Response }),
   request("ui.state", { success: Frontend.State }),
@@ -677,6 +812,7 @@ export const UiRpcs = RpcGroup.make(
   request("ui.resize", { payload: Frontend.ResizeParams, success: Frontend.State }),
 )
 
+/** BackendRpcs — documented for Open MAGO Kit API/type reference. */
 export const BackendRpcs = RpcGroup.make(
   request("simulation.handshake", { payload: Handshake.Params, success: Handshake.Response }),
   request("llm.attach", { success: Backend.Attached }),

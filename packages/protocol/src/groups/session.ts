@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/session.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { SessionMessage } from "@opencode/schema/session-message"
 import { SessionInbox } from "@opencode/schema/session-inbox"
 import { PromptInput } from "@opencode/schema/prompt-input"
@@ -109,9 +115,12 @@ const BooleanFromString = Schema.Literals(["true", "false"]).pipe(
 )
 
 // Kept so existing imports of SessionsCursor from Protocol keep working.
+/** SessionsCursor — documented for Open MAGO Kit API/type reference. */
 export const SessionsCursor = Session.ListCursor
+/** SessionsCursor — documented for Open MAGO Kit API/type reference. */
 export type SessionsCursor = Session.ListCursor
 
+/** SessionsQuery — documented for Open MAGO Kit API/type reference. */
 export const SessionsQuery = Schema.Struct({
   limit: Schema.NumberFromString.pipe(Schema.decodeTo(PositiveInt), Schema.optional).annotate({
     description: "Maximum number of sessions to return. Defaults to the newest 50 sessions.",
@@ -136,6 +145,7 @@ export const SessionsQuery = Schema.Struct({
   }),
 }).annotate({ identifier: "SessionsQuery" })
 
+/** makeSessionGroup — documented for Open MAGO Kit API/type reference. */
 export const makeSessionGroup = <I extends HttpApiMiddleware.AnyId, S, FormI extends HttpApiMiddleware.AnyId, FormS>(
   sessionLocationMiddleware: Context.Key<I, S>,
   formLocationMiddleware: Context.Key<FormI, FormS>,

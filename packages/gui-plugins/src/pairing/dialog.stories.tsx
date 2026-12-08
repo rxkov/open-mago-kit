@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/pairing/dialog.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, onMount } from "solid-js"
 import { PairingHost, pairingRemote } from "../../../stories/mocks/gui-plugins/pairing"
 import PairingPage from "./page"
@@ -44,8 +50,10 @@ export default {
   args: { localServer: true },
 }
 
+/** Ready — documented for Open MAGO Kit API/type reference. */
 export const Ready = story({ enabled: true })
 
+/** SettingUp — documented for Open MAGO Kit API/type reference. */
 export const SettingUp = story({ enabled: false, holdSetup: true })
 
 /** Turns on remote access and waits for the tunnel to connect before the first code arrives. */
@@ -54,16 +62,20 @@ export const FirstPairing = story({ enabled: false, response: "Tunnel connects s
 /** Try again turns remote access on after the first attempt fails. */
 export const Failed = story({ enabled: false, response: "Remote change fails" })
 
+/** Unavailable — documented for Open MAGO Kit API/type reference. */
 export const Unavailable = story({ enabled: true }, { localServer: false })
 
 /** The first request shows the code loader. Refresh code keeps the previous QR visible until its replacement arrives. */
 export const GeneratingCode = story({ enabled: true, response: "Code arrives slowly" })
 
+/** CodeRequestFailed — documented for Open MAGO Kit API/type reference. */
 export const CodeRequestFailed = story({ enabled: true, response: "Code request fails" })
 
 /** Refresh code fails once, then the same action fetches a replacement from the error state. */
 export const RefreshFailsOnce = story({ enabled: true, response: "Code refresh fails" })
 
+/** ExpiringCode — documented for Open MAGO Kit API/type reference. */
 export const ExpiringCode = story({ enabled: true, expiresIn: 5 })
 
+/** CopyFailsOnce — documented for Open MAGO Kit API/type reference. */
 export const CopyFailsOnce = story({ enabled: true, response: "Copy fails" })

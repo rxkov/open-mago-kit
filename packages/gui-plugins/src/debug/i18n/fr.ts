@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/fr.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "Afficher ou masquer la barre de débogage",
   providerAriaLabel: "Diagnostic des performances du fournisseur",

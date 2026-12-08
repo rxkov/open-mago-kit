@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/r2-sql.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Database } from "bun:sqlite"
 import { Effect, Fiber } from "effect"
 import { TestClock } from "effect/testing"

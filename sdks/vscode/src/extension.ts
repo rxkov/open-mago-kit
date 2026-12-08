@@ -1,10 +1,18 @@
+/**
+ * @file sdks/vscode/src/extension.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // This method is called when your extension is deactivated
+/** deactivate — documented for Open MAGO Kit API/type reference. */
 export function deactivate() {}
 
 import * as vscode from "vscode"
 
 const TERMINAL_NAME = "opencode"
 
+/** activate — documented for Open MAGO Kit API/type reference. */
 export function activate(context: vscode.ExtensionContext) {
   const openNewTerminalDisposable = vscode.commands.registerCommand("opencode.openNewTerminal", async () => {
     await openTerminal()

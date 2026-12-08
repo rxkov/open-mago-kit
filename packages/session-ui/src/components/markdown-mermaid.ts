@@ -1,5 +1,12 @@
+/**
+ * @file packages/session-ui/src/components/markdown-mermaid.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 let sequence = 0
 
+/** renderMermaidSvg — documented for Open MAGO Kit API/type reference. */
 export async function renderMermaidSvg(source: string) {
   const pele = await import("pele/lazy")
 

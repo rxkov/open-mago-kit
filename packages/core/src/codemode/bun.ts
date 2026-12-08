@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/codemode/bun.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as CodeModeBun from "./bun.js"
 
 import { Extension } from "@opencode/codemode"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/plan.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PlanPlugin from "./plan.js"
 
 import { ToolFailure } from "@opencode/ai/effect"
@@ -19,6 +25,7 @@ You remain in Plan mode until the user switches agents. If the user asks you to 
 
 const unselected = `You are no longer the Plan agent, so you are NO LONGER in Plan mode. The previous Plan restrictions no longer apply. Any Plan mode instructions from earlier in this conversation are no longer active.`
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.plan",
   effect: Effect.fn(function* (ctx) {

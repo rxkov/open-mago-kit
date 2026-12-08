@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/diagnostics.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Browser } from "@opencode/plugin-browser/rpc"
 import type { Protocol } from "devtools-protocol"
 import type { Cdp } from "./cdp"
@@ -17,6 +23,7 @@ import {
 
 const levels = ["debug", "info", "warning", "error"] as const
 
+/** createDiagnostics — documented for Open MAGO Kit API/type reference. */
 export function createDiagnostics(cdp: Cdp, displayURL: (url: string) => string, pageContext: (id: number, sessionID?: string) => boolean) {
   const messages: Browser.ConsoleEntry[] = []
   // Every hop by its public id, oldest first.

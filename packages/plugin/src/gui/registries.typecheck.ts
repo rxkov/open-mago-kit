@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/gui/registries.typecheck.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Type-level contract of the registries, checked by `bun typecheck`. Nothing imports this file. Each `@ts-expect-error`
 // fails the typecheck if its line stops being an error.
 import { Plugin } from "./index.js"
@@ -5,6 +11,7 @@ import { CodeBlock, CodeBlockAction, MenuItem, Theme, TitlebarItem } from "./ind
 
 const Fixture = Plugin.define({})
 
+/** menus — documented for Open MAGO Kit API/type reference. */
 export const menus: Plugin.Setup<typeof Fixture> = (ctx) => {
   // Each menu takes its own fields.
   ctx.add(MenuItem, { menu: "session.panel", id: "open", title: "Open", icon: "plus", keybind: "file.open", run() {} })
@@ -34,6 +41,7 @@ export const menus: Plugin.Setup<typeof Fixture> = (ctx) => {
   ctx.add(TitlebarItem, { id: "status", label: "Ready" })
 }
 
+/** codeBlocks — documented for Open MAGO Kit API/type reference. */
 export const codeBlocks: Plugin.Setup<typeof Fixture> = (ctx) => {
   // A render may decline a block, which keeps its code.
   ctx.add(CodeBlock, { languages: ["csv"], render: (props) => (props.code ? props.language : undefined) })
@@ -70,6 +78,7 @@ const file = {
   dark: { seeds },
 }
 
+/** themes — documented for Open MAGO Kit API/type reference. */
 export const themes: Plugin.Setup<typeof Fixture> = (ctx) => {
   ctx.add(Theme, file)
 

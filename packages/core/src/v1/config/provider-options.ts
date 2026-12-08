@@ -1,15 +1,23 @@
+/**
+ * @file packages/core/src/v1/config/provider-options.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigProviderOptionsV1 from "./provider-options.js"
 
 import { isRecord } from "@opencode/util/record"
 
 type Options = Readonly<Record<string, unknown>>
 
+/** ProviderResult — documented for Open MAGO Kit API/type reference. */
 export interface ProviderResult {
   readonly settings: Record<string, unknown>
   readonly headers?: Record<string, string>
   readonly body?: Record<string, unknown>
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export function provider(options: Options): ProviderResult {
   const headers = options.headers
   const body = options.body
@@ -27,6 +35,7 @@ export function provider(options: Options): ProviderResult {
   }
 }
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export function model(options: Options) {
   return { ...options }
 }
@@ -49,6 +58,7 @@ const COMPATIBLE_KEYS = new Set([
   "strictJsonSchema",
 ])
 
+/** compatibleModel — documented for Open MAGO Kit API/type reference. */
 export function compatibleModel(options: Options) {
   const entries = Object.entries(options)
   const body = Object.fromEntries(entries.filter(([key]) => !COMPATIBLE_KEYS.has(key)))

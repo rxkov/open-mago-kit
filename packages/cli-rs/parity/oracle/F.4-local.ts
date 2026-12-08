@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/oracle/F.4-local.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-FILE and P-ORACLE helper for F.4, driven by crates/local/tests/all/interop.rs.
 //
 //   bun F.4-local.ts <ts-root> lock-hold <dir> <key> <staleMs>   acquire, print "acquired", release on a stdin line

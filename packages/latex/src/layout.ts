@@ -1,3 +1,9 @@
+/**
+ * @file packages/latex/src/layout.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { MathCell, MathLayout, MathNode, MathStyle, MathVariant, RenderLatexOptions, SymbolRole } from "./types"
 
 interface Box {
@@ -71,6 +77,7 @@ const subscripts: Readonly<Record<string, string>> = {
   x: "ₓ",
 }
 
+/** layoutMath — documented for Open MAGO Kit API/type reference. */
 export function layoutMath(node: MathNode, options: RenderLatexOptions = {}): MathLayout {
   const context: LayoutContext = {
     displayMode: options.displayMode ?? true,

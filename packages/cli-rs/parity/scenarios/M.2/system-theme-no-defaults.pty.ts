@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.2/system-theme-no-defaults.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The `system` theme under a terminal that reports its palette (Tokyo Night's slots) but not its default colors (no
 // OSC 10 or 11 reply): the theme comes from slots 0 and 7. The text colors show the accents mini derives from the
 // slots, such as the composer's rail in the agent's color (slot 5). Rust once drew that rail in a muted purple: mini

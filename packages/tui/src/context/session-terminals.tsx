@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/context/session-terminals.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PersistentPtyInfo } from "@opencode/client"
 import { createSignal, onCleanup } from "solid-js"
 import { createSimpleContext } from "./helper"
@@ -10,6 +16,7 @@ type SessionTerminalsState = {
   sessions: Record<string, string | null>
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useSessionTerminals, provider: SessionTerminalsProvider } = createSimpleContext({
   name: "SessionTerminals",
   init: () => {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/platform/drag-out.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Platform } from "./platform"
 
 type DragOut = { readonly path: string; readonly text: string }

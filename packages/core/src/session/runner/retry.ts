@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/runner/retry.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionRunnerRetry from "./retry.js"
 
 import { AIError, isRetryable } from "@opencode/ai/effect"
@@ -12,6 +18,7 @@ import { SessionEvent } from "../event.js"
 import { SessionMessage } from "../message.js"
 import { SessionSchema } from "../schema.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { isRetryable }
 
 interface Input {
@@ -23,12 +30,14 @@ interface Input {
   readonly retry: boolean
 }
 
+/** Decision — documented for Open MAGO Kit API/type reference. */
 export interface Decision {
   readonly retry: true
   readonly attempt: number
   readonly delay: number
 }
 
+/** policy — documented for Open MAGO Kit API/type reference. */
 export const policy = (sessionID: SessionSchema.ID) =>
   Effect.gen(function* () {
     const decide = yield* ModelRetry.policy
@@ -54,6 +63,7 @@ export const policy = (sessionID: SessionSchema.ID) =>
       })
   })
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = (bus: Bus.Interface, sessionID: SessionSchema.ID) =>
   Effect.gen(function* () {
     const decide = yield* policy(sessionID)

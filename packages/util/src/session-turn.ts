@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/session-turn.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionTurn from "./session-turn.js"
 
 /** The fields of a session message that turn measurements read. Client session messages satisfy it as they are. */
@@ -14,6 +20,7 @@ export interface Message {
   readonly tokens?: { readonly output: number; readonly reasoning: number }
 }
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export interface Options {
   /** The position of `message` in `messages`. Reactive callers should pass it so the lookup does not read every message. */
   readonly index?: number
@@ -55,6 +62,7 @@ export function tokensPerSecond(messages: readonly Message[], message: Message, 
   return output / (total / 1_000)
 }
 
+/** legacy — documented for Open MAGO Kit API/type reference. */
 export function legacy(messages: readonly Message[]) {
   return !messages.some((message) => message.type === "idle")
 }

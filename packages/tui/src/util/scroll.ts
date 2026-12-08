@@ -1,5 +1,12 @@
+/**
+ * @file packages/tui/src/util/scroll.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { MacOSScrollAccel, type ScrollAcceleration } from "@opentui/core"
 
+/** ScrollConfig — documented for Open MAGO Kit API/type reference. */
 export type ScrollConfig = {
   scroll?: {
     acceleration?: boolean
@@ -7,6 +14,7 @@ export type ScrollConfig = {
   }
 }
 
+/** CustomSpeedScroll — documented for Open MAGO Kit API/type reference. */
 export class CustomSpeedScroll implements ScrollAcceleration {
   constructor(private speed: number) {}
 
@@ -17,6 +25,7 @@ export class CustomSpeedScroll implements ScrollAcceleration {
   reset(): void {}
 }
 
+/** getScrollAcceleration — documented for Open MAGO Kit API/type reference. */
 export function getScrollAcceleration(config?: ScrollConfig): ScrollAcceleration {
   if (config?.scroll?.acceleration) {
     return new MacOSScrollAccel()

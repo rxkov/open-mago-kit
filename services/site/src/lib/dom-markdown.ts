@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/dom-markdown.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { absoluteUrl, blocks, codeFence } from "~/lib/markdown"
 
 const INLINE = new Set([

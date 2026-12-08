@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade3d/settings-rows.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show } from "solid-js"
 import { SettingsSelect } from "../site"
 import {

@@ -1,9 +1,17 @@
+/**
+ * @file packages/app/src/servers/connect/method.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useLanguage } from "@/runtime/i18n/language"
 
+/** ConnectMethod — documented for Open MAGO Kit API/type reference. */
 export type ConnectMethod = "link" | "password"
 
 // Deliberately quiet, like the Console's API key switch: a pairing link is the way in, the password is the fallback.
+/** ConnectMethodSwitch — documented for Open MAGO Kit API/type reference. */
 export function ConnectMethodSwitch(props: {
   method: ConnectMethod
   disabled?: boolean

@@ -1,6 +1,13 @@
+/**
+ * @file packages/core/src/tool/plugin/file-diff.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { FileDiff } from "@opencode/schema/file-diff"
 import { formatPatch, structuredPatch } from "diff"
 
+/** fileDiff — documented for Open MAGO Kit API/type reference. */
 export function fileDiff(
   file: string,
   before: string,

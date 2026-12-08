@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/dev/refresh.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /// <reference types="vite/client" />
 import { createComponent, createSignal, ErrorBoundary, onCleanup, Show, type JSX } from "solid-js"
 import { $$component, $$refresh, type Registry } from "solid-refresh/dist/solid-refresh.mjs"
@@ -6,12 +12,16 @@ import { host } from "@opencode/cli/vite-host"
 
 let overlay: typeof ErrorOverlay
 const [activeError, setActiveError] = createSignal<symbol>()
+/** configureErrorOverlay — documented for Open MAGO Kit API/type reference. */
 export function configureErrorOverlay(component: typeof ErrorOverlay) {
   overlay = component
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { $$context, $$decline, $$registry } from "solid-refresh/dist/solid-refresh.mjs"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { refresh as $$refresh }
+/** export — documented for Open MAGO Kit API/type reference. */
 export { component as $$component }
 
 function refresh(...args: Parameters<typeof $$refresh>) {

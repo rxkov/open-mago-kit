@@ -1,7 +1,14 @@
+/**
+ * @file packages/ui/src/i18n/bs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { dict as en } from "./en"
 
 type Keys = keyof typeof en
 
+/** dict — documented for Open MAGO Kit API/type reference. */
 export const dict = {
   "ui.sessionReview.title": "Promjene sesije",
   "ui.sessionReview.title.git": "Git promjene",

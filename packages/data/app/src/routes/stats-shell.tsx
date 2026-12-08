@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/routes/stats-shell.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { query } from "@solidjs/router"
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js"
 import { ProductLockup } from "../component/product-lockup"
@@ -5,15 +11,20 @@ import { useI18n } from "../context/i18n"
 import { useLanguage } from "../context/language"
 import { route, type Locale } from "../lib/language"
 
+/** HeaderLink — documented for Open MAGO Kit API/type reference. */
 export type HeaderLink = { href: string; label: string }
 
+/** githubLink — documented for Open MAGO Kit API/type reference. */
 export const githubLink = {
   href: "https://github.com/anomalyco/opencode",
   apiHref: "https://api.github.com/repos/anomalyco/opencode",
   fallbackStars: "220K",
 }
+/** themePreferences — documented for Open MAGO Kit API/type reference. */
 export const themePreferences = ["dark", "light", "system"] as const
+/** themeStorageKey — documented for Open MAGO Kit API/type reference. */
 export const themeStorageKey = "opencode:stats-theme"
+/** ThemePreference — documented for Open MAGO Kit API/type reference. */
 export type ThemePreference = (typeof themePreferences)[number]
 
 const compactNumberFormatter = new Intl.NumberFormat("en", {
@@ -22,6 +33,7 @@ const compactNumberFormatter = new Intl.NumberFormat("en", {
   roundingIncrement: 5,
 })
 
+/** getGitHubStars — documented for Open MAGO Kit API/type reference. */
 export const getGitHubStars = query(async () => {
   "use server"
   return fetch(githubLink.apiHref, {
@@ -40,10 +52,12 @@ export const getGitHubStars = query(async () => {
     .catch(() => githubLink.fallbackStars)
 }, "getGitHubStars")
 
+/** isThemePreference — documented for Open MAGO Kit API/type reference. */
 export function isThemePreference(value: string | null): value is ThemePreference {
   return value === "dark" || value === "light" || value === "system"
 }
 
+/** applyThemePreference — documented for Open MAGO Kit API/type reference. */
 export function applyThemePreference(preference: ThemePreference) {
   if (typeof document === "undefined") return
   document.documentElement.dataset.statsTheme = preference
@@ -54,6 +68,7 @@ export function applyThemePreference(preference: ThemePreference) {
   document.documentElement.style.setProperty("color-scheme", preference)
 }
 
+/** Header — documented for Open MAGO Kit API/type reference. */
 export function Header(props: { githubStars: string; links?: readonly HeaderLink[]; brandHref?: string }) {
   const i18n = useI18n()
   const language = useLanguage()
@@ -183,6 +198,7 @@ function OpenCodeMark() {
   )
 }
 
+/** Footer — documented for Open MAGO Kit API/type reference. */
 export function Footer(props: {
   themePreference: ThemePreference
   onThemePreferenceChange: (preference: ThemePreference) => void

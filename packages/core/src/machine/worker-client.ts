@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/machine/worker-client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as WorkerClient from "./worker-client.js"
 
 import { Cause, Deferred, Effect, Queue, Result, Sink, Stream } from "effect"
@@ -210,6 +216,7 @@ export const dial = Effect.fn("WorkerClient.dial")(function* (
   return yield* fromConnection(environmentID, served.connection, options.machine)
 })
 
+/** StdioPipe — documented for Open MAGO Kit API/type reference. */
 export interface StdioPipe {
   readonly stdin: Sink.Sink<void, Uint8Array, unknown, unknown>
   readonly stdout: Stream.Stream<Uint8Array, unknown>

@@ -1,8 +1,15 @@
+/**
+ * @file packages/app/src/shell/mobile-drawer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import Drawer from "@corvu/drawer"
 import type { ParentProps } from "solid-js"
 import { useLanguage } from "@/runtime/i18n/language"
 import "./mobile-drawer.css"
 
+/** MobileDrawer — documented for Open MAGO Kit API/type reference. */
 export function MobileDrawer(
   props: ParentProps<{
     open: boolean
@@ -30,8 +37,10 @@ export function MobileDrawer(
   )
 }
 
+/** MobileDrawerTrigger — documented for Open MAGO Kit API/type reference. */
 export const MobileDrawerTrigger = Drawer.Trigger
 
+/** MobileDrawerContent — documented for Open MAGO Kit API/type reference. */
 export function MobileDrawerContent(props: ParentProps) {
   const language = useLanguage()
 
@@ -48,6 +57,8 @@ export function MobileDrawerContent(props: ParentProps) {
   )
 }
 
+/** MobileDrawerLabel — documented for Open MAGO Kit API/type reference. */
 export const MobileDrawerLabel = Drawer.Label
 
+/** MobileDrawerClose — documented for Open MAGO Kit API/type reference. */
 export const MobileDrawerClose = Drawer.Close

@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/migration-status.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { OpenCode } from "@opencode/client/promise"
 import { useLanguage } from "@opencode/app/desktop"
 import { Loader } from "@opencode/ui/loader"
@@ -16,6 +22,7 @@ import {
 
 type ToastHandle = { id: number; closed: boolean; dispose: (() => void) | undefined }
 
+/** MigrationStatus — documented for Open MAGO Kit API/type reference. */
 export function MigrationStatus(props: { server: ServerReadyData }) {
   const language = useLanguage()
   const initial = createMigrationState()

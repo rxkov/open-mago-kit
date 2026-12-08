@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/lib/app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-APP scenarios (docs/testing.md): one file per scenario, `parity/scenarios/<step>/<name>.app.ts`, with
 // `export default defineApp({...})`. parity/app/scenarios.test.tsx records each one through the TS TUI;
 // crates/tui/tests/all/app.rs replays the recording through the Rust TUI.
@@ -6,19 +12,23 @@ import type { Route } from "./fake-server"
 import type { PtyScript, PtyStep } from "./pty-socket"
 import { records } from "./records"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { Route }
 
+/** Mask — documented for Open MAGO Kit API/type reference. */
 export type Mask = ({ x: number; y: number; width: number; height: number } | { line: string }) & {
   reason: string
 }
 
 // The location the TS TUI runs in, as the fake server's location answers name it.
+/** location — documented for Open MAGO Kit API/type reference. */
 export const location = {
   directory: "/tmp/opencode/packages/tui",
   project: { id: "proj_test", directory: "/tmp/opencode", canonical: "/tmp/opencode" },
 }
 
 // A connected model with a price and a context limit, for a catalog's `model` answer.
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = {
   id: "model",
   modelID: "model",
@@ -34,6 +44,7 @@ export const model = {
 }
 
 // The home prompt's placeholder at the default 100 columns, to the end of the row.
+/** HOME_PLACEHOLDER — documented for Open MAGO Kit API/type reference. */
 export const HOME_PLACEHOLDER = {
   x: 16,
   y: 16,
@@ -44,8 +55,10 @@ export const HOME_PLACEHOLDER = {
 
 // A `parity/deviations/<file>.md` that allows a checkpoint at most `cells` differing cells. With `styleOnly`, only
 // cells whose symbols match: their colors or attributes differ. A checkpoint's deviations add up.
+/** Deviation — documented for Open MAGO Kit API/type reference. */
 export type Deviation = { file: string; cells: number; styleOnly?: boolean }
 
+/** Step — documented for Open MAGO Kit API/type reference. */
 export type Step =
   // Shortcuts in opentui-rust's syntax: "enter", "ctrl+x", "a".
   | { keys: string[] }
@@ -79,6 +92,7 @@ export type Step =
       deviation?: Deviation[]
     }
 
+/** AppScenario — documented for Open MAGO Kit API/type reference. */
 export type AppScenario = {
   width?: number
   height?: number
@@ -108,6 +122,7 @@ export type AppScenario = {
   requests?: { deviation: string }
 }
 
+/** defineApp — documented for Open MAGO Kit API/type reference. */
 export function defineApp(scenario: AppScenario) {
   // A plugin's commands register after the screen settles, and an Enter on a completion that has not listed the typed
   // command yet does nothing, in TS as in Rust (file-browser-flake). With a plugin loaded, a typed `/command` waits
@@ -125,6 +140,7 @@ export function defineApp(scenario: AppScenario) {
 // turns it on. TS's test fixtures (`createAppFixture`, `createTuiResolvedConfig`) default to new designs off and the
 // `opencode-classic` theme since #64988, so recordings also name a theme: the product's default, `opencode`, unless
 // the caller names another. A config that sets the experiment or a theme itself keeps its value.
+/** withNewDesigns — documented for Open MAGO Kit API/type reference. */
 export function withNewDesigns(config: Record<string, unknown>) {
   const experimental = (config.experimental ?? {}) as Record<string, unknown>
   const theme = (config.theme ?? {}) as Record<string, unknown>
@@ -133,6 +149,7 @@ export function withNewDesigns(config: Record<string, unknown>) {
 
 // Wire objects with fixed times, as the server sends them.
 
+/** session — documented for Open MAGO Kit API/type reference. */
 export function session(id: string, title: string, input: { updated?: number; directory?: string } = {}) {
   const updated = input.updated ?? 1
   return {
@@ -146,10 +163,12 @@ export function session(id: string, title: string, input: { updated?: number; di
   }
 }
 
+/** user — documented for Open MAGO Kit API/type reference. */
 export function user(id: string, text: string, created = 1) {
   return { id, type: "user", text, time: { created } }
 }
 
+/** assistant — documented for Open MAGO Kit API/type reference. */
 export function assistant(id: string, content: unknown[] | string, created = 2) {
   return {
     id,
@@ -163,9 +182,11 @@ export function assistant(id: string, content: unknown[] | string, created = 2) 
 }
 
 // The style of a masked cell, on both sides.
+/** MASKED_STYLE — documented for Open MAGO Kit API/type reference. */
 export const MASKED_STYLE = "#00000000 #00000000 0"
 
 // Blanks the masked cells of a fixture. crates/parity/src/app.rs does the same to the Rust capture.
+/** applyMasks — documented for Open MAGO Kit API/type reference. */
 export function applyMasks(fixture: Fixture, masks: Mask[]): Fixture {
   if (masks.length === 0) return fixture
   const symbols = fixture.rows.map((row) => (typeof row === "string" ? [...row] : [...row]))
@@ -213,6 +234,7 @@ export function applyMasks(fixture: Fixture, masks: Mask[]): Fixture {
 }
 
 // The text of a `<name>.app.json` recording: one config key, route, step, socket message, write and read per line.
+/** recordingText — documented for Open MAGO Kit API/type reference. */
 export function recordingText(recording: unknown) {
   return records(recording, [
     "config.*",

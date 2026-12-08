@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Pty from "./pty.js"
 
 import { Schema } from "effect"
@@ -11,6 +17,7 @@ const IDSchema = Schema.String.check(Schema.isStartingWith("pty")).pipe(
   Schema.annotate({ identifier: "Pty.ID" }),
 )
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = IDSchema.pipe(
   statics((schema: typeof IDSchema) => {
     const create = () => schema.make("pty_" + ascending())
@@ -20,8 +27,10 @@ export const ID = IDSchema.pipe(
     }
   }),
 )
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = typeof ID.Type
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Schema.Struct({
   id: ID,
   title: Schema.String,
@@ -32,14 +41,17 @@ export const Info = Schema.Struct({
   pid: NonNegativeInt,
   exitCode: optional(NonNegativeInt),
 }).annotate({ identifier: "Pty" })
+/** Info — documented for Open MAGO Kit API/type reference. */
 export interface Info extends Schema.Schema.Type<typeof Info> {}
 
 const Created = ephemeral({ type: "pty.created", schema: { info: Info } })
 const Updated = ephemeral({ type: "pty.updated", schema: { info: Info } })
 const Exited = ephemeral({ type: "pty.exited", schema: { id: ID, exitCode: NonNegativeInt } })
 const Deleted = ephemeral({ type: "pty.deleted", schema: { id: ID } })
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = { Created, Updated, Exited, Deleted, Definitions: inventory(Created, Updated, Exited, Deleted) }
 
+/** CreateInput — documented for Open MAGO Kit API/type reference. */
 export const CreateInput = Schema.Struct({
   command: optional(Schema.String),
   args: optional(Schema.Array(Schema.String)),
@@ -47,8 +59,10 @@ export const CreateInput = Schema.Struct({
   title: optional(Schema.String),
   env: optional(Schema.Record(Schema.String, Schema.String)),
 })
+/** CreateInput — documented for Open MAGO Kit API/type reference. */
 export interface CreateInput extends Schema.Schema.Type<typeof CreateInput> {}
 
+/** UpdateInput — documented for Open MAGO Kit API/type reference. */
 export const UpdateInput = Schema.Struct({
   title: optional(Schema.String),
   size: optional(
@@ -58,4 +72,5 @@ export const UpdateInput = Schema.Struct({
     }),
   ),
 })
+/** UpdateInput — documented for Open MAGO Kit API/type reference. */
 export interface UpdateInput extends Schema.Schema.Type<typeof UpdateInput> {}

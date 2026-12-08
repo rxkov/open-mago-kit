@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/data-display/project-avatar/animation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { observeReducedMotion, prefersReducedMotion } from "../../motion/reduced"
 import {
   AVATAR_DISPOSED,
@@ -19,6 +25,7 @@ const HOVER_TARGET = 'a, button, [role="menuitem"], [role="option"], [data-title
 // avatar that shows it. Hover is tracked per rendered avatar, on the row or control that contains it, so hovering one
 // row animates only that row's icon even when other rows show the same project. Only a hovered avatar runs an
 // animation loop, and it stops once the icon has eased back to its static frame.
+/** attachGeneratedAvatar — documented for Open MAGO Kit API/type reference. */
 export function attachGeneratedAvatar(canvas: HTMLCanvasElement, icon: () => GeneratedProjectIcon) {
   let state: AvatarAnimationState = INITIAL_AVATAR_ANIMATION_STATE
   const clock = createAvatarClock()

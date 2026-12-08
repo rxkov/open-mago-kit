@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/legal.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { absoluteUrl, blocks, type MarkdownContext } from "~/lib/markdown"
 import { legalHistory, type LegalVersion } from "~/lib/legal/history"
 import { legalSummaries } from "~/lib/legal/summaries"
@@ -9,6 +15,7 @@ import { legalSummaries } from "~/lib/legal/summaries"
  */
 export type LegalNode = string | [tag: string, attributes: Record<string, string>, ...children: LegalNode[]]
 
+/** LegalDocumentContent — documented for Open MAGO Kit API/type reference. */
 export type LegalDocumentContent = {
   path: string
   title: string
@@ -50,6 +57,7 @@ export function legalDate(date: string) {
   })
 }
 
+/** legalMarkdown — documented for Open MAGO Kit API/type reference. */
 export function legalMarkdown(document: LegalDocumentContent, context: MarkdownContext) {
   const page = absoluteUrl(context.route(document.path))
   const href = (value: string) => {

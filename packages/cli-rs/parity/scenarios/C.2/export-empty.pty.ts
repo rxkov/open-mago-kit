@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.2/export-empty.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The export picker with no sessions: "No sessions found", "Done", exit 0.
 import { definePty } from "../../pty/run"
 import { exportRoute, list, location } from "./fixture"

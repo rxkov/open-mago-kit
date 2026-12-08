@@ -1,7 +1,15 @@
+/**
+ * @file services/site/src/component/video-editor/crops.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The frames the site shows each video in. Every one is `object-fit: cover`, centred, so a crop is the centred
 // part of the output with this aspect ratio. Update this list when the site CSS changes.
+/** Crop — documented for Open MAGO Kit API/type reference. */
 export type Crop = { id: string; label: string; ratio: number; css: string }
 
+/** crops — documented for Open MAGO Kit API/type reference. */
 export const crops: Record<"portrait" | "landscape" | "feature", Crop[]> = {
   portrait: [
     {

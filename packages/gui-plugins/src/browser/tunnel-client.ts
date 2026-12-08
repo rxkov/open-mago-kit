@@ -1,21 +1,34 @@
+/**
+ * @file packages/gui-plugins/src/browser/tunnel-client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { WebSocket as NodeWebSocket } from "@effect/platform-node/NodeWS"
 import type { ServerEndpoint } from "@opencode/plugin/gui/main"
 import type { Session } from "@opencode/schema/session"
 import { BrowserTunnelHost, StreamWire } from "@opencode/plugin-browser/experimental/stream"
 import { Predicate } from "effect"
 
+/** TUNNEL_TICKET_HEADER — documented for Open MAGO Kit API/type reference. */
 export const TUNNEL_TICKET_HEADER = "x-opencode-browser-ticket"
 
+/** TUNNEL_SESSION_HEADER — documented for Open MAGO Kit API/type reference. */
 export const TUNNEL_SESSION_HEADER = "x-opencode-browser-session"
 
+/** TUNNEL_CONNECTION_HEADER — documented for Open MAGO Kit API/type reference. */
 export const TUNNEL_CONNECTION_HEADER = "x-opencode-browser-connection"
 
+/** TUNNEL_PROTOCOL_HEADER — documented for Open MAGO Kit API/type reference. */
 export const TUNNEL_PROTOCOL_HEADER = "x-opencode-browser-protocol"
 
+/** TUNNEL_PROTOCOL_VERSION — documented for Open MAGO Kit API/type reference. */
 export const TUNNEL_PROTOCOL_VERSION = 1 as const
 
+/** PREWARM_WAIT_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const PREWARM_WAIT_TIMEOUT_MS = 15_000
 
+/** TunnelUpgradeFailureKind — documented for Open MAGO Kit API/type reference. */
 export type TunnelUpgradeFailureKind = "auth" | "tls" | "blocked" | "protocol" | "ticket" | "transport"
 
 /**

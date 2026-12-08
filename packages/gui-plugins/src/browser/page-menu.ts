@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/page-menu.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ContextMenuParams, MenuItemConstructorOptions } from "electron"
 import { externalAction } from "./address"
 import { destinationOrigin, type Policy } from "./policy"
@@ -33,6 +39,7 @@ type Params = Pick<
   | "dictionarySuggestions"
 >
 
+/** MenuAction — documented for Open MAGO Kit API/type reference. */
 export type MenuAction =
   | {
       type:
@@ -52,6 +59,7 @@ export type MenuAction =
   | { type: "open" | "external" | "address" | "saveImage"; raw: string }
   | { type: "replace" | "language" | "dictionary"; value: string }
 
+/** pageMenu — documented for Open MAGO Kit API/type reference. */
 export function pageMenu(
   params: Params,
   options: {

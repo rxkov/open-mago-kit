@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/P.1/slot.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A plugin in a slot (P.1): a test plugin appends a line to home.footer, under the footer built-in. TS loads it
 // from parity/plugins/slot as a local plugin; Rust registers its twin when OPENCODE_PARITY_PLUGIN is `slot`.
 import { defineApp, HOME_PLACEHOLDER } from "../../lib/app"

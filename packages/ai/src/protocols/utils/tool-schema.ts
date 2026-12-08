@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/utils/tool-schema.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ToolDefinition, type JsonSchema, type LanguageModel, type LLMRequest } from "../../schema/index.js"
 import { isRecord } from "../../utils/record.js"
 import { GeminiJsonSchema } from "./gemini-json-schema.js"
@@ -108,6 +114,7 @@ const tools = (entries: LLMRequest["tools"], model: LanguageModel): LLMRequest["
       : { ...tool, tools: tools(tool.tools, model) },
   )
 
+/** ToolSchemaProjection — documented for Open MAGO Kit API/type reference. */
 export const ToolSchemaProjection = {
   gemini,
   moonshot,

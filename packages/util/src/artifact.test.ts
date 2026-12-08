@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/artifact.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { artifactKind } from "./artifact.js"
 

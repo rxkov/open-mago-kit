@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/composer-touch.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show, createEffect, createMemo, on, onCleanup, onMount } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { ModelSelection } from "@/providers/models/selection"
@@ -295,4 +301,5 @@ export default {
   render: (args: { state: State }) => <TouchStates state={args.state} />,
 }
 
+/** States — documented for Open MAGO Kit API/type reference. */
 export const States = {}

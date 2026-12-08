@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/prompt/traits.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { computePromptTraits } from "../../src/prompt/traits"
 

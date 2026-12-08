@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.8/tab-anchor.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A tab keeps its scroll anchor (V15, `sessionTabs.setScrollAnchor`): a page up in the first session, a second
 // session opened as a tab, and `<leader>1` back to the first, which shows the rows the reader left.
 import { assistant, defineApp, session, user } from "../../lib/app"

@@ -1,8 +1,15 @@
+/**
+ * @file packages/app/e2e/utils/command-palette.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, type Page } from "@playwright/test"
 import { NO_PROVIDER, project, sessionHref } from "./app"
 import { mockOpenCodeServer } from "./mock-server"
 import { APP_READY_TIMEOUT } from "./waits"
 
+/** paletteSession — documented for Open MAGO Kit API/type reference. */
 export const paletteSession = {
   id: "ses_command_palette",
   projectID: "proj_command_palette",
@@ -12,6 +19,7 @@ export const paletteSession = {
 }
 
 // Production builds strip DEV-only warnings (such as duplicate command IDs), so CI cannot observe them here.
+/** captureConsoleWarnings — documented for Open MAGO Kit API/type reference. */
 export function captureConsoleWarnings(page: Page) {
   const warnings: string[] = []
   page.on("console", (message) => {
@@ -25,6 +33,7 @@ export function captureConsoleWarnings(page: Page) {
   return warnings
 }
 
+/** openCommandPalette — documented for Open MAGO Kit API/type reference. */
 export async function openCommandPalette(page: Page, home = false) {
   const mock = await openPaletteWorkspace(page, home)
   await page.keyboard.press("ControlOrMeta+Shift+P")
@@ -36,6 +45,7 @@ export async function openCommandPalette(page: Page, home = false) {
   return { dialog, input, push: mock.push }
 }
 
+/** openPaletteWorkspace — documented for Open MAGO Kit API/type reference. */
 export async function openPaletteWorkspace(page: Page, home = false, sessions = [paletteSession]) {
   const mock = await mockOpenCodeServer(page, {
     directory: paletteSession.directory,

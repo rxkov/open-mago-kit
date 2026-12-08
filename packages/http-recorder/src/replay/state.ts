@@ -1,3 +1,9 @@
+/**
+ * @file packages/http-recorder/src/replay/state.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Exit, HashSet, Ref, Scope, SynchronizedRef } from "effect"
 import type { Interaction } from "../cassette/model.js"
 import type { CassetteNotFoundError, Interface, InvalidCassetteError } from "../cassette/store.js"
@@ -7,6 +13,7 @@ const isCI = () => {
   return value !== undefined && value !== "" && value !== "false" && value !== "0"
 }
 
+/** resolveAutoMode — documented for Open MAGO Kit API/type reference. */
 export const resolveAutoMode = (
   cassette: Interface,
   name: string,
@@ -16,6 +23,7 @@ export const resolveAutoMode = (
     return (yield* cassette.exists(name)) ? "replay" : "record"
   })
 
+/** ReplayState — documented for Open MAGO Kit API/type reference. */
 export interface ReplayState<T> {
   readonly claim: <E>(
     validate: (interaction: T | undefined, index: number, interactions: ReadonlyArray<T>) => Effect.Effect<void, E>,
@@ -24,6 +32,7 @@ export interface ReplayState<T> {
     CassetteNotFoundError | InvalidCassetteError | E
   >
 }
+/** ReplayPoolState — documented for Open MAGO Kit API/type reference. */
 export interface ReplayPoolState<T> {
   readonly claim: <E>(
     select: (interactions: ReadonlyArray<T>, used: HashSet.HashSet<number>) => Effect.Effect<number, E>,
@@ -33,6 +42,7 @@ export interface ReplayPoolState<T> {
   >
 }
 
+/** makeReplayPoolState — documented for Open MAGO Kit API/type reference. */
 export const makeReplayPoolState = <T>(
   cassette: Interface,
   name: string,
@@ -80,6 +90,7 @@ export const makeReplayPoolState = <T>(
     }
   })
 
+/** makeReplayState — documented for Open MAGO Kit API/type reference. */
 export const makeReplayState = <T>(
   cassette: Interface,
   name: string,

@@ -1,9 +1,18 @@
+/**
+ * @file packages/desktop/src/shared/ipc-transport.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { EnableState } from "@opencode/plugin/gui/host"
 
+/** IpcTransportPort — documented for Open MAGO Kit API/type reference. */
 export const IpcTransportPort = "desktop-rpc-port"
 
+/** DragCancelEvent — documented for Open MAGO Kit API/type reference. */
 export const DragCancelEvent = "opencode:drag-cancel"
 
+/** WindowSnapshotChannel — documented for Open MAGO Kit API/type reference. */
 export const WindowSnapshotChannel = "desktop-window-snapshot"
 
 // The main process decodes RPC payloads with the JSON codec, and JSON has no undefined: an
@@ -33,10 +42,12 @@ export type WindowSnapshot = {
 // The namespaces a window reads while its shell mounts. The preload asks for them before the page
 // runs so the first render already has them; mirrors windowStorage() in
 // packages/app/src/runtime/persistence/storage.ts.
+/** storageSnapshotNames — documented for Open MAGO Kit API/type reference. */
 export function storageSnapshotNames(windowID: string) {
   return ["opencode.global.dat", "default.dat", windowDataFile(windowID)]
 }
 
+/** windowDataFile — documented for Open MAGO Kit API/type reference. */
 export function windowDataFile(id: string) {
   return `opencode.window.${id.replace(/[^a-zA-Z0-9._-]/g, "-")}.dat`
 }

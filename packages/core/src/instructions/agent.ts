@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/instructions/agent.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as AgentInstructions from "./agent.js"
 
 import { Agent } from "@opencode/schema/agent"
@@ -13,6 +19,7 @@ const key = Instructions.Key.make("core/agent")
 const codec = Schema.toCodecJson(Selected)
 
 // One key for every agent: switching between two agents with instructions is one update.
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = (agent: Agent.Info): Instructions.List =>
   Instructions.make({
     key,

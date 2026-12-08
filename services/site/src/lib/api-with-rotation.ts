@@ -1,5 +1,12 @@
+/**
+ * @file services/site/src/lib/api-with-rotation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { FREE_MODELS } from "../hooks/useModelRotation";
 import type { GoModel } from "../hooks/useModelRotation";
+/** ApiResponse — documented for Open MAGO Kit API/type reference. */
 export interface ApiResponse<T = any> {
   success: boolean;
   data?: T;
@@ -137,6 +144,7 @@ export async function fetchAvailableModels(
 }
 
 // Helper type for the request body
+/** ChatCompletionBody — documented for Open MAGO Kit API/type reference. */
 export interface ChatCompletionBody {
   model: string;
   messages: { role: string; content: string }[];

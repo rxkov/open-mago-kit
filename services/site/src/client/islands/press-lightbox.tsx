@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/islands/press-lightbox.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, Show } from "solid-js"
 import { Lightbox, type LightboxMedia } from "~/routes/press/media-gallery"
 import { mount } from "../solid"

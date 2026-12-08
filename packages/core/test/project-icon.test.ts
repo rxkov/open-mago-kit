@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/project-icon.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import path from "path"
 import fs from "fs/promises"

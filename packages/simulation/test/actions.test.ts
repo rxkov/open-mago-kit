@@ -1,3 +1,9 @@
+/**
+ * @file packages/simulation/test/actions.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { BoxRenderable, ImageRenderable, NativeImage, TextRenderable } from "@opentui/core"
 import { Effect } from "effect"

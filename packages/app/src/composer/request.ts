@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/request.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { encodeFilePath, getFilename } from "@opencode/util/path"
 import { parseSessionMention } from "@opencode/util/session-mention"
 import { serializePrompt } from "./prompt-parts"
@@ -123,6 +129,7 @@ export function quoteComment(item: QuoteContextItem) {
   return quote
 }
 
+/** buildPromptRequest — documented for Open MAGO Kit API/type reference. */
 export function buildPromptRequest(input: BuildPromptRequestInput): PromptRequest {
   const prompt = serializePrompt(input.prompt)
 

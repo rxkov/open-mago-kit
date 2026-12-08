@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/tools/subagent-row-variants.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TextShimmer } from "@opencode/ui/text-shimmer"
 import { For, type JSX } from "solid-js"
 import { CurrentSessionProviders } from "../storybook/current-session-story"
@@ -105,6 +111,7 @@ function PlainLabel() {
   )
 }
 
+/** Variants — documented for Open MAGO Kit API/type reference. */
 export const Variants = {
   args: { subagents: "separate" },
   argTypes: { subagents: { options: ["separate", "grouped", "hidden"] } },

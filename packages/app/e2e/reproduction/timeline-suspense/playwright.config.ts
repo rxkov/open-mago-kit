@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/reproduction/timeline-suspense/playwright.config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineConfig, devices } from "@playwright/test"
 
 const port = Number(process.env.PLAYWRIGHT_TIMELINE_SUSPENSE_PORT ?? 4317)

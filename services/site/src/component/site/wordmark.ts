@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/wordmark.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { washStartTime } from "./entrance"
 
 // The wordmark's shapes on its 234 × 42 drawing grid. "inner" paths are the counters.
@@ -94,7 +100,9 @@ function timeAt(share: number) {
 // and its corners for the optional node points (each with the share of the entrance at which the
 // outline reaches it). Letters sit every 30 units: 24 wide with a one-module gap.
 const WORD = "opencode"
+/** SLOT — documented for Open MAGO Kit API/type reference. */
 export const SLOT = 30
+/** letters — documented for Open MAGO Kit API/type reference. */
 export const letters = [...WORD].map((char, index) => {
   const own = contours.filter((contour) => contour.letter === index)
   const reached = new Map<string, { point: Point; at: number }>()

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/line-comment-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { SelectedLineRange } from "@pierre/diffs"
 import {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/components-lab.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story("opens a component from the standalone catalog and previews its states", async ({ page }) => {

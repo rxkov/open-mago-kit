@@ -1,11 +1,19 @@
+/**
+ * @file packages/stories/mocks/app/context/layout.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useLocation } from "../../solid-router"
 import { createSignal, type ParentProps } from "solid-js"
 import type { ServerConnection } from "@/runtime/server/registry"
 import type { Project } from "@/runtime/server/types"
 import { requireServerKey } from "@/shell/routes/session"
 
+/** LocalProject — documented for Open MAGO Kit API/type reference. */
 export type LocalProject = Partial<Project> & { worktree: string; expanded?: boolean }
 
+/** LayoutRoute — documented for Open MAGO Kit API/type reference. */
 export type LayoutRoute =
   | { type: "home" }
   | { type: "settings" }
@@ -14,6 +22,7 @@ export type LayoutRoute =
   | { type: "draft"; draftID: string }
   | { type: "session"; sessionId: string; server: ServerConnection.Key }
 
+/** currentRoute — documented for Open MAGO Kit API/type reference. */
 export function currentRoute(pathname: string, search: string): LayoutRoute {
   const parts = pathname.split("/").filter(Boolean)
 
@@ -38,6 +47,7 @@ export function currentRoute(pathname: string, search: string): LayoutRoute {
   return { type: "home" }
 }
 
+/** getProjectAvatarVariant — documented for Open MAGO Kit API/type reference. */
 export function getProjectAvatarVariant(key?: string) {
   if (key === "mint") return "cyan" as const
 
@@ -65,6 +75,7 @@ const [active, setActive] = createSignal<string | undefined>(undefined)
 
 const [sideOpen, setSideOpen] = createSignal(false)
 
+/** useCurrentRoute — documented for Open MAGO Kit API/type reference. */
 export function useCurrentRoute() {
   const location = useLocation()
 
@@ -95,10 +106,12 @@ const view = {
   },
 }
 
+/** LayoutProvider — documented for Open MAGO Kit API/type reference. */
 export function LayoutProvider(props: ParentProps) {
   return props.children
 }
 
+/** useLayout — documented for Open MAGO Kit API/type reference. */
 export function useLayout() {
   const route = useCurrentRoute()
 

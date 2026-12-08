@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.20/working-directory.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The working directory dialog (DLG42, T23): a click on the prompt footer's location opens "Working directory"
 // with "Copy path", "Open folder", and "Workspaces" (`ui/working-directory-actions.tsx`). Escape closes it. No
 // option is chosen: copying and opening reach the system, which the Rust tests cover with a sink.

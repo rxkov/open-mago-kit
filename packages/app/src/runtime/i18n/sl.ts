@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/i18n/sl.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const dict = {
   "session.queue.attachments.two": "Še {{count}} priponki",
   "session.queue.attachments.few": "Še {{count}} priponke",

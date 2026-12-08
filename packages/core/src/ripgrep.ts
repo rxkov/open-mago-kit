@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/ripgrep.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Ripgrep from "./ripgrep.js"
 
 import { Context, Effect, Fiber, Layer, Schema, Stream } from "effect"
@@ -45,18 +51,22 @@ const decodeJsonRecord = Schema.decodeUnknownEffect(Schema.fromJsonString(Schema
 const rawText = (data: typeof RawData.Type) =>
   "text" in data ? data.text : Buffer.from(data.bytes, "base64").toString("utf8")
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export class Error extends Schema.TaggedError<Error>()("Ripgrep.Error", {
   message: Schema.String,
   cause: Schema.optional(Schema.Defect()),
 }) {}
 
+/** InvalidGlobError — documented for Open MAGO Kit API/type reference. */
 export class InvalidGlobError extends Error {}
 
+/** InvalidPatternError — documented for Open MAGO Kit API/type reference. */
 export class InvalidPatternError extends Schema.TaggedError<InvalidPatternError>()("Ripgrep.InvalidPatternError", {
   pattern: Schema.String,
   message: Schema.String,
 }) {}
 
+/** FindInput — documented for Open MAGO Kit API/type reference. */
 export interface FindInput {
   readonly environment: Environment.Interface
   readonly cwd: string
@@ -69,6 +79,7 @@ export interface FindInput {
   readonly onEntry?: (entry: Entry) => Effect.Effect<void>
 }
 
+/** GlobInput — documented for Open MAGO Kit API/type reference. */
 export interface GlobInput {
   readonly environment: Environment.Interface
   readonly cwd: string
@@ -79,6 +90,7 @@ export interface GlobInput {
   readonly signal?: AbortSignal
 }
 
+/** GrepInput — documented for Open MAGO Kit API/type reference. */
 export interface GrepInput {
   readonly environment: Environment.Interface
   readonly cwd: string
@@ -91,12 +103,14 @@ export interface GrepInput {
   readonly signal?: AbortSignal
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly find: (input: FindInput) => Effect.Effect<readonly Entry[], Error>
   readonly glob: (input: GlobInput) => Effect.Effect<readonly Entry[], Error>
   readonly grep: (input: GrepInput) => Effect.Effect<readonly Match[], Error | InvalidPatternError>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Ripgrep") {}
 
 const failure = (message: string, cause?: unknown) => new Error({ message, cause })
@@ -308,4 +322,5 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({ service: Service, layer, deps: [RipgrepBinary.node] })

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/list.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import { List } from "./list"
 
@@ -63,12 +69,16 @@ function NumberList(props: ListArgs & { current?: string; query?: string }) {
   )
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = { render: NumberList }
 
+/** Selected — documented for Open MAGO Kit API/type reference. */
 export const Selected = { render: (props: ListArgs) => <NumberList {...props} current="Two" /> }
 
+/** NoMatches — documented for Open MAGO Kit API/type reference. */
 export const NoMatches = { render: (props: ListArgs) => <NumberList {...props} query="Five" /> }
 
+/** Loading — documented for Open MAGO Kit API/type reference. */
 export const Loading = {
   render: (props: ListArgs) => {
     const load = Promise.withResolvers<string[]>()
@@ -86,6 +96,7 @@ export const Loading = {
   },
 }
 
+/** Grouped — documented for Open MAGO Kit API/type reference. */
 export const Grouped = {
   render: (props: ListArgs) => {
     const items = [
@@ -102,6 +113,7 @@ export const Grouped = {
   },
 }
 
+/** Empty — documented for Open MAGO Kit API/type reference. */
 export const Empty = {
   render: (props: ListArgs) => (
     <List items={[]} key={(item: string) => item} search={props.search}>
@@ -110,6 +122,7 @@ export const Empty = {
   ),
 }
 
+/** LoadFailed — documented for Open MAGO Kit API/type reference. */
 export const LoadFailed = {
   render: (props: ListArgs) => (
     <List items={() => Promise.reject(new Error("offline"))} key={(item: string) => item} search={props.search}>
@@ -118,6 +131,7 @@ export const LoadFailed = {
   ),
 }
 
+/** WithAdd — documented for Open MAGO Kit API/type reference. */
 export const WithAdd = {
   render: (props: ListArgs) => (
     <List
@@ -137,6 +151,7 @@ export const WithAdd = {
   ),
 }
 
+/** Divider — documented for Open MAGO Kit API/type reference. */
 export const Divider = {
   args: { search: false },
   render: (props: ListArgs) => (
@@ -146,6 +161,7 @@ export const Divider = {
   ),
 }
 
+/** ActiveIcon — documented for Open MAGO Kit API/type reference. */
 export const ActiveIcon = {
   args: { search: false },
   render: (props: ListArgs) => (
@@ -155,6 +171,7 @@ export const ActiveIcon = {
   ),
 }
 
+/** NoSearch — documented for Open MAGO Kit API/type reference. */
 export const NoSearch = {
   args: { search: false },
   render: (props: ListArgs) => (
@@ -164,6 +181,7 @@ export const NoSearch = {
   ),
 }
 
+/** SearchOptions — documented for Open MAGO Kit API/type reference. */
 export const SearchOptions = {
   render: (props: ListArgs) => (
     <List
@@ -182,6 +200,7 @@ export const SearchOptions = {
   ),
 }
 
+/** ItemWrapper — documented for Open MAGO Kit API/type reference. */
 export const ItemWrapper = {
   args: { search: false },
   render: (props: ListArgs) => (
@@ -198,6 +217,7 @@ export const ItemWrapper = {
   ),
 }
 
+/** GroupHeader — documented for Open MAGO Kit API/type reference. */
 export const GroupHeader = {
   args: { search: false },
   render: (props: ListArgs) => {

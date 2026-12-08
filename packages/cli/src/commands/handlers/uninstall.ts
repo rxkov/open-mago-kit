@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/uninstall.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { confirm, intro, log, outro, spinner } from "@clack/prompts"
 import { Service } from "@opencode/client/effect/service"
 import { Global } from "@opencode/util/global"

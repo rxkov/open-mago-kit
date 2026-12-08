@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/azure.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Clock, Effect, Equal, FiberHandle, Option, Schema, Semaphore, Stream } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { ChildProcess } from "effect/process"
@@ -55,6 +61,7 @@ const Resources = Schema.Struct({ data: Schema.Array(Schema.Struct({ id: Schema.
 
 type Deployment = { readonly name: string; readonly model: string }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make(
   endpoints = {
     resource: (name: string) => `https://${name}.openai.azure.com/openai`,
@@ -474,6 +481,7 @@ export function make(
   } satisfies PluginInternal.InternalPlugin)
 }
 
+/** AzurePlugin — documented for Open MAGO Kit API/type reference. */
 export const AzurePlugin = make()
 
 function deploymentsKey(

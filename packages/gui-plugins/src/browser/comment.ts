@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/comment.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Browser } from "@opencode/plugin-browser/rpc"
 import { uuid } from "@opencode/util/uuid"
 import { Schema } from "effect"

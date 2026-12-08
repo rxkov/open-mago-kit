@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/electron-builder.config.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { statSync } from "node:fs"
 import { cp, mkdtemp, realpath, rm } from "node:fs/promises"

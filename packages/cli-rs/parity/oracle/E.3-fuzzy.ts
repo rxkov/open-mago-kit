@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/oracle/E.3-fuzzy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-ORACLE for the autocomplete's ranking (`rank` in crates/tui/src/prompt/autocomplete/mod.rs): runs fuzzysort.go
 // exactly as the `options` memo calls it (packages/tui/src/component/prompt/autocomplete.tsx:569-590), with its keys,
 // scoreFn, threshold, and limit, over a corpus of the 244 keybind definitions as `/` commands and `@` mentions.

@@ -1,6 +1,13 @@
+/**
+ * @file packages/simulation/src/control-server.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Fiber, FiberSet, Queue, Stream } from "effect"
 import { SimulationProtocol } from "./protocol"
 
+/** Server — documented for Open MAGO Kit API/type reference. */
 export interface Server {
   readonly url: string
 }
@@ -9,12 +16,14 @@ interface Request {
   readonly id?: string | number | null
 }
 
+/** SocketData — documented for Open MAGO Kit API/type reference. */
 export interface SocketData {
   readonly drive?: true
   attachment?: Fiber.Fiber<void>
   closed?: true
 }
 
+/** Socket — documented for Open MAGO Kit API/type reference. */
 export interface Socket {
   readonly data: SocketData
   readonly send: (message: string) => Effect.Effect<void>
@@ -22,6 +31,7 @@ export interface Socket {
 
 const maxOutboundBytes = 64 * 1024 * 1024
 
+/** start — documented for Open MAGO Kit API/type reference. */
 export function start<RequestType extends Request, Error, Services>(options: {
   readonly endpoint: string
   readonly label: string

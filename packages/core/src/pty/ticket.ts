@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/pty/ticket.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PtyTicket from "./ticket.js"
 
 import type { Workspace } from "@opencode/schema/workspace"
@@ -9,13 +15,16 @@ import { makeGlobalNode } from "@opencode/util/effect/app-node"
 const DEFAULT_TTL = Duration.seconds(60)
 const CAPACITY = 10_000
 
+/** ConnectToken — documented for Open MAGO Kit API/type reference. */
 export const ConnectToken = PtyTicket.ConnectToken
 
 // A ticket authorizes one upgrade to one target: a PTY, or a client MCP connection by client name.
+/** Target — documented for Open MAGO Kit API/type reference. */
 export type Target =
   | { readonly ptyID: Pty.ID; readonly mcpClient?: never }
   | { readonly mcpClient: string; readonly ptyID?: never }
 
+/** Scope — documented for Open MAGO Kit API/type reference. */
 export type Scope = Target & {
   readonly directory?: string
   readonly workspaceID?: Workspace.ID
@@ -27,11 +36,13 @@ type Stored = {
   readonly workspaceID?: Workspace.ID
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   issue(input: Scope): Effect.Effect<typeof ConnectToken.Type>
   consume(input: Scope & { readonly ticket: string }): Effect.Effect<boolean>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/PtyTicket") {}
 
 function stored(scope: Scope): Stored {
@@ -53,6 +64,7 @@ function matches(record: Stored, input: Stored) {
 const noLookup = () => Effect.die(new Error("PtyTicket cache must be used via set/invalidateWhen, never get"))
 
 // Visible for tests so the TTL can be shortened. Production uses `layer` with the default TTL.
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = (ttl: Duration.Input = DEFAULT_TTL) =>
   Effect.gen(function* () {
     const cache = yield* Cache.make<string, Stored>({ capacity: CAPACITY, lookup: noLookup, timeToLive: ttl })
@@ -71,4 +83,5 @@ export const make = (ttl: Duration.Input = DEFAULT_TTL) =>
 
 const layer = Layer.effect(Service, make())
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer: layer, deps: [] })

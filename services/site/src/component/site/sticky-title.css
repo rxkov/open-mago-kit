@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/sticky-title.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* Settings › Sticky title (sticky-title.tsx). The row is the one the product breadcrumb uses: level
    with the logo beside the sidebar, the first row under the top bar on phones. The bar covers the
    window from its top edge to just above the content line, so the page passes under it. The title

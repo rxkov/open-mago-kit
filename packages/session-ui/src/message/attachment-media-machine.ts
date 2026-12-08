@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/message/attachment-media-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PromptAttachment } from "@opencode/client/promise"
 
 /** A media read that never settles shows the failed tile after this long, as file and markdown images do. */
@@ -21,6 +27,7 @@ export type AttachmentMediaState =
   | { readonly status: "failed"; readonly attempt: number; readonly key: string }
   | { readonly status: "disposed" }
 
+/** AttachmentMediaEvent — documented for Open MAGO Kit API/type reference. */
 export type AttachmentMediaEvent =
   | { readonly type: "target.synced"; readonly target: AttachmentMediaTarget }
   | { readonly type: "retry.requested"; readonly target: AttachmentMediaTarget }
@@ -29,6 +36,7 @@ export type AttachmentMediaEvent =
   | { readonly type: "read.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** AttachmentMediaEffect — documented for Open MAGO Kit API/type reference. */
 export type AttachmentMediaEffect =
   | {
       readonly type: "read"
@@ -40,11 +48,13 @@ export type AttachmentMediaEffect =
   /** Aborts the read in flight and clears its timer. */
   | { readonly type: "cancel" }
 
+/** AttachmentMediaTransition — documented for Open MAGO Kit API/type reference. */
 export type AttachmentMediaTransition = {
   readonly state: AttachmentMediaState
   readonly effects: readonly AttachmentMediaEffect[]
 }
 
+/** AttachmentMediaView — documented for Open MAGO Kit API/type reference. */
 export type AttachmentMediaView = {
   readonly status: "idle" | "loading" | "ready" | "failed"
   readonly src: string | undefined
@@ -53,14 +63,19 @@ export type AttachmentMediaView = {
   readonly canRetry: boolean
 }
 
+/** NONE_ATTACHMENT_MEDIA_TARGET — documented for Open MAGO Kit API/type reference. */
 export const NONE_ATTACHMENT_MEDIA_TARGET: AttachmentMediaTarget = Object.freeze({ kind: "none" })
 
+/** UNREADABLE_ATTACHMENT_MEDIA_TARGET — documented for Open MAGO Kit API/type reference. */
 export const UNREADABLE_ATTACHMENT_MEDIA_TARGET: AttachmentMediaTarget = Object.freeze({ kind: "unreadable" })
 
+/** INITIAL_ATTACHMENT_MEDIA_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_ATTACHMENT_MEDIA_STATE: AttachmentMediaState = Object.freeze({ status: "idle", attempt: 0 })
 
+/** DISPOSED_ATTACHMENT_MEDIA_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_ATTACHMENT_MEDIA_STATE: AttachmentMediaState = Object.freeze({ status: "disposed" })
 
+/** DISPOSED_ATTACHMENT_MEDIA_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_ATTACHMENT_MEDIA_EVENT: AttachmentMediaEvent = Object.freeze({ type: "disposed" })
 
 const NO_EFFECTS: readonly AttachmentMediaEffect[] = Object.freeze([])
@@ -69,6 +84,7 @@ const CANCEL_EFFECT: AttachmentMediaEffect = Object.freeze({ type: "cancel" })
 
 const CANCEL: readonly AttachmentMediaEffect[] = Object.freeze([CANCEL_EFFECT])
 
+/** resolveAttachmentMediaTarget — documented for Open MAGO Kit API/type reference. */
 export function resolveAttachmentMediaTarget(
   file: PromptAttachment,
   options: { readonly peekMedia?: (uri: string, mime: string) => string | undefined; readonly hasReader: boolean },
@@ -128,6 +144,7 @@ export function resolveToolImageTarget(
   return { kind: "remote", key: `tool:${image.callID}:${image.index}`, uri: image.uri, mime: image.mime }
 }
 
+/** transitionAttachmentMedia — documented for Open MAGO Kit API/type reference. */
 export function transitionAttachmentMedia(
   state: AttachmentMediaState,
   event: AttachmentMediaEvent,
@@ -157,6 +174,7 @@ export function transitionAttachmentMedia(
   return { state: { status: "failed", attempt: state.attempt, key: state.key }, effects: CANCEL }
 }
 
+/** viewAttachmentMedia — documented for Open MAGO Kit API/type reference. */
 export function viewAttachmentMedia(state: AttachmentMediaState, target: AttachmentMediaTarget): AttachmentMediaView {
   if (target.kind === "none") return IDLE_VIEW
 

@@ -1,9 +1,16 @@
+/**
+ * @file packages/desktop/src/renderer/startup/splash.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Splash } from "@opencode/ui/logo"
 import { Wordmark } from "@opencode/ui/wordmark"
 import type { Platform } from "@opencode/app/desktop"
 import { onCleanup, onMount, Show } from "solid-js"
 import "./splash.css"
 
+/** LoadingSplash — documented for Open MAGO Kit API/type reference. */
 export function LoadingSplash(props: {
   deep: boolean
   firstLaunch: boolean

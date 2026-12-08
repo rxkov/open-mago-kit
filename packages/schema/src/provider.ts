@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/provider.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Provider from "./provider.js"
 
 import { Effect, Schema } from "effect"
@@ -6,6 +12,7 @@ import { ProviderCompatibility } from "./model-compatibility.js"
 import { optional, statics } from "./schema.js"
 import { ephemeral, inventory } from "./event.js"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Schema.String.pipe(
   Schema.brand("Provider.ID"),
   Schema.annotate({ identifier: "Provider.ID" }),
@@ -24,33 +31,43 @@ export const ID = Schema.String.pipe(
     gitlab: schema.make("gitlab"),
   })),
 )
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = typeof ID.Type
 
 const Updated = ephemeral({ type: "provider.updated", schema: {} })
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = { Updated, Definitions: inventory(Updated) }
 
+/** Package — documented for Open MAGO Kit API/type reference. */
 export const Package = Schema.String
+/** Package — documented for Open MAGO Kit API/type reference. */
 export type Package = typeof Package.Type
 
+/** Activation — documented for Open MAGO Kit API/type reference. */
 export const Activation = Schema.Literals(["auto", "enabled", "disabled"])
+/** Activation — documented for Open MAGO Kit API/type reference. */
 export type Activation = typeof Activation.Type
 
+/** Compaction — documented for Open MAGO Kit API/type reference. */
 export const Compaction = Schema.Union([
   Schema.Struct({ type: Schema.Literal("summary") }),
   Schema.Struct({ type: Schema.Literal("native") }),
 ])
   .pipe(Schema.toTaggedUnion("type"))
   .annotate({ identifier: "Provider.Compaction" })
+/** Compaction — documented for Open MAGO Kit API/type reference. */
 export type Compaction = typeof Compaction.Type
 
 /** "websocket" on a route without a WebSocket channel warns and falls back to HTTP. */
 export const Transport = Schema.Literals(["http", "websocket"]).annotate({ identifier: "Provider.Transport" })
+/** Transport — documented for Open MAGO Kit API/type reference. */
 export type Transport = typeof Transport.Type
 
 /** Prompt-cache lifetime such as "5m", "30m", "1h" or "24h", in models.dev's duration format. */
 export const CacheTTL = Schema.TemplateLiteral([Schema.Number, Schema.Literals(["ms", "s", "m", "h", "d"])])
   .check(Schema.isPattern(/^\d+(ms|s|m|h|d)$/))
   .annotate({ identifier: "Provider.CacheTTL" })
+/** CacheTTL — documented for Open MAGO Kit API/type reference. */
 export type CacheTTL = typeof CacheTTL.Type
 
 /** Keep-alive requests for this provider's or model's sessions; overrides the top-level `warming`. */
@@ -64,6 +81,7 @@ export const CacheWarming = Schema.Union([
     duration: Schema.String.pipe(optional).annotate({ description: 'Duration such as "30 minutes"' }),
   }),
 ]).annotate({ identifier: "Provider.CacheWarming" })
+/** CacheWarming — documented for Open MAGO Kit API/type reference. */
 export type CacheWarming = typeof CacheWarming.Type
 
 /** Prompt-cache settings. `ttl` is sent to the provider as given; each provider accepts its own set. */
@@ -71,10 +89,12 @@ export const Cache = Schema.Struct({
   ttl: CacheTTL.pipe(optional),
   warming: CacheWarming.pipe(optional),
 }).annotate({ identifier: "Provider.Cache" })
+/** Cache — documented for Open MAGO Kit API/type reference. */
 export type Cache = typeof Cache.Type
 
 /** HTTP request body compression; only endpoints known to decode it should enable it. */
 export const Encoding = Schema.Literals(["zstd", "gzip", "none"]).annotate({ identifier: "Provider.Encoding" })
+/** Encoding — documented for Open MAGO Kit API/type reference. */
 export type Encoding = typeof Encoding.Type
 
 const Timeout = Schema.Union([Schema.Finite, Schema.Literal(false)]).pipe(optional)
@@ -85,9 +105,11 @@ export const Tls = Schema.Struct({
   key: Schema.String.annotate({ description: "PEM private key, usually `{file:/path/to/client.key}`" }),
   passphrase: Schema.String.pipe(optional).annotate({ description: "Passphrase for an encrypted private key" }),
 }).annotate({ identifier: "Provider.Tls" })
+/** Tls — documented for Open MAGO Kit API/type reference. */
 export type Tls = typeof Tls.Type
 
 // The named fields are the settings OpenCode reads itself; every other key is a provider option for the provider package.
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export const Settings = Schema.StructWithRest(
   Schema.Struct({
     timeout: Timeout,
@@ -101,22 +123,28 @@ export const Settings = Schema.StructWithRest(
   }),
   [Schema.Record(Schema.String, Schema.Any)],
 ).annotate({ identifier: "Provider.Settings" })
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = typeof Settings.Type
 
+/** Overlays — documented for Open MAGO Kit API/type reference. */
 export const Overlays = {
   settings: Settings.pipe(optional),
   headers: Schema.Record(Schema.String, Schema.String).pipe(optional),
   body: Schema.Record(Schema.String, Schema.Any).pipe(optional),
 }
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export interface Request extends Schema.Schema.Type<typeof Request> {}
+/** Request — documented for Open MAGO Kit API/type reference. */
 export const Request = Schema.Struct({
   settings: Settings.pipe(Schema.withConstructorDefault(Effect.succeed({}))),
   headers: Schema.Record(Schema.String, Schema.String),
   body: Schema.Record(Schema.String, Schema.Any),
 }).annotate({ identifier: "Provider.Request" })
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export interface Info extends Schema.Schema.Type<typeof Info> {}
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Schema.Struct({
   id: ID,
   canonical: ID.pipe(optional),

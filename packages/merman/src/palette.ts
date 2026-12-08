@@ -1,6 +1,13 @@
+/**
+ * @file packages/merman/src/palette.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA } from "@opentui/core"
 import { blendColor } from "./core/color/style.js"
 
+/** OpenCodeDiagramPaletteInput — documented for Open MAGO Kit API/type reference. */
 export interface OpenCodeDiagramPaletteInput {
   readonly text: RGBA
   readonly subdued: RGBA
@@ -14,8 +21,10 @@ export interface OpenCodeDiagramPaletteInput {
   }
 }
 
+/** OpenCodeDiagramPalette — documented for Open MAGO Kit API/type reference. */
 export type OpenCodeDiagramPalette = ReturnType<typeof createOpenCodeDiagramPalette>
 
+/** createOpenCodeDiagramPalette — documented for Open MAGO Kit API/type reference. */
 export function createOpenCodeDiagramPalette(input: OpenCodeDiagramPaletteInput) {
   const secondary = blendColor(input.text, input.subdued, 0.5)
   const muted = blendColor(input.text, input.subdued, 0.7)
@@ -43,6 +52,7 @@ export function createOpenCodeDiagramPalette(input: OpenCodeDiagramPaletteInput)
   }
 }
 
+/** resolveOpenCodeDiagramPalette — documented for Open MAGO Kit API/type reference. */
 export function resolveOpenCodeDiagramPalette(
   theme: {
     readonly text: {

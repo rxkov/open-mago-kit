@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/src/workspaces/files/content-cache.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileContent } from "@opencode/plugin/gui"
 
 const MAX_FILE_CONTENT_ENTRIES = 40
 
 const MAX_FILE_CONTENT_BYTES = 20 * 1024 * 1024
 
+/** approxBytes — documented for Open MAGO Kit API/type reference. */
 export function approxBytes(content: FileContent) {
   const patchBytes =
     content.patch?.hunks.reduce((sum, hunk) => {
@@ -18,6 +25,7 @@ export function approxBytes(content: FileContent) {
 
 // One file provider's content budget, in recency order. Each provider owns one, so a provider that resets or evicts
 // never touches another provider's accounting.
+/** createFileContentCache — documented for Open MAGO Kit API/type reference. */
 export function createFileContentCache() {
   const lru = new Map<string, number>()
   let total = 0

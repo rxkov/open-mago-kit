@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/worktree.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Git } from "@opencode/core/git"
 import { Worktree } from "@opencode/core/worktree"
 import { Project } from "@opencode/core/project"
@@ -7,6 +13,7 @@ import { Effect } from "effect"
 import { HttpApiBuilder, HttpApiSchema } from "effect/http-api"
 import { Api } from "../api"
 
+/** WorktreeHandler — documented for Open MAGO Kit API/type reference. */
 export const WorktreeHandler = HttpApiBuilder.group(Api, "server.worktree", (handlers) =>
   Effect.gen(function* () {
     const worktrees = yield* Worktree.Service

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/command.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionCommand from "./command.js"
 
 import type { PromptInput } from "@opencode/schema/prompt-input"
@@ -8,6 +14,7 @@ import { Command } from "../command.js"
 import { Instance } from "../instance/service.js"
 import { Plugin } from "../plugin/service.js"
 
+/** execute — documented for Open MAGO Kit API/type reference. */
 export const execute = Effect.fn("SessionCommand.execute")(function* (input: {
   session: Session.Info
   command: string

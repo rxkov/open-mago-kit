@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/snapshot.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Snapshot from "./snapshot.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -14,33 +20,40 @@ import { ID } from "@opencode/schema/snapshot"
 import { Hash } from "@opencode/util/hash"
 import { State } from "./state.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { ID }
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export class Error extends Schema.TaggedError<Error>()("Snapshot.Error", {
   operation: Schema.Literals(["capture", "files", "diff", "restore"]),
   message: Schema.String,
   cause: Schema.optional(Schema.Defect()),
 }) {}
 
+/** CompareInput — documented for Open MAGO Kit API/type reference. */
 export interface CompareInput {
   readonly from: ID
   readonly to: ID
 }
 
+/** DiffInput — documented for Open MAGO Kit API/type reference. */
 export interface DiffInput extends CompareInput {
   readonly context?: number
   readonly paths?: readonly RelativePath[]
 }
 
+/** RestoreInput — documented for Open MAGO Kit API/type reference. */
 export interface RestoreInput {
   /** Paths are relative to the project root. */
   readonly files: ReadonlyMap<RelativePath, ID>
 }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export type Editor = {
   configure: (enabled: boolean) => void
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   /**
    * Capture the current Location-scoped filesystem state as a content-addressed
@@ -68,6 +81,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly restore: (input: RestoreInput) => Effect.Effect<void, Error>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Snapshot") {}
 
 const noop: Interface = {
@@ -232,12 +246,14 @@ const layer = Layer.effect(
   }).pipe(Effect.withSpan("Snapshot.boot")),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,
   deps: [Environment.node, FSUtil.node, Git.node, Global.node, Location.node],
 })
 
+/** noopLayer — documented for Open MAGO Kit API/type reference. */
 export const noopLayer = Layer.succeed(Service, Service.of(noop))
 
 function failure(operation: Error["operation"], cause: unknown) {

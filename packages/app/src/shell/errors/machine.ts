@@ -1,9 +1,17 @@
+/**
+ * @file packages/app/src/shell/errors/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { UpdaterState } from "@opencode/plugin/gui/updater"
 
 // Main bounds its own update check; this covers a bridge that never answers after the crash.
+/** ERROR_ACTION_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const ERROR_ACTION_TIMEOUT_MS = 30_000
 
 // Export Logs waits this long for the crash to reach the log before it exports anyway.
+/** FATAL_RECORD_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const FATAL_RECORD_TIMEOUT_MS = 2_000
 
 /** Whether the crash reached the main-process log: `pending` until it has, so Export Logs records it first. */
@@ -31,6 +39,7 @@ export type ErrorPageState =
   | (ErrorPageFields & { readonly status: "failed"; readonly error: string })
   | { readonly status: "disposed" }
 
+/** ErrorPageEvent — documented for Open MAGO Kit API/type reference. */
 export type ErrorPageEvent =
   /** The page shows an error: on mount, and again when the boundary passes a new one. */
   | { readonly type: "error.presented" }
@@ -46,6 +55,7 @@ export type ErrorPageEvent =
   | { readonly type: "action.timed-out"; readonly attempt: number; readonly error: string }
   | { readonly type: "disposed" }
 
+/** ErrorPageEffect — documented for Open MAGO Kit API/type reference. */
 export type ErrorPageEffect =
   | { readonly type: "fatal.record"; readonly attempt: number; readonly timeoutMs: number }
   | { readonly type: "sentry.capture" }
@@ -60,11 +70,13 @@ export type ErrorPageEffect =
       readonly recordTimeoutMs: number
     }
 
+/** ErrorPageTransition — documented for Open MAGO Kit API/type reference. */
 export type ErrorPageTransition = {
   readonly state: ErrorPageState
   readonly effects: readonly ErrorPageEffect[]
 }
 
+/** INITIAL_ERROR_PAGE_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_ERROR_PAGE_STATE: ErrorPageState = Object.freeze({
   status: "idle",
   attempt: 0,
@@ -77,6 +89,7 @@ const DISPOSED: ErrorPageState = Object.freeze({ status: "disposed" })
 
 const NONE: readonly ErrorPageEffect[] = []
 
+/** transitionErrorPage — documented for Open MAGO Kit API/type reference. */
 export function transitionErrorPage(state: ErrorPageState, event: ErrorPageEvent): ErrorPageTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -127,42 +140,52 @@ export function transitionErrorPage(state: ErrorPageState, event: ErrorPageEvent
   return { state: { ...fields(state), status: "failed", error: event.error }, effects: NONE }
 }
 
+/** selectCanReport — documented for Open MAGO Kit API/type reference. */
 export function selectCanReport(state: ErrorPageState) {
   return state.status !== "disposed" && state.report !== "unavailable"
 }
 
+/** selectReported — documented for Open MAGO Kit API/type reference. */
 export function selectReported(state: ErrorPageState) {
   return state.status !== "disposed" && state.report === "reported"
 }
 
+/** selectReportDisabled — documented for Open MAGO Kit API/type reference. */
 export function selectReportDisabled(state: ErrorPageState) {
   return state.status === "disposed" || state.report !== "ready"
 }
 
+/** selectExportDisabled — documented for Open MAGO Kit API/type reference. */
 export function selectExportDisabled(state: ErrorPageState) {
   return state.status === "disposed" || isBusy(state)
 }
 
+/** selectUpdateVersion — documented for Open MAGO Kit API/type reference. */
 export function selectUpdateVersion(updater: UpdaterState | undefined) {
   return updater?.status === "ready" || updater?.status === "download-required" ? updater.version : undefined
 }
 
+/** selectCheckingUpdates — documented for Open MAGO Kit API/type reference. */
 export function selectCheckingUpdates(state: ErrorPageState, updater: UpdaterState | undefined) {
   return state.status === "checking" || updater?.status === "checking"
 }
 
+/** selectCheckUpdatesDisabled — documented for Open MAGO Kit API/type reference. */
 export function selectCheckUpdatesDisabled(state: ErrorPageState, updater: UpdaterState | undefined) {
   return state.status === "disposed" || isBusy(state) || isUpdaterBusy(updater)
 }
 
+/** selectInstallUpdateDisabled — documented for Open MAGO Kit API/type reference. */
 export function selectInstallUpdateDisabled(state: ErrorPageState, updater: UpdaterState | undefined) {
   return state.status === "disposed" || isBusy(state) || updater?.status === "installing"
 }
 
+/** selectActionError — documented for Open MAGO Kit API/type reference. */
 export function selectActionError(state: ErrorPageState) {
   return state.status === "failed" ? state.error : undefined
 }
 
+/** isUpdaterBusy — documented for Open MAGO Kit API/type reference. */
 export function isUpdaterBusy(updater: UpdaterState | undefined) {
   return updater?.status === "checking" || updater?.status === "downloading" || updater?.status === "installing"
 }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/startup.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, onCleanup, untrack } from "solid-js"
 import type { Bridge } from "@opencode/plugin/gui/host"
 import {

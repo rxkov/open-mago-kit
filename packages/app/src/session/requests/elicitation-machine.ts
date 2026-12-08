@@ -1,11 +1,20 @@
+/**
+ * @file packages/app/src/session/requests/elicitation-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FormAnswer, FormInfo, FormValue } from "@opencode/client/promise"
 
 // A reply or dismissal that never settles gives the dock back after this long, so it cannot stay disabled forever.
+/** ELICITATION_REQUEST_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const ELICITATION_REQUEST_TIMEOUT_MS = 30_000
 
+/** ElicitationField — documented for Open MAGO Kit API/type reference. */
 export type ElicitationField = FormInfo["fields"][number]
 
 // Number inputs keep their raw text so a half-typed value such as "-" is not discarded.
+/** ElicitationDraft — documented for Open MAGO Kit API/type reference. */
 export type ElicitationDraft = {
   readonly text: Readonly<Record<string, string>>
   readonly number: Readonly<Record<string, string>>
@@ -13,8 +22,10 @@ export type ElicitationDraft = {
   readonly list: Readonly<Record<string, readonly string[]>>
 }
 
+/** ElicitationAction — documented for Open MAGO Kit API/type reference. */
 export type ElicitationAction = { readonly type: "reply"; readonly answer: FormAnswer } | { readonly type: "cancel" }
 
+/** ElicitationDockState — documented for Open MAGO Kit API/type reference. */
 export type ElicitationDockState =
   | { readonly status: "answering"; readonly attempt: number; readonly draft: ElicitationDraft }
   | {
@@ -27,6 +38,7 @@ export type ElicitationDockState =
   // `unsent` is the draft of a reply still in flight when the dock went away, kept until the reply settles.
   | { readonly status: "disposed"; readonly attempt: number; readonly unsent: ElicitationDraft | undefined }
 
+/** ElicitationDockEvent — documented for Open MAGO Kit API/type reference. */
 export type ElicitationDockEvent =
   | { readonly type: "text.set"; readonly key: string; readonly value: string }
   | { readonly type: "number.set"; readonly key: string; readonly value: string }
@@ -40,6 +52,7 @@ export type ElicitationDockEvent =
   | { readonly type: "resolved" }
   | { readonly type: "disposed" }
 
+/** ElicitationDockEffect — documented for Open MAGO Kit API/type reference. */
 export type ElicitationDockEffect =
   | { readonly type: "notify.submit" }
   | { readonly type: "cache.save"; readonly draft: ElicitationDraft }
@@ -49,6 +62,7 @@ export type ElicitationDockEffect =
   | { readonly type: "timeout.clear" }
   | { readonly type: "toast.fail"; readonly error?: string }
 
+/** ElicitationDockTransition — documented for Open MAGO Kit API/type reference. */
 export type ElicitationDockTransition = {
   readonly state: ElicitationDockState
   readonly effects: readonly ElicitationDockEffect[]
@@ -61,11 +75,13 @@ const EMPTY_DRAFT: ElicitationDraft = Object.freeze({
   list: Object.freeze({}),
 })
 
+/** elicitationFields — documented for Open MAGO Kit API/type reference. */
 export function elicitationFields(fields: readonly ElicitationField[]) {
   return fields.filter((field) => !("hidden" in field && field.hidden))
 }
 
 // Field defaults, overlaid by the draft a previous mount of the dock left behind.
+/** createElicitationDockState — documented for Open MAGO Kit API/type reference. */
 export function createElicitationDockState(
   fields: readonly ElicitationField[],
   cached?: ElicitationDraft,
@@ -106,6 +122,7 @@ export function createElicitationDockState(
   }
 }
 
+/** transitionElicitationDock — documented for Open MAGO Kit API/type reference. */
 export function transitionElicitationDock(
   state: ElicitationDockState,
   event: ElicitationDockEvent,
@@ -239,10 +256,12 @@ export function isElicitationBusy(state: ElicitationDockState) {
   return state.status !== "answering"
 }
 
+/** selectElicitationDraft — documented for Open MAGO Kit API/type reference. */
 export function selectElicitationDraft(state: ElicitationDockState) {
   return state.status === "disposed" ? (state.unsent ?? EMPTY_DRAFT) : state.draft
 }
 
+/** buildElicitationAnswer — documented for Open MAGO Kit API/type reference. */
 export function buildElicitationAnswer(fields: readonly ElicitationField[], draft: ElicitationDraft): FormAnswer {
   return Object.fromEntries(
     elicitationFields(fields).flatMap((field): Array<[string, FormValue]> => {

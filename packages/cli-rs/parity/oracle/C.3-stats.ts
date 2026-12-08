@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/oracle/C.3-stats.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-ORACLE for C.3: `activityCalendar` and the `stats` command's `renderStats` over fixed inputs. Writes
 // parity/fixtures/C.3/stats.json; the tests in crates/cli/src/commands/stats.rs evaluate the Rust ports
 // on the same inputs and compare.

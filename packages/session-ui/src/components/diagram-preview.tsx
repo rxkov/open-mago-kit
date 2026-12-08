@@ -1,8 +1,15 @@
+/**
+ * @file packages/session-ui/src/components/diagram-preview.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useDialog } from "@opencode/ui/context/dialog"
 import { DiagramPreview } from "@opencode/ui/diagram-preview"
 
 // Opens a rendered Mermaid diagram maximized when its button is pressed. The preview gets its own copy, so the diagram
 // in the message stays where it is, and keeps updating while it streams.
+/** createDiagramPreview — documented for Open MAGO Kit API/type reference. */
 export function createDiagramPreview() {
   const dialog = useDialog()
 

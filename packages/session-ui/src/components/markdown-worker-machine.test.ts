@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-worker-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   EMPTY_WORKER_EFFECTS,

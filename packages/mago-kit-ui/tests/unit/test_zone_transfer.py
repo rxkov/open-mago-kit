@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_zone_transfer.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from recon.zone_transfer import attempt_zone_transfer
 
 

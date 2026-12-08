@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/requests/elicitation-controller.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, onCleanup, runWithOwner, untrack } from "solid-js"
 import type { FormInfo, LocationRef } from "@opencode/client/promise"
 import type { Data } from "@opencode/client/solid"
@@ -22,6 +28,7 @@ const ELICITATION_CACHE_LIMIT = 100
 // away never come back to read theirs, so the oldest give way past the limit.
 const drafts = new Map<string, ElicitationDraft>()
 
+/** elicitationCache — documented for Open MAGO Kit API/type reference. */
 export const elicitationCache = {
   get: (key: string) => drafts.get(key),
   set(key: string, draft: ElicitationDraft) {
@@ -38,6 +45,7 @@ export const elicitationCache = {
 
 // The fields, answers and reply of one MCP elicitation dock. The data layer sends the reply: it addresses Location
 // elicitations by directory, counts a form already settled elsewhere as sent, and drops the answered form from the list.
+/** createElicitationDock — documented for Open MAGO Kit API/type reference. */
 export function createElicitationDock(input: {
   sdk: Pick<ServerSDK, "scope" | "event">
   forms: Pick<Data["session"]["form"], "reply" | "cancel">

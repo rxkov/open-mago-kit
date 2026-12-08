@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/progress.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Progress, type ProgressProps } from "./progress"
 
 const docs = `### Overview
@@ -55,8 +61,10 @@ export default {
   },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {}
 
+/** NoLabel — documented for Open MAGO Kit API/type reference. */
 export const NoLabel = {
   args: {
     children: "",
@@ -66,4 +74,5 @@ export const NoLabel = {
   },
 }
 
+/** Indeterminate — documented for Open MAGO Kit API/type reference. */
 export const Indeterminate = { args: { children: "Loading", indeterminate: true, showValueLabel: false } }

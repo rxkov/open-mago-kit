@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/ssh/dialog.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from "@opencode/ui/dialog"
 import { Divider } from "@opencode/ui/divider"
@@ -18,8 +24,10 @@ import {
 import { sshName } from "./name"
 import type { SshController } from "./state"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { default as css } from "./ssh.css?inline"
 
+/** DialogSsh — documented for Open MAGO Kit API/type reference. */
 export function DialogSsh(props: {
   ssh: SshController
   config?: SshConfig

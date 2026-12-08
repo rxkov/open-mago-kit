@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/turn-diffs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileDiffInfo } from "@opencode/client/promise"
 import type { TurnDiffInput } from "@opencode/session-ui/context"
 import { createSignal, onCleanup, untrack } from "solid-js"

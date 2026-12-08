@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_ioc_export.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 import json
 
 from intel.ioc_export import export_iocs

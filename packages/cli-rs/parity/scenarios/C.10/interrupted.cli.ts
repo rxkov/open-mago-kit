@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/interrupted.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // An interruption the user did not ask for is an error.
 import { defineCli } from "../../cli/run"
 import { event, nowMask, server, textStep } from "./fixture"

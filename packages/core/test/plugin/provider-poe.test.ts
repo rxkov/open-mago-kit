@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider-poe.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ai } from "@opencode/ai/effect"
 import { LLMClient, RequestExecutor } from "@opencode/ai/route"
 import { Credential } from "@opencode/core/credential"

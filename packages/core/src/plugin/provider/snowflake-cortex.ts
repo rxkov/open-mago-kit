@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/snowflake-cortex.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { define } from "@opencode/plugin/effect/plugin"
 import { Form } from "@opencode/schema/form"
 import { Clock, Deferred, Effect, Exit, Option, Schema } from "effect"
@@ -35,6 +41,7 @@ const decodeError = Schema.decodeUnknownOption(
   ),
 )
 
+/** SnowflakeCortexPlugin — documented for Open MAGO Kit API/type reference. */
 export const SnowflakeCortexPlugin = define({
   id: "opencode.provider.snowflake.cortex",
   effect: Effect.fn(function* (ctx) {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/updater-install.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeServices } from "@effect/platform-node"
 import { EffectFlock } from "@opencode/util/effect-flock"
 import { LayerNode } from "@opencode/util/effect/layer-node"

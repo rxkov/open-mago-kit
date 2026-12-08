@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/focus.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   createComputed,
   createContext,
@@ -24,11 +30,13 @@ type ComposerSurface = {
   editable?: Accessor<boolean>
 }
 
+/** ComposerFocus — documented for Open MAGO Kit API/type reference. */
 export type ComposerFocus = ReturnType<typeof createComposerFocus>
 
 const ComposerFocusContext = createContext<ComposerFocus>()
 
 // One machine for the session route, so focus outlives the pending composer until the session composer mounts.
+/** ComposerFocusProvider — documented for Open MAGO Kit API/type reference. */
 export function ComposerFocusProvider(props: ParentProps<{ sessionID: string }>) {
   const focus = createComposerFocus()
 
@@ -39,6 +47,7 @@ export function ComposerFocusProvider(props: ParentProps<{ sessionID: string }>)
 }
 
 // Outside the session route (stories), a session composer focuses itself as it does when a session opens.
+/** useComposerFocus — documented for Open MAGO Kit API/type reference. */
 export function useComposerFocus(sessionID: string) {
   const routed = useContext(ComposerFocusContext)
 
@@ -51,6 +60,7 @@ export function useComposerFocus(sessionID: string) {
 
 // The tab link that opened the session passes focus on, unless it sits in a dialog, such as the mobile tabs drawer
 // reopened before the composer.
+/** isTitlebarTabLink — documented for Open MAGO Kit API/type reference. */
 export function isTitlebarTabLink(element: Element) {
   return element.matches("[data-titlebar-tab-link]") && !element.closest('[role="dialog"]')
 }

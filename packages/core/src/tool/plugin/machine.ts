@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as MachineTools from "./machine.js"
 
 import type { Context } from "@opencode/plugin/effect/plugin"
@@ -35,6 +41,7 @@ const UnforwardInput = Schema.Struct({
 })
 const UnforwardOutput = Schema.Struct({ removed: Schema.Boolean })
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.machine",
   effect: Effect.fn("MachineTools.Plugin")(function* (ctx: Context) {

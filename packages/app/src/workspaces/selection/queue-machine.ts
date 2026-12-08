@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/selection/queue-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type TaskPriority = "user" | "background"
 
 /**
@@ -13,6 +19,7 @@ export type PriorityQueueState =
       readonly background: readonly string[]
     }
 
+/** PriorityQueueEvent — documented for Open MAGO Kit API/type reference. */
 export type PriorityQueueEvent =
   | { readonly type: "scheduled"; readonly key: string; readonly priority: TaskPriority }
   | { readonly type: "promoted"; readonly key: string }
@@ -20,11 +27,13 @@ export type PriorityQueueEvent =
   | { readonly type: "aborted"; readonly key: string }
   | { readonly type: "cleared" }
 
+/** PriorityQueueEffect — documented for Open MAGO Kit API/type reference. */
 export type PriorityQueueEffect =
   | { readonly type: "start"; readonly key: string }
   /** Aborts the tasks and resolves their promises with undefined at once, so a task that never settles frees its slot. */
   | { readonly type: "cancel"; readonly keys: readonly string[] }
 
+/** PriorityQueueTransition — documented for Open MAGO Kit API/type reference. */
 export type PriorityQueueTransition = {
   readonly state: PriorityQueueState
   readonly effects: readonly PriorityQueueEffect[]
@@ -32,6 +41,7 @@ export type PriorityQueueTransition = {
 
 const IDLE: PriorityQueueState = { status: "idle" }
 
+/** transitionPriorityQueue — documented for Open MAGO Kit API/type reference. */
 export function transitionPriorityQueue(
   state: PriorityQueueState,
   event: PriorityQueueEvent,
@@ -110,10 +120,12 @@ export function transitionPriorityQueue(
   }
 }
 
+/** DirectoryCacheEntry — documented for Open MAGO Kit API/type reference. */
 export type DirectoryCacheEntry<T> =
   | { readonly status: "loading"; readonly attempt: number }
   | { readonly status: "ready"; readonly items: readonly T[] }
 
+/** PickerLocation — documented for Open MAGO Kit API/type reference. */
 export type PickerLocation = { readonly directory: string; readonly workspace?: string }
 
 /**
@@ -128,6 +140,7 @@ export type DirectoryCacheState<T> =
     }
   | { readonly status: "disposed" }
 
+/** DirectoryCacheEvent — documented for Open MAGO Kit API/type reference. */
 export type DirectoryCacheEvent<T> =
   | {
       readonly type: "lookup.requested"
@@ -139,6 +152,7 @@ export type DirectoryCacheEvent<T> =
   | { readonly type: "lookup.failed"; readonly key: string; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** DirectoryCacheEffect — documented for Open MAGO Kit API/type reference. */
 export type DirectoryCacheEffect<T> =
   | {
       readonly type: "fetch"
@@ -152,15 +166,18 @@ export type DirectoryCacheEffect<T> =
   /** Aborts every read and answers every waiting lookup with no folders. */
   | { readonly type: "abort-all" }
 
+/** DirectoryCacheTransition — documented for Open MAGO Kit API/type reference. */
 export type DirectoryCacheTransition<T> = {
   readonly state: DirectoryCacheState<T>
   readonly effects: readonly DirectoryCacheEffect<T>[]
 }
 
+/** createDirectoryCacheState — documented for Open MAGO Kit API/type reference. */
 export function createDirectoryCacheState<T>(): DirectoryCacheState<T> {
   return { status: "active", issued: 0, entries: {} }
 }
 
+/** transitionDirectoryCache — documented for Open MAGO Kit API/type reference. */
 export function transitionDirectoryCache<T>(
   state: DirectoryCacheState<T>,
   event: DirectoryCacheEvent<T>,
@@ -198,6 +215,7 @@ export function transitionDirectoryCache<T>(
   }
 }
 
+/** directoryCacheEntry — documented for Open MAGO Kit API/type reference. */
 export function directoryCacheEntry<T>(state: DirectoryCacheState<T>, key: string) {
   return state.status === "active" ? state.entries[key] : undefined
 }

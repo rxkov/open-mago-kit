@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/nav-versions.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, For, onCleanup, onMount, Show } from "solid-js"
 import { useI18n } from "~/context/i18n"
 import { siteLinks } from "./links"
@@ -13,8 +19,10 @@ import { addCustomNavItem, navVersions, removedNavItems, resetNav, restoreNavIte
 // The menu is open or a version is being renamed: Design mode hides its own overlay meanwhile.
 const [open, setOpen] = createSignal(false)
 const [renaming, setRenaming] = createSignal<string>()
+/** navVersionsBusy — documented for Open MAGO Kit API/type reference. */
 export const navVersionsBusy = () => open() || renaming() !== undefined
 
+/** NavVersions — documented for Open MAGO Kit API/type reference. */
 export function NavVersions() {
   const i18n = useI18n()
   // The known items' own labels, for the deleted ones in Add item.

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/U.3-toast.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixtures for the toast (packages/tui/src/ui/toast.tsx): crates/ui/tests/all/dialogs.rs. "U.3/toast-theme" is
 // the theme error toast (component/theme-error-toast.tsx); "U.3/toast" has no title and a message that wraps.

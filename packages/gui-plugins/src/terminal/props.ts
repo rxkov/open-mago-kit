@@ -1,7 +1,14 @@
+/**
+ * @file packages/gui-plugins/src/terminal/props.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ServerRef } from "@opencode/plugin/gui"
 import type { TerminalModel } from "./model"
 import type { TerminalQuoteTarget } from "./quote"
 
+/** TerminalProps — documented for Open MAGO Kit API/type reference. */
 export type TerminalProps = {
   ptyID: string
   server: ServerRef

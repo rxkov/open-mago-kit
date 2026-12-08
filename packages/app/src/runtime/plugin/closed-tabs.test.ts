@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/closed-tabs.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { MountedSession, Panel, PanelProps, PanelTab, SessionRef, SessionScreen } from "@opencode/plugin/gui"
 import { CLOSED_TABS_LIMIT, closedEntry, createClosedTabs } from "./closed-tabs"

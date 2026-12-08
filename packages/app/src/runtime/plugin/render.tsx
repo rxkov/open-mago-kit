@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/render.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   createEffect,
   createMemo,
@@ -74,6 +80,7 @@ export function Contribution(props: { plugin: string; failed?: () => void; child
   )
 }
 
+/** PluginSlot — documented for Open MAGO Kit API/type reference. */
 export function PluginSlot<At extends keyof BuiltinSlotMap>(props: {
   at: At
   input: BuiltinSlotMap[At]
@@ -102,6 +109,7 @@ export function PluginSlot<At extends keyof BuiltinSlotMap>(props: {
   )
 }
 
+/** PluginStyles — documented for Open MAGO Kit API/type reference. */
 export function PluginStyles() {
   const host = usePluginHost()
 

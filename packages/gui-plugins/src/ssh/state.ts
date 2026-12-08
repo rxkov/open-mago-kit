@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/ssh/state.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createRoot, createSignal, onCleanup, untrack, type Accessor } from "solid-js"
 import { createKeyed, type IpcClient } from "@opencode/plugin/gui"
 import type { Ssh, SshConfig, SshHttp, SshItem } from "./contract"
@@ -17,6 +23,7 @@ import {
   type SshWindowEvent,
 } from "./window-machine"
 
+/** SshController — documented for Open MAGO Kit API/type reference. */
 export type SshController = ReturnType<typeof createSshController>
 
 type SshApi = IpcClient<(typeof Ssh)["spec"]>

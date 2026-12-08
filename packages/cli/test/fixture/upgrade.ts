@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/fixture/upgrade.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeServices } from "@effect/platform-node"
 import { Effect } from "effect"
 import { Command } from "effect/cli"

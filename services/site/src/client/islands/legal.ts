@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/islands/legal.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { inHistory, pinnedScroll, revealTab } from "~/component/site/legal-tabs"
 import { checkPath, copyPath } from "~/component/site/icon-paths"
 import { copySelection } from "~/lib/clipboard"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/regression/session-websearch-dock.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test, type Page } from "@playwright/test"
 import { sessionHref } from "../utils/app"
 import { expectSessionTitle } from "../utils/waits"

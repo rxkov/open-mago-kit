@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/delete-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** A delete that has not settled by then counts as failed, so the dialog's buttons cannot stay disabled. */
 export const SESSION_DELETE_TIMEOUT_MS = 15_000
 
@@ -20,6 +26,7 @@ export type SessionDeleteTarget = {
   readonly removedIDs: readonly string[]
 }
 
+/** SessionDeleteEvent — documented for Open MAGO Kit API/type reference. */
 export type SessionDeleteEvent =
   | { readonly type: "cancel.requested" }
   /** `target`: undefined once the session is gone. */
@@ -29,6 +36,7 @@ export type SessionDeleteEvent =
   | { readonly type: "delete.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** SessionDeleteEffect — documented for Open MAGO Kit API/type reference. */
 export type SessionDeleteEffect =
   | {
       readonly type: "delete.run"
@@ -42,6 +50,7 @@ export type SessionDeleteEffect =
   | { readonly type: "session.removed"; readonly sessionID: string; readonly target: SessionDeleteTarget }
   | { readonly type: "toast.delete-failed"; readonly cause?: unknown }
 
+/** SessionDeleteTransition — documented for Open MAGO Kit API/type reference. */
 export type SessionDeleteTransition = {
   readonly state: SessionDeleteState
   readonly effects: readonly SessionDeleteEffect[]
@@ -53,10 +62,12 @@ const TIMER_CANCEL: SessionDeleteEffect = Object.freeze({ type: "timer.cancel" }
 
 const DIALOG_CLOSE: SessionDeleteEffect = Object.freeze({ type: "dialog.close" })
 
+/** createSessionDeleteState — documented for Open MAGO Kit API/type reference. */
 export function createSessionDeleteState(sessionID: string): SessionDeleteState {
   return { status: "confirming", sessionID, attempt: 0 }
 }
 
+/** transitionSessionDelete — documented for Open MAGO Kit API/type reference. */
 export function transitionSessionDelete(state: SessionDeleteState, event: SessionDeleteEvent): SessionDeleteTransition {
   if (state.status === "closed" || state.status === "disposed") {
     // The server deleted the session after the dialog went: it still leaves the session and its tabs.
@@ -109,6 +120,7 @@ export function transitionSessionDelete(state: SessionDeleteState, event: Sessio
   }
 }
 
+/** selectSessionDeleteView — documented for Open MAGO Kit API/type reference. */
 export function selectSessionDeleteView(state: SessionDeleteState) {
   return { busy: state.status !== "confirming" }
 }

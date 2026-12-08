@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/mounted-session.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   batch,
   createMemo,
@@ -61,6 +67,7 @@ export type ScreenPrompt = {
   send: (key: string, comment: string) => void
 }
 
+/** createMountedSession — documented for Open MAGO Kit API/type reference. */
 export function createMountedSession(session: SessionModel) {
   const file = useFile()
   const comments = useComments()

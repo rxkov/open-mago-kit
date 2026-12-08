@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/service/cli-version.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { keptStages, serviceVersion, shouldRetryEnsure } from "./cli-version"
 

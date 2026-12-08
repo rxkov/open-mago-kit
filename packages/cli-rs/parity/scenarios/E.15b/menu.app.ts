@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.15b/menu.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The shortcuts dialog and the file menu (F15, DLG48 and DLG49) on the full-screen route with the file tree: `?`
 // shows the shortcuts as bound, a right-click on a tree row opens the file menu, Enter marks the file complete, and
 // the menu opened again offers to mark it incomplete until Escape closes it.

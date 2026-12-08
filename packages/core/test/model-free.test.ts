@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/model-free.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Agent } from "@opencode/core/agent"
 import { expect } from "bun:test"
 import { DateTime, Effect, Layer } from "effect"

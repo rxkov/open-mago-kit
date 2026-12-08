@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade/coin-tuning.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import { createStore, reconcile, unwrap } from "solid-js/store"
 import { z } from "zod"
@@ -21,6 +27,7 @@ const ms = (label: string, min: number, max: number, value: number): Range => ({
   unit: "ms",
 })
 
+/** coinControls — documented for Open MAGO Kit API/type reference. */
 export const coinControls = {
   held: {
     title: "Held",
@@ -83,7 +90,9 @@ export const coinControls = {
 } as const
 
 type Controls = typeof coinControls
+/** CoinGroup — documented for Open MAGO Kit API/type reference. */
 export type CoinGroup = keyof Controls
+/** CoinValues — documented for Open MAGO Kit API/type reference. */
 export type CoinValues = { [G in CoinGroup]: { [K in keyof Controls[G]["items"]]: number } }
 
 const defaults = () =>
@@ -96,6 +105,7 @@ const defaults = () =>
 
 const storageKey = "opencode-arcade-coin-v1"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const [coinValues, setCoinValues] = createStore<CoinValues>(defaults())
 /** Settings › Coin › Preview: the token held still over the cabinet, in its held pose. */
 export const [coinPreview, setCoinPreview] = createSignal(false)
@@ -121,16 +131,19 @@ export function loadCoinValues() {
   setCoinValues(reconcile(next))
 }
 
+/** setCoinValue — documented for Open MAGO Kit API/type reference. */
 export function setCoinValue(group: CoinGroup, key: string, value: number) {
   setCoinValues(group, key as never, value as never)
   localStorage.setItem(storageKey, JSON.stringify(unwrap(coinValues)))
 }
 
+/** resetCoinValues — documented for Open MAGO Kit API/type reference. */
 export function resetCoinValues() {
   setCoinValues(reconcile(defaults()))
   localStorage.removeItem(storageKey)
 }
 
+/** coinValuesJson — documented for Open MAGO Kit API/type reference. */
 export const coinValuesJson = () => JSON.stringify(unwrap(coinValues), null, 2)
 
 function readJson(text: string | null) {

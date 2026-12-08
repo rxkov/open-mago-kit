@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/file.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { sampledChecksum } from "@opencode/util/encode"
 import {
   areOptionsEqual,
@@ -93,14 +99,17 @@ type SharedProps<T> = {
   search?: FileSearchControl
 }
 
+/** FileSearchHandle — documented for Open MAGO Kit API/type reference. */
 export type FileSearchHandle = {
   focus: () => void
 }
 
+/** FileSearchControl — documented for Open MAGO Kit API/type reference. */
 export type FileSearchControl = {
   register: (handle: FileSearchHandle | null) => void
 }
 
+/** TextFileProps — documented for Open MAGO Kit API/type reference. */
 export type TextFileProps<T = {}> = FileOptions<T, undefined> &
   SharedProps<T> & {
     mode: "text"
@@ -131,8 +140,10 @@ type DiffPatchProps<T> = DiffBaseProps<T> & {
   after?: undefined
 }
 
+/** DiffFileProps — documented for Open MAGO Kit API/type reference. */
 export type DiffFileProps<T = {}> = DiffPairProps<T> | DiffPatchProps<T>
 
+/** FileProps — documented for Open MAGO Kit API/type reference. */
 export type FileProps<T = {}> = TextFileProps<T> | DiffFileProps<T>
 
 const sharedKeys = [
@@ -1291,6 +1302,7 @@ function DiffViewer<T>(props: DiffFileProps<T>) {
 // Public API
 // ---------------------------------------------------------------------------
 
+/** File — documented for Open MAGO Kit API/type reference. */
 export function File<T>(props: FileProps<T>) {
   if (props.mode === "text") {
     return <FileMedia media={props.media} fallback={() => TextViewer(props)} />

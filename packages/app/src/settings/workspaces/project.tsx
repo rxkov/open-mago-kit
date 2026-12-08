@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/workspaces/project.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Icon } from "@opencode/ui/icon"
 import {
   displayName,
@@ -23,6 +29,7 @@ import { SettingsRow } from "@/settings/row"
 import { createEditProjectModel } from "./project-model"
 import "./project.css"
 
+/** SettingsProjectGeneral — documented for Open MAGO Kit API/type reference. */
 export const SettingsProjectGeneral: Component<{
   project: LocalProject
   server: ServerConnection.Any

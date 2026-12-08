@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/amazon-bedrock-mantle.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Route } from "../route/client.js"
 import { Endpoint } from "../route/endpoint.js"
 import type { ProviderPackage } from "../provider-package.js"
@@ -9,11 +15,15 @@ import { claudeVersion } from "../protocols/utils/claude-model.js"
 import { ProviderConfigurationError, ProviderID, type ModelID, type RequestOptions } from "../schema/index.js"
 import { withOpenAIOptions, type OpenAIProviderOptionsInput } from "./openai-options.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("amazon-bedrock")
 
+/** OpenAIOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type OpenAIOptionsInput = OpenAIProviderOptionsInput
+/** MessagesOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type MessagesOptionsInput = AnthropicMessages.ProviderOptionsInput
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = Omit<RequestOptions, "providerOptions"> & {
   /** Bedrock API key. Falls back to `AWS_BEARER_TOKEN_BEDROCK`; bearer auth takes precedence over SigV4. */
   readonly apiKey?: string
@@ -34,6 +44,7 @@ export type Config = Omit<RequestOptions, "providerOptions"> & {
   readonly providerOptions?: OpenAIProviderOptionsInput | AnthropicMessages.ProviderOptionsInput
 }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings<Options = OpenAIProviderOptionsInput> = ProviderPackage.Settings &
   Options & {
     readonly apiKey?: string
@@ -46,6 +57,7 @@ export type Settings<Options = OpenAIProviderOptionsInput> = ProviderPackage.Set
     readonly topP?: number
   }
 
+/** MessagesSettings — documented for Open MAGO Kit API/type reference. */
 export type MessagesSettings = Settings<AnthropicMessages.ProviderOptionsInput>
 
 const responsesRoute = Route.make({
@@ -83,6 +95,7 @@ const messagesRoute = Route.make({
   headers: () => ({ "anthropic-version": "2023-06-01" }),
 })
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [responsesRoute, chatRoute, messagesRoute]
 
 const configuredRoute = <Body, Prepared>(
@@ -114,6 +127,7 @@ const defaults = (input: Config) => {
   return rest
 }
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   if (input.auth === "bearer" && input.apiKey === undefined && process.env.AWS_BEARER_TOKEN_BEDROCK === undefined)
     throw new ProviderConfigurationError({ provider: id, message: "Amazon Bedrock Mantle bearer auth requires apiKey" })
@@ -151,9 +165,13 @@ export const configure = (input: Config = {}) => {
   }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = configure()
+/** chat — documented for Open MAGO Kit API/type reference. */
 export const chat = provider.chat
+/** messages — documented for Open MAGO Kit API/type reference. */
 export const messages = provider.messages
+/** responses — documented for Open MAGO Kit API/type reference. */
 export const responses = provider.responses
 
 const fromSettings = ({
@@ -181,12 +199,16 @@ const fromSettings = ({
     region,
   })
 
+/** chatModel — documented for Open MAGO Kit API/type reference. */
 export const chatModel: ProviderPackage.Model<Settings, OpenAIProviderOptionsInput> = (modelID, settings) =>
   fromSettings(settings).chat(modelID)
+/** messagesModel — documented for Open MAGO Kit API/type reference. */
 export const messagesModel: ProviderPackage.Model<MessagesSettings, AnthropicMessages.ProviderOptionsInput> = (
   modelID,
   settings,
 ) => fromSettings(settings).messages(modelID)
+/** responsesModel — documented for Open MAGO Kit API/type reference. */
 export const responsesModel: ProviderPackage.Model<Settings, OpenAIProviderOptionsInput> = (modelID, settings) =>
   fromSettings(settings).responses(modelID)
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = responsesModel

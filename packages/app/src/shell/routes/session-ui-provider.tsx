@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/routes/session-ui-provider.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DataProvider, type ToolFileSource, type TurnDiffInput } from "@opencode/session-ui/context"
 import { MarkdownProvider, type ReadMarkdownImage } from "@opencode/session-ui/context/markdown"
 import { useNavigate, useParams } from "@solidjs/router"
@@ -31,6 +37,7 @@ import {
   type SessionReferenceLookupEvent,
 } from "./session-reference-lookup-machine"
 
+/** SessionUIProvider — documented for Open MAGO Kit API/type reference. */
 export function SessionUIProvider(
   props: ParentProps<{
     directory: string

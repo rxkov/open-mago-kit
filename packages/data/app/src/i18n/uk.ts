@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/i18n/uk.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const dict = {
   "app.title": "Рейтинги використання моделей ШІ | OpenCode Data",
   "app.description":

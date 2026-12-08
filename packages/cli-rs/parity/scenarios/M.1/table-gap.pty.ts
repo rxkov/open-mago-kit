@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.1/table-gap.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Mini replays two replies of three blocks each, a paragraph, a left-aligned table and a paragraph, then three
 // paragraphs. Both clients commit a reply's leading blocks first and the rest at the end, and both keep the blank row
 // at that cut (before the table, before `Three.`), as the replies rendered whole show. TS lost it before #63989.

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/islands/product-action.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { desktopDownload, desktopOS, getDownloadHref } from "~/lib/desktop-build"
 import { copySelection } from "~/lib/clipboard"
 import { browserPlatform } from "~/lib/user-agent"

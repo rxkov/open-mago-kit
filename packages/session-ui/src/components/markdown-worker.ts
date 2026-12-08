@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-worker.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Projection } from "./markdown-stream"
 import {
   INITIAL_MARKDOWN_WORKER_STATE,
@@ -8,17 +14,22 @@ import {
 } from "./markdown-worker-machine"
 import type { MarkdownHTML, MarkdownWorkerRequest, MarkdownWorkerResponse, MarkdownWorkerState } from "./markdown-worker-protocol"
 
+/** MarkdownWorkerDisposedError — documented for Open MAGO Kit API/type reference. */
 export class MarkdownWorkerDisposedError extends Error {}
 
 // Made once: disposal rejects from inside a Solid cleanup, and a new error there would record that stack and keep the
 // whole disposing batch alive for as long as the rejected promise is reachable.
+/** markdownWorkerDisposed — documented for Open MAGO Kit API/type reference. */
 export const markdownWorkerDisposed = new MarkdownWorkerDisposedError()
 
+/** MarkdownWorkerSupersededError — documented for Open MAGO Kit API/type reference. */
 export class MarkdownWorkerSupersededError extends Error {}
 
 // Made once: streaming supersedes a queued snapshot on almost every delta, and each new error would capture a stack.
+/** markdownWorkerSuperseded — documented for Open MAGO Kit API/type reference. */
 export const markdownWorkerSuperseded = new MarkdownWorkerSupersededError()
 
+/** MarkdownWorkerUnavailableError — documented for Open MAGO Kit API/type reference. */
 export class MarkdownWorkerUnavailableError extends Error {}
 
 type Settle<T> = { readonly resolve: (value: T) => void; readonly reject: (error: Error) => void }
@@ -235,16 +246,23 @@ const client = createMarkdownWorkerClient(
   () => new Worker(new URL("./markdown.worker.ts", import.meta.url), { type: "module" }),
 )
 
+/** parseMarkdown — documented for Open MAGO Kit API/type reference. */
 export const parseMarkdown = client.parseMarkdown
 
+/** startParseMarkdown — documented for Open MAGO Kit API/type reference. */
 export const startParseMarkdown = client.startParse
 
+/** abortParseMarkdown — documented for Open MAGO Kit API/type reference. */
 export const abortParseMarkdown = client.abortParse
 
+/** projectMarkdown — documented for Open MAGO Kit API/type reference. */
 export const projectMarkdown = client.projectMarkdown
 
+/** disposeMarkdownProjection — documented for Open MAGO Kit API/type reference. */
 export const disposeMarkdownProjection = client.disposeMarkdownProjection
 
+/** highlightStreamingCode — documented for Open MAGO Kit API/type reference. */
 export const highlightStreamingCode = client.highlightStreamingCode
 
+/** disposeStreamingCode — documented for Open MAGO Kit API/type reference. */
 export const disposeStreamingCode = client.disposeStreamingCode

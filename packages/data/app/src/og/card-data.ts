@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/og/card-data.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { statModel } from "@opencode/data-core/domain/model-normalization"
 import { formatTokens, fromFirstUsage } from "../lib/format"
 import { baseUrl } from "../lib/language"
@@ -30,6 +36,7 @@ type LabCardData = {
 }
 
 // The card for a model page, or undefined when the page is a 404.
+/** modelOgCard — documented for Open MAGO Kit API/type reference. */
 export function modelOgCard(data: ModelCardData): OgCard | undefined {
   const entry = data.catalog.entry
   const stats = data.stats
@@ -53,6 +60,7 @@ export function modelOgCard(data: ModelCardData): OgCard | undefined {
 }
 
 // The card for a lab page, or undefined when the page is a 404.
+/** labOgCard — documented for Open MAGO Kit API/type reference. */
 export function labOgCard(data: LabCardData): OgCard | undefined {
   const lab = data.lab
   if (!lab) return undefined
@@ -70,10 +78,12 @@ export function labOgCard(data: LabCardData): OgCard | undefined {
 
 // The image is English in every locale, so every page links the same URL. ?v= changes when anything the card shows
 // changes, and once a UTC day, so unfurlers that cache images by URL pick up new numbers.
+/** ogImageUrl — documented for Open MAGO Kit API/type reference. */
 export function ogImageUrl(card: OgCard) {
   return `${baseUrl}${card.path}/og.png?v=${ogVersion(card)}`
 }
 
+/** ogVersion — documented for Open MAGO Kit API/type reference. */
 export function ogVersion(card: OgCard) {
   const shown =
     card.kind === "model"
@@ -82,6 +92,7 @@ export function ogVersion(card: OgCard) {
   return fnv1a(JSON.stringify([cardVersion, card.kind, card.path, card.name, ...shown, card.updatedAt?.slice(0, 10)]))
 }
 
+/** ogImageAlt — documented for Open MAGO Kit API/type reference. */
 export function ogImageAlt(card: OgCard) {
   const tokens = `${formatTokens(card.tokens)} tokens in the last 2 months`
   if (card.kind === "lab") {

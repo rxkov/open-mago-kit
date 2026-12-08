@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/google-speech.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { MediaProtocol } from "../route/media-protocol.js"
 import { MediaRoute } from "../route/media.js"
@@ -7,6 +13,7 @@ import { GeminiGenerateContent } from "./utils/gemini-generate-content.js"
 import { SpeechStream } from "./utils/speech-stream.js"
 
 const route = MediaProtocol.identity({ id: "google-speech", name: "Google Speech", provider: "google" })
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 const DEFAULT_SAMPLE_RATE = 24000
 
@@ -28,6 +35,7 @@ export type GoogleSpeechOptions = {
   }
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = SpeechRequest<SpeechModel<GoogleSpeechOptions>>
 
 // ---------------------------------------------------------------------------
@@ -131,6 +139,7 @@ const finish = (state: State, context: MediaProtocol.ResponseContext<Request>) =
 // 7. Protocol and route
 // ---------------------------------------------------------------------------
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = MediaProtocol.stream<Request, SpeechEvent, string, State>(route, {
   unsupported: ["instructions", "speed"],
   body: { from: fromRequest },
@@ -140,6 +149,7 @@ export const protocol = MediaProtocol.stream<Request, SpeechEvent, string, State
   finish,
 })
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = (input: MediaRoute.ModelInput) =>
   SpeechModel.fromRoute<GoogleSpeechOptions, string, State>(
     {
@@ -151,6 +161,7 @@ export const model = (input: MediaRoute.ModelInput) =>
     input,
   )
 
+/** GoogleSpeech — documented for Open MAGO Kit API/type reference. */
 export const GoogleSpeech = {
   protocol,
   model,

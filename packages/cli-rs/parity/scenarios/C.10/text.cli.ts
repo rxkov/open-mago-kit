@@ -1,8 +1,15 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/text.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `run hello`: a step with text and a read tool, printed as text (stdout is a pipe, so the text goes there
 // and the step and tool lines go to stderr).
 import { defineCli } from "../../cli/run"
 import { event, server, textStep } from "./fixture"
 
+/** read — documented for Open MAGO Kit API/type reference. */
 export const read = [
   event("session.tool.input.started", { assistantMessageID: "msg_a", id: "call_1", name: "read" }, 14),
   event(

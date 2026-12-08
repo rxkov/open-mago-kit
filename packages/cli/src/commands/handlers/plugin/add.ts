@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/plugin/add.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { EOL } from "node:os"
 import path from "node:path"
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises"
@@ -45,11 +51,13 @@ export default Runtime.handler(
 
 // The server lists packages with a server or GUI part, and the TUI loads their TUI parts from that list; the desktop
 // app reads GUI parts only from the global opencode.json. Only a TUI-only package belongs in the TUI's own config.
+/** configurationTarget — documented for Open MAGO Kit API/type reference. */
 export function configurationTarget(entrypoints: Host.Entrypoints) {
   if (entrypoints.server || entrypoints.gui) return "server" as const
   if (entrypoints.tui) return "tui" as const
 }
 
+/** writePluginConfig — documented for Open MAGO Kit API/type reference. */
 export async function writePluginConfig(configPath: string, spec: string) {
   const text = await readFile(configPath, "utf8").catch((error) => {
     if (typeof error === "object" && error !== null && "code" in error && error.code === "ENOENT") return "{}"

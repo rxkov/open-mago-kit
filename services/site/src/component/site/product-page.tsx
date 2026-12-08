@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/product-page.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./product-page.css"
 import { Meta, Title } from "@solidjs/meta"
 import { useNavigate } from "@solidjs/router"
@@ -35,6 +41,7 @@ import { inlineKey } from "~/lib/direction"
 // Settings rows are a development tool (settings-panel.tsx), left out of production.
 const PageSettings = import.meta.env.DEV ? lazy(() => import("./page-settings")) : () => undefined
 
+/** ProductPage — documented for Open MAGO Kit API/type reference. */
 export function ProductPage(props: { slug: PageSlug }) {
   const language = useLanguage()
   const i18n = useI18n()

@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/plugins-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { BridgeMenubarItem, BridgeMessage } from "@opencode/plugin/gui/host"
 
 /** One `bridge.on` call, so registering the same callback twice removes independently. */
@@ -8,6 +14,7 @@ type Subscriptions = ReadonlySet<PluginBridgeSubscription>
 // The renderer listens to main's plugin events while any subscriber is registered. MenubarItem contributions change
 // through events, so each attachment asks main once for the current items. `attempt` is the last ask; only the
 // `seeding` one is current. A failed ask is retried when the next subscriber registers.
+/** PluginBridgeState — documented for Open MAGO Kit API/type reference. */
 export type PluginBridgeState =
   | { readonly status: "detached"; readonly attempt: number }
   | { readonly status: "seeding"; readonly attempt: number; readonly subscriptions: Subscriptions }
@@ -20,6 +27,7 @@ export type PluginBridgeState =
     }
   | { readonly status: "disposed" }
 
+/** PluginBridgeEvent — documented for Open MAGO Kit API/type reference. */
 export type PluginBridgeEvent =
   | { readonly type: "listener.added"; readonly subscription: PluginBridgeSubscription }
   | { readonly type: "listener.removed"; readonly subscription: PluginBridgeSubscription }
@@ -28,6 +36,7 @@ export type PluginBridgeEvent =
   | { readonly type: "menubar.seed-failed"; readonly attempt: number; readonly cause: unknown }
   | { readonly type: "disposed" }
 
+/** PluginBridgeEffect — documented for Open MAGO Kit API/type reference. */
 export type PluginBridgeEffect =
   | { readonly type: "attach" }
   | { readonly type: "detach" }
@@ -35,15 +44,18 @@ export type PluginBridgeEffect =
   | { readonly type: "notify"; readonly subscriptions: Subscriptions; readonly items: readonly BridgeMenubarItem[] }
   | { readonly type: "log-seed-error"; readonly cause: unknown }
 
+/** PluginBridgeTransition — documented for Open MAGO Kit API/type reference. */
 export type PluginBridgeTransition = {
   readonly state: PluginBridgeState
   readonly effects: readonly PluginBridgeEffect[]
 }
 
+/** createPluginBridgeState — documented for Open MAGO Kit API/type reference. */
 export function createPluginBridgeState(): PluginBridgeState {
   return { status: "detached", attempt: 0 }
 }
 
+/** transitionPluginBridge — documented for Open MAGO Kit API/type reference. */
 export function transitionPluginBridge(state: PluginBridgeState, event: PluginBridgeEvent): PluginBridgeTransition {
   if (state.status === "disposed") return unchanged(state)
 

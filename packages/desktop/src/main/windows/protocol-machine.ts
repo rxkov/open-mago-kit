@@ -1,4 +1,10 @@
 /**
+ * @file packages/desktop/src/main/windows/protocol-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * The first renderer's burst of asset requests, which the entry module waits out before it evaluates the main bundle
  * on the thread that serves them. The burst is answered once no request has been in flight for `quietMs` after the
  * last one finished, or `capMs` after the wait began. Once settled, requests are no longer tracked.
@@ -24,6 +30,7 @@ export type ProtocolBurstState =
     }
   | { readonly status: "settled" }
 
+/** ProtocolBurstEvent — documented for Open MAGO Kit API/type reference. */
 export type ProtocolBurstEvent =
   | { readonly type: "wait.requested"; readonly quietMs: number; readonly capMs: number; readonly reply: () => void }
   | { readonly type: "request.started" }
@@ -33,6 +40,7 @@ export type ProtocolBurstEvent =
   /** The first window closed, so the app quits and nothing waits for its assets. */
   | { readonly type: "cancelled" }
 
+/** ProtocolBurstCommand — documented for Open MAGO Kit API/type reference. */
 export type ProtocolBurstCommand =
   | { readonly type: "start-cap-timer"; readonly delayMs: number }
   | { readonly type: "start-quiet-timer"; readonly attempt: number; readonly delayMs: number }
@@ -40,6 +48,7 @@ export type ProtocolBurstCommand =
   | { readonly type: "clear-timers" }
   | { readonly type: "resolve"; readonly replies: readonly (() => void)[] }
 
+/** ProtocolBurstTransition — documented for Open MAGO Kit API/type reference. */
 export type ProtocolBurstTransition = {
   readonly state: ProtocolBurstState
   readonly commands: readonly ProtocolBurstCommand[]
@@ -47,10 +56,12 @@ export type ProtocolBurstTransition = {
 
 const SETTLED: ProtocolBurstState = Object.freeze({ status: "settled" })
 
+/** createProtocolBurstState — documented for Open MAGO Kit API/type reference. */
 export function createProtocolBurstState(): ProtocolBurstState {
   return { status: "idle", inflight: 0, served: false }
 }
 
+/** transitionProtocolBurst — documented for Open MAGO Kit API/type reference. */
 export function transitionProtocolBurst(state: ProtocolBurstState, event: ProtocolBurstEvent): ProtocolBurstTransition {
   if (state.status === "settled")
     return event.type === "wait.requested"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/mago-kit/tool-pane/replay.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import {
   TOOL_PANE_POLICY_DECISIONS,
@@ -5,6 +11,7 @@ import {
   ToolPaneContractError,
 } from "./contract"
 
+/** TOOL_PANE_REPLAY_REASON_CODES — documented for Open MAGO Kit API/type reference. */
 export const TOOL_PANE_REPLAY_REASON_CODES = [
   "ALLOWED",
   "MISSING_AUTHORIZATION",
@@ -15,10 +22,13 @@ export const TOOL_PANE_REPLAY_REASON_CODES = [
   "REPLAY_GATE_UNAVAILABLE",
 ] as const
 
+/** TOOL_PANE_REPLAY_POLICIES — documented for Open MAGO Kit API/type reference. */
 export const TOOL_PANE_REPLAY_POLICIES = ["suggest", "confirm", "auto"] as const
 
+/** TOOL_PANE_REPLAY_RISKS — documented for Open MAGO Kit API/type reference. */
 export const TOOL_PANE_REPLAY_RISKS = ["low", "medium", "high", "critical"] as const
 
+/** ToolPaneReplayStep — documented for Open MAGO Kit API/type reference. */
 export const ToolPaneReplayStep = Schema.Struct({
   id: Schema.String,
   ordinal: Schema.Number,
@@ -26,6 +36,7 @@ export const ToolPaneReplayStep = Schema.Struct({
   argv: Schema.Array(Schema.String),
 })
 
+/** ToolPaneReplayRequest — documented for Open MAGO Kit API/type reference. */
 export const ToolPaneReplayRequest = Schema.Struct({
   request_id: Schema.String,
   source_event_id: Schema.String,
@@ -40,8 +51,10 @@ export const ToolPaneReplayRequest = Schema.Struct({
   approved: Schema.Boolean,
 })
 
+/** ToolPaneReplayRequest — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneReplayRequest = typeof ToolPaneReplayRequest.Type
 
+/** ToolPaneReplayDecision — documented for Open MAGO Kit API/type reference. */
 export const ToolPaneReplayDecision = Schema.Struct({
   request_id: Schema.String,
   source_event_id: Schema.String,
@@ -55,8 +68,10 @@ export const ToolPaneReplayDecision = Schema.Struct({
   recorded_by: Schema.Literal("sidecar"),
 })
 
+/** ToolPaneReplayDecision — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneReplayDecision = typeof ToolPaneReplayDecision.Type
 
+/** ToolPaneReplayInput — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneReplayInput =
   | string
   | number
@@ -66,10 +81,12 @@ export type ToolPaneReplayInput =
   | readonly ToolPaneReplayInput[]
   | { readonly [key: string]: ToolPaneReplayInput }
 
+/** ToolPaneReplayCallOptions — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneReplayCallOptions = {
   readonly signal?: AbortSignal
 }
 
+/** ToolPaneReplayGate — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneReplayGate = (
   request: ToolPaneReplayRequest,
   options?: ToolPaneReplayCallOptions,
@@ -105,6 +122,7 @@ function decode<T>(schema: Schema.Codec<T, unknown>, value: ToolPaneReplayInput,
   return decoded.value
 }
 
+/** validateToolPaneReplayRequest — documented for Open MAGO Kit API/type reference. */
 export function validateToolPaneReplayRequest(value: ToolPaneReplayInput): ToolPaneReplayRequest {
   const request = requireReplayRecord(value, "replay request")
 
@@ -140,6 +158,7 @@ export function validateToolPaneReplayRequest(value: ToolPaneReplayInput): ToolP
   return decode(ToolPaneReplayRequest, request, "replay request")
 }
 
+/** validateToolPaneReplayDecision — documented for Open MAGO Kit API/type reference. */
 export function validateToolPaneReplayDecision(value: ToolPaneReplayInput): ToolPaneReplayDecision {
   const decision = requireReplayRecord(value, "replay decision")
 
@@ -165,6 +184,7 @@ export function validateToolPaneReplayDecision(value: ToolPaneReplayInput): Tool
   return decode(ToolPaneReplayDecision, decision, "replay decision")
 }
 
+/** createToolPaneReplayClient — documented for Open MAGO Kit API/type reference. */
 export function createToolPaneReplayClient(gate: ToolPaneReplayGate) {
   return {
     async replay(value: ToolPaneReplayInput, options?: ToolPaneReplayCallOptions): Promise<ToolPaneReplayDecision> {

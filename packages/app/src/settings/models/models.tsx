@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/models/models.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useFilteredList } from "@opencode/ui/hooks"
 import { Switch } from "@opencode/ui/switch"
 import {
@@ -36,10 +42,12 @@ import "@/settings/settings.css"
 
 type ModelItem = ReturnType<ReturnType<typeof useModels>["list"]>[number]
 
+/** ModelProvidersSchema — documented for Open MAGO Kit API/type reference. */
 export const ModelProvidersSchema = Schema.Struct({
   collapsed: Persistence.record(Persistence.fallback(Schema.Boolean, () => false)),
 })
 
+/** SettingsModels — documented for Open MAGO Kit API/type reference. */
 export const SettingsModels: Component<{
   active?: boolean
   /** A provider to reveal, picked on the Providers page. */

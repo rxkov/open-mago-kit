@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/config/provider-options.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { ConfigProviderOptionsV1 } from "@opencode/core/v1/config/provider-options"
 

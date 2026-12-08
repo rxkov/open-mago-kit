@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/run/run.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Service, type Endpoint } from "@opencode/client/effect/service"
 import { OpenCode, type SessionMessageAssistantTool } from "@opencode/client/promise"
 import { FSUtil } from "@opencode/util/fs-util"
@@ -14,6 +20,7 @@ import { UI } from "./ui"
 import { Env } from "../env"
 import { errorMessage } from "../util/error"
 
+/** RunCommandInput — documented for Open MAGO Kit API/type reference. */
 export type RunCommandInput = {
   server: ServerConnection.Resolved
   message: string[]
@@ -144,6 +151,7 @@ async function execute(input: RunCommandInput, prepared: Prepared, endpoint: End
   }).catch((error) => reportRunError(input, errorMessage(error), target.session.id))
 }
 
+/** mergeInput — documented for Open MAGO Kit API/type reference. */
 export function mergeInput(message: string | undefined, piped: string | undefined) {
   if (!message) return piped || undefined
   if (!piped) return message
@@ -159,6 +167,7 @@ function localDirectory(root: string) {
   }
 }
 
+/** parseRunModel — documented for Open MAGO Kit API/type reference. */
 export function parseRunModel(value?: string) {
   const ref = parseSessionTargetModel(value)
   if (!ref) return
@@ -229,6 +238,7 @@ async function renderToolError(part: SessionMessageAssistantTool, directory: str
   UI.println(UI.Style.TEXT_NORMAL + "✗", UI.Style.TEXT_NORMAL + `${info.title} failed`)
 }
 
+/** reportRunError — documented for Open MAGO Kit API/type reference. */
 export function reportRunError(input: Pick<RunCommandInput, "format">, message: string, sessionID?: string) {
   process.exitCode = 1
   if (input.format === "json") {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/deepgram-speech.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { MediaProtocol } from "../route/media-protocol.js"
 import { MediaRoute } from "../route/media.js"
@@ -7,15 +13,19 @@ import { MediaInput } from "./utils/media-input.js"
 import { SpeechStream } from "./utils/speech-stream.js"
 
 const route = MediaProtocol.identity({ id: "deepgram-speech", name: "Deepgram", provider: "deepgram" })
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.deepgram.com"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/v1/speak"
 
 // ---------------------------------------------------------------------------
 // 1. Public model input
 // ---------------------------------------------------------------------------
 
+/** DeepgramEncoding — documented for Open MAGO Kit API/type reference. */
 export type DeepgramEncoding = OpenString<"linear16" | "mulaw" | "alaw" | "mp3" | "opus" | "flac" | "aac">
 
+/** DeepgramSpeechOptions — documented for Open MAGO Kit API/type reference. */
 export type DeepgramSpeechOptions = {
   readonly encoding?: DeepgramEncoding
   readonly container?: OpenString<"wav" | "ogg" | "none">
@@ -25,6 +35,7 @@ export type DeepgramSpeechOptions = {
   readonly tag?: string
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = SpeechRequest<SpeechModel<DeepgramSpeechOptions>>
 
 // ---------------------------------------------------------------------------
@@ -127,6 +138,7 @@ const finish = (state: State, context: MediaProtocol.ResponseContext<Request>) =
 // 7. Protocol and route
 // ---------------------------------------------------------------------------
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = MediaProtocol.stream<Request, SpeechEvent, Uint8Array, State>(route, {
   unsupported: ["voice", "language", "instructions"],
   body: { from: fromRequest },
@@ -136,12 +148,14 @@ export const protocol = MediaProtocol.stream<Request, SpeechEvent, Uint8Array, S
   finish,
 })
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = (input: MediaRoute.ModelInput) =>
   SpeechModel.fromRoute<DeepgramSpeechOptions, Uint8Array, State>(
     { protocol, baseURL: DEFAULT_BASE_URL, path: PATH },
     input,
   )
 
+/** DeepgramSpeech — documented for Open MAGO Kit API/type reference. */
 export const DeepgramSpeech = {
   protocol,
   model,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/mime.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Mime } from "@opencode/core/mime"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/google-vertex-interactions.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Effect, Redacted } from "effect"
 import { HttpClientRequest } from "effect/http"

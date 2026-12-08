@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.2/list-error.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A declared error from the list: its bare message on stderr, exit 1.
 import { defineCli } from "../../cli/run"
 import { location } from "./fixture"

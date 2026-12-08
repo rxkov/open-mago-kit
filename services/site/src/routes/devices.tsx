@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/routes/devices.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Meta, Title } from "@solidjs/meta"
 import { createSignal, For } from "solid-js"
 
@@ -29,6 +35,7 @@ const pages = [
   "/legal",
 ]
 
+/** Devices — documented for Open MAGO Kit API/type reference. */
 export default function Devices() {
   const [path, setPath] = createSignal("/")
   const [selected, setSelected] = createSignal<string>("all phones")

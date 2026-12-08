@@ -1,7 +1,15 @@
+/**
+ * @file packages/app/src/voice/spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Desktop voice contract v1. Adapted from the OpenCode iOS app's VoiceDelegator.swift, VoiceInstructions
 // (VoiceTranscript.swift) and docs/voice-gpt-live.md; no runtime Swift dependency.
+/** version — documented for Open MAGO Kit API/type reference. */
 export const version = 1
 
+/** liveInstructions — documented for Open MAGO Kit API/type reference. */
 export const liveInstructions = `You are OpenCode's voice assistant, GPT-Live. Speak naturally and briefly.
 Delegate requests about coding, sessions, navigation, models, or work to your Responses backend. It has the tools; you do not.
 Nothing happens unless you delegate. If you say you're doing something, delegate it in that same turn; if you won't delegate, ask or answer instead.
@@ -31,6 +39,7 @@ Your final reply is spoken aloud: one to three short sentences, plain words, no 
 Say only what your tools did: started, sent, opened, switched, done, or failed, and where. Never guess what unclear words meant.
 The voice agent has already acknowledged the request out loud, so lead with the outcome: the concrete action and where ("Sent that to the DESKTOP session"). Don't restate what the user asked or repeat the message you sent to a session.`
 
+/** delegatorInstructions — documented for Open MAGO Kit API/type reference. */
 export function delegatorInstructions(viewing: { id: string; title?: string }, tail = "") {
   return `${instructions}\nViewed session: ${JSON.stringify({ id: viewing.id, title: viewing.title })}\nRecent voice conversation:\n${tail}`
 }
@@ -105,6 +114,7 @@ const definitions = [
   },
 ]
 
+/** tools — documented for Open MAGO Kit API/type reference. */
 export const tools = definitions.map((tool) => ({
   type: "function",
   name: tool.name,

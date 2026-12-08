@@ -1,3 +1,9 @@
+/**
+ * @file packages/simulation/src/backend/openai.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema, Stream } from "effect"
 import { HttpClientResponse } from "effect/http"
 import { HttpClientError, TransportError } from "effect/http/HttpClientError"
@@ -99,6 +105,7 @@ function sseBody(
   )
 }
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export const route = (provider: SimulatedProvider.Interface): SimulationNetwork.Route => ({
   match: (request, url) => {
     if (request.method !== "POST") return undefined

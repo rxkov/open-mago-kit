@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/servers/connect/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ServerConnection } from "@/runtime/server/registry"
 import { isMixedContent } from "./browser"
 import type { ConnectMethod } from "./method"
@@ -15,6 +21,7 @@ export const CAMERA_PROBE_TIMEOUT_MS = 3_000
 /** What the page can tell about the camera before probing: nothing to show off the web, or a probe to run. */
 export type ServerCameraSupport = "none" | "insecure" | "unavailable" | "probe"
 
+/** ServerCameraState — documented for Open MAGO Kit API/type reference. */
 export type ServerCameraState =
   /** Not the web app: the native apps pair by pasted link. */
   | { readonly status: "hidden" }
@@ -38,6 +45,7 @@ export type ServerConnectTarget =
   | { readonly kind: "add" }
   | { readonly kind: "edit"; readonly original: ServerOriginal }
 
+/** ServerConnectDraft — documented for Open MAGO Kit API/type reference. */
 export type ServerConnectDraft = {
   readonly method: ConnectMethod
   readonly link: string
@@ -46,8 +54,10 @@ export type ServerConnectDraft = {
   readonly password: string
 }
 
+/** ServerConnectField — documented for Open MAGO Kit API/type reference. */
 export type ServerConnectField = "link" | "url" | "name" | "password"
 
+/** ServerConnectError — documented for Open MAGO Kit API/type reference. */
 export type ServerConnectError =
   | { readonly type: "link-invalid" }
   | { readonly type: "link-legacy" }
@@ -56,6 +66,7 @@ export type ServerConnectError =
   | { readonly type: "redeem"; readonly message: string }
   | { readonly type: "connection-failed"; readonly url: string }
 
+/** ServerSaveAction — documented for Open MAGO Kit API/type reference. */
 export type ServerSaveAction =
   | { readonly type: "connect"; readonly http: ServerConnection.HttpBase; readonly displayName: string | undefined }
   | { readonly type: "add"; readonly connection: ServerConnection.Http }
@@ -83,6 +94,7 @@ export type ServerConnectState =
     })
   | (Form & { readonly status: "closed" })
 
+/** ServerConnectEvent — documented for Open MAGO Kit API/type reference. */
 export type ServerConnectEvent =
   | { readonly type: "method.changed"; readonly method: ConnectMethod }
   | { readonly type: "field.changed"; readonly field: ServerConnectField; readonly value: string }
@@ -99,6 +111,7 @@ export type ServerConnectEvent =
   | { readonly type: "original.synced"; readonly original: ServerOriginal | undefined }
   | { readonly type: "disposed" }
 
+/** ServerConnectEffect — documented for Open MAGO Kit API/type reference. */
 export type ServerConnectEffect =
   | {
       readonly type: "connect.link"
@@ -117,11 +130,13 @@ export type ServerConnectEffect =
   | { readonly type: "save"; readonly action: ServerSaveAction }
   | { readonly type: "close"; readonly saved?: ServerConnection.Http }
 
+/** ServerConnectTransition — documented for Open MAGO Kit API/type reference. */
 export type ServerConnectTransition = {
   readonly state: ServerConnectState
   readonly effects: readonly ServerConnectEffect[]
 }
 
+/** startServerConnect — documented for Open MAGO Kit API/type reference. */
 export function startServerConnect(
   target: ServerConnectTarget,
   support: ServerCameraSupport = "none",
@@ -137,6 +152,7 @@ export function startServerConnect(
   return { state: { ...base, camera: { status: support === "none" ? "hidden" : support } }, effects: [] }
 }
 
+/** transitionServerConnect — documented for Open MAGO Kit API/type reference. */
 export function transitionServerConnect(state: ServerConnectState, event: ServerConnectEvent): ServerConnectTransition {
   const same = { state, effects: [] }
 
@@ -224,11 +240,13 @@ export type ServerConnectErrorKey =
   | "server.connect.failed"
   | "dialog.server.add.error"
 
+/** ServerConnectViewKey — documented for Open MAGO Kit API/type reference. */
 export type ServerConnectViewKey =
   | ServerConnectErrorKey
   | "server.connect.camera.unavailable"
   | "server.connect.camera.native"
 
+/** ServerConnectErrorContext — documented for Open MAGO Kit API/type reference. */
 export type ServerConnectErrorContext = {
   readonly surface: "screen" | "dialog"
   /** Set on the web app, where an HTTPS page cannot reach a plain-HTTP address. */
@@ -236,6 +254,7 @@ export type ServerConnectErrorContext = {
   readonly t: (key: ServerConnectViewKey) => string
 }
 
+/** formatServerConnectError — documented for Open MAGO Kit API/type reference. */
 export function formatServerConnectError(error: ServerConnectError, context: ServerConnectErrorContext) {
   if (error.type === "redeem") return error.message
 
@@ -250,6 +269,7 @@ export function formatServerConnectError(error: ServerConnectError, context: Ser
   return context.t(context.surface === "screen" ? "server.connect.failed" : "dialog.server.add.error")
 }
 
+/** selectServerConnectView — documented for Open MAGO Kit API/type reference. */
 export function selectServerConnectView(state: ServerConnectState, context: ServerConnectErrorContext) {
   const link = state.draft.method === "link"
   const primary = link ? state.draft.link : state.draft.url
@@ -270,6 +290,7 @@ export function selectServerConnectView(state: ServerConnectState, context: Serv
   }
 }
 
+/** ServerConnectView — documented for Open MAGO Kit API/type reference. */
 export type ServerConnectView = ReturnType<typeof selectServerConnectView>
 
 // QR codes carry JSON, not a link, so on a plain-HTTP page the pasted link is the way in.

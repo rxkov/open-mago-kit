@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/acp/run.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-WIRE: runs each ACP subprocess suite of `packages/cli/test/acp` against the TS agent and
 // against `opencode-native acp`, records every agent's JSON-RPC traffic, and compares the transcripts.
 //

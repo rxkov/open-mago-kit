@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/tab-group-drag-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   canonicalizeManualTabOrder,
   nextManualGroupColor,
@@ -9,8 +15,10 @@ import {
   type TabGroupsState,
 } from "./tab-groups"
 
+/** TAB_COMBINE_DWELL_MS — documented for Open MAGO Kit API/type reference. */
 export const TAB_COMBINE_DWELL_MS = 220
 
+/** MeasuredTopBlock — documented for Open MAGO Kit API/type reference. */
 export type MeasuredTopBlock =
   | {
       readonly kind: "group"
@@ -27,6 +35,7 @@ export type MeasuredTopBlock =
       readonly bottom: number
     }
 
+/** MeasuredStripRow — documented for Open MAGO Kit API/type reference. */
 export type MeasuredStripRow =
   | {
       readonly kind: "header"
@@ -53,6 +62,7 @@ export type MeasuredStripRow =
       readonly tabBottom: number
     }
 
+/** VerticalDragGeometry — documented for Open MAGO Kit API/type reference. */
 export type VerticalDragGeometry = {
   readonly listLeft: number
   readonly freeform: boolean
@@ -61,6 +71,7 @@ export type VerticalDragGeometry = {
   readonly rows: readonly MeasuredStripRow[]
 }
 
+/** VerticalDragSource — documented for Open MAGO Kit API/type reference. */
 export type VerticalDragSource =
   | {
       readonly kind: "group"
@@ -77,6 +88,7 @@ export type VerticalDragSource =
       readonly manualId: string | undefined
     }
 
+/** VerticalDragIndicator — documented for Open MAGO Kit API/type reference. */
 export type VerticalDragIndicator =
   | {
       readonly kind: "line"
@@ -98,6 +110,7 @@ export type VerticalDragIndicator =
       readonly color: TabGroupColor
     }
 
+/** VerticalDragIntent — documented for Open MAGO Kit API/type reference. */
 export type VerticalDragIntent =
   | {
       readonly type: "move-group"
@@ -125,12 +138,14 @@ export type VerticalDragIntent =
       readonly sourceOrder: "before" | "after"
     }
 
+/** VerticalDragRailAdjustment — documented for Open MAGO Kit API/type reference. */
 export type VerticalDragRailAdjustment = {
   readonly top: number
   readonly bottom: number
   readonly empty: boolean
 }
 
+/** VerticalDragShifts — documented for Open MAGO Kit API/type reference. */
 export type VerticalDragShifts = {
   readonly tabShiftY: Readonly<Record<string, number>>
   readonly groupShiftY: Readonly<Record<string, number>>
@@ -139,6 +154,7 @@ export type VerticalDragShifts = {
   readonly laneShift: "in" | "out" | undefined
 }
 
+/** VerticalDragState — documented for Open MAGO Kit API/type reference. */
 export type VerticalDragState =
   | { readonly status: "idle" }
   | {
@@ -168,6 +184,7 @@ export type VerticalDragState =
       readonly shifts: VerticalDragShifts
     }
 
+/** VerticalDragEvent — documented for Open MAGO Kit API/type reference. */
 export type VerticalDragEvent =
   | {
       readonly type: "pointer.down"
@@ -197,6 +214,7 @@ export type VerticalDragEvent =
   | { readonly type: "cancel" }
   | { readonly type: "disposed" }
 
+/** VerticalDragEffect — documented for Open MAGO Kit API/type reference. */
 export type VerticalDragEffect =
   | { readonly type: "capture-pointer"; readonly pointerId: number }
   | { readonly type: "dwell.start"; readonly attempt: number; readonly delayMs: number }
@@ -208,11 +226,13 @@ export type VerticalDragEffect =
       readonly intent: VerticalDragIntent
     }
 
+/** VerticalDragTransition — documented for Open MAGO Kit API/type reference. */
 export type VerticalDragTransition = {
   readonly state: VerticalDragState
   readonly effects: readonly VerticalDragEffect[]
 }
 
+/** VerticalDragHit — documented for Open MAGO Kit API/type reference. */
 export type VerticalDragHit = {
   readonly indicator: VerticalDragIndicator | undefined
   readonly intent: VerticalDragIntent | undefined
@@ -220,6 +240,7 @@ export type VerticalDragHit = {
   readonly dwellCandidateKey: string | undefined
 }
 
+/** VerticalDragCommitResult — documented for Open MAGO Kit API/type reference. */
 export type VerticalDragCommitResult = {
   readonly tabKeys: string[]
   readonly mode: TabGroupsState["mode"]
@@ -229,6 +250,7 @@ export type VerticalDragCommitResult = {
   readonly manualAssignments: Record<string, string>
 }
 
+/** INITIAL_VERTICAL_DRAG_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_VERTICAL_DRAG_STATE: VerticalDragState = Object.freeze({ status: "idle" })
 
 const EMPTY_SHIFTS: VerticalDragShifts = Object.freeze({
@@ -356,6 +378,7 @@ function isArmedCombineLocked(
   return contentY >= target.tabTop - 16 && contentY <= target.tabBottom + 16
 }
 
+/** selectNeedsDragMeasurement — documented for Open MAGO Kit API/type reference. */
 export function selectNeedsDragMeasurement(
   state: VerticalDragState,
   pointerId: number,
@@ -368,6 +391,7 @@ export function selectNeedsDragMeasurement(
   return Math.hypot(x - state.startX, y - state.startY) >= threshold
 }
 
+/** transitionVerticalDrag — documented for Open MAGO Kit API/type reference. */
 export function transitionVerticalDrag(state: VerticalDragState, event: VerticalDragEvent): VerticalDragTransition {
   if (event.type === "cancel" || event.type === "disposed") {
     if (state.status === "idle") return unchanged(state)
@@ -580,42 +604,52 @@ export function transitionVerticalDrag(state: VerticalDragState, event: Vertical
   return unchanged(state)
 }
 
+/** selectIsDraggingStrip — documented for Open MAGO Kit API/type reference. */
 export function selectIsDraggingStrip(state: VerticalDragState) {
   return state.status === "dragging"
 }
 
+/** selectDraggingTabKey — documented for Open MAGO Kit API/type reference. */
 export function selectDraggingTabKey(state: VerticalDragState) {
   return state.status === "dragging" && state.source.kind === "tab" ? state.source.tabKey : undefined
 }
 
+/** selectDraggingGroupKey — documented for Open MAGO Kit API/type reference. */
 export function selectDraggingGroupKey(state: VerticalDragState) {
   return state.status === "dragging" && state.source.kind === "group" ? state.source.groupKey : undefined
 }
 
+/** selectDraggedOffsetY — documented for Open MAGO Kit API/type reference. */
 export function selectDraggedOffsetY(state: VerticalDragState) {
   return state.status === "dragging" ? state.dragOffsetY : 0
 }
 
+/** selectDraggedLaneShift — documented for Open MAGO Kit API/type reference. */
 export function selectDraggedLaneShift(state: VerticalDragState) {
   return state.status === "dragging" ? state.shifts.laneShift : undefined
 }
 
+/** selectTabShiftY — documented for Open MAGO Kit API/type reference. */
 export function selectTabShiftY(state: VerticalDragState, tabKey: string) {
   return state.status === "dragging" ? (state.shifts.tabShiftY[tabKey] ?? 0) : 0
 }
 
+/** selectGroupShiftY — documented for Open MAGO Kit API/type reference. */
 export function selectGroupShiftY(state: VerticalDragState, groupKey: string) {
   return state.status === "dragging" ? (state.shifts.groupShiftY[groupKey] ?? 0) : 0
 }
 
+/** selectHeaderShiftY — documented for Open MAGO Kit API/type reference. */
 export function selectHeaderShiftY(state: VerticalDragState, groupKey: string) {
   return state.status === "dragging" ? (state.shifts.headerShiftY[groupKey] ?? 0) : 0
 }
 
+/** selectGroupRailAdjustment — documented for Open MAGO Kit API/type reference. */
 export function selectGroupRailAdjustment(state: VerticalDragState, groupKey: string) {
   return state.status === "dragging" ? state.shifts.railByGroup[groupKey] : undefined
 }
 
+/** selectCombineOfTab — documented for Open MAGO Kit API/type reference. */
 export function selectCombineOfTab(
   state: VerticalDragState,
   tabKey: string,
@@ -627,18 +661,21 @@ export function selectCombineOfTab(
     : undefined
 }
 
+/** selectJoinGroupKey — documented for Open MAGO Kit API/type reference. */
 export function selectJoinGroupKey(state: VerticalDragState) {
   if (state.status !== "dragging" || state.indicator?.kind !== "join-group") return undefined
 
   return state.indicator.groupKey
 }
 
+/** selectDropInsideGroupKey — documented for Open MAGO Kit API/type reference. */
 export function selectDropInsideGroupKey(state: VerticalDragState) {
   if (state.status !== "dragging" || state.indicator?.kind !== "line" || !state.indicator.indented) return undefined
 
   return state.indicator.groupKey
 }
 
+/** hitTestVerticalDrag — documented for Open MAGO Kit API/type reference. */
 export function hitTestVerticalDrag(
   source: VerticalDragSource,
   geometry: VerticalDragGeometry,
@@ -1316,6 +1353,7 @@ function isNoOpTabPlacement(
   return !!prevRow && prevRow.tabKey === anchorTabKey && prevRow.manualId === targetManualId
 }
 
+/** applyVerticalDragCommit — documented for Open MAGO Kit API/type reference. */
 export function applyVerticalDragCommit(input: {
   allTabKeys: readonly string[]
   groups: readonly ComputedTabGroup[] | undefined

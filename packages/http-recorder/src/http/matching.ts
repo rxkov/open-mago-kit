@@ -1,10 +1,18 @@
+/**
+ * @file packages/http-recorder/src/http/matching.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { HashSet, Option } from "effect"
 import type { RequestMatcher, RequestSnapshot } from "../api.js"
 import { canonicalizeJson, decodeJson, isJsonRecord, jsonBody, safeText } from "../replay/comparison.js"
 import type { HttpInteraction } from "./model.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { RequestMatcher } from "../api.js"
 
+/** canonicalSnapshot — documented for Open MAGO Kit API/type reference. */
 export const canonicalSnapshot = (snapshot: RequestSnapshot): string =>
   JSON.stringify({
     method: snapshot.method,
@@ -12,6 +20,7 @@ export const canonicalSnapshot = (snapshot: RequestSnapshot): string =>
     headers: canonicalizeJson(snapshot.headers),
     body: Option.match(decodeJson(snapshot.body), { onNone: () => snapshot.body, onSome: canonicalizeJson }),
   })
+/** defaultMatcher — documented for Open MAGO Kit API/type reference. */
 export const defaultMatcher: RequestMatcher = (incoming, recorded) =>
   canonicalSnapshot(incoming) === canonicalSnapshot(recorded)
 
@@ -37,6 +46,7 @@ const headerDiffs = (expected: Record<string, string>, received: Record<string, 
     return [`  ${key} expected ${safeText(expected[key])}, received ${safeText(received[key])}`]
   })
 
+/** requestDiff — documented for Open MAGO Kit API/type reference. */
 export const requestDiff = (expected: RequestSnapshot, received: RequestSnapshot): ReadonlyArray<string> => {
   const lines: string[] = []
   if (expected.method !== received.method)
@@ -56,6 +66,7 @@ export const requestDiff = (expected: RequestSnapshot, received: RequestSnapshot
   return lines
 }
 
+/** selectFirstMatching — documented for Open MAGO Kit API/type reference. */
 export const selectFirstMatching = (
   interactions: ReadonlyArray<HttpInteraction>,
   incoming: RequestSnapshot,

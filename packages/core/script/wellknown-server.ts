@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/script/wellknown-server.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 const token = "dummy-wellknown-token"
 const port = Number(process.env.PORT ?? 8787)
 const config = {

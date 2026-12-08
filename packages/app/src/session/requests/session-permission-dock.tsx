@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/requests/session-permission-dock.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Option, Schema } from "effect"
 import { For, Show } from "solid-js"
 import type { PermissionRequest } from "@opencode/client/promise"
@@ -10,6 +16,7 @@ const decodeToolInput = Schema.decodeUnknownOption(Schema.Record(Schema.String, 
 
 const isString = Schema.is(Schema.String)
 
+/** SessionPermissionDock — documented for Open MAGO Kit API/type reference. */
 export function SessionPermissionDock(props: {
   request: PermissionRequest
   responding: boolean

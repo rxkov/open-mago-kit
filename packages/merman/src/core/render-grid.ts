@@ -1,6 +1,13 @@
+/**
+ * @file packages/merman/src/core/render-grid.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { StyledText, type TextChunk } from "@opentui/core"
 import type { DiagramCanvas, DiagramCanvasRun, DiagramCanvasRunOptions } from "./canvas.js"
 
+/** renderDiagramGridStyledText — documented for Open MAGO Kit API/type reference. */
 export function renderDiagramGridStyledText<Style extends string, Metadata extends object = object>(
   grid: DiagramCanvas<Style, Metadata>,
   fg: (run: DiagramCanvasRun<Style, Metadata>) => TextChunk["fg"],
@@ -30,6 +37,7 @@ export function renderDiagramGridStyledText<Style extends string, Metadata exten
   return new StyledText(chunks)
 }
 
+/** renderDiagramGridStyledTextByStyle — documented for Open MAGO Kit API/type reference. */
 export function renderDiagramGridStyledTextByStyle<Style extends string, Metadata extends object = object>(
   grid: DiagramCanvas<Style, Metadata>,
   foregrounds: Readonly<Record<Style, TextChunk["fg"]>>,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.1/home-narrow.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The home below 44 columns (T17): the two words stacked, one column of side padding, and no footer.
 import { defineApp } from "../../lib/app"
 

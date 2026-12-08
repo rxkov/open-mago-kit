@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.7a/tools.sim.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-TUI version of `E.7a/tools.app.ts`: core tool rows (V05a) from the real tool runtime: a shell that fails with
 // its output, a read of a line range, and a `patch` with a unified diff, each call in its own row
 // (`session.grouping: none`). The server has no LSP here, so there is no diagnostic.

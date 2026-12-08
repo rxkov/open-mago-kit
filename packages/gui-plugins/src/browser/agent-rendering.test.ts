@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/agent-rendering.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, expect, jest, test } from "bun:test"
 import { agentRendering, needsWakeFrame } from "./agent-rendering"
 

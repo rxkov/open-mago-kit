@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/session-location-missing.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story(

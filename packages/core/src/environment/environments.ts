@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/environment/environments.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Environments from "./environments.js"
 
 import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
@@ -8,6 +14,7 @@ import { Machines } from "../machine/machines.js"
 import { Workspace } from "../workspace.js"
 import { Environment } from "./index.js"
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /**
    * Total lookup for any environment ID: local, a paired machine, or a workspace sandbox.
@@ -26,6 +33,7 @@ export interface Interface {
   readonly ready: (id: Environment.ID) => Effect.Effect<boolean>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Environments") {}
 
 const layer = Layer.effect(
@@ -69,6 +77,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({
   service: Service,
   layer,

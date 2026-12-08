@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/files/content-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { FileContent } from "@opencode/plugin/gui"
 import {

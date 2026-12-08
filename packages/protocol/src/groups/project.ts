@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/project.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Project } from "@opencode/schema/project"
 import { Schema, SchemaGetter, Struct } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api"
@@ -12,6 +18,7 @@ const BooleanFromString = Schema.Literals(["true", "false"]).pipe(
   }),
 )
 
+/** ProjectGroup — documented for Open MAGO Kit API/type reference. */
 export const ProjectGroup = HttpApiGroup.make("server.project")
   .add(
     HttpApiEndpoint.get("project.list", root, {

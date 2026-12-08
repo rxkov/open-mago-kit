@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.4/splash.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `mini.splash: show`: the transcript starts under the entry header, and leaving writes the exit banner with the
 // session's title and the command that resumes it.
 import { definePty } from "../../pty/run"

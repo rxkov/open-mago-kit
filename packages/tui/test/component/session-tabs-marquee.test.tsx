@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/component/session-tabs-marquee.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { describe, expect, test } from "bun:test"
 import { ManualClock } from "@opentui/core/testing"

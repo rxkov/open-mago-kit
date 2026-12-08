@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/provider.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Provider } from "@opencode/core/provider"
 import { ProviderNotFoundError } from "@opencode/protocol/errors"
 import { Effect } from "effect"
@@ -5,6 +11,7 @@ import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"
 import { response } from "../location"
 
+/** ProviderHandler — documented for Open MAGO Kit API/type reference. */
 export const ProviderHandler = HttpApiBuilder.group(Api, "server.provider", (handlers) =>
   Effect.gen(function* () {
     return handlers

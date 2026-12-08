@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/activation-delay.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Input protection for what a page can make appear under the user's pointer or keys: refusal and pop-up notices,
 // permission bars and page dialogs. A page that shows one under a click or key press the user is already making must
 // not get that press on its controls, as browsers protect their own prompts.

@@ -1,7 +1,14 @@
+/**
+ * @file packages/session-ui/component-tests/tool-status-title.fixture.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import { render } from "solid-js/web"
 import { ToolStatusTitle } from "../src/components/tool-status-title"
 
+/** mountToolStatusTitle — documented for Open MAGO Kit API/type reference. */
 export function mountToolStatusTitle() {
   const host = document.createElement("div")
   host.dataset.testid = "tool-status-title-fixture"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.13/prompt-session.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `--session ses_b --prompt hello` (C01): the session opens with the text in its prompt and sends it.
 import { defineApp, session, user } from "../../lib/app"
 import { catalog, inbox } from "./catalog"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/space-store.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SpaceStore from "./space-store"
 
 import { SpaceRows } from "@opencode/core/space"
@@ -15,10 +21,13 @@ export const BatchSize = 500
 /** Tombstone-creating deletes in a space between two checks of its tombstones against `SpaceRows.TombstoneLimit`. */
 export const PurgeInterval = 64
 
+/** Change — documented for Open MAGO Kit API/type reference. */
 export type Change = typeof Space.Event.Updated.Type | typeof Space.Event.Deleted.Type
+/** Listener — documented for Open MAGO Kit API/type reference. */
 export type Listener = (change: Change) => Effect.Effect<void>
 type Send = (event: typeof Space.Event.Resync.Type | Change) => Effect.Effect<void>
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly set: (space: Space.Name, key: Space.Key, value: Space.Value) => Effect.Effect<void>
   readonly remove: (space: Space.Name, key: Space.Key) => Effect.Effect<void>
@@ -51,6 +60,7 @@ export interface Interface {
   readonly listen: (listener: Listener) => Effect.Effect<Effect.Effect<void>>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/server/SpaceStore") {}
 
 const layer = Layer.effect(
@@ -272,6 +282,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [Database.node] })
 
 /** Attaches every event stream to the store, so `subscribe` can send space changes to it. */

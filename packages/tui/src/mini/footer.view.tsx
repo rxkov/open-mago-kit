@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/footer.view.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Footer layout
 //
 // Renders the footer region as a compact vertical stack:
@@ -125,6 +131,7 @@ type RunFooterViewProps = {
   onSubagentInterrupt?: (sessionID: string) => void
 }
 
+/** RunFooterView — documented for Open MAGO Kit API/type reference. */
 export function RunFooterView(props: RunFooterViewProps) {
   const renderer = useRenderer()
   const term = useTerminalDimensions()

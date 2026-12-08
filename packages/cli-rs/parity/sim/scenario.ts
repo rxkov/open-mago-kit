@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/sim/scenario.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-TUI scenarios (docs/testing.md): one file per scenario, `parity/scenarios/<step>/<name>.sim.ts`, with
 // `export default defineSim({...})`. parity/sim/run.ts runs each one through both clients against the simulated
 // server.
@@ -5,8 +11,10 @@ import type { Frontend } from "@opencode/protocol/simulation"
 import type { Deviation, Mask } from "../lib/app"
 import type { Reply } from "./backend"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { Deviation, Mask, Reply }
 
+/** Step — documented for Open MAGO Kit API/type reference. */
 export type Step =
   | { type: string }
   | { press: string; modifiers?: Frontend.KeyModifiers }
@@ -33,6 +41,7 @@ export type Step =
       deviation?: Deviation[]
     }
 
+/** SimScenario — documented for Open MAGO Kit API/type reference. */
 export type SimScenario = {
   width?: number
   height?: number
@@ -58,6 +67,7 @@ export type SimScenario = {
   requests?: { deviation: string }
 }
 
+/** defineSim — documented for Open MAGO Kit API/type reference. */
 export function defineSim(scenario: SimScenario) {
   return scenario
 }

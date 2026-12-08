@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/instructions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ClaudeInstructions from "./instructions.js"
 
 import type { SystemPart } from "@opencode/ai/effect"
@@ -17,6 +23,7 @@ const InstructionsMetadata = Schema.Struct({
 // Claude Code writes its own date and environment, so OpenCode's would repeat them.
 const SUPPLIED_BY_CLAUDE = new Set(["core/date", "core/environment"])
 
+/** register — documented for Open MAGO Kit API/type reference. */
 export const register = Effect.fn("ClaudeInstructions.register")(function* (ctx: Context) {
   yield* Effect.forEach(
     KINDS,

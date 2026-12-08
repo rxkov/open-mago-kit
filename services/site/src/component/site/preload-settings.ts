@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/preload-settings.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   carouselBreakpoints,
   carouselPresets,

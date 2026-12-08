@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/islands/product-hero.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { heroVideo } from "~/component/site/hero-video"
 import { $, $$, site } from "../dom"
 

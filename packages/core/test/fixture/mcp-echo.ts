@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/mcp-echo.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMcpHandler, Server } from "@modelcontextprotocol/server"
 
 /** A web-standard MCP server with one `echo` tool, for tests that route MCP HTTP through their own fetch. */

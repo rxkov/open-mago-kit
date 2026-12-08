@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/typewriter.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Typewriter } from "./typewriter"
 
 const docs = `### Overview
@@ -39,8 +45,10 @@ export default {
   },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {}
 
+/** Inline — documented for Open MAGO Kit API/type reference. */
 export const Inline = {
   args: {
     text: "Inline typewriter",
@@ -48,4 +56,5 @@ export const Inline = {
   },
 }
 
+/** Empty — documented for Open MAGO Kit API/type reference. */
 export const Empty = { args: { text: "" } }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/machine/frames.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Frames from "./frames.js"
 
 import { Deferred, Effect, Queue, Result, Stream } from "effect"
@@ -28,6 +34,7 @@ export const MAX_MESSAGE = 160 * 1024 * 1024
 /** One cipher per direction, each rekeying itself: see `rekeying`. */
 export type Ciphers = ReturnType<typeof rekeying>
 
+/** Codec — documented for Open MAGO Kit API/type reference. */
 export interface Codec<In, Out> {
   readonly decode: (bytes: Uint8Array) => Effect.Effect<In, unknown>
   readonly encode: (message: Out) => Effect.Effect<Uint8Array, unknown>
@@ -111,6 +118,7 @@ export const open = <In, Out>(carrier: Carrier, ciphers: Ciphers, codec: Codec<I
 // Each direction rekeys itself after every `interval`th transport message it carries, the welcome included: the sender
 // once it has encrypted that message and the receiver once it has decrypted it. Both sides count the same messages, so
 // nothing on the wire says when.
+/** rekeying — documented for Open MAGO Kit API/type reference. */
 export const rekeying = (transport: Noise.Transport, interval: number) => {
   let sent = 0
   let received = 0

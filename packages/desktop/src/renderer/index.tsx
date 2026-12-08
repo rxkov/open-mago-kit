@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/index.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // @refresh reload
 
 import "./diagnostics"

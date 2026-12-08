@@ -1,13 +1,21 @@
+/**
+ * @file packages/merman/src/core/text-lines.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export interface DiagramTextRun {
   text: string
   italic: boolean
 }
 
+/** DiagramTextLine — documented for Open MAGO Kit API/type reference. */
 export interface DiagramTextLine {
   text: string
   runs: DiagramTextRun[]
 }
 
+/** parseDiagramTextLines — documented for Open MAGO Kit API/type reference. */
 export function parseDiagramTextLines(value: string): DiagramTextLine[] {
   return value.split(/<br\s*\/?>/i).map((line) => {
     const runs: DiagramTextRun[] = []
@@ -27,6 +35,7 @@ export function parseDiagramTextLines(value: string): DiagramTextLine[] {
   })
 }
 
+/** splitDiagramLines — documented for Open MAGO Kit API/type reference. */
 export function splitDiagramLines(value: string): string[] {
   return parseDiagramTextLines(value).map((line) => line.text)
 }

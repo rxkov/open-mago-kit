@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/promise/session.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ExperimentalSessionApi, SessionApi } from "@opencode/client/promise/api"
 import type { GenerationOptionsFields, Message, SystemPart } from "@opencode/ai/effect"
 import type { Agent } from "@opencode/schema/agent"
@@ -11,6 +17,7 @@ import type { TokenUsage } from "@opencode/schema/token-usage"
 import type { JsonSchema, Types } from "effect"
 import type { ModelHooks } from "./registration.js"
 
+/** SessionPrompt — documented for Open MAGO Kit API/type reference. */
 export interface SessionPrompt {
   readonly sessionID: Session.ID
   readonly messageID: SessionMessage.ID
@@ -25,6 +32,7 @@ export type SessionRequestOptions = Types.DeepMutable<GenerationOptionsFields> &
 /** A request message. `metadata` is the stored Session message's metadata, for reading only; it is not sent to the model. */
 export type SessionRequestMessage = Message & { readonly metadata?: Record<string, unknown> }
 
+/** SessionRequest — documented for Open MAGO Kit API/type reference. */
 export interface SessionRequest {
   readonly sessionID: Session.ID
   readonly model: Model.Ref
@@ -37,11 +45,13 @@ export interface SessionRequest {
   options: SessionRequestOptions
 }
 
+/** SessionContext — documented for Open MAGO Kit API/type reference. */
 export interface SessionContext extends SessionRequest {
   readonly agent: Agent.ID
   tools: Record<string, { description: string; input: JsonSchema.JsonSchema }>
 }
 
+/** SessionCompactionResult — documented for Open MAGO Kit API/type reference. */
 export interface SessionCompactionResult {
   summary: string
   /** `native.messages`, when set, must be a provider replacement window; it replays instead of `summary`. */
@@ -50,13 +60,16 @@ export interface SessionCompactionResult {
   tokens?: TokenUsage.Info
 }
 
+/** SessionCompaction — documented for Open MAGO Kit API/type reference. */
 export interface SessionCompaction extends SessionContext {
   /** Set to use this compaction and skip the model request. */
   result?: SessionCompactionResult
 }
 
+/** SessionGenerate — documented for Open MAGO Kit API/type reference. */
 export interface SessionGenerate extends SessionContext {}
 
+/** SessionTitle — documented for Open MAGO Kit API/type reference. */
 export interface SessionTitle extends SessionRequest {
   /** Set to use this title and skip the model request. */
   result?: string
@@ -81,6 +94,7 @@ export interface SessionModelResolve {
   model: Model.Ref
 }
 
+/** SessionModelRequest — documented for Open MAGO Kit API/type reference. */
 export interface SessionModelRequest {
   readonly sessionID: Session.ID
   readonly agent: Agent.ID
@@ -90,6 +104,7 @@ export interface SessionModelRequest {
   headers: Record<string, string>
 }
 
+/** SessionHttpRequest — documented for Open MAGO Kit API/type reference. */
 export interface SessionHttpRequest {
   readonly sessionID: Session.ID
   readonly agent: Agent.ID
@@ -98,6 +113,7 @@ export interface SessionHttpRequest {
   request: Request
 }
 
+/** SessionHttpResponse — documented for Open MAGO Kit API/type reference. */
 export interface SessionHttpResponse {
   readonly sessionID: Session.ID
   readonly agent: Agent.ID
@@ -145,8 +161,10 @@ export interface SessionWebSocketReceive {
   frame: string
 }
 
+/** SessionRetryDecision — documented for Open MAGO Kit API/type reference. */
 export type SessionRetryDecision = { retry: false } | { retry: true; delay: number }
 
+/** SessionRetry — documented for Open MAGO Kit API/type reference. */
 export interface SessionRetry {
   readonly sessionID: Session.ID
   readonly agent: Agent.ID
@@ -204,6 +222,7 @@ export interface SessionIdle {
   readonly background: ReadonlyArray<SessionIdleBackground>
 }
 
+/** SessionHooks — documented for Open MAGO Kit API/type reference. */
 export interface SessionHooks {
   readonly fork: { readonly sessionID: Session.ID }
   readonly prompt: SessionPrompt
@@ -222,6 +241,7 @@ export interface SessionHooks {
   readonly "experimental.idle": SessionIdle
 }
 
+/** SessionDomain — documented for Open MAGO Kit API/type reference. */
 export type SessionDomain = Pick<
   SessionApi,
   | "list"

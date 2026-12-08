@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/servers/connect/connect.fixture.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { createEffect, createSignal, onMount, Show, type ComponentProps } from "solid-js"
@@ -8,14 +14,19 @@ import type { ServerCameraSupport, ServerConnectEvent, ServerConnectField, Serve
 import { PairingScanner } from "./scanner"
 import { ConnectServerForm } from "./screen"
 
+/** address — documented for Open MAGO Kit API/type reference. */
 export const address = "https://build.example.test"
 
+/** link — documented for Open MAGO Kit API/type reference. */
 export const link = `${address}/auth/connect/example`
 
+/** field — documented for Open MAGO Kit API/type reference. */
 export const field = (field: ServerConnectField, value: string) => ({ type: "field.changed", field, value }) as const
 
+/** password — documented for Open MAGO Kit API/type reference. */
 export const password = { type: "method.changed", method: "password" } satisfies ServerConnectEvent
 
+/** submit — documented for Open MAGO Kit API/type reference. */
 export const submit = { type: "submitted" } satisfies ServerConnectEvent
 
 type CameraScene = "ready" | "opening" | "denied" | "invalid" | "decode" | "expired" | "redeeming" | "timeout"
@@ -30,6 +41,7 @@ type Preset = {
 
 type DialogPreset = Preset & { target?: Extract<ServerConnectTarget, { kind: "edit" }>; closed?: boolean }
 
+/** serverStory — documented for Open MAGO Kit API/type reference. */
 export function serverStory(preset: DialogPreset = {}) {
   return { render: () => <DialogStory preset={preset} /> }
 }
@@ -70,6 +82,7 @@ function DialogStory(props: { preset: DialogPreset }) {
   )
 }
 
+/** screenStory — documented for Open MAGO Kit API/type reference. */
 export function screenStory(preset: Preset & { url?: string } = {}) {
   return { render: () => <ScreenStory preset={preset} /> }
 }

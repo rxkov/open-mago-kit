@@ -1,8 +1,15 @@
+/**
+ * @file packages/app/src/servers/connect/pairing.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { isUnauthorizedError, OpenCode } from "@opencode/client/promise"
 import { Option, Schema } from "effect"
 import { checkServerHealth } from "@/runtime/server/health"
 import { normalizeServerUrl } from "@/runtime/server/registry"
 
+/** serverAddress — documented for Open MAGO Kit API/type reference. */
 export function serverAddress(value: string) {
   if (value.includes("://") && !/^https?:\/\//.test(value.trim())) return
   const normalized = normalizeServerUrl(value)
@@ -27,6 +34,7 @@ const decodePayload = Schema.decodeUnknownOption(
 
 // `opencode pair` prints links carrying a single-use code that the server exchanges for a session token.
 // Its QR code carries the same code with every reachable server address as {"code","urls","name"?} JSON.
+/** pairingLink — documented for Open MAGO Kit API/type reference. */
 export function pairingLink(value: string) {
   const trimmed = value.trim()
 
@@ -54,6 +62,7 @@ export function pairingLink(value: string) {
 
 // A server address typed where a pairing link was expected: a host with no path, so a bare code or a cut-off link
 // is not mistaken for a server. Paths stay allowed in the password form, where servers behind a proxy prefix live.
+/** bareServerAddress — documented for Open MAGO Kit API/type reference. */
 export function bareServerAddress(value: string) {
   const address = serverAddress(value)
 
@@ -68,6 +77,7 @@ export function bareServerAddress(value: string) {
 }
 
 // Servers before one-time links paired with `/connect#<credentials>` or `/connect?data=<credentials>`.
+/** legacyPairingLink — documented for Open MAGO Kit API/type reference. */
 export function legacyPairingLink(value: string) {
   const url = URL.parse(value.trim())
 
@@ -76,14 +86,17 @@ export function legacyPairingLink(value: string) {
   return url.pathname === "/connect" && (url.hash.length > 1 || url.searchParams.has("data"))
 }
 
+/** Pairing — documented for Open MAGO Kit API/type reference. */
 export type Pairing = { readonly url: string; readonly password: string }
 
+/** Redeemed — documented for Open MAGO Kit API/type reference. */
 export type Redeemed =
   | { readonly type: "paired"; readonly pairing: Pairing }
   | { readonly type: "expired" }
   | { readonly type: "unreachable" }
 
 // Every address may reach the same server, but the code is single-use, so at most one attempt succeeds.
+/** redeemPairingLink — documented for Open MAGO Kit API/type reference. */
 export function redeemPairingLink(link: { urls: ReadonlyArray<string>; code: string }) {
   const attempts = link.urls.map((url) =>
     OpenCode.make({ baseUrl: url })

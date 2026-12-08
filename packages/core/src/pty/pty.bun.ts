@@ -1,7 +1,14 @@
+/**
+ * @file packages/core/src/pty/pty.bun.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { dlopen } from "bun:ffi"
 import { spawn } from "bun-pty"
 import type { Opts, Proc } from "./pty.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { Disp, Exit, Opts, Proc } from "./pty.js"
 
 if (process.platform === "win32") {
@@ -41,4 +48,5 @@ function spawnPty(file: string, args: string[], opts: Opts): Proc {
   }
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { spawnPty as spawn }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/middleware/session-location.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Instance } from "@opencode/core/instance/service"
 import { Session } from "@opencode/core/session"
 import { Effect, Layer } from "effect"
@@ -6,6 +12,7 @@ import { HttpApiMiddleware } from "effect/http-api"
 import { LocationNotFoundError, InvalidRequestError, SessionNotFoundError } from "@opencode/protocol/errors"
 import { locationErrors, sessionInfo, type LocationServices } from "../location"
 
+/** SessionLocationMiddleware — documented for Open MAGO Kit API/type reference. */
 export class SessionLocationMiddleware extends HttpApiMiddleware.Service<
   SessionLocationMiddleware,
   { provides: LocationServices }
@@ -13,6 +20,7 @@ export class SessionLocationMiddleware extends HttpApiMiddleware.Service<
   error: [InvalidRequestError, SessionNotFoundError, LocationNotFoundError],
 }) {}
 
+/** sessionLocationLayer — documented for Open MAGO Kit API/type reference. */
 export const sessionLocationLayer = Layer.effect(
   SessionLocationMiddleware,
   Effect.gen(function* () {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/workspaces/delete-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { WorkspaceDeleteInspection } from "@/workspaces/paths"
 
 /** How long a deleted row takes to collapse before it leaves the list. */
@@ -9,6 +15,7 @@ export const WORKSPACE_DELETE_TIMEOUT_MS = 60_000
 /** How long the single-worktree confirmation checks git status and sessions before it offers Retry. */
 export const WORKSPACE_INSPECT_TIMEOUT_MS = 15_000
 
+/** WorkspaceTarget — documented for Open MAGO Kit API/type reference. */
 export type WorkspaceTarget = {
   readonly key: string
   readonly directory: string
@@ -19,6 +26,7 @@ export type WorkspaceTarget = {
 /** Which confirmation asked: one worktree (deleted with force after its own check), all of them, or the unused ones. */
 export type WorkspaceDeleteScope = "one" | "all" | "unused"
 
+/** WorkspaceSkipReason — documented for Open MAGO Kit API/type reference. */
 export type WorkspaceSkipReason =
   | { readonly kind: "blocked"; readonly inspection: WorkspaceDeleteInspection }
   | { readonly kind: "failed"; readonly message: string | undefined }
@@ -74,6 +82,7 @@ export type WorkspaceDeleteState =
   | ({ readonly status: "collapsing" } & Run)
   | { readonly status: "disposed" }
 
+/** WorkspaceDeleteEvent — documented for Open MAGO Kit API/type reference. */
 export type WorkspaceDeleteEvent =
   | {
       readonly type: "confirm.opened"
@@ -97,6 +106,7 @@ export type WorkspaceDeleteEvent =
   | { readonly type: "inventory.synced"; readonly keys: readonly string[] }
   | { readonly type: "disposed" }
 
+/** WorkspaceDeleteEffect — documented for Open MAGO Kit API/type reference. */
 export type WorkspaceDeleteEffect =
   | {
       readonly type: "open.confirm"
@@ -130,6 +140,7 @@ export type WorkspaceDeleteEffect =
   | { readonly type: "finalize.removed"; readonly target: WorkspaceTarget }
   | { readonly type: "toast.skipped"; readonly reason: WorkspaceSkipReason }
 
+/** WorkspaceDeleteTransition — documented for Open MAGO Kit API/type reference. */
 export type WorkspaceDeleteTransition = {
   readonly state: WorkspaceDeleteState
   readonly effects: readonly WorkspaceDeleteEffect[]
@@ -137,10 +148,12 @@ export type WorkspaceDeleteTransition = {
 
 const NONE: readonly WorkspaceDeleteEffect[] = []
 
+/** createWorkspaceDeleteState — documented for Open MAGO Kit API/type reference. */
 export function createWorkspaceDeleteState(): WorkspaceDeleteState {
   return { status: "idle", issued: 0, removed: {} }
 }
 
+/** transitionWorkspaceDelete — documented for Open MAGO Kit API/type reference. */
 export function transitionWorkspaceDelete(
   state: WorkspaceDeleteState,
   event: WorkspaceDeleteEvent,
@@ -252,6 +265,7 @@ export function transitionWorkspaceDelete(
   return { state: next.state, effects: [stop, { type: "toast.skipped", reason }, ...next.effects] }
 }
 
+/** isWorkspaceDeleteBusy — documented for Open MAGO Kit API/type reference. */
 export function isWorkspaceDeleteBusy(state: WorkspaceDeleteState) {
   return state.status === "confirming" || state.status === "deleting" || state.status === "collapsing"
 }
@@ -264,6 +278,7 @@ export function visibleWorkspaces<T>(state: WorkspaceDeleteState, items: readonl
   return items.filter((item) => !removed[keyOf(item)])
 }
 
+/** workspaceRowView — documented for Open MAGO Kit API/type reference. */
 export function workspaceRowView(state: WorkspaceDeleteState, key: string) {
   if ((state.status === "deleting" || state.status === "collapsing") && state.current.key === key)
     return { deleting: true, collapsing: state.status === "collapsing" }

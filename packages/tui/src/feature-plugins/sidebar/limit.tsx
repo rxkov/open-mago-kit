@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/sidebar/limit.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/plugin/tui"
 import { createMemo, Show } from "solid-js"
 import { useUsageLimits } from "../../component/usage"

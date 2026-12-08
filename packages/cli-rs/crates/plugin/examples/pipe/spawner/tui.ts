@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/crates/plugin/examples/pipe/spawner/tui.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Exercises descendant cleanup, including a process that leaves the host's process group.
 
 import { writeFileSync } from "node:fs"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/brick-breaker.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, onCleanup, onMount } from "solid-js"
 import {
   BRICK_BREAKER_LIVES,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/runner/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionRunner from "./index.js"
 
 import type { FileSystem } from "../../filesystem.js"
@@ -9,6 +15,7 @@ import type { AgentNotFoundError, MessageDecodeError, StepFailedError } from "..
 import { SessionRunnerModel } from "./model.js"
 import type { Instructions } from "../../instructions/index.js"
 
+/** RunError — documented for Open MAGO Kit API/type reference. */
 export type RunError =
   | AIError
   | SessionRunnerModel.Error
@@ -18,13 +25,16 @@ export type RunError =
   | Instructions.InitializationBlocked
   | FileSystem.DirectoryNotFoundError
 
+/** Continuation — documented for Open MAGO Kit API/type reference. */
 export type Continuation = { readonly step: number }
 
+/** DrainResult — documented for Open MAGO Kit API/type reference. */
 export type DrainResult = Data.TaggedEnum<{
   Complete: {}
   Moved: { readonly continuation?: Continuation; readonly stepped?: true }
   Reloaded: { readonly force: boolean; readonly continuation?: Continuation; readonly stepped?: true }
 }>
+/** DrainResult — documented for Open MAGO Kit API/type reference. */
 export const DrainResult = Data.taggedEnum<DrainResult>()
 
 /** Runs one local continuation from already-recorded Session history. */
@@ -43,4 +53,5 @@ export interface Interface {
   }) => Effect.Effect<DrainResult, RunError>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/SessionRunner") {}

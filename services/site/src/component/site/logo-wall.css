@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/logo-wall.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The logo row under the home hero, on the carousel's card grid. The row spans the whole cards
    that fit (--fit, from LogoWall); the label takes the first card or half card as data-layout
    says, and the logos fill the rest, justified by their ink: the first starts on the area's left

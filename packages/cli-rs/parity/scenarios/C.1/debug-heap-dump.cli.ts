@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.1/debug-heap-dump.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `debug heap-dump --directory snaps/../out/`: the relative directory resolves against the working
 // directory, and a server that wrote elsewhere (one released before `directory`) gets the warning.
 import { defineCli } from "../../cli/run"

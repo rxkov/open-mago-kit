@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/release.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Match, Show, Switch, type JSX } from "solid-js"
 
 // Release items are single-line markdown; only inline code, links and bold appear in practice.
@@ -21,6 +27,7 @@ function inline(text: string) {
   return [...end.parts, { type: "text" as const, value: text.slice(end.index) }].filter((part) => part.value)
 }
 
+/** Inline — documented for Open MAGO Kit API/type reference. */
 export function Inline(props: { text: string }) {
   return (
     <For each={inline(props.text)}>

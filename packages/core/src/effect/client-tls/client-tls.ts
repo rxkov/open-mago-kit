@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/effect/client-tls/client-tls.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** PEM client certificate and private key, with the passphrase of an encrypted key. */
 export interface Tls {
   readonly cert: string

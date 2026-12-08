@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/prompt.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionPrompt from "./prompt.js"
 
 import { Base64, FileAttachment } from "@opencode/schema/prompt"
@@ -22,6 +28,7 @@ import { SessionStored } from "./stored.js"
 // Image types the resizer can decode; others such as HEIC and AVIF go to the provider unchanged.
 const RESIZABLE_IMAGE_MIMES = new Set(["image/png", "image/jpeg", "image/gif", "image/webp", "image/bmp"])
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export type Input = {
   text: string
   files?: PromptInput.Prompt["files"]
@@ -31,6 +38,7 @@ export type Input = {
   delivery?: SessionInbox.Delivery
 }
 
+/** prepare — documented for Open MAGO Kit API/type reference. */
 export const prepare = Effect.fn("SessionPrompt.prepare")(function* (request: {
   session: Session.Info
   messageID: SessionMessage.ID

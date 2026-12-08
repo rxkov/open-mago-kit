@@ -1,8 +1,15 @@
+/**
+ * @file packages/session-ui/component-tests/text-lifecycle.fixture.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import { render } from "solid-js/web"
 import { TextShimmer } from "@opencode/ui/text-shimmer"
 import { Typewriter } from "@opencode/ui/typewriter"
 
+/** mountTextLifecycle — documented for Open MAGO Kit API/type reference. */
 export function mountTextLifecycle() {
   const host = document.createElement("div")
   host.dataset.testid = "text-lifecycle-fixture"

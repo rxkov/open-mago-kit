@@ -1,9 +1,16 @@
+/**
+ * @file packages/server/src/handlers/config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Config } from "@opencode/core/config"
 import { ShellSelect } from "@opencode/core/shell/select"
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"
 
+/** ConfigHandler — documented for Open MAGO Kit API/type reference. */
 export const ConfigHandler = HttpApiBuilder.group(Api, "server.config", (handlers) =>
   handlers
     .handle("config.get", () => Config.Service.use((config) => config.entries()))

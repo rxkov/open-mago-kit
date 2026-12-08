@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/search.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionSearch from "./search.js"
 
 import { and, asc, desc, eq, gt, inArray, isNull, lt, sql, type SQL } from "drizzle-orm"
@@ -24,6 +30,7 @@ const MAX_MATCHES_PER_SESSION = 3
 const VISIBLE_TYPES = ["user", "assistant", "compaction", "shell", "synthetic", "skill"] as const
 const VISIBLE_WITH_SYSTEM = [...VISIBLE_TYPES, "system"] as const
 
+/** IndexUnavailableError — documented for Open MAGO Kit API/type reference. */
 export class IndexUnavailableError extends Schema.TaggedError<IndexUnavailableError>()(
   "SessionSearch.IndexUnavailableError",
   {
@@ -35,6 +42,7 @@ export class IndexUnavailableError extends Schema.TaggedError<IndexUnavailableEr
   }
 }
 
+/** SessionNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class SessionNotFoundError extends Schema.TaggedError<SessionNotFoundError>()(
   "SessionSearch.SessionNotFoundError",
   {
@@ -46,6 +54,7 @@ export class SessionNotFoundError extends Schema.TaggedError<SessionNotFoundErro
   }
 }
 
+/** MessageNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class MessageNotFoundError extends Schema.TaggedError<MessageNotFoundError>()(
   "SessionSearch.MessageNotFoundError",
   {
@@ -58,8 +67,10 @@ export class MessageNotFoundError extends Schema.TaggedError<MessageNotFoundErro
   }
 }
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export type Error = IndexUnavailableError | SessionNotFoundError | MessageNotFoundError
 
+/** SessionSummary — documented for Open MAGO Kit API/type reference. */
 export const SessionSummary = Schema.Struct({
   sessionID: Session.ID,
   title: Schema.String,
@@ -68,16 +79,20 @@ export const SessionSummary = Schema.Struct({
   updated: Schema.String,
   parentID: Session.ID.pipe(optional),
 })
+/** SessionSummary — documented for Open MAGO Kit API/type reference. */
 export type SessionSummary = typeof SessionSummary.Type
 
+/** Match — documented for Open MAGO Kit API/type reference. */
 export const Match = Schema.Struct({
   messageID: SessionMessage.ID.pipe(optional),
   type: Schema.String,
   time: Schema.String,
   snippet: Schema.String,
 })
+/** Match — documented for Open MAGO Kit API/type reference. */
 export type Match = typeof Match.Type
 
+/** SearchResult — documented for Open MAGO Kit API/type reference. */
 export const SearchResult = Schema.Struct({
   sessionID: Session.ID,
   title: Schema.String,
@@ -87,15 +102,19 @@ export const SearchResult = Schema.Struct({
   parentID: Session.ID.pipe(optional),
   matches: Schema.Array(Match),
 })
+/** SearchResult — documented for Open MAGO Kit API/type reference. */
 export type SearchResult = typeof SearchResult.Type
 
+/** SearchOutput — documented for Open MAGO Kit API/type reference. */
 export const SearchOutput = Schema.Struct({
   next: Schema.NullOr(Schema.Number).pipe(optional),
   results: Schema.Array(SearchResult).pipe(optional),
   sessions: Schema.Array(SessionSummary).pipe(optional),
 })
+/** SearchOutput — documented for Open MAGO Kit API/type reference. */
 export type SearchOutput = typeof SearchOutput.Type
 
+/** CallDetail — documented for Open MAGO Kit API/type reference. */
 export const CallDetail = Schema.Struct({
   name: Schema.String,
   status: Schema.String,
@@ -103,8 +122,10 @@ export const CallDetail = Schema.Struct({
   input: Schema.String.pipe(optional),
   output: Schema.String.pipe(optional),
 })
+/** CallDetail — documented for Open MAGO Kit API/type reference. */
 export type CallDetail = typeof CallDetail.Type
 
+/** ReadMessage — documented for Open MAGO Kit API/type reference. */
 export const ReadMessage = Schema.Struct({
   messageID: SessionMessage.ID,
   type: Schema.String,
@@ -112,17 +133,21 @@ export const ReadMessage = Schema.Struct({
   text: Schema.String.pipe(optional),
   calls: Schema.Array(Schema.Union([Schema.String, CallDetail])).pipe(optional),
 })
+/** ReadMessage — documented for Open MAGO Kit API/type reference. */
 export type ReadMessage = typeof ReadMessage.Type
 
 // The cursors come before messages, so they survive when a long page is cut at the tool output limit.
+/** ReadOutput — documented for Open MAGO Kit API/type reference. */
 export const ReadOutput = Schema.Struct({
   session: SessionSummary,
   older: SessionMessage.ID.pipe(optional),
   newer: SessionMessage.ID.pipe(optional),
   messages: Schema.Array(ReadMessage),
 })
+/** ReadOutput — documented for Open MAGO Kit API/type reference. */
 export type ReadOutput = typeof ReadOutput.Type
 
+/** SearchInput — documented for Open MAGO Kit API/type reference. */
 export interface SearchInput {
   readonly query?: string
   /** Only sessions in this project. Ignored when `sessionID` is set. */
@@ -134,6 +159,7 @@ export interface SearchInput {
   readonly offset?: number
 }
 
+/** ReadInput — documented for Open MAGO Kit API/type reference. */
 export interface ReadInput {
   readonly sessionID: Session.ID
   readonly messageID?: SessionMessage.ID
@@ -142,13 +168,16 @@ export interface ReadInput {
   readonly full?: boolean
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly search: (input?: SearchInput) => Effect.Effect<SearchOutput, IndexUnavailableError>
   readonly read: (input: ReadInput) => Effect.Effect<ReadOutput, SessionNotFoundError | MessageNotFoundError>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/SessionSearch") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -168,6 +197,7 @@ export const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({
   service: Service,
   layer,

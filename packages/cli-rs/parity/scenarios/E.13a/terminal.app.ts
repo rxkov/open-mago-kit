@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.13a/terminal.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The terminal pane on a fake persistent PTY socket (W06, A04): `<leader>t` shows the session's terminal, which
 // replays its snapshot and output, claims control at the pane's size, and echoes typed input; `<leader>up` closes the
 // pane, `<leader>t` opens it again on a new socket, and a closed socket shows "Terminal disconnected".

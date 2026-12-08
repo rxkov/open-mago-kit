@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/prompt/index.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   BoxRenderable,
   RGBA,
@@ -73,6 +79,7 @@ import { truncateFilePath } from "../../ui/file-path"
 import { PromptMetadataRow } from "./metadata"
 import { limitLabel, useUsageLimits } from "../usage"
 
+/** PromptProps — documented for Open MAGO Kit API/type reference. */
 export type PromptProps = {
   sessionID?: string
   visible?: boolean
@@ -87,6 +94,7 @@ export type PromptProps = {
   }
 }
 
+/** PromptRef — documented for Open MAGO Kit API/type reference. */
 export type PromptRef = {
   focused: boolean
   current: PromptInfo
@@ -107,6 +115,7 @@ function randomIndex(count: number) {
   return Math.floor(Math.random() * count)
 }
 
+/** PromptInterruptStatus — documented for Open MAGO Kit API/type reference. */
 export function PromptInterruptStatus(props: {
   armed: boolean
   animations?: boolean
@@ -184,6 +193,7 @@ function argumentSlash(input: string, commands: readonly KeymapCommand[]) {
   return { command, input: head.arguments }
 }
 
+/** Prompt — documented for Open MAGO Kit API/type reference. */
 export function Prompt(props: PromptProps) {
   let input: TextareaRenderable
   let anchor: BoxRenderable

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/openai-compatible.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   mergeTransport,
   mergeProviderOptions,
@@ -16,8 +22,10 @@ import type { ProviderPackage } from "../provider-package.js"
 import type { OpenAIProviderOptionsInput } from "./openai-options.js"
 import { toConfig } from "./settings.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("openai-compatible")
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = Omit<RequestOptions, "providerOptions"> &
   ProviderAuthOption<"optional"> & {
     readonly provider?: string
@@ -25,6 +33,7 @@ export type Config = Omit<RequestOptions, "providerOptions"> &
     readonly providerOptions?: OpenAIProviderOptionsInput
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = ProviderPackage.Settings &
   OpenAIProviderOptionsInput & {
     readonly apiKey?: string | false
@@ -32,8 +41,10 @@ export type Settings = ProviderPackage.Settings &
     readonly provider?: string
   }
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [OpenAICompatibleChat.route]
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config) => {
   const provider = input.provider ?? "openai-compatible"
   const { provider: _, baseURL, apiKey: _apiKey, auth: _auth, ...rest } = input
@@ -81,21 +92,26 @@ export const configure = (input: Config) => {
   }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = {
   id,
   configure,
 }
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, OpenAIProviderOptionsInput> = (modelID, settings) =>
   configure(config(settings)).model(modelID)
+/** imageModel — documented for Open MAGO Kit API/type reference. */
 export const imageModel = (modelID: string, settings: Settings) => {
   const input = config(settings)
   return configure(input).image(modelID, input.providerOptions)
 }
+/** embeddingModel — documented for Open MAGO Kit API/type reference. */
 export const embeddingModel = (modelID: string, settings: Settings) => {
   const input = config(settings)
   return configure(input).embedding(modelID, input.providerOptions)
 }
+/** decisionModel — documented for Open MAGO Kit API/type reference. */
 export const decisionModel = (modelID: string, settings: Settings) => {
   const input = config(settings)
   return configure(input).decision(modelID, input.providerOptions)

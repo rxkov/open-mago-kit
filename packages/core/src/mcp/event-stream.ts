@@ -1,7 +1,14 @@
+/**
+ * @file packages/core/src/mcp/event-stream.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schedule, Schema } from "effect"
 
 // A dropped event stream or list-change listener reopens after a delay growing from a second to about 30 seconds,
 // jittered so connections that broke together don't all reopen at the same moment.
+/** reopen — documented for Open MAGO Kit API/type reference. */
 export const reopen = Schedule.min([Schedule.exponential("1 second"), Schedule.spaced("30 seconds")]).pipe(
   Schedule.jittered,
 )

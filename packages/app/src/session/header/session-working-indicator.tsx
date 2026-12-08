@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/header/session-working-indicator.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { SessionProgressIndicatorV2 } from "@opencode/session-ui/v2/session-progress-indicator-v2"
 import { Show } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -5,6 +11,7 @@ import { createAnimatedPresence } from "@/runtime/animated-presence"
 import { useLanguage } from "@/runtime/i18n/language"
 import { useServer } from "@/runtime/server/current"
 
+/** SessionWorkingIndicator — documented for Open MAGO Kit API/type reference. */
 export function SessionWorkingIndicator(props: { sessionID?: string }) {
   const language = useLanguage()
   const server = useServer()

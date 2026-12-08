@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/marks.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createUniqueId, For, onCleanup, onMount, Show } from "solid-js"
 import { useI18n } from "~/context/i18n-context"
 import { letters, SLOT, wordmark, wordmarkTiming } from "./wordmark"
@@ -164,6 +170,7 @@ export function Wordmark(props: {
   )
 }
 
+/** LogoIcon — documented for Open MAGO Kit API/type reference. */
 export function LogoIcon() {
   return (
     <svg data-slot="icon" width="24" height="30" viewBox="0 0 240 300" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -173,6 +180,7 @@ export function LogoIcon() {
   )
 }
 
+/** Logo — documented for Open MAGO Kit API/type reference. */
 export function Logo() {
   return (
     <svg width="117" height="21" viewBox="0 0 234 42" fill="none" xmlns="http://www.w3.org/2000/svg">

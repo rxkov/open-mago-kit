@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/mcp.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Layer, Stream } from "effect"
 import { Config } from "@opencode/core/config"
 import { Location } from "@opencode/core/location"
@@ -6,6 +12,7 @@ import { AbsolutePath } from "@opencode/core/schema"
 import { location } from "./location"
 
 // Plugins may register MCP transforms at startup; with no servers there is nothing to rebuild.
+/** emptyMcp — documented for Open MAGO Kit API/type reference. */
 export const emptyMcp = Mcp.Service.of({
   transform: () => Effect.succeed({ dispose: Effect.void }),
   reload: () => Effect.void,
@@ -34,10 +41,13 @@ export const emptyMcp = Mcp.Service.of({
   subscriptions: () => Effect.succeed([]),
 })
 
+/** emptyMcpLayer — documented for Open MAGO Kit API/type reference. */
 export const emptyMcpLayer = Layer.succeed(Mcp.Service, emptyMcp)
 
+/** emptyConfigLayer — documented for Open MAGO Kit API/type reference. */
 export const emptyConfigLayer = Config.testLayer()
 
+/** testLocationLayer — documented for Open MAGO Kit API/type reference. */
 export const testLocationLayer = Layer.succeed(
   Location.Service,
   Location.Service.of(location({ directory: AbsolutePath.make(process.cwd()) })),

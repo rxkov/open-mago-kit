@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/i18n/lt.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.open": "Atidaryti naršyklę",
   "command.reload": "Iš naujo įkelti naršyklės puslapį",

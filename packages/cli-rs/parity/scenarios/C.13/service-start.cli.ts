@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.13/service-start.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The root command with no background service (G06): "Starting background server..." on stderr, then the
 // error of the `serve --service` child that fails, and exit 1. Only the first two stderr lines are compared:
 // the TS CLI from source spawns itself and adds a JS stack trace (C40-handler-errors), while Rust spawns the

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/push-list.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { createECDH } from "node:crypto"
 import { Effect, Exit, Stream } from "effect"

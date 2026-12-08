@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/component/pattern-ripple.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { onCleanup, onMount } from "solid-js"
 
 const PATTERNS = '[data-page="stats"] [data-slot$="-pattern"]'
@@ -16,6 +22,7 @@ const RIPPLE = {
 type Ripple = { x: number; y: number; radius: number; start: number }
 
 // Plays one soft wave of light across a dot pattern when the cursor moves onto its visible dots.
+/** PatternRipple — documented for Open MAGO Kit API/type reference. */
 export function PatternRipple() {
   onMount(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return

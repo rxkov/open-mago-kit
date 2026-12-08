@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/src/settings/about/notices/crates.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Generated from the Cargo.lock of each published BetterOffice engine and the license files of the published
 // crate sources. Regenerate it when the @betteroffice packages update; do not edit it by hand.
+/** crates — documented for Open MAGO Kit API/type reference. */
 export const crates = [
   {
     name: "adler2",
@@ -718,6 +725,7 @@ export const crates = [
   },
 ]
 
+/** crateTexts — documented for Open MAGO Kit API/type reference. */
 export const crateTexts = [
   {
     id: "mit",

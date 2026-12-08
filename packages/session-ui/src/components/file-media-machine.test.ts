@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/file-media-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   DISPOSED_FILE_MEDIA_EVENT,

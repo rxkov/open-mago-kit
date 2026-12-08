@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/websearch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Location } from "@opencode/schema/location"
 import { WebSearch } from "@opencode/schema/websearch"
 import { Schema } from "effect"
@@ -5,6 +11,7 @@ import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api"
 import { InvalidRequestError, ServiceUnavailableError } from "../errors.js"
 import { LocationQuery, locationQueryOpenApi } from "./location.js"
 
+/** WebSearchGroup — documented for Open MAGO Kit API/type reference. */
 export const WebSearchGroup = HttpApiGroup.make("server.websearch")
   .add(
     HttpApiEndpoint.get("websearch.providers", "/api/websearch/provider", {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/window/zoom.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Copyright 2019-2024 Tauri Programme within The Commons Conservancy
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-License-Identifier: MIT
@@ -186,4 +192,5 @@ window.addEventListener("keydown", (event) => {
   }
 })
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { webviewZoom, zoomLevel, resetZoom, setPinchZoomEnabled, setZoomLevel, zoomIn, zoomOut }

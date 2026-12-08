@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/devtools-bar.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { CliRenderEvents, TextAttributes, type Renderable } from "@opentui/core"
 import { TimeToFirstDraw, useRenderer, useTerminalDimensions } from "@opentui/solid"
 import { open } from "node:fs/promises"
@@ -24,8 +30,10 @@ const sampleRetentionMilliseconds = 30_000
 const statusWindowMilliseconds = 6_000
 type Panel = "server" | "theme" | "tools" | "ui"
 type ProcessSample = Readonly<{ cpu: number; memory: number; delay: number; time: number }>
+/** RuntimeStatus — documented for Open MAGO Kit API/type reference. */
 export type RuntimeStatus = "normal" | "medium" | "high"
 
+/** DevToolsBar — documented for Open MAGO Kit API/type reference. */
 export function DevToolsBar() {
   const client = useClient()
   const config = useConfig()
@@ -566,6 +574,7 @@ function ProcessStat(props: { label: string; values: readonly number[]; unit: st
   )
 }
 
+/** runtimeStatus — documented for Open MAGO Kit API/type reference. */
 export function runtimeStatus(samples: readonly Readonly<{ delay: number; time: number }>[]): RuntimeStatus {
   const latest = samples.at(-1)?.time
   if (latest === undefined) return "normal"
@@ -578,18 +587,21 @@ export function runtimeStatus(samples: readonly Readonly<{ delay: number; time: 
   return "normal"
 }
 
+/** statusIcon — documented for Open MAGO Kit API/type reference. */
 export function statusIcon(status: RuntimeStatus) {
   if (status === "high") return "●"
   if (status === "medium") return "⦿"
   return "○"
 }
 
+/** connectionIndicator — documented for Open MAGO Kit API/type reference. */
 export function connectionIndicator(status: "connected" | "connecting" | "reconnecting", attempt: number) {
   if (status === "connected") return { state: "connected" as const, icon: "✓" }
   if (status === "reconnecting" && attempt >= 3) return { state: "disconnected" as const, icon: "×" }
   return { state: "reconnecting" as const, icon: "↻" }
 }
 
+/** brailleGraph — documented for Open MAGO Kit API/type reference. */
 export function brailleGraph(values: readonly number[], width = graphWidth) {
   const min = Math.min(...values)
   const range = Math.max(...values) - min

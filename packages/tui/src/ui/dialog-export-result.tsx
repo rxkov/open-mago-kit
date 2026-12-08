@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/ui/dialog-export-result.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, Show } from "solid-js"
 import { useNewDesigns } from "../config"
 import { useClipboard } from "../context/clipboard"
@@ -6,6 +12,7 @@ import { useTheme } from "../context/theme"
 import { DialogHeader, DialogLayout, useDialog, type DialogContext } from "./dialog"
 import { useToast } from "./toast"
 
+/** DialogExportResult — documented for Open MAGO Kit API/type reference. */
 export function DialogExportResult(props: { path: string; onClose?: () => void }) {
   const dialog = useDialog()
   const theme = useTheme().surface("dialog")

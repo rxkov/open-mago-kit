@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/render-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type ReviewRenderState =
   /** The model's first visit: the review waits one paint, so the session paints first. */
   | { readonly status: "initial-deferring"; readonly visitID: number; readonly attempt: number }
@@ -10,6 +16,7 @@ export type ReviewRenderState =
   | { readonly status: "ready"; readonly visitID: number; readonly attempt: number }
   | { readonly status: "disposed"; readonly attempt: number }
 
+/** ReviewRenderEvent — documented for Open MAGO Kit API/type reference. */
 export type ReviewRenderEvent =
   /** The model's routed session visit, numbered by the model. */
   | { readonly type: "visit.synced"; readonly visitID: number }
@@ -17,21 +24,25 @@ export type ReviewRenderEvent =
   | { readonly type: "frame.settled"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** ReviewRenderEffect — documented for Open MAGO Kit API/type reference. */
 export type ReviewRenderEffect =
   | { readonly type: "frame.schedule"; readonly attempt: number }
   | { readonly type: "frame.cancel" }
 
+/** ReviewRenderTransition — documented for Open MAGO Kit API/type reference. */
 export type ReviewRenderTransition = {
   readonly state: ReviewRenderState
   readonly effects: readonly ReviewRenderEffect[]
 }
 
+/** INITIAL_REVIEW_RENDER_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_REVIEW_RENDER_STATE: ReviewRenderState = { status: "initial-deferring", visitID: 0, attempt: 0 }
 
 const NONE: readonly ReviewRenderEffect[] = []
 
 const CANCEL: ReviewRenderEffect = { type: "frame.cancel" }
 
+/** transitionReviewRender — documented for Open MAGO Kit API/type reference. */
 export function transitionReviewRender(state: ReviewRenderState, event: ReviewRenderEvent): ReviewRenderTransition {
   if (state.status === "disposed") return unchanged(state)
   const scheduled = state.status !== "ready" && state.attempt > 0

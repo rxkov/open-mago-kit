@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/src/settings/route.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { canHoldProjectRoute, type SettingsServerAvailability } from "./servers/machine"
 
+/** SettingsRootTab — documented for Open MAGO Kit API/type reference. */
 export type SettingsRootTab =
   | "general"
   | "appearance"
@@ -22,6 +29,7 @@ export type SettingsPluginTab = string & { readonly [pluginTab]: true }
 /** Root pages that show one server's settings: the selected server, or the default one. */
 export type SettingsServerTab = "projects" | "workspaces" | "providers" | "models" | "extensions"
 
+/** SettingsProjectTab — documented for Open MAGO Kit API/type reference. */
 export type SettingsProjectTab = "general" | "workspaces" | "extensions"
 
 type SettingsViewState = {
@@ -43,6 +51,7 @@ export type SettingsView = (
 export type SettingsHostView = ({ type: "root"; tab: SettingsRootTab; server?: string } | SettingsProjectView) &
   SettingsViewState
 
+/** SettingsTransientView — documented for Open MAGO Kit API/type reference. */
 export type SettingsTransientView = Pick<SettingsView, "target" | "searchActivation">
 
 const rootTabs: Record<SettingsRootTab, true> = {
@@ -73,6 +82,7 @@ const subtabs: Record<NonNullable<SettingsView["subtab"]>, true> = {
   lsps: true,
 }
 
+/** parseSettingsView — documented for Open MAGO Kit API/type reference. */
 export function parseSettingsView(
   search: string,
   transient?: SettingsTransientView,
@@ -104,6 +114,7 @@ export function parseSettingsView(
   return { type: "root", tab: "general", ...transient }
 }
 
+/** settingsViewUrl — documented for Open MAGO Kit API/type reference. */
 export function settingsViewUrl(view: SettingsView) {
   const params = new URLSearchParams()
 
@@ -142,6 +153,7 @@ export function settingsViewRedirect(input: {
   if (!canHoldProjectRoute(server.availability)) return { type: "root", tab: "projects", server: server.key }
 }
 
+/** isRootTab — documented for Open MAGO Kit API/type reference. */
 export function isRootTab(value: string): value is SettingsRootTab {
   return Object.hasOwn(rootTabs, value)
 }
@@ -151,6 +163,7 @@ export function isPluginTab(value: string, tabs: ReadonlySet<string>): value is 
   return !isRootTab(value) && tabs.has(value)
 }
 
+/** isProjectTab — documented for Open MAGO Kit API/type reference. */
 export function isProjectTab(value: string): value is SettingsProjectTab {
   return Object.hasOwn(projectTabs, value)
 }

@@ -1,7 +1,14 @@
+/**
+ * @file packages/tui/src/theme/component.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { RGBA } from "@opentui/core"
 import type { Accessor } from "solid-js"
 import type { ResolvedTheme, SurfaceName } from "@opencode/theme/tui"
 
+/** createComponentTheme — documented for Open MAGO Kit API/type reference. */
 export function createComponentTheme(
   view: Accessor<ResolvedTheme>,
   // Shared across a theme's surface views so `surface()` stays absolute at the wrapper level too.
@@ -48,4 +55,5 @@ export function createComponentTheme(
   }
 }
 
+/** ComponentTheme — documented for Open MAGO Kit API/type reference. */
 export type ComponentTheme = ResolvedTheme

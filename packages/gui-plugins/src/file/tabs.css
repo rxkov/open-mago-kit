@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/gui-plugins/src/file/tabs.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The pill's padding sets the file icon's inset; the trigger clips anything pulled past its edge. */
 :root body #review-panel [data-component="tabs"][data-variant="normal"][data-orientation="horizontal"] [data-slot="tabs-list"] [data-slot="tabs-trigger-wrapper"][data-value^="file://"]
 {

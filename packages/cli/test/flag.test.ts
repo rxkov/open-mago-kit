@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/flag.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { NodeServices } from "@effect/platform-node"
 import { Effect, Exit, Option } from "effect"

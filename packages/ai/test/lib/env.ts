@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/lib/env.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 
 /**

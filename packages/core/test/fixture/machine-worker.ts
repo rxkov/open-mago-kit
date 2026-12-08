@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/machine-worker.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Environment } from "@opencode/core/environment/index"
 import { Machine } from "@opencode/core/machine/index"
 import { Cause, Deferred, Effect, Fiber, Queue, Schema, Stream } from "effect"
@@ -58,6 +64,7 @@ export const makePeers = () => ({
   allows: new Map<string, { readonly link: Machine.PeerLink; readonly port: number }>(),
   forwards: new Map<string, { readonly link: Machine.PeerLink; readonly port: number }>(),
 })
+/** Peers — documented for Open MAGO Kit API/type reference. */
 export type Peers = ReturnType<typeof makePeers>
 
 /**

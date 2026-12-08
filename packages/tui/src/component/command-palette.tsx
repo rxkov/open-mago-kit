@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/command-palette.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo } from "solid-js"
 import { DialogSelect, type DialogSelectRef } from "../ui/dialog-select"
 import { type DialogContext } from "../ui/dialog"
@@ -11,6 +17,7 @@ function isSuggestedPaletteCommand(command: KeymapCommand) {
   return false
 }
 
+/** CommandPaletteDialog — documented for Open MAGO Kit API/type reference. */
 export function CommandPaletteDialog() {
   const commands = Keymap.useCommands()
   const shortcuts = Keymap.useShortcuts()

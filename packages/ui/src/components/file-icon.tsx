@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/file-icon.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Accessor, Component, JSX, Setter } from "solid-js"
 import { createEffect, createMemo, createSignal, createUniqueId, splitProps, Show, untrack } from "solid-js"
 import {
@@ -15,12 +21,14 @@ import {
 import { chooseIconName } from "./file-icons/choose-icon-name"
 import type { IconName } from "./file-icons/types"
 
+/** FileIconProps — documented for Open MAGO Kit API/type reference. */
 export type FileIconProps = JSX.GSVGAttributes<SVGSVGElement> & {
   node: { path: string; type: "file" | "directory" }
   expanded?: boolean
   mono?: boolean
 }
 
+/** FileIcon — documented for Open MAGO Kit API/type reference. */
 export const FileIcon: Component<FileIconProps> = (props) => {
   const [local, rest] = splitProps(props, ["node", "class", "classList", "expanded", "mono"])
   const name = createMemo(() => chooseIconName(local.node.path, local.node.type, local.expanded || false))

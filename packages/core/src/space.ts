@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/space.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SpaceRows from "./space.js"
 
 import { and, asc, count, eq, gt, isNotNull, isNull, lte, max, sql } from "drizzle-orm"

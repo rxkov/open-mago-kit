@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/icons/icon/icon.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, onCleanup, type ComponentProps, splitProps } from "solid-js"
 import { artworkNames, isIconName, getIcon, resolveIconName, type IconName } from "../catalog"
 import {
@@ -47,6 +53,7 @@ function ensureSprite() {
   spriteInserted = true
 }
 
+/** IconProps — documented for Open MAGO Kit API/type reference. */
 export interface IconProps extends ComponentProps<"svg"> {
   /**
    * A catalog name, or the name of registered artwork (`<owner>:<name>`, see `registerIcons`). An unknown catalog name
@@ -56,6 +63,7 @@ export interface IconProps extends ComponentProps<"svg"> {
   size?: "small" | "normal" | "large"
 }
 
+/** Icon — documented for Open MAGO Kit API/type reference. */
 export function Icon(props: IconProps) {
   const [split, rest] = splitProps(props, ["name", "size"])
 

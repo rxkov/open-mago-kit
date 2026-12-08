@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool-output.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ToolOutput from "./tool-output.js"
 
 import path from "path"
@@ -10,11 +16,16 @@ import { Identifier } from "@opencode/schema/identifier"
 import { FileRetention } from "./file-retention.js"
 import { State } from "./state.js"
 
+/** MAX_LINES — documented for Open MAGO Kit API/type reference. */
 export const MAX_LINES = 2_000
+/** MAX_BYTES — documented for Open MAGO Kit API/type reference. */
 export const MAX_BYTES = 50 * 1024 // 50 KiB
+/** RETENTION — documented for Open MAGO Kit API/type reference. */
 export const RETENTION = Duration.days(7)
+/** DIRECTORY — documented for Open MAGO Kit API/type reference. */
 export const DIRECTORY = "tool-output"
 
+/** fileName — documented for Open MAGO Kit API/type reference. */
 export const fileName = (timestamp?: number) => "tool_" + Identifier.create(false, timestamp)
 
 type Result = Tool.NormalizedResult
@@ -24,10 +35,12 @@ type Limits = {
   maxBytes: number
 }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export type Editor = {
   configure: (limits: Partial<Limits>) => void
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   readonly truncate: (result: Result) => Effect.Effect<Result>
   /** Writes bytes the model cannot receive inline to a retained file and returns its path. */
@@ -35,6 +48,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly cleanup: () => Effect.Effect<void>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/ToolOutput") {}
 
 const cleanup = Effect.fn("ToolOutput.cleanup")(function* (fs: FSUtil.Interface, directory: string) {
@@ -175,6 +189,7 @@ const cleanupNode = makeGlobalNode({
   deps: [FSUtil.node, Global.node],
 })
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

@@ -1,7 +1,14 @@
+/**
+ * @file services/site/src/component/site/arcade/games.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** The Anomaly Arcade games (anoma.ly/arcade) and their controls, from the arcade repo's docs/controls.md. */
 
 export type ButtonAction = { label: string; code: string; key: string } | { label: string; mouse: true }
 
+/** Game — documented for Open MAGO Kit API/type reference. */
 export type Game = {
   id: "blackout" | "getaway" | "carrier"
   name: string
@@ -16,6 +23,7 @@ export type Game = {
 
 const key = (label: string, code: string, value: string): ButtonAction => ({ label, code, key: value })
 
+/** games — documented for Open MAGO Kit API/type reference. */
 export const games: Game[] = [
   {
     id: "blackout",
@@ -79,6 +87,7 @@ export const games: Game[] = [
 export const gameUrl = (game: Game) =>
   `${import.meta.env.DEV ? `/arcade-proxy/${game.id}/` : `https://anoma.ly/arcade/${game.id}/`}${game.launch}`
 
+/** publicGameUrl — documented for Open MAGO Kit API/type reference. */
 export const publicGameUrl = (id: Game["id"]) => `https://anoma.ly/arcade/${id}/`
 
 /** Synthetic input for the dev proxy. Returns false when the frame is cross-origin. */

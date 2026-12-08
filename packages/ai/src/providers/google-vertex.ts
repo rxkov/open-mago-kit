@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/google-vertex.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import type { ProviderPackage } from "../provider-package.js"
 import { Gemini } from "../protocols/gemini.js"
@@ -25,14 +31,18 @@ import {
 } from "../schema/index.js"
 import { GoogleVertexShared } from "./google-vertex-shared.js"
 
+/** GeminiOptionsInput — documented for Open MAGO Kit API/type reference. */
 export interface GeminiOptionsInput extends Gemini.OptionsInput {
   readonly labels?: Readonly<Record<string, string>>
 }
 
+/** GeminiProviderOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type GeminiProviderOptionsInput = GeminiOptionsInput
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("google-vertex")
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = RequestOptions &
   GoogleVertexShared.ApiKeyOptions & {
     readonly baseURL?: string
@@ -41,6 +51,7 @@ export type Config = RequestOptions &
     readonly providerOptions?: GeminiProviderOptionsInput
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = ProviderPackage.Settings &
   GeminiProviderOptionsInput &
   (
@@ -88,9 +99,12 @@ const route = Route.make({
   transport: Gemini.transport,
 })
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [route]
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { VertexOptionsInput as GoogleVertexEmbeddingOptions } from "../protocols/google-embed-content.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { OptionsInput as GoogleVertexPredictEmbeddingOptions } from "../protocols/google-vertex-predict-embeddings.js"
 
 const embedContentRoute = EmbeddingRoute.make({
@@ -161,6 +175,7 @@ const connection = (input: Config, modelID: string | ModelID) => {
   }
 }
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   return {
     id,
@@ -195,16 +210,20 @@ export const configure = (input: Config = {}) => {
   }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = {
   id,
   configure,
 }
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, GeminiProviderOptionsInput> = (modelID, settings) =>
   configure(config(settings)).model(modelID)
+/** imageModel — documented for Open MAGO Kit API/type reference. */
 export const imageModel = (modelID: string, settings?: Settings) => {
   const input = config(settings)
   return configure(input).image(modelID, input.providerOptions)
 }
+/** embeddingModel — documented for Open MAGO Kit API/type reference. */
 export const embeddingModel = (modelID: string, settings?: Settings) => {
   const input = config(settings)
   return configure(input).embedding(modelID, input.providerOptions)

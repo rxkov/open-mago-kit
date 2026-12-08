@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/component/site/hero-title.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * The hero title's width in OpenTUI Mono cells (hero-title.css sizes the title as --title-chars cells of
  * 0.57em). Each user-perceived character counts as one cell, except scripts that fall back to wider
  * or narrower faces, measured in the site's fonts: CJK ideographs and kana are full width (1em, 1.7

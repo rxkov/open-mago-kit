@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/persistent-pty/daemon.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { spawn } from "node:child_process"
 import { readFile } from "node:fs/promises"
 import net from "node:net"
@@ -26,7 +32,9 @@ const PtyInfo = Schema.Struct({
   rows: Schema.Number,
 })
 
+/** Metadata — documented for Open MAGO Kit API/type reference. */
 export const Metadata = Schema.Record(Schema.String, Schema.Unknown)
+/** Metadata — documented for Open MAGO Kit API/type reference. */
 export type Metadata = typeof Metadata.Type
 
 const PipeInfo = Schema.Struct({
@@ -36,6 +44,7 @@ const PipeInfo = Schema.Struct({
   metadata: Metadata,
 })
 
+/** ProcessInfo — documented for Open MAGO Kit API/type reference. */
 export const ProcessInfo = Schema.Struct({
   id: Schema.Number,
   mode: Schema.Literals(["pty", "pipe"]),
@@ -51,8 +60,10 @@ export const ProcessInfo = Schema.Struct({
   pty: Schema.optional(Schema.NullOr(PtyInfo)),
   pipe: Schema.optional(Schema.NullOr(PipeInfo)),
 })
+/** ProcessInfo — documented for Open MAGO Kit API/type reference. */
 export type ProcessInfo = typeof ProcessInfo.Type
 
+/** Signal — documented for Open MAGO Kit API/type reference. */
 export type Signal = "SIGTERM" | "SIGINT" | "SIGKILL"
 
 const Registration = Schema.Struct({
@@ -65,6 +76,7 @@ const Registration = Schema.Struct({
 })
 type Registration = typeof Registration.Type
 
+/** WireResponse — documented for Open MAGO Kit API/type reference. */
 export const WireResponse = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("pong"),
@@ -131,11 +143,15 @@ export const WireResponse = Schema.Union([
   Schema.Struct({ type: Schema.Literal("foreground_process_changed"), process: Schema.NullOr(Schema.String) }),
   Schema.Struct({ type: Schema.Literal("error"), message: Schema.String }),
 ])
+/** WireResponse — documented for Open MAGO Kit API/type reference. */
 export type WireResponse = typeof WireResponse.Type
+/** Exited — documented for Open MAGO Kit API/type reference. */
 export type Exited = Extract<WireResponse, { type: "exited" }>
 
+/** Role — documented for Open MAGO Kit API/type reference. */
 export type Role = "controller" | "observer"
 
+/** StreamEvent — documented for Open MAGO Kit API/type reference. */
 export type StreamEvent =
   | { readonly type: "output"; readonly start: number; readonly end: number; readonly data: Uint8Array }
   | {
@@ -150,6 +166,7 @@ export type StreamEvent =
   | { readonly type: "title_changed"; readonly title: string }
   | { readonly type: "foreground_process_changed"; readonly process: string | null }
 
+/** SubscribeInput — documented for Open MAGO Kit API/type reference. */
 export type SubscribeInput = {
   readonly cursor: number
   readonly attachmentID: string
@@ -159,6 +176,7 @@ export type SubscribeInput = {
   readonly onEnd: () => void
 }
 
+/** DaemonAttachment — documented for Open MAGO Kit API/type reference. */
 export type DaemonAttachment = {
   readonly terminal: ProcessInfo
   readonly role: Role
@@ -185,6 +203,7 @@ export class DaemonError extends Data.TaggedError("PersistentPty.DaemonError")<{
   readonly pid?: number
 }> {}
 
+/** DaemonTransport — documented for Open MAGO Kit API/type reference. */
 export interface DaemonTransport {
   readonly request: (value: object, start?: boolean) => Effect.Effect<WireResponse, DaemonError>
   readonly requestIfRunning: (value: object) => Effect.Effect<WireResponse | undefined, DaemonError>
@@ -195,6 +214,7 @@ export interface DaemonTransport {
   readonly subscribe: (id: number, input: SubscribeInput) => Effect.Effect<DaemonAttachment, DaemonError>
 }
 
+/** makeDaemonTransport — documented for Open MAGO Kit API/type reference. */
 export const makeDaemonTransport = Effect.fn("PersistentPty.makeDaemonTransport")(function* (
   root: string,
   initialID: string,

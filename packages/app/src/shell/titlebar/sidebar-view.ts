@@ -1,18 +1,30 @@
+/**
+ * @file packages/app/src/shell/titlebar/sidebar-view.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type SidebarGrouping = "none" | "project" | "server-project" | "server"
 
+/** SidebarOrdering — documented for Open MAGO Kit API/type reference. */
 export type SidebarOrdering = "manual" | "updated" | "created" | "attention"
 
+/** SidebarStatus — documented for Open MAGO Kit API/type reference. */
 export type SidebarStatus = "input" | "failed" | "unread" | "running" | "idle"
 
+/** SidebarShow — documented for Open MAGO Kit API/type reference. */
 export type SidebarShow = { recent: boolean; subagents: boolean; serverLabels: boolean }
 
+/** SidebarShowKey — documented for Open MAGO Kit API/type reference. */
 export type SidebarShowKey = keyof SidebarShow
 
 /** A `project` value of "none" matches rows without a project. */
 export type SidebarFilters = { status: SidebarStatus[]; server: string[]; project: string[] }
 
+/** SidebarFilterKind — documented for Open MAGO Kit API/type reference. */
 export type SidebarFilterKind = keyof SidebarFilters
 
+/** SidebarViewState — documented for Open MAGO Kit API/type reference. */
 export type SidebarViewState = {
   grouping: SidebarGrouping
   ordering: SidebarOrdering
@@ -21,6 +33,7 @@ export type SidebarViewState = {
   collapsed: Record<string, boolean>
 }
 
+/** SidebarRow — documented for Open MAGO Kit API/type reference. */
 export type SidebarRow = {
   key: string
   server: string
@@ -37,6 +50,7 @@ export type SidebarRow = {
   order: number
 }
 
+/** SidebarGroup — documented for Open MAGO Kit API/type reference. */
 export type SidebarGroup<R extends SidebarRow> = {
   key: string
   kind: "all" | "project" | "server"
@@ -54,18 +68,24 @@ export type SidebarGroup<R extends SidebarRow> = {
   children: SidebarGroup<R>[] | undefined
 }
 
+/** SidebarView — documented for Open MAGO Kit API/type reference. */
 export type SidebarView<R extends SidebarRow> = {
   groups: SidebarGroup<R>[]
 }
 
+/** SIDEBAR_STATUSES — documented for Open MAGO Kit API/type reference. */
 export const SIDEBAR_STATUSES: readonly SidebarStatus[] = ["running", "input", "unread", "failed", "idle"]
 
+/** SIDEBAR_GROUPINGS — documented for Open MAGO Kit API/type reference. */
 export const SIDEBAR_GROUPINGS: readonly SidebarGrouping[] = ["none", "project", "server-project", "server"]
 
+/** SIDEBAR_ORDERINGS — documented for Open MAGO Kit API/type reference. */
 export const SIDEBAR_ORDERINGS: readonly SidebarOrdering[] = ["manual", "updated", "created", "attention"]
 
+/** SIDEBAR_SHOW_KEYS — documented for Open MAGO Kit API/type reference. */
 export const SIDEBAR_SHOW_KEYS: readonly SidebarShowKey[] = ["recent", "subagents", "serverLabels"]
 
+/** sidebarView — documented for Open MAGO Kit API/type reference. */
 export function sidebarView<R extends SidebarRow>(rows: readonly R[], state: SidebarViewState): SidebarView<R> {
   const kept = keptRows(rows, state)
   const keys = new Set(kept.map((row) => row.key))

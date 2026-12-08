@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""
+Module: packages/mago-kit-ui/src/recon/email_patterns.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 import re
 
 DISPOSABLE_DOMAINS = {

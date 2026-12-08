@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/ai-client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Layer } from "effect"
 import { DecisionClient } from "./decision-client.js"
 import { EmbeddingClient } from "./embedding-client.js"
@@ -23,6 +29,7 @@ export const layerWith = <E, R>(executor: Layer.Layer<RequestExecutor.Service, E
 /** Every modality client plus the executor over `RequestExecutor.fetchLayer`: the one layer most programs need. */
 export const layer = layerWith(RequestExecutor.fetchLayer)
 
+/** Services — documented for Open MAGO Kit API/type reference. */
 export type Services = Layer.Success<typeof layer>
 
 export * as AIClient from "./ai-client.js"

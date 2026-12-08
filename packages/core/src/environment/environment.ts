@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/environment/environment.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
 import { makeLocationNode } from "@opencode/util/effect/app-node"
 import { Global } from "@opencode/util/global"
@@ -15,7 +21,9 @@ import type { Workspace } from "@opencode/schema/workspace"
 import { WorkspaceConnector } from "./workspace-connector.js"
 
 // An environment's name: what a path will later use to say where it lives.
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Schema.String.pipe(Schema.brand("Environment.ID"))
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = typeof ID.Type
 
 /** The server's own machine. */
@@ -26,6 +34,7 @@ export const Place = Schema.Struct({
   absolute: AbsolutePath,
   environment: Schema.Struct({ id: ID }),
 })
+/** Place — documented for Open MAGO Kit API/type reference. */
 export type Place = typeof Place.Type
 
 /** Target properties supplied by whoever constructs an Environment. */
@@ -49,6 +58,7 @@ export interface Options {
   readonly rg?: Effect.Effect<string, unknown>
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends Options {
   readonly id: ID
   readonly local: boolean
@@ -56,8 +66,10 @@ export interface Interface extends Options {
   readonly spawner: ChildProcessSpawner.ChildProcessSpawner["Service"]
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Environment") {}
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = (id: ID, driver: Driver, options?: Options): Interface => ({
   ...driver.options,
   ...options,
@@ -132,6 +144,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

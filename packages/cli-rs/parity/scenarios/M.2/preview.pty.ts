@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.2/preview.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // With `prompt.image_preview`, a pasted image shows a preview above the composer, which grows by its rows.
 import { definePty } from "../../pty/run"
 import { leave, opened, server, statusMask } from "./fixture"

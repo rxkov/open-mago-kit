@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/models/select-dialog.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Popover } from "@kobalte/core/popover"
 import {
   batch,
@@ -311,6 +317,7 @@ type ModelSelectorTriggerProps = Omit<ComponentProps<typeof Popover.Trigger>, "a
 type ModelSelectorTrigger = (props: ModelSelectorTriggerProps) => JSX.Element
 
 // Phones pick models from a drawer; wider screens use DialogSelectModel.
+/** ModelSelectorDrawer — documented for Open MAGO Kit API/type reference. */
 export function ModelSelectorDrawer(props: {
   provider?: string
   model?: ModelState
@@ -628,6 +635,7 @@ function ChatgptPlanFooter() {
   )
 }
 
+/** DialogSelectModel — documented for Open MAGO Kit API/type reference. */
 export function DialogSelectModel(props: { provider?: string; model?: ModelState }) {
   const dialog = useDialog()
   const language = useLanguage()

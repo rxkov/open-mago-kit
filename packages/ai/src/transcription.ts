@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/transcription.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema, Stream } from "effect"
 import { Generation, ProgressEvent, type AwaitOptions } from "./generation.js"
 import { Media } from "./media.js"
@@ -10,10 +16,13 @@ import { TranscriptionClient, Service } from "./transcription-client.js"
 // Model
 // ---------------------------------------------------------------------------
 
+/** TranscriptionOptions — documented for Open MAGO Kit API/type reference. */
 export type TranscriptionOptions = MediaModel.Options
 
+/** TranscriptionRoute — documented for Open MAGO Kit API/type reference. */
 export type TranscriptionRoute = MediaRoute.AnyRoute<TranscriptionRequest, TranscriptionEvent, TranscriptionResponse>
 
+/** TranscriptionModel — documented for Open MAGO Kit API/type reference. */
 export class TranscriptionModel<Options extends TranscriptionOptions = TranscriptionOptions> extends MediaModel<
   TranscriptionRoute,
   Options
@@ -59,6 +68,7 @@ export class TranscriptionModel<Options extends TranscriptionOptions = Transcrip
   }
 }
 
+/** TranscriptionModelSchema — documented for Open MAGO Kit API/type reference. */
 export const TranscriptionModelSchema = Schema.declare(
   (value): value is TranscriptionModel => value instanceof TranscriptionModel,
   { expected: "Transcription.Model" },
@@ -68,7 +78,9 @@ export const TranscriptionModelSchema = Schema.declare(
 // Request
 // ---------------------------------------------------------------------------
 
+/** TranscriptionTimestamps — documented for Open MAGO Kit API/type reference. */
 export const TranscriptionTimestamps = Schema.Literals(["none", "segment", "word"])
+/** TranscriptionTimestamps — documented for Open MAGO Kit API/type reference. */
 export type TranscriptionTimestamps = Schema.Schema.Type<typeof TranscriptionTimestamps>
 
 const TranscriptionRequestSchema = Schema.Struct({
@@ -90,6 +102,7 @@ export type TranscriptionRequest<Model extends TranscriptionModel = Transcriptio
 > &
   BaseRequest<Model, TranscriptionModelOptions<Model>>
 
+/** TranscriptionModelOptions — documented for Open MAGO Kit API/type reference. */
 export type TranscriptionModelOptions<Model> = Model extends TranscriptionModel<infer Options> ? Options : never
 
 /** Input accepted by `Transcription.request` and the calls; a `TranscriptionRequest` is also a valid input. */
@@ -111,8 +124,10 @@ export const TranscriptionSegment = Schema.Struct({
   endSeconds: Schema.Number,
   speaker: Schema.optional(Schema.String),
 }).annotate({ identifier: "Transcription.Segment" })
+/** TranscriptionSegment — documented for Open MAGO Kit API/type reference. */
 export type TranscriptionSegment = Schema.Schema.Type<typeof TranscriptionSegment>
 
+/** TranscriptionWord — documented for Open MAGO Kit API/type reference. */
 export const TranscriptionWord = Schema.Struct({
   text: Schema.String,
   startSeconds: Schema.Number,
@@ -120,6 +135,7 @@ export const TranscriptionWord = Schema.Struct({
   speaker: Schema.optional(Schema.String),
   confidence: Schema.optional(Schema.Number),
 }).annotate({ identifier: "Transcription.Word" })
+/** TranscriptionWord — documented for Open MAGO Kit API/type reference. */
 export type TranscriptionWord = Schema.Schema.Type<typeof TranscriptionWord>
 
 const transcriptFields = {
@@ -133,20 +149,24 @@ const transcriptFields = {
   providerMetadata: Schema.optional(ProviderMetadata),
 }
 
+/** TranscriptionResponse — documented for Open MAGO Kit API/type reference. */
 export class TranscriptionResponse extends Schema.Class<TranscriptionResponse>("Transcription.Response")(
   transcriptFields,
 ) {}
 
+/** TranscriptionTextDeltaEvent — documented for Open MAGO Kit API/type reference. */
 export const TranscriptionTextDeltaEvent = Schema.Struct({
   type: Schema.tag("text-delta"),
   delta: Schema.String,
 }).annotate({ identifier: "Transcription.Event.TextDelta" })
 
+/** TranscriptionSegmentEvent — documented for Open MAGO Kit API/type reference. */
 export const TranscriptionSegmentEvent = Schema.Struct({
   type: Schema.tag("segment"),
   segment: TranscriptionSegment,
 }).annotate({ identifier: "Transcription.Event.Segment" })
 
+/** TranscriptionFinishEvent — documented for Open MAGO Kit API/type reference. */
 export const TranscriptionFinishEvent = Schema.Struct({
   type: Schema.tag("finish"),
   ...transcriptFields,
@@ -158,6 +178,7 @@ const transcriptionEventTagged = Schema.Union([
   TranscriptionSegmentEvent,
   TranscriptionFinishEvent,
 ]).pipe(Schema.toTaggedUnion("type"))
+/** TranscriptionEvent — documented for Open MAGO Kit API/type reference. */
 export const TranscriptionEvent = Object.assign(transcriptionEventTagged, {
   is: {
     generationProgress: transcriptionEventTagged.guards["generation-progress"],
@@ -166,6 +187,7 @@ export const TranscriptionEvent = Object.assign(transcriptionEventTagged, {
     finish: transcriptionEventTagged.guards.finish,
   },
 })
+/** TranscriptionEvent — documented for Open MAGO Kit API/type reference. */
 export type TranscriptionEvent = Schema.Schema.Type<typeof transcriptionEventTagged>
 
 const collectResponse = (events: ReadonlyArray<TranscriptionEvent>): Effect.Effect<TranscriptionResponse> => {
@@ -196,18 +218,22 @@ const requestEffect = (input: TranscriptionRequestInput) =>
     return normalized
   })
 
+/** generate — documented for Open MAGO Kit API/type reference. */
 export function generate<const Model extends TranscriptionModel>(
   input: TranscriptionRequestInput<Model>,
   options?: AwaitOptions,
 ): Effect.Effect<TranscriptionResponse, AIError, Service>
+/** generate — documented for Open MAGO Kit API/type reference. */
 export function generate(input: TranscriptionRequestInput, options?: AwaitOptions) {
   return requestEffect(input).pipe(Effect.flatMap((request) => TranscriptionClient.generate(request, options)))
 }
 
+/** stream — documented for Open MAGO Kit API/type reference. */
 export function stream<const Model extends TranscriptionModel>(
   input: TranscriptionRequestInput<Model>,
   options?: AwaitOptions,
 ): Stream.Stream<TranscriptionEvent, AIError, Service>
+/** stream — documented for Open MAGO Kit API/type reference. */
 export function stream(input: TranscriptionRequestInput, options?: AwaitOptions) {
   return Stream.unwrap(requestEffect(input).pipe(Effect.map((request) => TranscriptionClient.stream(request, options))))
 }
@@ -216,15 +242,18 @@ export function stream(input: TranscriptionRequestInput, options?: AwaitOptions)
 export function start<const Model extends TranscriptionModel>(
   input: TranscriptionRequestInput<Model>,
 ): Effect.Effect<Generation<TranscriptionResponse>, AIError, Service>
+/** start — documented for Open MAGO Kit API/type reference. */
 export function start(input: TranscriptionRequestInput) {
   return requestEffect(input).pipe(Effect.flatMap((request) => TranscriptionClient.start(request)))
 }
 
+/** resume — documented for Open MAGO Kit API/type reference. */
 export const resume = (
   model: TranscriptionModel,
   token: unknown,
 ): Effect.Effect<Generation<TranscriptionResponse>, AIError, Service> => TranscriptionClient.resume(model, token)
 
+/** Transcription — documented for Open MAGO Kit API/type reference. */
 export const Transcription = {
   request,
   generate,

@@ -1,9 +1,16 @@
+/**
+ * @file packages/server/src/handlers/rpc.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Rpc } from "@opencode/core/rpc"
 import { RpcError, RpcInternalError } from "@opencode/protocol/errors"
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"
 
+/** RpcHandler — documented for Open MAGO Kit API/type reference. */
 export const RpcHandler = HttpApiBuilder.group(Api, "server.rpc", (handlers) =>
   handlers.handle("rpc.call", ({ params, payload }) =>
     Effect.gen(function* () {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Agent } from "@opencode/core/agent"
 import { App } from "@opencode/core/app"
 import { Artifact } from "@opencode/core/artifact"
@@ -102,6 +108,7 @@ const permissionLayer = Layer.succeed(
   }),
 )
 
+/** makePluginTestLayer — documented for Open MAGO Kit API/type reference. */
 export const makePluginTestLayer = (
   permission = permissionLayer,
   generate = generateLayer,
@@ -173,4 +180,5 @@ export const makePluginTestLayer = (
     ],
   ).pipe(Layer.provideMerge(configLayer))
 
+/** PluginTestLayer — documented for Open MAGO Kit API/type reference. */
 export const PluginTestLayer = makePluginTestLayer()

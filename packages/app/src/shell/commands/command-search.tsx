@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/commands/command-search.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useDialog } from "@opencode/ui/context/dialog"
 import { createMemo } from "solid-js"
 import { useLanguage } from "@/runtime/i18n/language"

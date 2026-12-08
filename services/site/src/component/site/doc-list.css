@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/doc-list.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The document list: rows of whole-row links (title, description, dates), with the hover style from
    Settings › Legal row hover. Shared by the legal index and the Press page's project list, so the two
    look and behave the same. */

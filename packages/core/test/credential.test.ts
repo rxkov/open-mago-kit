@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/credential.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { eq, sql } from "drizzle-orm"
 import { Effect } from "effect"

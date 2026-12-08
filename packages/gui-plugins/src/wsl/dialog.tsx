@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/wsl/dialog.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useDialog } from "@opencode/ui/context/dialog"
 import { Button } from "@opencode/ui/button"
 import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from "@opencode/ui/dialog"
@@ -19,6 +25,7 @@ import {
 import { useWslAddServerProbes } from "./probes"
 import { addServerViewModel, type AddServerText } from "./model"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { default as css } from "./dialog.css?inline"
 
 function isWslRuntimeMissing(error: string | null | undefined) {
@@ -38,6 +45,7 @@ interface DialogWslServerProps {
   state: WslServersState | undefined
 }
 
+/** DialogAddWslServer — documented for Open MAGO Kit API/type reference. */
 export function DialogAddWslServer(props: DialogWslServerProps) {
   const language = usePlugin()
   const controller = useWslAddServerController(props)

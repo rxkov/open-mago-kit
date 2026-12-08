@@ -1,8 +1,15 @@
+/**
+ * @file packages/core/test/fixture/lock-worker.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { spawn } from "child_process"
 import path from "path"
 
 const root = path.join(import.meta.dir, "../..")
 
+/** runLockWorker — documented for Open MAGO Kit API/type reference. */
 export function runLockWorker(entrypoint: string, payload: unknown) {
   return new Promise<{ code: number; stdout: Buffer; stderr: Buffer }>((resolve) => {
     const proc = spawn(process.execPath, [entrypoint, JSON.stringify(payload)], { cwd: root })
@@ -16,6 +23,7 @@ export function runLockWorker(entrypoint: string, payload: unknown) {
   })
 }
 
+/** spawnLockWorker — documented for Open MAGO Kit API/type reference. */
 export function spawnLockWorker(entrypoint: string, payload: unknown) {
   return spawn(process.execPath, [entrypoint, JSON.stringify(payload)], {
     cwd: root,
@@ -23,6 +31,7 @@ export function spawnLockWorker(entrypoint: string, payload: unknown) {
   })
 }
 
+/** stopLockWorker — documented for Open MAGO Kit API/type reference. */
 export async function stopLockWorker(proc: ReturnType<typeof spawnLockWorker>) {
   if (proc.exitCode !== null || proc.signalCode !== null) return
 
@@ -43,6 +52,7 @@ export async function stopLockWorker(proc: ReturnType<typeof spawnLockWorker>) {
   await closed
 }
 
+/** waitForFile — documented for Open MAGO Kit API/type reference. */
 export async function waitForFile(file: string, timeout = 3_000) {
   const stop = Date.now() + timeout
   while (Date.now() < stop) {

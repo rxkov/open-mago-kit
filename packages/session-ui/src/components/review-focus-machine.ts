@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/review-focus-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const REVIEW_FOCUS_TIMEOUT_MS = 2000
 
 /** A parent's request to reveal one saved comment. `attempt` grows with each new target, so a late result or acknowledgement of an older target is ignored. */
@@ -12,6 +18,7 @@ export type ReviewFocusState =
       readonly outcome: "revealed" | "unavailable" | "timeout"
     }
 
+/** ReviewFocusEvent — documented for Open MAGO Kit API/type reference. */
 export type ReviewFocusEvent =
   | { readonly type: "focus.requested"; readonly file: string; readonly commentId: string; readonly available: boolean }
   | { readonly type: "focus.cleared" }
@@ -19,6 +26,7 @@ export type ReviewFocusEvent =
   | { readonly type: "reveal.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** ReviewFocusEffect — documented for Open MAGO Kit API/type reference. */
 export type ReviewFocusEffect =
   | { readonly type: "cancel-reveal" }
   | { readonly type: "open-comment"; readonly file: string; readonly commentId: string }
@@ -26,17 +34,20 @@ export type ReviewFocusEffect =
   | { readonly type: "reveal"; readonly attempt: number }
   | { readonly type: "acknowledge"; readonly attempt: number; readonly deferred: boolean }
 
+/** ReviewFocusTransition — documented for Open MAGO Kit API/type reference. */
 export type ReviewFocusTransition = {
   readonly state: ReviewFocusState
   readonly effects: readonly ReviewFocusEffect[]
 }
 
+/** INITIAL_REVIEW_FOCUS_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_REVIEW_FOCUS_STATE: ReviewFocusState = Object.freeze({ status: "idle", attempt: 0 })
 
 const CANCEL_REVEAL: ReviewFocusEffect = Object.freeze({ type: "cancel-reveal" })
 
 const NO_EFFECTS: readonly ReviewFocusEffect[] = Object.freeze([])
 
+/** transitionReviewFocus — documented for Open MAGO Kit API/type reference. */
 export function transitionReviewFocus(state: ReviewFocusState, event: ReviewFocusEvent): ReviewFocusTransition {
   if (event.type === "focus.requested") {
     // A parent that sets the same target again, before it clears the request, does not restart the reveal.

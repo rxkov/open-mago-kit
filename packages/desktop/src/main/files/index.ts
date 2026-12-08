@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/files/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as DesktopFiles from "./index"
 
 import { execFile, spawn } from "node:child_process"
@@ -10,10 +16,13 @@ import { assertAttachmentBudget, createPickedFileAuthorizations, readAttachment 
 import { resolveExternalURL } from "./external-url"
 import { pickerStarts } from "./picker-start"
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export type Interface = ReturnType<typeof make>
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("opencode/desktop/DesktopFiles") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -254,6 +263,7 @@ const clipboardImageTypes = ["image/png", "image/jpeg"]
 // A new Windows Terminal window whose first tab starts in the launch's working directory.
 const windowsTerminalArgs = ["-w", "new", "-d", "."]
 
+/** openExternalURL — documented for Open MAGO Kit API/type reference. */
 export const openExternalURL = Effect.fn("DesktopFiles.openExternalURL")(function* (value: string) {
   const url = resolveExternalURL(value)
 

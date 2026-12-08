@@ -1,21 +1,32 @@
+/**
+ * @file packages/tui/src/util/form.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FormField, FormValue } from "@opencode/client"
 
+/** FormAnswerField — documented for Open MAGO Kit API/type reference. */
 export type FormAnswerField = Exclude<FormField, { type: "external" }>
 
+/** FormRow — documented for Open MAGO Kit API/type reference. */
 export type FormRow = {
   value: string | boolean
   label: string
   description?: string
 }
 
+/** isFormAnswerField — documented for Open MAGO Kit API/type reference. */
 export function isFormAnswerField(field: FormField): field is FormAnswerField {
   return field.type !== "external"
 }
 
+/** formLabel — documented for Open MAGO Kit API/type reference. */
 export function formLabel(field: FormField) {
   return field.title ?? (field.type === "external" ? field.url : field.key)
 }
 
+/** formInitialValues — documented for Open MAGO Kit API/type reference. */
 export function formInitialValues(fields: ReadonlyArray<FormField>) {
   return {
     answers: Object.fromEntries(
@@ -33,17 +44,20 @@ export function formInitialValues(fields: ReadonlyArray<FormField>) {
   }
 }
 
+/** formTextual — documented for Open MAGO Kit API/type reference. */
 export function formTextual(field: FormField | undefined) {
   if (!field) return false
   return field.type === "number" || field.type === "integer" || (field.type === "string" && !field.options)
 }
 
+/** formCustom — documented for Open MAGO Kit API/type reference. */
 export function formCustom(field: FormField | undefined) {
   if (!field) return false
   if (field.type === "string" && field.options) return field.custom === true
   return field.type === "multiselect" && field.custom === true
 }
 
+/** formRows — documented for Open MAGO Kit API/type reference. */
 export function formRows(field: FormField | undefined): FormRow[] {
   if (!field) return []
   if (field.type === "boolean")
@@ -60,6 +74,7 @@ export function formRows(field: FormField | undefined): FormRow[] {
   }))
 }
 
+/** formSelected — documented for Open MAGO Kit API/type reference. */
 export function formSelected(field: FormField | undefined, value: FormValue | undefined) {
   if (!field || value === undefined || Array.isArray(value)) return 0
   const rows = formRows(field)
@@ -69,6 +84,7 @@ export function formSelected(field: FormField | undefined, value: FormValue | un
   return 0
 }
 
+/** formValidateValue — documented for Open MAGO Kit API/type reference. */
 export function formValidateValue(field: FormAnswerField, value: FormValue | undefined): string | undefined {
   if (value === undefined) return field.required ? "Answer required" : undefined
   if (field.required && (value === "" || (Array.isArray(value) && value.length === 0)))
@@ -109,6 +125,7 @@ export function formValidateValue(field: FormAnswerField, value: FormValue | und
     return "Select only available options"
 }
 
+/** formDisplayValue — documented for Open MAGO Kit API/type reference. */
 export function formDisplayValue(field: FormAnswerField, value: FormValue | undefined, emptyMultiselect: string) {
   if (value === undefined) return ""
   const label = (item: string | number | boolean) =>
@@ -117,12 +134,14 @@ export function formDisplayValue(field: FormAnswerField, value: FormValue | unde
   return label(value)
 }
 
+/** formToggleMultiselect — documented for Open MAGO Kit API/type reference. */
 export function formToggleMultiselect(value: FormValue | undefined, item: string) {
   const values = Array.isArray(value) ? value : []
   const index = values.indexOf(item)
   return index === -1 ? [...values, item] : values.toSpliced(index, 1)
 }
 
+/** formSetMultiselectCustom — documented for Open MAGO Kit API/type reference. */
 export function formSetMultiselectCustom(value: FormValue | undefined, previous: string | undefined, next: string) {
   const values = Array.isArray(value) ? value : []
   const index = previous ? values.indexOf(previous) : -1

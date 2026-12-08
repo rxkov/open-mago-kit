@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/projects/browse-view.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
@@ -24,6 +30,7 @@ import type { ProjectBrowserTarget } from "./browse"
 import "@/shell/commands/dialog.css"
 import "@/shell/palette-menu.css"
 
+/** ProjectBrowserView — documented for Open MAGO Kit API/type reference. */
 export default function ProjectBrowserView(props: { initial?: ProjectBrowserTarget }) {
   const language = useLanguage()
 

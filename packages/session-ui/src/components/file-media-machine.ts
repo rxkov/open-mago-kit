@@ -1,12 +1,21 @@
+/**
+ * @file packages/session-ui/src/components/file-media-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const FILE_MEDIA_READ_TIMEOUT_MS = 15_000
 
+/** RemoteMediaKind — documented for Open MAGO Kit API/type reference. */
 export type RemoteMediaKind = "image" | "audio"
 
+/** LoadedMedia — documented for Open MAGO Kit API/type reference. */
 export type LoadedMedia = {
   readonly src: string
   readonly mime: string | undefined
 }
 
+/** RemoteMediaTarget — documented for Open MAGO Kit API/type reference. */
 export type RemoteMediaTarget = {
   readonly key: string
   readonly kind: RemoteMediaKind
@@ -36,6 +45,7 @@ export type FileMediaState =
   | { readonly status: "failed"; readonly attempt: number; readonly key: string; readonly kind: RemoteMediaKind }
   | { readonly status: "disposed" }
 
+/** FileMediaEvent — documented for Open MAGO Kit API/type reference. */
 export type FileMediaEvent =
   | { readonly type: "request.changed"; readonly target: RemoteMediaTarget | undefined }
   | { readonly type: "read.succeeded"; readonly attempt: number; readonly media: LoadedMedia }
@@ -43,21 +53,26 @@ export type FileMediaEvent =
   | { readonly type: "read.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** FileMediaEffect — documented for Open MAGO Kit API/type reference. */
 export type FileMediaEffect =
   | { readonly type: "read-file"; readonly attempt: number; readonly kind: RemoteMediaKind; readonly path: string }
   | { readonly type: "arm-timeout"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "clear-timeout" }
   | { readonly type: "notify-error"; readonly kind: RemoteMediaKind }
 
+/** FileMediaTransition — documented for Open MAGO Kit API/type reference. */
 export type FileMediaTransition = {
   readonly state: FileMediaState
   readonly effects: readonly FileMediaEffect[]
 }
 
+/** INITIAL_FILE_MEDIA_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_FILE_MEDIA_STATE: FileMediaState = Object.freeze({ status: "idle", attempt: 0 })
 
+/** DISPOSED_FILE_MEDIA_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_FILE_MEDIA_STATE: FileMediaState = Object.freeze({ status: "disposed" })
 
+/** DISPOSED_FILE_MEDIA_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_FILE_MEDIA_EVENT: FileMediaEvent = Object.freeze({ type: "disposed" })
 
 const NO_EFFECTS: readonly FileMediaEffect[] = Object.freeze([])
@@ -66,6 +81,7 @@ const CLEAR_TIMEOUT: FileMediaEffect = Object.freeze({ type: "clear-timeout" })
 
 const CLEAR_ONLY: readonly FileMediaEffect[] = Object.freeze([CLEAR_TIMEOUT])
 
+/** transitionFileMedia — documented for Open MAGO Kit API/type reference. */
 export function transitionFileMedia(state: FileMediaState, event: FileMediaEvent): FileMediaTransition {
   if (state.status === "disposed") return { state, effects: NO_EFFECTS }
 
@@ -130,6 +146,7 @@ function sameFileMedia(state: Exclude<FileMediaState, { status: "disposed" }>, k
   if (state.status === "loading" && state.key === key) return state.previous
 }
 
+/** FileMediaView — documented for Open MAGO Kit API/type reference. */
 export type FileMediaView = {
   readonly status: "idle" | "loading" | "error" | "ready"
   readonly src: string | undefined

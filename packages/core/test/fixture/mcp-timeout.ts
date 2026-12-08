@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/mcp-timeout.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Server } from "@modelcontextprotocol/server"
 import { StdioServerTransport } from "@modelcontextprotocol/server/stdio"
 

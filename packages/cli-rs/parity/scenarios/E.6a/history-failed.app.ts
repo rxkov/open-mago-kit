@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.6a/history-failed.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The session's first transcript read fails with a handler defect. TS's data layer drops the error, so the session
 // opens with an empty transcript and no sign of the failure. Rust shows the same transcript and adds a toast with the
 // error's message alone (O89-transcript-read-toast). The wait outlasts the read, so the toast is up at the checkpoint.

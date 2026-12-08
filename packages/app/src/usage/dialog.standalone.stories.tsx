@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/usage/dialog.standalone.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { UsageLimitsBudget, UsageLimitsInfo } from "@opencode/client/promise"
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
@@ -84,8 +90,10 @@ export default {
   id: "app-dialog-usage",
 }
 
+/** Default — documented for Open MAGO Kit API/type reference. */
 export const Default = { render: () => <UsageStory info={info([anthropic(123.14), pool(394.57)], "available")} /> }
 
+/** SignedOut — documented for Open MAGO Kit API/type reference. */
 export const SignedOut = {
   render: () => (
     <DialogStoryRuntime>
@@ -94,6 +102,7 @@ export const SignedOut = {
   ),
 }
 
+/** PerModel — documented for Open MAGO Kit API/type reference. */
 export const PerModel = {
   render: () => (
     <UsageStory
@@ -116,18 +125,24 @@ export const PerModel = {
   ),
 }
 
+/** ModelBudgetReached — documented for Open MAGO Kit API/type reference. */
 export const ModelBudgetReached = {
   render: () => <UsageStory model={opus} info={info([anthropic(150.42), pool(394.57)])} />,
 }
 
+/** WorkspaceBudgetReached — documented for Open MAGO Kit API/type reference. */
 export const WorkspaceBudgetReached = { render: () => <UsageStory info={info([anthropic(80), pool(1_000.12)])} /> }
 
+/** OutOfCredits — documented for Open MAGO Kit API/type reference. */
 export const OutOfCredits = { render: () => <UsageStory credits info={info([anthropic(80), pool(394.57)])} /> }
 
+/** NoBudgets — documented for Open MAGO Kit API/type reference. */
 export const NoBudgets = { render: () => <UsageStory info={info([])} /> }
 
+/** GoLimitReached — documented for Open MAGO Kit API/type reference. */
 export const GoLimitReached = { render: () => <UsageStory info={info([pool(394.57)], "limited")} /> }
 
+/** LoadFailed — documented for Open MAGO Kit API/type reference. */
 export const LoadFailed = {
   render: () => (
     <DialogStoryRuntime servers={[STORY_LOCKED_SERVER]}>

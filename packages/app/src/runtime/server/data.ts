@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/data.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Data } from "@opencode/client/solid"
 import { isSessionNotFoundError, type OpenCodeEvent, type SessionInfo } from "@opencode/client/promise"
 import { onCleanup } from "solid-js"
@@ -23,6 +29,7 @@ const SESSION_EXECUTION_ENDED = [
   "session.execution.interrupted",
 ] satisfies OpenCodeEvent["type"][]
 
+/** createDesktopData — documented for Open MAGO Kit API/type reference. */
 export function createDesktopData(input: { data: Data; remove: (sessionID: string) => Promise<void> }) {
   const mutation = createSessionMutations(input.remove)
   const recency = createSessionRecency()
@@ -107,6 +114,7 @@ export function createDesktopData(input: { data: Data; remove: (sessionID: strin
   }
 }
 
+/** createSessionRecency — documented for Open MAGO Kit API/type reference. */
 export function createSessionRecency() {
   const sends = new Map<string, SendRecency>()
   // The newest server value a send's catch-up has taught us. Stale list fetches must not drop below it.
@@ -220,6 +228,7 @@ function withTime(info: SessionInfo, updated: number) {
 }
 
 // One refresh per session can run at a time; another end while it runs queues exactly one follow-up refresh.
+/** createSessionRefresh — documented for Open MAGO Kit API/type reference. */
 export function createSessionRefresh(refresh: (sessionID: string) => Promise<void>) {
   const active = new Set<string>()
   const queued = new Set<string>()
@@ -247,6 +256,7 @@ export function createSessionRefresh(refresh: (sessionID: string) => Promise<voi
   }
 }
 
+/** createSessionMutations — documented for Open MAGO Kit API/type reference. */
 export function createSessionMutations(remove: (sessionID: string) => Promise<void>) {
   const [store, setStore] = createStore<{ session: SessionMutation[] }>({ session: [] })
 

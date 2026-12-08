@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/safari.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { CookieRead, ImportedCookie } from "./cookie"
 
 /** Seconds between 1970-01-01 and 2001-01-01, the epoch of Safari's timestamps. */

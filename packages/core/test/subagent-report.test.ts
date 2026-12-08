@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/subagent-report.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileSystem } from "@opencode/core/filesystem"
 import { describe, expect } from "bun:test"
 import { AIError, TransportError } from "@opencode/ai/effect"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/commands/keymap.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Keymap, type KeymapHost } from "@opentui/keymap"
 import {
   registerBackspacePopsPendingSequence,
@@ -7,8 +13,10 @@ import {
 import { createHtmlKeymapHost, type HtmlKeymapEvent } from "@opentui/keymap/html"
 import type { CommandOption } from "./command"
 
+/** IS_MAC — documented for Open MAGO Kit API/type reference. */
 export const IS_MAC = typeof navigator !== "undefined" && /(Mac|iPod|iPhone|iPad)/.test(navigator.platform)
 
+/** AppKeymap — documented for Open MAGO Kit API/type reference. */
 export type AppKeymap = Keymap<HTMLElement, HtmlKeymapEvent>
 
 /** Splits one combo of a keybind into its chord strokes: `mod+k mod+c` into two. */
@@ -166,6 +174,7 @@ export function typesCharacter(keymap: AppKeymap, key: string) {
   return !first.ctrl && !first.meta && !first.super && first.name !== "tab"
 }
 
+/** keyFromKeyboardEvent — documented for Open MAGO Kit API/type reference. */
 export function keyFromKeyboardEvent(event: KeyboardEvent) {
   const key = normalizeKey(physicalKey(event))
 

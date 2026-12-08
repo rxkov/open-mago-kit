@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/overlays/mcp-sign-in/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Delay between OAuth status polls while the attempt is pending or the server is unreachable. */
 export const MCP_SIGN_IN_POLL_MS = 1_000
 
@@ -9,6 +15,7 @@ export type McpSignInAttemptStatus =
   | { readonly status: "pending" | "complete" | "expired" }
   | { readonly status: "failed"; readonly message: string }
 
+/** McpSignInPollOutcome — documented for Open MAGO Kit API/type reference. */
 export type McpSignInPollOutcome =
   | { readonly status: "pending" }
   | { readonly status: "complete" }
@@ -17,10 +24,12 @@ export type McpSignInPollOutcome =
   /** The status request threw; the attempt may still be open on the server until its lifetime ends. */
   | { readonly status: "unreachable"; readonly message: string }
 
+/** McpSignInEntryError — documented for Open MAGO Kit API/type reference. */
 export type McpSignInEntryError =
   | { readonly type: "required" }
   | { readonly type: "rejected"; readonly message: string }
 
+/** McpSignInFailure — documented for Open MAGO Kit API/type reference. */
 export type McpSignInFailure =
   | { readonly type: "auth-expired" }
   | { readonly type: "auth-failed"; readonly message: string }
@@ -60,6 +69,7 @@ export type McpSignInState =
   | { readonly status: "done" }
   | { readonly status: "disposed" }
 
+/** McpSignInEvent — documented for Open MAGO Kit API/type reference. */
 export type McpSignInEvent =
   | { readonly type: "browser.open" }
   | { readonly type: "paste.changed"; readonly value: string }
@@ -75,6 +85,7 @@ export type McpSignInEvent =
   | { readonly type: "retry.requested" }
   | { readonly type: "disposed" }
 
+/** McpSignInEffect — documented for Open MAGO Kit API/type reference. */
 export type McpSignInEffect =
   | { readonly type: "deadline.start"; readonly delayMs: number }
   | { readonly type: "deadline.clear" }
@@ -93,11 +104,13 @@ export type McpSignInEffect =
   | { readonly type: "cancel" }
   | { readonly type: "close" }
 
+/** McpSignInTransition — documented for Open MAGO Kit API/type reference. */
 export type McpSignInTransition = {
   readonly state: McpSignInState
   readonly effects: readonly McpSignInEffect[]
 }
 
+/** startMcpSignIn — documented for Open MAGO Kit API/type reference. */
 export function startMcpSignIn(input: { url: string; lifetimeMs: number }): McpSignInTransition {
   return {
     state: {
@@ -117,6 +130,7 @@ export function startMcpSignIn(input: { url: string; lifetimeMs: number }): McpS
   }
 }
 
+/** transitionMcpSignIn — documented for Open MAGO Kit API/type reference. */
 export function transitionMcpSignIn(state: McpSignInState, event: McpSignInEvent): McpSignInTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -221,6 +235,7 @@ export function transitionMcpSignIn(state: McpSignInState, event: McpSignInEvent
   }
 }
 
+/** selectMcpSignInView — documented for Open MAGO Kit API/type reference. */
 export function selectMcpSignInView(state: McpSignInState) {
   const failure = state.status === "failed" ? state.failure : undefined
   const canRetry = failure?.type === "sync-failed" || failure?.type === "sync-timed-out"
@@ -241,6 +256,7 @@ export function selectMcpSignInView(state: McpSignInState) {
   }
 }
 
+/** McpSignInView — documented for Open MAGO Kit API/type reference. */
 export type McpSignInView = ReturnType<typeof selectMcpSignInView>
 
 const cancel: McpSignInEffect = { type: "cancel" }

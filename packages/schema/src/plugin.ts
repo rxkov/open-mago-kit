@@ -1,12 +1,21 @@
+/**
+ * @file packages/schema/src/plugin.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Plugin from "./plugin.js"
 
 import { Schema } from "effect"
 import { ephemeral, inventory } from "./event.js"
 import { optional } from "./schema.js"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Schema.String.pipe(Schema.brand("Plugin.ID"), Schema.annotate({ identifier: "Plugin.ID" }))
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = typeof ID.Type
 
+/** Source — documented for Open MAGO Kit API/type reference. */
 export const Source = Schema.Union([
   Schema.Struct({ type: Schema.Literal("builtin") }),
   Schema.Struct({
@@ -19,8 +28,10 @@ export const Source = Schema.Union([
   Schema.Struct({ type: Schema.Literal("local"), path: Schema.String }),
   Schema.Struct({ type: Schema.Literal("sdk") }),
 ]).annotate({ identifier: "Plugin.Source" })
+/** Source — documented for Open MAGO Kit API/type reference. */
 export type Source = typeof Source.Type
 
+/** Features — documented for Open MAGO Kit API/type reference. */
 export const Features = Schema.Struct({
   server: Schema.Literal(true).pipe(optional),
   tui: Schema.Literal(true).pipe(optional),
@@ -28,10 +39,12 @@ export const Features = Schema.Struct({
   /** The package exports `./gui-experimental`, the GUI bundle the desktop app loads. */
   gui: Schema.Literal(true).pipe(optional),
 }).annotate({ identifier: "Plugin.Features" })
+/** Features — documented for Open MAGO Kit API/type reference. */
 export type Features = typeof Features.Type
 
 /** A plugin's prebuilt CommonJS `./gui-experimental` bundle. */
 export interface GuiBundle extends Schema.Schema.Type<typeof GuiBundle> {}
+/** GuiBundle — documented for Open MAGO Kit API/type reference. */
 export const GuiBundle = Schema.Struct({
   /** The bundle's CommonJS code. */
   code: Schema.String,
@@ -41,13 +54,17 @@ export const GuiBundle = Schema.Struct({
   options: Schema.Record(Schema.String, Schema.Json),
 }).annotate({ identifier: "Plugin.GuiBundle" })
 
+/** State — documented for Open MAGO Kit API/type reference. */
 export const State = Schema.Union([
   Schema.Struct({ status: Schema.Literal("active") }),
   Schema.Struct({ status: Schema.Literal("failed"), error: Schema.String, ref: Schema.String.pipe(optional) }),
 ]).annotate({ identifier: "Plugin.State" })
+/** State — documented for Open MAGO Kit API/type reference. */
 export type State = typeof State.Type
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export interface Info extends Schema.Schema.Type<typeof Info> {}
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Schema.Struct({
   id: ID.pipe(optional),
   source: Source,
@@ -59,4 +76,5 @@ const Updated = ephemeral({
   type: "plugin.updated",
   schema: {},
 })
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = { Updated, Definitions: inventory(Updated) }

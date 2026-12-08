@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade/pixel-logo.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createResource, Show } from "solid-js"
 
 // The site's Anomaly wordmark (the press kit's vector), and how many CRT pixels wide it is drawn.

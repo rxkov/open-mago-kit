@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/component/site/markdown-key.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Session storage key: whether the reader has the Markdown view on, so a reload or the next page keeps
  * it. On its own, so the static pages' Markdown view (src/client/overlays/markdown.tsx) reads it
  * without use-markdown.ts's language context.

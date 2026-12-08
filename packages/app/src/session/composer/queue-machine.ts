@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/queue-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Option, Schema } from "effect"
 import type { PromptAttachment, SessionInboxInfo } from "@opencode/client/promise"
 import type { ComposerDelivery } from "@/composer/adapter"
@@ -7,8 +13,10 @@ import { appendPrompt, clonePrompt, isAttachment, promptLength } from "@/compose
 import { readPromptPresentation } from "@/composer/comment-note"
 import { type BlobReference, createLegacyBlobReference } from "@/runtime/persistence/drafts"
 
+/** QueuedPrompt — documented for Open MAGO Kit API/type reference. */
 export type QueuedPrompt = Extract<SessionInboxInfo, { type: "user" }>
 
+/** EditStash — documented for Open MAGO Kit API/type reference. */
 export type EditStash = {
   readonly prompt: Prompt
   readonly cursor: number
@@ -18,6 +26,7 @@ export type EditStash = {
 
 // The queued prompt loaded in the composer. `stash` is the draft the composer held before the first row opened; every
 // way out of the edit puts it back. `pin` tags the media pin started when this row opened.
+/** ActiveEdit — documented for Open MAGO Kit API/type reference. */
 export type ActiveEdit = {
   readonly id: string
   readonly item: QueuedPrompt
@@ -25,6 +34,7 @@ export type ActiveEdit = {
   readonly stash: EditStash
 }
 
+/** QueueRow — documented for Open MAGO Kit API/type reference. */
 export type QueueRow = {
   readonly id: string
   readonly text: string
@@ -34,6 +44,7 @@ export type QueueRow = {
 
 // An edit confirmed from the composer. `moved` maps each inbox ID the edit replaces to the ID admitted in its place:
 // the original's replacement and, for a queued edit, the prompts after it, re-admitted to keep their order.
+/** EditOperation — documented for Open MAGO Kit API/type reference. */
 export type EditOperation = {
   readonly type: "edit"
   readonly original: string
@@ -46,6 +57,7 @@ export type EditOperation = {
   readonly moved: Readonly<Record<string, string>>
 }
 
+/** QueuedOperation — documented for Open MAGO Kit API/type reference. */
 export type QueuedOperation =
   | EditOperation
   | { readonly type: "steer"; readonly id: string }
@@ -54,11 +66,13 @@ export type QueuedOperation =
 
 // Operations that leave the composer free, so a row can be edited while one runs. `cancelling` means the server
 // admitted every replacement, so a later failure must not hand the edit back to the composer.
+/** ConcurrentOperation — documented for Open MAGO Kit API/type reference. */
 export type ConcurrentOperation =
   | (EditOperation & { readonly attempt: number; readonly phase: "admitting" | "cancelling" })
   | { readonly type: "steer"; readonly attempt: number; readonly id: string }
   | { readonly type: "remove"; readonly attempt: number; readonly id: string }
 
+/** ActiveOperation — documented for Open MAGO Kit API/type reference. */
 export type ActiveOperation =
   | ConcurrentOperation
   | {
@@ -109,6 +123,7 @@ type DisposedReturn =
   | { readonly type: "undo"; readonly attempt: number }
 
 // Operations run one at a time in the order they were requested: `active` is in flight and `pending` waits for it.
+/** QueueState — documented for Open MAGO Kit API/type reference. */
 export type QueueState =
   | (QueueBase & { readonly status: "idle" })
   | (QueueBase & { readonly status: "editing"; readonly edit: ActiveEdit })
@@ -127,6 +142,7 @@ export type QueueState =
 
 type LiveQueueState = Exclude<QueueState, { status: "disposed" }>
 
+/** QueueEvent — documented for Open MAGO Kit API/type reference. */
 export type QueueEvent =
   | { readonly type: "inbox.synced"; readonly items: readonly QueuedPrompt[] }
   | { readonly type: "edit.start"; readonly id: string; readonly reverted: boolean; readonly draft: EditStash }
@@ -167,8 +183,10 @@ export type QueueEvent =
   | { readonly type: "gone.expired"; readonly expiry: number }
   | { readonly type: "dispose" }
 
+/** QueueToastKey — documented for Open MAGO Kit API/type reference. */
 export type QueueToastKey = "common.requestFailed" | "session.queue.reverted" | "session.queue.undoShell"
 
+/** QueueEffect — documented for Open MAGO Kit API/type reference. */
 export type QueueEffect =
   | { readonly type: "draft.load"; readonly prompt: Prompt; readonly cursor: number }
   // `keep` is the prompt the edit was loaded from: changes made to it join the restored draft.
@@ -196,8 +214,10 @@ export type QueueEffect =
   | { readonly type: "timer.clearAll" }
   | { readonly type: "toast"; readonly key: QueueToastKey }
 
+/** QueueTransition — documented for Open MAGO Kit API/type reference. */
 export type QueueTransition = { readonly state: QueueState; readonly effects: readonly QueueEffect[] }
 
+/** QueueView — documented for Open MAGO Kit API/type reference. */
 export type QueueView = {
   readonly rows: QueueRow[]
   readonly editing: string | undefined
@@ -209,10 +229,12 @@ export type QueueView = {
   readonly moved: Readonly<Record<string, string>>
 }
 
+/** createQueueState — documented for Open MAGO Kit API/type reference. */
 export function createQueueState(items: readonly QueuedPrompt[]): QueueState {
   return { status: "idle", seq: 0, items, gone: [], moved: NO_MOVES }
 }
 
+/** transitionQueue — documented for Open MAGO Kit API/type reference. */
 export function transitionQueue(state: QueueState, event: QueueEvent): QueueTransition {
   if (state.status === "disposed") return settleDisposed(state, event)
 
@@ -327,6 +349,7 @@ function timedOut(state: LiveQueueState, event: Extract<QueueEvent, { type: "mut
   return changed(next.state, [{ type: "mutation.abort", attempt: event.attempt }, ...next.effects])
 }
 
+/** selectQueueRows — documented for Open MAGO Kit API/type reference. */
 export function selectQueueRows(state: QueueState): QueueRow[] {
   if (state.status === "disposed") return []
   const operations = operationsOf(state)
@@ -365,6 +388,7 @@ export function selectQueueRows(state: QueueState): QueueRow[] {
   return [...active.rows.filter((row) => !hidden.includes(row.id)), ...rows.filter((row) => !covered.has(row.id))]
 }
 
+/** viewQueue — documented for Open MAGO Kit API/type reference. */
 export function viewQueue(
   state: QueueState,
   context: { readonly working: boolean; readonly behavior: ComposerDelivery },
@@ -382,6 +406,7 @@ export function viewQueue(
   }
 }
 
+/** selectQueueMoved — documented for Open MAGO Kit API/type reference. */
 export function selectQueueMoved(state: QueueState) {
   if (state.status === "disposed") return NO_MOVES
   const active = state.status === "mutating" || state.status === "editing-while-mutating" ? state.active : undefined
@@ -403,6 +428,7 @@ export function movedTarget(moved: Readonly<Record<string, string>>, id: string,
   return undefined
 }
 
+/** editingID — documented for Open MAGO Kit API/type reference. */
 export function editingID(state: QueueState) {
   return editOf(state)?.id
 }
@@ -813,6 +839,7 @@ function unchanged(state: QueueState): QueueTransition {
 }
 
 // An edit in flight, as the strip shows it.
+/** SentEdit — documented for Open MAGO Kit API/type reference. */
 export type SentEdit = {
   readonly original: string
   readonly delivery: ComposerDelivery
@@ -827,6 +854,7 @@ export type SentEdit = {
 // pending. A re-admitted copy stays hidden while the row it replaces is listed, so the strip keeps
 // its order; a steered edit leaves the strip once the server admits it. Hidden rows (confirmed gone
 // or optimistically steered or removed) stay out.
+/** queuedPromptRows — documented for Open MAGO Kit API/type reference. */
 export function queuedPromptRows(
   items: readonly QueuedPrompt[],
   sent: readonly SentEdit[] = [],
@@ -863,6 +891,7 @@ export function queuedPromptRows(
 }
 
 // Whether the composer still holds the queued prompt exactly as it was loaded.
+/** isPristine — documented for Open MAGO Kit API/type reference. */
 export function isPristine(item: QueuedPrompt, prompt: Prompt) {
   const attachments = prompt.filter(isAttachment)
   const original = queuedPromptAttachments(item)
@@ -875,6 +904,7 @@ export function isPristine(item: QueuedPrompt, prompt: Prompt) {
 }
 
 // A prompt of only comments or attachments adds no text, so it needs no paragraph break.
+/** mergePrompt — documented for Open MAGO Kit API/type reference. */
 export function mergePrompt(draft: Prompt, prompt: Prompt) {
   if (!promptLength(draft)) return [...prompt, ...draft.filter(isAttachment)]
 
@@ -885,6 +915,7 @@ export function mergePrompt(draft: Prompt, prompt: Prompt) {
 
 const decodeDisplayText = Schema.decodeUnknownOption(Schema.Struct({ displayText: Schema.NonEmptyString }))
 
+/** queuedPromptText — documented for Open MAGO Kit API/type reference. */
 export function queuedPromptText(item: QueuedPrompt) {
   return Option.match(decodeDisplayText(item.payload.metadata), {
     onNone: () => item.payload.text,
@@ -896,6 +927,7 @@ export function queuedPromptText(item: QueuedPrompt) {
 // to it as image parts that an edit can remove or extend, and path references
 // return as path parts. Mentions and `file://` context stay in the payload; see
 // editedPromptInput.
+/** queuedPromptAttachments — documented for Open MAGO Kit API/type reference. */
 export function queuedPromptAttachments(item: QueuedPrompt): (ImageAttachmentPart | PathAttachmentPart)[] {
   // Opted-in reads leave stored files as `media:` refs, which the generated inbox type does not describe.
   const files: readonly PromptAttachment[] = item.payload.files ?? []
@@ -923,6 +955,7 @@ export function queuedPromptAttachments(item: QueuedPrompt): (ImageAttachmentPar
   ]
 }
 
+/** isComposerAttachment — documented for Open MAGO Kit API/type reference. */
 export function isComposerAttachment(file: PromptAttachment) {
   const source = file.source
 

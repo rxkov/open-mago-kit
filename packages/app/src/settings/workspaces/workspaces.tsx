@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/workspaces/workspaces.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Component, JSX } from "solid-js"
 import { For, Show, createEffect, createMemo, createSignal, onCleanup, untrack } from "solid-js"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
@@ -55,6 +61,7 @@ type Workspace = {
   project: Project
 }
 
+/** SettingsWorkspaces — documented for Open MAGO Kit API/type reference. */
 export const SettingsWorkspaces: Component<{
   activeDirectory?: string
   resetProjectFilter?: () => number

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/marked.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show } from "solid-js"
 import { marks } from "~/i18n/rich"
 

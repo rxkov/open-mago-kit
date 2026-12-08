@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/vcs/git.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as VcsGitPlugin from "./git.js"
 
 import { randomUUID } from "crypto"
@@ -25,6 +31,7 @@ import {
 } from "../../vcs/patch.js"
 import type { Patch } from "../../vcs/patch.js"
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.vcs.git",
   effect: Effect.fn("VcsGitPlugin")(function* (ctx) {

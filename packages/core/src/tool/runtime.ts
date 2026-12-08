@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/runtime.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { emptyInputJsonSchema, ToolFailure, type ToolDefinition } from "@opencode/ai/effect"
 import { isRecord } from "@opencode/util/record"
 import { Tool } from "@opencode/schema/tool"
@@ -12,6 +18,7 @@ const formatEffectIssues = SchemaIssue.makeFormatterStandardSchemaV1()
 // through them the `Effect.fn` closures over its Location's services, so evicted Locations stayed alive.
 const jsonSchemas = new WeakMap<object, Schema.Codec<unknown> | undefined>()
 
+/** codecFor — documented for Open MAGO Kit API/type reference. */
 export const codecFor = (schema: JsonSchema.JsonSchema) => {
   if (jsonSchemas.has(schema)) return jsonSchemas.get(schema)
   const codec = Result.try(() => jsonSchema(schema)).pipe(Result.getOrUndefined)
@@ -24,6 +31,7 @@ const codemodeOverrides = (tool: Tool.Info<any, any>, codemode: boolean) =>
     ? tool.options.codemode
     : undefined
 
+/** definition — documented for Open MAGO Kit API/type reference. */
 export const definition = (tool: Tool.Info<any, any>, codemode = false): ToolDefinition => {
   const overrides = codemodeOverrides(tool, codemode)
   const output = overrides?.output ?? tool.output
@@ -37,6 +45,7 @@ export const definition = (tool: Tool.Info<any, any>, codemode = false): ToolDef
   }
 }
 
+/** execute — documented for Open MAGO Kit API/type reference. */
 export const execute = (tool: Tool.Info<any, any>, input: unknown, context: Tool.Context) =>
   Effect.gen(function* () {
     const overrides = codemodeOverrides(tool, context.codemode === true)
@@ -282,12 +291,14 @@ const hasLocalReference = (value: unknown): boolean => {
   return Object.values(value).some(hasLocalReference)
 }
 
+/** normalizeContent — documented for Open MAGO Kit API/type reference. */
 export const normalizeContent = (value: string | ReadonlyArray<Tool.Content> | undefined, output?: unknown) => {
   if (typeof value === "string") return [{ type: "text" as const, text: value }]
   if (value !== undefined && value.length > 0) return [...value]
   return [{ type: "text" as const, text: stringify(output) }]
 }
 
+/** stringify — documented for Open MAGO Kit API/type reference. */
 export const stringify = (value: unknown) => {
   if (typeof value === "string") return value
   try {
@@ -297,13 +308,16 @@ export const stringify = (value: unknown) => {
   }
 }
 
+/** normalizedName — documented for Open MAGO Kit API/type reference. */
 export const normalizedName = (tool: Pick<Tool.Info, "name">) => tool.name.replace(/[^a-zA-Z0-9_-]/g, "_")
 
+/** effectiveName — documented for Open MAGO Kit API/type reference. */
 export const effectiveName = (tool: Pick<Tool.Info, "name" | "options">) =>
   tool.options?.namespace === undefined
     ? normalizedName(tool)
     : `${tool.options.namespace.replaceAll(".", "_")}_${normalizedName(tool)}`
 
+/** defaultCodeMode — documented for Open MAGO Kit API/type reference. */
 export const defaultCodeMode = (tool: Pick<Tool.Info, "options">) => tool.options?.codemode !== false
 
 /** For `Effect.mapError`: keep a `ToolFailure` as is, wrap anything else with `message`. */

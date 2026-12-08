@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/xai.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { IntegrationOAuthMethodRegistration } from "@opencode/plugin/effect/integration"
 import { define } from "@opencode/plugin/effect/plugin"
 import { Clock, Effect, Option, Schema } from "effect"
@@ -73,6 +79,7 @@ const device = (app: App.Info) =>
     refresh: (value) => refresh(deviceMethodID, value, app),
   }) satisfies IntegrationOAuthMethodRegistration
 
+/** XAIPlugin — documented for Open MAGO Kit API/type reference. */
 export const XAIPlugin = define({
   id: "opencode.provider.xai",
   effect: Effect.fn(function* (ctx) {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/gui/builtin.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The parts of the SDK only the app's built-in plugins use, for workspace imports only: `tsconfig.build.json` leaves it
 // out of `dist`, and `script/pack.ts` exports it as `null`. Public SDK modules never import it.
 

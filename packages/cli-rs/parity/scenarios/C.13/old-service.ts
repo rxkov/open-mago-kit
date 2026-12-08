@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.13/old-service.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A background service of version 0.0.1 in its own process, registered for the channel `local` in the registration
 // file named by argv[2]: ready on `/api/info`, with no terminals to hand over. The client that restarts it signals
 // this process, never the runner. It ends itself after a minute in case no client did.

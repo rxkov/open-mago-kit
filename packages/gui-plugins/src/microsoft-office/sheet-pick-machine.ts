@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/sheet-pick-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { CellAddr } from "@betteroffice/xlsx/headless"
 import type { SheetLayout } from "./sheet-protocol"
 
@@ -24,6 +30,7 @@ export type SheetPickState =
     }
   | { readonly status: "disposed" }
 
+/** SheetPickEvent — documented for Open MAGO Kit API/type reference. */
 export type SheetPickEvent =
   /** A tab click, an arrow key, or a link to another sheet with the cell it reveals. */
   | { readonly type: "sheet.picked"; readonly sheet: number; readonly target: CellAddr | undefined }
@@ -33,23 +40,28 @@ export type SheetPickEvent =
   | { readonly type: "show.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** SheetPickEffect — documented for Open MAGO Kit API/type reference. */
 export type SheetPickEffect =
   | { readonly type: "request-show"; readonly attempt: number; readonly sheet: number; readonly timeoutMs: number }
   | { readonly type: "abort-show"; readonly attempt: number }
   | { readonly type: "notify-open-failed" }
 
+/** SheetPickTransition — documented for Open MAGO Kit API/type reference. */
 export type SheetPickTransition = { readonly state: SheetPickState; readonly effects: readonly SheetPickEffect[] }
 
+/** DISPOSED_SHEET_PICK_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_SHEET_PICK_STATE: SheetPickState = Object.freeze({ status: "disposed" })
 
 const NONE: readonly SheetPickEffect[] = []
 
 const NOTIFY: readonly SheetPickEffect[] = [{ type: "notify-open-failed" }]
 
+/** createSheetPickState — documented for Open MAGO Kit API/type reference. */
 export function createSheetPickState(layout: SheetLayout): SheetPickState {
   return { status: "showing", issued: 0, shown: { layout, target: undefined } }
 }
 
+/** transitionSheetPick — documented for Open MAGO Kit API/type reference. */
 export function transitionSheetPick(state: SheetPickState, event: SheetPickEvent): SheetPickTransition {
   if (state.status === "disposed") return { state, effects: NONE }
 

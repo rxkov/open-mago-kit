@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_dir_listing.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.dir_listing import check_dir_listing
 
 

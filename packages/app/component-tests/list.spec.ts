@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/list.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story("reports a rejected async load instead of no results", async ({ mount }) => {

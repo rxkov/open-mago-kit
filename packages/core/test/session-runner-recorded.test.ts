@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/session-runner-recorded.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { HttpRecorder } from "@opencode/http-recorder"
 import { OpenAIChat } from "@opencode/ai/protocols/openai-chat"
 import { Auth, LLMClient, type LLMClientService, RequestExecutor } from "@opencode/ai/route"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/crates/plugin/examples/pipe/twin/tui.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // JS counterpart to `../twin.rs` for comparing memoized card views and content handles.
 
 const CARDS = 6

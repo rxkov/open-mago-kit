@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/word-paint-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long one page paint may take, its wait behind other pages included, before the page shows its notice. */
 export const WORD_PAINT_TIMEOUT_MS = 30_000
 
@@ -13,6 +19,7 @@ export type WordPaintState =
   | { readonly status: "active"; readonly issued: number; readonly pages: ReadonlyMap<number, WordPageSlotState> }
   | { readonly status: "disposed" }
 
+/** WordPaintEvent — documented for Open MAGO Kit API/type reference. */
 export type WordPaintEvent =
   /** The page column asked to paint a page at a new size; the slot takes `issued + 1` as its attempt. */
   | { readonly type: "paint.started"; readonly index: number; readonly scale: number; readonly ratio: number }
@@ -26,6 +33,7 @@ export type WordPaintEvent =
   | { readonly type: "paint.timed-out"; readonly index: number; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** WordPaintEffect — documented for Open MAGO Kit API/type reference. */
 export type WordPaintEffect =
   | {
       readonly type: "request-paint"
@@ -42,6 +50,7 @@ export type WordPaintEffect =
   | { readonly type: "close-bitmap"; readonly bitmap: ImageBitmap }
   | { readonly type: "clear-canvas"; readonly index: number }
 
+/** WordPaintTransition — documented for Open MAGO Kit API/type reference. */
 export type WordPaintTransition = { readonly state: WordPaintState; readonly effects: readonly WordPaintEffect[] }
 
 /** A new document's paints; each document gets its own, as the state keeps a map. */
@@ -53,6 +62,7 @@ const DISPOSED: WordPaintState = Object.freeze({ status: "disposed" })
 
 const NONE: readonly WordPaintEffect[] = []
 
+/** transitionWordPaint — documented for Open MAGO Kit API/type reference. */
 export function transitionWordPaint(state: WordPaintState, event: WordPaintEvent): WordPaintTransition {
   if (state.status === "disposed")
     return {

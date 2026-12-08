@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/config/index.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Config from "."
 
 import { createBindingLookup } from "@opentui/keymap/extras"
@@ -9,12 +15,14 @@ import { safeWatch } from "../util/watch"
 import path from "path"
 import { TuiKeybind } from "./keybind"
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly path?: string
   readonly get: () => Promise<Info>
   readonly update: (update: (draft: any) => void) => Promise<Info>
 }
 
+/** AttentionSoundName — documented for Open MAGO Kit API/type reference. */
 export const AttentionSoundName = Schema.Literals([
   "default",
   "question",
@@ -23,9 +31,12 @@ export const AttentionSoundName = Schema.Literals([
   "done",
   "subagent_done",
 ])
+/** AttentionSoundName — documented for Open MAGO Kit API/type reference. */
 export type AttentionSoundName = Schema.Schema.Type<typeof AttentionSoundName>
+/** AttentionSoundPaths — documented for Open MAGO Kit API/type reference. */
 export type AttentionSoundPaths = Partial<Record<AttentionSoundName, string>>
 
+/** MiniWorkSpinner — documented for Open MAGO Kit API/type reference. */
 export const MiniWorkSpinner = Schema.Literals([
   "block-soft-slide",
   "block-soft-sweep",
@@ -42,8 +53,10 @@ export const MiniWorkSpinner = Schema.Literals([
   "density-wave",
   "seed",
 ])
+/** MiniWorkSpinner — documented for Open MAGO Kit API/type reference. */
 export type MiniWorkSpinner = Schema.Schema.Type<typeof MiniWorkSpinner>
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = Schema.Union([
   Schema.String,
   Schema.Struct({
@@ -54,9 +67,12 @@ export const Plugin = Schema.Union([
   }),
 ])
 
+/** DiffSource — documented for Open MAGO Kit API/type reference. */
 export const DiffSource = Schema.Union([Vcs.Mode, Schema.Literal("turn")])
+/** DiffSource — documented for Open MAGO Kit API/type reference. */
 export type DiffSource = Schema.Schema.Type<typeof DiffSource>
 
+/** Cursor — documented for Open MAGO Kit API/type reference. */
 export const Cursor = Schema.Struct({
   style: Schema.optional(Schema.Literals(["block", "underline", "line", "default"])).annotate({
     description: "Cursor shape. Use 'default' to preserve the terminal setting",
@@ -66,6 +82,7 @@ export const Cursor = Schema.Struct({
   }),
 }).annotate({ description: "Terminal cursor settings" })
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Schema.Struct({
   theme: Schema.optional(
     Schema.Struct({
@@ -257,8 +274,10 @@ export const Info = Schema.Struct({
   mouse: Schema.optional(Schema.Boolean).annotate({ description: "Enable terminal mouse capture" }),
   cursor: Schema.optional(Cursor),
 })
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = Schema.Schema.Type<typeof Info>
 
+/** Resolved — documented for Open MAGO Kit API/type reference. */
 export type Resolved = Omit<Info, "attention" | "cursor" | "keybinds" | "leader" | "mouse" | "session" | "tabs"> & {
   attention: {
     notifications: boolean
@@ -288,6 +307,7 @@ export type Resolved = Omit<Info, "attention" | "cursor" | "keybinds" | "leader"
   }
 }
 
+/** resolve — documented for Open MAGO Kit API/type reference. */
 export function resolve(
   input: Info,
   options: { terminalSuspend: boolean; environment?: Readonly<Record<string, string | undefined>> },
@@ -345,6 +365,7 @@ const ConfigContext = createContext<{
   update: Interface["update"]
 }>()
 
+/** ConfigProvider — documented for Open MAGO Kit API/type reference. */
 export function ConfigProvider(props: {
   config: Resolved
   service?: Interface
@@ -379,6 +400,7 @@ export function ConfigProvider(props: {
   )
 }
 
+/** useConfig — documented for Open MAGO Kit API/type reference. */
 export function useConfig() {
   const value = useContext(ConfigContext)
   if (!value) throw new Error("ConfigProvider is missing")

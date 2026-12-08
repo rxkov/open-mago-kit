@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/context/dialog-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long a dialog stays mounted once it starts closing, unless its layer asks for longer. */
 export const DIALOG_EXIT_MS = 100
 
@@ -26,8 +32,10 @@ export type DialogClosingEntry<F = unknown> = {
   readonly replaced: readonly number[]
 }
 
+/** DialogEntry — documented for Open MAGO Kit API/type reference. */
 export type DialogEntry<F = unknown> = DialogOpenEntry<F> | DialogClosingEntry<F>
 
+/** DialogStackState — documented for Open MAGO Kit API/type reference. */
 export type DialogStackState<F = unknown> =
   | { readonly status: "active"; readonly issued: number; readonly entries: readonly DialogEntry<F>[] }
   | { readonly status: "disposed"; readonly issued: number }
@@ -62,6 +70,7 @@ export type DialogStackEvent<F = unknown, R = unknown> =
   | { readonly type: "exit.completed"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** DialogStackEffect — documented for Open MAGO Kit API/type reference. */
 export type DialogStackEffect<F = unknown, R = unknown> =
   | { readonly type: "mount"; readonly attempt: number; readonly id: string; readonly request: R }
   | { readonly type: "discard"; readonly request: R; readonly notify: boolean }
@@ -71,15 +80,18 @@ export type DialogStackEffect<F = unknown, R = unknown> =
   | { readonly type: "focus.return"; readonly attempt: number; readonly focus: F | undefined }
   | { readonly type: "dispose"; readonly attempt: number; readonly notify: boolean }
 
+/** DialogStackTransition — documented for Open MAGO Kit API/type reference. */
 export type DialogStackTransition<F = unknown, R = unknown> = {
   readonly state: DialogStackState<F>
   readonly effects: readonly DialogStackEffect<F, R>[]
 }
 
+/** createDialogStackState — documented for Open MAGO Kit API/type reference. */
 export function createDialogStackState<F = unknown>(): DialogStackState<F> {
   return { status: "active", issued: 0, entries: [] }
 }
 
+/** transitionDialogStack — documented for Open MAGO Kit API/type reference. */
 export function transitionDialogStack<F, R>(
   state: DialogStackState<F>,
   event: DialogStackEvent<F, R>,

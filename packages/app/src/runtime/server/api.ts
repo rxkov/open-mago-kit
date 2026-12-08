@@ -1,11 +1,19 @@
+/**
+ * @file packages/app/src/runtime/server/api.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { OpenCode, withMediaRefs, type MediaRequestOptions } from "@opencode/client/promise"
 import type { ServerConnection } from "@/runtime/server/registry"
 import { decode64 } from "@/runtime/persistence/base64"
 
+/** authTokenFromCredentials — documented for Open MAGO Kit API/type reference. */
 export function authTokenFromCredentials(input: { password: string }) {
   return btoa(`opencode:${input.password}`)
 }
 
+/** authFromToken — documented for Open MAGO Kit API/type reference. */
 export function authFromToken(token: string | null) {
   const decoded = decode64(token ?? undefined)
 
@@ -22,6 +30,7 @@ export function authFromToken(token: string | null) {
 /** `mediaRefs: false` reads stored media as inline bytes, for callers such as export that need self-contained messages. */
 export type ServerRequestOptions = MediaRequestOptions
 
+/** createApiForServer — documented for Open MAGO Kit API/type reference. */
 export function createApiForServer(input: { server: ServerConnection.HttpBase; fetch?: typeof globalThis.fetch }) {
   return withMediaRefs(
     OpenCode.make({
@@ -55,4 +64,5 @@ export function fileStreamUrl(server: ServerConnection.HttpBase, input: { path: 
   return url.href
 }
 
+/** ServerApi — documented for Open MAGO Kit API/type reference. */
 export type ServerApi = ReturnType<typeof createApiForServer>

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/sdk.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SdkPlugins from "./sdk.js"
 
 import type { Plugin } from "@opencode/plugin/effect/plugin"
@@ -6,6 +12,7 @@ import { makeGlobalNode } from "@opencode/util/effect/app-node"
 import { Bus } from "../bus.js"
 import type { Generation } from "../plugin.js"
 
+/** Updated — documented for Open MAGO Kit API/type reference. */
 export const Updated = Bus.ephemeral({ type: "sdk.plugin.updated", schema: {} })
 
 /**
@@ -23,8 +30,10 @@ export interface Interface {
   readonly all: () => readonly Generation[]
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/SdkPlugins") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -41,4 +50,5 @@ export const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [Bus.node] })

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider-ollama.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Bus } from "@opencode/core/bus"
 import { Config } from "@opencode/core/config"
 import { Environment, makeFiles } from "@opencode/core/environment/index"

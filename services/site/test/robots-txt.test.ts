@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/robots-txt.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { robotsTxt } from "../src/lib/robots-txt"
 

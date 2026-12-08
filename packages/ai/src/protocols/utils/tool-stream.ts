@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/utils/tool-stream.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Option } from "effect"
 import { AIError, LLMEvent, type ProviderMetadata, type ToolCall, type ToolInputError } from "../../schema/index.js"
 import { eventError, parseToolInput, type ToolAccumulator } from "../shared.js"
@@ -125,6 +131,7 @@ const appendTool = <K extends StreamKey>(
   }
 }
 
+/** isError — documented for Open MAGO Kit API/type reference. */
 export const isError = <K extends StreamKey>(result: AppendOutcome<K> | AIError): result is AIError =>
   result instanceof AIError
 

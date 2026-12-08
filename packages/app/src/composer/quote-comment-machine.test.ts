@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/quote-comment-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, jest, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { createMemoryComposerState } from "./state"

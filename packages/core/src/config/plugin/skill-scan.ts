@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/plugin/skill-scan.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SkillScan from "./skill-scan.js"
 
 import { FSUtil } from "@opencode/util/fs-util"
@@ -6,8 +12,10 @@ import { Effect } from "effect"
 
 const MAX_DEPTH = 6
 
+/** ignore — documented for Open MAGO Kit API/type reference. */
 export const ignore = [...FSUtil.ignoreGlobs, "**/.*", "**/.*/**"]
 
+/** scan — documented for Open MAGO Kit API/type reference. */
 export const scan = Effect.fn("SkillScan.scan")(function* (root: string) {
   const fs = yield* FSUtil.Service
   const files: string[] = []

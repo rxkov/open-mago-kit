@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/site.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./site.css"
 import "./rtl.css"
 import { preloadSettings, themeScript } from "./preload-settings"
@@ -89,8 +95,11 @@ import {
   statusPreviews,
 } from "./settings"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Chevron, ExternalArrow, NewTab, PlatformIcon } from "./icons"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Bracket } from "./site-controls"
+/** export — documented for Open MAGO Kit API/type reference. */
 export {
   applyCarouselPreset,
   carouselBreakpoints,
@@ -183,6 +192,7 @@ const statusSamples: Record<Exclude<(typeof statusPreviews)[number], "live">, Se
 // their content in; the first load paints immediately.
 let navigated = false
 
+/** Site — documented for Open MAGO Kit API/type reference. */
 export function Site(props: {
   page: string
   children: JSX.Element

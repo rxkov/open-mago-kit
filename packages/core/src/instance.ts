@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/instance.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Context, Effect, Layer } from "effect"
 import { Agent } from "./agent.js"
 import { App } from "./app.js"
@@ -59,6 +65,7 @@ import { ToolOutput } from "./tool-output.js"
 import { Vcs } from "./vcs.js"
 
 export * as Instance from "./instance.js"
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export { Service, node, type Interface } from "./instance/service.js"
 
 const nodes = [
@@ -121,11 +128,15 @@ const nodes = [
   LocationWatcher.node,
 ] as const satisfies readonly Node.LocationGraph<never, unknown>[]
 
+/** graph — documented for Open MAGO Kit API/type reference. */
 export const graph = LayerNode.group(nodes)
 
+/** Services — documented for Open MAGO Kit API/type reference. */
 export type Services = LayerNode.Output<typeof graph>
+/** Error — documented for Open MAGO Kit API/type reference. */
 export type Error = FileSystem.DirectoryNotFoundError
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export interface Options {
   // Plugins this instance is born with; empty and absent are equivalent.
   readonly plugins?: InstancePlugins.List
@@ -155,6 +166,7 @@ const vanillaReplacements: LayerNode.Replacements = [
 ]
 
 // One instance is one compiled, fresh copy of the graph standing on a directory.
+/** layer — documented for Open MAGO Kit API/type reference. */
 export function layer(ref: Location.Ref, options: Options = {}): Layer.Layer<Services, Error> {
   const startedAt = performance.now()
   // Ordered: vanilla defaults, then caller replacements (which win over the

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/commands/key-sequence.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show } from "solid-js"
 import { Portal } from "solid-js/web"
 import { Predicate } from "effect"

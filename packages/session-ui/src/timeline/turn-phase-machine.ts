@@ -1,13 +1,22 @@
+/**
+ * @file packages/session-ui/src/timeline/turn-phase-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PartRef } from "./timeline-row"
 
+/** TurnLimitKind — documented for Open MAGO Kit API/type reference. */
 export type TurnLimitKind = "free-limit" | "go-limit" | "budget-limit" | "model-budget-limit"
 
+/** TurnErrorInfo — documented for Open MAGO Kit API/type reference. */
 export type TurnErrorInfo = {
   readonly text: string
   readonly kind?: TurnLimitKind
   readonly resetAt?: number
 }
 
+/** TurnThinkingPlacement — documented for Open MAGO Kit API/type reference. */
 export type TurnThinkingPlacement = "separate" | "grouped" | "hidden"
 
 /**
@@ -37,12 +46,16 @@ export type TurnPhaseEvent =
     }
   | { readonly type: "idle.failed"; readonly error: TurnErrorInfo }
 
+/** IDLE_TURN_PHASE — documented for Open MAGO Kit API/type reference. */
 export const IDLE_TURN_PHASE: TurnPhase = Object.freeze({ status: "idle" })
 
+/** WORKING_TURN_PHASE — documented for Open MAGO Kit API/type reference. */
 export const WORKING_TURN_PHASE: TurnPhase = Object.freeze({ status: "working" })
 
+/** INTERRUPTED_TURN_PHASE — documented for Open MAGO Kit API/type reference. */
 export const INTERRUPTED_TURN_PHASE: TurnPhase = Object.freeze({ status: "interrupted" })
 
+/** transitionTurnPhase — documented for Open MAGO Kit API/type reference. */
 export function transitionTurnPhase(state: TurnPhase, event: TurnPhaseEvent): TurnPhase {
   if (event.type === "started") return event.live ? WORKING_TURN_PHASE : IDLE_TURN_PHASE
 
@@ -65,6 +78,7 @@ export function transitionTurnPhase(state: TurnPhase, event: TurnPhaseEvent): Tu
   return WORKING_TURN_PHASE
 }
 
+/** viewTurnPhase — documented for Open MAGO Kit API/type reference. */
 export function viewTurnPhase(state: TurnPhase) {
   const live = state.status === "working" || state.status === "thinking"
 
@@ -82,6 +96,7 @@ export function viewTurnPhase(state: TurnPhase) {
   }
 }
 
+/** sameTurnPhase — documented for Open MAGO Kit API/type reference. */
 export function sameTurnPhase(a: TurnPhase, b: TurnPhase) {
   if (a === b) return true
 
@@ -101,12 +116,14 @@ export function sameTurnPhase(a: TurnPhase, b: TurnPhase) {
   return a.status === b.status
 }
 
+/** isInterruptedError — documented for Open MAGO Kit API/type reference. */
 export function isInterruptedError(error: { readonly type: string } | undefined) {
   const type = error?.type.toLowerCase()
 
   return !!type && (type.includes("abort") || type.includes("interrupt"))
 }
 
+/** sameRef — documented for Open MAGO Kit API/type reference. */
 export function sameRef(a: PartRef | undefined, b: PartRef | undefined) {
   return a === b || (!!a && !!b && a.messageID === b.messageID && a.partID === b.partID)
 }

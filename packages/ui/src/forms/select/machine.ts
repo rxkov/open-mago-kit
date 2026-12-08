@@ -1,4 +1,10 @@
 /**
+ * @file packages/ui/src/forms/select/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * The preview a `<Select>` shows for its highlighted option (`onHighlight`, which may return an undo). Unlike a one-shot
  * palette, a select opens and closes repeatedly: choosing the previewed option keeps its preview, choosing another
  * reverts it first, and closing without a choice reverts it. Nothing previews while the menu is closed or closing.
@@ -10,6 +16,7 @@ export type SelectHighlightState =
   | { readonly status: "committed" }
   | { readonly status: "disposed" }
 
+/** SelectHighlightEvent — documented for Open MAGO Kit API/type reference. */
 export type SelectHighlightEvent =
   | { readonly type: "open.changed"; readonly open: boolean }
   | { readonly type: "highlight.changed"; readonly key: string; readonly previewable: boolean }
@@ -17,10 +24,12 @@ export type SelectHighlightEvent =
   | { readonly type: "option.selected"; readonly key: string | undefined; readonly closing: boolean }
   | { readonly type: "disposed" }
 
+/** SelectHighlightEffect — documented for Open MAGO Kit API/type reference. */
 export type SelectHighlightEffect =
   | { readonly type: "preview.apply"; readonly key: string }
   | { readonly type: "preview.revert" }
 
+/** SelectHighlightTransition — documented for Open MAGO Kit API/type reference. */
 export type SelectHighlightTransition = {
   readonly state: SelectHighlightState
   readonly effects: readonly SelectHighlightEffect[]
@@ -38,10 +47,12 @@ const NONE: readonly SelectHighlightEffect[] = Object.freeze([])
 
 const REVERT: readonly SelectHighlightEffect[] = Object.freeze([{ type: "preview.revert" }])
 
+/** createSelectHighlightState — documented for Open MAGO Kit API/type reference. */
 export function createSelectHighlightState(open: boolean): SelectHighlightState {
   return open ? IDLE : CLOSED
 }
 
+/** transitionSelectHighlight — documented for Open MAGO Kit API/type reference. */
 export function transitionSelectHighlight(
   state: SelectHighlightState,
   event: SelectHighlightEvent,

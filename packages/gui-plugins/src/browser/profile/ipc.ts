@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/ipc.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { Ipc } from "@opencode/plugin/gui"
 import { Browser } from "@opencode/plugin-browser/rpc"
@@ -37,6 +43,7 @@ export const ExtensionFeature = Schema.Literals([
   "other",
 ])
 
+/** ExtensionFeature — documented for Open MAGO Kit API/type reference. */
 export type ExtensionFeature = typeof ExtensionFeature.Type
 
 /**
@@ -52,6 +59,7 @@ export const ExtensionCompatibility = Schema.Struct({
   missing: Schema.Array(ExtensionFeature),
 })
 
+/** ExtensionCompatibility — documented for Open MAGO Kit API/type reference. */
 export type ExtensionCompatibility = typeof ExtensionCompatibility.Type
 
 /**
@@ -62,14 +70,17 @@ export type ExtensionCompatibility = typeof ExtensionCompatibility.Type
  */
 export const ExtensionAccess = Schema.Literals(["allSites", "someSites", "cookies", "activity", "clipboard"])
 
+/** ExtensionAccess — documented for Open MAGO Kit API/type reference. */
 export type ExtensionAccess = typeof ExtensionAccess.Type
 
+/** ReviewedGrants — documented for Open MAGO Kit API/type reference. */
 export const ReviewedGrants = Schema.Struct({
   access: Schema.Array(ExtensionAccess),
   hosts: Schema.Array(Schema.String),
   permissions: Schema.Array(Schema.String),
 })
 
+/** ReviewedGrants — documented for Open MAGO Kit API/type reference. */
 export type ReviewedGrants = typeof ReviewedGrants.Type
 
 /** An extension the desktop browser installed, as the window lists it. */
@@ -106,6 +117,7 @@ export const ProfileExtension = Schema.Struct({
   ),
 })
 
+/** ProfileExtension — documented for Open MAGO Kit API/type reference. */
 export type ProfileExtension = typeof ProfileExtension.Type
 
 /** A browser installed on this machine and its profiles with cookies. */
@@ -118,6 +130,7 @@ export const ProfileSource = Schema.Struct({
   profiles: Schema.Array(Schema.Struct({ id: text(4096), name: Schema.String })),
 })
 
+/** ProfileSource — documented for Open MAGO Kit API/type reference. */
 export type ProfileSource = typeof ProfileSource.Type
 
 /**
@@ -146,6 +159,7 @@ export const ImportResult = Schema.Union([
   }),
 ])
 
+/** ImportResult — documented for Open MAGO Kit API/type reference. */
 export type ImportResult = typeof ImportResult.Type
 
 /**
@@ -179,11 +193,13 @@ export const InstallResult = Schema.Union([
   }),
 ])
 
+/** InstallResult — documented for Open MAGO Kit API/type reference. */
 export type InstallResult = typeof InstallResult.Type
 
 /** A site of another browser's profile: its registrable domain, or its IP address, and how many cookies would import. */
 export const ProfileSite = Schema.Struct({ site: text(255), cookies: Count })
 
+/** ProfileSite — documented for Open MAGO Kit API/type reference. */
 export type ProfileSite = typeof ProfileSite.Type
 
 /**
@@ -196,6 +212,7 @@ export const SiteList = Schema.Union([
   Schema.Struct({ type: Schema.Literal("failed"), reason: Schema.Literals(["access", "locked", "read"]) }),
 ])
 
+/** SiteList — documented for Open MAGO Kit API/type reference. */
 export type SiteList = typeof SiteList.Type
 
 const SourceProfile = { source: text(64), profile: text(4096) }

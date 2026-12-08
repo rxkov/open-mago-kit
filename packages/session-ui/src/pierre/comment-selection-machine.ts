@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/pierre/comment-selection-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SelectedLineRange } from "@pierre/diffs"
 
 /** How long a released selection waits unchanged before the toolbar reads it, as for the timeline's Quote. */
@@ -6,6 +12,7 @@ export const COMMENT_SELECTION_SETTLE_MS = 150
 /** Space between the toolbar, the selection and the viewer's visible edges. */
 export const COMMENT_SELECTION_GAP = 8
 
+/** CommentSelectionRect — documented for Open MAGO Kit API/type reference. */
 export type CommentSelectionRect = {
   readonly top: number
   readonly bottom: number
@@ -13,6 +20,7 @@ export type CommentSelectionRect = {
   readonly right: number
 }
 
+/** CommentSelectionSize — documented for Open MAGO Kit API/type reference. */
 export type CommentSelectionSize = { readonly width: number; readonly height: number }
 
 /** The selected text's box in viewport pixels. `start` is its first glyph's left edge, `end` its last glyph's right. */
@@ -55,6 +63,7 @@ export type CommentSelectionState =
     }
   | { readonly status: "disposed" }
 
+/** CommentSelectionEvent — documented for Open MAGO Kit API/type reference. */
 export type CommentSelectionEvent =
   /** A press outside the toolbar; `inside` when it landed in this viewer. */
   | { readonly type: "pointer.down"; readonly button: number; readonly inside: boolean }
@@ -71,6 +80,7 @@ export type CommentSelectionEvent =
   | { readonly type: "comment.added" }
   | { readonly type: "disposed" }
 
+/** CommentSelectionEffect — documented for Open MAGO Kit API/type reference. */
 export type CommentSelectionEffect =
   | { readonly type: "schedule-settle"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "cancel-settle" }
@@ -79,6 +89,7 @@ export type CommentSelectionEffect =
   | { readonly type: "clear-selection" }
   | { readonly type: "open-draft"; readonly range: SelectedLineRange }
 
+/** CommentSelectionTransition — documented for Open MAGO Kit API/type reference. */
 export type CommentSelectionTransition = {
   readonly state: CommentSelectionState
   readonly effects: readonly CommentSelectionEffect[]
@@ -94,10 +105,12 @@ const CANCEL_PLACE: readonly CommentSelectionEffect[] = [{ type: "cancel-place" 
 
 const UNMEASURED: CommentSelectionSize = { width: 0, height: 0 }
 
+/** createCommentSelectionState — documented for Open MAGO Kit API/type reference. */
 export function createCommentSelectionState(): CommentSelectionState {
   return { status: "idle", issued: 0 }
 }
 
+/** transitionCommentSelection — documented for Open MAGO Kit API/type reference. */
 export function transitionCommentSelection(
   state: CommentSelectionState,
   event: CommentSelectionEvent,

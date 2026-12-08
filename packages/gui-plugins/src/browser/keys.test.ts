@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/keys.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { agentKeyRefusal, hardwareInput, pageLetter, pageReload, pageShortcut, type PageKey } from "./keys"
 

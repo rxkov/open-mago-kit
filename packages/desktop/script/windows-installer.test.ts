@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/script/windows-installer.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { copyFile, mkdir, mkdtemp, readdir, rm } from "node:fs/promises"
 import os from "node:os"

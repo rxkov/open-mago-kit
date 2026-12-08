@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/r2-sql.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Context, Effect, Layer, Schedule, Schema } from "effect"
 import { Resource } from "./resource"
 
@@ -19,8 +25,10 @@ const R2SqlResponse = Schema.Struct({
 const R2SqlApiError = Schema.Struct({ code: Schema.Number, message: Schema.String })
 const decodeResponse = Schema.decodeUnknownEffect(Schema.fromJsonString(R2SqlResponse))
 
+/** R2SqlData — documented for Open MAGO Kit API/type reference. */
 export type R2SqlData = Record<string, string>
 
+/** R2SqlQueryError — documented for Open MAGO Kit API/type reference. */
 export class R2SqlQueryError extends Error {
   readonly _tag = "R2SqlQueryError"
   readonly requestId?: string
@@ -49,6 +57,7 @@ export class R2SqlQueryError extends Error {
 
 // Retrying these repeats the same R2 SQL spend for the same failure: a rejected
 // query, rejected credentials, or a result that will hit the row limit again.
+/** isDeterministicR2SqlError — documented for Open MAGO Kit API/type reference. */
 export function isDeterministicR2SqlError(error: R2SqlQueryError) {
   if (isTransientR2SqlError(error)) return false
   return error.rowLimit || error.status === 400 || error.status === 401 || error.status === 403
@@ -67,11 +76,13 @@ function isTransientR2SqlError(error: R2SqlQueryError) {
 }
 
 export declare namespace R2Sql {
+  /** Service — documented for Open MAGO Kit API/type reference. */
   export interface Service {
     readonly query: (query: string, columns?: readonly string[]) => Effect.Effect<R2SqlData[], R2SqlQueryError>
   }
 }
 
+/** R2Sql — documented for Open MAGO Kit API/type reference. */
 export class R2Sql extends Context.Service<R2Sql, R2Sql.Service>()("@opencode/data/R2Sql") {
   static readonly layer: Layer.Layer<R2Sql> = Layer.succeed(
     R2Sql,
@@ -83,6 +94,7 @@ export class R2Sql extends Context.Service<R2Sql, R2Sql.Service>()("@opencode/da
 
 // Cursor columns must uniquely identify an aggregate row. Page after aggregation
 // so distinct counts, averages, and country totals retain their original scope.
+/** queryR2SqlPages — documented for Open MAGO Kit API/type reference. */
 export const queryR2SqlPages = Effect.fn("R2Sql.query")(function* (
   query: string,
   columns: readonly string[] | undefined,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/sequence/placement.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { diagramTextWidth } from "../core/text.js"
 import { normalizeSequenceMinParticipantGap } from "./options.js"
 import type {
@@ -15,11 +21,13 @@ const NOTE_HORIZONTAL_PADDING = 2
 const GROUP_HORIZONTAL_PADDING = 2
 const FRAGMENT_HORIZONTAL_OVERHANG = 3
 
+/** SequenceHorizontalBounds — documented for Open MAGO Kit API/type reference. */
 export interface SequenceHorizontalBounds {
   leftX: number
   rightX: number
 }
 
+/** SequenceParticipantPlacement — documented for Open MAGO Kit API/type reference. */
 export interface SequenceParticipantPlacement {
   participant: SequenceParticipant
   centerX: number
@@ -28,6 +36,7 @@ export interface SequenceParticipantPlacement {
   labelLines: string[]
 }
 
+/** SequenceGroupPlacement — documented for Open MAGO Kit API/type reference. */
 export interface SequenceGroupPlacement {
   group: SequenceParticipantGroup
   labelText: string
@@ -35,12 +44,14 @@ export interface SequenceGroupPlacement {
   rightX: number
 }
 
+/** SequenceWallPlacement — documented for Open MAGO Kit API/type reference. */
 export interface SequenceWallPlacement {
   bounds: SequenceHorizontalBounds
   startY: number
   endY: number
 }
 
+/** SequenceActivationPlacement — documented for Open MAGO Kit API/type reference. */
 export interface SequenceActivationPlacement {
   participant: string
   centerX: number
@@ -49,6 +60,7 @@ export interface SequenceActivationPlacement {
   depth: number
 }
 
+/** SequenceStepPlacement — documented for Open MAGO Kit API/type reference. */
 export type SequenceStepPlacement =
   | { type: "note"; note: SequenceNote; textLines: string[]; textX: number; textY: number }
   | {
@@ -84,6 +96,7 @@ export type SequenceStepPlacement =
       bottomY: number
     }
 
+/** SequencePlacementPlan — documented for Open MAGO Kit API/type reference. */
 export interface SequencePlacementPlan {
   width: number
   height: number
@@ -462,6 +475,7 @@ function separateExpandedGroupsFromExternalParticipants(
   return adjusted
 }
 
+/** createSequencePlacementPlan — documented for Open MAGO Kit API/type reference. */
 export function createSequencePlacementPlan(
   diagram: SequenceDiagram,
   options: Pick<SequenceDiagramRenderOptions, "compact" | "minParticipantGap"> = {},

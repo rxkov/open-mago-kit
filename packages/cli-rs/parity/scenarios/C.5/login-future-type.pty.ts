@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.5/login-future-type.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `auth login` for a form field of a type this client does not know: a text prompt with its title and
 // description; an empty answer to an optional one skips it, and the OAuth start goes out without it.
 import { definePty } from "../../pty/run"

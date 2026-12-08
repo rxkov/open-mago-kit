@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/disk/handle-path.fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { mkdtemp, open, realpath, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"

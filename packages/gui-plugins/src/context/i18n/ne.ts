@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/context/i18n/ne.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "सन्दर्भ",
   "mobile.title": "प्रयोग",

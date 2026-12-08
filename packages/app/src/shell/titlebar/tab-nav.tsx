@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/tab-nav.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, onCleanup, Show, untrack, type JSX, type Ref } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Predicate } from "effect"
@@ -34,6 +40,7 @@ import "./tab-nav.css"
 // MouseEvent.button uses 1 for the middle/wheel button.
 const MIDDLE_MOUSE_BUTTON = 1
 
+/** TabCloseActions — documented for Open MAGO Kit API/type reference. */
 export type TabCloseActions = {
   onClose: () => void
   onCloseOthers?: () => void
@@ -721,6 +728,7 @@ export function MutedIcon(props: { "data-mark"?: string; class?: string }) {
   )
 }
 
+/** DraftTabItem — documented for Open MAGO Kit API/type reference. */
 export function DraftTabItem(
   props: TabCloseActions & {
     ref?: Ref<HTMLDivElement>

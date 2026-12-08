@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/appearance/appearance.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Component, Show } from "solid-js"
 import { Select } from "@opencode/ui/select"
 import { TextInput } from "@opencode/ui/text-input"
@@ -69,6 +75,7 @@ const FontSetting: Component<{
   )
 }
 
+/** SettingsAppearance — documented for Open MAGO Kit API/type reference. */
 export const SettingsAppearance: Component = () => {
   const language = useLanguage()
   const appearance = createAppearanceSettingsController()

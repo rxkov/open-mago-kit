@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/locale-links.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Link, Meta } from "@solidjs/meta"
 import { For } from "solid-js"
 import { getRequestEvent } from "solid-js/web"

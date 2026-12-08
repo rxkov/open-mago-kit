@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/id.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "Semua berkas",
   "tab.notFound": "Berkas tidak ditemukan: {{name}}",

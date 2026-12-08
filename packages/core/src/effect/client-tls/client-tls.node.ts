@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/effect/client-tls/client-tls.node.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The deep path keeps Vite, which runs under Bun where "undici" is a built-in, from leaving the import external.
 import { Agent, fetch } from "undici/index.js"
 import type { Sender, Tls } from "./client-tls.js"
@@ -6,6 +12,7 @@ import type { Sender, Tls } from "./client-tls.js"
 // only works with that package's own fetch, not Node's bundled one. One agent per certificate keeps its connections.
 const agents = new Map<string, Agent>()
 
+/** sender — documented for Open MAGO Kit API/type reference. */
 export function sender(tls: Tls): Sender | undefined {
   const id = JSON.stringify([tls.cert, tls.key, tls.passphrase])
   const agent = agents.get(id) ?? new Agent({ connect: { cert: tls.cert, key: tls.key, passphrase: tls.passphrase } })

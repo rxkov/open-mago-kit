@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/ui.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { children, For, Show } from "solid-js"
 import type { Ui, UiMenuItem } from "@opencode/plugin/gui"
 import { Markdown } from "@opencode/session-ui/markdown"

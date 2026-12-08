@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/polyfills.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, expect, test } from "bun:test"
 
 const native = { groupBy: Map.groupBy, withResolvers: Promise.withResolvers, try: Promise.try }

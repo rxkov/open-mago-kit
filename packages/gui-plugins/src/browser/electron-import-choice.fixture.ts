@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/electron-import-choice.fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { stat, writeFile } from "node:fs/promises"
 import path from "node:path"
 import electron from "electron"

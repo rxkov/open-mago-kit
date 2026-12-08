@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/cloudflare-ai-gateway.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { isArrayNonEmpty } from "effect/Array"
 import { define } from "@opencode/plugin/effect/plugin"
@@ -24,6 +30,7 @@ const gatewayIdField = Form.StringField.make({
   required: true,
 })
 
+/** CloudflareAIGatewayPlugin — documented for Open MAGO Kit API/type reference. */
 export const CloudflareAIGatewayPlugin = define({
   id: "opencode.provider.cloudflare.ai.gateway",
   effect: Effect.fn(function* (ctx) {

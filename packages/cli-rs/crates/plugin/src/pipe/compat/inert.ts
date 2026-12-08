@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/crates/plugin/src/pipe/compat/inert.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Stand-ins let unused OpenTUI imports link. Report the first actual use of an unsupported export.
 import { core, promises, solid } from "./opentui.gen"
 
@@ -21,6 +27,7 @@ const methods: object = new Proxy(
   },
 )
 
+/** inert — documented for Open MAGO Kit API/type reference. */
 export function inert(name: string): any {
   const target = function () {} as unknown as { prototype: object }
   target.prototype = methods
@@ -48,6 +55,7 @@ export function inert(name: string): any {
 }
 
 // The exports of `module` (the installed package's names and plain values), with `own`'s in their place.
+/** exports — documented for Open MAGO Kit API/type reference. */
 export function exports(module: "core" | "solid", own: Record<string, unknown>) {
   const listed = { core, solid }[module]
   return {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/push.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Push } from "@opencode/schema/push"
 import { Session } from "@opencode/schema/session"
 import { Schema } from "effect"

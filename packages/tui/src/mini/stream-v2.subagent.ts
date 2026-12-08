@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/stream-v2.subagent.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Current-native subagent (child Session) tracking for the mini transport.
 //
 // Discovers child Sessions of the active parent from four current sources:
@@ -47,6 +53,7 @@ const FALLBACK_LABEL = "Subagent"
 
 type V2Event = EventSubscribeOutput
 
+/** toolCommit — documented for Open MAGO Kit API/type reference. */
 export function toolCommit(
   input: SessionMessageAssistantTool,
   messageID: string,
@@ -82,6 +89,7 @@ export function toolCommit(
   }
 }
 
+/** toolFinalPhase — documented for Open MAGO Kit API/type reference. */
 export function toolFinalPhase(part: SessionMessageAssistantTool) {
   const tool = normalizeTool(part)
   if (tool.state.status !== "completed") return "final" as const
@@ -120,6 +128,7 @@ type ChildState = {
   blockersHydrated: boolean
 }
 
+/** SubagentTrackerInput — documented for Open MAGO Kit API/type reference. */
 export type SubagentTrackerInput = {
   sessionID: string
   thinking: boolean
@@ -128,6 +137,7 @@ export type SubagentTrackerInput = {
   emit: () => void
 }
 
+/** SubagentTracker — documented for Open MAGO Kit API/type reference. */
 export type SubagentTracker = {
   main(sdk: OpenCodeClient, event: V2Event, signal?: AbortSignal): void
   foreign(sdk: OpenCodeClient, sessionID: string, event: V2Event, signal?: AbortSignal): void
@@ -196,6 +206,7 @@ function tab(child: ChildState): FooterSubagentTab {
   }
 }
 
+/** createSubagentTracker — documented for Open MAGO Kit API/type reference. */
 export function createSubagentTracker(input: SubagentTrackerInput): SubagentTracker {
   const children = new Map<string, ChildState>()
   // Live subagent tool calls in the parent, so tool.success metadata

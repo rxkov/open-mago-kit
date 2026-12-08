@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/util/selection.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SelectionBehavior } from "@opentui/core"
 import type { ClipboardService } from "../context/clipboard"
 
@@ -31,6 +37,7 @@ type SelectionKeyEvent = {
   stopPropagation: () => void
 }
 
+/** copyOnSelectRelease — documented for Open MAGO Kit API/type reference. */
 export function copyOnSelectRelease(
   event: { isDragging?: boolean },
   renderer: Renderer,
@@ -41,6 +48,7 @@ export function copyOnSelectRelease(
   return copy(renderer, toast, clipboard)
 }
 
+/** copy — documented for Open MAGO Kit API/type reference. */
 export function copy(renderer: Renderer, toast: Toast, clipboard: ClipboardService): boolean {
   const selection = renderer.getSelection()
   if (!selection) return false
@@ -62,6 +70,7 @@ export function copy(renderer: Renderer, toast: Toast, clipboard: ClipboardServi
   return true
 }
 
+/** handleSelectionKey — documented for Open MAGO Kit API/type reference. */
 export function handleSelectionKey(
   renderer: Renderer,
   toast: Toast,

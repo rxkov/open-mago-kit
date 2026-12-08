@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_ioc_extract_tool.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from intel.ioc_extract import extract_iocs
 
 

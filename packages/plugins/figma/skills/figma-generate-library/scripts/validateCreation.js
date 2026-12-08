@@ -1,4 +1,10 @@
 /**
+ * @file packages/plugins/figma/skills/figma-generate-library/scripts/validateCreation.js
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * validateCreation
  *
  * Verifies that a set of nodes exist and match expected structural properties.

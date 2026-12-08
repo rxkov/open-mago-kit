@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/context/marked-parser.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { codeToHtml, isSupportedLanguage } from "@pierre/highlights"
 import katex from "katex"
 import { Renderer, type MarkedExtension, type Tokens } from "marked"
@@ -151,4 +157,5 @@ function mathExtension(render: (token: Tokens.Generic) => string): MarkedExtensi
   }
 }
 
+/** markdownMath — documented for Open MAGO Kit API/type reference. */
 export const markdownMath = mathExtension(renderMath)

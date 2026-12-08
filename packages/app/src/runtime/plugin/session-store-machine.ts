@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/runtime/plugin/session-store-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Stores of sessions no tab has listed beyond this close, oldest first, so preloads without a tab stay bounded. */
 export const SESSION_STORE_MAX_UNLISTED = 16
 
+/** SessionStoreEntry — documented for Open MAGO Kit API/type reference. */
 export type SessionStoreEntry<E> = {
   /**
    * `unlisted` until a tab lists the session: a deep link or a new session routes and preloads before the titlebar
@@ -21,6 +28,7 @@ export type SessionStoreState<E> =
     }
   | { readonly status: "disposed" }
 
+/** SessionStoreEvent — documented for Open MAGO Kit API/type reference. */
 export type SessionStoreEvent<E> =
   /** A store opened for a session that had none; `listed`: a tab lists the session already. */
   | {
@@ -34,17 +42,21 @@ export type SessionStoreEvent<E> =
   | { readonly type: "sync"; readonly listed: ReadonlySet<string>; readonly routed: string | undefined }
   | { readonly type: "disposed" }
 
+/** SessionStoreEffect — documented for Open MAGO Kit API/type reference. */
 export type SessionStoreEffect<E> = { readonly type: "dispose"; readonly value: E }
 
+/** SessionStoreTransition — documented for Open MAGO Kit API/type reference. */
 export type SessionStoreTransition<E> = {
   readonly state: SessionStoreState<E>
   readonly effects: readonly SessionStoreEffect<E>[]
 }
 
+/** createSessionStoreState — documented for Open MAGO Kit API/type reference. */
 export function createSessionStoreState<E>(): SessionStoreState<E> {
   return { status: "active", issued: 0, entries: {} }
 }
 
+/** transitionSessionStore — documented for Open MAGO Kit API/type reference. */
 export function transitionSessionStore<E>(
   state: SessionStoreState<E>,
   event: SessionStoreEvent<E>,

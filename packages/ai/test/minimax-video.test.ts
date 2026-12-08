@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/minimax-video.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Effect, Layer } from "effect"
 import { Media, VideoClient, ai } from "../src/effect.js"

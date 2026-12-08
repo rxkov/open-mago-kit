@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/component/site/arcade/anomaly-mark.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * The Anomaly "A" monogram (anoma.ly's touch icon, traced with potrace), for the coin's face. Its
  * path is in potrace units: a 7200 × 7200 box with y pointing up (draw it scaled by 0.1 and flipped).
  */

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/motion-dom.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, describe, expect, it, mock, spyOn } from "bun:test"
 import { createRoot, createSignal } from "solid-js"
 import { enter, frameLoop, prefersReducedMotion, slideFrom } from "@opencode/ui/motion"

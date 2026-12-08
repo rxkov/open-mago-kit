@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/scroll-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type FileScrollPos = {
   readonly x: number
   readonly y: number
@@ -20,6 +26,7 @@ export type FileScrollContext = {
   readonly shown: boolean
 }
 
+/** FileScrollState — documented for Open MAGO Kit API/type reference. */
 export type FileScrollState =
   /**
    * Returns to the stored scroll when the view mounts, shows, loads, reveals a line range or renders rows, until the
@@ -42,6 +49,7 @@ export type FileScrollState =
     }
   | { readonly status: "disposed"; readonly attempt: number }
 
+/** FileScrollEvent — documented for Open MAGO Kit API/type reference. */
 export type FileScrollEvent =
   | { readonly type: "context.synced"; readonly context: FileScrollContext }
   /** The file finished rendering or updating its rows. */
@@ -57,6 +65,7 @@ export type FileScrollEvent =
   | { readonly type: "save.stepped"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** FileScrollEffect — documented for Open MAGO Kit API/type reference. */
 export type FileScrollEffect =
   | { readonly type: "frame.restore"; readonly attempt: number }
   | { readonly type: "frame.save"; readonly attempt: number }
@@ -68,6 +77,7 @@ export type FileScrollEffect =
       readonly position: FileScrollPos
     }
 
+/** FileScrollTransition — documented for Open MAGO Kit API/type reference. */
 export type FileScrollTransition = {
   readonly state: FileScrollState
   readonly effects: readonly FileScrollEffect[]
@@ -78,14 +88,17 @@ type Active = Exclude<FileScrollState, { status: "disposed" }>
 /** Reused on every input event, so the hot path allocates nothing. */
 export const FILE_SCROLL_INTERACTED: FileScrollEvent = { type: "interacted" }
 
+/** FILE_SCROLL_RESTORE_REQUESTED — documented for Open MAGO Kit API/type reference. */
 export const FILE_SCROLL_RESTORE_REQUESTED: FileScrollEvent = { type: "restore.requested" }
 
+/** FILE_SCROLL_REVEAL_REQUESTED — documented for Open MAGO Kit API/type reference. */
 export const FILE_SCROLL_REVEAL_REQUESTED: FileScrollEvent = { type: "reveal.requested" }
 
 const NONE: readonly FileScrollEffect[] = []
 
 const CANCEL: readonly FileScrollEffect[] = [{ type: "frame.cancel" }]
 
+/** createFileScrollState — documented for Open MAGO Kit API/type reference. */
 export function createFileScrollState(): FileScrollState {
   return {
     status: "restoring",
@@ -103,6 +116,7 @@ export function createFileScrollState(): FileScrollState {
   }
 }
 
+/** transitionFileScroll — documented for Open MAGO Kit API/type reference. */
 export function transitionFileScroll(state: FileScrollState, event: FileScrollEvent): FileScrollTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -175,6 +189,7 @@ export function canSaveFileScroll(state: FileScrollState) {
   return state.status === "settled" && restorable(state.context)
 }
 
+/** sameFileScrollContext — documented for Open MAGO Kit API/type reference. */
 export function sameFileScrollContext(a: FileScrollContext, b: FileScrollContext) {
   return (
     a.sessionKey === b.sessionKey &&

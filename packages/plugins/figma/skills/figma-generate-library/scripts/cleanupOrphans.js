@@ -1,4 +1,10 @@
 /**
+ * @file packages/plugins/figma/skills/figma-generate-library/scripts/cleanupOrphans.js
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Removes entities identified by the exact IDs recorded in the state ledger.
  *
  * @param {{

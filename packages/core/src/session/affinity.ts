@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/affinity.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionAffinity from "./affinity.js"
 
 import type { SessionSchema } from "./schema.js"

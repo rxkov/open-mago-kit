@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/link-segments.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { linkSegments } from "./link-segments"
 

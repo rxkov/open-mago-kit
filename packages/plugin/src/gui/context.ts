@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/gui/context.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Accessor } from "solid-js"
 import type {
   BaseContext,

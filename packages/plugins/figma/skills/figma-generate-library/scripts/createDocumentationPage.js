@@ -1,4 +1,10 @@
 /**
+ * @file packages/plugins/figma/skills/figma-generate-library/scripts/createDocumentationPage.js
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * createDocumentationPage
  *
  * Creates a new Figma page with a standardized documentation layout: a page

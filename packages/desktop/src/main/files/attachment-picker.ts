@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/files/attachment-picker.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { randomUUID } from "node:crypto"
 import { ByteSize, Effect, Exit, FileSystem } from "effect"
 import { nativeT } from "../native/translations"
@@ -9,6 +15,7 @@ import {
   type PickedRejectReason,
 } from "./attachment-picker-machine"
 
+/** MAX_ATTACHMENT_BYTES — documented for Open MAGO Kit API/type reference. */
 export const MAX_ATTACHMENT_BYTES = 20 * 1024 * 1024
 
 /**
@@ -105,6 +112,7 @@ function rejection(reply: PickedFileCommand | undefined) {
   return new Error(nativeT("desktop.picker.error.notSelected"))
 }
 
+/** assertAttachmentBudget — documented for Open MAGO Kit API/type reference. */
 export function assertAttachmentBudget(files: { size: number }[]) {
   const total = files.reduce((sum, file) => sum + file.size, 0)
 
@@ -112,6 +120,7 @@ export function assertAttachmentBudget(files: { size: number }[]) {
   throw new Error(nativeT("desktop.picker.error.sizeLimit", { limit: MAX_ATTACHMENT_BYTES / 1024 / 1024 }))
 }
 
+/** readAttachment — documented for Open MAGO Kit API/type reference. */
 export function readAttachment(filePath: string, maxBytes = MAX_ATTACHMENT_BYTES) {
   return Effect.scoped(
     Effect.gen(function* () {

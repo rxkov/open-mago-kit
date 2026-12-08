@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.2/list-pager-interrupt.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Ctrl+C in the `session list` pager stops `less` and waits for it before the CLI exits 130, so the
 // terminal leaves the alternate screen and no `less` is left behind (TS: the scoped `AppProcess`).
 // A non-interactive shell runs the CLI and keeps the terminal afterwards, as an interactive shell would,

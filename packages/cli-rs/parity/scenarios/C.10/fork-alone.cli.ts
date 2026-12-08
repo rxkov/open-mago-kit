@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/fork-alone.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `--fork` needs `--continue` or `--session`.
 import { defineCli } from "../../cli/run"
 import { nowMask, server } from "./fixture"

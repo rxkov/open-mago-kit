@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/child-targets.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Cdp } from "./cdp"
 
 /**

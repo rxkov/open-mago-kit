@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.3/models-cost.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `stats --year 2020 --project <id> --models --cost --limit 1`: a selected project, no tool data asked
 // for (`tools=none`), and a "+1 more model" line.
 import { defineCli } from "../../cli/run"

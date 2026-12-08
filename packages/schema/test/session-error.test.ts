@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/test/session-error.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Schema } from "effect"
 import { LLM, SessionError } from "../src/index.js"

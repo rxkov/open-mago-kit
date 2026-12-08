@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/islands/home.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { carouselNav } from "~/component/site/carousel-nav"
 import { consoleDots } from "~/component/site/console-dots"
 import { logoWall } from "~/component/site/logo-wall-motion"

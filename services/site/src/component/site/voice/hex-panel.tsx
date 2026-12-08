@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/voice/hex-panel.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./voice-mode.css"
 import { createEffect, createSignal, onCleanup, onMount, Show } from "solid-js"
 import { useI18n } from "~/context/i18n-context"

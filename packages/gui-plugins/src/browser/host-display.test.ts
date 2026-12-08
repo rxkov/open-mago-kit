@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/host-display.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { displayHost, hostDisplay } from "./host-display"
 

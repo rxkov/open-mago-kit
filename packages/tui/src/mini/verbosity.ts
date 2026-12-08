@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/verbosity.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { MiniSettingChange, MiniSettings, MiniVerbosity } from "./types"
 
 const levels: readonly MiniVerbosity[] = ["quiet", "default", "everything"]
@@ -37,14 +43,17 @@ const labels = {
   custom: "Custom",
 } as const
 
+/** verbosityPreset — documented for Open MAGO Kit API/type reference. */
 export function verbosityPreset(level: MiniVerbosity): VerbosityKnobs {
   return { ...presets[level] }
 }
 
+/** verbosityLabel — documented for Open MAGO Kit API/type reference. */
 export function verbosityLabel(level: MiniVerbosity | "custom") {
   return labels[level]
 }
 
+/** matchMiniVerbosity — documented for Open MAGO Kit API/type reference. */
 export function matchMiniVerbosity(settings: MiniSettings): MiniVerbosity | "custom" {
   for (const level of levels) {
     if (knobs.every((key) => settings[key] === presets[level][key])) return level
@@ -52,6 +61,7 @@ export function matchMiniVerbosity(settings: MiniSettings): MiniVerbosity | "cus
   return "custom"
 }
 
+/** cycleMiniVerbosity — documented for Open MAGO Kit API/type reference. */
 export function cycleMiniVerbosity(settings: MiniSettings, direction: 1 | -1): MiniVerbosity {
   const current = matchMiniVerbosity(settings)
   const index = current === "custom" ? nearestMiniVerbosity(settings) : levels.indexOf(current)
@@ -61,12 +71,14 @@ export function cycleMiniVerbosity(settings: MiniSettings, direction: 1 | -1): M
   return levels[next]!
 }
 
+/** verbosityChange — documented for Open MAGO Kit API/type reference. */
 export function verbosityChange(settings: MiniSettings, direction: 1 | -1): MiniSettingChange | undefined {
   const value = cycleMiniVerbosity(settings, direction)
   if (matchMiniVerbosity(settings) === value) return
   return { key: "verbosity", value }
 }
 
+/** applyMiniSettingChange — documented for Open MAGO Kit API/type reference. */
 export function applyMiniSettingChange(settings: MiniSettings, change: MiniSettingChange): MiniSettings {
   if (change.key === "verbosity") return { ...settings, ...verbosityPreset(change.value) }
   return { ...settings, [change.key]: change.value }

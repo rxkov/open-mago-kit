@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/poe.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { define } from "@opencode/plugin/effect/plugin"
 import { Clock, Deferred, Effect, Exit, Option, Schema } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
@@ -22,6 +28,7 @@ const decodeError = Schema.decodeUnknownOption(
   ),
 )
 
+/** PoePlugin — documented for Open MAGO Kit API/type reference. */
 export const PoePlugin = define({
   id: "opencode.provider.poe",
   effect: Effect.fn(function* (ctx) {

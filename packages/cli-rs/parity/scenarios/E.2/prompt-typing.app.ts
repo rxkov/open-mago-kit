@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.2/prompt-typing.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The session prompt (P01, P15): its border and metadata row, then a two-line prompt typed through the
 // input.* layer (Shift+Enter inserts the newline).
 import { assistant, defineApp, session, user } from "../../lib/app"

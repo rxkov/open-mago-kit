@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/search.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The ⌘K search's shell (search.tsx): its live region, the corner hint and the highlight on the
    result it scrolls to. The dialog's styles load with it (search-palette.css). */
 

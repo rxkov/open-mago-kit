@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/sources/site-icon.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, Show } from "solid-js"
 import type { SiteIconMode } from "./experiment"
 

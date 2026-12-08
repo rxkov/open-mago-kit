@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/ipc.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Browser } from "@opencode/plugin-browser/rpc"
 import { Schema } from "effect"
 import { Ipc } from "@opencode/plugin/gui"
@@ -9,6 +15,7 @@ const detail = (maximum: number) => Schema.String.check(Schema.isMaxLength(maxim
 
 const binding = text(128)
 
+/** PluginTabHandle — documented for Open MAGO Kit API/type reference. */
 export const PluginTabHandle = text(128).pipe(Schema.brand("ExperimentalBrowserTab"))
 
 /** The longest page icon data URL main reports: a 32px PNG is a few kilobytes; larger icons are dropped. */
@@ -30,6 +37,7 @@ export const Viewport = Schema.Union([
   }),
 ])
 
+/** Viewport — documented for Open MAGO Kit API/type reference. */
 export type Viewport = typeof Viewport.Type
 
 /** An element the user picked in the page. The ref stays valid for browser tools until the page navigates. */
@@ -44,6 +52,7 @@ export const PaneElement = Schema.Struct({
   rect: Schema.Struct({ x: Schema.Finite, y: Schema.Finite, width: Schema.Finite, height: Schema.Finite }),
 })
 
+/** PaneElement — documented for Open MAGO Kit API/type reference. */
 export type PaneElement = typeof PaneElement.Type
 
 const FindAction = Schema.Union([
@@ -51,6 +60,7 @@ const FindAction = Schema.Union([
   Schema.Struct({ type: Schema.Literal("query"), query: detail(4096) }),
 ])
 
+/** FindAction — documented for Open MAGO Kit API/type reference. */
 export type FindAction = typeof FindAction.Type
 
 const FindView = Schema.Struct({
@@ -58,6 +68,7 @@ const FindView = Schema.Struct({
   result: Schema.NullOr(Schema.Struct({ active: Schema.Int, total: Schema.Int })),
 })
 
+/** FindView — documented for Open MAGO Kit API/type reference. */
 export type FindView = typeof FindView.Type
 
 const RefusalNotice = Schema.Union([
@@ -73,6 +84,7 @@ const RefusalNotice = Schema.Union([
   Schema.Struct({ reason: Schema.Literal("popup"), target: text(16384), action: Schema.optionalKey(Schema.Literal("tab")) }),
 ])
 
+/** RefusalNotice — documented for Open MAGO Kit API/type reference. */
 export type RefusalNotice = typeof RefusalNotice.Type
 
 /**
@@ -86,6 +98,7 @@ const PromptSite = Schema.Struct({
   embedded: Schema.Boolean,
 })
 
+/** PromptSite — documented for Open MAGO Kit API/type reference. */
 export type PromptSite = typeof PromptSite.Type
 
 /** The longest page-supplied text a prompt shows: a dialog's message, its prompt's default value, a sign-in realm. */
@@ -142,6 +155,7 @@ export const PromptView = Schema.Struct({
   ]),
 })
 
+/** PromptView — documented for Open MAGO Kit API/type reference. */
 export type PromptView = typeof PromptView.Type
 
 /**
@@ -165,8 +179,10 @@ const PromptAnswer = Schema.Union([
   Schema.Struct({ kind: Schema.Literal("dismiss") }),
 ])
 
+/** PromptAnswer — documented for Open MAGO Kit API/type reference. */
 export type PromptAnswer = typeof PromptAnswer.Type
 
+/** PaneEvent — documented for Open MAGO Kit API/type reference. */
 export const PaneEvent = Schema.Union([
   Schema.Struct({ type: Schema.Literal("find"), tabID: Browser.TabID, view: Schema.NullOr(FindView) }),
     Schema.Struct({ type: Schema.Literal("refusal"), tabID: Browser.TabID, notice: RefusalNotice, token: text(128), site: Schema.optional(Schema.String) }),
@@ -225,6 +241,7 @@ export const PaneEvent = Schema.Union([
   }),
 ])
 
+/** PaneEvent — documented for Open MAGO Kit API/type reference. */
 export type PaneEvent = typeof PaneEvent.Type
 
 /**
@@ -248,6 +265,7 @@ export const PaneCloseReason = Schema.Literals([
   "browser.pane.registration.closed",
 ])
 
+/** PaneCloseReason — documented for Open MAGO Kit API/type reference. */
 export type PaneCloseReason = typeof PaneCloseReason.Type
 
 /**

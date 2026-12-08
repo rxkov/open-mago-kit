@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/sessions/load-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { ServerConnection } from "@/runtime/server/registry"
 import {

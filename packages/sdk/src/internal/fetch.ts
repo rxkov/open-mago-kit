@@ -1,5 +1,12 @@
+/**
+ * @file packages/sdk/src/internal/fetch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as OwnedFetch from "./fetch"
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make(handler: (request: Request) => Promise<Response>, dispose: () => Promise<void>) {
   const requests = new Map<AbortController, Promise<void>>()
   const closed = new Error("OpenCode host is closed")

@@ -1,15 +1,24 @@
+/**
+ * @file packages/core/test/lib/instructions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Option, Schema } from "effect"
 import { Instructions } from "@opencode/core/instructions/index"
 
+/** State — documented for Open MAGO Kit API/type reference. */
 export interface State {
   readonly values: Readonly<Record<string, Schema.Json>>
 }
 
+/** state — documented for Open MAGO Kit API/type reference. */
 export const state = (values: Readonly<Record<string, Schema.Json>>): State => ({ values })
 
 const hashes = (values: Readonly<Record<string, Schema.Json>>): Instructions.Values =>
   Object.fromEntries(Object.entries(values).map(([key, value]) => [key, Instructions.hash(value)]))
 
+/** readInitial — documented for Open MAGO Kit API/type reference. */
 export const readInitial = (instructions: Instructions.List) =>
   Effect.gen(function* () {
     const admission = yield* Instructions.read(instructions).pipe(Effect.flatMap(Instructions.diff))
@@ -23,6 +32,7 @@ export const readInitial = (instructions: Instructions.List) =>
     return { ...current, text: Instructions.join(Instructions.renderInitial(instructions, current.values)) }
   })
 
+/** readUpdate — documented for Open MAGO Kit API/type reference. */
 export const readUpdate = (instructions: Instructions.List, previous: State) =>
   Effect.gen(function* () {
     const admission = yield* Instructions.read(instructions).pipe(

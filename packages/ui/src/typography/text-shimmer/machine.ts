@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/typography/text-shimmer/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Matches the opacity crossfade in `text-shimmer.css`; the sweep keeps running until the shimmer layer has faded. */
 export const TEXT_SHIMMER_SWAP_MS = 220
 
@@ -11,18 +17,23 @@ export type TextShimmerState =
   | { readonly status: "fading"; readonly attempt: number }
   | { readonly status: "disposed" }
 
+/** TextShimmerEvent — documented for Open MAGO Kit API/type reference. */
 export type TextShimmerEvent =
   | { readonly type: "sync"; readonly active: boolean; readonly reducedMotion: boolean }
   | { readonly type: "settled"; readonly attempt: number }
   | { readonly type: "disposed" }
 
 // Every timeline row mounts a shimmer, so mounting, syncing and disposing reuse these instead of allocating.
+/** INITIAL_INACTIVE_TEXT_SHIMMER_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_INACTIVE_TEXT_SHIMMER_STATE: TextShimmerState = Object.freeze({ status: "inactive", attempts: 0 })
 
+/** INITIAL_ACTIVE_TEXT_SHIMMER_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_ACTIVE_TEXT_SHIMMER_STATE: TextShimmerState = Object.freeze({ status: "active", attempts: 0 })
 
+/** DISPOSED_TEXT_SHIMMER_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_TEXT_SHIMMER_STATE: TextShimmerState = Object.freeze({ status: "disposed" })
 
+/** DISPOSED_TEXT_SHIMMER_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_TEXT_SHIMMER_EVENT: TextShimmerEvent = Object.freeze({ type: "disposed" })
 
 const SYNC_ACTIVE: TextShimmerEvent = Object.freeze({ type: "sync", active: true, reducedMotion: false })
@@ -33,16 +44,19 @@ const SYNC_INACTIVE: TextShimmerEvent = Object.freeze({ type: "sync", active: fa
 
 const SYNC_INACTIVE_REDUCED: TextShimmerEvent = Object.freeze({ type: "sync", active: false, reducedMotion: true })
 
+/** syncTextShimmerEvent — documented for Open MAGO Kit API/type reference. */
 export function syncTextShimmerEvent(active: boolean, reducedMotion: boolean): TextShimmerEvent {
   if (active) return reducedMotion ? SYNC_ACTIVE_REDUCED : SYNC_ACTIVE
 
   return reducedMotion ? SYNC_INACTIVE_REDUCED : SYNC_INACTIVE
 }
 
+/** createTextShimmerState — documented for Open MAGO Kit API/type reference. */
 export function createTextShimmerState(active: boolean): TextShimmerState {
   return active ? INITIAL_ACTIVE_TEXT_SHIMMER_STATE : INITIAL_INACTIVE_TEXT_SHIMMER_STATE
 }
 
+/** transitionTextShimmer — documented for Open MAGO Kit API/type reference. */
 export function transitionTextShimmer(state: TextShimmerState, event: TextShimmerEvent): TextShimmerState {
   if (state.status === "disposed") return state
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/context/sources.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createContext, useContext, type ParentProps } from "solid-js"
 import type { SiteIconMode } from "../sources/experiment"
 
@@ -31,4 +37,5 @@ export function SourcesProvider(
   )
 }
 
+/** useSources — documented for Open MAGO Kit API/type reference. */
 export const useSources = () => useContext(context)

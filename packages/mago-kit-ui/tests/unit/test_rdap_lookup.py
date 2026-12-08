@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_rdap_lookup.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 import json
 
 from recon.rdap_lookup import rdap_lookup

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/P.1/p0a-dialogs.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A plugin's confirm and alert, and its styled box (rich plugins P0a, ABI 1.5): the box sits in home.footer, F6 asks
 // a confirm whose answer toasts, enter confirming and escape cancelling, and F7 shows an alert that toasts once escape
 // closes it. TS loads the plugin from

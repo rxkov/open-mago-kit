@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.2/running-reply.sim.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-TUI version of `E.2/running-reply.app.ts`: a reply while it runs. The step has started and nothing streamed
 // yet, then reasoning streams in, then the reasoning ends and a shell call runs; the session is running
 // throughout. The shell runs past the background hint's delay (3 s) until the step after its checkpoint writes `go`,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/tui/script-changes.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { changeCounts, parseScriptChanges } from "../../../src/routes/session"
 import { partPath } from "../../../src/routes/session/grouping/session"

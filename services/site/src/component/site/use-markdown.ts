@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/use-markdown.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useI18n } from "~/context/i18n"
 import { useLanguage } from "~/context/language"
 import type { ChangelogRelease } from "~/lib/changelog"
@@ -7,6 +13,7 @@ import type { MarkdownPages } from "./markdown-pages"
 
 type MarkdownData = { changelog?: () => ChangelogView | undefined; releases?: () => ChangelogRelease[] }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { markdownKey } from "./markdown-key"
 
 let loaded: MarkdownPages | undefined

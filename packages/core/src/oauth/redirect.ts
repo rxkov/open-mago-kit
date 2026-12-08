@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/oauth/redirect.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Deferred, Effect } from "effect"
 
 /**

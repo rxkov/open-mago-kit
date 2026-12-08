@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/tool-session-search.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { DateTime, Effect, Layer, Schema } from "effect"
 import { Bus } from "@opencode/core/bus"

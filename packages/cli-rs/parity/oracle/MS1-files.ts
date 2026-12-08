@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/oracle/MS1-files.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-FILE for the shared state files of the MS1 and MS3/MS4 reviews, driven by
 // crates/local/tests/all/shared_files.rs. Run it from <ts-root>/packages/tui with OpenTUI's Solid preload, as
 // E.2-history.ts runs. Each writing command prints `ready` and waits for one line on stdin, so the Rust

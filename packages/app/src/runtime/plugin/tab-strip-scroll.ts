@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/tab-strip-scroll.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 type Input = {
   prevScrollWidth: number
   scrollWidth: number
@@ -19,6 +25,7 @@ export const nextTabStripScrollLeft = (input: Input) => {
 
 const EDGE_FADE = 24
 
+/** createTabStripScroll — documented for Open MAGO Kit API/type reference. */
 export const createTabStripScroll = (input: { el: HTMLDivElement; lead: () => boolean }) => {
   let frame: number | undefined
   let prevScrollWidth = input.el.scrollWidth

@@ -1,24 +1,35 @@
+/**
+ * @file packages/tui/src/util/persistence.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "path"
 import { appendFile, mkdir, readFile, rename, rm, writeFile } from "fs/promises"
 
+/** readText — documented for Open MAGO Kit API/type reference. */
 export function readText(filePath: string) {
   return readFile(filePath, "utf8")
 }
 
+/** readJson — documented for Open MAGO Kit API/type reference. */
 export async function readJson<T>(filePath: string) {
   return JSON.parse(await readFile(filePath, "utf8")) as T
 }
 
+/** writeText — documented for Open MAGO Kit API/type reference. */
 export async function writeText(filePath: string, content: string) {
   await mkdir(path.dirname(filePath), { recursive: true })
   await writeFile(filePath, content)
 }
 
+/** appendText — documented for Open MAGO Kit API/type reference. */
 export async function appendText(filePath: string, content: string) {
   await mkdir(path.dirname(filePath), { recursive: true })
   await appendFile(filePath, content)
 }
 
+/** writeJsonAtomic — documented for Open MAGO Kit API/type reference. */
 export async function writeJsonAtomic(filePath: string, value: unknown) {
   await mkdir(path.dirname(filePath), { recursive: true })
   const temporary = `${filePath}.${process.pid}.${crypto.randomUUID()}.tmp`

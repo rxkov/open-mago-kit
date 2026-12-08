@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/subagent-bar.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { Icon } from "@opencode/ui/icon"
 import { Keybind } from "@opencode/ui/keybind"
@@ -8,10 +14,12 @@ import { useLanguage } from "@/runtime/i18n/language"
 import { formatKeybind } from "@/shell/commands/command"
 import { formatElapsed } from "./activity-chips"
 
+/** SubagentStatus — documented for Open MAGO Kit API/type reference. */
 export type SubagentStatus = "running" | "succeeded" | "failed" | "interrupted"
 
 // A subagent session takes no prompts, so its composer slot is one quiet status line on the timeline's own surface:
 // the run's state and duration, the agent, model and variant, and the way back.
+/** SubagentBar — documented for Open MAGO Kit API/type reference. */
 export function SubagentBar(props: {
   agent?: string
   model?: { provider?: string; name: string; variant?: string }

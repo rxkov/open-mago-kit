@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/hover-label.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Terminal } from "ghostty-web"
 import { Option, Schema } from "effect"
 

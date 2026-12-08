@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/vcs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { FileDiff } from "@opencode/schema/file-diff"
 import { Location } from "@opencode/schema/location"
 import { NonNegativeInt, PositiveInt, optional } from "@opencode/schema/schema"
@@ -12,6 +18,7 @@ const InitQuery = Schema.Struct({
   provider: Schema.optional(Schema.String).annotateKey({ description: "VCS provider to initialize. Defaults to git." }),
 })
 
+/** VcsInitNotSupportedError — documented for Open MAGO Kit API/type reference. */
 export class VcsInitNotSupportedError extends Schema.TaggedError<VcsInitNotSupportedError>()(
   "VcsInitNotSupportedError",
   { providerID: Schema.String, message: Schema.String },
@@ -32,6 +39,7 @@ const DiffQuery = Schema.Struct({
   untracked: optional(Vcs.Untracked),
 })
 
+/** VcsGroup — documented for Open MAGO Kit API/type reference. */
 export const VcsGroup = HttpApiGroup.make("server.vcs")
   .add(
     HttpApiEndpoint.post("vcs.init", "/api/vcs/init", {

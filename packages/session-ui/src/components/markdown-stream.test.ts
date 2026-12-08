@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-stream.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { canReusePendingBlock } from "./markdown-projection"
 import { project, stream } from "./markdown-stream"

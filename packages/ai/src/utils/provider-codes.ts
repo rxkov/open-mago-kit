@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/utils/provider-codes.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Option, Schema } from "effect"
 import { Json } from "./json.js"
 import { isRecord } from "./record.js"
@@ -38,6 +44,7 @@ export function providerCodes(value: unknown) {
 // AWS restJson1 reports the modeled error in `X-Amzn-Errortype`, `__type` or `code`, possibly
 // namespaced (`ns#Name`) or suffixed (`Name:uri`). Keep the shape name only.
 // https://smithy.io/2.0/aws/protocols/aws-restjson1-protocol.html#operation-error-serialization
+/** awsErrorType — documented for Open MAGO Kit API/type reference. */
 export function awsErrorType(value: unknown) {
   return typeof value === "string" ? [value.replace(/:.*/s, "").replace(/^[^#]*#/, "")] : []
 }

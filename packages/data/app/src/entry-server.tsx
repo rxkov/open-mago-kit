@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/entry-server.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // @refresh reload
 import { createHandler, StartServer, type Asset, type PageEvent } from "@solidjs/start/server"
 import openMonoRegularLatin from "./asset/fonts/openmono-regular-latin.woff2?url"

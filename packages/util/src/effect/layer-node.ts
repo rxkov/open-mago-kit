@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/effect/layer-node.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Brand, Context, Effect, Layer, Scope } from "effect"
 import { Teardown } from "../teardown.js"
 
@@ -8,23 +14,29 @@ const VarianceTypeId = Symbol("LayerNode.Variance")
 const NodeTypeId = Symbol("LayerNode.Node")
 const ReplacementTypeId = Symbol("LayerNode.Replacement")
 
+/** Tag — documented for Open MAGO Kit API/type reference. */
 export type Tag<Name extends string = string> = Name & Brand.Brand<"LayerNode.Tag">
 const makeTag = Brand.nominal<Tag>()
 
+/** Graph — documented for Open MAGO Kit API/type reference. */
 export type Graph<A, E = never, T extends Tag | undefined = Tag | undefined> = GraphValue<A, E, T>
+/** Node — documented for Open MAGO Kit API/type reference. */
 export type Node<A, E = never, T extends Tag | undefined = undefined, Mockable extends boolean = true> = NodeValue<
   A,
   E,
   T,
   Mockable
 >
+/** Provider — documented for Open MAGO Kit API/type reference. */
 export type Provider<
   A,
   E = never,
   T extends Tag | undefined = undefined,
   Mockable extends boolean = true,
 > = ProviderNode<A, E, T, Mockable>
+/** Replacement — documented for Open MAGO Kit API/type reference. */
 export type Replacement = ReplacementValue
+/** Replacements — documented for Open MAGO Kit API/type reference. */
 export type Replacements = readonly Replacement[]
 
 type AnyGraph = Graph<never, unknown>
@@ -32,6 +44,7 @@ type AnyNode = AnyGraph & { readonly [NodeTypeId]: unknown; readonly tag: Tag | 
 type RuntimeLayer = Layer.Layer<never, unknown, unknown>
 type GraphList = readonly [] | readonly [AnyGraph, ...AnyGraph[]]
 
+/** Output — documented for Open MAGO Kit API/type reference. */
 export type Output<Item> = CommonOutput<Item, Item extends Graph<infer A, unknown> ? A : never>
 type GraphError<Item> = Item extends Graph<never, infer E> ? E : never
 type GraphTag<Item> = Item extends Graph<never, unknown, infer T> ? T : never
@@ -223,6 +236,7 @@ type BaseInput<
   readonly deps: Items & CheckDependencies<Implementation, NoInfer<Items>>
 }
 
+/** TagConfig — documented for Open MAGO Kit API/type reference. */
 export type TagConfig = Readonly<Record<string, readonly string[]>>
 type TagNames<Config extends TagConfig> = keyof Config & string
 type CheckTags<Items extends GraphList, Names extends string> = [
@@ -231,12 +245,14 @@ type CheckTags<Items extends GraphList, Names extends string> = [
   ? unknown
   : { readonly "Invalid tag dependencies": Exclude<GraphTag<Items[number]>, Tag<Names> | undefined> }
 
+/** Tags — documented for Open MAGO Kit API/type reference. */
 export interface Tags<Config extends TagConfig> {
   readonly values: { readonly [Name in TagNames<Config>]: Tag<Name> }
   readonly make: <Name extends TagNames<Config>>(name: Name) => TagMaker<Config, Name>
 }
 
 // Named so declaration emit can reference a tag's node factory instead of serializing its cyclic graph types.
+/** TagMaker — documented for Open MAGO Kit API/type reference. */
 export type TagMaker<Config extends TagConfig, Name extends TagNames<Config>> = <
   const Implementation extends Layer.Any,
   const Items extends GraphList,
@@ -250,6 +266,7 @@ export type TagMaker<Config extends TagConfig, Name extends TagNames<Config>> = 
   IsMockable<Service>
 >
 
+/** tags — documented for Open MAGO Kit API/type reference. */
 export function tags<const Config extends { readonly [Name in keyof Config]: readonly (keyof Config & string)[] }>(
   config: Config,
 ): Tags<Config> {
@@ -261,6 +278,7 @@ export function tags<const Config extends { readonly [Name in keyof Config]: rea
   }
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make<
   const Implementation extends Layer.Any,
   const Items extends GraphList,
@@ -302,6 +320,7 @@ function makeProvider<
   )
 }
 
+/** unbound — documented for Open MAGO Kit API/type reference. */
 export function unbound<R, Shape, const T extends Tag>(service: Context.Key<R, Shape>, tag: T): Node<R, never, T> {
   return new NodeValue({ kind: "unbound", name: service.key, service }, tag)
 }
@@ -313,6 +332,7 @@ export function group<const Items extends readonly AnyGraph[]>(
   return new GraphValue({ kind: "group", name: "group", dependencies: [...dependencies] })
 }
 
+/** CompileOptions — documented for Open MAGO Kit API/type reference. */
 export interface CompileOptions {
   readonly replacements?: Replacements
   /** Share subgraphs rooted at this tag; give the remaining wiring a fresh map for each build. */

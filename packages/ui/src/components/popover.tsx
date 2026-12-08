@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/popover.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { CloseButton, Content, Description, Portal, Root, Title, Trigger } from "@kobalte/core/popover"
 import {
   ComponentProps,
@@ -28,6 +34,7 @@ import {
   type PopoverStackEvent,
 } from "./popover-machine"
 
+/** PopoverProps — documented for Open MAGO Kit API/type reference. */
 export interface PopoverProps<T extends ValidComponent = "div">
   extends ParentProps,
     Omit<ComponentProps<typeof Root>, "children"> {
@@ -104,6 +111,7 @@ function onStackInteract(event: Event) {
   dispatchStack({ type: "outside.interacted", insideIds })
 }
 
+/** Popover — documented for Open MAGO Kit API/type reference. */
 export function Popover<T extends ValidComponent = "div">(props: PopoverProps<T>) {
   const i18n = useI18n()
 

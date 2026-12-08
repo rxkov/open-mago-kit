@@ -1,7 +1,14 @@
+/**
+ * @file packages/app/vite.icons.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { readFileSync } from "node:fs"
 import type { Plugin } from "vite"
 import manifest from "./manifest.json" with { type: "json" }
 
+/** icons — documented for Open MAGO Kit API/type reference. */
 export function icons(channel: string): Plugin {
   const selected = channel === "beta" || channel === "prod" ? channel : "dev"
   const prefix = `icons/${selected}`

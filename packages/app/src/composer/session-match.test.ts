@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/session-match.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { rankSessionTitle } from "./session-match"
 

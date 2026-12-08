@@ -1,10 +1,18 @@
+/**
+ * @file packages/schema/src/session-revert.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema, SchemaTransformation } from "effect"
 import { FileDiff } from "./file-diff.js"
 import { optional } from "./schema.js"
 import { SessionMessage } from "./session-message.js"
 import { Snapshot } from "./snapshot.js"
 
+/** Revert — documented for Open MAGO Kit API/type reference. */
 export interface Revert extends Schema.Schema.Type<typeof Revert> {}
+/** Revert — documented for Open MAGO Kit API/type reference. */
 export const Revert = Schema.Struct({
   messageID: SessionMessage.ID,
   /** Legacy V1 compatibility state. */
@@ -21,7 +29,9 @@ const FileDiffV1 = Schema.Struct({
   patch: Schema.String,
 })
 
+/** RevertV1 — documented for Open MAGO Kit API/type reference. */
 export interface RevertV1 extends Schema.Schema.Type<typeof RevertV1> {}
+/** RevertV1 — documented for Open MAGO Kit API/type reference. */
 export const RevertV1 = Schema.Struct({
   messageID: SessionMessage.ID,
   partID: Schema.String.pipe(optional),

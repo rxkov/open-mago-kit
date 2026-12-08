@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/P.0b/foreground-twice.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Two programs asked for in one call: the terminal goes to the first, and the second is
 // refused at once with its own reply, instead of replacing the first unseen. Rust only.
 import { definePty } from "../../pty/run"

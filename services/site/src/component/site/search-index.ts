@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/search-index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { joinSentences } from "~/i18n/rich"
 import { config } from "~/config"
 import type { Translate } from "~/i18n"
@@ -25,11 +31,15 @@ import { deviceOrder, productPages } from "./product-data"
 
 // The ⌘K search's index and ranking, loaded with a dynamic import the first time the search opens.
 
+/** searchGroups — documented for Open MAGO Kit API/type reference. */
 export const searchGroups = ["Recent", "Pages", "Sections", "Docs", "Changelog", "Actions"] as const
+/** SearchGroup — documented for Open MAGO Kit API/type reference. */
 export type SearchGroup = (typeof searchGroups)[number]
 
+/** SearchAction — documented for Open MAGO Kit API/type reference. */
 export type SearchAction = "theme" | "brand-rules" | "brand-assets" | "settings" | "design" | "device-preview"
 
+/** SearchItem — documented for Open MAGO Kit API/type reference. */
 export type SearchItem = {
   id: string
   group: SearchGroup
@@ -45,6 +55,7 @@ export type SearchItem = {
   action?: SearchAction
 }
 
+/** SearchResult — documented for Open MAGO Kit API/type reference. */
 export type SearchResult = {
   item: SearchItem
   score: number
@@ -54,6 +65,7 @@ export type SearchResult = {
   snippet?: { text: string; ranges: [number, number][] }
 }
 
+/** buildSearchIndex — documented for Open MAGO Kit API/type reference. */
 export function buildSearchIndex(
   t: Translate,
   route: (path: string) => string,

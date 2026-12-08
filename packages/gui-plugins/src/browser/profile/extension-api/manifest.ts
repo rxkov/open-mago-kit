@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/manifest.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Option, Schema } from "effect"
 import type { Extension } from "electron"
 
@@ -38,6 +44,7 @@ export type ApiManifest = {
   readonly commands: readonly { readonly name: string; readonly description: string }[]
 }
 
+/** apiManifest — documented for Open MAGO Kit API/type reference. */
 export function apiManifest(extension: Pick<Extension, "manifest">): ApiManifest {
   const fields = Option.getOrUndefined(decode(extension.manifest))
   const permissions = (fields?.permissions ?? []).filter(Schema.is(Schema.String))
@@ -60,6 +67,7 @@ export function apiManifest(extension: Pick<Extension, "manifest">): ApiManifest
 /** Reads an extension's `ApiManifest`, once per extension and version. */
 export type Manifests = (extension: Pick<Extension, "id" | "version" | "manifest">) => ApiManifest
 
+/** createManifests — documented for Open MAGO Kit API/type reference. */
 export function createManifests(): Manifests {
   const known = new Map<string, ApiManifest>()
 

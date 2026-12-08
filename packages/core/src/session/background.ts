@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/background.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionBackground from "./background.js"
 
 import type { Kind, Status } from "@opencode/schema/job"
@@ -6,6 +12,7 @@ import type { Job } from "../job.js"
 import type { OutstandingItem } from "../job/recovery.js"
 import type { SessionSchema } from "./schema.js"
 
+/** Lookup — documented for Open MAGO Kit API/type reference. */
 export type Lookup = {
   readonly get: (
     sessionID: SessionSchema.ID,
@@ -14,8 +21,10 @@ export type Lookup = {
   >
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { OutstandingItem }
 
+/** ListFilter — documented for Open MAGO Kit API/type reference. */
 export type ListFilter = {
   readonly sessionID?: SessionSchema.ID
   readonly kind?: Kind

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/plugins/app/tui.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The P.1 `app` test plugin, TypeScript side: one line appended to the `app` slot, under the routes.
 // parity/scenarios/P.1/app-home.app.ts and app-session.app.ts load this directory through the cli.json `plugins`
 // entry; the Rust TUI skips that entry and registers its Rust twin (`app_plugin` in crates/tui/tests/all/app.rs).

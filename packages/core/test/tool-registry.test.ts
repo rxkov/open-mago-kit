@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/tool-registry.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Agent } from "@opencode/core/agent"
 import { Permission } from "@opencode/core/permission"

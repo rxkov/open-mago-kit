@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/pairing.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ServerPairing from "./pairing"
 
 import { Cache, Context, Duration, Effect, Layer } from "effect"
@@ -6,11 +12,13 @@ import { randomBytes } from "node:crypto"
 
 const TTL = Duration.minutes(5)
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly issue: () => Effect.Effect<{ readonly code: string; readonly expires_in: number }>
   readonly consume: (code: string) => Effect.Effect<boolean>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/ServerPairing") {}
 
 // Codes are inserted via Cache.set and removed via invalidateWhen, so the lookup never runs.
@@ -33,4 +41,5 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [] })

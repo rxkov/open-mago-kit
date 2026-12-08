@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/thinking-heading.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // @ts-nocheck
 import { createEffect, For, on, onMount, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -578,6 +584,7 @@ const VARIANTS = ["spring-up", "spring-down", "spring-pop", "spring-blur", "odom
 // Story
 // ---------------------------------------------------------------------------
 
+/** Playground — documented for Open MAGO Kit API/type reference. */
 export const Playground = {
   render: (args: {
     heading: string

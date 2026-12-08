@@ -1,20 +1,30 @@
+/**
+ * @file packages/tui/src/component/prompt/local-attachment.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 
 // Bound filesystem work per terminal paste; the byte budget also bounds staged data.
 const MAX_PASTED_FILEPATHS = 32
+/** MAX_LOCAL_ATTACHMENT_BYTES — documented for Open MAGO Kit API/type reference. */
 export const MAX_LOCAL_ATTACHMENT_BYTES = 20 * 1024 * 1024
 
+/** LocalFiles — documented for Open MAGO Kit API/type reference. */
 export type LocalFiles = Readonly<{
   readText(path: string, maxBytes: number): Promise<string>
   readBytes(path: string, maxBytes: number): Promise<Uint8Array>
   mime(path: string): Promise<string>
 }>
 
+/** LocalAttachment — documented for Open MAGO Kit API/type reference. */
 export type LocalAttachment =
   | Readonly<{ type: "text"; mime: "image/svg+xml"; content: string }>
   | Readonly<{ type: "binary"; mime: string; content: Uint8Array }>
 
+/** readLocalAttachment — documented for Open MAGO Kit API/type reference. */
 export function readLocalAttachment(file: string, maxBytes = MAX_LOCAL_ATTACHMENT_BYTES) {
   return readLocalAttachmentWith(
     {
@@ -27,6 +37,7 @@ export function readLocalAttachment(file: string, maxBytes = MAX_LOCAL_ATTACHMEN
   )
 }
 
+/** resolvePastedAttachments — documented for Open MAGO Kit API/type reference. */
 export async function resolvePastedAttachments(text: string, platform: string) {
   const pastedContent = text.trim()
   const filepath = normalizePastedFilepath(pastedContent, platform)
@@ -61,6 +72,7 @@ export async function resolvePastedAttachments(text: string, platform: string) {
 }
 
 // Keep the captured bytes: a local server may not have the terminal's access to the source file.
+/** promptFilesForServer — documented for Open MAGO Kit API/type reference. */
 export function promptFilesForServer<T extends { uri: string; path?: string }>(
   files: readonly T[] | undefined,
   localServer: boolean,
@@ -90,6 +102,7 @@ async function readFileBounded(file: string, maxBytes: number) {
   return content
 }
 
+/** normalizePastedFilepath — documented for Open MAGO Kit API/type reference. */
 export function normalizePastedFilepath(value: string, platform: string) {
   const raw = value.replace(/^['"]+|['"]+$/g, "")
   const url = decodeFileURL(raw, platform)
@@ -116,6 +129,7 @@ function decodeFileURL(value: string, platform: string): string | undefined {
   }
 }
 
+/** parsePastedFilepaths — documented for Open MAGO Kit API/type reference. */
 export function parsePastedFilepaths(value: string, platform: string) {
   const result: string[] = []
   let current = ""
@@ -169,6 +183,7 @@ export function parsePastedFilepaths(value: string, platform: string) {
   return result
 }
 
+/** readLocalAttachmentWith — documented for Open MAGO Kit API/type reference. */
 export async function readLocalAttachmentWith(
   files: LocalFiles,
   path: string,

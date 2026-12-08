@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/tk.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "Düzediş zolagyny aç/ýap",
   providerAriaLabel: "Hyzmat üpjünçiniň öndürijilik diagnostikasy",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/voice/search.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Ported from the OpenCode iOS app's `VoiceSessionSearch` and `VoiceDelegatorWorkspace.matching`: spoken
 // names arrive with filler, in any order and sometimes misheard.
 const filler = new Set([
@@ -26,6 +32,7 @@ const filler = new Set([
   "named",
 ])
 
+/** SessionSearch — documented for Open MAGO Kit API/type reference. */
 export class SessionSearch {
   readonly phrase: string
   readonly terms: string[]
@@ -88,6 +95,7 @@ export function matchModels<T extends { id: string; name: string; providerID: st
     .map((item) => item.model)
 }
 
+/** folder — documented for Open MAGO Kit API/type reference. */
 export function folder(directory: string) {
   return directory.split("/").filter(Boolean).at(-1) ?? directory
 }

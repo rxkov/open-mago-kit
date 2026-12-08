@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/script/schema.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { format } from "prettier"
 import { Info, SchemaURL } from "../src/config/schema"

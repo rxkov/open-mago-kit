@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-model.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ModelInfo } from "@opencode/client"
 import { createMemo, createSignal, Show } from "solid-js"
 import { useLocal } from "../context/local"
@@ -14,6 +20,7 @@ import { useNewDesigns } from "../config"
 import { DialogFreeModels } from "./dialog-model-free"
 import { FavoriteMarker, isFreeModel, prioritizeFavorites, sortModelOptions } from "./model-options"
 
+/** DialogModel — documented for Open MAGO Kit API/type reference. */
 export function DialogModel(props: { integrationID?: string }) {
   const local = useLocal()
   const dialog = useDialog()

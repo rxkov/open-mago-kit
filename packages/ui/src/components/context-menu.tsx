@@ -1,43 +1,68 @@
+/**
+ * @file packages/ui/src/components/context-menu.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ContextMenu as Kobalte } from "@kobalte/core/context-menu"
 import { splitProps } from "solid-js"
 import type { ComponentProps, ParentProps } from "solid-js"
 
+/** ContextMenuProps — documented for Open MAGO Kit API/type reference. */
 export interface ContextMenuProps extends ComponentProps<typeof Kobalte> {}
 
+/** ContextMenuTriggerProps — documented for Open MAGO Kit API/type reference. */
 export interface ContextMenuTriggerProps extends ComponentProps<typeof Kobalte.Trigger> {}
 
+/** ContextMenuIconProps — documented for Open MAGO Kit API/type reference. */
 export interface ContextMenuIconProps extends ComponentProps<typeof Kobalte.Icon> {}
 
+/** ContextMenuPortalProps — documented for Open MAGO Kit API/type reference. */
 export interface ContextMenuPortalProps extends ComponentProps<typeof Kobalte.Portal> {}
 
+/** ContextMenuContentProps — documented for Open MAGO Kit API/type reference. */
 export interface ContextMenuContentProps extends ComponentProps<typeof Kobalte.Content> {}
 
+/** ContextMenuArrowProps — documented for Open MAGO Kit API/type reference. */
 export interface ContextMenuArrowProps extends ComponentProps<typeof Kobalte.Arrow> {}
 
+/** ContextMenuSeparatorProps — documented for Open MAGO Kit API/type reference. */
 export interface ContextMenuSeparatorProps extends ComponentProps<typeof Kobalte.Separator> {}
 
+/** ContextMenuGroupProps — documented for Open MAGO Kit API/type reference. */
 export interface ContextMenuGroupProps extends ComponentProps<typeof Kobalte.Group> {}
 
+/** ContextMenuGroupLabelProps — documented for Open MAGO Kit API/type reference. */
 export interface ContextMenuGroupLabelProps extends ComponentProps<typeof Kobalte.GroupLabel> {}
 
+/** ContextMenuItemProps — documented for Open MAGO Kit API/type reference. */
 export interface ContextMenuItemProps extends ComponentProps<typeof Kobalte.Item> {}
 
+/** ContextMenuItemLabelProps — documented for Open MAGO Kit API/type reference. */
 export interface ContextMenuItemLabelProps extends ComponentProps<typeof Kobalte.ItemLabel> {}
 
+/** ContextMenuItemDescriptionProps — documented for Open MAGO Kit API/type reference. */
 export interface ContextMenuItemDescriptionProps extends ComponentProps<typeof Kobalte.ItemDescription> {}
 
+/** ContextMenuItemIndicatorProps — documented for Open MAGO Kit API/type reference. */
 export interface ContextMenuItemIndicatorProps extends ComponentProps<typeof Kobalte.ItemIndicator> {}
 
+/** ContextMenuRadioGroupProps — documented for Open MAGO Kit API/type reference. */
 export interface ContextMenuRadioGroupProps extends ComponentProps<typeof Kobalte.RadioGroup> {}
 
+/** ContextMenuRadioItemProps — documented for Open MAGO Kit API/type reference. */
 export interface ContextMenuRadioItemProps extends ComponentProps<typeof Kobalte.RadioItem> {}
 
+/** ContextMenuCheckboxItemProps — documented for Open MAGO Kit API/type reference. */
 export interface ContextMenuCheckboxItemProps extends ComponentProps<typeof Kobalte.CheckboxItem> {}
 
+/** ContextMenuSubProps — documented for Open MAGO Kit API/type reference. */
 export interface ContextMenuSubProps extends ComponentProps<typeof Kobalte.Sub> {}
 
+/** ContextMenuSubTriggerProps — documented for Open MAGO Kit API/type reference. */
 export interface ContextMenuSubTriggerProps extends ComponentProps<typeof Kobalte.SubTrigger> {}
 
+/** ContextMenuSubContentProps — documented for Open MAGO Kit API/type reference. */
 export interface ContextMenuSubContentProps extends ComponentProps<typeof Kobalte.SubContent> {}
 
 function ContextMenuRoot(props: ContextMenuProps) {
@@ -320,6 +345,7 @@ function ContextMenuSubContent(props: ParentProps<ContextMenuSubContentProps>) {
   )
 }
 
+/** ContextMenu — documented for Open MAGO Kit API/type reference. */
 export const ContextMenu = Object.assign(ContextMenuRoot, {
   Trigger: ContextMenuTrigger,
   Icon: ContextMenuIcon,

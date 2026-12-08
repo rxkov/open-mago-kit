@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/selection.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { batch, createEffect, createMemo, on } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { ComposerControls } from "./adapter"
@@ -22,6 +28,7 @@ import { useConfiguredModel } from "@/providers/models/configured"
 import { useGlobal } from "@/runtime/server/runtime"
 import { composerModelLabelKey, composerModelLabels, composerProviderName } from "./model-label"
 
+/** createComposerControls — documented for Open MAGO Kit API/type reference. */
 export function createComposerControls(input: { model?: ModelSelection } = {}) {
   const local = useLocal()
   const sdk = useWorkspaceLocation()
@@ -130,6 +137,7 @@ export function createComposerControls(input: { model?: ModelSelection } = {}) {
   })
 }
 
+/** createComposerModelSelection — documented for Open MAGO Kit API/type reference. */
 export function createComposerModelSelection(input: {
   agent: () => { name: string; model?: ModelKey; variant?: string } | undefined
 }) {

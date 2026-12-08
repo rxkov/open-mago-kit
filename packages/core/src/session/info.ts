@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/info.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DateTime, Schema } from "effect"
 import { Model } from "@opencode/schema/model"
 import { Provider } from "@opencode/schema/provider"
@@ -10,6 +16,7 @@ import { Money } from "@opencode/schema/money"
 
 const decodeRevert = Schema.decodeUnknownSync(PersistedRevert)
 
+/** fromRow — documented for Open MAGO Kit API/type reference. */
 export function fromRow(row: typeof SessionTable.$inferSelect): SessionSchema.Info {
   return SessionSchema.Info.make({
     id: row.id,

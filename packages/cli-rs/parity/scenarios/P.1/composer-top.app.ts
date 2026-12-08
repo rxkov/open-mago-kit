@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/P.1/composer-top.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The session.composer.top slot (P.1, E.13b): the test plugin's line shows under the queued dock and above the
 // prompt, and stays above the composer when Down opens it and the dock hides. TS loads the plugin from
 // parity/plugins/slot as a local plugin; Rust registers its twin when OPENCODE_PARITY_PLUGIN is `slot`.

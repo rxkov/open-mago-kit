@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/services/remote-tunnel.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as RemoteTunnel from "./remote-tunnel"
 
 import type { OpenTunnelError } from "@opentunnel/client/effect"
@@ -12,6 +18,7 @@ import { EOL } from "os"
 // Holds the route for the life of the service. The SDK reconnects through network failures itself, so only
 // setup failures reach the retry here; a rejected token, failed certificate or unusable proxy (such as a
 // socks5:// `HTTPS_PROXY`, which the bridge cannot connect through) stops it for good.
+/** run — documented for Open MAGO Kit API/type reference. */
 export const run = Effect.fnUntraced(function* (input: {
   readonly route: string
   readonly target: string
@@ -49,6 +56,7 @@ export const run = Effect.fnUntraced(function* (input: {
 
 // A device without a tunnel creates its shared one here, in the foreground, because issuing the certificate
 // takes a while; the service then only attaches its route on start. An interrupted issuance resumes next time.
+/** ensure — documented for Open MAGO Kit API/type reference. */
 export const ensure = Effect.fnUntraced(function* () {
   const { OpenTunnelClient } = yield* Effect.promise(() => import("@opentunnel/client/effect"))
   return yield* Effect.gen(function* () {
@@ -66,6 +74,7 @@ export const ensure = Effect.fnUntraced(function* () {
 })
 
 // The tunnel hostname is persisted once the certificate is ready, so this is undefined until then.
+/** hostname — documented for Open MAGO Kit API/type reference. */
 export const hostname = Effect.fnUntraced(function* (route: string) {
   const { OpenTunnelStorage } = yield* Effect.promise(() => import("@opentunnel/client/effect"))
   const identity = yield* OpenTunnelStorage.xdg().load("default")

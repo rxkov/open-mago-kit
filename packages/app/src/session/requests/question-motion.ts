@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/requests/question-motion.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import { observeReducedMotion, prefersReducedMotion } from "@opencode/ui/motion"
 import { motionTuning } from "@opencode/ui/motion-tuning"

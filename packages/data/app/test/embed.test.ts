@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/test/embed.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { defaultShareOptions, type ShareCard } from "../src/share/card"
 import { embedSize, embedSnippet, embedUrl, packCard, readEmbed, unpackCard } from "../src/share/embed"

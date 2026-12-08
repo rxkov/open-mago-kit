@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/persistence.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Schema } from "effect"
 import { ModelState, ServerState } from "./persistence"

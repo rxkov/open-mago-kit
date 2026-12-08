@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/drizzle.config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineConfig } from "drizzle-kit"
 
 export default defineConfig({

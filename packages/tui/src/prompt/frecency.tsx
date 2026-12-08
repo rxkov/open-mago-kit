@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/prompt/frecency.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "path"
 import { onMount } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -7,8 +13,10 @@ import { appendText, readText, writeText } from "../util/persistence"
 
 type FrecencyEntry = { path: string; frequency: number; lastOpen: number }
 
+/** MAX_FRECENCY_ENTRIES — documented for Open MAGO Kit API/type reference. */
 export const MAX_FRECENCY_ENTRIES = 1000
 
+/** parseFrecency — documented for Open MAGO Kit API/type reference. */
 export function parseFrecency(text: string) {
   const latest = text
     .split("\n")
@@ -35,6 +43,7 @@ function calculateFrecency(entry?: { frequency: number; lastOpen: number }) {
   return entry.frequency / (1 + (Date.now() - entry.lastOpen) / 86400000)
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useFrecency, provider: FrecencyProvider } = createSimpleContext({
   name: "Frecency",
   init: () => {

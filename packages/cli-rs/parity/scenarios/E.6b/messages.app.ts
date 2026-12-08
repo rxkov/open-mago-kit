@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.6b/messages.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A compaction, a failed step, a step waiting to retry, and the revert banner after an undo (V08, V10, V11).
 import { defineApp, session, user } from "../../lib/app"
 

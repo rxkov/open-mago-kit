@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/script/dev.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { $ } from "bun"
 import { Database } from "bun:sqlite"
 import { Option, Schema } from "effect"

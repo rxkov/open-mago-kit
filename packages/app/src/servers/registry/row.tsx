@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/src/servers/registry/row.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Icon } from "@opencode/ui/icon"
 import { Loader } from "@opencode/ui/loader"
 import { useLanguage } from "@/runtime/i18n/language"
 import { Match, Switch } from "solid-js"
 import { selectServerIndicator, type ServerHealth } from "@/runtime/server/health-machine"
 
+/** ServerHealthIndicator — documented for Open MAGO Kit API/type reference. */
 export function ServerHealthIndicator(props: { health?: ServerHealth }) {
   const language = useLanguage()
   const indicator = () => selectServerIndicator(props.health)

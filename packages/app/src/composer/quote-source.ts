@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/quote-source.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createStore } from "solid-js/store"
 import { selectQuoteHighlightKey } from "./quote-comment-machine"
 import type { ComposerStore, TimelineQuoteSource } from "./schema"
@@ -5,6 +11,7 @@ import type { ComposerStore, TimelineQuoteSource } from "./schema"
 /** App-only source coordinates, persisted with drafts but never included in requests. */
 export type QuoteSource = TimelineQuoteSource
 
+/** createComposerQuoteSource — documented for Open MAGO Kit API/type reference. */
 export function createComposerQuoteSource(
   draft?: {
     get: () => ComposerStore["quoteSources"]

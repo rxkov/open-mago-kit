@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/core/drawing.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { BorderChars, type BorderCharacters } from "@opentui/core"
 import {
   directionBetween,
@@ -7,10 +13,14 @@ import {
   type DiagramPoint,
 } from "./geometry.js"
 
+/** DiagramLineCornerStyle — documented for Open MAGO Kit API/type reference. */
 export type DiagramLineCornerStyle = "square" | "rounded"
+/** DiagramLineStyle — documented for Open MAGO Kit API/type reference. */
 export type DiagramLineStyle = "single" | "heavy" | "dashed"
+/** DiagramArrowHeadStyle — documented for Open MAGO Kit API/type reference. */
 export type DiagramArrowHeadStyle = "filled" | "line"
 
+/** DiagramDiamondCharacters — documented for Open MAGO Kit API/type reference. */
 export interface DiagramDiamondCharacters {
   topLeft: string
   topRight: string
@@ -28,9 +38,11 @@ export interface DiagramDiamondCharacters {
   horizontal: string
 }
 
+/** DIAGRAM_ARROW_HEADS — documented for Open MAGO Kit API/type reference. */
 export const DIAGRAM_ARROW_HEADS = new Set(["▶", "◀", "▼", "▲", "→", "←", "↓", "↑"])
 const HEAVY_LINE_GLYPHS = new Set(Object.values(BorderChars.heavy))
 
+/** DIAGRAM_DIAMOND_CHARS — documented for Open MAGO Kit API/type reference. */
 export const DIAGRAM_DIAMOND_CHARS = {
   topLeft: "╭",
   topRight: "╮",
@@ -48,6 +60,7 @@ export const DIAGRAM_DIAMOND_CHARS = {
   horizontal: "─",
 } as const satisfies DiagramDiamondCharacters
 
+/** diagramDiamondCharactersFromBorder — documented for Open MAGO Kit API/type reference. */
 export function diagramDiamondCharactersFromBorder(chars: BorderCharacters): DiagramDiamondCharacters {
   return {
     topLeft: chars.topLeft,
@@ -113,6 +126,7 @@ function lineDirections(char: string): readonly DiagramDirection[] | undefined {
   }
 }
 
+/** diagramLineGlyph — documented for Open MAGO Kit API/type reference. */
 export function diagramLineGlyph(
   directions: ReadonlySet<DiagramDirection>,
   cornerStyle: DiagramLineCornerStyle = "square",
@@ -160,6 +174,7 @@ function segmentGlyph(direction: DiagramDirection, lineStyle: DiagramLineStyle |
   return diagramLineGlyph(directions, "square", lineStyle === "heavy" ? "heavy" : "single")
 }
 
+/** mergeDiagramLineGlyph — documented for Open MAGO Kit API/type reference. */
 export function mergeDiagramLineGlyph(
   existing: string,
   incoming: string,
@@ -176,6 +191,7 @@ export function mergeDiagramLineGlyph(
   )
 }
 
+/** diagramArrowHead — documented for Open MAGO Kit API/type reference. */
 export function diagramArrowHead(direction: DiagramDirection, style: DiagramArrowHeadStyle = "filled"): string {
   if (style === "line") {
     if (direction === "right") return "→"
@@ -190,6 +206,7 @@ export function diagramArrowHead(direction: DiagramDirection, style: DiagramArro
   return "▼"
 }
 
+/** diagramArrowHeadBetween — documented for Open MAGO Kit API/type reference. */
 export function diagramArrowHeadBetween(
   from: DiagramPoint,
   to: DiagramPoint,
@@ -199,6 +216,7 @@ export function diagramArrowHeadBetween(
   return direction ? diagramArrowHead(direction, style) : diagramArrowHead("right", style)
 }
 
+/** drawDiagramFrame — documented for Open MAGO Kit API/type reference. */
 export function drawDiagramFrame(
   bounds: DiagramBounds,
   chars: BorderCharacters,
@@ -218,12 +236,14 @@ export function drawDiagramFrame(
   }
 }
 
+/** fillDiagramFrameInterior — documented for Open MAGO Kit API/type reference. */
 export function fillDiagramFrameInterior(bounds: DiagramBounds, setCell: (x: number, y: number) => void): void {
   for (let y = bounds.top + 1; y < bounds.top + bounds.height - 1; y++) {
     for (let x = bounds.left + 1; x < bounds.left + bounds.width - 1; x++) setCell(x, y)
   }
 }
 
+/** drawDiagramDiamond — documented for Open MAGO Kit API/type reference. */
 export function drawDiagramDiamond(
   bounds: DiagramBounds,
   setCell: (x: number, y: number, char: string) => void,
@@ -265,6 +285,7 @@ export function drawDiagramDiamond(
   setCell(capRight, bottom, chars.bottomRight)
 }
 
+/** drawOrthogonalPath — documented for Open MAGO Kit API/type reference. */
 export function drawOrthogonalPath(
   points: readonly DiagramPoint[],
   setCell: (x: number, y: number, char: string) => void,

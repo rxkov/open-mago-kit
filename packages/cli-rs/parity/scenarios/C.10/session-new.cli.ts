@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/session-new.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `-s ses_named` that the server does not know: the session is created with that ID.
 import { defineCli } from "../../cli/run"
 import { server, textStep } from "./fixture"

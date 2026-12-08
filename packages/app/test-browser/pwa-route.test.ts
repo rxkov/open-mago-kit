@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/pwa-route.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, expect, test } from "bun:test"
 import { MemoryRouter, createMemoryHistory } from "@solidjs/router"
 import { createComponent, render } from "solid-js/web"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/perf/stream.bench.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A reply streaming into a long session: 160 markdown deltas (bold text, tables, code fences) at 40 a second, from a
 // server that never waits for the renderer. Per-delta cost that grows with the reply or the history shows up here.
 import { bench, web, type Case, type Page } from "@hona/strobe"

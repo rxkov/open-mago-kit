@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/mini/catalog.shared.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, mock, spyOn, test } from "bun:test"
 import { OpenCode } from "@opencode/client/promise"
 import { loadRunReferences, runProviders } from "../../src/mini/catalog.shared"

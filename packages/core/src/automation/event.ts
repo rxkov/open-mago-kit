@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/automation/event.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as AutomationEvent from "./event.js"
 
 import type { Automation } from "@opencode/schema/automation"
@@ -5,7 +11,9 @@ import { Effect, Stream } from "effect"
 import { LocationLifecycle } from "../location-lifecycle.js"
 import { Mcp } from "../mcp/index.js"
 
+/** Message — documented for Open MAGO Kit API/type reference. */
 export type Message = Extract<Mcp.EventUpdate, { type: "event" }>
+/** input — documented for Open MAGO Kit API/type reference. */
 export const input = (message: Message) => ({
   id: message.event.eventId,
   timestamp: message.event.timestamp,
@@ -20,6 +28,7 @@ export const check = Effect.fnUntraced(function* (trigger: Automation.Event) {
   yield* events.check({ name: trigger.event, arguments: trigger.args })
 })
 
+/** follow — documented for Open MAGO Kit API/type reference. */
 export const follow = Effect.fnUntraced(function* (trigger: Automation.Event, position?: Mcp.EventPosition) {
   const mcp = yield* Mcp.Service
   const lifecycle = yield* LocationLifecycle.Service

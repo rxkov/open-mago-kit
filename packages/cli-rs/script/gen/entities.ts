@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/gen/entities.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Generates strict HTML named references from the packed trie in `entities`, checking each name against its decoder.
 import { createRequire } from "node:module"
 

@@ -1,4 +1,10 @@
 /**
+ * @file packages/core/src/tool/plugin/write.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Model-facing file-write leaf. Relative paths resolve within the active
  * Location. Absolute paths inside that Location are accepted, while explicit
  * absolute external paths retain mutation capability through a separate
@@ -14,9 +20,11 @@ import { ConfigEntryObserver } from "../../config/plugin/entry-observer.js"
 import { FileWrite } from "../../file-write.js"
 import { Flag } from "../../flag.js"
 
+/** name — documented for Open MAGO Kit API/type reference. */
 export const name = "write"
 
 // TODO: Revisit whether model-facing mutation schemas should prefer absolute `filePath` naming for trained-in compatibility after evaluating model behavior.
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = Schema.Struct({
   path: Schema.String.annotate({
     description: "Path to the file to write to",
@@ -24,7 +32,9 @@ export const Input = Schema.Struct({
   content: Schema.String.annotate({ description: "Content to write to the file" }),
 })
 
+/** Output — documented for Open MAGO Kit API/type reference. */
 export const Output = Schema.String
+/** Output — documented for Open MAGO Kit API/type reference. */
 export type Output = typeof Output.Type
 
 /** Deferred write UX integrations remain visible at the model-facing seam. */
@@ -32,6 +42,7 @@ export type Output = typeof Output.Type
 // TODO: Add snapshots / undo after design exists.
 // TODO: Add LSP notification and diagnostics after LSP runtime exists.
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.write",
   effect: Effect.fn("WriteTool.Plugin")(function* (ctx: Context) {

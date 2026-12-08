@@ -1,11 +1,19 @@
+/**
+ * @file packages/ai/src/providers/amazon-bedrock.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ProviderPackage } from "../provider-package.js"
 import { ProviderConfigurationError, ProviderID, type ModelID, type RequestOptions } from "../schema/index.js"
 import * as BedrockConverse from "../protocols/bedrock-converse.js"
 import type { BedrockCredentials } from "../protocols/bedrock-converse.js"
 import { BedrockAuth } from "../protocols/utils/bedrock-auth.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("amazon-bedrock")
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = RequestOptions & {
   /** Bedrock API key. Falls back to `AWS_BEARER_TOKEN_BEDROCK`; bearer auth takes precedence over SigV4. */
   readonly apiKey?: string
@@ -23,6 +31,7 @@ export type Config = RequestOptions & {
   readonly providerOptions?: BedrockConverse.OptionsInput
 }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = ProviderPackage.Settings &
   BedrockConverse.OptionsInput & {
     readonly apiKey?: string
@@ -33,6 +42,7 @@ export type Settings = ProviderPackage.Settings &
     readonly region?: string
     readonly topP?: number
   }
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [BedrockConverse.route]
 
 const bedrockBaseURL = (region: string) => `https://bedrock-runtime.${region}.amazonaws.com`
@@ -53,6 +63,7 @@ const configuredRoute = (input: Config) => {
   })
 }
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   const route = configuredRoute(input)
   return {
@@ -62,7 +73,9 @@ export const configure = (input: Config = {}) => {
   }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = configure()
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, BedrockConverse.OptionsInput> = (
   modelID,
   { apiKey, auth, baseURL, credentials, profile, region, topP, headers, body, ...providerOptions }: Settings = {},

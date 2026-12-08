@@ -1,4 +1,11 @@
+/**
+ * @file packages/ai/src/public.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export { isContextOverflow, isContextOverflowFailure, isRetryable } from "./provider-error.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export {
   ProtocolID,
   RouteID,
@@ -89,6 +96,7 @@ export {
   AIErrorReason,
   AIError,
 } from "./schema/index.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type {
   BaseRequest,
   ContentPartInput,
@@ -108,7 +116,9 @@ export type {
   TransportOptions,
   UsageInput,
 } from "./schema/index.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { ImageAspectRatio, ImageEvent, ImageModel, ImageModelSchema, ImageResponse } from "./image.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type {
   ImageJob,
   ImageModelOptions,
@@ -119,7 +129,9 @@ export type {
   ImageRoute,
   ImageStatus,
 } from "./image.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { VideoAspectRatio, VideoDuration, VideoModel, VideoModelSchema, VideoResponse } from "./video.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type {
   VideoJob,
   VideoModelOptions,
@@ -130,6 +142,7 @@ export type {
   VideoRoute,
   VideoStatus,
 } from "./video.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export {
   ChoiceAnswer,
   ChoiceQuestion,
@@ -152,6 +165,7 @@ export {
   ScoreAnswer,
   ScoreQuestion,
 } from "./decision.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type {
   AnswerFor,
   AnswersFor,
@@ -166,7 +180,9 @@ export type {
   DecisionResponseFor,
   DecisionModelRoute,
 } from "./decision.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { EmbeddingModel, EmbeddingModelSchema, EmbeddingResponse, EmbeddingUsage, EmbeddingValue } from "./embedding.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type {
   EmbeddingInputType,
   EmbeddingModelOptions,
@@ -176,7 +192,9 @@ export type {
   EmbeddingRequestInput,
   EmbeddingValueInput,
 } from "./embedding.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Media } from "./media.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type {
   AwaitOptions as GenerationAwaitOptions,
   Event as GenerationEvent,
@@ -186,6 +204,7 @@ export type {
   Snapshot as GenerationSnapshot,
   Status as GenerationStatus,
 } from "./generation.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type {
   ExecutableTool,
   Tool,
@@ -199,6 +218,9 @@ export type {
   ToolSchema,
   ToolToModelOutput,
 } from "./tool.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { LLM } from "./llm.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { LLMLoopInput, LLMRequestInput } from "./llm.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { HttpHandler, HttpMiddleware } from "./route/executor-service.js"

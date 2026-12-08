@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-cache-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type MarkdownCacheEntry = {
   raw: string
   src?: string
@@ -5,6 +11,7 @@ export type MarkdownCacheEntry = {
   html: string
 }
 
+/** RunningParseJob — documented for Open MAGO Kit API/type reference. */
 export type RunningParseJob = {
   readonly jobId: number
   readonly raw: string
@@ -13,6 +20,7 @@ export type RunningParseJob = {
   readonly consumers: readonly number[]
 }
 
+/** RunningKeyState — documented for Open MAGO Kit API/type reference. */
 export type RunningKeyState = {
   /** The source this key last asked for. Only a job for it may fill the cache; older jobs still settle their consumers. */
   readonly targetSrc: string
@@ -36,6 +44,7 @@ export type MarkdownCacheState =
       readonly consumerJobs: ReadonlyMap<number, number>
     })
 
+/** MarkdownCacheEvent — documented for Open MAGO Kit API/type reference. */
 export type MarkdownCacheEvent =
   /** A cached or freshly parsed entry for `key` now shows `src`. */
   | { readonly type: "cache.touched"; readonly key: string; readonly src: string }
@@ -51,10 +60,12 @@ export type MarkdownCacheEvent =
   | { readonly type: "parse.succeeded"; readonly jobId: number; readonly entry: MarkdownCacheEntry }
   | { readonly type: "parse.failed"; readonly jobId: number; readonly error: Error }
 
+/** MarkdownCacheRejectReason — documented for Open MAGO Kit API/type reference. */
 export type MarkdownCacheRejectReason =
   | { readonly kind: "disposed" }
   | { readonly kind: "error"; readonly error: Error }
 
+/** MarkdownCacheEffect — documented for Open MAGO Kit API/type reference. */
 export type MarkdownCacheEffect =
   | { readonly type: "start-parse"; readonly jobId: number; readonly raw: string; readonly src: string }
   | { readonly type: "abort-parse"; readonly jobId: number }
@@ -66,6 +77,7 @@ export type MarkdownCacheEffect =
       readonly reason: MarkdownCacheRejectReason
     }
 
+/** MarkdownCacheTransition — documented for Open MAGO Kit API/type reference. */
 export type MarkdownCacheTransition = {
   readonly state: MarkdownCacheState
   readonly effects: readonly MarkdownCacheEffect[]
@@ -73,6 +85,7 @@ export type MarkdownCacheTransition = {
 
 type Running = Extract<MarkdownCacheState, { status: "running" }>
 
+/** INITIAL_MARKDOWN_CACHE_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_MARKDOWN_CACHE_STATE: MarkdownCacheState = Object.freeze({
   status: "idle",
   issuedJobs: 0,
@@ -84,6 +97,7 @@ const DISPOSED: MarkdownCacheRejectReason = Object.freeze({ kind: "disposed" })
 
 const EMPTY = new Map<never, never>()
 
+/** transitionMarkdownCache — documented for Open MAGO Kit API/type reference. */
 export function transitionMarkdownCache(state: MarkdownCacheState, event: MarkdownCacheEvent): MarkdownCacheTransition {
   if (event.type === "render.requested") return render(state, event)
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-open.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { batch, createEffect, createMemo, createResource, createSignal, onCleanup, Show } from "solid-js"
 import type { OpenCodeEvent, SessionInfo } from "@opencode/client"
 import path from "path"
@@ -25,6 +31,7 @@ import { Spinner } from "./spinner"
 import { projectName } from "../util/project"
 
 const RECENT_LIMIT = 8
+/** DialogOpenKey — documented for Open MAGO Kit API/type reference. */
 export const DialogOpenKey = Symbol("DialogOpen")
 
 type OpenTarget =
@@ -35,6 +42,7 @@ type OpenView = { type: "projects" } | { type: "worktrees"; projectID: string }
 
 type OpenSelection = { view: OpenView; filter: string; selected?: OpenTarget }
 
+/** DialogOpen — documented for Open MAGO Kit API/type reference. */
 export function DialogOpen(props: { sessions: SessionInfo[]; onLoad: (sessions: SessionInfo[]) => void }) {
   const dialog = useDialog()
   const route = useRoute()
@@ -485,6 +493,7 @@ export function DialogOpen(props: { sessions: SessionInfo[]; onLoad: (sessions: 
   )
 }
 
+/** moveOpenSession — documented for Open MAGO Kit API/type reference. */
 export function moveOpenSession(session: SessionInfo, event: Extract<OpenCodeEvent, { type: "session.moved" }>) {
   return {
     ...session,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/session-activity-elapsed.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, mock, test } from "bun:test"
 import { dict } from "@opencode/ui/i18n/en"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/prompt/parse.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function parseFileLineRange(input: string) {
   const hash = input.lastIndexOf("#")
   if (hash <= 0) return { base: input }
@@ -10,10 +16,12 @@ export function parseFileLineRange(input: string) {
   return { base: input.slice(0, hash), lineRange: { startLine, endLine } }
 }
 
+/** stripFileLineRange — documented for Open MAGO Kit API/type reference. */
 export function stripFileLineRange(input: string) {
   return parseFileLineRange(input).base
 }
 
+/** parseSlashHead — documented for Open MAGO Kit API/type reference. */
 export function parseSlashHead(text: string, separator = /[ \t\n]/) {
   if (!text.startsWith("/")) return
 

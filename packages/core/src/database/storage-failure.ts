@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/storage-failure.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as StorageFailure from "./storage-failure.js"
 
 import { resultCode } from "#sqlite"

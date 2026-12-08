@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/docs-variants.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* Docs content variants: five Design mode options per docs component (Settings › docsVariants,
    settings.ts), shown side by side on /dev/docs-components and applied on every docs page. Option 1
    is the style the docs have today, so it has no rules here. Each option is one block, keyed by the

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/capture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Why the window cannot draw the tab's next frame, so a screenshot would never finish. */
 export type Undrawable = "minimized" | "hidden" | "stalled"
 
@@ -151,6 +157,7 @@ const causes: Record<Exclude<Undrawable, "stalled">, string> = {
   hidden: "OpenCode is hidden, so the system does not draw this tab.",
 }
 
+/** undrawableMessage — documented for Open MAGO Kit API/type reference. */
 export function undrawableMessage(reason: Undrawable, deadline = CAPTURE_DEADLINE_MS) {
   if (reason === "stalled") return `No fresh frame of this tab arrived within ${deadline / 1000} seconds. No cached screenshot was returned. Check that the page has finished navigating and is responsive before retrying.`
 

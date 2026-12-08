@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.1/replay-limit-zero.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `--replay-limit 0` is rejected before anything is drawn.
 import { definePty } from "../../pty/run"
 

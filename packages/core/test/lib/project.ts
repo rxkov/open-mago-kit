@@ -1,9 +1,16 @@
+/**
+ * @file packages/core/test/lib/project.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Database } from "@opencode/core/database/database"
 import { Project } from "@opencode/core/project"
 import { upsertProject } from "@opencode/core/project/sql"
 import { makeGlobalNode } from "@opencode/util/effect/app-node"
 import { Effect, Layer } from "effect"
 
+/** globalProjectNode — documented for Open MAGO Kit API/type reference. */
 export const globalProjectNode = makeGlobalNode({
   service: Project.Service,
   layer: Layer.effect(

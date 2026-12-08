@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/H.4/drive.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // H.4 proof: sends the same simulation UI requests to the TS and the Rust `OPENCODE_DRIVE` endpoints, checks
 // every response against the protocol schema (`packages/protocol/src/simulation.ts`), and compares the captures.
 //

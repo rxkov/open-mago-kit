@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/fixture/frame.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { CodeRenderable, type Renderable } from "@opentui/core"
 import type { TestRendererSetup, TestWaitForOptions } from "@opentui/core/testing"
 
@@ -5,6 +11,7 @@ import type { TestRendererSetup, TestWaitForOptions } from "@opentui/core/testin
 // not tied to frames, so a plain waitForFrame can spend its whole pass budget while text is still
 // pending on a loaded runner. Awaiting in-flight highlights inside the predicate keeps the passes
 // for render-driven work.
+/** waitForHighlightedFrame — documented for Open MAGO Kit API/type reference. */
 export function waitForHighlightedFrame(
   setup: Pick<TestRendererSetup, "renderer" | "waitForFrame">,
   predicate: (frame: string) => boolean,

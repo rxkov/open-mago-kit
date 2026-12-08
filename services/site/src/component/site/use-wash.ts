@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/use-wash.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, onCleanup, onMount } from "solid-js"
 import { onEntrance, washColumns } from "./reveal"
 

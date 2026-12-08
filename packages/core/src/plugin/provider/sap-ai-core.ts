@@ -1,9 +1,16 @@
+/**
+ * @file packages/core/src/plugin/provider/sap-ai-core.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { define } from "@opencode/plugin/effect/plugin"
 import { Npm } from "@opencode/util/npm"
 import { Provider } from "../../provider.js"
 import { loadSDKFactory } from "./sdk-factory.js"
 
+/** SapAICorePlugin — documented for Open MAGO Kit API/type reference. */
 export const SapAICorePlugin = define({
   id: "opencode.provider.sap.ai.core",
   effect: Effect.fn(function* (ctx) {

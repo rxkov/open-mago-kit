@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/public/oc-theme-preload.js
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 ;
 
 (function () {

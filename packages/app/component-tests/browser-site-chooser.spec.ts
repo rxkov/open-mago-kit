@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/browser-site-chooser.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Locator, Page } from "@playwright/test"
 import { expect, sourceURL, story } from "../../stories/playwright/story"
 

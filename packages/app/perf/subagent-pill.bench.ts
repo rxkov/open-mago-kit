@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/perf/subagent-pill.bench.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Scrolling the background activity menu with 20 long-running subagents open, both quiet and while the parent
 // session streams tool progress and child sessions update in the background.
 import { bench, web } from "@hona/strobe"

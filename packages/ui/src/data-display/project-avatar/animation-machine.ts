@@ -1,18 +1,29 @@
 /**
+ * @file packages/ui/src/data-display/project-avatar/animation-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * A hovered generated avatar's animation. It runs once per frame, so it never allocates: every state and transition is
  * a frozen module singleton, events are reused by the driver, and the continuous time lives in an `AvatarClock` that
  * only `transitionAvatarAnimation` writes.
  */
 
 // The animation starts once the pointer rests on the avatar's row, so passing over a list does no drawing.
+/** AVATAR_REST_MS — documented for Open MAGO Kit API/type reference. */
 export const AVATAR_REST_MS = 150
 
+/** AVATAR_MAX_STEP_S — documented for Open MAGO Kit API/type reference. */
 export const AVATAR_MAX_STEP_S = 0.1
 
+/** AVATAR_DECAY_BASE — documented for Open MAGO Kit API/type reference. */
 export const AVATAR_DECAY_BASE = 0.002
 
+/** AVATAR_SETTLE_EPSILON — documented for Open MAGO Kit API/type reference. */
 export const AVATAR_SETTLE_EPSILON = 0.01
 
+/** AvatarAnimationState — documented for Open MAGO Kit API/type reference. */
 export type AvatarAnimationState =
   | { readonly status: "static" }
   /** Hovered, waiting out the rest delay before the first animated frame. */
@@ -22,12 +33,14 @@ export type AvatarAnimationState =
   | { readonly status: "easing" }
   | { readonly status: "disposed" }
 
+/** AvatarClock — documented for Open MAGO Kit API/type reference. */
 export type AvatarClock = {
   entered: number
   last: number
   time: number
 }
 
+/** AvatarAnimationEvent — documented for Open MAGO Kit API/type reference. */
 export type AvatarAnimationEvent =
   | { readonly type: "pointer.entered"; now: number; reduced: boolean }
   | { readonly type: "pointer.left" }
@@ -36,8 +49,10 @@ export type AvatarAnimationEvent =
   | { readonly type: "refresh" }
   | { readonly type: "disposed" }
 
+/** AvatarAnimationEffect — documented for Open MAGO Kit API/type reference. */
 export type AvatarAnimationEffect = "none" | "paint-static" | "paint-frame"
 
+/** AvatarAnimationTransition — documented for Open MAGO Kit API/type reference. */
 export type AvatarAnimationTransition = {
   readonly state: AvatarAnimationState
   readonly effect: AvatarAnimationEffect
@@ -53,6 +68,7 @@ const EASING: AvatarAnimationState = Object.freeze({ status: "easing" })
 
 const DISPOSED: AvatarAnimationState = Object.freeze({ status: "disposed" })
 
+/** INITIAL_AVATAR_ANIMATION_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_AVATAR_ANIMATION_STATE = STATIC
 
 const EFFECTS: readonly AvatarAnimationEffect[] = ["none", "paint-static", "paint-frame"]
@@ -67,16 +83,21 @@ const TRANSITIONS = new Map(
 const to = (state: AvatarAnimationState, effect: AvatarAnimationEffect): AvatarAnimationTransition =>
   TRANSITIONS.get(state)!.get(effect)!
 
+/** AVATAR_POINTER_LEFT — documented for Open MAGO Kit API/type reference. */
 export const AVATAR_POINTER_LEFT: AvatarAnimationEvent = Object.freeze({ type: "pointer.left" })
 
+/** AVATAR_REFRESH — documented for Open MAGO Kit API/type reference. */
 export const AVATAR_REFRESH: AvatarAnimationEvent = Object.freeze({ type: "refresh" })
 
+/** AVATAR_DISPOSED — documented for Open MAGO Kit API/type reference. */
 export const AVATAR_DISPOSED: AvatarAnimationEvent = Object.freeze({ type: "disposed" })
 
+/** createAvatarClock — documented for Open MAGO Kit API/type reference. */
 export function createAvatarClock(): AvatarClock {
   return { entered: 0, last: 0, time: 0 }
 }
 
+/** transitionAvatarAnimation — documented for Open MAGO Kit API/type reference. */
 export function transitionAvatarAnimation(
   state: AvatarAnimationState,
   clock: AvatarClock,
@@ -167,6 +188,7 @@ export function selectAvatarRunning(state: AvatarAnimationState) {
   return state === RESTING || state === ANIMATING || state === EASING
 }
 
+/** selectAvatarPaintTime — documented for Open MAGO Kit API/type reference. */
 export function selectAvatarPaintTime(state: AvatarAnimationState, clock: Readonly<AvatarClock>) {
   return state === ANIMATING || state === EASING ? clock.time : 0
 }

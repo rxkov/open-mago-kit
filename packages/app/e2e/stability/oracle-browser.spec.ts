@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/stability/oracle-browser.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "@playwright/test"
 import {
   analyzeVisualObservations,

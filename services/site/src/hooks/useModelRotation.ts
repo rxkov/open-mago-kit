@@ -1,7 +1,14 @@
+/**
+ * @file services/site/src/hooks/useModelRotation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
 
+/** GoModel — documented for Open MAGO Kit API/type reference. */
 export interface GoModel {
   id: string;
   name: string;
@@ -23,6 +30,7 @@ const FREE_MODELS: GoModel[] = [
 
 let modelIndex = 0;
 
+/** useModelRotation — documented for Open MAGO Kit API/type reference. */
 export function useModelRotation(
   initialModelId: string = "beam-free"
 ): {
@@ -67,4 +75,5 @@ export function useModelRotation(
   };
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { FREE_MODELS };

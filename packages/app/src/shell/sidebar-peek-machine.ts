@@ -1,20 +1,32 @@
+/**
+ * @file packages/app/src/shell/sidebar-peek-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // How long the pointer rests before the sidebar peeks, in ms. The edge stays quick: it's crossed in a frame or two and
 // rarely by accident. The toggle waits longer, because the header row is crossed far more often on the way to the
 // breadcrumb or the traffic lights, and a peek there should only open when the pointer means to rest on it.
+/** SIDEBAR_PEEK_DWELL_MS — documented for Open MAGO Kit API/type reference. */
 export const SIDEBAR_PEEK_DWELL_MS = Object.freeze({ edge: 40, toggle: 500 })
 
 // How long the pointer may stray past the sidebar and toggle before the peek closes.
+/** SIDEBAR_PEEK_GRACE_MS — documented for Open MAGO Kit API/type reference. */
 export const SIDEBAR_PEEK_GRACE_MS = 100
 
 // How often an open peek rereads the pointer when nothing moves, as when the pointer left the window.
+/** SIDEBAR_PEEK_WATCH_MS — documented for Open MAGO Kit API/type reference. */
 export const SIDEBAR_PEEK_WATCH_MS = 150
 
 // Bounded fallback for the slide out, when frames stop arriving, as in a hidden tab.
+/** SIDEBAR_PEEK_LEAVE_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const SIDEBAR_PEEK_LEAVE_TIMEOUT_MS = 800
 
 // Bounded fallback for a dock from a peek, when the docked sidebar's flight never reports that it landed.
+/** SIDEBAR_PEEK_HANDOFF_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const SIDEBAR_PEEK_HANDOFF_TIMEOUT_MS = 1_000
 
+/** SidebarPeekTrigger — documented for Open MAGO Kit API/type reference. */
 export type SidebarPeekTrigger = "edge" | "toggle"
 
 /**
@@ -30,6 +42,7 @@ export type SidebarPeekState =
   | { readonly status: "handing-off"; readonly attempt: number }
   | { readonly status: "disposed" }
 
+/** SidebarPeekEvent — documented for Open MAGO Kit API/type reference. */
 export type SidebarPeekEvent =
   /**
    * A pointer move, wheel, scroll, window exit or watch tick. `canStartEdge`: the pointer rests in the start edge's
@@ -57,6 +70,7 @@ export type SidebarPeekEvent =
   | { readonly type: "disabled" }
   | { readonly type: "disposed" }
 
+/** SidebarPeekEffect — documented for Open MAGO Kit API/type reference. */
 export type SidebarPeekEffect =
   | {
       readonly type: "dwell.start"
@@ -79,8 +93,10 @@ export type SidebarPeekEffect =
   /** Stops the slide, and paints the sidebar as no longer peeking. */
   | { readonly type: "peek.reset" }
 
+/** INITIAL_SIDEBAR_PEEK_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_SIDEBAR_PEEK_STATE: SidebarPeekState = Object.freeze({ status: "idle", attempt: 0 })
 
+/** DISPOSED_SIDEBAR_PEEK_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_SIDEBAR_PEEK_STATE: SidebarPeekState = Object.freeze({ status: "disposed" })
 
 // Every pointer move dispatches one of these, so sampling allocates nothing.
@@ -95,32 +111,44 @@ const TOGGLE_ENTER_READY: SidebarPeekEvent = Object.freeze({ type: "toggle.enter
 
 const TOGGLE_ENTER_BLOCKED: SidebarPeekEvent = Object.freeze({ type: "toggle.enter", canPeek: false })
 
+/** PEEK_TOGGLE_LEAVE_EVENT — documented for Open MAGO Kit API/type reference. */
 export const PEEK_TOGGLE_LEAVE_EVENT: SidebarPeekEvent = Object.freeze({ type: "toggle.leave" })
 
+/** PEEK_INTERRUPT_EVENT — documented for Open MAGO Kit API/type reference. */
 export const PEEK_INTERRUPT_EVENT: SidebarPeekEvent = Object.freeze({ type: "interrupt" })
 
+/** PEEK_ESCAPE_EVENT — documented for Open MAGO Kit API/type reference. */
 export const PEEK_ESCAPE_EVENT: SidebarPeekEvent = Object.freeze({ type: "escape" })
 
+/** PEEK_BLUR_EVENT — documented for Open MAGO Kit API/type reference. */
 export const PEEK_BLUR_EVENT: SidebarPeekEvent = Object.freeze({ type: "blur" })
 
+/** PEEK_FOCUS_LEFT_EVENT — documented for Open MAGO Kit API/type reference. */
 export const PEEK_FOCUS_LEFT_EVENT: SidebarPeekEvent = Object.freeze({ type: "focus.left" })
 
+/** PEEK_DOCK_OPENED_EVENT — documented for Open MAGO Kit API/type reference. */
 export const PEEK_DOCK_OPENED_EVENT: SidebarPeekEvent = Object.freeze({ type: "dock.opened" })
 
+/** PEEK_DOCK_CLOSED_EVENT — documented for Open MAGO Kit API/type reference. */
 export const PEEK_DOCK_CLOSED_EVENT: SidebarPeekEvent = Object.freeze({ type: "dock.closed" })
 
+/** PEEK_DISABLED_EVENT — documented for Open MAGO Kit API/type reference. */
 export const PEEK_DISABLED_EVENT: SidebarPeekEvent = Object.freeze({ type: "disabled" })
 
+/** PEEK_DISPOSED_EVENT — documented for Open MAGO Kit API/type reference. */
 export const PEEK_DISPOSED_EVENT: SidebarPeekEvent = Object.freeze({ type: "disposed" })
 
+/** samplePointerEvent — documented for Open MAGO Kit API/type reference. */
 export function samplePointerEvent(canStartEdge: boolean, keepOpen: boolean) {
   return SAMPLES[(canStartEdge ? 2 : 0) + (keepOpen ? 1 : 0)]!
 }
 
+/** toggleEnterEvent — documented for Open MAGO Kit API/type reference. */
 export function toggleEnterEvent(canPeek: boolean) {
   return canPeek ? TOGGLE_ENTER_READY : TOGGLE_ENTER_BLOCKED
 }
 
+/** transitionSidebarPeek — documented for Open MAGO Kit API/type reference. */
 export function transitionSidebarPeek(state: SidebarPeekState, event: SidebarPeekEvent): SidebarPeekState {
   if (state.status === "disposed") return state
 

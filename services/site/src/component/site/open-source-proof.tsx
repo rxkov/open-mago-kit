@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/open-source-proof.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./open-source-proof.css"
 import { createEffect, createUniqueId, For, on, onMount, Show } from "solid-js"
 import { config } from "~/config"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/session-index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 import { rawTime } from "./data"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.4/paste-click.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A click on a `[Pasted ~5 lines]` label expands it in place and selects nothing (`expandPastedText`, whose
 // mouse-down handler prevents the default). The release lands on the expanded text and copies nothing, and the next
 // key types at the cursor, after the pasted text.

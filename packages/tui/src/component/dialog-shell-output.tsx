@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-shell-output.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TextAttributes, type ScrollBoxRenderable } from "@opentui/core"
 import { useTerminalDimensions } from "@opentui/solid"
 import { isShellNotFoundError, type LocationRef, type ShellInfo } from "@opencode/client"
@@ -14,6 +20,7 @@ import { useToast } from "../ui/toast"
 
 const PAGE_BYTES = 64 * 1024
 
+/** DialogShellOutput — documented for Open MAGO Kit API/type reference. */
 export function DialogShellOutput(props: { shell: ShellInfo; location: LocationRef }) {
   const client = useClient()
   const dialog = useDialog()

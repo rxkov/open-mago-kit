@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/file-media.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PresentationFileContent } from "../file-presentation"
 import { createEffect, createMemo, createSignal, Match, on, onCleanup, Show, Switch, untrack, type JSX } from "solid-js"
 import { useI18n } from "@opencode/ui/context/i18n"
@@ -18,6 +24,7 @@ import {
   svgTextFromValue,
 } from "../pierre/media"
 
+/** FileMediaOptions — documented for Open MAGO Kit API/type reference. */
 export type FileMediaOptions = {
   mode?: "auto" | "off"
   path?: string
@@ -38,6 +45,7 @@ function mediaValue(cfg: FileMediaOptions, mode: "image" | "audio") {
   return cfg.after ?? cfg.before
 }
 
+/** FileMedia — documented for Open MAGO Kit API/type reference. */
 export function FileMedia(props: { media?: FileMediaOptions; fallback: () => JSX.Element }) {
   const i18n = useI18n()
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/sites.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { parse } from "tldts"
 
 /** A cookie of another browser as the site list counts it: its host, expiry and last use, never its name or value. */

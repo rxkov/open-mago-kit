@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/page-log.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // What the desktop log says when a tab's page ends or stalls. The log goes into bug reports, so a line never carries
 // an address beyond its origin, a title, page text, or a command's arguments. Electron-free, so it stays unit-testable
 // under Bun.

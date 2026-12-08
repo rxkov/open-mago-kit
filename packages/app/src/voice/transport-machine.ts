@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/voice/transport-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { VoiceEvent } from "./protocol"
 
 /** Bounds the whole handshake: models, ICE gathering, SDP exchange, `session.started` and the microphone. */
@@ -9,10 +15,13 @@ export const DISCONNECT_GRACE = 5_000
 /** Bounds the `session.close` -> `session.closed` handshake before the peer is closed anyway. */
 export const CLOSE_TIMEOUT = 1_000
 
+/** LEVEL_INTERVAL — documented for Open MAGO Kit API/type reference. */
 export const LEVEL_INTERVAL = 100
 
+/** VoiceJoinFailure — documented for Open MAGO Kit API/type reference. */
 export type VoiceJoinFailure = "unavailable" | "microphone" | "connection"
 
+/** VoiceJoinTarget — documented for Open MAGO Kit API/type reference. */
 export type VoiceJoinTarget = { id: string; title?: string }
 
 type ConnectStep =
@@ -34,6 +43,7 @@ type Connecting = { status: "connecting"; step: ConnectStep; sessionStarted: boo
 
 type Live = { status: "live" } & Link
 
+/** VoiceTransportState — documented for Open MAGO Kit API/type reference. */
 export type VoiceTransportState =
   | { status: "idle" }
   | Connecting
@@ -42,6 +52,7 @@ export type VoiceTransportState =
   | { status: "closing"; step: "handshake" | "releasing" }
   | { status: "closed" }
 
+/** VoiceTransportEvent — documented for Open MAGO Kit API/type reference. */
 export type VoiceTransportEvent =
   | { type: "join"; viewing: VoiceJoinTarget; tail: string }
   | { type: "offer.ready"; iceComplete: boolean }
@@ -60,6 +71,7 @@ export type VoiceTransportEvent =
   | { type: "close.timeout" }
   | { type: "peer.released" }
 
+/** VoiceTransportEffect — documented for Open MAGO Kit API/type reference. */
 export type VoiceTransportEffect =
   | { type: "join.timer.start"; ms: number }
   | { type: "join.timer.clear" }
@@ -83,6 +95,7 @@ export type VoiceTransportEffect =
   | { type: "notify.dropped" }
   | { type: "close.resolve" }
 
+/** VoiceTransportTransition — documented for Open MAGO Kit API/type reference. */
 export type VoiceTransportTransition = {
   state: VoiceTransportState
   effects: VoiceTransportEffect[]
@@ -93,10 +106,12 @@ const FATAL_ERROR_CODES = ["session_expired", "invalid_api_key", "insufficient_q
 
 const FATAL_ERROR_TYPES = ["authentication_error", "permission_error"]
 
+/** createVoiceTransportState — documented for Open MAGO Kit API/type reference. */
 export function createVoiceTransportState(): VoiceTransportState {
   return { status: "idle" }
 }
 
+/** transitionVoiceTransport — documented for Open MAGO Kit API/type reference. */
 export function transitionVoiceTransport(
   state: VoiceTransportState,
   event: VoiceTransportEvent,
@@ -137,10 +152,12 @@ export function isAcquiringMicVoiceTransport(state: VoiceTransportState) {
   return state.status === "connecting" && state.step.type === "mic"
 }
 
+/** canSendVoiceTransport — documented for Open MAGO Kit API/type reference. */
 export function canSendVoiceTransport(state: VoiceTransportState) {
   return state.status === "live"
 }
 
+/** isFatalVoiceError — documented for Open MAGO Kit API/type reference. */
 export function isFatalVoiceError(event: VoiceEvent) {
   if (event.type !== "error") return false
 

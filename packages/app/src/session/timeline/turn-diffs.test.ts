@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/turn-diffs.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, jest, test } from "bun:test"
 import type { FileDiffInfo } from "@opencode/client/promise"
 import { createRoot } from "solid-js"

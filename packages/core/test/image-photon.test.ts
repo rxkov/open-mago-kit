@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/image-photon.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import photon from "@silvia-odwyer/photon-node"
 import { createHash } from "node:crypto"

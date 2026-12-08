@@ -1,33 +1,47 @@
+/**
+ * @file packages/schema/src/prompt.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { optional } from "./schema.js"
 import { statics } from "./schema.js"
 import { Skill } from "./skill.js"
 
+/** PromptMention — documented for Open MAGO Kit API/type reference. */
 export interface PromptMention extends Schema.Schema.Type<typeof PromptMention> {}
+/** PromptMention — documented for Open MAGO Kit API/type reference. */
 export const PromptMention = Schema.Struct({
   start: Schema.Finite,
   end: Schema.Finite,
   text: Schema.String,
 }).annotate({ identifier: "Prompt.Mention" })
 
+/** FileSource — documented for Open MAGO Kit API/type reference. */
 export const FileSource = Schema.Union([
   Schema.Struct({ type: Schema.Literal("inline") }),
   Schema.Struct({ type: Schema.Literal("uri"), uri: Schema.String }),
 ])
   .pipe(Schema.toTaggedUnion("type"))
   .annotate({ identifier: "Prompt.FileSource" })
+/** FileSource — documented for Open MAGO Kit API/type reference. */
 export type FileSource = typeof FileSource.Type
 
 // The canonical pattern backtracks on large inputs, so it only supplies metadata (OpenAPI, errors) while an equivalent linear check runs.
+/** Base64 — documented for Open MAGO Kit API/type reference. */
 export const Base64 = Schema.String.check(
   Schema.makeFilter(
     (value: string) => value.length % 4 === 0 && /^[A-Za-z0-9+/]*={0,2}$/u.test(value),
     Schema.isPattern(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/u).annotations,
   ),
 ).annotate({ identifier: "Prompt.Base64" })
+/** Base64 — documented for Open MAGO Kit API/type reference. */
 export type Base64 = typeof Base64.Type
 
+/** FileAttachment — documented for Open MAGO Kit API/type reference. */
 export interface FileAttachment extends Schema.Schema.Type<typeof FileAttachment> {}
+/** FileAttachment — documented for Open MAGO Kit API/type reference. */
 export const FileAttachment = Schema.Struct({
   data: Base64,
   mime: Schema.String,
@@ -55,6 +69,7 @@ export const FileAttachment = Schema.Struct({
 export const MediaRef = Schema.String.check(Schema.isPattern(/^media:[0-9a-f]{64}$/)).annotate({
   identifier: "Prompt.MediaRef",
 })
+/** MediaRef — documented for Open MAGO Kit API/type reference. */
 export type MediaRef = typeof MediaRef.Type
 
 const { data: _, ...fileAttachmentFields } = FileAttachment.fields
@@ -64,6 +79,7 @@ const { data: _, ...fileAttachmentFields } = FileAttachment.fields
  * capability. Fetch the bytes from `GET /api/experimental/media/:hash`.
  */
 export interface MediaFileAttachment extends Schema.Schema.Type<typeof MediaFileAttachment> {}
+/** MediaFileAttachment — documented for Open MAGO Kit API/type reference. */
 export const MediaFileAttachment = Schema.Struct({
   ...fileAttachmentFields,
   uri: MediaRef,
@@ -72,12 +88,16 @@ export const MediaFileAttachment = Schema.Struct({
   height: Schema.Int.pipe(optional),
 }).annotate({ identifier: "Prompt.MediaFileAttachment" })
 
+/** Attachment — documented for Open MAGO Kit API/type reference. */
 export const Attachment = Schema.Union([FileAttachment, MediaFileAttachment]).annotate({
   identifier: "Prompt.Attachment",
 })
+/** Attachment — documented for Open MAGO Kit API/type reference. */
 export type Attachment = typeof Attachment.Type
 
+/** AgentAttachment — documented for Open MAGO Kit API/type reference. */
 export interface AgentAttachment extends Schema.Schema.Type<typeof AgentAttachment> {}
+/** AgentAttachment — documented for Open MAGO Kit API/type reference. */
 export const AgentAttachment = Schema.Struct({
   name: Schema.String,
   mention: PromptMention.pipe(optional),
@@ -87,7 +107,9 @@ export const AgentAttachment = Schema.Struct({
     "An agent @-mentioned in the prompt, such as @explore, to suggest the model use it. Only the @name in text reaches the model; this records which agent it names and doesn't change the session's own agent.",
 })
 
+/** SkillAttachment — documented for Open MAGO Kit API/type reference. */
 export interface SkillAttachment extends Schema.Schema.Type<typeof SkillAttachment> {}
+/** SkillAttachment — documented for Open MAGO Kit API/type reference. */
 export const SkillAttachment = Schema.Struct({
   id: Skill.ID,
   name: Skill.Name,
@@ -95,7 +117,9 @@ export const SkillAttachment = Schema.Struct({
   mention: PromptMention.pipe(optional),
 }).annotate({ identifier: "Prompt.SkillAttachment" })
 
+/** Prompt — documented for Open MAGO Kit API/type reference. */
 export interface Prompt extends Schema.Schema.Type<typeof Prompt> {}
+/** Prompt — documented for Open MAGO Kit API/type reference. */
 export const Prompt = Schema.Struct({
   text: Schema.String,
   files: Schema.Array(FileAttachment).pipe(optional),

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/server-sync/endpoint-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ServerConnection } from "../registry"
 
 /**
@@ -9,6 +15,7 @@ export type EndpointSyncState =
   | { readonly type: "resolving"; readonly http: ServerConnection.HttpBase; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** EndpointSyncEvent — documented for Open MAGO Kit API/type reference. */
 export type EndpointSyncEvent =
   | { readonly type: "endpoint.reported"; readonly http: ServerConnection.HttpBase }
   | { readonly type: "resolve.started" }
@@ -16,19 +23,23 @@ export type EndpointSyncEvent =
   | { readonly type: "resolve.failed"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** EndpointSyncEffect — documented for Open MAGO Kit API/type reference. */
 export type EndpointSyncEffect =
   | { readonly type: "transport.update"; readonly http: ServerConnection.HttpBase }
   | { readonly type: "stream.resync" }
 
+/** EndpointSyncTransition — documented for Open MAGO Kit API/type reference. */
 export type EndpointSyncTransition = {
   readonly state: EndpointSyncState
   readonly effects: readonly EndpointSyncEffect[]
 }
 
+/** createEndpointSyncState — documented for Open MAGO Kit API/type reference. */
 export function createEndpointSyncState(http: ServerConnection.HttpBase): EndpointSyncState {
   return { type: "idle", http: { url: http.url, password: http.password }, attempt: 0 }
 }
 
+/** transitionEndpointSync — documented for Open MAGO Kit API/type reference. */
 export function transitionEndpointSync(state: EndpointSyncState, event: EndpointSyncEvent): EndpointSyncTransition {
   if (state.type === "disposed") return { state, effects: [] }
 

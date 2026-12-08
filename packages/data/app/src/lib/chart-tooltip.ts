@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/lib/chart-tooltip.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, onCleanup } from "solid-js"
 
 /**

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/util/filetype.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import parsers from "../../src/parsers-config"
 import { filetype } from "../../src/util/filetype"

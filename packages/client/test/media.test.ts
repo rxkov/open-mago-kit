@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/test/media.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { mediaHashFromUri, OpenCode, withMediaRefs } from "../src/promise/index"
 

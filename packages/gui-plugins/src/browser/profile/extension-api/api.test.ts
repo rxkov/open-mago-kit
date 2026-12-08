@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/api.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { allowed, apiReply, namespaceOf, type ApiNamespace } from "./api"
 import { apiManifest } from "./manifest"

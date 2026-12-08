@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/icons/catalog.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Every icon the app draws, one entry per artwork. Consumers center the SVG viewport, so each icon must center its
 // artwork within its viewBox.
 const icons = {

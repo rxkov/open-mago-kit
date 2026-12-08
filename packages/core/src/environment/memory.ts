@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/environment/memory.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "node:path"
 import { Effect, PlatformError } from "effect"
 import { make } from "effect/process/ChildProcessSpawner"
@@ -9,10 +15,12 @@ type Node =
   | { readonly type: "directory"; readonly mtimeMs: number }
   | { readonly type: "symlink"; readonly target: string; readonly mtimeMs: number }
 
+/** MemoryDriver — documented for Open MAGO Kit API/type reference. */
 export interface MemoryDriver extends Driver {
   readonly symlink: (target: string, path: string) => Effect.Effect<void, Failed>
 }
 
+/** makeMemoryDriver — documented for Open MAGO Kit API/type reference. */
 export const makeMemoryDriver = (): MemoryDriver => {
   const nodes = new Map<string, Node>([["/", { type: "directory", mtimeMs: Date.now() }]])
   const key = (value: string) => path.posix.resolve("/", value)

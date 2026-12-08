@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file script/upgrade-mcp-sdk.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 // Upgrades @modelcontextprotocol/{client,core,server} and rebuilds our @modelcontextprotocol/client patch.
 //

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/address.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { addressParts, externalAction, externalPage, pageHandoff, resolveAddress } from "./address"
 import { completion, filled } from "./history/page"

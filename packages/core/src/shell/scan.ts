@@ -1,5 +1,12 @@
+/**
+ * @file packages/core/src/shell/scan.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ShellScan from "./scan.js"
 
+/** OpaqueReason — documented for Open MAGO Kit API/type reference. */
 export type OpaqueReason =
   | "command-substitution"
   | "compound-command"
@@ -27,6 +34,7 @@ type Command = {
 }
 
 // Opaque describes a parsing limitation, not a permission decision.
+/** Result — documented for Open MAGO Kit API/type reference. */
 export type Result = { kind: "scanned"; commands: Command[] } | { kind: "opaque"; reason: OpaqueReason }
 
 const BASH_REDIRECTS = ["&>>", "&>", "<<<", "<<-", "<<", "<>", "<&", ">&", ">|", ">>", ">", "<"]
@@ -223,8 +231,10 @@ type BashEvaluation = "arithmetic" | "binding" | "deferred"
 
 // Bash and Zsh name those shells. Posix covers sh, dash, and any other shell, and stays sound for Bash, Zsh, and
 // Dash alike, so it is the default.
+/** Dialect — documented for Open MAGO Kit API/type reference. */
 export type Dialect = "bash" | "zsh" | "posix"
 
+/** scan — documented for Open MAGO Kit API/type reference. */
 export function scan(input: string, dialect: Dialect = "posix"): Result {
   if (input.length > MAX_INPUT_LENGTH) return { kind: "opaque", reason: "invalid-structure" }
   const context: BashContext = { remaining: MAX_INPUT_LENGTH * MAX_SUBSTITUTION_DEPTH, dialect }
@@ -1835,6 +1845,7 @@ function bashHeredoc(
   }
 }
 
+/** scanPowerShell — documented for Open MAGO Kit API/type reference. */
 export function scanPowerShell(input: string): Result {
   if (input.length > MAX_INPUT_LENGTH) return { kind: "opaque", reason: "invalid-structure" }
   // PowerShell's Unicode quotes, dashes, and whitespace differ from JavaScript's token rules.

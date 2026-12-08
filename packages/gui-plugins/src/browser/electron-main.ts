@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/electron-main.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import electron from "electron"
 import type { Caller, Ipc, IpcImpl, IpcSpec, MainContext } from "@opencode/plugin/gui/main"
 

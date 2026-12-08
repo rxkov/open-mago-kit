@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/registry.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSimpleContext } from "@opencode/ui/context"
 import { useLanguage } from "@/runtime/i18n/language"
 import { batch, createMemo } from "solid-js"
@@ -10,6 +16,7 @@ import { ServerHttp, ServerHttpBase, ServerKey, ServerState } from "./persistenc
 
 type StoredState = typeof ServerState.Type
 
+/** normalizeServerUrl — documented for Open MAGO Kit API/type reference. */
 export function normalizeServerUrl(input: string) {
   const trimmed = input.trim()
 
@@ -19,6 +26,7 @@ export function normalizeServerUrl(input: string) {
   return withProtocol.replace(/\/+$/, "")
 }
 
+/** serverName — documented for Open MAGO Kit API/type reference. */
 export function serverName(conn?: ServerConnection.Any, ignoreDisplayName = false) {
   if (!conn) return ""
 
@@ -40,6 +48,7 @@ export function serverLabel(conn: ServerConnection.Any, current?: { hostname?: s
 }
 
 // Project data comes from the server; this keeps which projects this client has used and the last one.
+/** createServerProjects — documented for Open MAGO Kit API/type reference. */
 export function createServerProjects(input: {
   scope: () => ServerScope
   store: Store<StoredState>
@@ -90,6 +99,7 @@ export function createServerProjects(input: {
   }
 }
 
+/** resolveServerList — documented for Open MAGO Kit API/type reference. */
 export function resolveServerList(input: {
   props?: Array<ServerConnection.Any>
   stored: ServerConnection.Http[]
@@ -115,6 +125,7 @@ export function resolveServerList(input: {
   return [...deduped.values()]
 }
 
+/** canRemoveServer — documented for Open MAGO Kit API/type reference. */
 export function canRemoveServer(input: {
   key: ServerConnection.Key
   provided?: Array<ServerConnection.Any>
@@ -143,12 +154,15 @@ export function resolveVisibleServers(input: {
 export namespace ServerConnection {
   type Base = { displayName?: string; label?: string }
 
+  /** HttpBase — documented for Open MAGO Kit API/type reference. */
   export type HttpBase = typeof ServerHttpBase.Type
 
   // Regular web connections
+  /** Http — documented for Open MAGO Kit API/type reference. */
   export type Http = typeof ServerHttp.Type
 
   // Regular desktop server
+  /** Sidecar — documented for Open MAGO Kit API/type reference. */
   export type Sidecar = {
     type: "sidecar"
     variant: "base"
@@ -157,6 +171,7 @@ export namespace ServerConnection {
   } & Base
 
   // A server a GUI plugin contributes (e.g. SSH or WSL), keyed `${plugin}:${id}`
+  /** Plugin — documented for Open MAGO Kit API/type reference. */
   export type Plugin = {
     type: "plugin"
     key: string
@@ -174,11 +189,13 @@ export namespace ServerConnection {
     connect?: () => Promise<boolean>
   } & Base
 
+  /** Any — documented for Open MAGO Kit API/type reference. */
   export type Any =
     | Http
     // All these are desktop-only
     | (Sidecar | Plugin)
 
+  /** key — documented for Open MAGO Kit API/type reference. */
   export const key = (conn: Any): Key => {
     switch (conn.type) {
       case "http":
@@ -190,9 +207,12 @@ export namespace ServerConnection {
     }
   }
 
+  /** Key — documented for Open MAGO Kit API/type reference. */
   export const Key = ServerKey
+  /** Key — documented for Open MAGO Kit API/type reference. */
   export type Key = typeof Key.Type
 
+  /** builtin — documented for Open MAGO Kit API/type reference. */
   export const builtin = (conn: Any) => conn.type === "sidecar" && conn.variant === "base"
   /** Starts sign-in for a server that asks for it, or joins the one in progress; false when it does not. */
   export const authenticate = (conn: Any, onConnected?: () => void) =>
@@ -207,6 +227,7 @@ export namespace ServerConnection {
 
   // The desktop sidecar, or a loopback http connection on the same port as the app's own server. Other loopback
   // ports may belong to a WSL server, tunnel, or container with a separate filesystem.
+  /** local — documented for Open MAGO Kit API/type reference. */
   export const local = (conn?: Any, ownUrl?: string) => {
     if (!conn) return false
 
@@ -216,6 +237,7 @@ export namespace ServerConnection {
   }
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useServers, provider: ServersProvider } = createSimpleContext({
   name: "Server",
   gate: true,

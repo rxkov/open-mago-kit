@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/context/location.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { isLocationNotFoundError, type LocationGetOutput, type LocationRef } from "@opencode/client"
 import { retry } from "@opencode/util/retry"
 import { createContext, createMemo, createSignal, onCleanup, useContext, type ParentProps } from "solid-js"
@@ -12,6 +18,7 @@ const context = createContext<{
   set: (location?: LocationRef) => void
 }>()
 
+/** LocationProvider — documented for Open MAGO Kit API/type reference. */
 export function LocationProvider(props: ParentProps) {
   const client = useClient()
   const data = useData()
@@ -73,6 +80,7 @@ export function LocationProvider(props: ParentProps) {
   )
 }
 
+/** useLocation — documented for Open MAGO Kit API/type reference. */
 export function useLocation() {
   const value = useContext(context)
   if (!value) throw new Error("Location context must be used within a LocationProvider")

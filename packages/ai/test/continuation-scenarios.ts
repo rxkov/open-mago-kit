@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/continuation-scenarios.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   ai,
   type AssistantMessage,
@@ -10,10 +16,15 @@ import {
   type UserMessage,
 } from "../src/effect.js"
 
+/** basicContinuation — documented for Open MAGO Kit API/type reference. */
 export const basicContinuation = ["system", "user-text", "assistant-text", "user-follow-up"] as const
+/** toolContinuation — documented for Open MAGO Kit API/type reference. */
 export const toolContinuation = ["tool-call", "tool-result"] as const
+/** reasoningContinuation — documented for Open MAGO Kit API/type reference. */
 export const reasoningContinuation = ["assistant-reasoning", "encrypted-reasoning"] as const
+/** mediaContinuation — documented for Open MAGO Kit API/type reference. */
 export const mediaContinuation = ["user-image"] as const
+/** maximalContinuation — documented for Open MAGO Kit API/type reference. */
 export const maximalContinuation = [
   ...basicContinuation,
   ...toolContinuation,
@@ -21,8 +32,10 @@ export const maximalContinuation = [
   ...mediaContinuation,
 ] as const
 
+/** ContinuationFeature — documented for Open MAGO Kit API/type reference. */
 export type ContinuationFeature = (typeof maximalContinuation)[number]
 
+/** nativeOpenAIResponsesContinuation — documented for Open MAGO Kit API/type reference. */
 export const nativeOpenAIResponsesContinuation = [
   ...basicContinuation,
   ...toolContinuation,
@@ -30,6 +43,7 @@ export const nativeOpenAIResponsesContinuation = [
   ...mediaContinuation,
 ] as const satisfies ReadonlyArray<ContinuationFeature>
 
+/** nativeAnthropicMessagesContinuation — documented for Open MAGO Kit API/type reference. */
 export const nativeAnthropicMessagesContinuation = [
   ...basicContinuation,
   ...toolContinuation,
@@ -37,6 +51,7 @@ export const nativeAnthropicMessagesContinuation = [
   ...mediaContinuation,
 ] as const satisfies ReadonlyArray<ContinuationFeature>
 
+/** continuationTool — documented for Open MAGO Kit API/type reference. */
 export const continuationTool = ToolDefinition.make({
   name: "get_weather",
   description: "Get current weather for a city.",
@@ -48,6 +63,7 @@ export const continuationTool = ToolDefinition.make({
   },
 })
 
+/** continuationRequest — documented for Open MAGO Kit API/type reference. */
 export function continuationRequest(input: {
   readonly id: string
   readonly model: LanguageModel

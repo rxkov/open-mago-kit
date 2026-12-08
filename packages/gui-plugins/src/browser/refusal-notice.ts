@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/refusal-notice.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { destinationOrigin, type Policy } from "./policy"
 
 const apps: readonly string[] = ["mailto", "tel", "sms", "facetime", "slack", "msteams", "zoommtg", "zoomus", "discord", "spotify", "figma", "linear", "notion", "obsidian", "tg", "whatsapp", "x-github-client", "github-windows", "github-mac"]

@@ -1,3 +1,9 @@
+/**
+ * @file packages/codemode/src/codemode/tool-error.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 
 /** Tool failure reported as `ToolFailure`. */

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/usage.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionUsage from "./usage.js"
 
 import type { Usage } from "@opencode/ai/effect"
@@ -8,6 +14,7 @@ import type { Model } from "@opencode/schema/model"
 const finite = (value: number) => (Number.isFinite(value) ? value : 0)
 const safe = (value: number | undefined) => Math.max(0, finite(value ?? 0))
 
+/** tokens — documented for Open MAGO Kit API/type reference. */
 export const tokens = (usage: Usage | undefined): TokenUsage.Info => ({
   input: safe(usage?.nonCachedInputTokens),
   output: safe(usage?.visibleOutputTokens),
@@ -19,6 +26,7 @@ export const tokens = (usage: Usage | undefined): TokenUsage.Info => ({
 })
 
 // Catalog pricing is the fallback for endpoints that don't report what they charged (`Usage.cost`).
+/** calculateCost — documented for Open MAGO Kit API/type reference. */
 export function calculateCost(costs: Model.Info["cost"], usage: TokenUsage.Info) {
   const context = usage.input + usage.cache.read + usage.cache.write
   const tier = costs
@@ -35,11 +43,13 @@ export function calculateCost(costs: Model.Info["cost"], usage: TokenUsage.Info)
   )
 }
 
+/** Recorded — documented for Open MAGO Kit API/type reference. */
 export type Recorded = {
   readonly tokens: TokenUsage.Info
   readonly cost: Money.USD
 }
 
+/** record — documented for Open MAGO Kit API/type reference. */
 export const record = (usage: Usage | undefined, costs: Model.Info["cost"]): Recorded => {
   const normalized = tokens(usage)
   return {
@@ -50,6 +60,7 @@ export const record = (usage: Usage | undefined, costs: Model.Info["cost"]): Rec
   }
 }
 
+/** add — documented for Open MAGO Kit API/type reference. */
 export const add = (a: Recorded, b: Recorded): Recorded => ({
   cost: Money.USD.make(a.cost + b.cost),
   tokens: {

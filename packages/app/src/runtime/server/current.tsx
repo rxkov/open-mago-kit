@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/current.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show, type JSX, type ParentProps } from "solid-js"
 import { createSimpleContext } from "@opencode/ui/context"
 import { ServerConnection } from "./registry"
@@ -25,10 +31,12 @@ const context = createSimpleContext({
   },
 })
 
+/** useServer — documented for Open MAGO Kit API/type reference. */
 export const useServer = context.use
 
 // Keyed by controller: while the server rejects our credentials the children unmount and `signedOut` shows instead,
 // and they mount again with the controller its new credentials start.
+/** ServerProvider — documented for Open MAGO Kit API/type reference. */
 export function ServerProvider(props: ParentProps<{ conn: ServerConnection.Any; signedOut?: JSX.Element }>) {
   const global = useGlobal()
   const key = ServerConnection.key(props.conn)
@@ -48,6 +56,7 @@ export function ServerProvider(props: ParentProps<{ conn: ServerConnection.Any; 
   )
 }
 
+/** useData — documented for Open MAGO Kit API/type reference. */
 export const useData = () => {
   const server = useServer()
 

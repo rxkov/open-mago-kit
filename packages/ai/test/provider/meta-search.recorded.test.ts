@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/meta-search.recorded.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Effect } from "effect"
 import { ai, LLMEvent, Message } from "../../src/effect.js"

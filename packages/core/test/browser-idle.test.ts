@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/browser-idle.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Clock, Context, Duration, Effect, Fiber, Layer, RcMap, Schedule } from "effect"
 import { Browser } from "@opencode/plugin-browser/rpc"

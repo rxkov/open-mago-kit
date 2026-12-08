@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.5/logout-picker.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `auth logout` on a terminal: the integrations with stored credentials, then the account picker.
 import { definePty } from "../../pty/run"
 import { credentialWrites, integrationRoutes, sink } from "./fixture"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/vite.icons.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { fetch } from "bun"
 import { build, createServer } from "vite"

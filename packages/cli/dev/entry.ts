@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/dev/entry.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /// <reference types="vite/client" />
 import { host } from "@opencode/cli/vite-host"
 import { configureErrorOverlay } from "./refresh"

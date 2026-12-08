@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/server-heap.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ClientError, OpenCode } from "@opencode/client/promise"
 import { Predicate } from "effect"
 import path from "node:path"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/ka.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "გამართვის ზოლის გადართვა",
   providerAriaLabel: "პროვაიდერის წარმადობის დიაგნოსტიკა",

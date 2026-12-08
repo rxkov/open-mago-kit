@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/projects/view.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, For, type JSX, onCleanup, Show, splitProps } from "solid-js"
 import { createStore } from "solid-js/store"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
@@ -48,6 +54,7 @@ const connecting = (server: ServerConnection.Any) => server.type === "plugin" &&
 const projectContextMenuID = (server: ServerConnection.Any, directory: string) =>
   `project:${ServerConnection.key(server)}:${directory}`
 
+/** HomeProjectsViewProps — documented for Open MAGO Kit API/type reference. */
 export type HomeProjectsViewProps = {
   dropdown?: boolean
   language: ReturnType<typeof useLanguage>
@@ -89,6 +96,7 @@ export type HomeProjectsViewProps = {
   serverScope?: boolean
 }
 
+/** HomeProjectsView — documented for Open MAGO Kit API/type reference. */
 export function HomeProjectsView(props: HomeProjectsViewProps) {
   const [state, setState] = createStore({ open: false })
 
@@ -389,8 +397,10 @@ function HomeProjectsPanel(props: HomeProjectsViewProps) {
   )
 }
 
+/** HomeAutomationsEntry — documented for Open MAGO Kit API/type reference. */
 export type HomeAutomationsEntry = { available: () => boolean; open: () => void }
 
+/** HomeUtilityNav — documented for Open MAGO Kit API/type reference. */
 export function HomeUtilityNav(props: {
   class?: string
   classList?: Record<string, boolean>

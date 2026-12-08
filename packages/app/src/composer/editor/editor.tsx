@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/editor/editor.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   createEffect,
   createMemo,
@@ -84,6 +90,7 @@ const COMPOSER_SUGGESTION_SEARCH_HEIGHT = 28
 
 const COMPOSER_SUGGESTION_CONTEXT_RESERVE = 80
 
+/** ComposerEditorProps — documented for Open MAGO Kit API/type reference. */
 export type ComposerEditorProps = {
   controller: ComposerEditorModel
   disabled?: boolean
@@ -102,6 +109,7 @@ export type ComposerEditorProps = {
   onShellCopilotToggle?: () => void
 }
 
+/** ComposerEditor — documented for Open MAGO Kit API/type reference. */
 export function ComposerEditor(props: ComposerEditorProps) {
   const i18n = useI18n()
   const markdown = useMarkdown()

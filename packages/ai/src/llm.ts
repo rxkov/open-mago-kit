@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/llm.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, JsonSchema, Schema, Stream } from "effect"
 import { tryRequest } from "./media-model.js"
 import {
@@ -70,8 +76,10 @@ interface TextRequestFields<Model extends LanguageModel>
 /** An Effect Schema decodes and types `object`; a raw JSON Schema leaves it `unknown`. */
 export type OutputSchema = ToolSchema<any> | JsonSchema.JsonSchema
 
+/** OutputType — documented for Open MAGO Kit API/type reference. */
 export type OutputType<S extends OutputSchema> = S extends Schema.Top ? Schema.Schema.Type<S> : unknown
 
+/** ObjectResponse — documented for Open MAGO Kit API/type reference. */
 export type ObjectResponse<T> = LLMResponse & { readonly object: T }
 
 /** Stream events for a request with `schema`: the `finish` event carries the decoded `object`. */
@@ -85,10 +93,12 @@ export function generate<const Model extends LanguageModel, S extends OutputSche
   input: LLMRequestInput<Model> & { readonly schema: S },
   options?: StreamOptions,
 ): Effect.Effect<ObjectResponse<OutputType<S>>, AIError, Service>
+/** generate — documented for Open MAGO Kit API/type reference. */
 export function generate<const Model extends LanguageModel>(
   input: LLMRequestInput<Model>,
   options?: StreamOptions,
 ): Effect.Effect<LLMResponse, AIError, Service>
+/** generate — documented for Open MAGO Kit API/type reference. */
 export function generate(input: Input, options?: StreamOptions) {
   return prepare(input).pipe(
     Effect.flatMap(({ request, output }) =>
@@ -111,10 +121,12 @@ export function stream<const Model extends LanguageModel, S extends OutputSchema
   input: LLMRequestInput<Model> & { readonly schema: S },
   options?: StreamOptions,
 ): Stream.Stream<ObjectEvent<OutputType<S>>, AIError, Service>
+/** stream — documented for Open MAGO Kit API/type reference. */
 export function stream<const Model extends LanguageModel>(
   input: LLMRequestInput<Model>,
   options?: StreamOptions,
 ): Stream.Stream<LLMEvent, AIError, Service>
+/** stream — documented for Open MAGO Kit API/type reference. */
 export function stream(input: Input, options?: StreamOptions) {
   return Stream.unwrap(
     prepare(input).pipe(
@@ -127,6 +139,7 @@ export function stream(input: Input, options?: StreamOptions) {
   )
 }
 
+/** LLMLoopInput — documented for Open MAGO Kit API/type reference. */
 export type LLMLoopInput<Model extends LanguageModel = LanguageModel> = Omit<TextRequestFields<Model>, "tools"> &
   PromptOrMessages & {
     readonly tools: ReadonlyArray<ExecutableTool>
@@ -145,10 +158,12 @@ export function loop<const Model extends LanguageModel, S extends OutputSchema>(
   input: LLMLoopInput<Model> & { readonly schema: S },
   options?: StreamOptions,
 ): Stream.Stream<LoopObjectEvent<OutputType<S>>, AIError, Service>
+/** loop — documented for Open MAGO Kit API/type reference. */
 export function loop<const Model extends LanguageModel>(
   input: LLMLoopInput<Model>,
   options?: StreamOptions,
 ): Stream.Stream<LLMEvent, AIError, Service>
+/** loop — documented for Open MAGO Kit API/type reference. */
 export function loop(input: LLMLoopInput & { readonly schema?: OutputSchema }, options?: StreamOptions) {
   const { tools, until, ...rest } = input
   return Stream.unwrap(
@@ -182,6 +197,7 @@ const runnableTools = (tools: ReadonlyArray<Tool>, messages: ReadonlyArray<Messa
     )
     .filter((item): item is Tool => "_definition" in item)
 
+/** Collected — documented for Open MAGO Kit API/type reference. */
 export { collect, type Collected, type CollectResult } from "./loop.js"
 
 interface Step {
@@ -346,10 +362,12 @@ export function compact(
   input: CheckpointRequest,
   options: TriggerCompactOptions,
 ): Effect.Effect<CompactionCheckpointResponse, AIError, Service>
+/** compact — documented for Open MAGO Kit API/type reference. */
 export function compact(
   input: CompactionRequest,
   options?: EndpointCompactOptions,
 ): Effect.Effect<CompactionResponse, AIError, Service>
+/** compact — documented for Open MAGO Kit API/type reference. */
 export function compact(
   input: CheckpointRequest | CompactionRequest,
   options?: EndpointCompactOptions | TriggerCompactOptions,
@@ -359,6 +377,7 @@ export function compact(
   )
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { canCompact }
 
 export * as LLM from "./llm.js"

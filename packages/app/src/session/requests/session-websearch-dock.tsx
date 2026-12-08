@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/requests/session-websearch-dock.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, Show } from "solid-js"
 import { Button } from "@opencode/ui/button"
 import { Select } from "@opencode/ui/select"
@@ -7,6 +13,7 @@ import type { WebSearchRequestModel } from "./websearch"
 import { selectWebSearchDockView } from "./websearch-machine"
 import "./session-websearch-dock.css"
 
+/** SessionWebSearchDock — documented for Open MAGO Kit API/type reference. */
 export function SessionWebSearchDock(props: { model: WebSearchRequestModel; onSubmit: () => void }) {
   const language = useLanguage()
 

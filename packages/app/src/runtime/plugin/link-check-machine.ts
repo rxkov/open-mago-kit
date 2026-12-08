@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/link-check-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** A check asked while its timeline was hidden, or one that came back negative while hidden. */
 export type WaitingLinkCheck = { readonly id: number; readonly href: string }
 
@@ -28,6 +34,7 @@ export type LinkCheckState =
   /** The timeline's owner went away: every request answered `false`. */
   | { readonly status: "disposed" }
 
+/** LinkCheckEvent — documented for Open MAGO Kit API/type reference. */
 export type LinkCheckEvent =
   | { readonly type: "sync"; readonly active: boolean }
   /** The microtask after the timeline was selected in `epoch`, once the routed session has settled. */
@@ -40,12 +47,14 @@ export type LinkCheckEvent =
   | { readonly type: "failed"; readonly id: number; readonly cause: unknown }
   | { readonly type: "disposed" }
 
+/** LinkCheckEffect — documented for Open MAGO Kit API/type reference. */
 export type LinkCheckEffect =
   | { readonly type: "schedule.wake"; readonly epoch: number }
   | { readonly type: "check"; readonly id: number; readonly href: string }
   | { readonly type: "resolve"; readonly id: number; readonly value: boolean }
   | { readonly type: "reject"; readonly id: number; readonly cause: unknown }
 
+/** LinkCheckTransition — documented for Open MAGO Kit API/type reference. */
 export type LinkCheckTransition = {
   readonly state: LinkCheckState
   readonly effects: readonly LinkCheckEffect[]
@@ -53,10 +62,12 @@ export type LinkCheckTransition = {
   readonly id?: number
 }
 
+/** createLinkCheckState — documented for Open MAGO Kit API/type reference. */
 export function createLinkCheckState(active: boolean): LinkCheckState {
   return { status: active ? "active" : "hidden", epoch: 0, nextId: 0, waiting: [], running: [] }
 }
 
+/** transitionLinkCheck — documented for Open MAGO Kit API/type reference. */
 export function transitionLinkCheck(state: LinkCheckState, event: LinkCheckEvent): LinkCheckTransition {
   if (state.status === "disposed") return step(state)
 
@@ -128,6 +139,7 @@ export function transitionLinkCheck(state: LinkCheckState, event: LinkCheckEvent
   ])
 }
 
+/** selectLinkCheckDisposed — documented for Open MAGO Kit API/type reference. */
 export function selectLinkCheckDisposed(state: LinkCheckState) {
   return state.status === "disposed"
 }

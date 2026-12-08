@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/byos.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* "Bring your own subs" on the home page (index.tsx): the title above, the lead, then the logos
    (the tools section's grid and tiles, index.css), laid out like "Bring your own tools". Settings › Subscriptions style shows one arrangement through the section's data-style. */
 [data-page="home"][data-site] [data-component="block"][data-section="byos"] {

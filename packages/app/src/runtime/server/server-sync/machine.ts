@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/server-sync/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ServerConnectionStatus } from "../client"
 
 /**
@@ -12,15 +18,18 @@ export type ConnectionSyncState =
   | { readonly type: "live" }
   | { readonly type: "disposed" }
 
+/** ConnectionSyncEvent — documented for Open MAGO Kit API/type reference. */
 export type ConnectionSyncEvent =
   | { readonly type: "status.changed"; readonly status: ServerConnectionStatus }
   | { readonly type: "handshake.received" }
   | { readonly type: "disposed" }
 
+/** ConnectionSyncEffect — documented for Open MAGO Kit API/type reference. */
 export type ConnectionSyncEffect =
   | { readonly type: "invalidate" }
   | { readonly type: "sync"; readonly restart: boolean }
 
+/** ConnectionSyncTransition — documented for Open MAGO Kit API/type reference. */
 export type ConnectionSyncTransition = {
   readonly state: ConnectionSyncState
   readonly effects: readonly ConnectionSyncEffect[]
@@ -28,6 +37,7 @@ export type ConnectionSyncTransition = {
 
 const INVALIDATE: readonly ConnectionSyncEffect[] = [{ type: "invalidate" }]
 
+/** transitionConnectionSync — documented for Open MAGO Kit API/type reference. */
 export function transitionConnectionSync(
   state: ConnectionSyncState,
   event: ConnectionSyncEvent,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/inbox-card.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { Menu } from "@opencode/ui/menu"
 import { createEffect, For, on, Show } from "solid-js"
@@ -140,30 +146,43 @@ export default {
   },
 }
 
+/** Unread — documented for Open MAGO Kit API/type reference. */
 export const Unread = {}
 
+/** Selected — documented for Open MAGO Kit API/type reference. */
 export const Selected = { args: { selected: true } }
 
+/** Read — documented for Open MAGO Kit API/type reference. */
 export const Read = { args: { status: "ready" } }
 
+/** Working — documented for Open MAGO Kit API/type reference. */
 export const Working = { args: { status: "working", ageMinutes: 2 } }
 
+/** Approval — documented for Open MAGO Kit API/type reference. */
 export const Approval = { args: { status: "approval", ageMinutes: 12 } }
 
+/** Question — documented for Open MAGO Kit API/type reference. */
 export const Question = { args: { status: "input", title: "Choose a response format", ageMinutes: 3 } }
 
+/** Failed — documented for Open MAGO Kit API/type reference. */
 export const Failed = { args: { status: "failed", title: "Repair deployment pipeline" } }
 
+/** Archived — documented for Open MAGO Kit API/type reference. */
 export const Archived = { args: { archived: true, status: "ready" } }
 
+/** NoGitMetadata — documented for Open MAGO Kit API/type reference. */
 export const NoGitMetadata = { args: { branch: "", worktree: false, project: "notes" } }
 
+/** UnknownProject — documented for Open MAGO Kit API/type reference. */
 export const UnknownProject = { args: { projectKnown: false, worktree: false } }
 
+/** Untitled — documented for Open MAGO Kit API/type reference. */
 export const Untitled = { args: { title: "" } }
 
+/** RemoteServer — documented for Open MAGO Kit API/type reference. */
 export const RemoteServer = { args: { remote: true } }
 
+/** LongValues — documented for Open MAGO Kit API/type reference. */
 export const LongValues = {
   args: {
     title: "Investigate synchronization across distributed sessions and remote worktrees",
@@ -173,8 +192,10 @@ export const LongValues = {
   },
 }
 
+/** Narrow — documented for Open MAGO Kit API/type reference. */
 export const Narrow = { args: { width: 136, remote: true } }
 
+/** AllStates — documented for Open MAGO Kit API/type reference. */
 export const AllStates = {
   render: (args: Parameters<typeof SessionCardStory>[0]) => (
     <div class="flex flex-wrap items-start gap-6">
@@ -190,8 +211,11 @@ export const AllStates = {
   ),
 }
 
+/** JustStarted — documented for Open MAGO Kit API/type reference. */
 export const JustStarted = { args: { status: "working", ageMinutes: 0, ageSeconds: 12 } }
 
+/** UnknownAge — documented for Open MAGO Kit API/type reference. */
 export const UnknownAge = { args: { status: "working", timestampKnown: false } }
 
+/** MarkAsRead — documented for Open MAGO Kit API/type reference. */
 export const MarkAsRead = { args: { readAction: true } }

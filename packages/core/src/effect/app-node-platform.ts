@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/effect/app-node-platform.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { LLMClient, RequestExecutor } from "@opencode/ai/route"
 import { Effect, Layer, Option } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientError } from "effect/http"
@@ -54,14 +60,17 @@ const withClientCertificate = Layer.effect(
   }),
 )
 
+/** requestExecutor — documented for Open MAGO Kit API/type reference. */
 export const requestExecutor = makeGlobalNode({
   service: RequestExecutor.Service,
   layer: RequestExecutor.layer.pipe(Layer.provide(withoutBunTimeout), Layer.provide(withClientCertificate)),
   deps: [httpClient],
 })
 
+/** llmClient — documented for Open MAGO Kit API/type reference. */
 export const llmClient = makeGlobalNode({ service: LLMClient.Service, layer: LLMClient.layer, deps: [requestExecutor] })
 
+/** webSocketConstructor — documented for Open MAGO Kit API/type reference. */
 export const webSocketConstructor = makeGlobalNode({
   service: Socket.WebSocketConstructor,
   layer: WebSocketConstructor.layer,

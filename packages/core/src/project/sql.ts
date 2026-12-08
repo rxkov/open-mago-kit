@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/project/sql.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { EffectDrizzleSqlite } from "../database/drizzle.js"
 import { isNotNull, isNull, ne, or } from "drizzle-orm"
 import { sqliteTable, text, integer, primaryKey } from "drizzle-orm/sqlite-core"
@@ -9,6 +15,7 @@ import { ProjectSchema } from "./schema.js"
 type DatabaseClient = EffectDrizzleSqlite.EffectSQLiteDatabase
 type Transaction = Parameters<Parameters<DatabaseClient["transaction"]>[0]>[0]
 
+/** ProjectTable — documented for Open MAGO Kit API/type reference. */
 export const ProjectTable = sqliteTable("project", {
   id: text().$type<ProjectSchema.ID>().primaryKey(),
   worktree: absoluteColumn().notNull(),
@@ -46,6 +53,7 @@ export const ProjectDirectoryTable = sqliteTable(
   (table) => [primaryKey({ columns: [table.project_id, table.directory] })],
 )
 
+/** upsertProject — documented for Open MAGO Kit API/type reference. */
 export function upsertProject(
   db: DatabaseClient | Transaction,
   project: { readonly id: ProjectSchema.ID; readonly canonical: AbsolutePath; readonly vcs?: ProjectSchema.Vcs },

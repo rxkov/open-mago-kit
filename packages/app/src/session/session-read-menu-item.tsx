@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/session-read-menu-item.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, Show } from "solid-js"
 import type { SessionInfo } from "@opencode/client/promise"
 import { Menu } from "@opencode/ui/menu"
@@ -6,6 +12,7 @@ import { ServerConnection } from "@/runtime/server/registry"
 import { useGlobal } from "@/runtime/server/runtime"
 import { useSessionTabAvatarState } from "@/shell/layout/project-avatar-state"
 
+/** SessionReadMenuItem — documented for Open MAGO Kit API/type reference. */
 export function SessionReadMenuItem(props: { server: ServerConnection.Key; session: SessionInfo | undefined }) {
   const language = useLanguage()
 

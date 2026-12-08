@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/route.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ScrollView } from "@opencode/ui/scroll-view"
 import { createMediaQuery } from "@solid-primitives/media"
 import { useNavigate } from "@solidjs/router"
@@ -19,6 +25,7 @@ import { createHomeSessionSearchController } from "./sessions/search"
 import { createHomeSessionsController } from "./sessions/controller"
 import { HomeSessions } from "./sessions/region"
 
+/** Home — documented for Open MAGO Kit API/type reference. */
 export function Home() {
   const settings = useSettings()
 
@@ -66,6 +73,7 @@ function HomeOverview() {
   )
 }
 
+/** HomeView — documented for Open MAGO Kit API/type reference. */
 export function HomeView(props: {
   projects: ReturnType<typeof createHomeProjectsController>
   sessions: ReturnType<typeof createHomeSessionsController>

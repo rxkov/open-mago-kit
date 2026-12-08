@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/lt.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "Apžvalga",
   "tab.count.one": "Pakeistas failas: {{count}}",

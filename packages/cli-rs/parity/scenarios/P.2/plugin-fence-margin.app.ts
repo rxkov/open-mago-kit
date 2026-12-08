@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/P.2/plugin-fence-margin.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A plugin's fences with no margin of their own (parity/plugins/fence-margin): after a paragraph, after another fence
 // and after a list. Both clients put one blank row before each, as between any two blocks (Core 0.9.4's Markdown gap;
 // `parity/deviations/F16-plugin-fence-margin.md` has the history).

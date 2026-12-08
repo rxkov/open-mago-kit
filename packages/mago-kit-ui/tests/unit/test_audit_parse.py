@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_audit_parse.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 import json
 
 from supplychain.audit_parse import parse_audit_report

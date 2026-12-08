@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/environment.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Environment } from "@opencode/core/environment/index"
 import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
 import { LayerNode } from "@opencode/util/effect/layer-node"
@@ -35,9 +41,11 @@ export const recordingEnvironmentLayer = (spawns: Array<ChildProcess.Command>) =
     }),
   ).pipe(Layer.provide(hostEnvironmentLayer))
 
+/** EnvironmentFilesTransform — documented for Open MAGO Kit API/type reference. */
 export type EnvironmentFilesTransform = (files: Environment.Files) => Partial<Environment.Files>
 
 // Wrap real host filesystem operations without constructing workspace services.
+/** transformEnvironmentFiles — documented for Open MAGO Kit API/type reference. */
 export function transformEnvironmentFiles(transform: EnvironmentFilesTransform = () => ({})) {
   return Layer.effect(
     Environment.Service,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/acp.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { MessageTooLargeError, ndJsonStream } from "@agentclientprotocol/sdk"
 import { OpenCode } from "@opencode/client/effect"
 import { Service } from "@opencode/client/effect/service"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/session/export.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { autocomplete, cancel, intro, isCancel, log, outro } from "@clack/prompts"
 import { OpenCode } from "@opencode/client"
 import { Service } from "@opencode/client/effect/service"

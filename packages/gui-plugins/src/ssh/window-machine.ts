@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/ssh/window-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SshConfig, SshItem } from "./contract"
 
 /** Who shows the attempt's prompts: nobody yet, a prompt dialog whose chunk is loading, or an open dialog. */
@@ -39,6 +45,7 @@ export type SshAttemptState =
 
 type Active = Exclude<SshAttemptState, { status: "failed" }>
 
+/** SshWindowState — documented for Open MAGO Kit API/type reference. */
 export type SshWindowState = {
   readonly status: "open" | "disposed"
   readonly issued: number
@@ -51,6 +58,7 @@ export type SshWindowState = {
   readonly offered: ReadonlySet<string>
 }
 
+/** SshWindowEvent — documented for Open MAGO Kit API/type reference. */
 export type SshWindowEvent =
   | {
       readonly type: "connect.requested"
@@ -89,6 +97,7 @@ export type SshWindowEvent =
     }
   | { readonly type: "disposed" }
 
+/** SshWindowEffect — documented for Open MAGO Kit API/type reference. */
 export type SshWindowEffect =
   | {
       readonly type: "rpc.start"
@@ -110,15 +119,18 @@ export type SshWindowEffect =
   | { readonly type: "toast.error" }
   | { readonly type: "waiters.notify"; readonly waiters: readonly Waiter[]; readonly ready: boolean }
 
+/** SshWindowTransition — documented for Open MAGO Kit API/type reference. */
 export type SshWindowTransition = {
   readonly state: SshWindowState
   readonly effects: readonly SshWindowEffect[]
 }
 
+/** createSshWindowState — documented for Open MAGO Kit API/type reference. */
 export function createSshWindowState(): SshWindowState {
   return { status: "open", issued: 0, attempts: new Map(), restored: new Set(), visit: undefined, offered: new Set() }
 }
 
+/** transitionSshWindow — documented for Open MAGO Kit API/type reference. */
 export function transitionSshWindow(state: SshWindowState, event: SshWindowEvent): SshWindowTransition {
   if (state.status === "disposed") {
     if (event.type === "connect.requested" && event.onConnected)
@@ -294,6 +306,7 @@ export function selectSshSubmitting(state: SshWindowState, id: string) {
   return attempt?.status === "starting" || attempt?.status === "answering"
 }
 
+/** selectSshError — documented for Open MAGO Kit API/type reference. */
 export function selectSshError(state: SshWindowState, id: string) {
   const attempt = state.attempts.get(id)
 

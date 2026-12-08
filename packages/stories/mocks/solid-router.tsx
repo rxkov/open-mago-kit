@@ -1,3 +1,9 @@
+/**
+ * @file packages/stories/mocks/solid-router.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createContext, createMemo, onCleanup, useContext, type Component, type JSX, type ParentProps } from "solid-js"
 import { createStore } from "solid-js/store"
 
@@ -8,6 +14,7 @@ type LocationState = {
   state?: unknown
 }
 
+/** MemoryHistory — documented for Open MAGO Kit API/type reference. */
 export type MemoryHistory = {
   get: () => string
   set: (change: { value: string; replace?: boolean; scroll?: boolean; state?: unknown }) => void
@@ -15,6 +22,7 @@ export type MemoryHistory = {
   state: () => unknown
 }
 
+/** createMemoryHistory — documented for Open MAGO Kit API/type reference. */
 export function createMemoryHistory(): MemoryHistory {
   let current = "/"
 
@@ -53,6 +61,7 @@ const defaultLocation: LocationState = {
   hash: "",
 }
 
+/** useParams — documented for Open MAGO Kit API/type reference. */
 export function useParams() {
   return {
     dir: "c3Rvcnk=",
@@ -60,6 +69,7 @@ export function useParams() {
   }
 }
 
+/** useNavigate — documented for Open MAGO Kit API/type reference. */
 export function useNavigate() {
   const ctx = useContext(RouterContext)
 
@@ -68,6 +78,7 @@ export function useNavigate() {
   }
 }
 
+/** Navigate — documented for Open MAGO Kit API/type reference. */
 export function Navigate(props: {
   href:
     | string
@@ -82,6 +93,7 @@ export function Navigate(props: {
   return null
 }
 
+/** useSearchParams — documented for Open MAGO Kit API/type reference. */
 export function useSearchParams<T extends Record<string, string>>() {
   const ctx = useContext(RouterContext)
 
@@ -104,10 +116,12 @@ export function useSearchParams<T extends Record<string, string>>() {
   return [params(), setParams] as const
 }
 
+/** useIsRouting — documented for Open MAGO Kit API/type reference. */
 export function useIsRouting() {
   return () => false
 }
 
+/** useLocation — documented for Open MAGO Kit API/type reference. */
 export function useLocation<S = unknown>() {
   const ctx = useContext(RouterContext)
 
@@ -142,6 +156,7 @@ function parseUrl(input: string): Pick<LocationState, "pathname" | "search" | "h
   }
 }
 
+/** MemoryRouter — documented for Open MAGO Kit API/type reference. */
 export function MemoryRouter(
   props: ParentProps<{
     history?: MemoryHistory
@@ -194,6 +209,7 @@ export function MemoryRouter(
   )
 }
 
+/** Route — documented for Open MAGO Kit API/type reference. */
 export function Route(props: ParentProps<{ path?: string; component?: Component }>) {
   if (props.component) {
     const Comp = props.component

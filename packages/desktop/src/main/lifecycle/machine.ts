@@ -1,8 +1,15 @@
+/**
+ * @file packages/desktop/src/main/lifecycle/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Scope } from "@opencode/plugin/gui/host"
 
 /** Runs once every other plugin stopped, e.g. quitAndInstall. */
 export type Handoff = () => void | Promise<void>
 
+/** ExitMode — documented for Open MAGO Kit API/type reference. */
 export type ExitMode = "quit" | "relaunch"
 
 /** Settles the caller's `restart` promise. */
@@ -30,6 +37,7 @@ export type State =
   | { readonly status: "stopping"; readonly attempt: number; readonly exit: ExitMode }
   | { readonly status: "quitting" }
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export type Event =
   | { readonly type: "restart.requested"; readonly keep: Scope; readonly handoff?: Handoff; readonly reply: Reply }
   | { readonly type: "plugins.stopped"; readonly attempt: number }
@@ -43,11 +51,13 @@ export type Event =
   | { readonly type: "before.quit" }
   | { readonly type: "will.quit" }
 
+/** RejectReason — documented for Open MAGO Kit API/type reference. */
 export type RejectReason =
   | { readonly kind: "failed"; readonly error: unknown }
   | { readonly kind: "busy" }
   | { readonly kind: "quitting" }
 
+/** Command — documented for Open MAGO Kit API/type reference. */
 export type Command =
   | { readonly type: "stop-plugins"; readonly attempt: number }
   | { readonly type: "run-handoff"; readonly attempt: number; readonly handoff: Handoff }
@@ -56,12 +66,15 @@ export type Command =
   | { readonly type: "reject"; readonly reply: Reply; readonly reason: RejectReason }
   | { readonly type: "exit"; readonly mode: ExitMode }
 
+/** Transition — documented for Open MAGO Kit API/type reference. */
 export type Transition = { readonly state: State; readonly commands: readonly Command[] }
 
+/** initialState — documented for Open MAGO Kit API/type reference. */
 export function initialState(): State {
   return { status: "running", attempt: 0 }
 }
 
+/** transition — documented for Open MAGO Kit API/type reference. */
 export function transition(state: State, event: Event): Transition {
   if (event.type === "restart.requested") return restartRequested(state, event)
 

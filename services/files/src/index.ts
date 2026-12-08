@@ -1,3 +1,9 @@
+/**
+ * @file services/files/src/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url)

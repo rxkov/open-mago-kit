@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/cli/run.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-CLI: runs one command with the TS CLI and with `opencode-native`, each against its own fake
 // server, and compares exit code, stdout, stderr, and the requests after normalization.
 //
@@ -27,6 +33,7 @@ import {
 } from "./client"
 import { diffRecords } from "./diff"
 
+/** CliCase — documented for Open MAGO Kit API/type reference. */
 export type CliCase = {
   args: string[]
   // Runs this program on each side instead of the CLI (`args` and `server` are then unused).
@@ -59,12 +66,15 @@ export type CliCase = {
   setup?: (root: string, server: string | undefined, password: string | undefined) => Promise<void>
 }
 
+/** defineCli — documented for Open MAGO Kit API/type reference. */
 export function defineCli(value: CliCase) {
   return value
 }
 
+/** CliRecord — documented for Open MAGO Kit API/type reference. */
 export type CliRecord = Awaited<ReturnType<typeof runCli>>
 
+/** runCli — documented for Open MAGO Kit API/type reference. */
 export async function runCli(side: Side, value: CliCase) {
   const box = await sandbox(value.env)
   await Promise.all(
@@ -142,6 +152,7 @@ export async function runCli(side: Side, value: CliCase) {
 const spinnerFrame = /(?:\x1b\[[0-9;]*m)?[◒◐◓◑](?:\x1b\[[0-9;]*m)?  [^\n\x1b]*\x1b\[999D(?:\x1b\[J)+/g
 
 // Plan 7.1 P-REQ: mutating requests in order, reads as a sorted set.
+/** requestLog — documented for Open MAGO Kit API/type reference. */
 export function requestLog(requests: Logged[], context: Context) {
   const line = (entry: Logged) => {
     // Decoded, so the normalizers see paths and IDs inside query values.

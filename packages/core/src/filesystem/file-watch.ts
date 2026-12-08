@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/filesystem/file-watch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as FileWatch from "./file-watch.js"
 
 import { makeGlobalNode } from "@opencode/util/effect/app-node"
@@ -21,38 +27,48 @@ import {
 import { Bus } from "../bus.js"
 import { Watcher } from "./watcher.js"
 
+/** TTL — documented for Open MAGO Kit API/type reference. */
 export const TTL = Duration.hours(24)
+/** SWEEP_INTERVAL — documented for Open MAGO Kit API/type reference. */
 export const SWEEP_INTERVAL = Duration.minutes(5)
+/** MAX_PER_LOCATION — documented for Open MAGO Kit API/type reference. */
 export const MAX_PER_LOCATION = 256
 
+/** DisabledError — documented for Open MAGO Kit API/type reference. */
 export class DisabledError extends Schema.TaggedError<DisabledError>()("FileWatch.DisabledError", {}) {
   override get message() {
     return "File watching is disabled"
   }
 }
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export type Input = {
   readonly location: Location.Ref
   /** Absolute path of the file to watch. */
   readonly file: string
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /** Starts watching a file, or resets its expiry when it is already watched. */
   readonly watch: (input: Input) => Effect.Effect<void, DisabledError>
   readonly unwatch: (input: Input) => Effect.Effect<void>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/FileWatch") {}
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export const Options = Schema.Struct({
   enabled: Schema.optional(Schema.Boolean),
 })
+/** Options — documented for Open MAGO Kit API/type reference. */
 export type Options = typeof Options.Type
 
 type Entry = { expires: number; scope: Scope.Closeable }
 
 // Global rather than location-scoped so watches outlive idle location eviction.
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = (options?: Options) =>
   Layer.effect(
     Service,
@@ -157,8 +173,10 @@ export const layer = (options?: Options) =>
     }),
   )
 
+/** configured — documented for Open MAGO Kit API/type reference. */
 export function configured(options?: Options) {
   return makeGlobalNode({ service: Service, layer: layer(options), deps: [Watcher.node, Bus.node, FSUtil.node] })
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = configured()

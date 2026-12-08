@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/site-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The site information popover's cookie count and clear. Each read and clear takes the next attempt number, so an
 // answer whose attempt the state no longer holds is stale.
 
@@ -7,6 +13,7 @@ export const SITE_LOAD_TIMEOUT_MS = 5_000
 /** Main waits up to 30 s for the page to reload after a clear; past this the clear counts as failed. */
 export const SITE_CLEAR_TIMEOUT_MS = 35_000
 
+/** SiteState — documented for Open MAGO Kit API/type reference. */
 export type SiteState =
   /** `attempt` is the last one handed out. */
   | { readonly status: "closed"; readonly attempt: number }
@@ -17,6 +24,7 @@ export type SiteState =
   | { readonly status: "clearing"; readonly attempt: number; readonly open: boolean }
   | { readonly status: "disposed" }
 
+/** SiteEvent — documented for Open MAGO Kit API/type reference. */
 export type SiteEvent =
   | { readonly type: "open.changed"; readonly open: boolean }
   | { readonly type: "retry" }
@@ -29,19 +37,23 @@ export type SiteEvent =
   /** The popover unmounted: another tab or URL took its place, or the pane closed. */
   | { readonly type: "disposed" }
 
+/** SiteEffect — documented for Open MAGO Kit API/type reference. */
 export type SiteEffect =
   | { readonly type: "load"; readonly attempt: number }
   | { readonly type: "clear" | "clear-cache"; readonly attempt: number }
   | { readonly type: "notify-clear-failed" }
 
+/** SiteTransition — documented for Open MAGO Kit API/type reference. */
 export type SiteTransition = { readonly state: SiteState; readonly effects: readonly SiteEffect[] }
 
+/** initialSiteState — documented for Open MAGO Kit API/type reference. */
 export const initialSiteState: SiteState = { status: "closed", attempt: 0 }
 
 const DISPOSED: SiteState = { status: "disposed" }
 
 const NOTIFY: SiteEffect = { type: "notify-clear-failed" }
 
+/** transitionSite — documented for Open MAGO Kit API/type reference. */
 export function transitionSite(state: SiteState, event: SiteEvent): SiteTransition {
   if (state.status === "disposed") return unchanged(state)
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/migration/20260309230000_move_org_to_state.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import type { DatabaseMigration } from "../migration.js"
 

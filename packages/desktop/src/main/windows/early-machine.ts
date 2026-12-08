@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/windows/early-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type RestoreStep<T> =
   | { readonly kind: "adopt"; readonly id: string; readonly entry: T }
   | { readonly kind: "create"; readonly id: string }
@@ -18,6 +24,7 @@ export type EarlyWindowState<T> =
     }
   | { readonly status: "closed" }
 
+/** EarlyWindowEvent — documented for Open MAGO Kit API/type reference. */
 export type EarlyWindowEvent<T> =
   | { readonly type: "early.created"; readonly id: string; readonly entry: T }
   | { readonly type: "early.closed"; readonly entry: T }
@@ -33,6 +40,7 @@ export type EarlyWindowEvent<T> =
       readonly openExternal: (url: string) => void
     }
 
+/** EarlyWindowCommand — documented for Open MAGO Kit API/type reference. */
 export type EarlyWindowCommand<T> =
   | { readonly type: "open-external-early"; readonly url: string }
   | { readonly type: "open-external-adopted"; readonly url: string; readonly openExternal: (url: string) => void }
@@ -40,6 +48,7 @@ export type EarlyWindowCommand<T> =
   | { readonly type: "restore-windows"; readonly plan: readonly RestoreStep<T>[] }
   | { readonly type: "quit" }
 
+/** EarlyWindowTransition — documented for Open MAGO Kit API/type reference. */
 export type EarlyWindowTransition<T> = {
   readonly state: EarlyWindowState<T>
   readonly commands: readonly EarlyWindowCommand<T>[]
@@ -49,10 +58,12 @@ const NONE = Object.freeze({ status: "none" as const })
 
 const CLOSED = Object.freeze({ status: "closed" as const })
 
+/** initialEarlyWindowState — documented for Open MAGO Kit API/type reference. */
 export function initialEarlyWindowState<T>(): EarlyWindowState<T> {
   return NONE
 }
 
+/** transitionEarlyWindow — documented for Open MAGO Kit API/type reference. */
 export function transitionEarlyWindow<T>(
   state: EarlyWindowState<T>,
   event: EarlyWindowEvent<T>,

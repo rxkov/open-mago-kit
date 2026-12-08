@@ -1,9 +1,16 @@
+/**
+ * @file packages/desktop/script/preview-binding.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { readFile, realpath } from "node:fs/promises"
 import { createRequire } from "node:module"
 import path from "node:path"
 import { Schema } from "effect"
 import { NativeArch } from "../../../script/native-arch"
 
+/** previewBinding — documented for Open MAGO Kit API/type reference. */
 export function previewBinding(platform: string, arch: string) {
   if (platform === "win32") return `win32-${arch}-msvc`
 

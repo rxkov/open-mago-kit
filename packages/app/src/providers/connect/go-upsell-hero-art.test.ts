@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/connect/go-upsell-hero-art.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, expect, spyOn, test } from "bun:test"
 import { mountGoUpsellHero } from "./go-upsell-hero-art"
 

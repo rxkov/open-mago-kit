@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/lo.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "ໄຟລ໌ທັງໝົດ",
   "tab.notFound": "ບໍ່ພົບໄຟລ໌: {{name}}",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/voice.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Location } from "@opencode/core/location"
 import { LocationServiceMap } from "@opencode/core/location-services"
 import { AbsolutePath } from "@opencode/core/schema"
@@ -9,6 +15,7 @@ import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"
 import { locationErrors } from "../location"
 
+/** VoiceHandler — documented for Open MAGO Kit API/type reference. */
 export const VoiceHandler = HttpApiBuilder.group(Api, "server.voice", (handlers) =>
   Effect.gen(function* () {
     const global = yield* Global.Service

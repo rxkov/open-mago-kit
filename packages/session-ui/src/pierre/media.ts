@@ -1,5 +1,12 @@
+/**
+ * @file packages/session-ui/src/pierre/media.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PresentationFileContent } from "../file-presentation"
 
+/** MediaKind — documented for Open MAGO Kit API/type reference. */
 export type MediaKind = "image" | "audio" | "svg"
 
 const imageExtensions = new Set(["png", "jpg", "jpeg", "gif", "webp", "avif", "bmp", "ico", "tif", "tiff", "heic"])
@@ -19,6 +26,7 @@ function mediaRecord(value: unknown) {
   }
 }
 
+/** normalizeMimeType — documented for Open MAGO Kit API/type reference. */
 export function normalizeMimeType(type: string | undefined) {
   if (!type) return
   const mime = type.split(";", 1)[0]?.trim().toLowerCase()
@@ -32,6 +40,7 @@ export function normalizeMimeType(type: string | undefined) {
   return mime
 }
 
+/** fileExtension — documented for Open MAGO Kit API/type reference. */
 export function fileExtension(path: string | undefined) {
   if (!path) return ""
   const idx = path.lastIndexOf(".")
@@ -41,6 +50,7 @@ export function fileExtension(path: string | undefined) {
   return path.slice(idx + 1).toLowerCase()
 }
 
+/** mediaKindFromPath — documented for Open MAGO Kit API/type reference. */
 export function mediaKindFromPath(path: string | undefined): MediaKind | undefined {
   const ext = fileExtension(path)
 
@@ -51,6 +61,7 @@ export function mediaKindFromPath(path: string | undefined): MediaKind | undefin
   if (audioExtensions.has(ext)) return "audio"
 }
 
+/** isBinaryContent — documented for Open MAGO Kit API/type reference. */
 export function isBinaryContent(value: MediaValue) {
   return mediaRecord(value)?.type === "binary"
 }
@@ -67,6 +78,7 @@ function validDataUrl(value: string, kind: MediaKind) {
   if (value.startsWith("data:audio/")) return value
 }
 
+/** dataUrlFromMediaValue — documented for Open MAGO Kit API/type reference. */
 export function dataUrlFromMediaValue(value: MediaValue, kind: MediaKind) {
   if (!value) return
 
@@ -114,6 +126,7 @@ function decodeBase64Utf8(value: string) {
   } catch {}
 }
 
+/** svgTextFromValue — documented for Open MAGO Kit API/type reference. */
 export function svgTextFromValue(value: MediaValue) {
   const record = mediaRecord(value)
 
@@ -130,6 +143,7 @@ export function svgTextFromValue(value: MediaValue) {
   return record.content
 }
 
+/** hasMediaValue — documented for Open MAGO Kit API/type reference. */
 export function hasMediaValue(value: MediaValue) {
   if (typeof value === "string") return value.length > 0
   const record = mediaRecord(value)

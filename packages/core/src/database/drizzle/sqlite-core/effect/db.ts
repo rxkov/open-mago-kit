@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/drizzle/sqlite-core/effect/db.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /* oxlint-disable */
 import { Effect } from "effect"
 import type { SqlError } from "effect/sql/SqlError"
@@ -27,6 +33,7 @@ import type { SQLiteEffectSelectBase } from "./select.js"
 import type { SQLiteEffectSession, SQLiteEffectTransaction } from "./session.js"
 import { SQLiteEffectUpdateBuilder } from "./update.js"
 
+/** SQLiteEffectDatabase — documented for Open MAGO Kit API/type reference. */
 export class SQLiteEffectDatabase<
   TEffectHKT extends QueryEffectHKTBase,
   TRunResult,
@@ -239,5 +246,7 @@ export class SQLiteEffectDatabase<
   ) => Effect.Effect<A, E | SqlError, R> = (tx, config) => this.session.transaction(tx, config)
 }
 
+/** AnySQLiteEffectDatabase — documented for Open MAGO Kit API/type reference. */
 export type AnySQLiteEffectDatabase = SQLiteEffectDatabase<any, any, any>
+/** AnySQLiteEffectSelectBase — documented for Open MAGO Kit API/type reference. */
 export type AnySQLiteEffectSelectBase = SQLiteEffectSelectBase<any, any, any, any, any, any, any, any, any, any>

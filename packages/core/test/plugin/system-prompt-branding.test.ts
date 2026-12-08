@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/system-prompt-branding.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { ClaudeSystemPrompt } from "../../src/plugin/provider/claude-agent/language-model/system-prompt"
 import PROMPT_ASTRA from "../../src/plugin/system-prompt/gpt-astra.txt"

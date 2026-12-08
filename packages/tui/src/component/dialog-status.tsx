@@ -1,8 +1,15 @@
+/**
+ * @file packages/tui/src/component/dialog-status.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useTheme } from "../context/theme"
 import { DialogHeader, DialogLayout } from "../ui/dialog"
 import { useData } from "../context/data"
 import { For, Match, Switch, Show, createMemo } from "solid-js"
 
+/** DialogStatus — documented for Open MAGO Kit API/type reference. */
 export function DialogStatus() {
   const data = useData()
   const theme = useTheme().surface("dialog")

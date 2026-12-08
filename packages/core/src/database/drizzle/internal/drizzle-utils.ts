@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/drizzle/internal/drizzle-utils.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /* oxlint-disable */
 import { Column, getColumnTable } from "drizzle-orm/column"
 import { is } from "drizzle-orm/entity"
@@ -18,14 +24,17 @@ const TableSymbol = (
   }
 ).Symbol
 
+/** getTableColumnsRuntime — documented for Open MAGO Kit API/type reference. */
 export function getTableColumnsRuntime(table: SQLiteTable) {
   return (table as unknown as Record<symbol, Record<string, Column>>)[TableSymbol.Columns]
 }
 
+/** getViewSelectedFieldsRuntime — documented for Open MAGO Kit API/type reference. */
 export function getViewSelectedFieldsRuntime(view: SQLiteViewBase) {
   return (view as unknown as Record<symbol, { selectedFields: Record<string, unknown>; name: string }>)[ViewBaseConfig]
 }
 
+/** jitCompatCheck — documented for Open MAGO Kit API/type reference. */
 export function jitCompatCheck(isEnabled: boolean | undefined) {
   if (!isEnabled) return false
   try {
@@ -35,6 +44,7 @@ export function jitCompatCheck(isEnabled: boolean | undefined) {
   }
 }
 
+/** orderSelectedFields — documented for Open MAGO Kit API/type reference. */
 export function orderSelectedFields<TColumn extends Column>(
   fields: Record<string, unknown>,
   pathPrefix?: string[],
@@ -50,6 +60,7 @@ export function orderSelectedFields<TColumn extends Column>(
   }) as SelectedFieldsOrdered
 }
 
+/** resolveNullableObjectPaths — documented for Open MAGO Kit API/type reference. */
 export function resolveNullableObjectPaths(
   columns: SelectedFieldsOrdered,
   joinsNotNullableMap: Record<string, boolean> | undefined,
@@ -69,6 +80,7 @@ export function resolveNullableObjectPaths(
     .map(([key]) => key)
 }
 
+/** mapUpdateSet — documented for Open MAGO Kit API/type reference. */
 export function mapUpdateSet<TTable extends SQLiteTable>(table: TTable, values: SQLiteUpdateSetSource<TTable>) {
   const entries = Object.entries(values).filter(([, value]) => value !== undefined)
   if (entries.length === 0) throw new Error("No values to set")
@@ -81,6 +93,7 @@ export function mapUpdateSet<TTable extends SQLiteTable>(table: TTable, values: 
   ) as UpdateSet
 }
 
+/** mapResultRow — documented for Open MAGO Kit API/type reference. */
 export function mapResultRow(
   columns: SelectedFieldsOrdered,
   row: unknown[],
@@ -133,6 +146,7 @@ export function mapResultRow(
   return result
 }
 
+/** getTableLikeName — documented for Open MAGO Kit API/type reference. */
 export function getTableLikeName(table: SQLiteTable | Subquery | SQLiteViewBase | SQL) {
   if (is(table, Subquery)) return table._.alias
   if (is(table, SQLiteViewBase)) return getViewSelectedFieldsRuntime(table).name
@@ -144,4 +158,5 @@ export function getTableLikeName(table: SQLiteTable | Subquery | SQLiteViewBase 
   ] as string
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { JoinNullability }

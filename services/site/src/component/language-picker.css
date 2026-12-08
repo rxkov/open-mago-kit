@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/language-picker.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The dropdown is a popover in the top layer, anchored to its trigger (language-picker.tsx). It
    opens on the side with more room (above in a footer, below near the top of the page) and shrinks
    to fit there, so it never leaves the screen. It starts at the trigger's start edge, or its end

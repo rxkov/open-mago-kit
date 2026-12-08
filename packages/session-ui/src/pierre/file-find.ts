@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/pierre/file-find.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, onCleanup, onMount } from "solid-js"
 import { makeEventListener } from "@solid-primitives/event-listener"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
@@ -15,6 +21,7 @@ import {
   type FindHostRegistryEvent,
 } from "./file-find-machine"
 
+/** FindHost — documented for Open MAGO Kit API/type reference. */
 export type FindHost = {
   element: () => HTMLElement | undefined
   open: () => void
@@ -126,6 +133,7 @@ type CreateFileFindOptions = {
   getRoot: () => ShadowRoot | undefined
 }
 
+/** createFileFind — documented for Open MAGO Kit API/type reference. */
 export function createFileFind(opts: CreateFileFindOptions) {
   let input: HTMLInputElement | undefined
   let focusFrame: number | undefined

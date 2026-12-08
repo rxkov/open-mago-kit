@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/dialogs.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import fuzzysort from "fuzzysort"
@@ -38,6 +44,7 @@ export function PluginConfirmDialog(props: { options: ConfirmOptions; done: (con
   )
 }
 
+/** PluginAlertDialog — documented for Open MAGO Kit API/type reference. */
 export function PluginAlertDialog(props: { options: AlertOptions; done: () => void }) {
   const language = useLanguage()
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/openai-embeddings.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { Base64 } from "effect/encoding"
 import { EmbeddingResponse, EmbeddingUsage, type EmbeddingRequest } from "../embedding.js"
@@ -8,7 +14,9 @@ import { AIError, UnsupportedOperationError, mergeJsonRecords, type OpenString }
 
 const ID = "openai-embeddings"
 const NAME = "OpenAI Embeddings"
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.openai.com/v1"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/embeddings"
 
 /** Sent as given; anything else a host accepts (`input_type`, `truncate`, …) goes alongside. */
@@ -57,6 +65,7 @@ const fromRequest = Effect.fn("OpenAIEmbeddings.fromRequest")(function* (request
 
 const decodeDocument = MediaProtocol.identity({ id: ID, name: NAME, provider: "openai" }).decodeJson(Response)
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = EmbeddingRoute.protocol({
   id: ID,
   name: NAME,
@@ -92,6 +101,7 @@ export const protocol = EmbeddingRoute.protocol({
   },
 })
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export const route = EmbeddingRoute.make({
   id: ID,
   provider: "openai",
@@ -99,6 +109,7 @@ export const route = EmbeddingRoute.make({
   endpoint: Endpoint.path(PATH, { baseURL: DEFAULT_BASE_URL }),
 })
 
+/** OpenAIEmbeddings — documented for Open MAGO Kit API/type reference. */
 export const OpenAIEmbeddings = {
   protocol,
   route,

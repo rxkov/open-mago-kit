@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/start/command-palette.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useDialog } from "@opencode/ui/context/dialog"
 import { createMemo } from "solid-js"
 import { commandPaletteOptions, useCommand } from "@/shell/commands/command"
@@ -14,6 +20,7 @@ import {
 import { CommandPaletteView, matchesCommandPaletteEntry } from "@/shell/commands/dialog"
 import { createSettingsPaletteEntries } from "@/settings/palette"
 
+/** HomeCommandPalette — documented for Open MAGO Kit API/type reference. */
 export function HomeCommandPalette(props: {
   server: ServerConnection.Any
   onSelectSession: (entry: CommandPaletteEntry) => void

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/event-server.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { InMemoryTransport, type JSONRPCMessage } from "@modelcontextprotocol/client"
 import { Effect, Queue } from "effect"
 

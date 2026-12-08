@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/v1-config/config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigV1 from "./config"
 
 import { Schema } from "effect"
@@ -21,6 +27,7 @@ const LogLevelRef = Schema.Literals(["DEBUG", "INFO", "WARN", "ERROR"]).annotate
   description: "Log level",
 })
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Schema.Struct({
   $schema: Schema.optional(Schema.String).annotate({
     description: "JSON schema reference for configuration validation",

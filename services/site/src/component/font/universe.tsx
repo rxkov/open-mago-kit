@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/font/universe.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, For, onCleanup, onMount, Show } from "solid-js"
 import { designCopy, designEditing } from "~/component/site/design-copy"
 import { clamp, Plate, prefersReducedMotion } from "./plate"

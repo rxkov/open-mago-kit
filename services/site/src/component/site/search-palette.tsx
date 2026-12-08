@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/search-palette.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./search-palette.css"
 import { useLocation } from "@solidjs/router"
 import { createEffect, createMemo, createSignal, For, on, onCleanup, onMount, Show } from "solid-js"
@@ -42,6 +48,7 @@ function englishOnly(item: { id: string; group: string; href?: string; action?: 
   )
 }
 
+/** SearchPalette — documented for Open MAGO Kit API/type reference. */
 export function SearchPalette(props: SiteSearchProps & { openOnMount?: SearchVia }) {
   const i18n = useI18n()
   const language = useLanguage()

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/tool-file.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { OpenCodeClient, SessionMessageInfo } from "@opencode/client/promise"
 import type { MediaCache } from "@/runtime/server/media"
 
@@ -10,6 +16,7 @@ export type ToolFileInput = {
   mime: string
 }
 
+/** ToolFileCache — documented for Open MAGO Kit API/type reference. */
 export type ToolFileCache = {
   peek(callID: string, index: number): string | undefined
   load(input: ToolFileInput, signal?: AbortSignal): Promise<string | undefined>

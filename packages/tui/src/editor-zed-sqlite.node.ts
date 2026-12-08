@@ -1,5 +1,12 @@
+/**
+ * @file packages/tui/src/editor-zed-sqlite.node.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DatabaseSync, type SQLInputValue } from "node:sqlite"
 
+/** Database — documented for Open MAGO Kit API/type reference. */
 export class Database {
   readonly #database: DatabaseSync
 

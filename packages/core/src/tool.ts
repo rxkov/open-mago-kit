@@ -1,5 +1,13 @@
+/**
+ * @file packages/core/src/tool.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Tool from "./tool.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { CallID, Content, Error, FileContent, TextContent } from "@opencode/schema/tool"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { Context, Info, Metadata, Namespace, Options, Result } from "@opencode/schema/tool"
 
 import { ToolDefinition, type ToolCall } from "@opencode/ai/effect"
@@ -29,6 +37,7 @@ import {
   normalizeContent,
 } from "./tool/runtime.js"
 
+/** RegistrationError — documented for Open MAGO Kit API/type reference. */
 export class RegistrationError extends Schema.TaggedError<RegistrationError>()("Tool.RegistrationError", {
   name: Schema.String,
   message: Schema.String,
@@ -36,6 +45,7 @@ export class RegistrationError extends Schema.TaggedError<RegistrationError>()("
 
 type RegisteredTool = Tool.Info & { readonly id: string }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export interface Editor {
   readonly list: () => readonly RegisteredTool[]
   readonly get: (id: string) => RegisteredTool | undefined
@@ -60,11 +70,13 @@ type Data = {
   errors: { kind: "tool" | "namespace"; name: string; namespace?: string; error: RegistrationError }[]
 }
 
+/** Policy — documented for Open MAGO Kit API/type reference. */
 export interface Policy {
   readonly hidden?: ReadonlySet<string>
   readonly direct?: ReadonlySet<string>
 }
 
+/** SnapshotOptions — documented for Open MAGO Kit API/type reference. */
 export interface SnapshotOptions {
   /**
    * With `full_codemode`, Code Mode gets the experimental `path` and `Bun` globals, which act through `services`: the
@@ -78,6 +90,7 @@ export interface SnapshotOptions {
   readonly tools?: Policy
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   readonly list: () => Effect.Effect<ReadonlyArray<RegisteredTool>>
   readonly codeModeTools: (paths: ReadonlyArray<string>) => Effect.Effect<ReadonlyMap<string, RegisteredTool>>
@@ -89,6 +102,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly check: (input: CheckInput) => Effect.Effect<CodeMode.Result>
 }
 
+/** CheckInput — documented for Open MAGO Kit API/type reference. */
 export interface CheckInput {
   readonly code: string
   readonly tools: ReadonlyArray<string>
@@ -104,6 +118,7 @@ export interface NormalizedResult extends Tool.Result {
   readonly content: ReadonlyArray<Tool.Content>
 }
 
+/** Snapshot — documented for Open MAGO Kit API/type reference. */
 export interface Snapshot {
   readonly definitions: ReadonlyArray<ToolDefinition>
   readonly codeModeCatalog?: CodeModeCatalog.Inventory
@@ -120,6 +135,7 @@ export interface Snapshot {
   }) => Effect.Effect<NormalizedResult, Tool.Error>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Tool") {}
 
 const layer = Layer.effect(
@@ -565,6 +581,7 @@ function namespaceError(name: string) {
   return new RegistrationError({ name, message: `Invalid tool namespace: ${JSON.stringify(name)}` })
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

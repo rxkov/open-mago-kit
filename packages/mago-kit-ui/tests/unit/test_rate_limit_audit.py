@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_rate_limit_audit.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.rate_limit_audit import audit_rate_limit
 
 

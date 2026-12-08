@@ -1,3 +1,9 @@
+/**
+ * @file packages/theme/src/tui/color.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 type OklchColor = {
   l: number
   c: number
@@ -22,6 +28,7 @@ function srgbToLinear(value: number) {
   return Math.pow((value + 0.055) / 1.055, 2.4)
 }
 
+/** rgbToOklch — documented for Open MAGO Kit API/type reference. */
 export function rgbToOklch(red: number, green: number, blue: number): OklchColor {
   const linearRed = srgbToLinear(red)
   const linearGreen = srgbToLinear(green)
@@ -67,6 +74,7 @@ function fitOklch(color: OklchColor): OklchColor {
   return fitted ?? { ...base, c: 0 }
 }
 
+/** oklchToHex — documented for Open MAGO Kit API/type reference. */
 export function oklchToHex(color: OklchColor) {
   const rgb = oklchToRgb(fitOklch(color))
   const toHex = (value: number) =>

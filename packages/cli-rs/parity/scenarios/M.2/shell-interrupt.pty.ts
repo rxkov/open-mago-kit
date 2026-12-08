@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.2/shell-interrupt.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A `!` shell turn holds no server drain, so Esc twice aborts its `session.shell` request instead of sending
 // `session.interrupt`, and the composer is idle at once.
 import { definePty } from "../../pty/run"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/field-value.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 
 /** What the page says about a field whose value a snapshot would print. */

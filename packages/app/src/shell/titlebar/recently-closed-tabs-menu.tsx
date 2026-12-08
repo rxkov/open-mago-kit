@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/recently-closed-tabs-menu.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, For, Show, type JSX } from "solid-js"
 import { createStore } from "solid-js/store"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
@@ -21,6 +27,7 @@ import { sessionIDHasOpenTab, useTabs } from "@/shell/tabs/tabs"
 import { sessionTabTitle } from "./tab-title"
 import "./recently-closed-tabs-menu.css"
 
+/** RecentlyClosedTabsMenu — documented for Open MAGO Kit API/type reference. */
 export function RecentlyClosedTabsMenu(props: {
   onNewTab: () => void
   tooltip?: JSX.Element

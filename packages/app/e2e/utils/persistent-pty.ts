@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/utils/persistent-pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { WebSocketRoute } from "@playwright/test"
 import type { OpenCodeEvent } from "@opencode/client/promise"
 import type { PersistentPty } from "@opencode/schema/persistent-pty"
@@ -5,6 +11,7 @@ import { Predicate } from "effect"
 
 // Serves the session-scoped persistent PTY routes (`/api/experimental/.../terminal`, `/api/experimental/persistent-pty`)
 // and their connect WebSockets, like a server backed by the opencode-pty daemon.
+/** MockPersistentPtyConfig — documented for Open MAGO Kit API/type reference. */
 export type MockPersistentPtyConfig = {
   // `server.info().capabilities.persistentPty`; omitted by default, like a server that predates the field. `false`
   // also makes the routes answer 503 like a server without the daemon.
@@ -16,6 +23,7 @@ export type MockPersistentPtyConfig = {
   initial?: MockPersistentPtySeed[]
 }
 
+/** MockPersistentPtySeed — documented for Open MAGO Kit API/type reference. */
 export type MockPersistentPtySeed = {
   // Default: the next `pty_persistent_<n>`.
   id?: string
@@ -34,6 +42,7 @@ export type MockPersistentPtySeed = {
 }
 
 // `PersistentPty.Info`, with the `userTitle` that terminal renaming adds.
+/** MockPersistentPtyInfo — documented for Open MAGO Kit API/type reference. */
 export type MockPersistentPtyInfo = {
   id: string
   title: string
@@ -51,6 +60,7 @@ export type MockPersistentPtyInfo = {
 }
 
 // `PersistentPty.UpdateInput` once renaming lands: `size` optional, `title: null` clears the user title.
+/** MockPersistentPtyUpdate — documented for Open MAGO Kit API/type reference. */
 export type MockPersistentPtyUpdate = {
   attachmentID?: string
   size?: { cols: number; rows: number }
@@ -58,6 +68,7 @@ export type MockPersistentPtyUpdate = {
 }
 
 // Published on rename; not yet part of `OpenCodeEvent`.
+/** MockPersistentPtyUpdated — documented for Open MAGO Kit API/type reference. */
 export type MockPersistentPtyUpdated = {
   id: string
   created: number
@@ -65,9 +76,11 @@ export type MockPersistentPtyUpdated = {
   data: { sessionID: string; terminal: MockPersistentPtyInfo }
 }
 
+/** MockServerEvent — documented for Open MAGO Kit API/type reference. */
 export type MockServerEvent = OpenCodeEvent | MockPersistentPtyUpdated
 
 // The JSON text frames the server sends; output travels as binary frames.
+/** MockPersistentPtyMessage — documented for Open MAGO Kit API/type reference. */
 export type MockPersistentPtyMessage =
   | {
       type: "attached"
@@ -85,8 +98,10 @@ export type MockPersistentPtyMessage =
   | { type: "title_changed"; title: string }
 
 // One decoded `input_protocol=1` frame: type 0 takes control at a size, type 1 also writes `data`.
+/** MockPersistentPtyFrame — documented for Open MAGO Kit API/type reference. */
 export type MockPersistentPtyFrame = { type: 0 | 1; cols: number; rows: number; data: string }
 
+/** MockPersistentPtySocket — documented for Open MAGO Kit API/type reference. */
 export type MockPersistentPtySocket = {
   id: string
   attachmentID: string
@@ -104,6 +119,7 @@ export type MockPersistentPtySocket = {
   close(code?: number, reason?: string): Promise<void>
 }
 
+/** MockPersistentPty — documented for Open MAGO Kit API/type reference. */
 export type MockPersistentPty = {
   // Read by `/api/info`; tests may change both mid-test.
   capability: boolean | undefined
@@ -160,6 +176,7 @@ const DEFAULT_SIZE = { cols: 80, rows: 24 }
 
 const OTHER_CLIENT = "mock-other-client"
 
+/** createPersistentPty — documented for Open MAGO Kit API/type reference. */
 export function createPersistentPty(
   input: { config?: MockPersistentPtyConfig; directory: string },
   emit: (events: MockServerEvent[]) => void,

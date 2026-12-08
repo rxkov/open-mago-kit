@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/services/service-registration.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ServiceRegistration from "./service-registration"
 
 import { Service, type Info } from "@opencode/client/effect/service"
@@ -11,6 +17,7 @@ const infoJson = Schema.fromJsonString(Service.Info)
 const encodeInfo = Schema.encodeEffect(infoJson)
 const decodeInfo = Schema.decodeUnknownEffect(infoJson)
 
+/** register — documented for Open MAGO Kit API/type reference. */
 export const register = Effect.fnUntraced(function* (options: {
   readonly address: NetAddress.SocketAddress
   readonly password: string

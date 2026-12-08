@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/U.4a-code.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixtures of highlighted code and a patch as the transcript's Write and Edit tools show them
 // (routes/session/index.tsx): <code> inside <line_number>, and PatchDiff in the unified view with word wrap.

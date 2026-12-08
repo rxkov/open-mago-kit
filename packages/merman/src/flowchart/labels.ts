@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/flowchart/labels.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   clampPoint,
   centeredSpanStart,
@@ -19,6 +25,7 @@ const LABEL_NODE_CLEARANCE = 2
 const LABEL_LINE_CLEARANCE = 2
 const LABEL_TERMINAL_CLEARANCE = 1
 
+/** FlowchartEdgeLabelLayout — documented for Open MAGO Kit API/type reference. */
 export interface FlowchartEdgeLabelLayout {
   lines: string[]
   point: FlowchartPoint
@@ -26,10 +33,12 @@ export interface FlowchartEdgeLabelLayout {
   height: number
 }
 
+/** flowchartLabelText — documented for Open MAGO Kit API/type reference. */
 export function flowchartLabelText(label: string): string {
   return padDiagramLabelLine(label)
 }
 
+/** flowchartLabelWidth — documented for Open MAGO Kit API/type reference. */
 export function flowchartLabelWidth(label: string, measure: (text: string) => number): number {
   return measureDiagramLabelWidth(label, measure)
 }
@@ -38,10 +47,12 @@ function minimumInlineLabelLength(labelWidth: number): number {
   return labelWidth + LABEL_LINE_CLEARANCE * 2 - 1
 }
 
+/** flowchartHorizontalLabelRankGap — documented for Open MAGO Kit API/type reference. */
 export function flowchartHorizontalLabelRankGap(labelWidth: number): number {
   return minimumInlineLabelLength(labelWidth) + LABEL_BUS_CLEARANCE + 1
 }
 
+/** flowchartVerticalBranchLabelGap — documented for Open MAGO Kit API/type reference. */
 export function flowchartVerticalBranchLabelGap(labelWidth: number): number {
   return minimumInlineLabelLength(labelWidth) + LABEL_BUS_CLEARANCE + LABEL_NODE_CLEARANCE
 }
@@ -110,6 +121,7 @@ function flowchartLabelPoint(
   return segment ? segmentLabelPoint(segment, labelWidth, labelHeight) : (points[0] ?? point(0, 0))
 }
 
+/** flowchartEdgeLabelLayout — documented for Open MAGO Kit API/type reference. */
 export function flowchartEdgeLabelLayout(
   points: readonly FlowchartPoint[],
   label: string,
@@ -128,6 +140,7 @@ export function flowchartEdgeLabelLayout(
   }
 }
 
+/** flowchartRouteLabelLayout — documented for Open MAGO Kit API/type reference. */
 export function flowchartRouteLabelLayout(
   route: Pick<FlowchartEdgeRoute, "edge" | "points" | "labelAxis" | "labelPoint">,
   measure: (text: string) => number,

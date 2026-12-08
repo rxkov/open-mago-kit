@@ -1,3 +1,9 @@
+/**
+ * @file script/drive/shell-output.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Stream } from "effect"
 import { Llm, OpenCodeDriver } from "opencode-drive"
 

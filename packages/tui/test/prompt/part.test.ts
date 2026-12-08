@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/prompt/part.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { measureEditText } from "@opentui/core"
 import { expandPastedTextPlaceholders, expandTrackedPastedText } from "../../src/prompt/part"

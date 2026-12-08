@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/sources/sources.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant, SessionMessageAssistantTool, SessionMessageInfo } from "@opencode/client/promise"
 import { describe, expect, test } from "bun:test"
 import { turnMessages, turnSources } from "./sources"

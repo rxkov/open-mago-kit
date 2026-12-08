@@ -1,4 +1,11 @@
+/**
+ * @file packages/core/src/plugin.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Plugin from "./plugin.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Event, GuiBundle, ID, Info, Source, State } from "@opencode/schema/plugin"
 
 import { readFile } from "node:fs/promises"
@@ -13,6 +20,7 @@ import { PluginHost } from "./plugin/host.js"
 import { type Failure, type Generation, Service } from "./plugin/service.js"
 import { State } from "./state.js"
 
+/** Failure — documented for Open MAGO Kit API/type reference. */
 export { awaitActivation, type Failure, type Generation, type Interface, Service } from "./plugin/service.js"
 
 const layer = Layer.effect(
@@ -312,6 +320,7 @@ function slotInfo(slot: Slot): Plugin.Info {
   }
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node: LayerNode.Provider<Service, PersistentPty.UnavailableError, typeof Node.tags.values.location> =
   Node.makeLocationNode({
     service: Service,

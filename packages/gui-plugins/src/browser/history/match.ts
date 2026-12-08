@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/history/match.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { bare } from "./page"
 
 /**
@@ -9,8 +15,10 @@ import { bare } from "./page"
  */
 export const MISS = 0
 
+/** INSIDE — documented for Open MAGO Kit API/type reference. */
 export const INSIDE = 1
 
+/** START — documented for Open MAGO Kit API/type reference. */
 export const START = 2
 
 /** Stands before every word in a page's search text and in a query's words; no address or title holds it. */

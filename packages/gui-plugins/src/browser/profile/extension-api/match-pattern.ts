@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/match-pattern.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** The schemes `<all_urls>` covers, and the ones a `*` scheme stands for. */
 const ALL_URLS = ["http:", "https:", "ws:", "wss:", "file:", "ftp:"]
 

@@ -1,5 +1,12 @@
+/**
+ * @file packages/tui/src/util/highlights.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Storage } from "../context/storage"
 
+/** HighlightsInput — documented for Open MAGO Kit API/type reference. */
 export type HighlightsInput = {
   readonly version: string
   /** Number of highlights embedded in this build. */

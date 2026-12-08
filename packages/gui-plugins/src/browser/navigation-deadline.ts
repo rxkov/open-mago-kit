@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/navigation-deadline.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** A navigation still under way when its command's deadline passed. The page goes on loading and reports how it ends. */
 export class NavigationDeadlineError extends Error {
   constructor() {
@@ -19,6 +25,7 @@ export function navigationDeadline<T>(work: Promise<T>, ms = NAVIGATION_DEADLINE
   return Promise.race([work, deadline]).finally(() => clearTimeout(timer))
 }
 
+/** NavigationOutcome — documented for Open MAGO Kit API/type reference. */
 export type NavigationOutcome = "completed" | "still_loading"
 
 /**

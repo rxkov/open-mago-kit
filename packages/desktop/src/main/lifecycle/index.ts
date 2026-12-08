@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/lifecycle/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ApplicationLifecycle from "./index"
 
 import { app, BrowserWindow } from "electron"
@@ -25,6 +31,7 @@ import {
 import { initializeFirstLaunchOnboarding } from "./onboarding"
 import { Shutdown } from "./shutdown"
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly relaunch: () => void
   readonly deepLinks: DeepLinks.Interface
@@ -39,6 +46,7 @@ export interface Interface {
   readonly restoreWindows: () => BrowserWindow[]
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("opencode/desktop/ApplicationLifecycle") {}
 
 const runtime = Layer.effect(
@@ -256,6 +264,7 @@ const platform = Layer.mergeAll(
   DesktopStorage.layer.pipe(Layer.provide(DesktopLogging.layer)),
 )
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.unwrap(
   Effect.gen(function* () {
     // Decide first-launch state before the storage layer creates drafts.sqlite, which would

@@ -1,13 +1,22 @@
+/**
+ * @file packages/app/src/runtime/server/persistence.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Option, Predicate, Schema, SchemaGetter } from "effect"
 import { Persistence } from "@/runtime/persistence/schema"
 
+/** ServerKey — documented for Open MAGO Kit API/type reference. */
 export const ServerKey = Schema.String.pipe(Schema.brand("ServerConnection.Key"))
 
+/** ServerHttpBase — documented for Open MAGO Kit API/type reference. */
 export const ServerHttpBase = Persistence.struct({
   url: Schema.String,
   password: Schema.optional(Schema.String),
 })
 
+/** ServerHttp — documented for Open MAGO Kit API/type reference. */
 export const ServerHttp = Persistence.struct({
   type: Schema.Literal("http"),
   http: ServerHttpBase,
@@ -33,6 +42,7 @@ const StoredServer = Schema.Union([ServerHttp, ServerHttpBase, Schema.String]).p
 // `projects` is the directory list older builds kept: each scope's entry is migrated to project IDs once the
 // server's list loads, then deleted. Stored `recentlyClosed` and directory-keyed `lastProject` fields are not part
 // of this schema, so decoding drops them.
+/** ServerState — documented for Open MAGO Kit API/type reference. */
 export const ServerState = Persistence.struct({
   list: Persistence.array(StoredServer),
   hidden: Schema.Record(
@@ -52,6 +62,7 @@ export const ServerState = Persistence.struct({
   projects: Persistence.record(Persistence.array(Persistence.struct({ worktree: Schema.String }))),
 })
 
+/** ModelState — documented for Open MAGO Kit API/type reference. */
 export const ModelState = Persistence.struct({
   user: Persistence.array(
     Persistence.struct({
@@ -80,6 +91,7 @@ export const ModelState = Persistence.struct({
   ),
 })
 
+/** VcsState — documented for Open MAGO Kit API/type reference. */
 export const VcsState = Persistence.struct({
   value: Schema.optional(
     Persistence.struct({
@@ -100,6 +112,7 @@ const ProjectMeta = Persistence.struct({
   commands: Schema.optional(Persistence.struct({ start: Schema.optional(Schema.String) })),
 })
 
+/** ProjectState — documented for Open MAGO Kit API/type reference. */
 export const ProjectState = Persistence.struct({
   value: Schema.optional(ProjectMeta),
 })

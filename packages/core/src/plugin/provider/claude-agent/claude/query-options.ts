@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/claude/query-options.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ClaudeQueryOptions from "./query-options.js"
 
 import type { LanguageModelV3FunctionTool } from "@ai-sdk/provider"
@@ -34,6 +40,7 @@ const ISOLATION_ENV = {
   MCP_TOOL_TIMEOUT: undefined,
 }
 
+/** connectionEnv — documented for Open MAGO Kit API/type reference. */
 export function connectionEnv(connection: {
   readonly settings?: Readonly<Record<string, unknown>>
   readonly headers?: Readonly<Record<string, string>>
@@ -60,6 +67,7 @@ export function connectionEnv(connection: {
   return env
 }
 
+/** configDirs — documented for Open MAGO Kit API/type reference. */
 export function configDirs(value: unknown) {
   const dirs: string[] = []
   for (const item of Array.isArray(value) ? value : [value]) {
@@ -74,6 +82,7 @@ export function configDirs(value: unknown) {
 
 // Claude Code keeps its state in ~/.claude.json only while CLAUDE_CONFIG_DIR is unset. Naming the default folder moves
 // that to ~/.claude/.claude.json, which can hold an older model list, so the default folder is used by not naming it.
+/** withoutDefaultFolder — documented for Open MAGO Kit API/type reference. */
 export function withoutDefaultFolder(connection: Readonly<Record<string, string>>, io: ClaudeIO.Interface) {
   if (connection.CLAUDE_CONFIG_DIR !== path.join(os.homedir(), ".claude")) return connection
   // With the variable already set for opencode, leaving it out would run that folder instead.
@@ -82,6 +91,7 @@ export function withoutDefaultFolder(connection: Readonly<Record<string, string>
   return rest
 }
 
+/** base — documented for Open MAGO Kit API/type reference. */
 export function base(input: {
   executable: string
   io: ClaudeIO.Interface
@@ -104,6 +114,7 @@ export function base(input: {
   }
 }
 
+/** session — documented for Open MAGO Kit API/type reference. */
 export async function session(input: {
   readonly executable: string
   readonly io: ClaudeIO.Interface

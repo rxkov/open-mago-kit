@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/oauth/page.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Branded HTML pages for local OAuth callback servers.
 //
 // These are served by the loopback HTTP servers that finish an OAuth exchange
@@ -11,6 +17,7 @@
 // the wordmark is the same geometry as `packages/ui/src/components/logo.tsx`.
 // Keep this file in sync with those sources when the brand changes.
 
+/** CallbackPageOptions — documented for Open MAGO Kit API/type reference. */
 export interface CallbackPageOptions {
   /** Friendly integration name shown as a subtitle, e.g. "xAI", "Snowflake", "MCP". */
   provider?: string
@@ -18,6 +25,7 @@ export interface CallbackPageOptions {
   autoClose?: boolean
 }
 
+/** success — documented for Open MAGO Kit API/type reference. */
 export function success(options?: CallbackPageOptions) {
   const provider = options?.provider
   return renderDocument({
@@ -32,6 +40,7 @@ export function success(options?: CallbackPageOptions) {
   })
 }
 
+/** error — documented for Open MAGO Kit API/type reference. */
 export function error(detail: string, options?: CallbackPageOptions) {
   const provider = options?.provider
   return renderDocument({
@@ -48,6 +57,7 @@ export function error(detail: string, options?: CallbackPageOptions) {
   })
 }
 
+/** BootstrapOptions — documented for Open MAGO Kit API/type reference. */
 export interface BootstrapOptions {
   /** Same-origin path the in-browser script POSTs the parsed callback to. */
   tokenPath: string
@@ -58,6 +68,7 @@ export interface BootstrapOptions {
 // the browser must relay it back to the loopback server. This renders a pending
 // page whose script reads the fragment, POSTs it to `tokenPath`, then resolves
 // to the success or error state in place.
+/** bootstrap — documented for Open MAGO Kit API/type reference. */
 export function bootstrap(options: BootstrapOptions) {
   return renderDocument({
     title: "Finishing sign-in",

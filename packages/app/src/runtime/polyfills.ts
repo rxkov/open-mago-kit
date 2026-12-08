@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/polyfills.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Safari before 17.4 lacks Map.groupBy and Promise.withResolvers, and Promise.try arrived in Safari 18.2. Electron's
 // Chromium has all three, so these only matter for the web app.
 if (!Map.groupBy) {

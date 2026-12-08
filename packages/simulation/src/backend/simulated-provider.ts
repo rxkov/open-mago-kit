@@ -1,3 +1,9 @@
+/**
+ * @file packages/simulation/src/backend/simulated-provider.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { SdkPlugins } from "@opencode/core/plugin/sdk"
 import { Tool } from "@opencode/core/tool"
 import { Plugin } from "@opencode/plugin/effect"
@@ -22,24 +28,29 @@ import {
 import { SimulationControlServer } from "../control-server"
 import { SimulationProtocol } from "../protocol"
 
+/** ProviderRequest — documented for Open MAGO Kit API/type reference. */
 export interface ProviderRequest {
   readonly url: string
   readonly body: unknown
 }
 
+/** ProviderResponseEvent — documented for Open MAGO Kit API/type reference. */
 export type ProviderResponseEvent =
   | SimulationProtocol.Backend.Item
   | { readonly type: "finish"; readonly reason: SimulationProtocol.Backend.FinishReason }
 
+/** ProviderDisconnectedError — documented for Open MAGO Kit API/type reference. */
 export class ProviderDisconnectedError extends Schema.TaggedError<ProviderDisconnectedError>()(
   "SimulatedProvider.ProviderDisconnectedError",
   { message: Schema.String },
 ) {}
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly stream: (request: ProviderRequest) => Stream.Stream<ProviderResponseEvent, ProviderDisconnectedError>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/simulation/SimulatedProvider") {}
 
 interface ProviderInvocation extends ProviderRequest {
@@ -150,6 +161,7 @@ class ToolControllerError extends Schema.TaggedError<ToolControllerError>()("Sim
   message: Schema.String,
 }) {}
 
+/** layerDrive — documented for Open MAGO Kit API/type reference. */
 export const layerDrive = (options: { readonly endpoint: string; readonly version: string }) =>
   Layer.effect(
     Service,

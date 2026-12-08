@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/models/models.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type Accessor, createMemo } from "solid-js"
 import { createSimpleContext } from "@opencode/ui/context"
 import { useProviders } from "@/providers/catalog/providers"
@@ -16,11 +22,13 @@ function modelKey(model: ModelKey) {
   return `${model.providerID}:${model.modelID}`
 }
 
+/** isFreeModel — documented for Open MAGO Kit API/type reference. */
 export const isFreeModel = (model: { provider: { id: string }; cost?: { input: number } }) =>
   model.provider.id === "opencode" && (!model.cost || model.cost.input === 0)
 
 // The newest release of each family per provider. A free model shares its family and release date with its paid twin,
 // so the two are grouped apart. A tie keeps the first model listed.
+/** latestModels — documented for Open MAGO Kit API/type reference. */
 export function latestModels<T extends { id: string; provider: { id: string }; family?: string; release_date: string }>(
   models: T[],
 ) {
@@ -33,6 +41,7 @@ export function latestModels<T extends { id: string; provider: { id: string }; f
   )
 }
 
+/** uniqueModels — documented for Open MAGO Kit API/type reference. */
 export function uniqueModels(models: ModelKey[]) {
   const seen = new Set<string>()
 
@@ -270,6 +279,7 @@ const createModelsController = (directory: Accessor<string | undefined>) => {
   }
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useModels, provider: ModelsProvider } = createSimpleContext({
   name: "Models",
   gate: false,

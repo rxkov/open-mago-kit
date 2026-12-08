@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/renderer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   createMemo,
   createSignal,

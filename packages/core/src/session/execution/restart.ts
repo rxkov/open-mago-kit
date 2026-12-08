@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/execution/restart.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionRestart from "./restart.js"
 
 import { Cause, Context, Effect, Layer, Option, Schema } from "effect"
@@ -36,6 +42,7 @@ const RESUME_EXHAUSTED = {
   message: "Execution was interrupted repeatedly and will not be resumed automatically.",
 } as const
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export interface Options {
   /**
    * Times a single turn may be resumed before it is terminalized instead.
@@ -50,6 +57,7 @@ const DEFAULT_MAX_ATTEMPTS = 10
 
 type Notices = Pick<Session.Interface, "synthetic">
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /**
    * Resumes Sessions whose execution claim was never released — turns orphaned
@@ -80,6 +88,7 @@ export interface Interface {
  */
 export class Service extends Context.Service<Service, Interface>()("@opencode/SessionRestart") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = (options?: Options) =>
   Layer.effect(
     Service,
@@ -553,6 +562,7 @@ export const layer = (options?: Options) =>
     }),
   )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({
   service: Service,
   layer: layer(),

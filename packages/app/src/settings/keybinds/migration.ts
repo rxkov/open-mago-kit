@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/keybinds/migration.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { batch, createEffect, untrack } from "solid-js"
 import { Predicate } from "effect"
 import type { useSettings } from "@/settings/model"

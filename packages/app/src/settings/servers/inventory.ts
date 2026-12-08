@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/servers/inventory.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo } from "solid-js"
 import { ServerConnection, useServers } from "@/runtime/server/registry"
 import { usePluginServers, type PluginServer } from "@/runtime/plugin/servers"
@@ -10,6 +16,7 @@ import {
   type SettingsServerAvailability,
 } from "./machine"
 
+/** SettingsServer — documented for Open MAGO Kit API/type reference. */
 export type SettingsServer = {
   key: ServerConnection.Key
   name: string
@@ -20,6 +27,7 @@ export type SettingsServer = {
   availability: SettingsServerAvailability
 }
 
+/** settingsServers — documented for Open MAGO Kit API/type reference. */
 export function settingsServers(
   connections: readonly ServerConnection.Any[],
   sources: readonly PluginServer[],
@@ -59,6 +67,7 @@ export function settingsServers(
 }
 
 // A restored settings route must not be redirected against a partial list: contributed servers load asynchronously.
+/** useSettingsServersLoaded — documented for Open MAGO Kit API/type reference. */
 export function useSettingsServersLoaded() {
   const servers = useServers()
   const plugins = usePluginServers()
@@ -66,6 +75,7 @@ export function useSettingsServersLoaded() {
   return () => servers.hydrated() && plugins.ready()
 }
 
+/** useSettingsServers — documented for Open MAGO Kit API/type reference. */
 export function useSettingsServers() {
   const servers = useServers()
   const plugins = usePluginServers()

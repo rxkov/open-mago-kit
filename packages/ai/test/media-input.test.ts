@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/media-input.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Base64 } from "effect/encoding"
 import { ai, AIError, Media, Message } from "../src/effect.js"

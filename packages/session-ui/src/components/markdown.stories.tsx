@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { markdown } from "@opencode/ui/storybook/fixtures"
 import { createEffect, createSignal, onCleanup } from "solid-js"
 import { MarkdownProvider } from "../context/markdown"
@@ -17,6 +23,7 @@ export default {
   },
 }
 
+/** CompleteResponse — documented for Open MAGO Kit API/type reference. */
 export const CompleteResponse = {
   args: { text: markdown },
   render: (args: { text: string }) => (
@@ -26,6 +33,7 @@ export const CompleteResponse = {
   ),
 }
 
+/** CompactResult — documented for Open MAGO Kit API/type reference. */
 export const CompactResult = {
   args: { text: "Updated the Session status and verified it.\n\n- **12 tests passed**\n- `bun typecheck` passed" },
   render: (args: { text: string }) => (
@@ -56,6 +64,7 @@ const longCode = [
   "```",
 ].join("\n")
 
+/** LongCodeLines — documented for Open MAGO Kit API/type reference. */
 export const LongCodeLines = {
   render: () => {
     const [wrap, setWrap] = createSignal(false)
@@ -76,6 +85,7 @@ export const LongCodeLines = {
   },
 }
 
+/** Table — documented for Open MAGO Kit API/type reference. */
 export const Table = {
   render: () => (
     <div class="mx-auto max-w-[760px] rounded-lg border border-border-weak-base bg-background-base px-5 py-4">
@@ -138,6 +148,7 @@ function StreamingMarkdown(props: { playback: string; chunks: string[]; interval
   )
 }
 
+/** StreamingResponse — documented for Open MAGO Kit API/type reference. */
 export const StreamingResponse = {
   ...playback,
   render: (args: { playback: string }) => (
@@ -166,6 +177,7 @@ const inlineCodeChunks = [
   "st`.",
 ]
 
+/** StreamingInlineCode — documented for Open MAGO Kit API/type reference. */
 export const StreamingInlineCode = {
   ...playback,
   render: (args: { playback: string }) => (
@@ -189,6 +201,7 @@ const externalLinkChunks = [
   ": No third-party request.",
 ]
 
+/** ExternalLinksStreaming — documented for Open MAGO Kit API/type reference. */
 export const ExternalLinksStreaming = {
   ...playback,
   render: (args: { playback: string }) => (

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/place.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant, SessionMessageInfo } from "@opencode/client/promise"
 import { untrack } from "solid-js"
 import { timelineNoticeRequired, type TimelineDetail, type TimelinePlacement } from "./detail"
@@ -18,11 +24,13 @@ export type Placeable = PlaceFact | { kind: "thought"; id?: string } | { kind: "
 /** Reads what placing a call needs. The projections read it through a signal, so a streamed delta moves nothing. */
 export type PlaceFactOf = (tool: Tool) => PlaceFact
 
+/** TimelineKind — documented for Open MAGO Kit API/type reference. */
 export type TimelineKind = "current" | "next"
 
 /** The group a fact folds into, or `part` where it stands on its own row. */
 export type PlaceGroup = "part" | "context" | "read" | "file" | "events" | "subagent"
 
+/** Place — documented for Open MAGO Kit API/type reference. */
 export type Place = {
   category?: keyof TimelineDetail
   placement: TimelinePlacement

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider/claude-agent/lib/fake-claude.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as FakeClaude from "./fake-claude"
 
 import { EventEmitter } from "node:events"
@@ -38,9 +44,11 @@ interface Exchange extends Gates {
   readonly beforeResult?: Promise<void>
 }
 
+/** Step — documented for Open MAGO Kit API/type reference. */
 export type Step = Startup | Input | Exchange
 
 // Replay the protocol exchanges of a recorded tool turn, including Claude-initiated hook/MCP requests.
+/** replay — documented for Open MAGO Kit API/type reference. */
 export function replay(recording: string): Step[] {
   const steps: Step[] = []
   let current: Exchange | undefined
@@ -82,6 +90,7 @@ function isProbe(args: readonly string[]) {
 }
 
 // Answers the SDK's start-up request with the reply from a recording. With `hold`, the reply waits until it resolves.
+/** expectStartup — documented for Open MAGO Kit API/type reference. */
 export function expectStartup(input?: {
   readonly recording?: string
   readonly hold?: Promise<void>
@@ -118,6 +127,7 @@ function recordedInput(recording: string, type: Input["type"], index: number) {
   return replies
 }
 
+/** expectTurn — documented for Open MAGO Kit API/type reference. */
 export function expectTurn(input?: {
   readonly recording?: string
   readonly index?: number
@@ -132,6 +142,7 @@ export function expectTurn(input?: {
   }
 }
 
+/** expectInterrupt — documented for Open MAGO Kit API/type reference. */
 export function expectInterrupt(input?: {
   readonly recording?: string
   readonly hold?: Promise<void>
@@ -191,6 +202,7 @@ function probeResponse(message: any, model: string | undefined) {
 }
 
 // One `claude` the SDK started: its flags, its environment and every message the SDK wrote to it
+/** Run — documented for Open MAGO Kit API/type reference. */
 export interface Run {
   readonly args: readonly string[]
   readonly env: Record<string, string | undefined>
@@ -199,8 +211,10 @@ export interface Run {
   readonly exit: (code: number) => Promise<void>
 }
 
+/** Fake — documented for Open MAGO Kit API/type reference. */
 export type Fake = ReturnType<typeof make>
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make(script: readonly Step[], options?: { readonly probes?: boolean }) {
   const runs: Run[] = []
   const errors: string[] = []

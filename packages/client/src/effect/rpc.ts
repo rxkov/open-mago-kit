@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/src/effect/rpc.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as RpcClientRuntime from "./rpc.js"
 
 import type { Rpc } from "@opencode/schema/rpc"
@@ -11,6 +17,7 @@ import type { RpcCallInput, RpcCallOutput } from "./api/api.js"
 type RpcEvent = Extract<OpenCodeEvent, { type: `rpc.${string}` }>
 type DecodeError<S> = S extends Schema.Top ? Schema.SchemaError : never
 
+/** RpcClient — documented for Open MAGO Kit API/type reference. */
 export type RpcClient<
   D extends Rpc.Definition,
   E = never,
@@ -31,10 +38,12 @@ export type RpcClient<
   }
 }
 
+/** RpcApi — documented for Open MAGO Kit API/type reference. */
 export interface RpcApi<E = never, Options = RpcCallOptions, EventError = E> {
   <D extends Rpc.Definition>(definition: D): RpcClient<D, E, Options, EventError>
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make<CallError, EventError>(
   call: (input: RpcCallInput, options?: RpcCallOptions) => Effect.Effect<RpcCallOutput, CallError>,
   subscribe: () => Stream.Stream<OpenCodeEvent, EventError>,
@@ -84,6 +93,7 @@ export function make<CallError, EventError>(
   }
 }
 
+/** aborted — documented for Open MAGO Kit API/type reference. */
 export function aborted(signal: AbortSignal) {
   return Effect.callback<void>((resume) => {
     if (signal.aborted) return resume(Effect.void)

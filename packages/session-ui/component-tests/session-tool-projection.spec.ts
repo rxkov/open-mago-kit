@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/component-tests/session-tool-projection.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 // Moved from packages/app/e2e/regression/session-timeline-projection.spec.ts

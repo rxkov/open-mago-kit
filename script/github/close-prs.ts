@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file script/github/close-prs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import { parseArgs } from "util"
 

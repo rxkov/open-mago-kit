@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/data-display/project-avatar/procedural-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Project icon styles from machines and mathematics: retro computing and plotted or generated curves. See procedural.ts
 // for the contract.
 
@@ -924,4 +930,5 @@ const CURVES: Definition[] = [
   },
 ]
 
+/** MACHINE — documented for Open MAGO Kit API/type reference. */
 export const MACHINE: Definition[] = [...RETRO, ...CURVES]

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/script/stylesheet-groups.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PluginOption } from "vite"
 
 // Pages that share a layout share a stylesheet: the product pages with the changelog (both show

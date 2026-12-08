@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/detail-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileDiffInfo } from "@opencode/client/promise"
 import type { ReviewDiffFailure } from "./machine"
 
@@ -48,6 +54,7 @@ export type ReviewDetailContext =
       readonly cached?: FileDiffInfo
     }
 
+/** ReviewDetailState — documented for Open MAGO Kit API/type reference. */
 export type ReviewDetailState =
   | { readonly status: "idle"; readonly attempt: number }
   /** The server is unreachable; the patch loads once it reconnects. */
@@ -75,6 +82,7 @@ export type ReviewDetailState =
     }
   | { readonly status: "disposed"; readonly attempt: number }
 
+/** ReviewDetailEvent — documented for Open MAGO Kit API/type reference. */
 export type ReviewDetailEvent =
   | { readonly type: "context.changed"; readonly context: ReviewDetailContext }
   | { readonly type: "retry" }
@@ -83,6 +91,7 @@ export type ReviewDetailEvent =
   | { readonly type: "fetch.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** ReviewDetailEffect — documented for Open MAGO Kit API/type reference. */
 export type ReviewDetailEffect =
   /** Starts a request after `delayMs`; its deadline starts with it. */
   | {
@@ -94,6 +103,7 @@ export type ReviewDetailEffect =
     }
   | { readonly type: "abort"; readonly attempt: number }
 
+/** ReviewDetailTransition — documented for Open MAGO Kit API/type reference. */
 export type ReviewDetailTransition = {
   readonly state: ReviewDetailState
   readonly effects: readonly ReviewDetailEffect[]
@@ -106,6 +116,7 @@ export type ReviewDetailView =
   | { readonly status: "error"; readonly failure: ReviewDiffFailure }
   | { readonly status: "ready"; readonly diff: FileDiffInfo | undefined }
 
+/** INITIAL_REVIEW_DETAIL_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_REVIEW_DETAIL_STATE: ReviewDetailState = { status: "idle", attempt: 0 }
 
 const LOADING: ReviewDetailView = { status: "loading" }
@@ -114,6 +125,7 @@ const OFFLINE: ReviewDetailView = { status: "offline" }
 
 const NONE: readonly ReviewDetailEffect[] = []
 
+/** transitionReviewDetail — documented for Open MAGO Kit API/type reference. */
 export function transitionReviewDetail(state: ReviewDetailState, event: ReviewDetailEvent): ReviewDetailTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -166,6 +178,7 @@ export function reviewDetailView(state: ReviewDetailState, target: ReviewDetailT
   return LOADING
 }
 
+/** sameReviewDetailTarget — documented for Open MAGO Kit API/type reference. */
 export function sameReviewDetailTarget(a: ReviewDetailTarget, b: ReviewDetailTarget) {
   if (
     a.serverID !== b.serverID ||

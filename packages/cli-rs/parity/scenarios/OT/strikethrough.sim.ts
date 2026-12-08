@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/OT/strikethrough.sim.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A reply that contains `~~gone~~`: the tildes hide and the text is muted and struck through (OpenTUI #2079, on both
 // sides since 0.9.4).
 import { defineSim } from "../../sim/scenario"

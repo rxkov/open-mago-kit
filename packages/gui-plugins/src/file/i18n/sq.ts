@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/sq.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "Të gjithë skedarët",
   "tab.notFound": "Skedari nuk u gjet: {{name}}",

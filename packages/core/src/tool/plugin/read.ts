@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/read.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ReadTool from "./read.js"
 
 import type { Context } from "@opencode/plugin/effect/plugin"
@@ -17,6 +23,7 @@ import { Skill } from "../../skill.js"
 import { ReadToolFileSystem } from "../read-filesystem.js"
 import { Environment } from "../../environment/index.js"
 
+/** name — documented for Open MAGO Kit API/type reference. */
 export const name = "read"
 const LocationInput = Schema.Struct({
   path: Schema.String.annotate({ description: "File or directory to read" }),
@@ -27,6 +34,7 @@ const LocationInput = Schema.Struct({
     description: "The maximum number of lines or directory entries to read (defaults to and capped at 2000)",
   }),
 })
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = LocationInput
 type Missing = { input: string; requested: FileAccess.Target; context: FileAccess.Invocation }
 
@@ -43,6 +51,7 @@ const description = (codemode: boolean) =>
         "Use offset and limit to read large files or directories in sections. Prefer one larger read over many small slices, and use grep to find specific content in large files.",
       ].join(" ")
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.read",
   effect: Effect.fn("ReadTool.Plugin")(function* (ctx: Context) {
@@ -361,6 +370,7 @@ const toOutput = (
   return text
 }
 
+/** toModelContent — documented for Open MAGO Kit API/type reference. */
 export const toModelContent = (
   path: string,
   offset: number | undefined,

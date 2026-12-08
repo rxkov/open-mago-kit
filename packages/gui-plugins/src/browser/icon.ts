@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/icon.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { nativeImage } from "electron"
 import { ICON_SIZE, iconImage } from "./icon-image"
 import { MAX_ICON_URL } from "./ipc"

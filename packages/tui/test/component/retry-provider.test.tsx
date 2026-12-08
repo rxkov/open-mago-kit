@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/component/retry-provider.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { BoxRenderable, RGBA, TextAttributes, TextRenderable } from "@opentui/core"
 import { createTestRenderer, ManualClock } from "@opentui/core/testing"

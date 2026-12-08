@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/mcp-auth-choices.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import path from "node:path"
 import type { IntegrationInfo, McpServer } from "@opencode/client"

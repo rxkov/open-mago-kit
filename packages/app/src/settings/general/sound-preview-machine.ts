@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/src/settings/general/sound-preview-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Moving through the sound list plays only the sound it settles on. */
 export const SOUND_PREVIEW_DEBOUNCE_MS = 100
 
 /** A sound file that never loads gives up rather than playing long after the user moved on. */
 export const SOUND_PREVIEW_LOAD_TIMEOUT_MS = 5_000
 
+/** SoundPreviewState — documented for Open MAGO Kit API/type reference. */
 export type SoundPreviewState<Stop = () => void> =
   | { readonly status: "idle"; readonly attempt: number }
   | { readonly status: "debouncing"; readonly attempt: number; readonly id: string }
@@ -11,6 +18,7 @@ export type SoundPreviewState<Stop = () => void> =
   | { readonly status: "playing"; readonly attempt: number; readonly id: string; readonly active: Stop }
   | { readonly status: "disposed" }
 
+/** SoundPreviewEvent — documented for Open MAGO Kit API/type reference. */
 export type SoundPreviewEvent<Stop = () => void> =
   | { readonly type: "play.requested"; readonly id: string | undefined }
   | { readonly type: "stop.requested" }
@@ -21,6 +29,7 @@ export type SoundPreviewEvent<Stop = () => void> =
   | { readonly type: "load.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** SoundPreviewEffect — documented for Open MAGO Kit API/type reference. */
 export type SoundPreviewEffect<Stop = () => void> =
   /** Replaces any running timer; dispatches `debounce.elapsed` or `load.timed-out` with `attempt`. */
   | {
@@ -33,15 +42,18 @@ export type SoundPreviewEffect<Stop = () => void> =
   | { readonly type: "audio.load"; readonly attempt: number; readonly id: string }
   | { readonly type: "audio.stop"; readonly active: Stop }
 
+/** SoundPreviewTransition — documented for Open MAGO Kit API/type reference. */
 export type SoundPreviewTransition<Stop = () => void> = {
   readonly state: SoundPreviewState<Stop>
   readonly effects: readonly SoundPreviewEffect<Stop>[]
 }
 
+/** createSoundPreviewState — documented for Open MAGO Kit API/type reference. */
 export function createSoundPreviewState<Stop = () => void>(): SoundPreviewState<Stop> {
   return { status: "idle", attempt: 0 }
 }
 
+/** transitionSoundPreview — documented for Open MAGO Kit API/type reference. */
 export function transitionSoundPreview<Stop>(
   state: SoundPreviewState<Stop>,
   event: SoundPreviewEvent<Stop>,

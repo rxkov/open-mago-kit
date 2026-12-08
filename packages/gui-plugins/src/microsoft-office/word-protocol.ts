@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/word-protocol.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Method } from "./worker-rpc"
 
 // What the Word preview's window and its document worker say to each other. The window keeps only the page column, the

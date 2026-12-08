@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/products-order.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./products-order.dev.css"
 import { createEffect, createSignal, onCleanup, onMount } from "solid-js"
 import { designMode } from "./design-copy"
@@ -40,10 +46,12 @@ export const productsSorting = () => draft() !== undefined
 export const orderedProducts = () =>
   siteSettings.productsOrder.flatMap((id) => productPages.filter((product) => product.slug === id))
 
+/** productsOrderChanged — documented for Open MAGO Kit API/type reference. */
 export function productsOrderChanged() {
   return siteSettings.productsOrder.some((id, index) => id !== productIds[index])
 }
 
+/** resetProductsOrder — documented for Open MAGO Kit API/type reference. */
 export function resetProductsOrder() {
   setSiteSetting("productsOrder", [...productIds])
 }

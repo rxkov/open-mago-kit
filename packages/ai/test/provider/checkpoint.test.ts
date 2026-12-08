@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/checkpoint.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Effect, Stream } from "effect"
 import { ai, LLMClient } from "../../src/effect.js"

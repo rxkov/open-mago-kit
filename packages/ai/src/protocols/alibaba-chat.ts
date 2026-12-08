@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/alibaba-chat.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { Protocol } from "../route/protocol.js"
 import type { LanguageModelCompatibility, Capabilities } from "../schema/index.js"
@@ -6,6 +12,7 @@ import { JsonObject, ProviderShared } from "./shared.js"
 import { cacheControl } from "./utils/cache.js"
 import { OpenResponsesOptions } from "./utils/open-responses-options.js"
 
+/** ReasoningEffort — documented for Open MAGO Kit API/type reference. */
 export type ReasoningEffort = OpenResponsesOptions.ReasoningEffort
 
 const Options = Schema.Struct({
@@ -37,16 +44,20 @@ const Options = Schema.Struct({
     }),
   ),
 })
+/** OptionsInput — documented for Open MAGO Kit API/type reference. */
 export type OptionsInput = typeof Options.Type
 
+/** compatibility — documented for Open MAGO Kit API/type reference. */
 export const compatibility = {
   maxTokensField: "max_completion_tokens",
   reasoningField: "reasoning_content",
   zaiToolStream: false,
 } satisfies LanguageModelCompatibility
 
+/** capabilities — documented for Open MAGO Kit API/type reference. */
 export const capabilities = { tools: { strict: false } } satisfies Capabilities
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = Protocol.make({
   id: "alibaba-chat",
   body: {

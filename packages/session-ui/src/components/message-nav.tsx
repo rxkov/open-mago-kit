@@ -1,8 +1,15 @@
+/**
+ * @file packages/session-ui/src/components/message-nav.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileDiffInfo, SessionMessageUser } from "@opencode/client/promise"
 import { HoverCard } from "@kobalte/core/hover-card"
 import { ComponentProps, For, Match, Show, createMemo, createSignal, splitProps, Switch } from "solid-js"
 import { useI18n } from "@opencode/ui/context/i18n"
 
+/** MessageNav — documented for Open MAGO Kit API/type reference. */
 export function MessageNav(
   props: ComponentProps<"ul"> & {
     messages: SessionMessageUser[]

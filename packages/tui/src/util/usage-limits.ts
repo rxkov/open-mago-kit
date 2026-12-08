@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/util/usage-limits.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { UsageLimitsBudget, UsageLimitsInfo } from "@opencode/client"
 
 /** A model as the usage limits read it: its OpenCode IDs, its price and context window, and its provider. */
@@ -8,6 +14,7 @@ export type LimitedModel = {
   readonly limit: { readonly context: number }
 }
 
+/** LimitedProvider — documented for Open MAGO Kit API/type reference. */
 export type LimitedProvider = { readonly id: string; readonly integrationID?: string }
 
 /** One limit on a model: what has been spent against it and what is left. */
@@ -62,6 +69,7 @@ export function modelUsage(
   }
 }
 
+/** usageLevel — documented for Open MAGO Kit API/type reference. */
 export function usageLevel(usage: ModelUsage, model: LimitedModel): UsageLevel {
   if (usage.reached || usage.left <= 0) return "reached"
   const request = (model.limit.context / 1_000_000) * (model.cost[0]?.input ?? 0)

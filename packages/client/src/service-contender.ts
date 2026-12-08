@@ -1,6 +1,13 @@
+/**
+ * @file packages/client/src/service-contender.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { spawn, type ChildProcess } from "node:child_process"
 import type { EnsureTiming } from "./service-timing.js"
 
+/** ServiceContender — documented for Open MAGO Kit API/type reference. */
 export type ServiceContender = {
   readonly child: ChildProcess
   readonly error: () => Error | undefined
@@ -11,6 +18,7 @@ export type ServiceContender = {
 
 const stderrLimit = 8 * 1024
 
+/** spawnServiceContender — documented for Open MAGO Kit API/type reference. */
 export function spawnServiceContender(
   command: string,
   args: ReadonlyArray<string>,
@@ -127,6 +135,7 @@ function contenderFailure(contender: ServiceContender) {
   return undefined
 }
 
+/** contenderFinished — documented for Open MAGO Kit API/type reference. */
 export function contenderFinished(contender: ServiceContender) {
   return contender.error() !== undefined || contender.closed()
 }

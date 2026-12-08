@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/stats.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionStats from "./stats.js"
 
 import { DateTime, Effect, Option, Schema, type Types } from "effect"
@@ -73,11 +79,13 @@ type ToolAggregate = {
 const decodeUsage = Schema.decodeUnknownOption(SessionEvent.UsageRecorded.data)
 const Window = 31 * 24 * 60 * 60 * 1_000
 
+/** InvalidRangeError — documented for Open MAGO Kit API/type reference. */
 export class InvalidRangeError extends Schema.TaggedError<InvalidRangeError>()("SessionStats.InvalidRangeError", {
   from: Schema.Finite,
   to: Schema.Finite,
 }) {}
 
+/** get — documented for Open MAGO Kit API/type reference. */
 export const get = Effect.fn("SessionStats.get")(function* (input: Input = {}) {
   const db = (yield* Database.Service).db
   const to = input.to ?? Date.now()

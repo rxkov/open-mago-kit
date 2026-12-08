@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/permission-saved.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { PermissionSaved } from "@opencode/schema/permission-saved"
 import { Session } from "@opencode/schema/session"

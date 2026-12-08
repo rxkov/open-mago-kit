@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.1/no-replay.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `mini -s ses_mini --no-replay`: the terminal is still cleared for the resumed session, but its history is not
 // written again.
 import { definePty } from "../../pty/run"

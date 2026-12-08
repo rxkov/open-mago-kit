@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin-browser/test/stream-tunnel.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { createHash } from "node:crypto"
 import { once } from "node:events"

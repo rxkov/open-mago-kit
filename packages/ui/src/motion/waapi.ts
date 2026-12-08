@@ -1,5 +1,12 @@
+/**
+ * @file packages/ui/src/motion/waapi.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { observeReducedMotion, prefersReducedMotion } from "./reduced"
 
+/** ease — documented for Open MAGO Kit API/type reference. */
 export const ease = { out: "cubic-bezier(.22, 1, .36, 1)", pop: "cubic-bezier(.34, 1.36, .64, 1)" }
 
 const arrivals = new WeakMap<Element, Animation>()
@@ -67,6 +74,7 @@ export function enter(
   )
 }
 
+/** slideFrom — documented for Open MAGO Kit API/type reference. */
 export function slideFrom(el: HTMLElement, previous: DOMRect, { duration = 300 }: { duration?: number } = {}): void {
   // The caller supplies the displayed previous pose; measure the untransformed destination.
   arrivals.get(el)?.cancel()

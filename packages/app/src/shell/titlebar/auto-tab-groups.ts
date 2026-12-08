@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/shell/titlebar/auto-tab-groups.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ServerConnection } from "@/runtime/server/registry"
 import { tabKey, type Tab } from "@/shell/tabs/tabs"
 
+/** TabGrouping — documented for Open MAGO Kit API/type reference. */
 export type TabGrouping = "none" | "project" | "server"
 
 /** An open tab with what it groups by: its server, and its project on that server when it has one. */
@@ -10,6 +17,7 @@ export type AutoTabGroupItem = {
   project: string | undefined
 }
 
+/** AutoTabGroup — documented for Open MAGO Kit API/type reference. */
 export type AutoTabGroup = {
   key: string
   /** "other" holds the tabs with no project, after every project, without a header. */

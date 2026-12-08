@@ -1,7 +1,14 @@
+/**
+ * @file packages/app/src/runtime/platform/web.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createBrowserDraftStore } from "@/runtime/persistence/drafts"
 import { basePath } from "./base-path"
 import type { Platform } from "./platform"
 
+/** createWebPlatform — documented for Open MAGO Kit API/type reference. */
 export function createWebPlatform(version: string) {
   const platform: Platform = {
     platform: "web",

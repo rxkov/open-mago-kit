@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/facts.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { JsonValue } from "@opencode/client/promise"
 import { describe, expect, test } from "bun:test"
 import { storyTool } from "../storybook/current-session-scenarios"

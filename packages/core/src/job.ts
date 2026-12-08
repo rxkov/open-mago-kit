@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/job.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Job from "./job.js"
 
 import { asc, eq, or } from "drizzle-orm"
@@ -27,6 +33,7 @@ import { JobTable } from "./job/sql.js"
 import { SessionMessage } from "./session/message.js"
 import { SessionSchema } from "./session/schema.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { Recovery }
 
 /** A session-wide background request releases the outer blocker; its nested waits keep their own deadlines. */
@@ -43,9 +50,12 @@ const Background = Schema.Struct({
   error: Schema.optionalKey(Schema.String),
 })
 
+/** Background — documented for Open MAGO Kit API/type reference. */
 export type Background = typeof Background.Type
+/** Status — documented for Open MAGO Kit API/type reference. */
 export type Status = Background["status"]
 
+/** SubagentReportState — documented for Open MAGO Kit API/type reference. */
 export type SubagentReportState =
   | {
       readonly mode: "background"
@@ -55,6 +65,7 @@ export type SubagentReportState =
     }
   | { readonly mode: "none" }
 
+/** SubagentOutboxReport — documented for Open MAGO Kit API/type reference. */
 export type SubagentOutboxReport = {
   readonly notificationID: SessionMessage.ID
   readonly recovery: Extract<Recovery, { kind: "subagent" }>
@@ -67,6 +78,7 @@ export type SubagentOutboxReport = {
 const decodeBackground = Schema.decodeUnknownResult(Background)
 const COMPLETED_LIMIT = 25
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = {
   id: string
   type: string
@@ -130,6 +142,7 @@ type BlockStart =
   | { type: "backgrounded"; info: Info }
   | { type: "wait"; wait: BlockWait }
 
+/** StartInput — documented for Open MAGO Kit API/type reference. */
 export type StartInput = {
   id: string
   type: string
@@ -144,28 +157,34 @@ export type StartInput = {
   cancel?: Effect.Effect<void>
 }
 
+/** WaitInput — documented for Open MAGO Kit API/type reference. */
 export type WaitInput = {
   id: string
   timeout?: number
 }
 
+/** WaitResult — documented for Open MAGO Kit API/type reference. */
 export type WaitResult = {
   info?: Info
   timedOut: boolean
 }
 
+/** BlockInput — documented for Open MAGO Kit API/type reference. */
 export type BlockInput = {
   id: string
   sessionID: SessionSchema.ID
 }
 
+/** BlockResult — documented for Open MAGO Kit API/type reference. */
 export type BlockResult = { type: "finished"; info: Info } | { type: "backgrounded"; info: Info }
 
+/** BackgroundAllInput — documented for Open MAGO Kit API/type reference. */
 export type BackgroundAllInput = {
   sessionID: SessionSchema.ID
   type?: string
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly get: (id: string) => Effect.Effect<Info | undefined>
   readonly start: (input: StartInput) => Effect.Effect<Info>
@@ -189,6 +208,7 @@ export interface Interface {
   readonly deleteBackgroundRow: (notificationID: SessionMessage.ID) => Effect.Effect<void>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Job") {}
 
 function snapshot(job: Active): Info {
@@ -764,4 +784,5 @@ export const make = Effect.gen(function* () {
 
 const layer = Layer.effect(Service, make)
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [Database.node, Bus.node] })

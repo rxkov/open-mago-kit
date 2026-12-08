@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/routes/index.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Link, Meta, Title } from "@solidjs/meta"
 import { ProviderIcon } from "@opencode/ui/provider-icon"
 import { scaleSqrt } from "d3-scale"
@@ -95,6 +101,7 @@ const getData = query(async () => {
   return loadHomePage()
 }, "getStatsHomeData")
 
+/** StatsHome — documented for Open MAGO Kit API/type reference. */
 export default function StatsHome() {
   const i18n = useI18n()
   const language = useLanguage()

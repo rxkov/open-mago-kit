@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/route/client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Cause, Context, Effect, Layer, Option, Schema, Stream } from "effect"
 import { Auth } from "./auth.js"
 import { Endpoint, type EndpointPatch } from "./endpoint.js"
@@ -39,6 +45,7 @@ import {
   withPartial,
 } from "../schema/index.js"
 
+/** RouteBody — documented for Open MAGO Kit API/type reference. */
 export interface RouteBody<Body> {
   /** Schema for the validated provider-native body sent as the JSON request. */
   readonly schema: Schema.Codec<Body, unknown>
@@ -46,6 +53,7 @@ export interface RouteBody<Body> {
   readonly from: (request: LLMRequest) => Effect.Effect<Body, AIError>
 }
 
+/** Route — documented for Open MAGO Kit API/type reference. */
 export interface Route<
   Body,
   Prepared = unknown,
@@ -97,16 +105,20 @@ export interface Route<
 // Normal call sites use `OpenAIChat.route`; callers only need body types
 // when preparing a request with a protocol-specific type assertion.
 // oxlint-disable-next-line typescript-eslint/no-explicit-any
+/** AnyRoute — documented for Open MAGO Kit API/type reference. */
 export type AnyRoute<Compact extends CompactionOperations | undefined = CompactionOperations | undefined> = Route<
   any,
   any,
   Compact
 >
 
+/** RouteLanguageModelInput — documented for Open MAGO Kit API/type reference. */
 export type RouteLanguageModelInput = Omit<LanguageModel.Input, "provider" | "route">
 
+/** RouteRoutedLanguageModelInput — documented for Open MAGO Kit API/type reference. */
 export type RouteRoutedLanguageModelInput = Omit<LanguageModel.Input, "route">
 
+/** RoutePatch — documented for Open MAGO Kit API/type reference. */
 export interface RoutePatch<Body, Prepared> extends RequestOptions {
   readonly compact?: CompactionOperations
   readonly id?: string
@@ -137,31 +149,37 @@ const makeRouteLanguageModel = <Options extends ProviderOptions, Compact extends
   })
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly compact: CompactMethod
   readonly stream: StreamMethod
   readonly generate: GenerateMethod
 }
 
+/** StreamOptions — documented for Open MAGO Kit API/type reference. */
 export interface StreamOptions {
   readonly http?: HttpMiddleware
   readonly webSocket?: WebSocketChannelExecutor
 }
 
+/** StreamMethod — documented for Open MAGO Kit API/type reference. */
 export interface StreamMethod {
   (request: LLMRequest, options?: StreamOptions): Stream.Stream<LLMEvent, AIError>
 }
 
+/** GenerateMethod — documented for Open MAGO Kit API/type reference. */
 export interface GenerateMethod {
   (request: LLMRequest, options?: StreamOptions): Effect.Effect<LLMResponse, AIError>
 }
 
+/** CompactOperation — documented for Open MAGO Kit API/type reference. */
 export type CompactOperation = (
   request: LLMRequest,
   executor: RequestExecutor.Interface,
   options?: Pick<StreamOptions, "http">,
 ) => Effect.Effect<CompactionResponse, AIError>
 
+/** TriggerCompactOperation — documented for Open MAGO Kit API/type reference. */
 export type TriggerCompactOperation = (
   request: LLMRequest,
   executor: RequestExecutor.Interface,
@@ -174,11 +192,13 @@ export interface CompactionOperations {
   readonly trigger?: TriggerCompactOperation
 }
 
+/** EndpointCompactOptions — documented for Open MAGO Kit API/type reference. */
 export interface EndpointCompactOptions extends Pick<StreamOptions, "http"> {
   readonly mechanism?: "endpoint"
   readonly webSocket?: never
 }
 
+/** TriggerCompactOptions — documented for Open MAGO Kit API/type reference. */
 export interface TriggerCompactOptions extends StreamOptions {
   readonly mechanism: "trigger"
 }
@@ -191,6 +211,7 @@ export type CompactionRequest = LLMRequestInput & { readonly model: EndpointMode
 /** A text request whose model supports trigger compaction checkpoints. */
 export type CheckpointRequest = LLMRequestInput & { readonly model: TriggerModel }
 
+/** CompactMethod — documented for Open MAGO Kit API/type reference. */
 export interface CompactMethod<R = never> {
   (
     request: LLMRequest & { readonly model: TriggerModel },
@@ -207,18 +228,22 @@ export function canCompact<Model extends LanguageModel>(
   model: Model,
   options: { readonly mechanism: "trigger" },
 ): model is Model & TriggerModel
+/** canCompact — documented for Open MAGO Kit API/type reference. */
 export function canCompact<Request extends { readonly model: LanguageModel }>(
   request: Request,
   options: { readonly mechanism: "trigger" },
 ): request is Request & { readonly model: TriggerModel }
+/** canCompact — documented for Open MAGO Kit API/type reference. */
 export function canCompact<Model extends LanguageModel>(
   model: Model,
   options?: { readonly mechanism?: "endpoint" },
 ): model is Model & EndpointModel
+/** canCompact — documented for Open MAGO Kit API/type reference. */
 export function canCompact<Request extends { readonly model: LanguageModel }>(
   request: Request,
   options?: { readonly mechanism?: "endpoint" },
 ): request is Request & { readonly model: EndpointModel }
+/** canCompact — documented for Open MAGO Kit API/type reference. */
 export function canCompact(
   target: LanguageModel | { readonly model: LanguageModel },
   options?: { readonly mechanism?: string },
@@ -240,8 +265,11 @@ const unsupportedCompaction = (model: LanguageModel, mechanism: string | undefin
   })
 }
 
+/** LLMClientService — documented for Open MAGO Kit API/type reference. */
 export class LLMClientService extends Context.Service<LLMClientService, Interface>()("@opencode/LLMClient") {}
+/** Service — documented for Open MAGO Kit API/type reference. */
 export const Service = LLMClientService
+/** Service — documented for Open MAGO Kit API/type reference. */
 export type Service = LLMClientService
 
 const resolveRequestOptions = (request: LLMRequest): LLMRequest => {
@@ -256,6 +284,7 @@ const resolveRequestOptions = (request: LLMRequest): LLMRequest => {
   }
 }
 
+/** MakeInput — documented for Open MAGO Kit API/type reference. */
 export interface MakeInput<Body, Frame, Event, State> {
   readonly compact?: CompactionOperations
   /** Route id used in diagnostics and prepared request metadata. */
@@ -278,6 +307,7 @@ export interface MakeInput<Body, Frame, Event, State> {
   readonly options?: RequestOptions
 }
 
+/** MakeTransportInput — documented for Open MAGO Kit API/type reference. */
 export interface MakeTransportInput<Body, Prepared, Frame, Event, State> {
   readonly compact?: CompactionOperations
   /** Route id used in diagnostics and prepared request metadata. */
@@ -496,12 +526,15 @@ function makeFromTransport<Body, Prepared, Frame, Event, State>(
   return build({ ...input, options: mergeRequestOptions(input.options) })
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make<Body, Prepared, Frame, Event, State, Compact extends CompactionOperations>(
   input: MakeTransportInput<Body, Prepared, Frame, Event, State> & { readonly compact: Compact },
 ): Route<Body, Prepared, Compact>
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make<Body, Frame, Event, State, Compact extends CompactionOperations>(
   input: MakeInput<Body, Frame, Event, State> & { readonly compact: Compact },
 ): Route<Body, HttpTransport.HttpPrepared<Frame>, Compact>
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make<Body, Prepared, Frame, Event, State>(
   input: MakeTransportInput<Body, Prepared, Frame, Event, State>,
 ): Route<Body, Prepared>
@@ -523,6 +556,7 @@ export function make<Body, Prepared, Frame, Event, State>(
 export function make<Body, Frame, Event, State>(
   input: MakeInput<Body, Frame, Event, State>,
 ): Route<Body, HttpTransport.HttpPrepared<Frame>>
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make<Body, Prepared, Frame, Event, State>(
   input: MakeInput<Body, Frame, Event, State> | MakeTransportInput<Body, Prepared, Frame, Event, State>,
 ): Route<Body, Prepared> | Route<Body, HttpTransport.HttpPrepared<Frame>> {
@@ -617,6 +651,7 @@ const streamRequestWith = (runtime: TransportRuntime) => (request: LLMRequest, o
     }),
   )
 
+/** generateWith — documented for Open MAGO Kit API/type reference. */
 export const generateWith = (stream: Interface["stream"]) =>
   Effect.fn("LLM.generate")(function* (request: LLMRequest, options?: StreamOptions) {
     let state = ResponseFold.empty()
@@ -632,6 +667,7 @@ export const generateWith = (stream: Interface["stream"]) =>
     )
   })
 
+/** stream — documented for Open MAGO Kit API/type reference. */
 export function stream(request: LLMRequest, options?: StreamOptions): Stream.Stream<LLMEvent, AIError, Service> {
   return Stream.unwrap(
     Effect.gen(function* () {
@@ -640,6 +676,7 @@ export function stream(request: LLMRequest, options?: StreamOptions): Stream.Str
   )
 }
 
+/** generate — documented for Open MAGO Kit API/type reference. */
 export function generate(request: LLMRequest, options?: StreamOptions): Effect.Effect<LLMResponse, AIError, Service> {
   return Effect.gen(function* () {
     const service = yield* Service
@@ -661,6 +698,7 @@ export function compactRequest(
   })
 }
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer: Layer.Layer<Service, never, RequestExecutor.Service> = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -691,8 +729,10 @@ export const layer: Layer.Layer<Service, never, RequestExecutor.Service> = Layer
   }),
 )
 
+/** Route — documented for Open MAGO Kit API/type reference. */
 export const Route = { make } as const
 
+/** LLMClient — documented for Open MAGO Kit API/type reference. */
 export const LLMClient = {
   Service,
   layer,

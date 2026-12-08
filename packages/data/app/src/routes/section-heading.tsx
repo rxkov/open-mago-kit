@@ -1,5 +1,12 @@
+/**
+ * @file packages/data/app/src/routes/section-heading.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { JSX } from "solid-js"
 
+/** SectionHeading — documented for Open MAGO Kit API/type reference. */
 export function SectionHeading(props: {
   href: string
   title: string

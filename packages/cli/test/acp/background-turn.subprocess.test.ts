@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/acp/background-turn.subprocess.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PromptResponse } from "@agentclientprotocol/sdk"
 import { expect, test } from "bun:test"
 import { Schema } from "effect"

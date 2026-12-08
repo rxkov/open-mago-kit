@@ -1,3 +1,9 @@
+/**
+ * @file services/update/src/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createRemoteJWKSet, jwtVerify, type JWTPayload } from "jose"
 import type { Pipeline } from "cloudflare:pipelines"
 import semver from "semver"
@@ -468,6 +474,7 @@ async function publishArtifact(request: Request, env: Env) {
   return json({ published: true })
 }
 
+/** markArtifact — documented for Open MAGO Kit API/type reference. */
 export async function markArtifact(request: Request, env: Env, flag: "active" | "minimum") {
   const invalid = validMutation(request)
   if (invalid) return invalid
@@ -606,6 +613,7 @@ type GitHubClaims = JWTPayload & {
   actor: string
 }
 
+/** validGitHubClaims — documented for Open MAGO Kit API/type reference. */
 export function validGitHubClaims(claims: JWTPayload): claims is GitHubClaims {
   if (claims.repository !== "anomalyco/opencode") return false
   if (claims.repository_id !== "975734319") return false
@@ -619,12 +627,14 @@ export function validGitHubClaims(claims: JWTPayload): claims is GitHubClaims {
 }
 
 // Pushes to dev ship dev builds. Only a manual dispatch of a versioned release may ship to latest.
+/** allowedChannels — documented for Open MAGO Kit API/type reference. */
 export function allowedChannels(claims: Pick<GitHubClaims, "ref" | "event_name">) {
   if (claims.ref === "refs/heads/dev") return claims.event_name === "workflow_dispatch" ? ["dev", "latest"] : ["dev"]
   if (claims.ref === "refs/heads/beta") return ["beta"]
   return []
 }
 
+/** resolveChannel — documented for Open MAGO Kit API/type reference. */
 export function resolveChannel(channel: string) {
   return channel === "next" ? "beta" : channel
 }

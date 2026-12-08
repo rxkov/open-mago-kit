@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/scroller.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** The element that scrolls a settings page: the whole settings view in the wide layout, the page's own panel in the narrow one. */
 export function settingsScroller(panel: HTMLElement) {
   if (getComputedStyle(panel).overflowY !== "visible") return panel

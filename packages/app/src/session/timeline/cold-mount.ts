@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/session/timeline/cold-mount.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A pinned timeline without cached measurements mounts hidden: first only the cheap tail, then the full range, and it
 // reveals once a pass finds every row measured, Markdown ready and the view at its end. The fallback timer bounds that
 // wait, so a block that never reports ready or a gate that never clears cannot leave the timeline invisible.
+/** COLD_REVEAL_TIMEOUT — documented for Open MAGO Kit API/type reference. */
 export const COLD_REVEAL_TIMEOUT = 3_000
 
 type Hidden = {
@@ -13,6 +20,7 @@ type Hidden = {
   readonly flushing: boolean
 }
 
+/** ColdMountState — documented for Open MAGO Kit API/type reference. */
 export type ColdMountState =
   | ({ readonly type: "measuring-tail" } & Hidden)
   | ({ readonly type: "expanding" } & Hidden)
@@ -24,6 +32,7 @@ export type ColdMountState =
  */
 export type ColdMountSample = "waiting" | "pinned" | "settled"
 
+/** ColdMountEvent — documented for Open MAGO Kit API/type reference. */
 export type ColdMountEvent =
   | { readonly type: "mounted"; readonly active: boolean }
   | { readonly type: "activated" }
@@ -36,6 +45,7 @@ export type ColdMountEvent =
   | { readonly type: "timeout"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** ColdMountEffect — documented for Open MAGO Kit API/type reference. */
 export type ColdMountEffect =
   | { readonly type: "observe" }
   | { readonly type: "timer.start"; readonly attempt: number }
@@ -45,6 +55,7 @@ export type ColdMountEffect =
   | { readonly type: "pin" }
   | { readonly type: "release" }
 
+/** ColdMountTransition — documented for Open MAGO Kit API/type reference. */
 export type ColdMountTransition = {
   readonly state: ColdMountState
   readonly effects: readonly ColdMountEffect[]
@@ -57,24 +68,32 @@ const none: readonly ColdMountEffect[] = []
 const settled: ColdMountTransition = { state: revealed, effects: none }
 
 // Shared events for the frequent dispatches, so a revealed timeline allocates nothing on scroll or resize.
+/** CHECK_REQUESTED — documented for Open MAGO Kit API/type reference. */
 export const CHECK_REQUESTED: ColdMountEvent = { type: "check.requested" }
 
+/** ACTIVATED — documented for Open MAGO Kit API/type reference. */
 export const ACTIVATED: ColdMountEvent = { type: "activated" }
 
+/** DEACTIVATED — documented for Open MAGO Kit API/type reference. */
 export const DEACTIVATED: ColdMountEvent = { type: "deactivated" }
 
+/** SIZES_FLUSHING — documented for Open MAGO Kit API/type reference. */
 export const SIZES_FLUSHING: ColdMountEvent = { type: "sizes.flushing" }
 
+/** SIZES_FLUSHED — documented for Open MAGO Kit API/type reference. */
 export const SIZES_FLUSHED: ColdMountEvent = { type: "sizes.flushed" }
 
+/** DISPOSED — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED: ColdMountEvent = { type: "disposed" }
 
+/** createColdMountState — documented for Open MAGO Kit API/type reference. */
 export function createColdMountState(cold: boolean): ColdMountState {
   if (!cold) return revealed
 
   return { type: "measuring-tail", attempt: 0, active: false, checking: false, flushing: false }
 }
 
+/** transitionColdMount — documented for Open MAGO Kit API/type reference. */
 export function transitionColdMount(state: ColdMountState, event: ColdMountEvent): ColdMountTransition {
   if (state.type === "revealed") return settled
 

@@ -1,7 +1,14 @@
+/**
+ * @file packages/app/src/session/helpers.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, onCleanup, onMount, untrack } from "solid-js"
 import { makeEventListener } from "@solid-primitives/event-listener"
 import { createSizingState, isSizingActive, transitionSizing, type SizingEvent } from "./sizing-machine"
 
+/** createSizing — documented for Open MAGO Kit API/type reference. */
 export const createSizing = () => {
   const [state, setState] = createSignal(createSizingState())
   let timer: ReturnType<typeof setTimeout> | undefined
@@ -39,4 +46,5 @@ export const createSizing = () => {
   }
 }
 
+/** Sizing — documented for Open MAGO Kit API/type reference. */
 export type Sizing = ReturnType<typeof createSizing>

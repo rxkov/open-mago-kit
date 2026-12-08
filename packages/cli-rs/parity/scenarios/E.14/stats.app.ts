@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.14/stats.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `/stats` (F11): the stats route over a recorded `GET /api/experimental/session/stats` (never the live
 // service, whose stats endpoint crashes it): the range, the token total in large digits, the activity calendar,
 // and the streak, active days, and sessions. Escape goes back home. The range runs from noon to noon UTC, so

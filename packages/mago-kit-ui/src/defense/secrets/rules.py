@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/src/defense/secrets/rules.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from __future__ import annotations
 
 import re

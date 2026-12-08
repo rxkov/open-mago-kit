@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/watch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigWatch from "./watch.js"
 
 import path from "path"
@@ -37,6 +43,7 @@ export const inputs = Effect.fnUntraced(function* (sources: ConfigDiscovery.Sour
   return (file: string) => paths.has(key(file))
 })
 
+/** plan — documented for Open MAGO Kit API/type reference. */
 export function plan(sources: ConfigDiscovery.Sources) {
   const directories = [
     ...(sources.system?.present ? [sources.system.path] : []),

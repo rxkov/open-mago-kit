@@ -1,11 +1,20 @@
+/**
+ * @file packages/ai/src/generation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Clock, Duration, Effect, Schedule, Schema, Stream } from "effect"
 import { AIError, TimeoutError } from "./schema/errors.js"
 
+/** Status — documented for Open MAGO Kit API/type reference. */
 export const Status = Schema.Literals(["running", "completed", "error"])
+/** Status — documented for Open MAGO Kit API/type reference. */
 export type Status = Schema.Schema.Type<typeof Status>
 
 /** Why a generation ended in `error`. */
 export const Reason = Schema.Literals(["failed", "cancelled", "expired"])
+/** Reason — documented for Open MAGO Kit API/type reference. */
 export type Reason = Schema.Schema.Type<typeof Reason>
 
 /** Provider-neutral view of one generation observation. */
@@ -28,11 +37,13 @@ export interface Route<Response> {
   readonly cancel?: Effect.Effect<void, AIError>
 }
 
+/** Poll — documented for Open MAGO Kit API/type reference. */
 export interface Poll {
   readonly interval?: Duration.Input
   readonly timeout?: Duration.Input
 }
 
+/** AwaitOptions — documented for Open MAGO Kit API/type reference. */
 export interface AwaitOptions {
   readonly poll?: Poll
 }
@@ -40,14 +51,17 @@ export interface AwaitOptions {
 const DEFAULT_POLL_INTERVAL = Duration.seconds(5)
 const DEFAULT_POLL_TIMEOUT = Duration.minutes(10)
 
+/** ProgressEvent — documented for Open MAGO Kit API/type reference. */
 export const ProgressEvent = Schema.Struct({
   type: Schema.tag("generation-progress"),
   id: Schema.String,
   progress: Schema.optional(Schema.Number),
 }).annotate({ identifier: "Generation.Event.Progress" })
 
+/** Observation — documented for Open MAGO Kit API/type reference. */
 export type Observation = Schema.Schema.Type<typeof ProgressEvent>
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export type Event =
   | Observation
   | {
@@ -57,8 +71,10 @@ export type Event =
       readonly reason?: Reason
     }
 
+/** isTerminal — documented for Open MAGO Kit API/type reference. */
 export const isTerminal = (status: Status) => status !== "running"
 
+/** Generation — documented for Open MAGO Kit API/type reference. */
 export class Generation<Response> {
   readonly id: string
   readonly status: Status

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/terminal-key-event.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { consumeTerminalMetaKey, terminalKeyInput, terminalLinkTarget } from "./terminal-key-event"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/serve.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { resolvePreviewRequest, type PreviewSource } from "../workspace-file"
 import { FSUtil } from "@opencode/util/fs-util"
 import type { FileHandle } from "node:fs/promises"
@@ -5,6 +11,7 @@ import type { HandlePath } from "../disk"
 import { Readable } from "node:stream"
 import { previewRange } from "./range"
 
+/** servePreview — documented for Open MAGO Kit API/type reference. */
 export async function servePreview(
   request: Request,
   grants: ReadonlyMap<string, PreviewSource>,

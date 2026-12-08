@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/core/spatial.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { SpatialIndex, spatialPathClaim, spatialRectClaim } from "./spatial.js"
 

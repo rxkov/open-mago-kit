@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/auth/import.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { EOL } from "node:os"
 import { isConflictError, type CredentialCreateInput } from "@opencode/client"
 import { CredentialLegacy } from "@opencode/schema/credential-legacy"

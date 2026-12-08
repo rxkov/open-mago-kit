@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade3d/cabinet-glb.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   Box3,
   Color,
@@ -34,6 +40,7 @@ const screenScale = 1.18
 const screenDrop = 0.02
 const depthStretch = 1.2
 
+/** loadGlbCabinet — documented for Open MAGO Kit API/type reference. */
 export async function loadGlbCabinet(
   manager: LoadingManager,
   renderer: WebGLRenderer,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/test/openapi-parameters.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { liftParameterDescriptions } from "../script/openapi-parameters.js"
 

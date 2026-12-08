@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/prompt/history.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "path"
 import { measureEditText, type WidthMethod } from "@opentui/core"
 import { onMount } from "solid-js"
@@ -8,6 +14,7 @@ import { createSimpleContext } from "../context/helper"
 import { useTuiPaths } from "../context/runtime"
 import { appendText, readText, writeText } from "../util/persistence"
 
+/** PastedText — documented for Open MAGO Kit API/type reference. */
 export type PastedText = {
   text: string
   source: {
@@ -18,29 +25,35 @@ export type PastedText = {
 }
 
 // `path` is the local file a pasted attachment was read from. It stays in the TUI.
+/** PromptFile — documented for Open MAGO Kit API/type reference. */
 export type PromptFile = Types.DeepMutable<PromptInput.FileAttachment> & { path?: string }
 
+/** PromptInfo — documented for Open MAGO Kit API/type reference. */
 export type PromptInfo = Types.DeepMutable<Pick<PromptInput.Prompt, "text" | "agents" | "skills">> & {
   files?: PromptFile[]
   pasted: PastedText[]
   mode?: "normal" | "shell"
 }
 
+/** PromptPartRef — documented for Open MAGO Kit API/type reference. */
 export type PromptPartRef = {
   type: "file" | "agent" | "skill" | "pasted"
   index: number
 }
 
 // A chip's extmark data. Undo restores it with the mark, so a restored chip keeps its part.
+/** ChipData — documented for Open MAGO Kit API/type reference. */
 export type ChipData = {
   file?: PromptFile
   agent?: NonNullable<PromptInfo["agents"]>[number]
   skill?: NonNullable<PromptInfo["skills"]>[number]
 }
 
+/** emptyPrompt — documented for Open MAGO Kit API/type reference. */
 export const emptyPrompt = (): PromptInfo => ({ text: "", files: [], agents: [], skills: [], pasted: [] })
 
 // Part ranges are textarea offsets, so shift by the measured offset rather than string length.
+/** appendPrompt — documented for Open MAGO Kit API/type reference. */
 export function appendPrompt(prompt: PromptInfo, following: PromptInfo, widthMethod: WidthMethod): PromptInfo {
   const text = prompt.text ? `${prompt.text}\n\n` : ""
   const offset = measureEditText(text, { widthMethod })
@@ -68,8 +81,10 @@ export function appendPrompt(prompt: PromptInfo, following: PromptInfo, widthMet
   }
 }
 
+/** MAX_HISTORY_ENTRIES — documented for Open MAGO Kit API/type reference. */
 export const MAX_HISTORY_ENTRIES = 50
 
+/** parsePromptHistory — documented for Open MAGO Kit API/type reference. */
 export function parsePromptHistory(text: string) {
   return text
     .split("\n")
@@ -85,11 +100,13 @@ export function parsePromptHistory(text: string) {
     .slice(-MAX_HISTORY_ENTRIES)
 }
 
+/** isDuplicateEntry — documented for Open MAGO Kit API/type reference. */
 export function isDuplicateEntry(previous: PromptInfo | undefined, next: PromptInfo): boolean {
   if (!previous) return false
   return JSON.stringify(previous) === JSON.stringify(next)
 }
 
+/** parsePromptInfo — documented for Open MAGO Kit API/type reference. */
 export function parsePromptInfo(value: unknown): PromptInfo | undefined {
   if (!value || typeof value !== "object") return
   const input = value as Record<string, unknown>
@@ -141,8 +158,10 @@ const { use: useHistoryEntries, provider: PromptHistoryProvider } = createSimple
   },
 })
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { PromptHistoryProvider }
 
+/** usePromptHistory — documented for Open MAGO Kit API/type reference. */
 export function usePromptHistory(currentDraft = emptyPrompt) {
   const history = useHistoryEntries()
   let index = 0

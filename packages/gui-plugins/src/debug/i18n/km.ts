@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/km.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "បិទ/បើករបារបំបាត់កំហុស",
   providerAriaLabel: "ការវិនិច្ឆ័យដំណើរការរបស់អ្នកផ្តល់សេវា",

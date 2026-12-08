@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/routes/session.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { ServerConnection } from "@/runtime/server/registry"
 import { requireServerKey, rootSession, sessionHref } from "./session"

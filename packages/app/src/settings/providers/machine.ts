@@ -1,9 +1,17 @@
+/**
+ * @file packages/app/src/settings/providers/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ProviderAccount } from "./accounts"
 
+/** DisconnectFailure — documented for Open MAGO Kit API/type reference. */
 export type DisconnectFailure =
   | { readonly kind: "no-credentials" }
   | { readonly kind: "request"; readonly error: unknown }
 
+/** ProviderRowState — documented for Open MAGO Kit API/type reference. */
 export type ProviderRowState =
   | { readonly status: "connected" }
   | {
@@ -62,6 +70,7 @@ export type SettingsProvidersState<T = unknown> =
       readonly renaming?: undefined
     })
 
+/** SettingsProvidersEvent — documented for Open MAGO Kit API/type reference. */
 export type SettingsProvidersEvent<T = unknown> =
   /** `catalog` is the live Connected list, which the list holds if nothing holds it yet. */
   | { readonly type: "dialog.opened"; readonly provider?: string; readonly catalog: readonly T[] }
@@ -98,6 +107,7 @@ export type SettingsProvidersEvent<T = unknown> =
   | { readonly type: "provider.reconnected"; readonly providerID: string }
   | { readonly type: "catalog.synced"; readonly providerIDs: readonly string[] }
 
+/** SettingsProvidersEffect — documented for Open MAGO Kit API/type reference. */
 export type SettingsProvidersEffect =
   | { readonly type: "dialog.open"; readonly attempt: number; readonly provider?: string }
   | { readonly type: "catalog.refresh"; readonly attempt: number }
@@ -120,6 +130,7 @@ export type SettingsProvidersEffect =
   | { readonly type: "toast.disconnected"; readonly providerName: string }
   | { readonly type: "toast.failed"; readonly providerName: string; readonly reason: DisconnectFailure }
 
+/** SettingsProvidersTransition — documented for Open MAGO Kit API/type reference. */
 export type SettingsProvidersTransition<T = unknown> = {
   readonly state: SettingsProvidersState<T>
   readonly effects: readonly SettingsProvidersEffect[]
@@ -127,10 +138,12 @@ export type SettingsProvidersTransition<T = unknown> = {
 
 const CONNECTED: ProviderRowState = { status: "connected" }
 
+/** createSettingsProvidersState — documented for Open MAGO Kit API/type reference. */
 export function createSettingsProvidersState<T>(): SettingsProvidersState<T> {
   return { status: "live", rows: {}, nextAttempt: 1 }
 }
 
+/** transitionSettingsProviders — documented for Open MAGO Kit API/type reference. */
 export function transitionSettingsProviders<T>(
   state: SettingsProvidersState<T>,
   event: SettingsProvidersEvent<T>,
@@ -253,10 +266,12 @@ export function availableProviders<T>(state: SettingsProvidersState<T>, live: re
   return state.status === "holding" ? state.held : live
 }
 
+/** providerAccountView — documented for Open MAGO Kit API/type reference. */
 export function providerAccountView(state: SettingsProvidersState) {
   return { busy: state.account !== undefined, renaming: state.renaming }
 }
 
+/** providerRow — documented for Open MAGO Kit API/type reference. */
 export function providerRow(state: ProvidersBase, providerID: string): ProviderRowState {
   return state.rows[providerID] ?? CONNECTED
 }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/P.2/latex-opens.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A formula that opens the text: TS keeps its renderer's row of top margin above it, the Rust Markdown puts no row
 // before the first block (`parity/deviations/F13-latex-leading-row.md`).
 import { assistant, defineApp, session, user } from "../../lib/app"

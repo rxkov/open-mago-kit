@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-highlights.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TextAttributes, type ScrollBoxRenderable } from "@opentui/core"
 import { useTerminalDimensions } from "@opentui/solid"
 import { createMemo, For } from "solid-js"
@@ -8,6 +14,7 @@ import { useTheme } from "../context/theme"
 import { DIALOG_INSET, DialogBleed, DialogFooter, DialogHeader, DialogLayout, useDialog } from "../ui/dialog"
 import { getScrollAcceleration } from "../util/scroll"
 
+/** DialogHighlights — documented for Open MAGO Kit API/type reference. */
 export function DialogHighlights(props: { version: string; items: ReadonlyArray<TuiHighlight> }) {
   const dialog = useDialog()
   const theme = useTheme().surface("dialog")

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/motion-tuning-features.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { DurationOptions } from "./motion"
 import { motionTuning, type MotionAction, type MotionKnob } from "./motion-tuning"
 
@@ -79,6 +85,7 @@ export function featureChanged(feature: MotionFeature) {
   return feature.knobs.some(changed)
 }
 
+/** changed — documented for Open MAGO Kit API/type reference. */
 export function changed(item: MotionKnob) {
   if (item.kind === "spring") return !sameSpring(item.value, item.initial)
 
@@ -142,6 +149,7 @@ export function resetFeature(feature: MotionFeature) {
   feature.knobs.forEach(reset)
 }
 
+/** reset — documented for Open MAGO Kit API/type reference. */
 export function reset(item: MotionKnob) {
   if (!changed(item)) return
 

@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/ui/src/data-display/avatar/avatar.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-component="avatar-v2"] {
   --avatar-bg: var(--v2-background-bg-layer-02);
   --avatar-fg: var(--v2-text-text-muted);

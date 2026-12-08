@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/panel-trigger.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, Match, Show, Switch, untrack } from "solid-js"
 import type { JSX } from "solid-js"
 import { Icon } from "@opencode/ui/icon"

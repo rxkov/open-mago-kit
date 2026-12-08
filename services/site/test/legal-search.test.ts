@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/legal-search.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import legalSearch from "~/component/site/legal-search.json"
 import { legalSearch as entries } from "~/lib/legal-documents"

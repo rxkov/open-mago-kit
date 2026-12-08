@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/projects/menu.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show } from "solid-js"
 import { Menu } from "@opencode/ui/menu"
 import { useLanguage } from "@/runtime/i18n/language"
@@ -7,6 +13,7 @@ import type { LocalProject } from "@/shell/state/layout"
 import { fileManagerApp } from "./file-manager"
 import type { ProjectBrowserTarget } from "./browse"
 
+/** ProjectMenuItems — documented for Open MAGO Kit API/type reference. */
 export function ProjectMenuItems(props: {
   server: ServerConnection.Any
   project: LocalProject

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/group-label-fixtures.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistantReasoning, SessionMessageAssistantTool } from "@opencode/client/promise"
 import { storyTool } from "../storybook/current-session-scenarios"
 
@@ -9,6 +15,7 @@ type Outcome = {
   event: { verb: "finished" | "stopped"; kind: "shell"; failed: boolean; shellID: string; title: string }
 }
 
+/** GroupFixturePart — documented for Open MAGO Kit API/type reference. */
 export type GroupFixturePart =
   | SessionMessageAssistantTool
   | (SessionMessageAssistantReasoning & { id: string })
@@ -24,6 +31,7 @@ const shellOutcome = (id: string, shellID: string, verb: "finished" | "stopped",
   event: { verb, kind: "shell", failed, shellID, title: "sleep 5" },
 })
 
+/** labelGroups — documented for Open MAGO Kit API/type reference. */
 export const labelGroups = {
   "reads and searches": [
     tool("r1", "read", "completed", { path: "/repo/a.ts" }),

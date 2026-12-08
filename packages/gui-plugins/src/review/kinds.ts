@@ -1,10 +1,18 @@
+/**
+ * @file packages/gui-plugins/src/review/kinds.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileDiffInfo } from "@opencode/client/promise"
 import type { ChangeKind } from "@opencode/plugin/gui/review"
 import { artifactKind } from "@opencode/util/artifact"
 import { Match, Predicate } from "effect"
 
+/** RenderDiff — documented for Open MAGO Kit API/type reference. */
 export type RenderDiff = FileDiffInfo
 
+/** normalizePath — documented for Open MAGO Kit API/type reference. */
 export function normalizePath(value: string) {
   return value
     .replaceAll("\\", "/")
@@ -12,11 +20,13 @@ export function normalizePath(value: string) {
     .replace(/\/{2,}/g, "/")
 }
 
+/** filterRenderableDiff — documented for Open MAGO Kit API/type reference. */
 export function filterRenderableDiff(value: FileDiffInfo): value is RenderDiff {
   // The server types `file` as a string; a malformed payload still must not reach the renderer.
   return Predicate.isString(value.file)
 }
 
+/** reviewDiffNeedsLoad — documented for Open MAGO Kit API/type reference. */
 export function reviewDiffNeedsLoad(diff: RenderDiff) {
   if (diff.additions === 0 && diff.deletions === 0) return false
 
@@ -28,10 +38,12 @@ export function reviewDiffNeedsLoad(diff: RenderDiff) {
   return !diff.patch || !/^@@ /m.test(diff.patch)
 }
 
+/** reviewRootDirectory — documented for Open MAGO Kit API/type reference. */
 export function reviewRootDirectory(root: string) {
   return root === "/" || /^[A-Za-z]:[/\\]?$/.test(root) ? root : root.replace(/[/\\]+$/, "")
 }
 
+/** reviewDiffDirectory — documented for Open MAGO Kit API/type reference. */
 export function reviewDiffDirectory(root: string, file: string) {
   const path = normalizePath(file)
   const index = path.lastIndexOf("/")
@@ -68,6 +80,7 @@ export function expandReviewFolders(
   ])
 }
 
+/** reviewDiffKinds — documented for Open MAGO Kit API/type reference. */
 export function reviewDiffKinds(diffs: readonly RenderDiff[]) {
   const merge = (a: ChangeKind | undefined, b: ChangeKind) => {
     if (!a) return b
@@ -102,6 +115,7 @@ export function reviewDiffKinds(diffs: readonly RenderDiff[]) {
   return out
 }
 
+/** filterReviewFiles — documented for Open MAGO Kit API/type reference. */
 export function filterReviewFiles(files: string[], query: string) {
   const value = query.trim().toLowerCase()
 
@@ -163,6 +177,7 @@ export function sortReviewPaths(paths: readonly string[]) {
 
 // Drives the highlight/selection of the flat search-result list from the filter
 // input's keyboard events.
+/** applyFileListKeyDown — documented for Open MAGO Kit API/type reference. */
 export function applyFileListKeyDown(
   event: KeyboardEvent,
   files: readonly string[],

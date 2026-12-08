@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/files/path.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { createPathHelpers, stripQueryAndHash, unquoteGitPath } from "./path"
 

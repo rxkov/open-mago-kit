@@ -1,5 +1,12 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/osint/fixtures/modules.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { OsintModule } from "../types"
 
+/** osintModules — documented for Open MAGO Kit API/type reference. */
 export const osintModules: readonly OsintModule[] = [
   { id: "dns_deep", name: "DNS Deep", description: "Enumera registros DNS, SPF/DMARC/DKIM/DNSSEC e misconfigurações.", category: "domain", inputTypes: ["domain"], mode: "passive" , risk: "low", costCredits: 8, estimatedDurationSec: 20, tags: ["dns", "mail", "passive"], source: "mago-intel", status: "ready" },
   { id: "whois_osint", name: "WHOIS/RDAP", description: "Ownership, registrar, eventos e nameservers por WHOIS/RDAP.", category: "domain", inputTypes: ["domain", "ip"], mode: "passive" , risk: "low", costCredits: 8, estimatedDurationSec: 15, tags: ["whois", "rdap"], source: "spy", status: "ready" },

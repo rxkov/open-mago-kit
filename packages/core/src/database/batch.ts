@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/batch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as DatabaseBatch from "./batch.js"
 
 import { getTableColumns, type Table } from "drizzle-orm"

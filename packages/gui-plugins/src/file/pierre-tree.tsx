@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/pierre-tree.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "@pierre/trees/web-components"
 import { FileTree, type FileTreeDirectoryHandle, type FileTreeItemHandle } from "@pierre/trees"
 import { getIcon } from "@opencode/ui/icons/catalog"
@@ -147,6 +153,7 @@ function findFileButtonPath(event: Event) {
   return button?.dataset.itemType === "file" ? button.dataset.itemPath : undefined
 }
 
+/** PierreFileTree — documented for Open MAGO Kit API/type reference. */
 export default function PierreFileTree(props: {
   session: MountedSession
   screen: SessionScreen

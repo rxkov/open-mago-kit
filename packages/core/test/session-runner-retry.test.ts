@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/session-runner-retry.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { AIError, ProviderInternalError, TransportError } from "@opencode/ai/effect"
 import { ModelRetry } from "@opencode/core/model-retry"

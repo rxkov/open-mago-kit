@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/machine/identity.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Identity from "./identity.js"
 
 import crypto from "node:crypto"
@@ -17,6 +23,7 @@ const SIGNATURE_BYTES = 64
 const PKCS8 = Buffer.from("302e020100300506032b657004220420", "hex")
 const SPKI = Buffer.from("302a300506032b6570032100", "hex")
 
+/** InvalidKey — documented for Open MAGO Kit API/type reference. */
 export class InvalidKey extends Schema.TaggedError<InvalidKey>()("Identity.InvalidKey", {
   file: Schema.String,
   reason: Schema.String,
@@ -26,6 +33,7 @@ export class InvalidKey extends Schema.TaggedError<InvalidKey>()("Identity.Inval
   }
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly publicKey: () => Effect.Effect<Uint8Array, InvalidKey>
   readonly sign: (bytes: Uint8Array) => Effect.Effect<Uint8Array, InvalidKey>
@@ -33,6 +41,7 @@ export interface Interface {
   readonly seed: () => Effect.Effect<Uint8Array, InvalidKey>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Identity") {}
 
 const invalid = (file: string, reason: string) => new InvalidKey({ file, reason })
@@ -182,6 +191,8 @@ export const kvLayer = Layer.effect(
   Effect.map(KV.Service, (kv) => makeService(loadFromKv(kv))),
 )
 
+/** kvNode — documented for Open MAGO Kit API/type reference. */
 export const kvNode = makeGlobalNode({ service: Service, layer: kvLayer, deps: [KV.node] })
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [Global.node] })

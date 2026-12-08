@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/models/selection.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSimpleContext } from "@opencode/ui/context"
 import { base64Encode } from "@opencode/util/encode"
 import { useParams } from "@solidjs/router"
@@ -50,6 +56,7 @@ const ModelKeySchema = Schema.Struct({
   variant: Schema.optional(Schema.String),
 })
 
+/** ModelKey — documented for Open MAGO Kit API/type reference. */
 export type ModelKey = typeof ModelKeySchema.Type
 
 const VariantSelectionSchema = Schema.Union([
@@ -108,6 +115,7 @@ const LegacySessionsSchema = Persistence.optional(
   ),
 )
 
+/** ModelSelectionSchema — documented for Open MAGO Kit API/type reference. */
 export const ModelSelectionSchema = Persistence.migrate(
   Current,
   Persistence.legacy({ session: LegacySessionsSchema, pick: LegacySessionsSchema }).pipe(
@@ -306,6 +314,7 @@ function copyChoice(choice: ModelChoice): ModelChoice {
   return { providerID: choice.providerID, modelID: choice.modelID, variant: { ...choice.variant } }
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useLocal, provider: LocalProvider } = createSimpleContext({
   name: "Local",
   init: () => {
@@ -783,5 +792,6 @@ export const { use: useLocal, provider: LocalProvider } = createSimpleContext({
 
 type OptionalSelection = "trackSessionCommit" | "preview" | "standard" | "speed"
 
+/** ModelSelection — documented for Open MAGO Kit API/type reference. */
 export type ModelSelection = Omit<ReturnType<typeof useLocal>["model"], OptionalSelection> &
   Partial<Pick<ReturnType<typeof useLocal>["model"], OptionalSelection>>

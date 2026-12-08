@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/search-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SettingsView } from "./route"
 
 /** How long a reveal looks for its target, which a scoped page may mount late or never. */
@@ -43,6 +49,7 @@ type Session = {
   readonly activation: number
 }
 
+/** SettingsSearchEvent — documented for Open MAGO Kit API/type reference. */
 export type SettingsSearchEvent =
   | { readonly type: "input.changed"; readonly query: string; readonly view: SettingsView }
   | { readonly type: "expanded" }
@@ -60,6 +67,7 @@ export type SettingsSearchEvent =
   | { readonly type: "reveal.completed"; readonly activation: number }
   | { readonly type: "reveal.timed-out"; readonly activation: number }
 
+/** SettingsSearchEffect — documented for Open MAGO Kit API/type reference. */
 export type SettingsSearchEffect =
   | { readonly type: "navigate"; readonly view: SettingsView }
   | { readonly type: "exit" }
@@ -72,6 +80,7 @@ export type SettingsSearchEffect =
   | { readonly type: "reveal.highlight"; readonly activation: number; readonly timeoutMs: number }
   | { readonly type: "reveal.cancel" }
 
+/** SettingsSearchTransition — documented for Open MAGO Kit API/type reference. */
 export type SettingsSearchTransition = {
   readonly state: SettingsSearchState
   readonly effects: readonly SettingsSearchEffect[]
@@ -91,10 +100,12 @@ const CANCEL: SettingsSearchEffect = Object.freeze({ type: "reveal.cancel" })
 
 const EXIT: readonly SettingsSearchEffect[] = Object.freeze([{ type: "exit" }])
 
+/** createSettingsSearchState — documented for Open MAGO Kit API/type reference. */
 export function createSettingsSearchState(): SettingsSearchState {
   return { status: "idle", query: "", activation: 0 }
 }
 
+/** transitionSettingsSearch — documented for Open MAGO Kit API/type reference. */
 export function transitionSettingsSearch(
   state: SettingsSearchState,
   event: SettingsSearchEvent,
@@ -189,10 +200,12 @@ export function transitionSettingsSearch(
   }
 }
 
+/** selectSearchQuery — documented for Open MAGO Kit API/type reference. */
 export function selectSearchQuery(state: SettingsSearchState) {
   return state.status === "revealing" ? "" : state.query
 }
 
+/** isSearchActive — documented for Open MAGO Kit API/type reference. */
 export function isSearchActive(state: SettingsSearchState): state is Active {
   return state.status === "browsing" || state.status === "opened"
 }
@@ -202,14 +215,17 @@ export function isSearchExpanded(state: SettingsSearchState) {
   return isSearchActive(state) && state.expanded
 }
 
+/** selectSearchSelected — documented for Open MAGO Kit API/type reference. */
 export function selectSearchSelected(state: SettingsSearchState) {
   return state.status === "opened" ? state.selected : undefined
 }
 
+/** selectSearchHighlighted — documented for Open MAGO Kit API/type reference. */
 export function selectSearchHighlighted(state: SettingsSearchState) {
   return isSearchActive(state) ? state.highlighted || undefined : undefined
 }
 
+/** selectSearchScrollTop — documented for Open MAGO Kit API/type reference. */
 export function selectSearchScrollTop(state: SettingsSearchState) {
   return isSearchActive(state) ? state.scrollTop : 0
 }

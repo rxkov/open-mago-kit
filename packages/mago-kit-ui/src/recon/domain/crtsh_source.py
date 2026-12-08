@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/src/recon/domain/crtsh_source.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from __future__ import annotations
 
 from urllib.parse import quote

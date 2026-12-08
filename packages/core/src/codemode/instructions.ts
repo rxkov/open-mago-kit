@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/codemode/instructions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as CodeModeInstructions from "./instructions.js"
 
 import { searchSignature, toolExpression } from "@opencode/codemode"
@@ -24,6 +30,7 @@ const searchNote = `You can also look up tools that aren't listed with the globa
 
 const UPDATE_BUDGET = 1_000
 
+/** render — documented for Open MAGO Kit API/type reference. */
 export function render(catalog: CodeModeCatalog.Summary) {
   if (catalog.total === 0)
     return "No Code Mode tools are currently available. Later Code Mode catalog updates may add or remove tools. Do not call `execute` unless there is at least one available Code Mode tool."
@@ -40,6 +47,7 @@ ${tools.join("\n")}`
 // An update names what changed for the model: namespaces and tools that came or went, and signatures it was shown
 // that changed, even if they are no longer shown. Shown tools shifting because other namespaces came or went is left
 // out. New signatures share a fixed budget while the catalog is partial, and the rest are counted.
+/** update — documented for Open MAGO Kit API/type reference. */
 export function update(
   previous: CodeModeCatalog.Summary,
   current: CodeModeCatalog.Summary,
@@ -151,6 +159,7 @@ function fit(
 const key = Instructions.Key.make("core/codemode")
 const codec = Schema.toCodecJson(CodeModeCatalog.Summary)
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = (inventory?: CodeModeCatalog.Inventory): Instructions.List => {
   const catalog = inventory === undefined ? Instructions.removed : CodeModeCatalog.summarize(inventory)
   return Instructions.make({

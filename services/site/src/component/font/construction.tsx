@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/font/construction.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, For, Index, onMount, Show } from "solid-js"
 import {
   buildOrder,

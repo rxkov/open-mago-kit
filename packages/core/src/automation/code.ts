@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/automation/code.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as AutomationCode from "./code.js"
 
 import { CodeMode } from "@opencode/codemode"
@@ -15,6 +21,7 @@ import { McpTool } from "../tool/mcp.js"
 import { type Invocation, matchesAuthor } from "./author.js"
 import type { AutomationEvent } from "./event.js"
 
+/** TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const TIMEOUT_MS = 30_000
 const MAX_OUTPUT_BYTES = 32 * 1024
 const CODE_LIMITS: CodeMode.ExecutionLimits = {
@@ -22,6 +29,7 @@ const CODE_LIMITS: CodeMode.ExecutionLimits = {
   maxOutputBytes: MAX_OUTPUT_BYTES,
 }
 
+/** boundedOutput — documented for Open MAGO Kit API/type reference. */
 export function boundedOutput(text: string) {
   if (Buffer.byteLength(text) <= MAX_OUTPUT_BYTES) return text
   const { read } = new TextEncoder().encodeInto(text, new Uint8Array(MAX_OUTPUT_BYTES - Buffer.byteLength("…")))
@@ -42,6 +50,7 @@ const FORBIDDEN_TOOLS = new Set([
   "opencode.session.move",
 ])
 
+/** RunInput — documented for Open MAGO Kit API/type reference. */
 export interface RunInput {
   readonly automationID: Automation.ID
   readonly messageID: SessionMessage.ID
@@ -51,6 +60,7 @@ export interface RunInput {
   readonly event?: ReturnType<typeof AutomationEvent.input>
 }
 
+/** Outcome — documented for Open MAGO Kit API/type reference. */
 export type Outcome =
   | (Automation.CodeResult & { readonly ok: true; readonly output?: string })
   | {

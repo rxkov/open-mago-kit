@@ -1,7 +1,14 @@
+/**
+ * @file packages/data/app/src/component/chart-data-table.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For } from "solid-js"
 
 // Text equivalent of a chart for screen readers and text-only clients. The wrapper hides it because tables
 // treat height as a minimum and would grow to fit their rows.
+/** ChartDataTable — documented for Open MAGO Kit API/type reference. */
 export function ChartDataTable(props: { caption: string; headers: string[]; rows: (string | number)[][] }) {
   return (
     <div data-slot="visually-hidden">

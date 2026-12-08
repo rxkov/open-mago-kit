@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/route/protocol.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema, type Effect } from "effect"
 import type { AIError, LanguageModelSanitizerCompatibility, LLMEvent, LLMRequest, ProtocolID } from "../schema/index.js"
 import { flattenRequest } from "../protocols/shared.js"
@@ -53,6 +59,7 @@ export interface Protocol<Body, Frame, Event, State> {
   readonly sanitizer?: LanguageModelSanitizerCompatibility
 }
 
+/** ProtocolBody — documented for Open MAGO Kit API/type reference. */
 export interface ProtocolBody<Body> {
   /** Schema for the validated provider-native body sent as the JSON request. */
   readonly schema: Schema.Codec<Body, unknown>
@@ -60,6 +67,7 @@ export interface ProtocolBody<Body> {
   readonly from: (request: LLMRequest) => Effect.Effect<Body, AIError>
 }
 
+/** ProtocolStream — documented for Open MAGO Kit API/type reference. */
 export interface ProtocolStream<Frame, Event, State> {
   /** Schema for one decoded streaming event, decoded from a transport frame. */
   readonly event: Schema.Codec<Event, Frame>
@@ -92,6 +100,7 @@ export const make = <Body, Frame, Event, State>(
     ? input
     : { ...input, body: { ...input.body, from: (request) => input.body.from(flattenRequest(request)) } }
 
+/** jsonEvent — documented for Open MAGO Kit API/type reference. */
 export const jsonEvent = <const S extends Schema.Top>(schema: S) => Schema.fromJsonString(schema)
 
 export * as Protocol from "./protocol.js"

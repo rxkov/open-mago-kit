@@ -1,3 +1,9 @@
+/**
+ * @file packages/http-recorder/src/api.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** JSON-compatible cassette metadata value. */
 export type JsonValue =
   | null

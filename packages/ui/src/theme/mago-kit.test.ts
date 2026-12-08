@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/theme/mago-kit.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import theme from "./themes/oc-2.json"
 import type { ThemeVariant } from "./types"

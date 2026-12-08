@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/input-surfaces.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story("active search options keep their system highlight in forced colours", async ({ mount, page }) => {

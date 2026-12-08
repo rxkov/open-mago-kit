@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/head-links.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { stylesheetLinks } from "~/lib/head-links"
 

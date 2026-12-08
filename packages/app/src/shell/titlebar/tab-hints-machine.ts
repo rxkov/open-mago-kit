@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/tab-hints-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const TAB_HINTS_DELAY_MS = 400
 
 /** `pending` waits out the delay after the mod key went down alone; `shown` draws the numbers. */
@@ -22,21 +28,25 @@ export type TabHintsEvent =
   | { readonly type: "window.left" }
   | { readonly type: "disposed" }
 
+/** TabHintsEffect — documented for Open MAGO Kit API/type reference. */
 export type TabHintsEffect =
   | { readonly type: "delay.start"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "delay.clear" }
 
+/** TabHintsTransition — documented for Open MAGO Kit API/type reference. */
 export type TabHintsTransition = {
   readonly state: TabHintsState
   readonly effects: readonly TabHintsEffect[]
 }
 
+/** INITIAL_TAB_HINTS_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_TAB_HINTS_STATE: TabHintsState = Object.freeze({ status: "idle", attempt: 0 })
 
 const NONE: readonly never[] = []
 
 const CLEAR: readonly TabHintsEffect[] = [{ type: "delay.clear" }]
 
+/** transitionTabHints — documented for Open MAGO Kit API/type reference. */
 export function transitionTabHints(state: TabHintsState, event: TabHintsEvent): TabHintsTransition {
   if (event.type === "delay.elapsed") {
     if (state.status !== "pending" || state.attempt !== event.attempt) return unchanged(state)
@@ -64,6 +74,7 @@ export function transitionTabHints(state: TabHintsState, event: TabHintsEvent): 
   return reset(state)
 }
 
+/** selectTabHintsShown — documented for Open MAGO Kit API/type reference. */
 export function selectTabHintsShown(state: TabHintsState) {
   return state.status === "shown"
 }

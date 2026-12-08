@@ -1,19 +1,28 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/claude/probe.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ClaudeProbe from "./probe.js"
 
 import type { AccountInfo, ModelInfo, Options, Query } from "@anthropic-ai/claude-agent-sdk"
 import { Effect, Schema } from "effect"
 import { ClaudeSDK } from "./sdk.js"
 
+/** Model — documented for Open MAGO Kit API/type reference. */
 export interface Model extends ModelInfo {
   contextWindow?: number
 }
 
+/** Result — documented for Open MAGO Kit API/type reference. */
 export interface Result {
   readonly version: string | undefined
   readonly account: AccountInfo
   readonly models: readonly Model[]
 }
 
+/** ProbeError — documented for Open MAGO Kit API/type reference. */
 export class ProbeError extends Schema.TaggedError<ProbeError>()("ClaudeProbe.ProbeError", {
   cause: Schema.Defect(),
 }) {}
@@ -23,6 +32,7 @@ const MINIMUM_VERSION = "2.1.248"
 // Older binaries do not support summary-only context usage. Their models keep the conservative fallback.
 const CONTEXT_DISCOVERY_VERSION = "2.1.257"
 
+/** versionError — documented for Open MAGO Kit API/type reference. */
 export function versionError(version: string | undefined) {
   if (version && atLeast(version, MINIMUM_VERSION)) return
   const message = version
@@ -41,6 +51,7 @@ function atLeast(version: string, minimum: string) {
 }
 
 // The input never sends a message, so no model call is made and no tokens are used.
+/** run — documented for Open MAGO Kit API/type reference. */
 export const run = Effect.fn("ClaudeProbe.run")(function* (options: Options) {
   const stop = Promise.withResolvers<void>()
   return yield* Effect.acquireUseRelease(
@@ -108,10 +119,12 @@ const discoverContext = Effect.fn("ClaudeProbe.discoverContext")(
   }),
 )
 
+/** isLoggedIn — documented for Open MAGO Kit API/type reference. */
 export function isLoggedIn(account: AccountInfo) {
   return account.tokenSource !== "none" || account.apiKeySource !== undefined
 }
 
+/** loginMessage — documented for Open MAGO Kit API/type reference. */
 export function loginMessage(configDir: string | undefined) {
   if (!configDir) return "Claude Code is not logged in. Run `claude auth login` in a terminal."
   if (process.platform === "win32")

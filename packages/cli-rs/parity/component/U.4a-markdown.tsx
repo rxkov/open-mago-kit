@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/U.4a-markdown.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixtures of assistant text as the transcript shows it (`TextPart`, routes/session/message-parts.tsx): the
 // TUI's <markdown> props, rendered and completed, over a small corpus. crates/ui/tests/all/content.rs compares

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade3d/coin.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   AdditiveBlending,
   CanvasTexture,
@@ -25,8 +31,10 @@ import {
  */
 
 export const coinRadius = 0.015
+/** coinThickness — documented for Open MAGO Kit API/type reference. */
 export const coinThickness = 0.0022
 
+/** createCoin — documented for Open MAGO Kit API/type reference. */
 export function createCoin(textures: TextureLoader, shadows: boolean) {
   const disposables: { dispose: () => void }[] = []
   const keep = <T extends { dispose: () => void }>(value: T) => {

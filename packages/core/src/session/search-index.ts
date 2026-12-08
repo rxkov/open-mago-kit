@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/search-index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionSearchIndex from "./search-index.js"
 
 import { eq, sql } from "drizzle-orm"
@@ -21,6 +27,7 @@ type DatabaseService = Database.Interface["db"]
 /** Bump when the columns, tokenizer, triggers or extracted text change, so {@link ensure} rebuilds. */
 export const Version = 1
 
+/** Layout — documented for Open MAGO Kit API/type reference. */
 export type Layout = "compact" | "text"
 
 /** Whether each message type's text is indexed. A new type fails typecheck here until it is decided. */
@@ -42,8 +49,10 @@ export const MessageTypes = {
 export const MaxText = 64 * 1024
 /** Stored bytes a build chunk reads at most, beyond its first message. */
 export const MaxChunkBytes = 1024 * 1024
+/** ChunkLimit — documented for Open MAGO Kit API/type reference. */
 export const ChunkLimit = 50
 
+/** State — documented for Open MAGO Kit API/type reference. */
 export const State = Schema.Struct({
   version: Schema.Number,
   layout: Schema.Literals(["compact", "text"]),
@@ -57,8 +66,10 @@ export const State = Schema.Struct({
   skipped: Schema.Number,
   error: Schema.optional(Schema.String),
 })
+/** State — documented for Open MAGO Kit API/type reference. */
 export type State = typeof State.Type
 
+/** Ensured — documented for Open MAGO Kit API/type reference. */
 export type Ensured =
   | { readonly status: "newer" }
   | { readonly status: "unsupported"; readonly reason: string }
@@ -196,6 +207,7 @@ export const retry = (db: DatabaseService) =>
       : undefined,
   )
 
+/** state — documented for Open MAGO Kit API/type reference. */
 export const state = (db: DatabaseService) => readState(db).pipe(Effect.orDie)
 
 /**

@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/onboarding/index.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ServerConnection, useCurrentRoute, useGlobal, useLanguage, useServers, useTabs } from "@opencode/app/desktop"
 import { showToast } from "@opencode/ui/toast"
 import { createEffect, createSignal, onCleanup, untrack } from "solid-js"
@@ -11,6 +17,7 @@ import {
   type OnboardingEvent,
 } from "./machine"
 
+/** DesktopFirstLaunchOnboarding — documented for Open MAGO Kit API/type reference. */
 export function DesktopFirstLaunchOnboarding(props: {
   api: ElectronAPI
   initialUrl: string

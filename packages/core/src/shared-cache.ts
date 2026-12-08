@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/shared-cache.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SharedCache from "./shared-cache.js"
 
 import { Cause, Clock, Context, Duration, Effect, Exit, Fiber, FiberSet, Layer, Schedule } from "effect"
@@ -8,6 +14,7 @@ import { makeGlobalNode } from "@opencode/util/effect/app-node"
 /** How long a result stays fresh, and how often callers refresh, unless a caller passes its own. */
 export const interval = Duration.minutes(10)
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export interface Input<A, E> {
   /** Everything that changes the answer, such as the connection and base URL. Never a raw secret: see `fingerprint`. */
   readonly key: string
@@ -18,6 +25,7 @@ export interface Input<A, E> {
   readonly force?: boolean
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /**
    * Returns the last result for `key` while it is fresh, otherwise joins the running load or starts one, so loads
@@ -28,6 +36,7 @@ export interface Interface {
   readonly get: <A, E>(input: Input<A, E>) => Effect.Effect<A, E>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/SharedCache") {}
 
 /** A short, one-way stand-in for a secret in a cache key, so a secret changed in place loads again. */
@@ -100,4 +109,5 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [] })

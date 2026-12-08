@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/OT/line-end.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The command palette's search field holds more text than it shows. After Ctrl+A, `input.visual.line.end` (Alt+E)
 // moves to the end of the text, so `X` goes there (OpenTUI #2053, on both sides since 0.9.4).
 import { definePty } from "../../pty/run"

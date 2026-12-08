@@ -1,4 +1,10 @@
 /**
+ * @file packages/ui/src/navigation/menu/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Every dropdown menu runs this machine, so each reachable state and event is a frozen module singleton, and an event
  * that changes nothing returns the state it was given.
  */
@@ -7,6 +13,7 @@ export type MenuInputGesture = "pointer" | "keyboard" | "none"
 /** How the menu opened. An open without an input gesture (a shortcut handler, an async action) is `programmatic`. */
 export type MenuOpenModality = "pointer" | "keyboard" | "programmatic"
 
+/** MenuState — documented for Open MAGO Kit API/type reference. */
 export type MenuState =
   | { readonly status: "closed" }
   | { readonly status: "open"; readonly modality: MenuOpenModality; readonly outsideInteracted: boolean }
@@ -17,6 +24,7 @@ export type MenuState =
   | { readonly status: "closing"; readonly modality: MenuOpenModality; readonly outsideInteracted: boolean }
   | { readonly status: "disposed" }
 
+/** MenuEvent — documented for Open MAGO Kit API/type reference. */
 export type MenuEvent =
   | { readonly type: "open.changed"; readonly open: boolean; readonly gesture: MenuInputGesture }
   /** A press outside a non-modal menu, or a context menu anywhere, dismissed it and keeps focus where it landed. */
@@ -53,20 +61,26 @@ const OPEN_CHANGED = [false, true].flatMap((isOpen) =>
   GESTURES.map((gesture): MenuEvent => Object.freeze({ type: "open.changed", open: isOpen, gesture })),
 )
 
+/** MENU_OUTSIDE_INTERACTED — documented for Open MAGO Kit API/type reference. */
 export const MENU_OUTSIDE_INTERACTED: MenuEvent = Object.freeze({ type: "outside.interacted" })
 
+/** MENU_CLOSE_AUTOFOCUS — documented for Open MAGO Kit API/type reference. */
 export const MENU_CLOSE_AUTOFOCUS: MenuEvent = Object.freeze({ type: "close.autofocus" })
 
+/** MENU_DISPOSED — documented for Open MAGO Kit API/type reference. */
 export const MENU_DISPOSED: MenuEvent = Object.freeze({ type: "disposed" })
 
+/** openChangedEvent — documented for Open MAGO Kit API/type reference. */
 export function openChangedEvent(isOpen: boolean, gesture: MenuInputGesture) {
   return OPEN_CHANGED[(isOpen ? GESTURES.length : 0) + GESTURES.indexOf(gesture)]
 }
 
+/** createMenuState — documented for Open MAGO Kit API/type reference. */
 export function createMenuState(initialOpen: boolean) {
   return initialOpen ? open("programmatic", false) : CLOSED
 }
 
+/** transitionMenu — documented for Open MAGO Kit API/type reference. */
 export function transitionMenu(state: MenuState, event: MenuEvent): MenuState {
   if (state.status === "disposed") return state
 

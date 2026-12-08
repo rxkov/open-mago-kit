@@ -1,10 +1,19 @@
+/**
+ * @file packages/app/src/session/composer/focus-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // How long a mounted session composer may wait to become focusable (draft loaded, no request dock or dialog)
 // before it stops trying to take focus.
+/** FOCUS_HANDOFF_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const FOCUS_HANDOFF_TIMEOUT_MS = 10_000
 
 // Frames that found the composer gone or hidden after it looked ready, before the attempt gives up.
+/** REAL_FOCUS_RETRY_LIMIT — documented for Open MAGO Kit API/type reference. */
 export const REAL_FOCUS_RETRY_LIMIT = 3
 
+/** PreparingFocus — documented for Open MAGO Kit API/type reference. */
 export type PreparingFocus = "claiming" | "focused" | "blurred"
 
 // Focus for the routed session, across the pending session's composer and the session composer that replaces it.
@@ -17,6 +26,7 @@ export type PreparingFocus = "claiming" | "focused" | "blurred"
 // - `declined`: the user had left the pending composer; the session composer that replaces it leaves focus alone.
 // - `pending-real`: the session composer is mounted and waits until it can take focus.
 // - `focusing-real`: its focus frame is in flight.
+/** ComposerFocusState — documented for Open MAGO Kit API/type reference. */
 export type ComposerFocusState =
   | { readonly status: "idle"; readonly target: string | undefined; readonly attempt: number }
   | { readonly status: "preparing"; readonly target: string; readonly attempt: number; readonly focus: PreparingFocus }
@@ -38,6 +48,7 @@ export type ComposerFocusState =
     }
   | { readonly status: "disposed" }
 
+/** ComposerFocusEvent — documented for Open MAGO Kit API/type reference. */
 export type ComposerFocusEvent =
   | { readonly type: "target.changed"; readonly target: string }
   | { readonly type: "preparing.mounted"; readonly target: string; readonly cursor: number }
@@ -51,6 +62,7 @@ export type ComposerFocusEvent =
   | { readonly type: "timeout"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** ComposerFocusEffect — documented for Open MAGO Kit API/type reference. */
 export type ComposerFocusEffect =
   | { readonly type: "frame.preparing"; readonly target: string; readonly attempt: number; readonly cursor: number }
   | { readonly type: "frame.real"; readonly target: string; readonly attempt: number; readonly cursor: number }
@@ -58,6 +70,7 @@ export type ComposerFocusEffect =
   | { readonly type: "timer.start"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "timer.clear" }
 
+/** ComposerFocusTransition — documented for Open MAGO Kit API/type reference. */
 export type ComposerFocusTransition = {
   readonly state: ComposerFocusState
   readonly effects: readonly ComposerFocusEffect[]
@@ -67,10 +80,12 @@ type Active = Exclude<ComposerFocusState, { readonly status: "disposed" }>
 
 const NO_EFFECTS: readonly ComposerFocusEffect[] = []
 
+/** createComposerFocusState — documented for Open MAGO Kit API/type reference. */
 export function createComposerFocusState(): ComposerFocusState {
   return { status: "idle", target: undefined, attempt: 0 }
 }
 
+/** transitionComposerFocus — documented for Open MAGO Kit API/type reference. */
 export function transitionComposerFocus(state: ComposerFocusState, event: ComposerFocusEvent): ComposerFocusTransition {
   if (state.status === "disposed") return unchanged(state)
 

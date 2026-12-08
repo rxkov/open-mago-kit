@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/inbox-working.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 type SessionTime = { time: { busy?: number; idle?: number } }
 
 /**

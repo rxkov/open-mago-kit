@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/recent-view.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { DEFAULT_RECENT_VIEW, recentGroups, type RecentView, type RecentViewRow } from "./recent-view"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/server/src/cron.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   HISTORY_SCHEDULE,
   instanceId,

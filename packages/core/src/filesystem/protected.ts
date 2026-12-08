@@ -1,8 +1,15 @@
+/**
+ * @file packages/core/src/filesystem/protected.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import os from "os"
 import path from "path"
 
 const home = os.homedir()
 
+/** isHome — documented for Open MAGO Kit API/type reference. */
 export function isHome(directory: string) {
   return path.resolve(directory) === path.resolve(home)
 }

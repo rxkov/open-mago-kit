@@ -1,8 +1,15 @@
+/**
+ * @file packages/app/src/providers/connect/form-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FormAnswer, FormField, FormValue } from "@opencode/client/promise"
 
 /** How long opening the browser may take before the link is shown to open by hand; desktop IPC can hang. */
 export const FORM_BROWSER_OPEN_TIMEOUT_MS = 5_000
 
+/** ProviderFormBrowser — documented for Open MAGO Kit API/type reference. */
 export type ProviderFormBrowser =
   | { readonly status: "unopened" }
   /** `unlocked` keeps "I finished" enabled while the link opens again after an earlier open. */
@@ -11,6 +18,7 @@ export type ProviderFormBrowser =
   /** The browser did not open, so the link shows for the user to open by hand. */
   | { readonly status: "failed" }
 
+/** ProviderFormChoice — documented for Open MAGO Kit API/type reference. */
 export type ProviderFormChoice =
   | { readonly mode: "none"; readonly customDraft: string }
   | { readonly mode: "preset"; readonly value: string; readonly customDraft: string }
@@ -60,6 +68,7 @@ export type ProviderFormState =
     }
   | { readonly status: "completed"; readonly answer: FormAnswer }
 
+/** ProviderActiveForm — documented for Open MAGO Kit API/type reference. */
 export type ProviderActiveForm = Extract<ProviderFormState, { status: "active" }>
 
 /** What the user does on the current step. */
@@ -73,11 +82,13 @@ export type ProviderFormInput =
   | { readonly type: "step.submitted" }
   | { readonly type: "step.skipped" }
 
+/** ProviderFormEvent — documented for Open MAGO Kit API/type reference. */
 export type ProviderFormEvent =
   | ProviderFormInput
   /** `opened` is false when the browser failed to open or did not answer in time. */
   | { readonly type: "external.opened"; readonly attempt: number; readonly opened: boolean }
 
+/** ProviderFormEffect — documented for Open MAGO Kit API/type reference. */
 export type ProviderFormEffect = {
   readonly type: "open.browser"
   readonly attempt: number
@@ -85,6 +96,7 @@ export type ProviderFormEffect = {
   readonly timeoutMs: number
 }
 
+/** ProviderFormTransition — documented for Open MAGO Kit API/type reference. */
 export type ProviderFormTransition = {
   readonly state: ProviderFormState
   readonly effects: readonly ProviderFormEffect[]
@@ -95,6 +107,7 @@ export function createProviderFormState(fields: readonly FormField[] | undefined
   return advance(fields ?? [], 0, {}, 0)
 }
 
+/** transitionProviderForm — documented for Open MAGO Kit API/type reference. */
 export function transitionProviderForm(state: ProviderActiveForm, event: ProviderFormEvent): ProviderFormTransition {
   const step = state.step
 
@@ -172,6 +185,7 @@ export function transitionProviderForm(state: ProviderActiveForm, event: Provide
   return next(state, value)
 }
 
+/** selectProviderFormView — documented for Open MAGO Kit API/type reference. */
 export function selectProviderFormView(state: ProviderActiveForm) {
   const step = state.step
   const field = step.field
@@ -238,6 +252,7 @@ export function selectProviderFormView(state: ProviderActiveForm) {
   }
 }
 
+/** ProviderFormView — documented for Open MAGO Kit API/type reference. */
 export type ProviderFormView = ReturnType<typeof selectProviderFormView>
 
 // Whether a field applies given the answers so far; the TUI's rule.

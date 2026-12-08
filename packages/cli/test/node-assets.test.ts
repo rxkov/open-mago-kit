@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/node-assets.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { fileURLToPath } from "node:url"
 import { collectNodeAssets } from "../script/node-assets"

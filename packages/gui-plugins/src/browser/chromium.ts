@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/chromium.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { homedir } from "node:os"
 import { scheduler } from "node:timers/promises"
 import { navigationTurn, replacementNavigation } from "./navigation-turn"
@@ -181,6 +187,7 @@ const inspectOff = { mode: "none", highlightConfig: inspectHighlight }
 // Chromium's zoom presets, so a step lands where it would in the system browser.
 const zoomSteps = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5]
 
+/** PageDetail — documented for Open MAGO Kit API/type reference. */
 export type PageDetail = Omit<Extract<PaneEvent, { type: "page" }>, "type" | "tabID">
 
 /** The zoom a key press asks for: the system browser's zoom keys, with the platform's modifier already checked. */
@@ -237,8 +244,10 @@ function runStopError(reason: RunStopReason) {
   }
 }
 
+/** BrowserPage — documented for Open MAGO Kit API/type reference. */
 export type BrowserPage = ReturnType<typeof createBrowserPage>
 
+/** createBrowserPage — documented for Open MAGO Kit API/type reference. */
 export function createBrowserPage(
   win: BrowserWindow,
   options: {

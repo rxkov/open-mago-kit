@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/hero-video.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterLoad } from "./card-video"
 
 /**

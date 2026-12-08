@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.2/interrupt.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Esc twice while a turn runs interrupts it with `session.interrupt`, `resume` as a query value, so steered input
 // parked behind the turn resumes; the server's 200 is the ack.
 import { definePty } from "../../pty/run"

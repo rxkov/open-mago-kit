@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/feature-plugins/system/storybook/mago-kit-dashboard.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { resolveThemeDocument } from "@opencode/theme/tui"
 import { testRender } from "@opentui/solid"

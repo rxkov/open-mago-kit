@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/comment-focus-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   commentActiveTarget,

@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/routes/brand/index.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-page="brand"] {
   /* Verdict colors for the don'ts. Both pass 4.5:1 on the page and on --bg-weak, light and dark. */
   --brand-dont: light-dark(hsl(4, 72%, 45%), hsl(4, 90%, 68%));

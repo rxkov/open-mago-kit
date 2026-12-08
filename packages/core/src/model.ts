@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Model } from "@opencode/schema/model"
 import { Provider } from "./provider.js"
 import type { DeepMutable } from "./schema.js"
@@ -9,23 +15,35 @@ import { Location } from "./location.js"
 import { freeze } from "immer"
 import { AISDKNative } from "./aisdk-native.js"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Model.ID
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = typeof ID.Type
 
+/** VariantID — documented for Open MAGO Kit API/type reference. */
 export const VariantID = Model.VariantID
+/** VariantID — documented for Open MAGO Kit API/type reference. */
 export type VariantID = typeof VariantID.Type
 
 // Grouping of models, eg claude opus, claude sonnet
+/** Family — documented for Open MAGO Kit API/type reference. */
 export const Family = Model.Family
+/** Family — documented for Open MAGO Kit API/type reference. */
 export type Family = Model.Family
 
+/** ReasoningField — documented for Open MAGO Kit API/type reference. */
 export const ReasoningField = Model.ReasoningField
+/** ReasoningField — documented for Open MAGO Kit API/type reference. */
 export type ReasoningField = Model.ReasoningField
 
+/** Compatibility — documented for Open MAGO Kit API/type reference. */
 export const Compatibility = Model.Compatibility
+/** Compatibility — documented for Open MAGO Kit API/type reference. */
 export type Compatibility = Model.Compatibility
 
+/** Capabilities — documented for Open MAGO Kit API/type reference. */
 export const Capabilities = Model.Capabilities
+/** Capabilities — documented for Open MAGO Kit API/type reference. */
 export type Capabilities = Model.Capabilities
 
 /** Merges partial config capabilities onto a base model's capabilities, defaulting unset fields. */
@@ -40,24 +58,34 @@ export const mergeCapabilities = (config: Partial<Capabilities>, base: Capabilit
   }
 }
 
+/** Cost — documented for Open MAGO Kit API/type reference. */
 export const Cost = Model.Cost
 
+/** Type — documented for Open MAGO Kit API/type reference. */
 export const Type = Model.Type
+/** Type — documented for Open MAGO Kit API/type reference. */
 export type Type = Model.Type
 
+/** Ref — documented for Open MAGO Kit API/type reference. */
 export const Ref = Model.Ref
+/** Ref — documented for Open MAGO Kit API/type reference. */
 export type Ref = typeof Ref.Type
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Model.Info
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = Model.Info
 
 /** Effective provider and model settings used only while constructing a runtime model. */
 export type RuntimeInfo = Omit<Info, "settings"> & { readonly settings?: Provider.Settings }
 
+/** MutableInfo — documented for Open MAGO Kit API/type reference. */
 export type MutableInfo = DeepMutable<Info>
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Event } from "@opencode/schema/model"
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export interface Editor {
   /** Includes disabled candidates so later transforms can re-enable them. */
   readonly list: (providerID?: Provider.ID) => readonly MutableInfo[]
@@ -75,6 +103,7 @@ export interface Editor {
   }
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   readonly get: (providerID: Provider.ID, modelID: ID) => Effect.Effect<Info | undefined>
   readonly all: () => Effect.Effect<readonly Info[]>
@@ -84,6 +113,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly small: (providerID: Provider.ID) => Effect.Effect<Info | undefined>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Model") {}
 
 type Data = {
@@ -330,6 +360,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({ service: Service, layer, deps: [Provider.node, Bus.node, Location.node] })
 
 // Signed out, only free OpenCode models are enabled. Clients default to the first available model, so keep
@@ -349,6 +380,7 @@ function preferFree(models: Info[]) {
   return [...picks, ...models.filter((model) => !picks.includes(model))]
 }
 
+/** supportsText — documented for Open MAGO Kit API/type reference. */
 export function supportsText(model: Pick<Info, "capabilities">) {
   return (
     (model.capabilities.input.length === 0 || model.capabilities.input.some((item) => item.startsWith("text"))) &&
@@ -356,12 +388,14 @@ export function supportsText(model: Pick<Info, "capabilities">) {
   )
 }
 
+/** compatibility — documented for Open MAGO Kit API/type reference. */
 export function compatibility(input: unknown): Compatibility | undefined {
   if (typeof input === "string") return { reasoningField: input }
   if (typeof input !== "object" || input === null || Array.isArray(input) || !("field" in input)) return undefined
   return typeof input.field === "string" ? { reasoningField: input.field } : undefined
 }
 
+/** parse — documented for Open MAGO Kit API/type reference. */
 export function parse(input: string): { providerID: Provider.ID; modelID: ID } {
   const index = input.indexOf("/")
   return {

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/markdown-view.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, For, type JSX, Match, onCleanup, Show, Switch } from "solid-js"
 import { config } from "~/config"
 import { NewTab } from "./icons"

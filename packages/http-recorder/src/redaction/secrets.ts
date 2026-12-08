@@ -1,3 +1,9 @@
+/**
+ * @file packages/http-recorder/src/redaction/secrets.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 
 const SECRET_PATTERNS: ReadonlyArray<{ readonly label: string; readonly pattern: RegExp }> = [
@@ -30,9 +36,12 @@ const stringEntries = (value: unknown, base = ""): ReadonlyArray<{ readonly path
   return []
 }
 
+/** SecretFindingSchema — documented for Open MAGO Kit API/type reference. */
 export const SecretFindingSchema = Schema.Struct({ path: Schema.String, reason: Schema.String })
+/** SecretFinding — documented for Open MAGO Kit API/type reference. */
 export type SecretFinding = Schema.Schema.Type<typeof SecretFindingSchema>
 
+/** secretFindings — documented for Open MAGO Kit API/type reference. */
 export const secretFindings = (value: unknown): ReadonlyArray<SecretFinding> => {
   const environment = envSecrets()
   return stringEntries(value).flatMap((entry) => [

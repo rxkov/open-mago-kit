@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/drizzle/sqlite-core/effect/update.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /* oxlint-disable */
 import type * as Effect from "effect/Effect"
 import { applyEffectWrapper, type QueryEffectHKTBase } from "drizzle-orm/effect-core/query-effect"
@@ -25,6 +31,7 @@ import {
 } from "../../internal/drizzle-utils.js"
 import type { SQLiteEffectPreparedQuery, SQLiteEffectSession } from "./session.js"
 
+/** SQLiteEffectUpdateWithout — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectUpdateWithout<
   T extends AnySQLiteEffectUpdate,
   TDynamic extends boolean,
@@ -44,6 +51,7 @@ export type SQLiteEffectUpdateWithout<
       T["_"]["excludedMethods"] | K
     >
 
+/** SQLiteEffectUpdateWithJoins — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectUpdateWithJoins<
   T extends AnySQLiteEffectUpdate,
   TDynamic extends boolean,
@@ -63,6 +71,7 @@ export type SQLiteEffectUpdateWithJoins<
       Exclude<T["_"]["excludedMethods"] | "from", "leftJoin" | "rightJoin" | "innerJoin" | "fullJoin">
     >
 
+/** SQLiteEffectUpdateReturningAll — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectUpdateReturningAll<
   T extends AnySQLiteEffectUpdate,
   TDynamic extends boolean,
@@ -80,6 +89,7 @@ export type SQLiteEffectUpdateReturningAll<
   "returning"
 >
 
+/** SQLiteEffectUpdateReturning — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectUpdateReturning<
   T extends AnySQLiteEffectUpdate,
   TDynamic extends boolean,
@@ -98,10 +108,12 @@ export type SQLiteEffectUpdateReturning<
   "returning"
 >
 
+/** SQLiteEffectUpdateExecute — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectUpdateExecute<T extends AnySQLiteEffectUpdate> = T["_"]["returning"] extends undefined
   ? T["_"]["runResult"]
   : T["_"]["returning"][]
 
+/** SQLiteEffectUpdatePrepare — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectUpdatePrepare<
   T extends AnySQLiteEffectUpdate,
   TEffectHKT extends QueryEffectHKTBase = T["_"]["effectHKT"],
@@ -122,6 +134,7 @@ export type SQLiteEffectUpdatePrepare<
   TEffectHKT
 >
 
+/** SQLiteEffectUpdateDynamic — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectUpdateDynamic<T extends AnySQLiteEffectUpdate> = SQLiteEffectUpdate<
   T["_"]["table"],
   T["_"]["runResult"],
@@ -130,6 +143,7 @@ export type SQLiteEffectUpdateDynamic<T extends AnySQLiteEffectUpdate> = SQLiteE
   T["_"]["effectHKT"]
 >
 
+/** SQLiteEffectUpdate — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectUpdate<
   TTable extends SQLiteTable = SQLiteTable,
   TRunResult = unknown,
@@ -138,8 +152,10 @@ export type SQLiteEffectUpdate<
   TEffectHKT extends QueryEffectHKTBase = QueryEffectHKTBase,
 > = SQLiteEffectUpdateBase<TTable, TRunResult, TFrom, TReturning, true, never, TEffectHKT>
 
+/** AnySQLiteEffectUpdate — documented for Open MAGO Kit API/type reference. */
 export type AnySQLiteEffectUpdate = SQLiteEffectUpdateBase<any, any, any, any, any, any, any>
 
+/** SQLiteEffectUpdateJoinFn — documented for Open MAGO Kit API/type reference. */
 export type SQLiteEffectUpdateJoinFn<T extends AnySQLiteEffectUpdate> = <
   TJoinedTable extends SQLiteTable | Subquery | SQLiteViewBase | SQL,
 >(
@@ -157,6 +173,7 @@ export type SQLiteEffectUpdateJoinFn<T extends AnySQLiteEffectUpdate> = <
     | undefined,
 ) => T
 
+/** SQLiteEffectUpdateBuilder — documented for Open MAGO Kit API/type reference. */
 export class SQLiteEffectUpdateBuilder<
   in out TTable extends SQLiteTable,
   out TRunResult,
@@ -192,6 +209,7 @@ export class SQLiteEffectUpdateBuilder<
   }
 }
 
+/** SQLiteEffectUpdateBase — documented for Open MAGO Kit API/type reference. */
 export interface SQLiteEffectUpdateBase<
   out TTable extends SQLiteTable = SQLiteTable,
   out TRunResult = unknown,
@@ -221,6 +239,7 @@ export interface SQLiteEffectUpdateBase<
   }
 }
 
+/** SQLiteEffectUpdateBase — documented for Open MAGO Kit API/type reference. */
 export class SQLiteEffectUpdateBase<
     out TTable extends SQLiteTable = SQLiteTable,
     out TRunResult = unknown,

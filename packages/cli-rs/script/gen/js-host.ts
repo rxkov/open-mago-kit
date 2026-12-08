@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/gen/js-host.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Bundles the JS plugin compatibility layer and the client-side Solid runtime it serves.
 import path from "node:path"
 

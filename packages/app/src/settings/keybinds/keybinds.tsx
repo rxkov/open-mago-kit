@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/keybinds/keybinds.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show, createEffect, createMemo, createSignal, onCleanup, untrack } from "solid-js"
 import { createStore } from "solid-js/store"
 import { makeEventListener } from "@solid-primitives/event-listener"
@@ -269,6 +275,7 @@ function filteredFor(
 // What the recording driver holds between effects: the release of the shortcut suspension.
 type CaptureDriver = { release?: () => void }
 
+/** createKeybindSettingsController — documented for Open MAGO Kit API/type reference. */
 export function createKeybindSettingsController(
   input: {
     command: Pick<CommandContext, "catalog" | "options" | "suspend">
@@ -465,6 +472,7 @@ export function createKeybindSettingsController(
   }
 }
 
+/** SettingsKeybinds — documented for Open MAGO Kit API/type reference. */
 export function SettingsKeybinds(props: { active?: boolean }) {
   const command = useCommand()
   const settings = useSettings()

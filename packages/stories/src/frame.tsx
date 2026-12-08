@@ -1,3 +1,9 @@
+/**
+ * @file packages/stories/src/frame.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "../../app/src/index.css"
 import "./lab.css"
 

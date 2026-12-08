@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/composer-attachment-errors.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
 import { render } from "solid-js/web"
 import { createStore } from "solid-js/store"

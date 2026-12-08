@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/plugin-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ServerState } from "@opencode/plugin/gui"
 import type { ServerConnection } from "./registry"
 
@@ -30,6 +36,7 @@ export type PluginServerState =
       readonly callbacks: readonly (() => void)[]
     }
 
+/** PluginServerEvent — documented for Open MAGO Kit API/type reference. */
 export type PluginServerEvent =
   | { readonly type: "entry.updated"; readonly entry: PluginEntrySnapshot }
   | { readonly type: "authenticate"; readonly onConnected?: () => void }
@@ -37,20 +44,24 @@ export type PluginServerEvent =
   | { readonly type: "connect.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** PluginServerEffect — documented for Open MAGO Kit API/type reference. */
 export type PluginServerEffect =
   | { readonly type: "connect"; readonly attempt: number; readonly timeoutMs: number }
   | { readonly type: "timeout.cancel" }
   | { readonly type: "notify.connected"; readonly callbacks: readonly (() => void)[] }
 
+/** PluginServerTransition — documented for Open MAGO Kit API/type reference. */
 export type PluginServerTransition = {
   readonly state: PluginServerState
   readonly effects: readonly PluginServerEffect[]
 }
 
+/** createPluginServerState — documented for Open MAGO Kit API/type reference. */
 export function createPluginServerState(entry: PluginEntrySnapshot): PluginServerState {
   return { ...target(entry), attempt: 0 }
 }
 
+/** transitionPluginServer — documented for Open MAGO Kit API/type reference. */
 export function transitionPluginServer(state: PluginServerState, event: PluginServerEvent): PluginServerTransition {
   if (event.type === "entry.updated") return updated(state, event.entry)
 

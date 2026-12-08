@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file packages/cli/script/build.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import { $ } from "bun"
 import { createHash } from "node:crypto"

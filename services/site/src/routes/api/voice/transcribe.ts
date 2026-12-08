@@ -1,8 +1,15 @@
+/**
+ * @file services/site/src/routes/api/voice/transcribe.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { APIEvent } from "@solidjs/start/server"
 import { voiceMode } from "~/component/site/voice/flag"
 
 // Turns a recorded question into text with ElevenLabs Scribe, for browsers without speech
 // recognition. Only with ELEVENLABS_API_KEY; the key never reaches the browser.
+/** POST — documented for Open MAGO Kit API/type reference. */
 export async function POST(event: APIEvent) {
   // Voice mode is off for launch (voice/flag.ts): no route, no model or speech calls.
   if (!voiceMode) return new Response("Not found", { status: 404 })

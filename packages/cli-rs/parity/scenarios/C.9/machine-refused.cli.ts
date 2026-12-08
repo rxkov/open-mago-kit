@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.9/machine-refused.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The server's refusals, each with what to do: machines turned off (403) and a machine that is already paired (409).
 import { defineCli } from "../../cli/run"
 import { env, info, register, script } from "../C.8/fixture"

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade/pixel-font.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** The CRT's 5×7 bitmap font, shared by the SVG text (pixel-text.tsx) and the canvas renderer. */
 
 export const glyphs: Record<string, string> = {

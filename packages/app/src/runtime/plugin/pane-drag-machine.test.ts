@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/pane-drag-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   DISPOSED_PANE_DRAG_STATE,

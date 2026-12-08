@@ -1,3 +1,9 @@
+/**
+ * @file packages/mago-kit/tool-pane/replay.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { ToolPaneContractError } from "./contract"
 import {

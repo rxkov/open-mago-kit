@@ -1,5 +1,12 @@
+/**
+ * @file packages/latex/src/symbols.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SymbolRole } from "./types"
 
+/** SymbolDefinition — documented for Open MAGO Kit API/type reference. */
 export interface SymbolDefinition {
   value: string
   role?: SymbolRole
@@ -206,6 +213,7 @@ const punctuation: Record<string, string> = {
   colon: ":",
 }
 
+/** symbolTable — documented for Open MAGO Kit API/type reference. */
 export const symbolTable: Readonly<Record<string, SymbolDefinition>> = {
   ...Object.fromEntries(Object.entries(ordinary).map(([name, value]) => [name, { value, role: "ordinary" as const }])),
   ...Object.fromEntries(Object.entries(binary).map(([name, value]) => [name, { value, role: "binary" as const }])),
@@ -216,6 +224,7 @@ export const symbolTable: Readonly<Record<string, SymbolDefinition>> = {
   ),
 }
 
+/** largeOperators — documented for Open MAGO Kit API/type reference. */
 export const largeOperators: Readonly<Record<string, string>> = {
   sum: "∑",
   prod: "∏",
@@ -233,6 +242,7 @@ export const largeOperators: Readonly<Record<string, string>> = {
   bigodot: "⨀",
 }
 
+/** namedOperators — documented for Open MAGO Kit API/type reference. */
 export const namedOperators = new Set([
   "arccos",
   "arcsin",
@@ -269,6 +279,7 @@ export const namedOperators = new Set([
   "tanh",
 ])
 
+/** delimiterTable — documented for Open MAGO Kit API/type reference. */
 export const delimiterTable: Readonly<Record<string, string>> = {
   "(": "(",
   ")": ")",
@@ -297,6 +308,7 @@ export const delimiterTable: Readonly<Record<string, string>> = {
   ".": "",
 }
 
+/** spacingCommands — documented for Open MAGO Kit API/type reference. */
 export const spacingCommands: Readonly<Record<string, number>> = {
   // "\ " is the LaTeX control space: a backslash followed by a literal space.
   " ": 1,

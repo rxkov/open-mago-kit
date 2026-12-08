@@ -1,5 +1,12 @@
+/**
+ * @file packages/stories/playwright/story.d.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "@playwright/test";
 import type { Locator } from "@playwright/test";
+/** export — documented for Open MAGO Kit API/type reference. */
 export { expect };
 /**
  * The dev server URL of a source module, in the form Vite rewrites imports to. A different spelling, such as

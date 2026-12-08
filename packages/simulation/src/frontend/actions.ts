@@ -1,3 +1,9 @@
+/**
+ * @file packages/simulation/src/frontend/actions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ImageRenderable, type CliRenderer, type Renderable } from "@opentui/core"
 import {
   createMockKeys,
@@ -13,9 +19,12 @@ import { SimulationProtocol } from "../protocol"
 import { SimulationRenderer } from "./renderer"
 import { SimulationSemantics } from "./semantics"
 
+/** Action — documented for Open MAGO Kit API/type reference. */
 export type Action = SimulationProtocol.Frontend.Action
+/** Element — documented for Open MAGO Kit API/type reference. */
 export type Element = SimulationProtocol.Frontend.Element
 
+/** Harness — documented for Open MAGO Kit API/type reference. */
 export interface Harness {
   readonly renderer: CliRenderer
   readonly mockInput: MockInput
@@ -95,6 +104,7 @@ export function createHarness(renderer: CliRenderer): Harness {
   }
 }
 
+/** elements — documented for Open MAGO Kit API/type reference. */
 export function elements(renderer: CliRenderer): Element[] {
   return all(renderer.root)
     .filter((renderable) => renderable.visible && !renderable.isDestroyed)
@@ -116,6 +126,7 @@ export function elements(renderer: CliRenderer): Element[] {
     .filter((element) => element.focusable || element.clickable || element.editor)
 }
 
+/** state — documented for Open MAGO Kit API/type reference. */
 export function state(harness: Harness) {
   const renderable = harness.renderer.currentFocusedRenderable?.num
   return {
@@ -127,6 +138,7 @@ export function state(harness: Harness) {
   }
 }
 
+/** snapshot — documented for Open MAGO Kit API/type reference. */
 export function snapshot(harness: Harness): SimulationProtocol.Frontend.SemanticSnapshot {
   const ids = new Set<string>()
   const visit = (renderable: Renderable, parent?: string): SimulationProtocol.Frontend.SemanticNode[] => {
@@ -146,10 +158,12 @@ export function snapshot(harness: Harness): SimulationProtocol.Frontend.Semantic
   })
 }
 
+/** matches — documented for Open MAGO Kit API/type reference. */
 export function matches(harness: Pick<Harness, "screen">, text: string) {
   return harness.screen().includes(text)
 }
 
+/** capture — documented for Open MAGO Kit API/type reference. */
 export const capture = Effect.fn("SimulationActions.capture")(function* (harness: Harness) {
   yield* Effect.tryPromise(() => harness.renderOnce())
   const buffer = harness.renderer.currentRenderBuffer
@@ -215,6 +229,7 @@ function captureImages(renderer: CliRenderer): SimulationProtocol.Frontend.Captu
   })
 }
 
+/** execute — documented for Open MAGO Kit API/type reference. */
 export const execute = Effect.fn("SimulationActions.execute")(function* (harness: Harness, action: Action) {
   switch (action.type) {
     case "ui.type":

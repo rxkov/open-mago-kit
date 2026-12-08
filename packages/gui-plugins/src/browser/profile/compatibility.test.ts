@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/compatibility.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { extensionAccess, extensionCompatibility, reviewHosts } from "./compatibility"
 import type { Manifest } from "./extensions"

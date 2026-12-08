@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/plugin/host-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   CATALOG_TIMEOUT_MS,

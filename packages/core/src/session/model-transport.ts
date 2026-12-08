@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/model-transport.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionModelTransport from "./model-transport.js"
 
 import {
@@ -72,6 +78,7 @@ export interface Interceptor {
   readonly receive?: (frame: string) => Effect.Effect<string>
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly bind: (
     sessionID: SessionSchema.ID,
@@ -82,6 +89,7 @@ export interface Interface {
   readonly closeAll: Effect.Effect<void>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/SessionModelTransport") {}
 
 const transportError = (
@@ -124,6 +132,7 @@ const observationFrame = (observation: ChannelObservation) => {
 
 const observationTerminal = (observation: ChannelObservation) => observation.type !== "frame"
 
+/** makeLayer — documented for Open MAGO Kit API/type reference. */
 export const makeLayer = (connector: WebSocketConnector) =>
   Layer.effect(
     Service,
@@ -559,6 +568,7 @@ export const makeLayer = (connector: WebSocketConnector) =>
     }),
   )
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.unwrap(
   Effect.map(Socket.WebSocketConstructor, (constructor) =>
     makeLayer({
@@ -568,4 +578,5 @@ export const layer = Layer.unwrap(
   ),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [webSocketConstructor] })

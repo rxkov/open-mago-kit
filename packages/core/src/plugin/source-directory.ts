@@ -1,11 +1,19 @@
+/**
+ * @file packages/core/src/plugin/source-directory.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PluginSourceDirectory from "./source-directory.js"
 
 import { FSUtil } from "@opencode/util/fs-util"
 import { Effect, Option } from "effect"
 import path from "path"
 
+/** names — documented for Open MAGO Kit API/type reference. */
 export const names = ["plugin", "plugins"] as const
 
+/** discover — documented for Open MAGO Kit API/type reference. */
 export const discover = Effect.fn("PluginSourceDirectory.discover")(function* (
   fs: FSUtil.Interface,
   directory: string,

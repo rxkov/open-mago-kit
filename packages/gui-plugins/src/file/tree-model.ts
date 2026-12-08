@@ -1,14 +1,25 @@
+/**
+ * @file packages/gui-plugins/src/file/tree-model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ChangeKind } from "@opencode/plugin/gui/review"
 import type { FileNode } from "@opencode/plugin/gui"
 
+/** TreeGitStatus — documented for Open MAGO Kit API/type reference. */
 export type TreeGitStatus = "added" | "deleted" | "modified" | "ignored"
 
+/** FILE_TREE_ROW_HEIGHT — documented for Open MAGO Kit API/type reference. */
 export const FILE_TREE_ROW_HEIGHT = 28
 
+/** AllowedTreeInput — documented for Open MAGO Kit API/type reference. */
 export type AllowedTreeInput = ReturnType<typeof buildAllowedTreeInput>
 
+/** LiveTreeInput — documented for Open MAGO Kit API/type reference. */
 export type LiveTreeInput = ReturnType<typeof buildLiveTreeInput>
 
+/** normalizeFileTreeV2Path — documented for Open MAGO Kit API/type reference. */
 export function normalizeFileTreeV2Path(value: string) {
   if (!value.includes("\\") && !value.startsWith("/") && !value.endsWith("/") && !value.includes("//")) return value
 
@@ -18,6 +29,7 @@ export function normalizeFileTreeV2Path(value: string) {
     .replace(/\/{2,}/g, "/")
 }
 
+/** kindChange — documented for Open MAGO Kit API/type reference. */
 export const kindChange = (kind: ChangeKind): "added" | "deleted" | "modified" => {
   if (kind === "add") return "added"
 
@@ -26,6 +38,7 @@ export const kindChange = (kind: ChangeKind): "added" | "deleted" | "modified" =
   return "modified"
 }
 
+/** buildAllowedTreeInput — documented for Open MAGO Kit API/type reference. */
 export function buildAllowedTreeInput(paths: readonly string[]) {
   const list: string[] = []
   const originalByPath = new Map<string, string>()
@@ -88,6 +101,7 @@ export function collectAllowedCollapsedDirs(
   return collapsed
 }
 
+/** buildLiveTreeInput — documented for Open MAGO Kit API/type reference. */
 export function buildLiveTreeInput(
   children: (path: string) => readonly FileNode[],
   expanded: (path: string) => boolean,
@@ -193,6 +207,7 @@ export function diffStatusLayers(
   return { remove, set }
 }
 
+/** sameStringMap — documented for Open MAGO Kit API/type reference. */
 export function sameStringMap<T extends string>(
   a: ReadonlyMap<string, T> | undefined,
   b: ReadonlyMap<string, T> | undefined,
@@ -208,6 +223,7 @@ export function sameStringMap<T extends string>(
   return true
 }
 
+/** sameStringSet — documented for Open MAGO Kit API/type reference. */
 export function sameStringSet(a: ReadonlySet<string>, b: ReadonlySet<string>) {
   if (a === b) return true
 
@@ -220,6 +236,7 @@ export function sameStringSet(a: ReadonlySet<string>, b: ReadonlySet<string>) {
   return true
 }
 
+/** diffGitStatusPatch — documented for Open MAGO Kit API/type reference. */
 export function diffGitStatusPatch(
   previous: ReadonlyMap<string, TreeGitStatus>,
   next: ReadonlyMap<string, TreeGitStatus>,

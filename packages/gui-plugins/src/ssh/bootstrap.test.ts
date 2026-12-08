@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/ssh/bootstrap.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { binaryPath, parseRegistration } from "./bootstrap"
 import { RemoteCli } from "./remote-cli"

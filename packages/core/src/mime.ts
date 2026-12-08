@@ -1,9 +1,17 @@
+/**
+ * @file packages/core/src/mime.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Mime from "./mime.js"
 
+/** detect — documented for Open MAGO Kit API/type reference. */
 export function detect(bytes: Uint8Array) {
   return detectMedia(bytes) ?? (isText(bytes) ? "text/plain" : "application/octet-stream")
 }
 
+/** detectMedia — documented for Open MAGO Kit API/type reference. */
 export function detectMedia(bytes: Uint8Array) {
   if (startsWith(bytes, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return "image/png"
   if (startsWith(bytes, [0xff, 0xd8, 0xff])) return "image/jpeg"
@@ -44,6 +52,7 @@ export function detectMedia(bytes: Uint8Array) {
   return undefined
 }
 
+/** isTextual — documented for Open MAGO Kit API/type reference. */
 export const isTextual = (mime: string) =>
   !mime ||
   mime.startsWith("text/") ||

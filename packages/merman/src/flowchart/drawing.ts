@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/flowchart/drawing.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { BorderChars, TextAttributes, type BorderCharacters, type BorderStyle } from "@opentui/core"
 import { walkOrthogonalSegment, type DiagramDirection } from "../core/geometry.js"
 import { DiagramCanvas, type DiagramCanvasCell } from "../core/canvas.js"
@@ -36,6 +42,7 @@ import type {
   FlowchartSubgraphBounds,
 } from "./types.js"
 
+/** DEFAULT_BORDER_STYLE — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BORDER_STYLE = "rounded" satisfies BorderStyle
 function mergeFlowchartCell(
   existing: DiagramCanvasCell<FlowchartCellStyle>,
@@ -309,6 +316,7 @@ function drawSourceConnectors(
   }
 }
 
+/** drawFlowchartDiagramGrid — documented for Open MAGO Kit API/type reference. */
 export function drawFlowchartDiagramGrid(
   diagram: FlowchartDiagram,
   options: FlowchartDiagramRenderOptions = {},

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/i18n/sk.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const dict = {
   "ui.messagePart.tools.used.few": "Použité {{count}}×: {{tools}}",
   "ui.messagePart.tools.used.many": "Použité {{count}}×: {{tools}}",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/worktree-continue.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `-w` starts a new session, so it cannot be combined with `-c`.
 import { defineCli } from "../../cli/run"
 import { server } from "./fixture"

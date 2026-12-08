@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/i18n/fi.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   title: "Istunnon tiedot",
   tooltip: "Yhteenveto",

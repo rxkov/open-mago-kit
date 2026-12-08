@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/mcp.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Mcp } from "@opencode/schema/mcp"
 import { Location } from "@opencode/schema/location"
 import { PtyTicket } from "@opencode/schema/pty-ticket"
@@ -7,8 +13,10 @@ import { ForbiddenError, LocationNotFoundError, McpServerNotFoundError } from ".
 import { LocationQuery, locationQueryOpenApi } from "./location.js"
 import { PTY_CONNECT_TICKET_QUERY, PTY_CONNECT_TOKEN_HEADER, PTY_CONNECT_TOKEN_HEADER_VALUE } from "./pty.js"
 
+/** MCP_CLIENT_PATH — documented for Open MAGO Kit API/type reference. */
 export const MCP_CLIENT_PATH = "/api/experimental/client-mcp"
 
+/** hasMcpClientTicketURL — documented for Open MAGO Kit API/type reference. */
 export function hasMcpClientTicketURL(url: URL) {
   return url.pathname === MCP_CLIENT_PATH && !!url.searchParams.get(PTY_CONNECT_TICKET_QUERY)
 }
@@ -20,6 +28,7 @@ const McpClientQuery = Schema.Struct({
   }),
 })
 
+/** makeMcpGroup — documented for Open MAGO Kit API/type reference. */
 export const makeMcpGroup = <LocationId extends HttpApiMiddleware.AnyId, LocationService>(
   locationMiddleware: Context.Key<LocationId, LocationService>,
 ) =>

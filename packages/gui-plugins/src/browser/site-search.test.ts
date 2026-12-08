@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/site-search.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { matchSites } from "./site-search"
 

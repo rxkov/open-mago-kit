@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/recorded-test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { HttpRecorder } from "@opencode/http-recorder"
 import { NodeWS } from "@effect/platform-node"
 import { Effect, Layer } from "effect"
@@ -78,6 +84,7 @@ const mergeOptions = (
   }
 }
 
+/** recordedTests — documented for Open MAGO Kit API/type reference. */
 export const recordedTests = (options: RecordedTestsOptions) =>
   recordedEffectGroup<RecordedEnv, never, RecordedTestsOptions, RecordedCaseOptions>({
     duplicateLabel: "recorded cassette",

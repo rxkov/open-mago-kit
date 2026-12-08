@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profiling-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A page's performance recordings: the trace, which records across every tab of the app so one page at a time owns it
 // through `SharedTrace`, and the page's own CPU profile and heap snapshot. Each start claims its phase in the same
 // event, before any CDP call, and takes the next attempt number, so a second start, a stop or a disposal that arrives
@@ -16,14 +22,17 @@ export const CPU_STOP_TIMEOUT_MS = 10_000
 /** How long taking and saving a heap snapshot may take. */
 export const HEAP_CAPTURE_TIMEOUT_MS = 30_000
 
+/** TraceCapture — documented for Open MAGO Kit API/type reference. */
 export type TraceCapture = {
   readonly id: Browser.FileID
   readonly durationMs: number
   readonly incomplete: boolean
 }
 
+/** CpuCapture — documented for Open MAGO Kit API/type reference. */
 export type CpuCapture = { readonly id: Browser.FileID; readonly durationMs: number }
 
+/** Settled — documented for Open MAGO Kit API/type reference. */
 export type Settled<T> = { readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: unknown }
 
 /** The page that owns the app-wide trace, and its attempt; undefined while no page traces. */
@@ -31,6 +40,7 @@ export type SharedTrace = { readonly owner: string; readonly attempt: number } |
 
 type Recorded = { readonly attempt: number; readonly key: string; readonly resources: readonly string[] }
 
+/** TracePhase — documented for Open MAGO Kit API/type reference. */
 export type TracePhase =
   | { readonly status: "idle" }
   /** `stopRequested`: a stop or the page's disposal arrived before Chromium confirmed the start. */
@@ -45,6 +55,7 @@ export type TracePhase =
   /** The export settled; a later stop answers with the same outcome. */
   | (Recorded & { readonly status: "stopped" })
 
+/** CpuPhase — documented for Open MAGO Kit API/type reference. */
 export type CpuPhase =
   | { readonly status: "idle" }
   | (Recorded & { readonly status: "starting"; readonly stopRequested: boolean })
@@ -52,8 +63,10 @@ export type CpuPhase =
   | (Recorded & { readonly status: "stopping" })
   | (Recorded & { readonly status: "stopped" })
 
+/** HeapPhase — documented for Open MAGO Kit API/type reference. */
 export type HeapPhase = { readonly status: "idle" } | { readonly status: "capturing"; readonly attempt: number }
 
+/** ProfilingState — documented for Open MAGO Kit API/type reference. */
 export type ProfilingState = {
   /** Identifies this page as the owner of the shared trace. */
   readonly owner: string
@@ -66,6 +79,7 @@ export type ProfilingState = {
   readonly heap: HeapPhase
 }
 
+/** ProfilingEvent — documented for Open MAGO Kit API/type reference. */
 export type ProfilingEvent =
   | { readonly type: "frame.navigated"; readonly url: string }
   | {
@@ -96,8 +110,10 @@ export type ProfilingEvent =
   | { readonly type: "heap.failed"; readonly attempt: number; readonly error: unknown }
   | { readonly type: "dispose.requested"; readonly now: number }
 
+/** ProfilingTimer — documented for Open MAGO Kit API/type reference. */
 export type ProfilingTimer = "trace.duration" | "trace.stop" | "cpu.duration" | "cpu.stop" | "heap"
 
+/** ProfilingEffect — documented for Open MAGO Kit API/type reference. */
 export type ProfilingEffect =
   | { readonly type: "start-trace"; readonly attempt: number }
   | {
@@ -134,6 +150,7 @@ export type ProfilingReply =
   | { readonly status: "pending"; readonly attempt: number }
   | { readonly status: "refused"; readonly refusal: ProfilingRefusal }
 
+/** ProfilingTransition — documented for Open MAGO Kit API/type reference. */
 export type ProfilingTransition = {
   readonly state: ProfilingState
   readonly shared: SharedTrace
@@ -144,6 +161,7 @@ export type ProfilingTransition = {
 
 const IDLE = { status: "idle" } as const
 
+/** createProfilingState — documented for Open MAGO Kit API/type reference. */
 export const createProfilingState = (owner: string): ProfilingState => ({
   owner,
   lifecycle: "open",
@@ -153,6 +171,7 @@ export const createProfilingState = (owner: string): ProfilingState => ({
   heap: IDLE,
 })
 
+/** transitionProfiling — documented for Open MAGO Kit API/type reference. */
 export function transitionProfiling(
   state: ProfilingState,
   shared: SharedTrace,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/plugin/skill-file.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SkillFile from "./skill-file.js"
 
 import path from "path"
@@ -15,6 +21,7 @@ const Frontmatter = Schema.Struct({
 })
 const decodeFrontmatter = SchemaParser.decodeUnknownResult(Frontmatter)
 
+/** ParseResult — documented for Open MAGO Kit API/type reference. */
 export type ParseResult =
   | { readonly _tag: "Parsed"; readonly skill: Skill.Info }
   | { readonly _tag: "Skipped"; readonly reason: "markdown" }
@@ -35,6 +42,7 @@ const booleanValue = (value: unknown) => {
   return undefined
 }
 
+/** parse — documented for Open MAGO Kit API/type reference. */
 export function parse(directory: string, filepath: string, content: string): ParseResult {
   const markdown = ConfigMarkdown.parseOption(content)
   if (!markdown) return { _tag: "Skipped", reason: "markdown" }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/opencode-artifacts.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as OpencodeArtifacts from "./opencode-artifacts.js"
 
 import { createHash } from "node:crypto"

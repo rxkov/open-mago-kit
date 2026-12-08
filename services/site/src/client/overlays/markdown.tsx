@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/overlays/markdown.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { AgentIcon, PersonIcon } from "~/component/site/site-controls"
 import { MarkdownView } from "~/component/site/markdown-view"
 import { markdownKey } from "~/component/site/markdown-key"

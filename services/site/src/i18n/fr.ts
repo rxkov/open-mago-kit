@@ -1,6 +1,13 @@
+/**
+ * @file services/site/src/i18n/fr.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Dict } from "./en"
 import { dict as en } from "./en"
 
+/** dict — documented for Open MAGO Kit API/type reference. */
 export const dict = {
   ...en,
   "app.meta.description": "OpenCode - L'agent de code open source.",

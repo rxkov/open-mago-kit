@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/question.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Question from "./question.js"
 
 import { Schema } from "effect"
@@ -15,8 +21,12 @@ const base = {
   multiple: Schema.Boolean.pipe(optional).annotate({ description: "Allow selecting multiple choices" }),
 }
 
+/** Prompt — documented for Open MAGO Kit API/type reference. */
 export const Prompt = Schema.Struct(base).annotate({ identifier: "Question.Prompt" })
+/** Prompt — documented for Open MAGO Kit API/type reference. */
 export interface Prompt extends Schema.Schema.Type<typeof Prompt> {}
 
+/** Answer — documented for Open MAGO Kit API/type reference. */
 export const Answer = Schema.Array(Schema.String).annotate({ identifier: "Question.Answer" })
+/** Answer — documented for Open MAGO Kit API/type reference. */
 export type Answer = typeof Answer.Type

@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/session.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Instance } from "@opencode/core/instance/service"
 import { Session } from "@opencode/core/session"
 import { SessionStats } from "@opencode/core/session/stats"
@@ -34,6 +40,7 @@ function missingForm(id: Form.ID) {
   return new FormNotFoundError({ id, message: `Form not found: ${id}` })
 }
 
+/** SessionHandler — documented for Open MAGO Kit API/type reference. */
 export const SessionHandler = HttpApiBuilder.group(Api, "server.session", (handlers) =>
   Effect.gen(function* () {
     const session = yield* Session.Service

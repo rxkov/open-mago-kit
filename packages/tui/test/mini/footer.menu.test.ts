@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/mini/footer.menu.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { FOOTER_MENU_ROWS, createFooterMenuState } from "../../src/mini/footer.menu"

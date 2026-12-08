@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/lifecycle/shutdown.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Shutdown from "./shutdown"
 
 import { Context, Effect, Layer } from "effect"
@@ -8,14 +14,17 @@ export interface Participant {
   readonly resume: Effect.Effect<void>
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly add: (participant: Participant) => Effect.Effect<() => void>
   readonly stop: Effect.Effect<void>
   readonly resume: Effect.Effect<void>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("opencode/desktop/Shutdown") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {

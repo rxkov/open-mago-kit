@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade3d/not-found-page.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Ahead of the arcade's own stylesheets, as the shell is on other pages.
 import "./not-found-page.css"
 import { Meta, Title } from "@solidjs/meta"

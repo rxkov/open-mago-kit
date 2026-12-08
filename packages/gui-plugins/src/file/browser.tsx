@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/browser.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   createMemo,
   createSignal,
@@ -46,6 +52,7 @@ import { SessionFileView } from "./view"
 
 const emptyFiles: readonly string[] = []
 
+/** SessionFileBrowserTab — documented for Open MAGO Kit API/type reference. */
 export function SessionFileBrowserTab(props: {
   session: MountedSession
   screen: SessionScreen

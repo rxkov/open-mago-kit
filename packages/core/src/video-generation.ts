@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/video-generation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as VideoGeneration from "./video-generation.js"
 
 import { randomUUID } from "node:crypto"
@@ -24,6 +30,7 @@ import { Location } from "./location.js"
 import { LocationServiceMap } from "./location-service-map.js"
 import { AbsolutePath } from "./schema.js"
 
+/** NotFoundError — documented for Open MAGO Kit API/type reference. */
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()("VideoGeneration.NotFoundError", {
   id: Schema.String,
   message: Schema.String,
@@ -41,11 +48,13 @@ const PREFIX = "video:"
 const LEADER = "video-leader"
 const TTL = Duration.minutes(1)
 
+/** StartOptions — documented for Open MAGO Kit API/type reference. */
 export interface StartOptions {
   /** Where the model and its credentials are resolved; defaults to the server's base configuration. */
   readonly location?: Location.Ref
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /** Returns once the provider accepted the job; the server then polls it and stores the videos as blobs. */
   readonly start: (input: Generate.VideoInput, options?: StartOptions) => Effect.Effect<VideoRunning, Generate.Error>
@@ -56,6 +65,7 @@ export interface Interface {
   readonly cancel: (id: VideoID) => Effect.Effect<void, NotFoundError>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/VideoGeneration") {}
 
 // `remote` is the provider's ID for the job; it never leaves this service.
@@ -337,6 +347,7 @@ export const unsupportedLayer = Layer.succeed(
 )
 
 // Typed by hand: the Location services this reads include this service, so its type can't be inferred.
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node: LayerNode.Provider<Service, never, typeof Node.tags.values.global> = makeGlobalNode({
   service: Service,
   layer,

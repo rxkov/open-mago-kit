@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/share/card.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The share card: one section of the home page as a branded image, drawn on a canvas so the preview, the PNG and
 // every frame of the video come from the same code. drawShareCard(ctx, card, options, time) draws the card as it
 // looks `time` seconds into its animation; time past shareDuration() is the still, which is also the PNG.
@@ -7,8 +13,10 @@ import { dir, tag, type Locale } from "../lib/language"
 import { shareLogo } from "./logos"
 import { spectrumLevel, type Spectrum } from "./spectrum"
 
+/** ShareSeries — documented for Open MAGO Kit API/type reference. */
 export type ShareSeries = { key: string; label: string; color: string; value: string }
 
+/** ShareChart — documented for Open MAGO Kit API/type reference. */
 export type ShareChart =
   | {
       kind: "stacked"
@@ -55,8 +63,10 @@ export type ShareChart =
       rows: { label: string; values: string[]; fills: number[]; scores: number[]; lead: number }[]
     }
 
+/** Tone — documented for Open MAGO Kit API/type reference. */
 export type Tone = "up" | "down" | "new" | "flat"
 
+/** ShareCard — documented for Open MAGO Kit API/type reference. */
 export type ShareCard = {
   id: string
   // The language of the card's words, including those the card draws itself (the footer, the closing line).
@@ -72,6 +82,7 @@ export type ShareCard = {
   chart: ShareChart
 }
 
+/** ShareOptions — documented for Open MAGO Kit API/type reference. */
 export type ShareOptions = {
   layout: "headline" | "number" | "chart"
   // leader: the card takes the leading series' colour, and the chart turns to tones of one ink (leaderLook).
@@ -82,6 +93,7 @@ export type ShareOptions = {
   logo: "lockup" | "full"
 }
 
+/** defaultShareOptions — documented for Open MAGO Kit API/type reference. */
 export const defaultShareOptions: ShareOptions = {
   layout: "headline",
   theme: "dark",
@@ -91,6 +103,7 @@ export const defaultShareOptions: ShareOptions = {
   logo: "lockup",
 }
 
+/** shareSizes — documented for Open MAGO Kit API/type reference. */
 export const shareSizes = {
   "4:5": [1080, 1350],
   "1:1": [1080, 1080],
@@ -234,6 +247,7 @@ const axisHeight = 44
 
 // When the chart builds, when the highlights start and how long each takes. Without
 // music it runs at its own pace; with a soundtrack it follows the track (barTiming) and `beat` drives the dot meter.
+/** ShareTiming — documented for Open MAGO Kit API/type reference. */
 export type ShareTiming = {
   build: number
   start: number
@@ -269,6 +283,7 @@ export function shareDuration(card: ShareCard, options: ShareOptions, timing = f
 
 // The card's own part of the video, before the closing slides: with music it runs to the track's drop. Embeds play
 // only this part.
+/** mainLength — documented for Open MAGO Kit API/type reference. */
 export function mainLength(card: ShareCard, options: ShareOptions, timing = freeTiming) {
   const intro = introSlides(card, options, timing)?.end ?? 0
   // A race runs to its last day just before the closing slides, so it ends on the finished order, not a long hold.
@@ -314,6 +329,7 @@ const outroBeats = 10
 const freeBeat = 0.625
 const outroAddress = "opencode.ai"
 
+/** drawShareCard — documented for Open MAGO Kit API/type reference. */
 export function drawShareCard(
   ctx: CanvasRenderingContext2D,
   input: ShareCard,

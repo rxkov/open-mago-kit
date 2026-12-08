@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/context/session-tabs.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { expect, test } from "bun:test"
 import type { OpenCodeEvent } from "@opencode/client"

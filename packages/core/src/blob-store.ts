@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/blob-store.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as BlobStore from "./blob-store.js"
 
 import path from "path"
@@ -9,15 +15,20 @@ import { Global } from "@opencode/util/global"
 import { Context, Duration, Effect, Layer, Schedule, Schema, Stream } from "effect"
 import { FileRetention } from "./file-retention.js"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = BlobStore.ID
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = BlobStore.ID
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = BlobStore.Info
 
+/** NotFoundError — documented for Open MAGO Kit API/type reference. */
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()("BlobStore.NotFoundError", {
   id: Schema.String,
   message: Schema.String,
 }) {}
 
+/** UnavailableError — documented for Open MAGO Kit API/type reference. */
 export class UnavailableError extends Schema.TaggedError<UnavailableError>()("BlobStore.UnavailableError", {
   message: Schema.String,
 }) {}
@@ -32,6 +43,7 @@ export interface Content extends Info {
   readonly path: string
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /** Stores the stream as a new blob, flushed to disk before it returns. A failed write leaves no blob. */
   readonly write: <E>(stream: Stream.Stream<Uint8Array, E>) => Effect.Effect<Info, E | UnavailableError>
@@ -39,6 +51,7 @@ export interface Interface {
   readonly remove: (id: ID) => Effect.Effect<void>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/BlobStore") {}
 
 /** Files under `<data>/blobs/`, each deleted a week after it was written. */
@@ -108,6 +121,7 @@ export const unsupportedLayer = Layer.succeed(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({
   service: Service,
   layer,

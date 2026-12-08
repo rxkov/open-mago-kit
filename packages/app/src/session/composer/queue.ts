@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/queue.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, onCleanup, untrack, type Accessor } from "solid-js"
 import type { PromptAttachment } from "@opencode/client/promise"
 import { SessionMessage } from "@opencode/schema/session-message"
@@ -32,6 +38,7 @@ import {
   type QueuedPrompt,
 } from "./queue-machine"
 
+/** createSessionQueue — documented for Open MAGO Kit API/type reference. */
 export function createSessionQueue(input: {
   sessionID: string
   draft: ComposerStateTarget
@@ -481,12 +488,14 @@ export function createSessionQueue(input: {
   }
 }
 
+/** SessionQueue — documented for Open MAGO Kit API/type reference. */
 export type SessionQueue = ReturnType<typeof createSessionQueue>
 
 // What a running operation has done so far: the IDs it withdrew or cancelled, and how far it got.
 type MutationProgress = { controller: AbortController; hidden: string[]; stage: QueueMutationStage }
 
 // The slice of the queue the panel renders and drives. Without `moved`, a replaced row closes and its replacement opens.
+/** SessionQueueView — documented for Open MAGO Kit API/type reference. */
 export type SessionQueueView = Pick<
   SessionQueue,
   "rows" | "editing" | "working" | "busy" | "steer" | "remove" | "undo" | "edit" | "reorder"
@@ -496,6 +505,7 @@ export type SessionQueueView = Pick<
 // Pin `media:<hash>` attachments before cancelling: the cancel releases the item's blob refs and sweeps blobs
 // nothing else references, so a pin that fails leaves the item queued.
 // An undo stopped while its media loads leaves the item queued.
+/** undoQueuedPrompt — documented for Open MAGO Kit API/type reference. */
 export async function undoQueuedPrompt<A>(input: {
   prompt: Prompt
   signal?: AbortSignal

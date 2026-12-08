@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/mono-fonts.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import regularLatin from "../../asset/fonts/opentui-mono-regular-latin.woff2"
 import regularRest from "../../asset/fonts/opentui-mono-regular-rest.woff2"
 import boldLatin from "../../asset/fonts/opentui-mono-bold-latin.woff2"
@@ -14,14 +20,18 @@ import ranges from "../../asset/fonts/opentui-mono.json"
 // files per style from the docs' copies: "latin" (Latin, punctuation, arrows, shapes, box drawing)
 // and "rest" (the font's other characters, fetched only when a page uses one). Every character
 // advances 0.6 em; the script points the two-cell arrows, dashes and shapes at their one-cell forms.
+/** monoFontLatin — documented for Open MAGO Kit API/type reference. */
 export const monoFontLatin = regularLatin
 
 // Settings › Mono font (development only): the family ahead of the stack. IBM Plex Mono loads from
 // ibm-plex-mono.dev.css once picked; an installed font is used by name. The pre-paint script
 // (preload-settings.ts) preloads the picked font's regular file.
+/** monoFontDefault — documented for Open MAGO Kit API/type reference. */
 export const monoFontDefault = "OpenTUI Mono"
+/** monoFontsBuiltIn — documented for Open MAGO Kit API/type reference. */
 export const monoFontsBuiltIn = [monoFontDefault, "IBM Plex Mono"] as const
 
+/** monoFontPreloads — documented for Open MAGO Kit API/type reference. */
 export const monoFontPreloads: Partial<Record<string, string>> = import.meta.env.PROD
   ? {}
   : { "IBM Plex Mono": plexMonoLatin }

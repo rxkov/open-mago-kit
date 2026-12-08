@@ -1,9 +1,16 @@
+/**
+ * @file services/site/src/component/site/extension-data.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Light product pages with copy from their READMEs and source. Browse is a product, listed on
 // /product with the others and served at /product/browse. SSH and WSL, built-in desktop app extensions
 // (anomalyco/opencode packages/gui-extensions), were listed under /extensions.
 
 // SSH and WSL are left out for now, like Isocast in links.ts: to bring them back, restore "ssh" |
 // "wsl" here, uncomment their entries below and their pages in routes/extensions (now redirects).
+/** ExtensionSlug — documented for Open MAGO Kit API/type reference. */
 export type ExtensionSlug = "browse"
 
 type Extension = {
@@ -30,6 +37,7 @@ type Extension = {
   hero?: boolean
 }
 
+/** extensionPages — documented for Open MAGO Kit API/type reference. */
 export const extensionPages: readonly Extension[] = [
   {
     slug: "browse",

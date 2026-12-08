@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/theme/v2/foreground.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { contrastRatio, ensureContrast, hexToOklch, oklchToHexExact } from "../color"
 import { mapV2Semantics } from "./mapping"
 import type { ColorValue, HexColor, ResolvedV2Theme, V2ColorValue } from "../types"
@@ -112,6 +118,7 @@ function resolveFaintText(textMuted: HexColor, bgBase: HexColor, isDark: boolean
   return oklchToHexExact({ l: fallbackL, c: muted.c * 0.75, h: muted.h })
 }
 
+/** mapV2Foreground — documented for Open MAGO Kit API/type reference. */
 export function mapV2Foreground(
   ink: HexColor,
   isDark: boolean,

@@ -1,9 +1,18 @@
+/**
+ * @file packages/mago-kit/tool-pane/contract.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 
+/** TOOL_PANE_SCHEMA_VERSION — documented for Open MAGO Kit API/type reference. */
 export const TOOL_PANE_SCHEMA_VERSION = "1.0.0"
 
+/** TOOL_PANE_TOOL_KINDS — documented for Open MAGO Kit API/type reference. */
 export const TOOL_PANE_TOOL_KINDS = ["caido-like", "mitmproxy-like", "nmap", "nuclei", "generic"] as const
 
+/** TOOL_PANE_LIFECYCLE_STATES — documented for Open MAGO Kit API/type reference. */
 export const TOOL_PANE_LIFECYCLE_STATES = [
   "registered",
   "attached",
@@ -14,8 +23,10 @@ export const TOOL_PANE_LIFECYCLE_STATES = [
   "failed",
 ] as const
 
+/** TOOL_PANE_PAYLOAD_KINDS — documented for Open MAGO Kit API/type reference. */
 export const TOOL_PANE_PAYLOAD_KINDS = ["status", "log", "artifact", "finding_ref", "http_request"] as const
 
+/** TOOL_PANE_REDACTION_RULES — documented for Open MAGO Kit API/type reference. */
 export const TOOL_PANE_REDACTION_RULES = [
   "token",
   "credential",
@@ -24,12 +35,16 @@ export const TOOL_PANE_REDACTION_RULES = [
   "free_text",
 ] as const
 
+/** TOOL_PANE_REDACTION_STATES — documented for Open MAGO Kit API/type reference. */
 export const TOOL_PANE_REDACTION_STATES = ["clean", "redacted", "failed"] as const
 
+/** TOOL_PANE_SCOPE_DECISIONS — documented for Open MAGO Kit API/type reference. */
 export const TOOL_PANE_SCOPE_DECISIONS = ["not_required", "pending", "in_scope", "denied"] as const
 
+/** TOOL_PANE_POLICY_DECISIONS — documented for Open MAGO Kit API/type reference. */
 export const TOOL_PANE_POLICY_DECISIONS = ["not_required", "allowed", "denied", "rate_limited"] as const
 
+/** TOOL_PANE_FAILURE_REASON_CODES — documented for Open MAGO Kit API/type reference. */
 export const TOOL_PANE_FAILURE_REASON_CODES = [
   "SCHEMA_MISMATCH",
   "REDACTION_FAILED",
@@ -38,6 +53,7 @@ export const TOOL_PANE_FAILURE_REASON_CODES = [
   "SESSION_CLOSED",
 ] as const
 
+/** ToolPaneContractReason — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneContractReason =
   | "SCHEMA_MISMATCH"
   | "MISSING_REQUIRED_FIELD"
@@ -53,6 +69,7 @@ export type ToolPaneContractReason =
   | "MISSING_FAILURE_REASON"
   | "MISSING_AUTHORIZATION"
 
+/** ToolPaneContractError — documented for Open MAGO Kit API/type reference. */
 export class ToolPaneContractError extends Error {
   readonly reason: ToolPaneContractReason
 
@@ -63,10 +80,13 @@ export class ToolPaneContractError extends Error {
   }
 }
 
+/** ToolPaneInputValue — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneInputValue = string | number | boolean | null | readonly ToolPaneInputValue[] | ToolPaneEventInput
 
+/** ToolPaneEventInput — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneEventInput = { [key: string]: ToolPaneInputValue }
 
+/** ToolPanePayload — documented for Open MAGO Kit API/type reference. */
 export type ToolPanePayload =
   | { kind: "status"; state: "ready" | "busy" | "paused" | "detached"; message: string }
   | { kind: "log"; level: "debug" | "info" | "warn" | "error"; message: string; source: string }
@@ -95,6 +115,7 @@ export type ToolPanePayload =
       source_pane_id: string
     }
 
+/** ToolPaneEvent — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneEvent = {
   schema_version: "1.0.0"
   event_id: string
@@ -710,6 +731,7 @@ function optionalFailure(value: ToolPaneInputValue | undefined): ToolPaneEvent["
   return undefined
 }
 
+/** validateToolPaneEvent — documented for Open MAGO Kit API/type reference. */
 export function validateToolPaneEvent(value: ToolPaneEventInput): ToolPaneEvent {
   const event = checkFields(value, EVENT_FIELDS, "event")
 

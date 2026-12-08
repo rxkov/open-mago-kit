@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/models/tooltip.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show, type Component, type JSX } from "solid-js"
 import { useLanguage } from "@/runtime/i18n/language"
 
@@ -33,6 +39,7 @@ function ModelTooltipRow(props: { name: JSX.Element; value: JSX.Element }) {
   )
 }
 
+/** ModelTooltip — documented for Open MAGO Kit API/type reference. */
 export const ModelTooltip: Component<{ model: ModelInfo; latest?: boolean; free?: boolean; v2?: boolean }> = (
   props,
 ) => {

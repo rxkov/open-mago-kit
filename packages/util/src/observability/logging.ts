@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/observability/logging.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, FileSystem, Formatter, Logger, Option, Schedule, Stream, type LogLevel } from "effect"
 import path from "path"
 import { Global } from "../global.js"
@@ -6,10 +12,14 @@ import { runID } from "./shared.js"
 // One log file is shared by every opencode process on the machine and only ever appended to, so it
 // is bounded by compacting in place instead of rotating: once it passes LOG_MAX_BYTES the head is
 // dropped so roughly LOG_KEEP_BYTES remain, rounded forward to the next line boundary.
+/** LOG_MAX_BYTES — documented for Open MAGO Kit API/type reference. */
 export const LOG_MAX_BYTES = 50 * 1024 * 1024
+/** LOG_KEEP_BYTES — documented for Open MAGO Kit API/type reference. */
 export const LOG_KEEP_BYTES = 25 * 1024 * 1024
+/** LOG_TRIM_INTERVAL — documented for Open MAGO Kit API/type reference. */
 export const LOG_TRIM_INTERVAL = "1 hour"
 // A trim of a 1 GB log takes well under a second, so a lock older than this belongs to a dead process.
+/** LOG_TRIM_LOCK_STALE_MS — documented for Open MAGO Kit API/type reference. */
 export const LOG_TRIM_LOCK_STALE_MS = 5 * 60 * 1000
 const LOG_TRIM_CHUNK = 64 * 1024
 
@@ -56,11 +66,13 @@ function format(input: unknown) {
   return /^[^\s="\\]+$/.test(value) ? value : JSON.stringify(value)
 }
 
+/** file — documented for Open MAGO Kit API/type reference. */
 export function file(local = true, channel = "local") {
   if (!local) return path.join(Global.Path.log, "opencode.log")
   return path.join(Global.Path.log, `opencode-${channel.replace(/[^a-zA-Z0-9._-]/g, "-")}.log`)
 }
 
+/** fileLogger — documented for Open MAGO Kit API/type reference. */
 export function fileLogger(target = file(), id: string = runID()) {
   // Do not set batchWindow to 0; it causes high idle CPU usage.
   return Effect.gen(function* () {
@@ -83,6 +95,7 @@ export function fileLogger(target = file(), id: string = runID()) {
 // Appenders are not coordinated with the final truncate, so a batch flushed by another process
 // between the last read and the truncate is lost. That window is a few milliseconds once per trim,
 // which is an accepted trade for not wrapping every log write in a cross-process lock.
+/** trim — documented for Open MAGO Kit API/type reference. */
 export const trim = Effect.fn("Logging.trim")(function* (
   target: string,
   options: { max?: number; keep?: number } = {},
@@ -161,6 +174,7 @@ const stderrLogger = Logger.make((options) => {
   process.stderr.write(formatter().log(options) + "\n")
 })
 
+/** minimumLogLevel — documented for Open MAGO Kit API/type reference. */
 export function minimumLogLevel() {
   const value = process.env.OPENCODE_LOG_LEVEL?.toUpperCase()
   const levels = {
@@ -172,6 +186,7 @@ export function minimumLogLevel() {
   return value && value in levels ? levels[value as keyof typeof levels] : levels.INFO
 }
 
+/** loggers — documented for Open MAGO Kit API/type reference. */
 export function loggers(local = true, channel = "local") {
   return [fileLogger(file(local, channel)), stderrLogger]
 }

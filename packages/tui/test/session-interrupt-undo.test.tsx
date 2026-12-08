@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/session-interrupt-undo.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { createAppFixture } from "./fixture/app"
 import { directory, json } from "./fixture/tui-client"

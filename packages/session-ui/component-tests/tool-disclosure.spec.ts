@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/component-tests/tool-disclosure.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 for (const open of [true, false]) {

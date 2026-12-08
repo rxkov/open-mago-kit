@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/ipc-handlers/window.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, test } from "bun:test"
 import { focusWindow, showWindow } from "../windows/focus"
 

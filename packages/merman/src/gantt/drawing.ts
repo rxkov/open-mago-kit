@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/gantt/drawing.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DiagramCanvas } from "../core/canvas.js"
 import { diagramTextWidth } from "../core/text.js"
 import type { GanttGrid } from "./render-grid.js"
@@ -14,6 +20,7 @@ const LABEL_GAP = 2
 const MIN_CHART_WIDTH = 24
 const MAX_CHART_WIDTH = 64
 
+/** drawGanttDiagramGrid — documented for Open MAGO Kit API/type reference. */
 export function drawGanttDiagramGrid(diagram: GanttDiagram, options: GanttDiagramRenderOptions = {}): GanttGrid {
   if (diagram.entries.length === 0) return new DiagramCanvas(0, 0)
   const labels = diagram.entries.map((_, index) => entryLabel(diagram, index, options.labels ?? "left"))

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/hooks/spin-phase.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { onCleanup } from "solid-js"
 
 type PinnableAnimation = {
@@ -102,6 +108,7 @@ export function syncSpinPhase(el: Element) {
 
 // Starting every infinite loop at the document timeline's origin puts all instances of one animation in phase.
 // Check cheap properties first so already-pinned or paused animations never allocate an EffectTiming dictionary.
+/** pinSpinPhase — documented for Open MAGO Kit API/type reference. */
 export function pinSpinPhase(el: { getAnimations(options: GetAnimationsOptions): PinnableAnimation[] }) {
   pinAnimations(el.getAnimations({ subtree: true }))
 }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.13/prompt-continue.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `--continue --prompt hello` (C01): the prompt goes to the continued session, not to a new one.
 import { defineApp, session, user } from "../../lib/app"
 import { catalog, inbox } from "./catalog"

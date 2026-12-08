@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/gen/structured-patch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Records jsdiff's structured patch hunk ranges for the ACP diff tests.
 import { createRequire } from "node:module"
 

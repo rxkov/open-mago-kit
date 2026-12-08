@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/refresh.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ProviderRefresh from "./refresh.js"
 
 import { Duration, Effect, Equal, Fiber, FiberHandle, Scope, Semaphore, Stream } from "effect"

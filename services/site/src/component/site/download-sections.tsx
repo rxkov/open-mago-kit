@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/download-sections.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Marked } from "./marked"
 import "./download-sections.css"
 import { createMemo, createSignal, For, Match, onMount, Show, Switch, type JSX } from "solid-js"

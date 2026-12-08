@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_clickjacking.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.clickjacking import audit_clickjacking
 
 

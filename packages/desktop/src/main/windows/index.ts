@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/windows/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { randomUUID } from "node:crypto"
 import { app, BrowserWindow, nativeTheme, screen } from "electron"
 import { Effect, FileSystem, Path } from "effect"
@@ -51,6 +57,7 @@ const registry = createWindowRegistry<BrowserWindow>({
 
 const opened = new Set<(win: BrowserWindow, id: string) => void>()
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export {
   getBackgroundColor,
   getPinchZoomEnabled,
@@ -67,6 +74,7 @@ export {
   updateTitlebar,
 }
 
+/** getLastFocusedWindow — documented for Open MAGO Kit API/type reference. */
 export function getLastFocusedWindow() {
   const focused = BrowserWindow.getFocusedWindow()
 
@@ -78,6 +86,7 @@ export function getLastFocusedWindow() {
   return win
 }
 
+/** getWindowByID — documented for Open MAGO Kit API/type reference. */
 export function getWindowByID(id: string) {
   const win = registry.get(id)
 
@@ -106,10 +115,12 @@ export function onMainWindow(listener: (win: BrowserWindow, id: string) => void)
   }
 }
 
+/** setWindowThemeReady — documented for Open MAGO Kit API/type reference. */
 export function setWindowThemeReady(win: BrowserWindow) {
   revealDrivers.get(win)?.dispatch({ type: "theme.ready" })
 }
 
+/** mainWindows — documented for Open MAGO Kit API/type reference. */
 export const mainWindows = Effect.fn("Window.make")(function* (input: {
   readonly appState: () => State
   readonly relaunch: () => void

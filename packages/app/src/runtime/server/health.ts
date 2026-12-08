@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/health.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { usePlatform } from "@/runtime/platform/platform"
 import { ServerConnection } from "@/runtime/server/registry"
 import { authTokenFromCredentials } from "./api"
@@ -94,6 +100,7 @@ function retryable(error: unknown, signal?: AbortSignal) {
 
 const unreachable = { type: "unreachable" } as const
 
+/** checkServerHealth — documented for Open MAGO Kit API/type reference. */
 export async function checkServerHealth(
   server: ServerConnection.HttpBase,
   fetch: typeof globalThis.fetch,
@@ -142,6 +149,7 @@ export async function checkServerHealth(
   return attempt(0).finally(() => timeout?.clear?.())
 }
 
+/** useCheckServerHealth — documented for Open MAGO Kit API/type reference. */
 export function useCheckServerHealth() {
   const platform = usePlatform()
   const fetcher = platform.fetch ?? globalThis.fetch
@@ -163,10 +171,12 @@ export function useCheckServerHealth() {
   }
 }
 
+/** useServerHealth — documented for Open MAGO Kit API/type reference. */
 export const useServerHealth = (servers: Accessor<ServerConnection.Any[]>, onProbe?: (probe: ServerProbe) => void) => {
   return createServerHealth(servers, useCheckServerHealth(), onProbe)
 }
 
+/** createServerHealth — documented for Open MAGO Kit API/type reference. */
 export function createServerHealth(
   servers: Accessor<ServerConnection.Any[]>,
   check: (http: ServerConnection.HttpBase) => Promise<ServerProbeResult>,

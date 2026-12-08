@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/project/selector.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, mock, test } from "bun:test"
 import { createRoot } from "solid-js"
 import type { PromptProjectControls } from "./selector"

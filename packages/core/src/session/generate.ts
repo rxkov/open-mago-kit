@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/generate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionGenerate from "./generate.js"
 
 import type { FileSystem } from "../filesystem.js"
@@ -22,6 +28,7 @@ import type { SessionRunnerModel } from "./runner/model.js"
 import type { SessionSchema } from "./schema.js"
 import { SessionUsage } from "./usage.js"
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export type Error =
   | AgentNotFoundError
   | Instructions.InitializationBlocked
@@ -29,6 +36,7 @@ export type Error =
   | AIError
   | FileSystem.DirectoryNotFoundError
 
+/** Result — documented for Open MAGO Kit API/type reference. */
 export type Result = SessionUsage.Recorded & {
   readonly text: string
   /** With `output`, the arguments the model passed to the forced output tool, not yet checked against the schema. */
@@ -38,6 +46,7 @@ export type Result = SessionUsage.Recorded & {
 /** The forced tool a request with `output` answers through. */
 export const OUTPUT_TOOL = "respond"
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export interface Input {
   readonly session: SessionSchema.Info
   readonly prompt: string

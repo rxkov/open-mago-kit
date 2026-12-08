@@ -1,8 +1,15 @@
+/**
+ * @file packages/app/src/session/timeline/controller-projection.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ModelRef, SessionInboxInfo, SessionMessageInfo } from "@opencode/client/promise"
 import type { SessionMessageHandoff } from "@/session/handoff"
 
 // Projects a submitted prompt, and the agent and model switches it makes, until the server's echoes replace them.
 // The session's live selection takes each switch's echo, so a switch projects only while the session still differs.
+/** applyTimelineMessageHandoff — documented for Open MAGO Kit API/type reference. */
 export function applyTimelineMessageHandoff(
   messages: SessionMessageInfo[],
   handoff: SessionMessageHandoff | undefined,
@@ -65,6 +72,7 @@ function handoffNotices(
   ]
 }
 
+/** visibleTimelineMessages — documented for Open MAGO Kit API/type reference. */
 export function visibleTimelineMessages(
   messages: SessionMessageInfo[],
   pending: SessionInboxInfo[],
@@ -117,6 +125,7 @@ export function visibleTimelineMessages(
   ]
 }
 
+/** timelineChildTitle — documented for Open MAGO Kit API/type reference. */
 export function timelineChildTitle(input: {
   parentID?: string
   taskDescription?: string

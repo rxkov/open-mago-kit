@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/lib/resource.node.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The stand-in for resource.cloudflare.ts under `vite dev` and tests: cards render in-process from node_modules and
 // the source fonts, there is no edge cache, and waitUntil just awaits.
 import { readFile } from "node:fs/promises"
@@ -8,20 +14,24 @@ import type { OgAssets } from "../og/render-png"
 const resolve = createRequire(import.meta.url).resolve
 let assets: Promise<OgAssets> | undefined
 
+/** renderOgCard — documented for Open MAGO Kit API/type reference. */
 export async function renderOgCard(card: OgCard) {
   const { renderOgPng } = await import("../og/render-png")
   assets ??= loadAssets()
   return renderOgPng(card, await assets)
 }
 
+/** bannerPng — documented for Open MAGO Kit API/type reference. */
 export async function bannerPng() {
   return new Uint8Array(await readFile(new URL("../../public/banner.png", import.meta.url)))
 }
 
+/** edgeCache — documented for Open MAGO Kit API/type reference. */
 export function edgeCache(): Cache | undefined {
   return undefined
 }
 
+/** waitUntil — documented for Open MAGO Kit API/type reference. */
 export const waitUntil = async (promise: Promise<unknown>) => {
   await promise
 }

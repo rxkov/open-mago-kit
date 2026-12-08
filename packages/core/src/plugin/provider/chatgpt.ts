@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/chatgpt.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { IntegrationOAuthMethodRegistration } from "@opencode/plugin/effect/integration"
 import type { Context } from "@opencode/plugin/effect/plugin"
 import { define } from "@opencode/plugin/effect/plugin"
@@ -226,6 +232,7 @@ function listen(server: Server) {
   })
 }
 
+/** ChatGPTPlugin — documented for Open MAGO Kit API/type reference. */
 export const ChatGPTPlugin = define({
   id: "opencode.provider.chatgpt",
   effect: Effect.fn(function* (ctx) {
@@ -405,6 +412,7 @@ function exchange(code: string, clientID: string, redirect: string, pkce: Pkce, 
   })
 }
 
+/** refresh — documented for Open MAGO Kit API/type reference. */
 export function refresh(value: Credential.OAuth, app: App.Info, url = tokenURL) {
   return Effect.gen(function* () {
     const metadata = Option.getOrUndefined(decodeMetadata(value.metadata))
@@ -429,6 +437,7 @@ export function refresh(value: Credential.OAuth, app: App.Info, url = tokenURL) 
 }
 
 // Revokes the refresh token so OpenAI ends the session; already-invalid tokens also answer 200.
+/** revoke — documented for Open MAGO Kit API/type reference. */
 export function revoke(value: Credential.OAuth, app: App.Info, url = revokeURL) {
   return Effect.gen(function* () {
     const metadata = Option.getOrUndefined(decodeMetadata(value.metadata))
@@ -455,6 +464,7 @@ export function revoke(value: Credential.OAuth, app: App.Info, url = revokeURL) 
   })
 }
 
+/** fetchModels — documented for Open MAGO Kit API/type reference. */
 export function fetchModels(token: string, app: App.Info, baseURL = resource) {
   return Effect.gen(function* () {
     const http = HttpClient.filterStatusOk(yield* HttpClient.HttpClient)
@@ -471,6 +481,7 @@ export function fetchModels(token: string, app: App.Info, baseURL = resource) {
   })
 }
 
+/** deriveModels — documented for Open MAGO Kit API/type reference. */
 export function deriveModels(remote: ReadonlyArray<RemoteModel>, existing: ReadonlyArray<Model.Info>) {
   const byID = new Map(remote.map((model) => [model.slug, model]))
   const known = new Set(existing.map((model) => model.id))
@@ -507,6 +518,7 @@ function deriveModel(remote: RemoteModel, previous: Model.Info): Model.Info {
   }
 }
 
+/** verifyIDToken — documented for Open MAGO Kit API/type reference. */
 export function verifyIDToken(
   token: string,
   clientID: string,

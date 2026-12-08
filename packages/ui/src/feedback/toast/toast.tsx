@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/feedback/toast/toast.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Toaster, toast, type ToasterProps } from "solid-sonner"
 import { boundToastDescription } from "./description"
 import { isRTL } from "@kobalte/core/i18n"
@@ -16,6 +22,7 @@ import {
   type ToastRegistryTransition,
 } from "./machine"
 
+/** ToastRegionProps — documented for Open MAGO Kit API/type reference. */
 export interface ToastRegionProps extends ToasterProps {}
 
 function ToastRegion(props: ToastRegionProps) {
@@ -71,6 +78,7 @@ function ToastRegion(props: ToastRegionProps) {
 
 const ToastContext = createContext<number>()
 
+/** ToastRootComponentProps — documented for Open MAGO Kit API/type reference. */
 export interface ToastRootComponentProps {
   toastId: number
   children?: JSX.Element
@@ -131,6 +139,7 @@ function CloseIcon() {
   )
 }
 
+/** Toast — documented for Open MAGO Kit API/type reference. */
 export const Toast = Object.assign(ToastRoot, {
   Region: ToastRegion,
   Icon: ToastIcon,
@@ -141,6 +150,7 @@ export const Toast = Object.assign(ToastRoot, {
   CloseButton: ToastCloseButton,
 })
 
+/** toaster — documented for Open MAGO Kit API/type reference. */
 export const toaster = {
   show(
     render: (props: { toastId: number }) => JSX.Element,
@@ -179,12 +189,14 @@ export const toaster = {
   },
 }
 
+/** ToastAction — documented for Open MAGO Kit API/type reference. */
 export interface ToastAction {
   label: string
   variant?: "primary" | "secondary"
   onClick: "dismiss" | (() => void)
 }
 
+/** ToastOptions — documented for Open MAGO Kit API/type reference. */
 export interface ToastOptions {
   /** Called when the user closes or swipes away the toast. */
   onDismiss?: () => void
@@ -216,6 +228,7 @@ function applyRegistry<T extends ToastRegistryTransition<ToastOptions>>(transiti
   return transition
 }
 
+/** showToast — documented for Open MAGO Kit API/type reference. */
 export function showToast(options: ToastOptions | string) {
   // SAFETY: `options` is declared `ToastOptions | string`; `typeof` separates the string shorthand from the object.
   // oxlint-disable-next-line anti-slop/no-runtime-typeof -- see SAFETY above
@@ -310,6 +323,7 @@ function pulseToast(toastId: number) {
   })
 }
 
+/** ToastPromiseOptions — documented for Open MAGO Kit API/type reference. */
 export interface ToastPromiseOptions<T, U = unknown> {
   loading?: JSX.Element
   success?: (data: T) => JSX.Element

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/design-mode.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./design-mode.css"
 import { createEffect, createSignal, lazy, onCleanup, onMount, Show, Suspense } from "solid-js"
 import { createStore, reconcile, unwrap } from "solid-js/store"
@@ -21,10 +27,13 @@ import { logoLabels, setSiteSetting } from "./settings"
 
 const modeKey = "opencode-site-design-mode"
 const copyKey = "opencode-site-design-copy-v2"
+/** selector — documented for Open MAGO Kit API/type reference. */
 export const selector = "[data-design], [data-design-copy]"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { designMode, editing, fallbacks, setEditing } from "./design-copy"
 
+/** setDesignMode — documented for Open MAGO Kit API/type reference. */
 export function setDesignMode(on: boolean) {
   setDesignModeState(on)
   localStorage.setItem(modeKey, on ? "1" : "0")
@@ -33,6 +42,7 @@ export function setDesignMode(on: boolean) {
 // Alternatives to the page's own (translated) copy, reworded from earlier and live site copy.
 // Variants are English only. Two-line copy keeps its lines apart with "\n"; when edited, each
 // child element of the copy is one line.
+/** copyVariants — documented for Open MAGO Kit API/type reference. */
 export const copyVariants = {
   "home.hero.title": {
     label: "Hero title",
@@ -349,6 +359,7 @@ export const copyVariants = {
   },
 } satisfies Record<string, { label: string; lines: number; options: readonly string[] }>
 
+/** CopyId — documented for Open MAGO Kit API/type reference. */
 export type CopyId = keyof typeof copyVariants
 
 // Saved as { choice: { [id]: index }, custom: { [id]: [text, ...] } }. Index 0 is the page's own
@@ -357,6 +368,7 @@ const copySchema = z.object({
   choice: z.record(z.string(), z.number().int().min(0)).catch({}),
   custom: z.record(z.string(), z.array(z.string())).catch({}),
 })
+/** export — documented for Open MAGO Kit API/type reference. */
 export const [copy, setCopy] = createStore<z.infer<typeof copySchema>>({ choice: {}, custom: {} })
 
 // The copy as of the last save, load or undo, so a save can record what it changed.
@@ -404,6 +416,7 @@ const copyHistory: HistoryTarget = {
     return index > builtIn ? `custom ${index - builtIn}` : `alt ${index}`
   },
 }
+/** copyOptions — documented for Open MAGO Kit API/type reference. */
 export const copyOptions = (id: CopyId) => [...copyVariants[id].options, ...(copy.custom[id] ?? [])]
 
 /** The chosen and edited copy variants, for Settings › Export. */
@@ -439,6 +452,7 @@ function chooseCopy(id: CopyId, fallback: string) {
   return copyOptions(id)[index - 1] ?? fallback
 }
 
+/** isCopyId — documented for Open MAGO Kit API/type reference. */
 export function isCopyId(id: string): id is CopyId {
   return id in copyVariants
 }

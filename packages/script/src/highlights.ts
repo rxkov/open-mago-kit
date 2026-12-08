@@ -1,3 +1,9 @@
+/**
+ * @file packages/script/src/highlights.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type Highlight = { title: string; body: string }
 
 const LIMIT = { items: 5, title: 60, body: 300 }

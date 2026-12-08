@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/nav-menus.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 @import "../../../../../packages/nav-menus/src/nav-menus.css";
 
 /* Settings › Logo menu › fan, the default, is the shared nav menus' logo menu (packages/nav-menus, as on the docs,

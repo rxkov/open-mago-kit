@@ -1,3 +1,9 @@
+/**
+ * @file services/site/script/fold-settings.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Production only: Settings and Design mode are development tools, so a production page always
 // renders the default settings (settings-defaults.json) with Design mode off. This is the JavaScript
 // counterpart of cssVariantsForProduction() (script/css-variants-plugin.ts): before Solid compiles a module, it
@@ -44,6 +50,7 @@ const ogCards = path.join(root, "lib/og-images.json")
 const candidate =
   /\b(siteSettings|siteSettingsDefaults|setSiteSetting|designMode|designEditing|designCopy|ogImage|data-design|import\.meta\.env\.(DEV|PROD))\b/
 
+/** foldSettingsForProduction — documented for Open MAGO Kit API/type reference. */
 export function foldSettingsForProduction(): Plugin {
   let cards: Record<string, unknown> = {}
   return {

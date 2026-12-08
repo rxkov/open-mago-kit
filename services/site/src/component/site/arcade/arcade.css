@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/arcade/arcade.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The arcade 404 (arcade.tsx). Every plate is laid out at its source size from the stage's top-left
    corner, and the camera places it with one transform per frame. The page is dark whatever the
    theme: it is a photograph of a dark room. */

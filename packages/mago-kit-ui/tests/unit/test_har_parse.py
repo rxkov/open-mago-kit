@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_har_parse.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 import json
 
 from web.har_parse import parse_har

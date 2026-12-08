@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/lib/noindex.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { createMiddleware } from "@solidjs/start/middleware"
 import { Resource } from "@opencode/data-core/resource"
 
@@ -18,6 +24,7 @@ export function stageHeaders(): Record<string, string> {
 }
 
 // h3 adds the prepared headers to whatever a route returns, and the error headers to a status of 400 or more.
+/** noindexOutsideProduction — documented for Open MAGO Kit API/type reference. */
 export const noindexOutsideProduction: Middleware = (event, next) => {
   Object.entries(stageHeaders()).forEach(([name, value]) => {
     event.res.headers.set(name, value)

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/script/app-assets.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { $ } from "bun"
 import path from "node:path"
 import { promisify } from "node:util"
@@ -5,6 +11,7 @@ import { brotliCompress, constants } from "node:zlib"
 import { AppArchive } from "../src/app-archive"
 import { collectFiles } from "./files"
 
+/** buildAppArchive — documented for Open MAGO Kit API/type reference. */
 export async function buildAppArchive(channel: string, version: string, options?: { skipBuild?: boolean }) {
   if (options?.skipBuild) return AppArchive.encode([])
   const root = path.resolve(import.meta.dirname, "../../app")

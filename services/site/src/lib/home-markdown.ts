@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/home-markdown.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { products } from "~/component/site/product-data"
 import { siteLinks } from "~/component/site/links"
 import { navDefaults } from "~/component/site/settings"

@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file script/profile-typecheck.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import { mkdir } from "fs/promises"
 import path from "path"

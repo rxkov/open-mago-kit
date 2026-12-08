@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/overlays/orb.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { hexOrb } from "~/component/site/voice/hex-orb"
 import { site, t } from "../dom"
 

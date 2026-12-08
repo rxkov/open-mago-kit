@@ -1,8 +1,15 @@
+/**
+ * @file services/site/src/i18n/bs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Dict } from "./en"
 import { dict as en } from "./en"
 
 // Bosnian, for the V1 docs' Bosnian pages (src/docs/document.tsx). The site has no Bosnian, so this has
 // only the strings a docs page shows; the rest stays English.
+/** dict — documented for Open MAGO Kit API/type reference. */
 export const dict = {
   ...en,
   "nav.github": "GitHub",

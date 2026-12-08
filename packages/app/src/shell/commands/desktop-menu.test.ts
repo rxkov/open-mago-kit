@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/commands/desktop-menu.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { terminalToggleCommand } from "@opencode/gui-plugins/terminal"
 import { settingsOpenCommand } from "@/settings/command"

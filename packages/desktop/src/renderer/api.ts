@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/api.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ElectronAPI } from "./api-types"
 import { cancellable, invoke, listen, send } from "./ipc-client"
 
@@ -17,6 +23,7 @@ const mutable = <Value>(value: Value) => value as Mutable<Value>
 const toArrayBuffer = (value: Uint8Array) =>
   value.buffer.slice(value.byteOffset, value.byteOffset + value.byteLength) as ArrayBuffer
 
+/** api — documented for Open MAGO Kit API/type reference. */
 export const api: ElectronAPI = {
   awaitInitialization: () => invoke("AppAwaitInitialization"),
   reconnectService: (signal) => cancellable("AppReconnectService", undefined, signal),

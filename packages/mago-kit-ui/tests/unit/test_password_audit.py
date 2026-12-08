@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_password_audit.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.password_audit import audit_password_forms
 
 

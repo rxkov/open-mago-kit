@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file packages/sdk/script/verify-package.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import { $ } from "bun"
 import { mkdtemp, rm } from "node:fs/promises"
@@ -104,6 +110,7 @@ try {
       `import { bodyDigest } from "@opencode/core/models-dev"
 import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
 
+/** OpenCodeDO — documented for Open MAGO Kit API/type reference. */
 export class OpenCodeDO {
   constructor(state) {
     this.configurations = 0

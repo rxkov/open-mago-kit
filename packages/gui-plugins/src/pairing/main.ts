@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/pairing/main.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { execFile } from "node:child_process"
 import { powerSaveBlocker } from "electron"
 import { Schema } from "effect"

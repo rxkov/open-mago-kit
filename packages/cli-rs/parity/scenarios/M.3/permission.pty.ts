@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.3/permission.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Two permissions wait when mini opens the session. The shell call's footer moves to "Always allow" and back,
 // then allows once; the next request, which saves nothing, is rejected with a message. Each reply answers 204
 // and the server's `permission.replied` takes the request away.

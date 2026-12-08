@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/e2e/utils/sse-transport.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Page } from "@playwright/test"
 import type { OpenCodeEvent } from "@opencode/client/promise"
 
+/** SseConnectionRecord — documented for Open MAGO Kit API/type reference. */
 export type SseConnectionRecord = {
   id: number
   url: string
@@ -12,6 +19,7 @@ export type SseConnectionRecord = {
   error?: string
 }
 
+/** SseDeliveryAcknowledgement — documented for Open MAGO Kit API/type reference. */
 export type SseDeliveryAcknowledgement = {
   deliveryID: number
   connectionID: number
@@ -21,6 +29,7 @@ export type SseDeliveryAcknowledgement = {
   eventID?: string
 }
 
+/** SseEventOptions — documented for Open MAGO Kit API/type reference. */
 export type SseEventOptions = {
   id?: string
   event?: string
@@ -28,6 +37,7 @@ export type SseEventOptions = {
   marker?: string
 }
 
+/** SseTransport — documented for Open MAGO Kit API/type reference. */
 export type SseTransport<T extends OpenCodeEvent> = {
   server: string
   waitForConnection(options?: { after?: number; timeout?: number }): Promise<SseConnectionRecord>
@@ -57,6 +67,7 @@ type BrowserTransport = Window & {
 
 // `keepalive` (default true) writes an SSE comment every 15 s like the real server, so long scenarios do not trip the
 // client's stall watchdog. Set it to false only to test that watchdog.
+/** installSseTransport — documented for Open MAGO Kit API/type reference. */
 export async function installSseTransport<T extends OpenCodeEvent = OpenCodeEvent>(
   page: Page,
   options: { server: string; retry?: number; keepalive?: boolean },

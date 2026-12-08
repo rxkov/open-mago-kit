@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.3/full-current-project.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `stats --year 2020 --project . --full`: the project of the working directory, then every detail
 // section (cost, models, tools) without the card.
 import { defineCli } from "../../cli/run"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/sources/panel.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo } from "solid-js"
 import { turnMessages, turnSources } from "@opencode/session-ui/sources"
 import { sourcesExperiment } from "@opencode/session-ui/sources/experiment"
@@ -6,6 +12,7 @@ import { usePlugin, type MountedSession } from "@opencode/plugin/gui"
 import type Sources from "./index"
 import { Browser } from "@opencode/plugin/gui/browser"
 
+/** SourcesTab — documented for Open MAGO Kit API/type reference. */
 export default function SourcesTab(props: { session: MountedSession; from: string }) {
   const ctx = usePlugin<typeof Sources>()
 

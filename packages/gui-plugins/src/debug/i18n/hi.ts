@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/hi.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "डीबग बार टॉगल करें",
   providerAriaLabel: "प्रोवाइडर के प्रदर्शन का निदान",

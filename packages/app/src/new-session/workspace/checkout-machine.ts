@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/workspace/checkout-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** A branch that has not loaded by then shows a placeholder; faster loads paint the name directly. */
 export const CHECKOUT_PLACEHOLDER_DELAY_MS = 250
 
@@ -12,24 +18,29 @@ export type CheckoutLabelState =
   | { readonly status: "skeleton"; readonly directory: string; readonly attempt: number }
   | { readonly status: "disposed" }
 
+/** CheckoutLabelEvent — documented for Open MAGO Kit API/type reference. */
 export type CheckoutLabelEvent =
   | { readonly type: "checkout.changed"; readonly directory: string; readonly loaded: boolean }
   | { readonly type: "delay.elapsed"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** CheckoutLabelEffect — documented for Open MAGO Kit API/type reference. */
 export type CheckoutLabelEffect =
   | { readonly type: "delay.start"; readonly attempt: number }
   | { readonly type: "delay.stop"; readonly attempt: number }
 
+/** CheckoutLabelTransition — documented for Open MAGO Kit API/type reference. */
 export type CheckoutLabelTransition = {
   readonly state: CheckoutLabelState
   readonly effects: readonly CheckoutLabelEffect[]
 }
 
+/** INITIAL_CHECKOUT_LABEL_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_CHECKOUT_LABEL_STATE: CheckoutLabelState = Object.freeze({ status: "loaded", attempt: 0 })
 
 const NONE: readonly CheckoutLabelEffect[] = Object.freeze([])
 
+/** transitionCheckoutLabel — documented for Open MAGO Kit API/type reference. */
 export function transitionCheckoutLabel(state: CheckoutLabelState, event: CheckoutLabelEvent): CheckoutLabelTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -56,6 +67,7 @@ export function transitionCheckoutLabel(state: CheckoutLabelState, event: Checko
   }
 }
 
+/** selectCheckoutSkeleton — documented for Open MAGO Kit API/type reference. */
 export function selectCheckoutSkeleton(state: CheckoutLabelState) {
   return state.status === "skeleton"
 }

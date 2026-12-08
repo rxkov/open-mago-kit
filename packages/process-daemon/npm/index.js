@@ -1,3 +1,9 @@
+/**
+ * @file packages/process-daemon/npm/index.js
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createRequire } from "node:module"
 import path from "node:path"
 
@@ -7,6 +13,7 @@ const arch = process.arch === "arm64" || process.arch === "x64" ? process.arch :
 const libc = process.platform === "linux" ? (process.report.getReport().header.glibcVersionRuntime ? "gnu" : "musl") : ""
 const suffix = [process.platform, arch, libc].filter(Boolean).join("-")
 
+/** binaryPath — documented for Open MAGO Kit API/type reference. */
 export const binaryPath =
   supported && arch
     ? path.join(

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-inline-code-kind.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { inlineCodeKind } from "./markdown-inline-code-kind"
 

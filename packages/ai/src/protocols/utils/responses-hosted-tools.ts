@@ -1,8 +1,15 @@
+/**
+ * @file packages/ai/src/protocols/utils/responses-hosted-tools.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { LLMEvent, type AIError, type LLMRequest, type ToolResultPart } from "../../schema/index.js"
 import { OpenResponses } from "../open-responses.js"
 import { Lifecycle } from "./lifecycle.js"
 
+/** Item — documented for Open MAGO Kit API/type reference. */
 export type Item = OpenResponses.OutputItem & {
   readonly status?: string
   readonly action?: unknown
@@ -18,12 +25,14 @@ export type Item = OpenResponses.OutputItem & {
   readonly error?: unknown
 }
 
+/** Definition — documented for Open MAGO Kit API/type reference. */
 export interface Definition {
   readonly name: string
   readonly input: (item: Item) => unknown
   readonly result?: (item: Item) => Effect.Effect<ToolResultPart["result"], AIError>
 }
 
+/** Definitions — documented for Open MAGO Kit API/type reference. */
 export type Definitions = Readonly<Record<string, Definition>>
 
 /** Hosted tools that several Responses providers report with the same item shape. */
@@ -40,6 +49,7 @@ export const common = {
   },
 } as const satisfies Definitions
 
+/** isItem — documented for Open MAGO Kit API/type reference. */
 export const isItem = <Tools extends Definitions>(item: OpenResponses.OutputItem, tools: Tools): item is Item =>
   item.type in tools
 
@@ -68,6 +78,7 @@ export const stream = (
   terminal: OpenResponses.terminal,
 })
 
+/** onDone — documented for Open MAGO Kit API/type reference. */
 export const onDone: (
   state: OpenResponses.ParserState,
   item: Item,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/ssh/i18n/bs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   label: "SSH",
   placeholder: "ssh korisnik@primjer.com",

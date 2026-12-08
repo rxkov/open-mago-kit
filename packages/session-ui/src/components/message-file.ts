@@ -1,6 +1,13 @@
+/**
+ * @file packages/session-ui/src/components/message-file.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { getFilename } from "@opencode/util/path"
 import type { PromptAttachment } from "@opencode/client/promise"
 
+/** attached — documented for Open MAGO Kit API/type reference. */
 export function attached(file: PromptAttachment) {
   if (file.mention) return false
 
@@ -89,6 +96,7 @@ const LANGUAGE_NAMES = new Map(
 
 // attachments carry text/plain for all text files, so the label comes from the extension;
 // filename may be an absolute path, so extract the basename before looking for one
+/** typeLabel — documented for Open MAGO Kit API/type reference. */
 export function typeLabel(filename: string, mime: string, fallback: string) {
   if (mime === "application/pdf") return "PDF"
   const base = getFilename(filename)

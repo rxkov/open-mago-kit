@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/goal-watchdog.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { DateTime, Duration, Effect, Option, Queue, Schema, Stream } from "effect"
 import { TestClock } from "effect/testing"

@@ -1,3 +1,9 @@
+/**
+ * @file .github/release/blockmap.mjs
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // blockmap.mjs <file>...: writes <file>.blockmap next to each file, the gzipped block map electron-updater fetches
 // for a differential download. It matches electron-builder's buildBlockMap (app-builder-lib 26): Rabin
 // content-defined chunks of 8-32 KB and a 18-byte BLAKE2b checksum per chunk. electron-builder builds it at pack

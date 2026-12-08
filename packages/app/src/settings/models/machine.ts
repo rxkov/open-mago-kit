@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/models/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long a reveal waits for its provider to appear, e.g. while the catalog loads; a missing one gives up. */
 export const MODELS_REVEAL_TIMEOUT_MS = 5_000
 
@@ -10,6 +16,7 @@ export type ModelsRevealState =
   | { readonly status: "waiting"; readonly attempt: number; readonly provider: string; readonly expanded: boolean }
   | { readonly status: "scrolling"; readonly attempt: number; readonly provider: string }
 
+/** ModelsRevealEvent — documented for Open MAGO Kit API/type reference. */
 export type ModelsRevealEvent =
   | {
       readonly type: "target.synced"
@@ -30,6 +37,7 @@ export type ModelsRevealEvent =
   | { readonly type: "reveal.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** ModelsRevealEffect — documented for Open MAGO Kit API/type reference. */
 export type ModelsRevealEffect =
   | { readonly type: "filter.clear" }
   | { readonly type: "section.expand"; readonly provider: string; readonly expandConsole: boolean }
@@ -39,6 +47,7 @@ export type ModelsRevealEffect =
   | { readonly type: "timeout.cancel" }
   | { readonly type: "target.consume" }
 
+/** ModelsRevealTransition — documented for Open MAGO Kit API/type reference. */
 export type ModelsRevealTransition = {
   readonly state: ModelsRevealState
   readonly effects: readonly ModelsRevealEffect[]
@@ -50,10 +59,12 @@ const NO_EFFECTS: readonly ModelsRevealEffect[] = Object.freeze([])
 
 const CONSUME: ModelsRevealEffect = Object.freeze({ type: "target.consume" })
 
+/** createModelsRevealState — documented for Open MAGO Kit API/type reference. */
 export function createModelsRevealState(): ModelsRevealState {
   return { status: "idle", attempt: 0 }
 }
 
+/** transitionModelsReveal — documented for Open MAGO Kit API/type reference. */
 export function transitionModelsReveal(state: ModelsRevealState, event: ModelsRevealEvent): ModelsRevealTransition {
   if (event.type === "target.synced") return synced(state, event)
 

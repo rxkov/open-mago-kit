@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-image.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { abort } from "@opencode/util/abort"
 import { isLineRangeHash, parsePathLineSuffix } from "@opencode/util/path"
 import type { ReadMarkdownImage } from "../context/markdown"
@@ -9,6 +15,7 @@ import {
   type MarkdownImagesEvent,
 } from "./markdown-image-machine"
 
+/** localImagePath — documented for Open MAGO Kit API/type reference. */
 export function localImagePath(source: string) {
   // Marked percent-encodes image sources, so `C:\tmp\chart.png` arrives as `C:%5Ctmp%5Cchart.png`.
   const value = source.trim().replace(/\\|%5c/gi, "/")
@@ -70,6 +77,7 @@ function decodePath(value: string) {
   }
 }
 
+/** createMarkdownImages — documented for Open MAGO Kit API/type reference. */
 export function createMarkdownImages(read: ReadMarkdownImage) {
   let state = INITIAL_MARKDOWN_IMAGES_STATE
   let root: HTMLElement | undefined

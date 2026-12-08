@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/runtime.lifecycle.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Lifecycle management for the split-footer renderer.
 //
 // Creates the OpenTUI CliRenderer in split-footer mode, resolves the theme
@@ -53,6 +59,7 @@ type CycleResult = {
   variants?: string[]
 }
 
+/** LifecycleInput — documented for Open MAGO Kit API/type reference. */
 export type LifecycleInput = {
   host: MiniHost
   getDirectory: () => string
@@ -82,6 +89,7 @@ export type LifecycleInput = {
   onSubagentInterrupt?: (sessionID: string) => void
 }
 
+/** Lifecycle — documented for Open MAGO Kit API/type reference. */
 export type Lifecycle = {
   footer: FooterApi
   onResize(fn: () => void): () => void
@@ -152,6 +160,7 @@ function queueSplash(
 // The renderer starts in split-footer mode with captured stdout so that
 // scrollback commits and footer repaints happen in the same frame. After
 // the entry splash, RunFooter takes over the footer region.
+/** createRuntimeLifecycle — documented for Open MAGO Kit API/type reference. */
 export async function createRuntimeLifecycle(input: LifecycleInput): Promise<Lifecycle> {
   const footerTask = import("./footer")
   const tuiConfig = await input.tuiConfig

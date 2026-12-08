@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/general/general.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Component, Show, createMemo } from "solid-js"
 import { createMediaQuery } from "@solid-primitives/media"
 import { Select } from "@opencode/ui/select"
@@ -72,6 +78,7 @@ const WorkspaceDestinationSetting: Component = () => {
   )
 }
 
+/** ShellSetting — documented for Open MAGO Kit API/type reference. */
 export const ShellSetting: Component<{ controller: ShellSettingsController }> = (props) => {
   const language = useLanguage()
 
@@ -257,6 +264,7 @@ const LanguageSetting = () => {
   )
 }
 
+/** SettingsGeneral — documented for Open MAGO Kit API/type reference. */
 export const SettingsGeneral: Component = () => {
   const language = useLanguage()
   const platform = usePlatform()

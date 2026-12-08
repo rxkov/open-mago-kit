@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/contract.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { sha256Hex } from "@open-mago-kit/mago-kit/tool-pane/hash"
 import { Ipc, Registry } from "@opencode/plugin/gui"
@@ -34,12 +40,14 @@ import {
 /** Schema version for the Open MAGO Kit GUI IPC payloads. */
 export const MAGO_SCHEMA_VERSION = 1
 
+/** ToolPane — documented for Open MAGO Kit API/type reference. */
 export const ToolPane = Registry.define<{
   readonly id: string
   readonly tool_kind: string
   readonly read_only: true
 }>("open-mago-kit.tool-pane")
 
+/** ToolPaneIpc — documented for Open MAGO Kit API/type reference. */
 export const ToolPaneIpc = Ipc.define({
   id: "open-mago-kit.tool-pane",
   state: Schema.Struct({
@@ -58,6 +66,7 @@ export const ToolPaneIpc = Ipc.define({
   },
 })
 
+/** WebSecIpc — documented for Open MAGO Kit API/type reference. */
 export const WebSecIpc = Ipc.define({
   id: "open-mago-kit.websec",
   state: WebSecState,
@@ -75,6 +84,7 @@ export const WebSecIpc = Ipc.define({
   },
 })
 
+/** OsintIpc — documented for Open MAGO Kit API/type reference. */
 export const OsintIpc = Ipc.define({
   id: "open-mago-kit.osint",
   state: OsintState,
@@ -96,8 +106,10 @@ export const OsintIpc = Ipc.define({
   },
 })
 
+/** MAGO_ADAPTER_ID — documented for Open MAGO Kit API/type reference. */
 export const MAGO_ADAPTER_ID = "ad_open_mago_kit_interfaces"
 
+/** MAGO_STABLE_IDS — documented for Open MAGO Kit API/type reference. */
 export const MAGO_STABLE_IDS = {
   interfaces: "ent_open_mago_kit_interfaces",
   tools: "ent_open_mago_kit_tools",
@@ -206,6 +218,7 @@ const REDACTION_RULES = [
   },
 ] as const
 
+/** redactBoundaryPayload — documented for Open MAGO Kit API/type reference. */
 export function redactBoundaryPayload(payload: BoundaryValue): BoundaryRedaction {
   let value = JSON.stringify(payload)
 
@@ -222,6 +235,7 @@ export function redactBoundaryPayload(payload: BoundaryValue): BoundaryRedaction
   return { payload: decodeBoundaryValue(JSON.parse(value)), rules }
 }
 
+/** buildBoundaryEnvelope — documented for Open MAGO Kit API/type reference. */
 export function buildBoundaryEnvelope(input: BoundaryEnvelopeInput): BoundaryEnvelope {
   if (!STABLE_ID_PATTERN.test(input.stableId)) throw new Error("invalid stable_id")
 
@@ -265,6 +279,7 @@ export function buildBoundaryEnvelope(input: BoundaryEnvelopeInput): BoundaryEnv
   }
 }
 
+/** canonicalJson — documented for Open MAGO Kit API/type reference. */
 export function canonicalJson(value: BoundaryValue): string {
   if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`
 

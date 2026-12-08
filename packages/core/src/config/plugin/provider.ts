@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/plugin/provider.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigProviderPlugin from "./provider.js"
 
 import type { ModelEditor } from "@opencode/plugin/effect/model"
@@ -14,6 +20,7 @@ import { Variant } from "../../variant.js"
 import { ConfigIntegration } from "../integration.js"
 import { ConfigEntryObserver } from "./entry-observer.js"
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.config.provider",
   effect: Effect.fn(function* (ctx) {

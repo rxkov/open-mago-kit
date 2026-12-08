@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/overlays/mcp-sign-in/machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   MCP_SIGN_IN_POLL_MS,

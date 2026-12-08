@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/test/session-cursor.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Effect } from "effect"
 import { Session } from "../src/session.js"

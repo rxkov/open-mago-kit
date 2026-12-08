@@ -1,14 +1,22 @@
+/**
+ * @file packages/desktop/src/main/storage/state.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { and, eq, sql } from "drizzle-orm"
 import type { Database } from "./database"
 import { state } from "./schema"
 import { createWriteBehind } from "./write-behind"
 
+/** StateStore — documented for Open MAGO Kit API/type reference. */
 export type StateStore = ReturnType<typeof createStateStore>
 
 type Row = { name: string; key: string; value: string | null }
 
 // Reads hit SQLite directly: they happen at mount time and a point lookup on the primary key
 // costs microseconds, so a second in-memory copy would only duplicate the renderer's cache.
+/** createStateStore — documented for Open MAGO Kit API/type reference. */
 export function createStateStore(db: Database, input: { onError?: (cause: unknown) => void } = {}) {
   // Prepared once; the flush loop then only binds values instead of rebuilding SQL per row.
   const byKey = and(eq(state.name, sql.placeholder("name")), eq(state.key, sql.placeholder("key")))

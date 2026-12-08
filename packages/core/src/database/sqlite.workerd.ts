@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/sqlite.workerd.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Context, Effect, Exit, Layer, Semaphore, Stream } from "effect"
 import { Reactivity } from "effect/reactivity"
 import { SqlClient, Statement } from "effect/sql"
@@ -13,11 +19,13 @@ type TypeId = typeof TypeId
 // Durable Object SQLite only allowlists introspection pragmas; journal_mode,
 // synchronous, busy_timeout and cache_size all throw, and foreign keys are
 // already enforced by default (SQLITE_DEFAULT_FOREIGN_KEYS=1).
+/** supportsTuningPragmas — documented for Open MAGO Kit API/type reference. */
 export const supportsTuningPragmas = false
 
 // Durable Object SQLite rejects `PRAGMA foreign_keys`: enforcement is always
 // on (SQLITE_DEFAULT_FOREIGN_KEYS=1) and only `defer_foreign_keys` is
 // allowlisted for migrations that must relax checking inside a transaction.
+/** supportsForeignKeyToggle — documented for Open MAGO Kit API/type reference. */
 export const supportsForeignKeyToggle = false
 
 // Minimal structural types for the Durable Object storage API so this adapter
@@ -31,10 +39,12 @@ interface SqlStorageCursor {
   toArray(): Array<Record<string, SqlStorageValue>>
 }
 
+/** SqlStorage — documented for Open MAGO Kit API/type reference. */
 export interface SqlStorage {
   exec(query: string, ...bindings: Array<unknown>): SqlStorageCursor
 }
 
+/** DurableObjectStorage — documented for Open MAGO Kit API/type reference. */
 export interface DurableObjectStorage {
   readonly sql: SqlStorage
   transaction<T>(closure: (txn: { rollback(): void }) => Promise<T>): Promise<T>
@@ -211,6 +221,7 @@ const make = (options: Config) =>
 
 // Defends against the shared path-based Database.layer, which passes a
 // filename instead of storage when resolved under the workerd condition.
+/** sqliteLayer — documented for Open MAGO Kit API/type reference. */
 export const sqliteLayer = (config: Config): Layer.Layer<SqlClient.SqlClient> =>
   config.storage
     ? Layer.effect(SqlClient.SqlClient, make(config)).pipe(Layer.provide(Reactivity.layer))
@@ -224,4 +235,5 @@ export const sqliteLayer = (config: Config): Layer.Layer<SqlClient.SqlClient> =>
       )
 
 // Durable Object SQLite throws a plain Error without SQLite result codes.
+/** resultCode — documented for Open MAGO Kit API/type reference. */
 export const resultCode = (_cause: unknown): number | undefined => undefined

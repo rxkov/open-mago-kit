@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/stories/session-timeline.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, createMemo } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useData } from "../../context"

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade/panel.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useI18n } from "~/context/i18n"
 import "./panel.css"
 import { createSignal, For, onCleanup, Show } from "solid-js"

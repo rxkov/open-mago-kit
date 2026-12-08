@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/islands/legal-print.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { render } from "solid-js/web"
 import { LegalPrint, legalReferences } from "~/component/site/legal-print"
 import { siteSettings } from "~/component/site/settings"

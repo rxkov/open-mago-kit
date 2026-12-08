@@ -1,14 +1,23 @@
+/**
+ * @file packages/theme/src/tui/v1-migrate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA } from "@opentui/core"
 import { oklchToHex, rgbToOklch } from "./color.js"
 import type { BaseThemeDefinition, HueDefinition, Mode, ThemeDefinition, ThemeDocument } from "./index.js"
 import { HueStep } from "./schema.js"
 import type { Theme, ThemeV1Json } from "./v1.js"
 
+/** ThemeColor — documented for Open MAGO Kit API/type reference. */
 export type ThemeColor = Exclude<keyof Theme, "thinkingOpacity" | "_hasSelectedListItemText">
 type ChromaticHue = "red" | "orange" | "yellow" | "green" | "cyan" | "blue" | "purple"
 type V1HueToken = "secondary" | "accent" | "success" | "warning" | "primary" | "error" | "info"
 
+/** chromaticHues — documented for Open MAGO Kit API/type reference. */
 export const chromaticHues: readonly ChromaticHue[] = ["red", "orange", "yellow", "green", "cyan", "blue", "purple"]
+/** categoricalTokens — documented for Open MAGO Kit API/type reference. */
 export const categoricalTokens: readonly V1HueToken[] = [
   "secondary",
   "accent",
@@ -49,6 +58,7 @@ const hueAngles = Object.fromEntries(
   ]),
 ) as Record<"light" | "dark", Record<ChromaticHue, number>>
 
+/** migrateV1 — documented for Open MAGO Kit API/type reference. */
 export function migrateV1(theme: ThemeV1Json): ThemeDocument {
   const light = resolveV1(theme, "light")
   const dark = resolveV1(theme, "dark")
@@ -70,11 +80,13 @@ export function migrateV1(theme: ThemeV1Json): ThemeDocument {
   }
 }
 
+/** base — documented for Open MAGO Kit API/type reference. */
 export function base(definition: ThemeDefinition): BaseThemeDefinition {
   const { hue: _, ...base } = definition
   return base
 }
 
+/** detectMode — documented for Open MAGO Kit API/type reference. */
 export function detectMode(theme: Theme): Mode {
   return luminance(theme.text) > luminance(theme.background) ? "dark" : "light"
 }
@@ -226,6 +238,7 @@ function migrateMode(theme: Theme, mode: Mode): ThemeDefinition {
 
 // Dialogs float over the session, so a see-through panel would let the content underneath show through them.
 // Fall back to the first visible surface color, made opaque.
+/** dialogBackground — documented for Open MAGO Kit API/type reference. */
 export function dialogBackground(theme: Theme) {
   if (theme.backgroundPanel.a === 1) return "$background.raised.base"
   const visible = [theme.backgroundPanel, theme.backgroundMenu, theme.backgroundElement, theme.background].find(
@@ -236,6 +249,7 @@ export function dialogBackground(theme: Theme) {
   return hexInts(red, green, blue, 255)
 }
 
+/** referenceHues — documented for Open MAGO Kit API/type reference. */
 export function referenceHues(theme: ThemeDefinition): ThemeDefinition {
   const definitions = theme.hue as Record<string, string | Partial<Record<HueStep, string>>> | undefined
   if (!definitions) return theme
@@ -285,6 +299,7 @@ export function referenceHues(theme: ThemeDefinition): ThemeDefinition {
   ) as ThemeDefinition
 }
 
+/** inferHues — documented for Open MAGO Kit API/type reference. */
 export function inferHues(theme: Theme) {
   const colors: readonly [V1HueToken, RGBA][] = [
     ["accent", theme.accent],
@@ -349,6 +364,7 @@ function ambiguous(color: RGBA, chroma = toOklch(color).c) {
   return color.toInts()[3] === 0 || chroma < minimumChroma
 }
 
+/** resolveV1 — documented for Open MAGO Kit API/type reference. */
 export function resolveV1(theme: ThemeV1Json, mode: "dark" | "light"): Theme {
   const defs = theme.defs ?? {}
 
@@ -387,6 +403,7 @@ export function resolveV1(theme: ThemeV1Json, mode: "dark" | "light"): Theme {
   } as Theme
 }
 
+/** selectedForeground — documented for Open MAGO Kit API/type reference. */
 export function selectedForeground(theme: Theme, background: RGBA) {
   if (theme._hasSelectedListItemText) return theme.selectedListItemText
   if (theme.background.a !== 0) return theme.background
@@ -462,11 +479,13 @@ function interpolate(first: RGBA, second: RGBA, amount: number) {
   return alpha === 255 ? generated : `${generated}${byte(alpha)}`
 }
 
+/** toOklch — documented for Open MAGO Kit API/type reference. */
 export function toOklch(color: RGBA) {
   const [red, green, blue] = color.toInts()
   return rgbToOklch(red / 255, green / 255, blue / 255)
 }
 
+/** hex — documented for Open MAGO Kit API/type reference. */
 export function hex(color: RGBA) {
   return hexInts(...color.toInts())
 }
@@ -475,6 +494,7 @@ function hexInts(r: number, g: number, b: number, a: number) {
   return `#${byte(r)}${byte(g)}${byte(b)}${a === 255 ? "" : byte(a)}`
 }
 
+/** byte — documented for Open MAGO Kit API/type reference. */
 export function byte(value: number) {
   return value.toString(16).padStart(2, "0")
 }

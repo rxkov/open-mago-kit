@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/electron-tunnel.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import path from "node:path"
 import { schemes } from "../schemes"

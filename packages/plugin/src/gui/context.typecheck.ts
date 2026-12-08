@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/gui/context.typecheck.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Type-level contract of the setup contexts, checked by `bun typecheck`. Nothing imports this file. Each
 // `@ts-expect-error` fails the typecheck if its line stops being an error.
 import type { Accessor } from "solid-js"
@@ -36,6 +42,7 @@ const Consumer = Plugin.define({
 })
 
 // Contracts are read and provided at runtime, typed by their tokens.
+/** setup — documented for Open MAGO Kit API/type reference. */
 export const setup: Plugin.Setup<typeof Consumer> = (ctx) => {
   const tree = ctx.use(Tree)
   equal<typeof tree, Accessor<Live<{ open(path: string): void }>>>(true)
@@ -87,6 +94,7 @@ export const returningSetup: Plugin.Setup<typeof Consumer> = () => ({ open: true
 equal<ReturnType<Plugin.MainSetup>, Cleanup | void | Promise<Cleanup | void>>(true)
 
 // Main provides any Ipc at compile time; the host refuses one outside the plugin's id at runtime.
+/** mainProvider — documented for Open MAGO Kit API/type reference. */
 export const mainProvider: Plugin.MainSetup = (ctx) => {
   ctx.provide(Pane, { open: () => undefined })
   // @ts-expect-error the implementation must match the Ipc's methods
@@ -120,6 +128,7 @@ equal<SlotMap["window.bottom"]["screen"], never>(true)
 
 equal<PanelTab["fallback"], boolean | undefined>(true)
 
+/** ineligible — documented for Open MAGO Kit API/type reference. */
 export const ineligible: PanelTab = { id: "details", title: "Details", fallback: false }
 
 equal<Extract<Live<never>, { status: "inactive" }>["reason"], "disabled" | "failed">(true)
@@ -127,6 +136,7 @@ equal<Extract<Live<never>, { status: "inactive" }>["reason"], "disabled" | "fail
 // @ts-expect-error only known artwork names belong to SDK icon fields
 export const unknownIcon: IconName = "not-an-icon"
 
+/** bound — documented for Open MAGO Kit API/type reference. */
 export const bound = bindPlugin((props: { readonly label: string }) => props.label)
 
 // @ts-expect-error bound components preserve the original props
@@ -134,6 +144,7 @@ bound({ wrong: "field" })
 
 const NoInput = Ipc.define({ id: "fixture.no-input", methods: { info: { output: Schema.String } } })
 
+/** noInput — documented for Open MAGO Kit API/type reference. */
 export function noInput(client: IpcClient<typeof NoInput.spec>, signal: AbortSignal) {
   void client.info()
   void client.info({ signal })
@@ -151,6 +162,7 @@ const Nested = Plugin.define({
   },
 })
 
+/** nested — documented for Open MAGO Kit API/type reference. */
 export const nested: Plugin.Setup<typeof Nested> = (ctx) => {
   ctx.stores.prefs.update((draft) => {
     draft.items.push({ shown: true })

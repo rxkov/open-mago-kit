@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/stories/session-replay.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   JsonValue,
   SessionMessageAssistant,
@@ -64,6 +70,7 @@ const steps: Record<Beat["kind"], number> = {
   idle: 1,
 }
 
+/** ticks — documented for Open MAGO Kit API/type reference. */
 export function ticks(beat: Beat) {
   return beat.kind === "tool" && beat.hold ? 1 : steps[beat.kind]
 }
@@ -77,6 +84,7 @@ import { SettingsSection } from "./section"
 import { FontPicker } from "./font-picker"
 import { LanguagePicker } from "./language-picker"
 
+/** GeneralSettings — documented for Open MAGO Kit API/type reference. */
 export function GeneralSettings() {
   const language = useLanguage()
   const settings = useSettings()
@@ -129,6 +137,7 @@ const generalAfter = generalBefore
 const schemeBefore = `import { createSignal } from "solid-js"
 import { persisted } from "@/runtime/persist"
 
+/** ColorScheme — documented for Open MAGO Kit API/type reference. */
 export type ColorScheme = "light" | "dark" | "system"
 
 const query = window.matchMedia("(prefers-color-scheme: dark)")
@@ -145,10 +154,12 @@ export function resolvedScheme() {
   return value === "system" ? system() : value
 }
 
+/** storedScheme — documented for Open MAGO Kit API/type reference. */
 export function storedScheme() {
   return stored()
 }
 
+/** applyScheme — documented for Open MAGO Kit API/type reference. */
 export function applyScheme(root: HTMLElement) {
   root.dataset.scheme = resolvedScheme()
   root.style.colorScheme = resolvedScheme()
@@ -178,7 +189,9 @@ export function setScheme(value: ColorScheme) {
   )
 
 const themeIndexBefore = `export { applyScheme, resolvedScheme, storedScheme, type ColorScheme } from "./scheme"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { ThemeProvider, useTheme } from "./provider"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { tokens } from "./tokens"
 `
 
@@ -864,6 +877,7 @@ const subagentBetweenTools: Beat[] = [
   { kind: "idle" },
 ]
 
+/** scenarios — documented for Open MAGO Kit API/type reference. */
 export const scenarios = {
   "Feature work": featureWork,
   "Every tool": everyTool,
@@ -875,8 +889,10 @@ export const scenarios = {
   "Code Mode screenshots": codeModeScreenshots,
 } as const
 
+/** ScenarioName — documented for Open MAGO Kit API/type reference. */
 export type ScenarioName = keyof typeof scenarios
 
+/** replayScript — documented for Open MAGO Kit API/type reference. */
 export function replayScript(script: Beat[], limit: number, start: number) {
   const messages: SessionMessageInfo[] = []
   // SAFETY: no step is open yet; the assertion names the step this holds once one starts.

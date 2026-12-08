@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/tools/result.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ToolResult from "./result.js"
 
 import type {
@@ -11,11 +17,13 @@ import { Provider } from "@opencode/schema/provider"
 import { ConvertToClaudeMessage } from "../language-model/convert-to-claude-message.js"
 import { Fingerprint } from "../sync/fingerprint.js"
 
+/** Result — documented for Open MAGO Kit API/type reference. */
 export interface Result {
   readonly mcp: CallToolResult
   readonly replacement: ConvertToClaudeMessage.ContentBlock[] | undefined
 }
 
+/** convert — documented for Open MAGO Kit API/type reference. */
 export function convert(
   output: LanguageModelV3ToolResultOutput,
   files: readonly LanguageModelV3FilePart[] = [],
@@ -75,6 +83,7 @@ export function convert(
   return { mcp, replacement: replace ? content : undefined }
 }
 
+/** collect — documented for Open MAGO Kit API/type reference. */
 export function collect(prompt: LanguageModelV3Prompt, start: number) {
   const results = new Map<string, Result>()
   let end = start

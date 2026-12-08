@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/agent.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as AgentPlugin from "./agent.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -49,6 +55,7 @@ Rules:
 - If the conversation ends with an unanswered question to the user, preserve that exact question
 - If the conversation ends with an imperative statement or request to the user (e.g. "Now please run the command and paste the console output"), always include that exact request in the summary`
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.agent",
   effect: Effect.fn(function* (ctx) {

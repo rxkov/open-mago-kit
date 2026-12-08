@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/auto-tab-sections.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { createEffect, createMemo, mapArray, Show } from "solid-js"
 import { ActivityRing } from "@opencode/ui/activity-ring"

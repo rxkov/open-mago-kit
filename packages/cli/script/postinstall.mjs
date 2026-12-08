@@ -1,4 +1,10 @@
 #!/usr/bin/env node
+/**
+ * @file packages/cli/script/postinstall.mjs
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import childProcess from "node:child_process"
 import fs from "node:fs"

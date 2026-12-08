@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/component/site/surface.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Keeps fixed marks (the GitHub mark, the product chevrons, the /font logo) readable over whatever scrolls under
  * them: each gets `data-on-surface="dark"` or `"light"` from what is behind its centre, and CSS
  * gives it that colour scheme, so its light-dark() colours switch to the matching artwork at once.

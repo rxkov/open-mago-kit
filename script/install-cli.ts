@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file script/install-cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { $ } from "bun"
 import { chmodSync, cpSync, existsSync } from "node:fs"
 import path from "node:path"

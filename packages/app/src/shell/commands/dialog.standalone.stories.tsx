@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/commands/dialog.standalone.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { onMount } from "solid-js"
@@ -236,12 +242,17 @@ const story = (scenario: Scenario = {}) => ({
   ),
 })
 
+/** Default — documented for Open MAGO Kit API/type reference. */
 export const Default = story()
 
+/** Searching — documented for Open MAGO Kit API/type reference. */
 export const Searching = story({ query: "model" })
 
+/** NoResults — documented for Open MAGO Kit API/type reference. */
 export const NoResults = story({ query: "changelog.md" })
 
+/** SearchingFiles — documented for Open MAGO Kit API/type reference. */
 export const SearchingFiles = story({ query: "changelog.md", fileSearch: "pending" })
 
+/** FileSearchFailed — documented for Open MAGO Kit API/type reference. */
 export const FileSearchFailed = story({ query: "changelog.md", fileSearch: "failed" })

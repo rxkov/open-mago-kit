@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/legal/architect.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { modules } from "~/lib/font-content"
 
 /*
@@ -14,6 +20,7 @@ import { modules } from "~/lib/font-content"
  * the ~0.1mm a printer can hold) every 4mm, so a row or column holds 25% more of them than at 5mm.
  */
 export const module = 4
+/** square — documented for Open MAGO Kit API/type reference. */
 export const square = 0.425
 /** The one weight of every rule (form blocks, tables, summary, colophon): half a grid square, about 0.6pt. */
 export const rule = square / 2
@@ -27,6 +34,7 @@ export const formRow = 6.35
 /** A length in mm, rounded to whole CSS pixels (96 per inch). */
 export const wholePixels = (value: number) => (Math.round((value * 96) / 25.4) * 25.4) / 96
 
+/** page — documented for Open MAGO Kit API/type reference. */
 export const page = { width: 210, height: 297 }
 
 /**
@@ -36,8 +44,10 @@ export const page = { width: 210, height: 297 }
  */
 export const sheet = { a4: 210.2, letter: 215.9 }
 
+/** Box — documented for Open MAGO Kit API/type reference. */
 export type Box = { x: number; y: number; w: number; h: number; visible: boolean }
 
+/** ArchitectLayout — documented for Open MAGO Kit API/type reference. */
 export type ArchitectLayout = {
   version: 1
   cover: {
@@ -68,11 +78,16 @@ export type ArchitectLayout = {
   text: Record<string, string>
 }
 
+/** coverConcepts — documented for Open MAGO Kit API/type reference. */
 export const coverConcepts = ["c1", "c2", "c3", "c4", "c5"] as const
+/** interiorConcepts — documented for Open MAGO Kit API/type reference. */
 export const interiorConcepts = ["plain", "i1", "i2", "i3", "i4"] as const
+/** CoverConcept — documented for Open MAGO Kit API/type reference. */
 export type CoverConcept = (typeof coverConcepts)[number]
+/** InteriorConcept — documented for Open MAGO Kit API/type reference. */
 export type InteriorConcept = (typeof interiorConcepts)[number]
 
+/** coverNames — documented for Open MAGO Kit API/type reference. */
 export const coverNames: Record<CoverConcept, string> = {
   c1: "Full-bleed field",
   c2: "Field with a clean margin",
@@ -81,6 +96,7 @@ export const coverNames: Record<CoverConcept, string> = {
   c5: "Field with a darker axis",
 }
 
+/** interiorNames — documented for Open MAGO Kit API/type reference. */
 export const interiorNames: Record<InteriorConcept, string> = {
   plain: "No grid",
   i1: "Strip down the left edge",
@@ -163,6 +179,7 @@ const interiors: Record<InteriorConcept, ArchitectLayout["interior"]> = {
   },
 }
 
+/** architectLayout — documented for Open MAGO Kit API/type reference. */
 export function architectLayout(coverConcept: CoverConcept, interiorConcept: InteriorConcept): ArchitectLayout {
   return structuredClone({ version: 1, cover: covers[coverConcept], interior: interiors[interiorConcept], text: {} })
 }
@@ -180,12 +197,15 @@ export const defaultText = {
   headerLeft: "opencode",
 }
 
+/** TextKey — documented for Open MAGO Kit API/type reference. */
 export type TextKey = keyof typeof defaultText
+/** label — documented for Open MAGO Kit API/type reference. */
 export const label = (layout: ArchitectLayout, key: TextKey) => layout.text[key] ?? defaultText[key]
 
 /** Where the editor keeps a custom layout; the print style uses it when present. */
 export const layoutKey = "opencode-legal-architect-layout-v1"
 
+/** savedLayout — documented for Open MAGO Kit API/type reference. */
 export function savedLayout(): ArchitectLayout | undefined {
   try {
     const value = JSON.parse(localStorage.getItem(layoutKey) ?? "null")

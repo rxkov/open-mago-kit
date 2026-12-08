@@ -1,9 +1,16 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.18a/channel.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // T08: without `debug.devtools`, the DevTools bar shows on the `local` channel only. The TS CLI run from source has
 // no embedded channel, so it is `local` and draws the bar; Rust reads its channel at run time, `latest` without
 // `OPENCODE_CHANNEL`, and draws none (parity/deviations/T08-devtools-channel.md). `channel-local.pty.ts` gives Rust
 // the `local` channel, and both draw the same bar.
 import { definePty } from "../../pty/run"
 
+/** home — documented for Open MAGO Kit API/type reference. */
 export const home = {
   args: [],
   cols: 100,

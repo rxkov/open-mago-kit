@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/permission-assert.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Permission } from "@opencode/core/permission"
 import { Plugin } from "@opencode/core/plugin"

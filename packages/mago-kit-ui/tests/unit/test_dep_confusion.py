@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_dep_confusion.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from supplychain.dep_confusion import audit_dep_confusion
 
 

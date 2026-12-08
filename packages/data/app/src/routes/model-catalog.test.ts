@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/routes/model-catalog.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { buildModelCatalog, findModelCatalogEntry, isKnownCatalogLab, modelPagePath } from "./model-catalog"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/D131/palette.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // D131: the command palette at first run. Its suggested commands and groups come in the order of TS's layers:
 // `app.tsx`'s commands last in their order, the home prompt's before them, and the built-in plugins' first, as TS
 // loads those once the first route has mounted. Up from the top shows the end of the list.

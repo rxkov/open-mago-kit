@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/storage/drafts.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, describe, expect, setSystemTime, test } from "bun:test"
 import { sql } from "drizzle-orm"
 import { openDatabase } from "./database"

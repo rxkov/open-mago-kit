@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/component/dialog-speed.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { ModelInfo } from "@opencode/client"
 import { CliRenderEvents, InputRenderable } from "@opentui/core"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.3/complete.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Prompt autocomplete (P05): `/rev` lists the server's command and Enter completes it; `@gen` lists the
 // subagent and a file from /api/fs/find, and Enter turns the agent into a highlighted mention.
 import { defineApp, session, user } from "../../lib/app"

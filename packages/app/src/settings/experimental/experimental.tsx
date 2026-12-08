@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/experimental/experimental.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Component } from "solid-js"
 import { Switch } from "@opencode/ui/switch"
 import { Select } from "@opencode/ui/select"
@@ -7,8 +13,10 @@ import { useSettings } from "@/settings/model"
 import { SettingsRow } from "@/settings/row"
 import "@/settings/settings.css"
 
+/** experimentalSettingsAvailable — documented for Open MAGO Kit API/type reference. */
 export const experimentalSettingsAvailable = true
 
+/** SettingsExperimental — documented for Open MAGO Kit API/type reference. */
 export const SettingsExperimental: Component = () => {
   const language = useLanguage()
   const settings = useSettings()

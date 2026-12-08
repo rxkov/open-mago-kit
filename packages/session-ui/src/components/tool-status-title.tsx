@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/tool-status-title.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show, createEffect, createMemo, createSignal, on, onCleanup, untrack } from "solid-js"
 import { TextShimmer } from "@opencode/ui/text-shimmer"
 import { prefersReducedMotion } from "@opencode/ui/motion"
@@ -33,6 +39,7 @@ function contentWidth(el: HTMLSpanElement | undefined) {
   return width > 0 ? `${width}px` : undefined
 }
 
+/** ToolStatusTitle — documented for Open MAGO Kit API/type reference. */
 export function ToolStatusTitle(props: {
   active: boolean
   activeText: string

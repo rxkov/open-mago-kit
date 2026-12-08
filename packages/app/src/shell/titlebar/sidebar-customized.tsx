@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/sidebar-customized.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { createEffect, createMemo, For, onCleanup, Show, type JSX } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -92,6 +98,7 @@ function samePlans(a: SectionPlan[], b: SectionPlan[]) {
   )
 }
 
+/** SidebarStripGrouping — documented for Open MAGO Kit API/type reference. */
 export type SidebarStripGrouping = {
   sections: TabStripSection[]
   tabFooter?: (tab: Tab) => JSX.Element | undefined

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/revert.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionRevert from "./revert.js"
 
 import { and, asc, eq, gt } from "drizzle-orm"
@@ -19,6 +25,7 @@ interface BoundaryInput {
   readonly messageID: SessionMessage.ID
 }
 
+/** stage — documented for Open MAGO Kit API/type reference. */
 export const stage = Effect.fn("SessionRevert.stage")(function* (input: {
   session: SessionSchema.Info
   messageID: SessionMessage.ID
@@ -55,6 +62,7 @@ export const stage = Effect.fn("SessionRevert.stage")(function* (input: {
   }).pipe(instances.provide(input.session))
 })
 
+/** clear — documented for Open MAGO Kit API/type reference. */
 export const clear = Effect.fn("SessionRevert.clear")(function* (session: SessionSchema.Info) {
   const instances = yield* Instance.Service
   const bus = yield* Bus.Service
@@ -72,6 +80,7 @@ export const clear = Effect.fn("SessionRevert.clear")(function* (session: Sessio
   }).pipe(instances.provide(session))
 })
 
+/** commit — documented for Open MAGO Kit API/type reference. */
 export const commit = Effect.fn("SessionRevert.commit")(function* (bus: Bus.Interface, session: SessionSchema.Info) {
   if (!session.revert) return
   yield* bus.publish(SessionEvent.RevertEvent.Committed, {

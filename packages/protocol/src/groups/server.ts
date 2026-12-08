@@ -1,7 +1,14 @@
+/**
+ * @file packages/protocol/src/groups/server.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api"
 import { UnauthorizedError } from "../errors.js"
 
+/** ServerInfo — documented for Open MAGO Kit API/type reference. */
 export const ServerInfo = Schema.Struct({
   version: Schema.String,
   // 0 means the runtime has no OS process identity (e.g. workerd).
@@ -19,27 +26,35 @@ export const ServerInfo = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "ServerInfo" })
+/** ServerInfo — documented for Open MAGO Kit API/type reference. */
 export type ServerInfo = typeof ServerInfo.Type
 
+/** PairingCode — documented for Open MAGO Kit API/type reference. */
 export const PairingCode = Schema.Struct({
   code: Schema.String,
   expires_in: Schema.Int,
 }).annotate({ identifier: "PairingCode" })
+/** PairingCode — documented for Open MAGO Kit API/type reference. */
 export type PairingCode = typeof PairingCode.Type
 
+/** PairingSession — documented for Open MAGO Kit API/type reference. */
 export const PairingSession = Schema.Struct({
   token: Schema.String,
 }).annotate({ identifier: "PairingSession" })
+/** PairingSession — documented for Open MAGO Kit API/type reference. */
 export type PairingSession = typeof PairingSession.Type
 
+/** PAIRING_CONNECT_PATH — documented for Open MAGO Kit API/type reference. */
 export const PAIRING_CONNECT_PATH = "/auth/connect/:code"
 
 const PAIRING_CONNECT_URL = /^\/auth\/connect\/[^/]+$/
 
+/** isPairingConnectURL — documented for Open MAGO Kit API/type reference. */
 export function isPairingConnectURL(url: URL) {
   return PAIRING_CONNECT_URL.test(url.pathname)
 }
 
+/** ServerGroup — documented for Open MAGO Kit API/type reference. */
 export const ServerGroup = HttpApiGroup.make("server.server")
   .add(
     HttpApiEndpoint.get("server.info", "/api/info", {

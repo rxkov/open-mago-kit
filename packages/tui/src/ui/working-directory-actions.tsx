@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/ui/working-directory-actions.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import { openPath } from "@opencode/util/open"
 import { useRenderer } from "@opentui/solid"
@@ -6,6 +12,7 @@ import { useDialog } from "./dialog"
 import { DialogSelect } from "./dialog-select"
 import { useToast } from "./toast"
 
+/** useWorkingDirectoryActions — documented for Open MAGO Kit API/type reference. */
 export function useWorkingDirectoryActions(input: { directory: () => string | undefined; onMove?: () => void }) {
   const clipboard = useClipboard()
   const dialog = useDialog()

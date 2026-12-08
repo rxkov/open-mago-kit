@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/mcp/resolve.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import type { OpenCodeClient } from "@opencode/client"
 
@@ -5,6 +11,7 @@ import type { OpenCodeClient } from "@opencode/client"
 // integration registry also holds provider/plugin integrations, whose names could collide with a server.
 // Fails when the server is unknown; returns undefined when the server has no integration (e.g. a local
 // or anonymous server), leaving that case for the caller to interpret.
+/** resolveIntegration — documented for Open MAGO Kit API/type reference. */
 export const resolveIntegration = (client: OpenCodeClient, name: string, location: { directory: string }) =>
   Effect.gen(function* () {
     const servers = yield* Effect.promise(() => client.mcp.list({ location }))

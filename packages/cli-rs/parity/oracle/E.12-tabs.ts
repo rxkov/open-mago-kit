@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/oracle/E.12-tabs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-FILE for the `tabs` and `layout` storage keys (E.12): crates/tui/tests/all/tabs.rs runs this against the state
 // directory the Rust TUI writes, through the TS storage (`context/storage.tsx`, the same lock and atomic write) and
 // the TS tab model.

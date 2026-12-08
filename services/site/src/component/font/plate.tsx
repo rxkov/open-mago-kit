@@ -1,8 +1,15 @@
+/**
+ * @file services/site/src/component/font/plate.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, onCleanup, onMount, type JSX } from "solid-js"
 import { designCopy } from "~/component/site/design-copy"
 import type { CopyId } from "~/component/site/design-mode"
 import { fontContent } from "~/lib/font-content"
 
+/** Tone — documented for Open MAGO Kit API/type reference. */
 export type Tone = "paper" | "ink" | "blue" | "night"
 
 const total = fontContent.plates.length
@@ -73,6 +80,7 @@ export function useSeen(element: () => Element | undefined) {
   return seen
 }
 
+/** prefersReducedMotion — documented for Open MAGO Kit API/type reference. */
 export function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches
 }
@@ -98,6 +106,7 @@ export function useClock(running: () => boolean) {
   return [time, setTime] as const
 }
 
+/** ease — documented for Open MAGO Kit API/type reference. */
 export const ease = {
   out: (t: number) => 1 - Math.pow(1 - clamp(t), 3),
   outExpo: (t: number) => (clamp(t) === 1 ? 1 : 1 - Math.pow(2, -10 * clamp(t))),
@@ -113,6 +122,7 @@ export const ease = {
   },
 }
 
+/** clamp — documented for Open MAGO Kit API/type reference. */
 export function clamp(value: number, min = 0, max = 1) {
   return Math.min(max, Math.max(min, value))
 }

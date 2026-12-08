@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/config/keybind.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as TuiKeybind from "./keybind"
 
 import type { KeyEvent, Renderable } from "@opentui/core"
@@ -25,12 +31,14 @@ const BindingObject = Schema.StructWithRest(
 )
 
 const BindingItem = Schema.Union([Schema.String, KeyStroke, BindingObject])
+/** BindingValueSchema — documented for Open MAGO Kit API/type reference. */
 export const BindingValueSchema = Schema.Union([
   Schema.Literal(false),
   Schema.Literal("none"),
   BindingItem,
   Schema.Array(BindingItem),
 ]).annotate({ identifier: "TuiKeybind.BindingValue" })
+/** BindingValueSchema — documented for Open MAGO Kit API/type reference. */
 export type BindingValueSchema = Schema.Schema.Type<typeof BindingValueSchema>
 
 type Definition = {
@@ -38,10 +46,12 @@ type Definition = {
   description: string
 }
 
+/** LeaderDefault — documented for Open MAGO Kit API/type reference. */
 export const LeaderDefault = "ctrl+x"
 
 const keybind = (value: Definition["default"], description: string): Definition => ({ default: value, description })
 
+/** Definitions — documented for Open MAGO Kit API/type reference. */
 export const Definitions = {
   leader: keybind(LeaderDefault, "Leader key for keybind combinations"),
 
@@ -311,6 +321,7 @@ export const Definitions = {
 type KeybindName = keyof typeof Definitions
 const KeybindNames = new Set<string>(Object.keys(Definitions))
 
+/** KeybindOverrides — documented for Open MAGO Kit API/type reference. */
 export const KeybindOverrides = Schema.Struct(
   Object.fromEntries(
     Object.entries(Definitions).map(([name, item]) => [
@@ -319,12 +330,16 @@ export const KeybindOverrides = Schema.Struct(
     ]),
   ),
 ).annotate({ description: "TUI keybinding overrides" })
+/** Descriptions — documented for Open MAGO Kit API/type reference. */
 export const Descriptions = Object.fromEntries(
   Object.entries(Definitions).map(([name, item]) => [name, item.description]),
 ) as Record<KeybindName, string>
 
+/** Keybinds — documented for Open MAGO Kit API/type reference. */
 export type Keybinds = { [K in KeybindName]: BindingValueSchema }
+/** KeybindOverrides — documented for Open MAGO Kit API/type reference. */
 export type KeybindOverrides = Partial<Keybinds>
+/** BindingLookupView — documented for Open MAGO Kit API/type reference. */
 export type BindingLookupView = {
   readonly bindings: readonly Binding<Renderable, KeyEvent>[]
   get(command: string): readonly Binding<Renderable, KeyEvent>[]
@@ -334,16 +349,19 @@ export type BindingLookupView = {
   omit(name: string, commands: readonly string[]): Binding<Renderable, KeyEvent>[]
 }
 
+/** toBindingConfig — documented for Open MAGO Kit API/type reference. */
 export function toBindingConfig(keybinds: Keybinds): BindingConfig<Renderable, KeyEvent> {
   return Object.fromEntries(Object.entries(keybinds)) as BindingConfig<Renderable, KeyEvent>
 }
 
 const decodeBindingValue = Schema.decodeUnknownSync(BindingValueSchema)
 
+/** defaultValue — documented for Open MAGO Kit API/type reference. */
 export function defaultValue(name: KeybindName) {
   return Definitions[name].default
 }
 
+/** parse — documented for Open MAGO Kit API/type reference. */
 export function parse(keybinds: KeybindOverrides): Keybinds {
   const invalid = unknownKeys(keybinds)
   if (invalid.length) throw new Error(`Unrecognized keybind${invalid.length === 1 ? "" : "s"}: ${invalid.join(", ")}`)
@@ -355,10 +373,12 @@ export function parse(keybinds: KeybindOverrides): Keybinds {
   ) as Keybinds
 }
 
+/** unknownKeys — documented for Open MAGO Kit API/type reference. */
 export function unknownKeys(input: object) {
   return Object.keys(input).filter((key) => !KeybindNames.has(key))
 }
 
+/** bindingDefaults — documented for Open MAGO Kit API/type reference. */
 export function bindingDefaults(): BindingDefaults<Renderable, KeyEvent> {
   return ({ command, binding }) => {
     if (binding.desc !== undefined) return

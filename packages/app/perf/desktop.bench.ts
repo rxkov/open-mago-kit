@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/perf/desktop.bench.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The packaged desktop app, launched by strobe in a private home from the `opencode` profiles in strobe.json.
 // Compare two installed channels: `strobe bench packages/app/perf/desktop.bench.ts --base app:opencode --head app:opencode-beta`.
 import { app, bench } from "@hona/strobe"

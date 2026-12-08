@@ -1,11 +1,19 @@
+/**
+ * @file packages/core/src/session/system-prompt.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionSystemPrompt from "./system-prompt.js"
 
 import PROMPT from "./runner/prompt/system.txt"
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make(tools: string[]) {
   return render(PROMPT, tools)
 }
 
+/** render — documented for Open MAGO Kit API/type reference. */
 export function render(prompt: string, tools: string[]) {
   const instructions: string[] = []
   if (tools.includes("shell")) {

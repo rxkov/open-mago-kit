@@ -1,12 +1,21 @@
+/**
+ * @file packages/app/src/session/timeline/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Distance from the bottom that counts as "at the end". Deliberately tight: a collapse clamps
 // exactly to the end, while a one-pixel nudge upward is a deliberate move away from it.
+/** END_EPSILON — documented for Open MAGO Kit API/type reference. */
 export const END_EPSILON = 0.5
 
 // Chrome rounds scrollHeight and clientHeight to whole pixels but scrolls in zoomed ones, so under page zoom (down to
 // 25%) the furthest offset it reaches can sit up to 4px short of scrollHeight - clientHeight.
+/** ZOOM_SLACK — documented for Open MAGO Kit API/type reference. */
 export const ZOOM_SLACK = 4
 
 // A scroll range at or below this does not overflow.
+/** MIN_OVERFLOW — documented for Open MAGO Kit API/type reference. */
 export const MIN_OVERFLOW = 1
 
 /** A revealed tool call, whose top edge stays put until the reader scrolls. */
@@ -19,6 +28,7 @@ export type FollowAnchor = { readonly key: string; readonly partID: string }
  */
 export type FollowGesture = "pointer" | "touch" | "nested-touch" | "momentum"
 
+/** FollowState — documented for Open MAGO Kit API/type reference. */
 export type FollowState =
   /** Holds the newest content at the bottom of the view. */
   | { readonly type: "following"; readonly gesture?: FollowGesture }
@@ -29,6 +39,7 @@ export type FollowState =
   /** Holds a revealed tool call in place. */
   | { readonly type: "anchored"; readonly anchor: FollowAnchor }
 
+/** FollowEvent — documented for Open MAGO Kit API/type reference. */
 export type FollowEvent =
   /** A programmatic scroll to the end, such as a route change or a growing composer at the end. */
   | { readonly type: "follow" }
@@ -71,13 +82,16 @@ const FOLLOWING: FollowState = Object.freeze({ type: "following" })
 
 const DETACHED: FollowState = Object.freeze({ type: "detached", endPending: false })
 
+/** CONTACT_LOST_EVENT — documented for Open MAGO Kit API/type reference. */
 export const CONTACT_LOST_EVENT: FollowEvent = Object.freeze({ type: "contact.lost" })
 
+/** createFollowState — documented for Open MAGO Kit API/type reference. */
 export function createFollowState(): FollowState {
   return FOLLOWING
 }
 
 // Returns the same state when nothing changes, so a steady scroll writes no signal.
+/** transitionFollow — documented for Open MAGO Kit API/type reference. */
 export function transitionFollow(state: FollowState, event: FollowEvent): FollowState {
   if (event.type === "anchor") return { type: "anchored", anchor: event.anchor }
 
@@ -128,10 +142,12 @@ export function transitionFollow(state: FollowState, event: FollowEvent): Follow
   return settled(state, event.atReachableEnd)
 }
 
+/** isFollowing — documented for Open MAGO Kit API/type reference. */
 export function isFollowing(state: FollowState) {
   return state.type === "following" || state.type === "returning"
 }
 
+/** followAnchor — documented for Open MAGO Kit API/type reference. */
 export function followAnchor(state: FollowState) {
   return state.type === "anchored" ? state.anchor : undefined
 }
@@ -152,14 +168,17 @@ export type RouteRevealState =
       readonly consumed: readonly string[]
     }
 
+/** RouteRevealEvent — documented for Open MAGO Kit API/type reference. */
 export type RouteRevealEvent =
   | { readonly type: "route.synced"; readonly entryKey: string; readonly target: string | undefined }
   | { readonly type: "reveal.attempted"; readonly entryKey: string }
 
+/** createRouteRevealState — documented for Open MAGO Kit API/type reference. */
 export function createRouteRevealState(): RouteRevealState {
   return { status: "idle", consumed: [] }
 }
 
+/** transitionRouteReveal — documented for Open MAGO Kit API/type reference. */
 export function transitionRouteReveal(state: RouteRevealState, event: RouteRevealEvent): RouteRevealState {
   if (event.type === "reveal.attempted") {
     if (state.status !== "pending" || state.entryKey !== event.entryKey) return state
@@ -175,12 +194,14 @@ export function transitionRouteReveal(state: RouteRevealState, event: RouteRevea
   return { status: "pending", entryKey: event.entryKey, target: event.target, consumed: state.consumed }
 }
 
+/** routeRevealTarget — documented for Open MAGO Kit API/type reference. */
 export function routeRevealTarget(state: RouteRevealState) {
   return state.status === "pending" ? state : undefined
 }
 
 // iOS defers native scroll writes until momentum ends, so a detached touch scroll keeps its visual anchor by deferring
 // size compensation until then.
+/** defersAdjustments — documented for Open MAGO Kit API/type reference. */
 export function defersAdjustments(state: FollowState) {
   return state.type === "detached" && !!state.gesture && state.gesture !== "pointer"
 }
@@ -191,6 +212,7 @@ export function isTouchHeld(state: FollowState) {
 }
 
 // Probing the zoomed end writes scrollTop, so it waits for a settled scroll and a lifted finger.
+/** needsEndProbe — documented for Open MAGO Kit API/type reference. */
 export function needsEndProbe(state: FollowState) {
   return state.type === "detached" && state.endPending && !touchHeld(state.gesture)
 }

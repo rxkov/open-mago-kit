@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/components-lab/motion.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { motionGlobals, motionPresets, motionTuning, type MotionKnob } from "@opencode/ui/motion-tuning"
 import { applyMotion, motionField } from "@opencode/ui/motion-tuning-fields"
 import { action, type Field, type Values } from "knobs"
@@ -17,6 +23,7 @@ export function storyMotion(names: readonly string[]) {
   return { knobs, actions, globals: timed ? [motionGlobals.speed, motionGlobals.slow] : [] }
 }
 
+/** StoryMotion — documented for Open MAGO Kit API/type reference. */
 export type StoryMotion = ReturnType<typeof storyMotion>
 
 /**
@@ -75,6 +82,7 @@ export function motionScopes(motion: StoryMotion) {
   }
 }
 
+/** motionValues — documented for Open MAGO Kit API/type reference. */
 export function motionValues(motion: StoryMotion) {
   return Object.fromEntries([...motion.knobs, ...motion.globals].map((item) => [key(item), item.value]))
 }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider-openai-context-caps.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
 import { Credential } from "@opencode/core/credential"

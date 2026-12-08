@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/search.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./search.css"
 import { createSignal, onCleanup, onMount, Show, type Component } from "solid-js"
 import { Dynamic } from "solid-js/web"
@@ -29,12 +35,16 @@ export type SiteSearchProps = {
 export const searchOpenEvent = "opencode-site-search-open"
 // Whether the search is open, for triggers outside it to show their open state (aria-expanded).
 const [shown, setShown] = createSignal(false)
+/** searchShown — documented for Open MAGO Kit API/type reference. */
 export const searchShown = shown
+/** setSearchShown — documented for Open MAGO Kit API/type reference. */
 export const setSearchShown = setShown
 // The polite live region's text (result counts, copy confirmations). It lives in the shell, so the
 // region is in the page before its first announcement.
 const [announcement, setAnnouncement] = createSignal("")
+/** searchAnnouncement — documented for Open MAGO Kit API/type reference. */
 export const searchAnnouncement = announcement
+/** setSearchAnnouncement — documented for Open MAGO Kit API/type reference. */
 export const setSearchAnnouncement = setAnnouncement
 
 /** How the search was opened, for the funnel's `search.opened`. */
@@ -48,6 +58,7 @@ export function prefetchSearch() {
   return palette
 }
 
+/** SiteSearch — documented for Open MAGO Kit API/type reference. */
 export function SiteSearch(props: SiteSearchProps) {
   const i18n = useI18n()
   const [Palette, setPalette] = createSignal<Component<SiteSearchProps & { openOnMount?: SearchVia }>>()

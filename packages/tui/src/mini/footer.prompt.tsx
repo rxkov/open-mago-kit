@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/footer.prompt.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Prompt composer and its state machine for direct interactive mode.
 //
 // createPromptState() wires keymap command layers, history navigation, and
@@ -70,10 +76,13 @@ import { EmptyBorder } from "../ui/border"
 
 const AUTOCOMPLETE_ROWS = FOOTER_MENU_ROWS
 
+/** TEXTAREA_MIN_ROWS — documented for Open MAGO Kit API/type reference. */
 export const TEXTAREA_MIN_ROWS = 1
 const TEXTAREA_MAX_ROWS = 6
+/** PROMPT_MAX_ROWS — documented for Open MAGO Kit API/type reference. */
 export const PROMPT_MAX_ROWS = TEXTAREA_MAX_ROWS + AUTOCOMPLETE_ROWS
 
+/** footerPromptLayout — documented for Open MAGO Kit API/type reference. */
 export function footerPromptLayout(
   height: number,
   lines = TEXTAREA_MIN_ROWS,
@@ -141,6 +150,7 @@ type PromptInput = {
   onStatus: (text: string) => void
 }
 
+/** PromptState — documented for Open MAGO Kit API/type reference. */
 export type PromptState = {
   placeholder: Accessor<StyledText | string>
   shell: Accessor<boolean>
@@ -189,6 +199,7 @@ function parseSlashCommand(text: string, commands: RunCommand[] | undefined) {
   }
 }
 
+/** selectedCommand — documented for Open MAGO Kit API/type reference. */
 export function selectedCommand(text: string, command: RunPrompt["command"]) {
   if (!command) {
     return
@@ -206,6 +217,7 @@ export function selectedCommand(text: string, command: RunPrompt["command"]) {
   }
 }
 
+/** RunPromptBody — documented for Open MAGO Kit API/type reference. */
 export function RunPromptBody(props: {
   theme: () => RunFooterTheme
   background: () => ColorInput
@@ -336,6 +348,7 @@ export function RunPromptBody(props: {
   )
 }
 
+/** createPromptState — documented for Open MAGO Kit API/type reference. */
 export function createPromptState(input: PromptInput): PromptState {
   const renderer = useRenderer()
   const term = useTerminalDimensions()

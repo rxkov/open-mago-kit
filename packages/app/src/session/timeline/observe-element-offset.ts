@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/observe-element-offset.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { observeElementOffset, type Virtualizer } from "@tanstack/solid-virtual"
 import {
   createReconnectState,
@@ -8,6 +14,7 @@ import {
   type ReconnectEvent,
 } from "./reconnect-machine"
 
+/** observeElementOffsetReconnectAware — documented for Open MAGO Kit API/type reference. */
 export function observeElementOffsetReconnectAware<TScrollElement extends Element, TItemElement extends Element>(
   instance: Virtualizer<TScrollElement, TItemElement>,
   callback: (offset: number, isScrolling: boolean) => void,

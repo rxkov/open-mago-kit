@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/servers/connect/machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   CAMERA_PROBE_TIMEOUT_MS,

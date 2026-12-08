@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/preparing-composer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, on, onCleanup } from "solid-js"
 import { makeEventListener } from "@solid-primitives/event-listener"
 import { ComposerEditor } from "@/composer/editor/editor"
@@ -7,6 +13,7 @@ import { promptLength } from "@/composer/prompt-parts"
 import type { PendingSession } from "@/shell/tabs/tabs"
 import { isTitlebarTabLink, useComposerFocus } from "./composer/focus"
 
+/** PreparingComposer — documented for Open MAGO Kit API/type reference. */
 export function PreparingComposer(props: { sessionID: string; pending: PendingSession }) {
   const focus = useComposerFocus(props.sessionID)
   const [element, setElement] = createSignal<HTMLElement>()

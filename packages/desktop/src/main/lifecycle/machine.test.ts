@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/lifecycle/machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Scope } from "@opencode/plugin/gui/host"
 import {

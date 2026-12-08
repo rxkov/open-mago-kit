@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/motion-tuning.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { DurationOptions } from "./motion"
 
 // Live motion settings for developer mode. Each surface registers knobs under the area of the app it belongs to
@@ -28,11 +34,13 @@ type Knob<Kind extends string, Value> = {
 /** The presets every spring offers, all without bounce. A spring ships Snappy unless it names another. */
 export const motionPresets = { snappy: "Snappy", smooth: "Smooth", calm: "Calm" } as const
 
+/** MotionPreset — documented for Open MAGO Kit API/type reference. */
 export type MotionPreset = keyof typeof motionPresets
 
 /** A CSS `cubic-bezier(x1, y1, x2, y2)`. */
 export type Bezier = [number, number, number, number]
 
+/** MotionKnob — documented for Open MAGO Kit API/type reference. */
 export type MotionKnob =
   | (Knob<"spring", DurationOptions> & { presets: Record<MotionPreset, DurationOptions> })
   | Knob<"easing", Bezier>
@@ -41,6 +49,7 @@ export type MotionKnob =
   | (Knob<"number", number> & { min: number; max: number; step: number; unit?: string })
   | (Knob<"choice", string> & { options: readonly [string, ...string[]]; labels: Record<string, string> })
 
+/** MotionAction — documented for Open MAGO Kit API/type reference. */
 export type MotionAction = { id: string; label: string; group: string; subsection?: string; run: () => void }
 
 type Meta = {
@@ -65,6 +74,7 @@ const listeners = new Set<() => void>()
 // Saved as numbers only: `<id>.duration` and `<id>.bounce` for springs, `<id>.0`…`<id>.3` for easings, 0 or 1 for toggles, the option's index for choices.
 const saved = load()
 
+/** motionTuning — documented for Open MAGO Kit API/type reference. */
 export const motionTuning = {
   /** The spring to run now: its tuned duration scaled by the global speed and slow motion. */
   spring(id: string, meta: Meta & { presets: Record<MotionPreset, DurationOptions>; shipped?: MotionPreset }) {
@@ -257,6 +267,7 @@ const slow = register({
   value: number("slow", 0) === 1,
 })
 
+/** motionGlobals — documented for Open MAGO Kit API/type reference. */
 export const motionGlobals = { speed, slow }
 
 /** How many times longer motion takes than tuned, from the global speed and slow motion. */

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/settings-pages.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo } from "solid-js"
 import { SettingsPage } from "@opencode/plugin/gui"
 import { usePluginHost } from "./host"

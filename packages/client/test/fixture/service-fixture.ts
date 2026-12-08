@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/test/fixture/service-fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { mkdtemp, rename, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
@@ -6,10 +12,14 @@ import { waitForExit } from "./service-timing"
 
 // Windows has no catchable SIGTERM: process.kill ends the target at once with exit code 1, so the
 // service's SIGTERM handler (record the signal, unregister a lingering server, exit 0) runs only on POSIX.
+/** catchesSigterm — documented for Open MAGO Kit API/type reference. */
 export const catchesSigterm = process.platform !== "win32"
+/** stopSignal — documented for Open MAGO Kit API/type reference. */
 export const stopSignal = catchesSigterm ? "SIGTERM" : undefined
+/** stoppedExitCode — documented for Open MAGO Kit API/type reference. */
 export const stoppedExitCode = catchesSigterm ? 0 : 1
 
+/** serviceFixture — documented for Open MAGO Kit API/type reference. */
 export async function serviceFixture() {
   const directory = await mkdtemp(join(tmpdir(), "opencode-client-service-"))
   const registration = join(directory, "service.json")
@@ -108,6 +118,7 @@ export async function serviceFixture() {
 // The service listens on an ephemeral port. Once it stops, any process may reuse that port for an outgoing connection
 // (Windows hands them out from 49152 up, and other suites run alongside), so binding it again proves nothing. What the
 // tests need is that nothing accepts connections there anymore.
+/** expectNotListening — documented for Open MAGO Kit API/type reference. */
 export async function expectNotListening(url: string) {
   const outcome = await fetch(url).then(
     (response) => `listening (${response.status})`,

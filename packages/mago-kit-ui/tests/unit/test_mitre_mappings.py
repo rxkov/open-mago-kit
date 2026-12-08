@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_mitre_mappings.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from core.mitre import MITRE
 
 

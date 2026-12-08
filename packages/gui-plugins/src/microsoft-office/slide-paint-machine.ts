@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/slide-paint-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { VectorRequest } from "./slide-protocol"
 
 /** How long one slide paint may take, its wait behind other slides included, before the slide shows its notice. */
@@ -23,6 +29,7 @@ export type SlidePaintState =
   | { readonly status: "active"; readonly issued: number; readonly slides: ReadonlyMap<number, SlideSlotState> }
   | { readonly status: "disposed" }
 
+/** SlidePaintEvent — documented for Open MAGO Kit API/type reference. */
 export type SlidePaintEvent =
   /** The column asked to paint a slide at a new scale; the slot takes `issued + 1` as its attempt. */
   | { readonly type: "paint.started"; readonly index: number; readonly density: number }
@@ -43,6 +50,7 @@ export type SlidePaintEvent =
   | { readonly type: "vectors.failed"; readonly index: number; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** SlidePaintEffect — documented for Open MAGO Kit API/type reference. */
 export type SlidePaintEffect =
   | {
       readonly type: "request-paint"
@@ -64,8 +72,10 @@ export type SlidePaintEffect =
       readonly vectors: readonly VectorRequest[]
     }
 
+/** SlidePaintTransition — documented for Open MAGO Kit API/type reference. */
 export type SlidePaintTransition = { readonly state: SlidePaintState; readonly effects: readonly SlidePaintEffect[] }
 
+/** INITIAL_SLIDE_PAINT_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_SLIDE_PAINT_STATE: SlidePaintState = Object.freeze({
   status: "active",
   issued: 0,
@@ -76,6 +86,7 @@ const DISPOSED: SlidePaintState = Object.freeze({ status: "disposed" })
 
 const NONE: readonly SlidePaintEffect[] = []
 
+/** transitionSlidePaint — documented for Open MAGO Kit API/type reference. */
 export function transitionSlidePaint(state: SlidePaintState, event: SlidePaintEvent): SlidePaintTransition {
   if (state.status === "disposed")
     return { state, effects: event.type === "pass.succeeded" ? [{ type: "close-bitmap", bitmap: event.bitmap }] : NONE }
@@ -251,17 +262,21 @@ export type VectorRasterEvent = {
   readonly bitmap: ImageBitmap | undefined
 }
 
+/** VectorRasterEffect — documented for Open MAGO Kit API/type reference. */
 export type VectorRasterEffect = { readonly type: "close-bitmap"; readonly bitmap: ImageBitmap }
 
+/** VectorRasterTransition — documented for Open MAGO Kit API/type reference. */
 export type VectorRasterTransition = {
   readonly state: VectorRasterState
   readonly effects: readonly VectorRasterEffect[]
 }
 
+/** UNRASTERIZED_VECTOR — documented for Open MAGO Kit API/type reference. */
 export const UNRASTERIZED_VECTOR: VectorRasterState = Object.freeze({ status: "unrasterized" })
 
 const NO_RASTER_EFFECTS: readonly VectorRasterEffect[] = []
 
+/** transitionVectorRaster — documented for Open MAGO Kit API/type reference. */
 export function transitionVectorRaster(state: VectorRasterState, event: VectorRasterEvent): VectorRasterTransition {
   const bitmap = event.bitmap
   const target = event.size ?? "intrinsic"

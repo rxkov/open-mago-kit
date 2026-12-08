@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/services/updater.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Global } from "@opencode/util/global"
 import { AppProcess } from "@opencode/util/process"
 import { EffectFlock } from "@opencode/util/effect-flock"
@@ -11,12 +17,17 @@ import { RetainedImage } from "./retained-image"
 import { action, parseReleaseVersion, type Policy } from "./updater-action"
 import { errorMessage } from "../util/error"
 
+/** methods — documented for Open MAGO Kit API/type reference. */
 export const methods = ["curl", "npm", "pnpm", "bun", "yarn", "vp", "brew", "winget"] as const
 
+/** Method — documented for Open MAGO Kit API/type reference. */
 export type Method = (typeof methods)[number]
+/** RunResult — documented for Open MAGO Kit API/type reference. */
 export type RunResult = { readonly type: "available" | "installed"; readonly version: string }
+/** CheckResult — documented for Open MAGO Kit API/type reference. */
 export type CheckResult = RunResult | { readonly type: "unavailable"; readonly message: string }
 
+/** UpgradeError — documented for Open MAGO Kit API/type reference. */
 export class UpgradeError extends Error {
   readonly title: string
   readonly detail: string
@@ -108,6 +119,7 @@ function resultDetail(result: { code: number; stdout: string; stderr: string }) 
   )
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly run: (onInstall?: (version: string) => void) => Effect.Effect<RunResult | undefined>
   readonly check: () => Effect.Effect<CheckResult | undefined, Error>
@@ -122,8 +134,10 @@ export interface Interface {
   ) => { readonly command: ReadonlyArray<string>; readonly run: Effect.Effect<void, Error> } | undefined
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/cli/Updater") {}
 
+/** decodePolicy — documented for Open MAGO Kit API/type reference. */
 export function decodePolicy(text: string): Policy | undefined {
   // The CLI only projects this host-level preference instead of initializing
   // the location-scoped server configuration graph.
@@ -707,7 +721,9 @@ const make = Effect.gen(function* () {
   return Service.of({ run, check, apply, method, managed, latest, upgrade, removal })
 })
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(Service, make)
 
 export * as Updater from "./updater"
+/** Action — documented for Open MAGO Kit API/type reference. */
 export { action, type Action, type Policy } from "./updater-action"

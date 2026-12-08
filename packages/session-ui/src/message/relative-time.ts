@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/message/relative-time.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, onCleanup } from "solid-js"
 
 const MINUTE = 60_000
@@ -6,6 +12,7 @@ const HOUR = 60 * MINUTE
 
 const DAY = 24 * HOUR
 
+/** relativeTime — documented for Open MAGO Kit API/type reference. */
 export function relativeTime(created: number, now: number) {
   const elapsed = Math.max(0, now - created)
 
@@ -27,6 +34,7 @@ let subscribers = 0
 let timer: ReturnType<typeof setInterval> | undefined
 
 // One shared clock for every relative timestamp on screen; it only ticks while one is mounted.
+/** useNow — documented for Open MAGO Kit API/type reference. */
 export function useNow() {
   subscribers++
 

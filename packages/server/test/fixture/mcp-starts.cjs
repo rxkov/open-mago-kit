@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/fixture/mcp-starts.cjs
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 const fs = require("node:fs")
 const readline = require("node:readline")
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/turn-diff-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileDiffInfo } from "@opencode/client/promise"
 import type { TurnDiffState } from "@opencode/session-ui/context"
 
@@ -18,6 +24,7 @@ export type TurnDiffCacheState =
   | { readonly status: "active"; readonly attempts: number; readonly entries: ReadonlyMap<string, TurnDiffEntry> }
   | { readonly status: "disposed" }
 
+/** TurnDiffCacheEvent — documented for Open MAGO Kit API/type reference. */
 export type TurnDiffCacheEvent =
   | { readonly type: "load.requested"; readonly key: string }
   | {
@@ -30,12 +37,14 @@ export type TurnDiffCacheEvent =
   | { readonly type: "load.timed-out"; readonly key: string; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** TurnDiffCacheEffect — documented for Open MAGO Kit API/type reference. */
 export type TurnDiffCacheEffect =
   /** Starts the request, bounded by `timeoutMs`. */
   | { readonly type: "fetch"; readonly key: string; readonly attempt: number; readonly timeoutMs: number }
   /** Aborts the attempt's request, if still running, and clears its timer. */
   | { readonly type: "cancel"; readonly attempt: number }
 
+/** TurnDiffCacheTransition — documented for Open MAGO Kit API/type reference. */
 export type TurnDiffCacheTransition = {
   readonly state: TurnDiffCacheState
   readonly effects: readonly TurnDiffCacheEffect[]
@@ -49,12 +58,15 @@ const FAILED_ENTRY: TurnDiffEntry = Object.freeze({ status: "failed" })
 
 const NO_EFFECTS: readonly TurnDiffCacheEffect[] = Object.freeze([])
 
+/** DISPOSED_TURN_DIFF_CACHE_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_TURN_DIFF_CACHE_STATE: TurnDiffCacheState = Object.freeze({ status: "disposed" })
 
+/** createTurnDiffCacheState — documented for Open MAGO Kit API/type reference. */
 export function createTurnDiffCacheState(): TurnDiffCacheState {
   return { status: "active", attempts: 0, entries: new Map() }
 }
 
+/** transitionTurnDiffCache — documented for Open MAGO Kit API/type reference. */
 export function transitionTurnDiffCache(state: TurnDiffCacheState, event: TurnDiffCacheEvent): TurnDiffCacheTransition {
   if (state.status === "disposed") return { state, effects: NO_EFFECTS }
 

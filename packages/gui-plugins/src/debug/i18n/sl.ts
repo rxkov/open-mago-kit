@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/sl.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "Preklopi vrstico za razhroščevanje",
   providerAriaLabel: "Diagnostika učinkovitosti ponudnika",

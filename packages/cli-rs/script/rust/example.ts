@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/rust/example.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A sample value of a schema representation, for the operations' table-driven test (`typed-client`): every field set
 // where the depth allows, so a request built from it exercises the path, the query's brackets and the body, and the
 // first member of a union. Not a fuzzer: one value per type, the same on every run.
@@ -11,6 +17,7 @@ const OPTIONAL_DEPTH = 4
 /** Past this depth a value is `undefined`, which leaves an optional field out, so a recursive type ends. */
 const MAX_DEPTH = 8
 
+/** example — documented for Open MAGO Kit API/type reference. */
 export function example(types: Types, r: R, depth = 0): unknown {
   if (depth > MAX_DEPTH) return undefined
   const resolved = types.deref(r)

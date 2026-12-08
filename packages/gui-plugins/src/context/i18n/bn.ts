@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/context/i18n/bn.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "প্রসঙ্গ",
   "mobile.title": "ব্যবহার",

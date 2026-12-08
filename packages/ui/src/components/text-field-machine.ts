@@ -1,8 +1,15 @@
+/**
+ * @file packages/ui/src/components/text-field-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const TEXT_FIELD_COPIED_MS = 2_000
 
 /** A clipboard write that never settles gives up, so the button can copy again. */
 export const TEXT_FIELD_COPY_TIMEOUT_MS = 2_000
 
+/** TextFieldCopyKind — documented for Open MAGO Kit API/type reference. */
 export type TextFieldCopyKind = "clipboard" | "link"
 
 /**
@@ -16,6 +23,7 @@ export type TextFieldCopyState =
   | { readonly status: "copied"; readonly attempt: number }
   | { readonly status: "disposed" }
 
+/** TextFieldCopyEvent — documented for Open MAGO Kit API/type reference. */
 export type TextFieldCopyEvent =
   | { readonly type: "copy.requested"; readonly value: string; readonly enabled: boolean }
   | { readonly type: "copy.succeeded"; readonly attempt: number }
@@ -24,16 +32,19 @@ export type TextFieldCopyEvent =
   | { readonly type: "reset.elapsed"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** TextFieldCopyEffect — documented for Open MAGO Kit API/type reference. */
 export type TextFieldCopyEffect =
   | { readonly type: "clipboard.write"; readonly attempt: number; readonly value: string; readonly timeoutMs: number }
   | { readonly type: "reset.schedule"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "timer.clear" }
 
+/** TextFieldCopyTransition — documented for Open MAGO Kit API/type reference. */
 export type TextFieldCopyTransition = {
   readonly state: TextFieldCopyState
   readonly effects: readonly TextFieldCopyEffect[]
 }
 
+/** INITIAL_TEXT_FIELD_COPY_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_TEXT_FIELD_COPY_STATE: TextFieldCopyState = Object.freeze({ status: "idle", issued: 0 })
 
 const NO_EFFECTS: readonly TextFieldCopyEffect[] = Object.freeze([])
@@ -42,6 +53,7 @@ const TIMER_CLEAR: TextFieldCopyEffect = Object.freeze({ type: "timer.clear" })
 
 const DISPOSED: TextFieldCopyState = Object.freeze({ status: "disposed" })
 
+/** transitionTextFieldCopy — documented for Open MAGO Kit API/type reference. */
 export function transitionTextFieldCopy(state: TextFieldCopyState, event: TextFieldCopyEvent): TextFieldCopyTransition {
   if (state.status === "disposed") return { state, effects: NO_EFFECTS }
 
@@ -81,10 +93,12 @@ export function transitionTextFieldCopy(state: TextFieldCopyState, event: TextFi
   return { state, effects: NO_EFFECTS }
 }
 
+/** selectTextFieldCopied — documented for Open MAGO Kit API/type reference. */
 export function selectTextFieldCopied(state: TextFieldCopyState) {
   return state.status === "copied" || (state.status === "copying" && state.keepCopied)
 }
 
+/** selectTextFieldCopyLabelKey — documented for Open MAGO Kit API/type reference. */
 export function selectTextFieldCopyLabelKey(state: TextFieldCopyState, kind: TextFieldCopyKind | undefined) {
   if (selectTextFieldCopied(state)) return "ui.textField.copied"
 
@@ -93,6 +107,7 @@ export function selectTextFieldCopyLabelKey(state: TextFieldCopyState, kind: Tex
   return "ui.textField.copyToClipboard"
 }
 
+/** selectTextFieldCopyIcon — documented for Open MAGO Kit API/type reference. */
 export function selectTextFieldCopyIcon(state: TextFieldCopyState, kind: TextFieldCopyKind | undefined) {
   if (selectTextFieldCopied(state)) return "check"
 

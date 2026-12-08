@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/openai-responses.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { Base64 } from "effect/encoding"
 import { Headers } from "effect/http"
@@ -24,20 +30,28 @@ const ADAPTER = "openai-responses"
 const NAME = "OpenAI Responses"
 const WEBSOCKET_PROTOCOL_HEADER = "responses_websockets=2026-02-06"
 const WEBSOCKET_ROTATE_AFTER_MS = 55 * 60 * 1000
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.openai.com/v1"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = OpenResponses.PATH
 
+/** ContextManagement — documented for Open MAGO Kit API/type reference. */
 export const ContextManagement = Schema.Array(
   Schema.Struct({
     type: Schema.Literal("compaction"),
     compactThreshold: Schema.optional(Schema.Int.check(Schema.isGreaterThan(0))),
   }),
 )
+/** ContextManagement — documented for Open MAGO Kit API/type reference. */
 export type ContextManagement = typeof ContextManagement.Type
 
+/** ReasoningMode — documented for Open MAGO Kit API/type reference. */
 export const ReasoningMode = ProviderShared.knownString<"standard" | "pro">()
+/** ReasoningMode — documented for Open MAGO Kit API/type reference. */
 export type ReasoningMode = typeof ReasoningMode.Type
+/** ReasoningContext — documented for Open MAGO Kit API/type reference. */
 export const ReasoningContext = ProviderShared.knownString<"auto" | "current_turn" | "all_turns">()
+/** ReasoningContext — documented for Open MAGO Kit API/type reference. */
 export type ReasoningContext = typeof ReasoningContext.Type
 
 const ReasoningOptions = Schema.Struct({
@@ -147,6 +161,7 @@ const OpenAIResponsesBody = Schema.Struct({
   ...OpenAIResponsesCoreFields,
   stream: Schema.Literal(true),
 })
+/** OpenAIResponsesBody — documented for Open MAGO Kit API/type reference. */
 export type OpenAIResponsesBody = Schema.Schema.Type<typeof OpenAIResponsesBody>
 
 /** Request control, never conversation content. */
@@ -392,6 +407,7 @@ const HOSTED_TOOLS = {
   image_generation_call: { name: "image_generation", input: () => ({}), result: hostedToolResult },
 } as const satisfies ResponsesHostedTools.Definitions
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = Protocol.make({
   id: ADAPTER,
   body: {
@@ -412,8 +428,11 @@ export const protocol = Protocol.make({
 const endpoint = Endpoint.path<OpenAIResponsesBody>(PATH, { baseURL: DEFAULT_BASE_URL })
 const auth = Auth.none
 
+/** httpTransport — documented for Open MAGO Kit API/type reference. */
 export const httpTransport = HttpTransport.sseJson.with<OpenAIResponsesBody>()
+/** channelTransport — documented for Open MAGO Kit API/type reference. */
 export const channelTransport = OpenResponsesChannel.transport<OpenAIResponsesBody>
+/** transport — documented for Open MAGO Kit API/type reference. */
 export const transport = channelTransport({
   id: ADAPTER,
   name: NAME,
@@ -421,6 +440,7 @@ export const transport = channelTransport({
   headers: (headers) => Headers.set(headers, "openai-beta", headers["openai-beta"] ?? WEBSOCKET_PROTOCOL_HEADER),
 })
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export const route = Route.make({
   compact: {
     endpoint: ResponsesCompaction.make(adapter, (request) => {

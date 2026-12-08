@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/prompt/btw.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/plugin/tui"
 import { TextAttributes, type ScrollBoxRenderable } from "@opentui/core"
 import { useKeyboard, useTerminalDimensions } from "@opentui/solid"
@@ -86,6 +92,7 @@ export default Plugin.define({
   },
 })
 
+/** Answer — documented for Open MAGO Kit API/type reference. */
 export function Answer(props: {
   question: string
   answer: string

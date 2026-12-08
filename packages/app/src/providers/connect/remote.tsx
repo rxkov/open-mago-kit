@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/src/providers/connect/remote.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ServerConnection, serverName } from "@/runtime/server/registry"
 
+/** authServerName — documented for Open MAGO Kit API/type reference. */
 export function authServerName(server: ServerConnection.Any) {
   if (ServerConnection.builtin(server)) return undefined
 

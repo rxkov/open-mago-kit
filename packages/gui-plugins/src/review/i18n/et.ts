@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/et.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "Ülevaade",
   "tab.count.one": "{{count}} faili muudetud",

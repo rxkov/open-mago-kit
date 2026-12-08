@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.2/slash.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `/` lists mini's built-ins and the server's commands; a query filters them; Escape removes the typed trigger;
 // Enter on a command sends it with `session.command`; `/compact` cannot be queued.
 import { definePty } from "../../pty/run"

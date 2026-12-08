@@ -1,12 +1,21 @@
+/**
+ * @file packages/session-ui/src/timeline-next/events.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistantTool, SessionMessageInfo } from "@opencode/client/promise"
 import { Option, Schema } from "effect"
 import { currentToolInput, currentToolMetadata } from "../message/current-tool-state"
 import { toolRule } from "./rules"
 
+/** TimelineEventKind — documented for Open MAGO Kit API/type reference. */
 export type TimelineEventKind = "subagent" | "shell"
 
+/** TimelineEventVerb — documented for Open MAGO Kit API/type reference. */
 export type TimelineEventVerb = "started" | "ran" | "finished" | "stopped"
 
+/** TimelineEvent — documented for Open MAGO Kit API/type reference. */
 export type TimelineEvent = {
   verb: TimelineEventVerb | "updated"
   kind: TimelineEventKind

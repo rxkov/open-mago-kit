@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/src/solid/data.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Client data layer: apply server events and cache API reads into a Solid store.
 // Prefer straightforward projection. Invalidated reads revalidate serially so an older
 // response cannot commit after its replacement. Reconnect invalidates cached reads;
@@ -58,6 +64,7 @@ import { createStore, produce, reconcile } from "solid-js/store"
 import type { SessionInbox } from "@opencode/schema/session-inbox"
 import { batch, createEffect, createMemo, createSignal, onCleanup } from "solid-js"
 
+/** DataSessionStatus — documented for Open MAGO Kit API/type reference. */
 export type DataSessionStatus = "idle" | "running"
 /**
  * Where a pending user prompt stands relative to the runner: `starting` is promoted at the next idle boundary,
@@ -67,6 +74,7 @@ export type DataSessionStatus = "idle" | "running"
 export type DataPendingStatus = "starting" | "steering" | "stranded" | "queued"
 type OpenCodeEventMap = { [Type in OpenCodeEvent["type"]]: Extract<OpenCodeEvent, { type: Type }> }
 
+/** CreateDataInput — documented for Open MAGO Kit API/type reference. */
 export type CreateDataInput = {
   readonly api: () => OpenCodeClient
   readonly directory: string
@@ -97,11 +105,13 @@ const messagePageLimit = 20
 // short gap costs one small page, and the longest gap that is closed costs three requests.
 const bridgePageLimits = [20, 40, 140]
 // Trailing window for event bursts that each ask for the same refetch.
+/** settleMs — documented for Open MAGO Kit API/type reference. */
 export const settleMs = 150
 
 // Global MCP elicitations temporarily use "global" instead of a real session ID, so the
 // server cannot recover their Location when settling them. Preserve the event Location
 // until MCP elicitations carry session ownership.
+/** FormWithLocation — documented for Open MAGO Kit API/type reference. */
 export type FormWithLocation = FormInfo & { readonly location?: LocationRef }
 type ShellWithLocation = ShellInfo & { readonly location: LocationRef }
 
@@ -159,6 +169,7 @@ type Store = {
   jobTree: Record<string, Record<string, true>>
 }
 
+/** locationKey — documented for Open MAGO Kit API/type reference. */
 export function locationKey(location: LocationRef) {
   return JSON.stringify([location.directory, location.workspaceID])
 }
@@ -335,6 +346,7 @@ const CHILD_PAGE = 200
 const SEQUENCE_HANDOFF_MS = 250
 const DELETED_SESSION_LIMIT = 512
 
+/** createData — documented for Open MAGO Kit API/type reference. */
 export function createData(config: CreateDataInput) {
   const api = config.api
   let disposed = false
@@ -2529,6 +2541,7 @@ export function createData(config: CreateDataInput) {
   return result
 }
 
+/** Data — documented for Open MAGO Kit API/type reference. */
 export type Data = ReturnType<typeof createData>
 
 // 404 is a declared status, so the client parses its body as a tagged error and fails on the old server's empty,

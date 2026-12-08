@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/usage/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { UsageLimitsInfo } from "@opencode/client/promise"
 
 /** How long one load of the usage limits may run before the dialog offers Try again. */
@@ -27,6 +33,7 @@ export type UsageDialogState =
   | { readonly status: "failed"; readonly issued: number; readonly key: string }
   | { readonly status: "disposed" }
 
+/** UsageDialogEvent — documented for Open MAGO Kit API/type reference. */
 export type UsageDialogEvent =
   /** The dialog moved to another location; `cached` is what the cache holds for it. */
   | { readonly type: "location.changed"; readonly key: string; readonly cached: UsageLimitsInfo | null | undefined }
@@ -38,14 +45,17 @@ export type UsageDialogEvent =
   | { readonly type: "retry" }
   | { readonly type: "disposed" }
 
+/** UsageDialogEffect — documented for Open MAGO Kit API/type reference. */
 export type UsageDialogEffect =
   /** Invalidates and loads the location's limits. */
   | { readonly type: "sync"; readonly attempt: number; readonly key: string }
   | { readonly type: "timer.start"; readonly attempt: number; readonly timeoutMs: number }
   | { readonly type: "timer.stop" }
 
+/** UsageDialogTransition — documented for Open MAGO Kit API/type reference. */
 export type UsageDialogTransition = { readonly state: UsageDialogState; readonly effects: readonly UsageDialogEffect[] }
 
+/** UsageDialogView — documented for Open MAGO Kit API/type reference. */
 export type UsageDialogView =
   | { readonly status: "loading" }
   | { readonly status: "ready"; readonly info: UsageLimitsInfo; readonly refreshing: boolean }
@@ -54,6 +64,7 @@ export type UsageDialogView =
 
 const NONE: readonly UsageDialogEffect[] = []
 
+/** startUsageDialog — documented for Open MAGO Kit API/type reference. */
 export function startUsageDialog(input: {
   key: string
   cached: UsageLimitsInfo | null | undefined
@@ -61,6 +72,7 @@ export function startUsageDialog(input: {
   return load({ issued: 0, key: input.key, cached: input.cached })
 }
 
+/** transitionUsageDialog — documented for Open MAGO Kit API/type reference. */
 export function transitionUsageDialog(state: UsageDialogState, event: UsageDialogEvent): UsageDialogTransition {
   if (state.status === "disposed") return { state, effects: NONE }
 
@@ -105,6 +117,7 @@ export function transitionUsageDialog(state: UsageDialogState, event: UsageDialo
   return { state: { status: "ready", issued: state.issued, key: state.key, info: event.outcome.info }, effects: stop }
 }
 
+/** selectUsageDialogView — documented for Open MAGO Kit API/type reference. */
 export function selectUsageDialogView(state: UsageDialogState): UsageDialogView {
   if (state.status === "refreshing") return { status: "ready", info: state.info, refreshing: true }
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/motion-tuning.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, test } from "bun:test"
 import { motionGlobals, motionTuning } from "./motion-tuning"
 

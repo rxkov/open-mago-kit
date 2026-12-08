@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/tool-input-repair.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ToolInputRepairPlugin from "./tool-input-repair.js"
 
 import { ToolFailure } from "@opencode/ai/effect"
@@ -28,6 +34,7 @@ const aliases = new Map([
   ["Bash", "shell"],
 ])
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.tool.input.repair",
   effect: (ctx) =>

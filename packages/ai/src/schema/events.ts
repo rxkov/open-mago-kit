@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/schema/events.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { LLM } from "@opencode/schema/llm"
 import { ContentBlockID, ToolCallID } from "./ids.js"
@@ -13,7 +19,9 @@ import {
 import { ProviderMetadata } from "./options.js"
 import { Media } from "../media.js"
 
+/** FinishReason — documented for Open MAGO Kit API/type reference. */
 export const FinishReason = LLM.FinishReason
+/** FinishReason — documented for Open MAGO Kit API/type reference. */
 export type FinishReason = Schema.Schema.Type<typeof FinishReason>
 
 /**
@@ -94,6 +102,7 @@ export class Usage extends Schema.Class<Usage>("AI.Usage")({
   }
 }
 
+/** UsageInput — documented for Open MAGO Kit API/type reference. */
 export type UsageInput = Usage | ConstructorParameters<typeof Usage>[0]
 
 /**
@@ -115,6 +124,7 @@ export const MediaUsage = Schema.Union([
 ])
   .pipe(Schema.toTaggedUnion("type"))
   .annotate({ identifier: "AI.MediaUsage" })
+/** MediaUsage — documented for Open MAGO Kit API/type reference. */
 export type MediaUsage = Schema.Schema.Type<typeof MediaUsage>
 
 /** Token usage from a provider's counts. A usage object without any count is no usage, so it returns undefined. */
@@ -149,27 +159,34 @@ export class CompactionCheckpointResponse extends Schema.Class<CompactionCheckpo
   usage: Schema.optional(Usage),
 }) {}
 
+/** StepStart — documented for Open MAGO Kit API/type reference. */
 export const StepStart = Schema.Struct({
   type: Schema.tag("step-start"),
   index: Schema.Number,
 }).annotate({ identifier: "LLM.Event.StepStart" })
+/** StepStart — documented for Open MAGO Kit API/type reference. */
 export type StepStart = Schema.Schema.Type<typeof StepStart>
 
+/** TextStart — documented for Open MAGO Kit API/type reference. */
 export const TextStart = Schema.Struct({
   type: Schema.tag("text-start"),
   id: ContentBlockID,
   providerMetadata: Schema.optional(ProviderMetadata),
 }).annotate({ identifier: "LLM.Event.TextStart" })
+/** TextStart — documented for Open MAGO Kit API/type reference. */
 export type TextStart = Schema.Schema.Type<typeof TextStart>
 
+/** TextDelta — documented for Open MAGO Kit API/type reference. */
 export const TextDelta = Schema.Struct({
   type: Schema.tag("text-delta"),
   id: ContentBlockID,
   text: Schema.String,
   providerMetadata: Schema.optional(ProviderMetadata),
 }).annotate({ identifier: "LLM.Event.TextDelta" })
+/** TextDelta — documented for Open MAGO Kit API/type reference. */
 export type TextDelta = Schema.Schema.Type<typeof TextDelta>
 
+/** TextEnd — documented for Open MAGO Kit API/type reference. */
 export const TextEnd = Schema.Struct({
   type: Schema.tag("text-end"),
   id: ContentBlockID,
@@ -177,23 +194,29 @@ export const TextEnd = Schema.Struct({
   text: Schema.optional(Schema.String),
   providerMetadata: Schema.optional(ProviderMetadata),
 }).annotate({ identifier: "LLM.Event.TextEnd" })
+/** TextEnd — documented for Open MAGO Kit API/type reference. */
 export type TextEnd = Schema.Schema.Type<typeof TextEnd>
 
+/** ReasoningStart — documented for Open MAGO Kit API/type reference. */
 export const ReasoningStart = Schema.Struct({
   type: Schema.tag("reasoning-start"),
   id: ContentBlockID,
   providerMetadata: Schema.optional(ProviderMetadata),
 }).annotate({ identifier: "LLM.Event.ReasoningStart" })
+/** ReasoningStart — documented for Open MAGO Kit API/type reference. */
 export type ReasoningStart = Schema.Schema.Type<typeof ReasoningStart>
 
+/** ReasoningDelta — documented for Open MAGO Kit API/type reference. */
 export const ReasoningDelta = Schema.Struct({
   type: Schema.tag("reasoning-delta"),
   id: ContentBlockID,
   text: Schema.String,
   providerMetadata: Schema.optional(ProviderMetadata),
 }).annotate({ identifier: "LLM.Event.ReasoningDelta" })
+/** ReasoningDelta — documented for Open MAGO Kit API/type reference. */
 export type ReasoningDelta = Schema.Schema.Type<typeof ReasoningDelta>
 
+/** ReasoningEnd — documented for Open MAGO Kit API/type reference. */
 export const ReasoningEnd = Schema.Struct({
   type: Schema.tag("reasoning-end"),
   id: ContentBlockID,
@@ -201,8 +224,10 @@ export const ReasoningEnd = Schema.Struct({
   text: Schema.optional(Schema.String),
   providerMetadata: Schema.optional(ProviderMetadata),
 }).annotate({ identifier: "LLM.Event.ReasoningEnd" })
+/** ReasoningEnd — documented for Open MAGO Kit API/type reference. */
 export type ReasoningEnd = Schema.Schema.Type<typeof ReasoningEnd>
 
+/** ToolInputStart — documented for Open MAGO Kit API/type reference. */
 export const ToolInputStart = Schema.Struct({
   type: Schema.tag("tool-input-start"),
   id: ToolCallID,
@@ -211,8 +236,10 @@ export const ToolInputStart = Schema.Struct({
   providerExecuted: Schema.optional(Schema.Boolean),
   providerMetadata: Schema.optional(ProviderMetadata),
 }).annotate({ identifier: "LLM.Event.ToolInputStart" })
+/** ToolInputStart — documented for Open MAGO Kit API/type reference. */
 export type ToolInputStart = Schema.Schema.Type<typeof ToolInputStart>
 
+/** ToolInputDelta — documented for Open MAGO Kit API/type reference. */
 export const ToolInputDelta = Schema.Struct({
   type: Schema.tag("tool-input-delta"),
   id: ToolCallID,
@@ -222,8 +249,10 @@ export const ToolInputDelta = Schema.Struct({
   /** Best-effort parse of all input fragments received through this delta. */
   input: Schema.optional(Schema.Unknown),
 }).annotate({ identifier: "LLM.Event.ToolInputDelta" })
+/** ToolInputDelta — documented for Open MAGO Kit API/type reference. */
 export type ToolInputDelta = Schema.Schema.Type<typeof ToolInputDelta>
 
+/** ToolInputEnd — documented for Open MAGO Kit API/type reference. */
 export const ToolInputEnd = Schema.Struct({
   type: Schema.tag("tool-input-end"),
   id: ToolCallID,
@@ -231,6 +260,7 @@ export const ToolInputEnd = Schema.Struct({
   namespace: Schema.optional(Schema.String),
   providerMetadata: Schema.optional(ProviderMetadata),
 }).annotate({ identifier: "LLM.Event.ToolInputEnd" })
+/** ToolInputEnd — documented for Open MAGO Kit API/type reference. */
 export type ToolInputEnd = Schema.Schema.Type<typeof ToolInputEnd>
 
 /** A local tool call whose final input could not be decoded. */
@@ -241,8 +271,10 @@ export const ToolInputError = Schema.Struct({
   namespace: Schema.optional(Schema.String),
   raw: Schema.String,
 }).annotate({ identifier: "LLM.Event.ToolInputError" })
+/** ToolInputError — documented for Open MAGO Kit API/type reference. */
 export type ToolInputError = Schema.Schema.Type<typeof ToolInputError>
 
+/** ToolCall — documented for Open MAGO Kit API/type reference. */
 export const ToolCall = Schema.Struct({
   type: Schema.tag("tool-call"),
   id: ToolCallID,
@@ -252,8 +284,10 @@ export const ToolCall = Schema.Struct({
   providerExecuted: Schema.optional(Schema.Boolean),
   providerMetadata: Schema.optional(ProviderMetadata),
 }).annotate({ identifier: "LLM.Event.ToolCall" })
+/** ToolCall — documented for Open MAGO Kit API/type reference. */
 export type ToolCall = Schema.Schema.Type<typeof ToolCall>
 
+/** ToolResult — documented for Open MAGO Kit API/type reference. */
 export const ToolResult = Schema.Struct({
   type: Schema.tag("tool-result"),
   id: ToolCallID,
@@ -264,8 +298,10 @@ export const ToolResult = Schema.Struct({
   providerExecuted: Schema.optional(Schema.Boolean),
   providerMetadata: Schema.optional(ProviderMetadata),
 }).annotate({ identifier: "LLM.Event.ToolResult" })
+/** ToolResult — documented for Open MAGO Kit API/type reference. */
 export type ToolResult = Schema.Schema.Type<typeof ToolResult>
 
+/** FinishReasonDetails — documented for Open MAGO Kit API/type reference. */
 export const FinishReasonDetails = Schema.Struct({
   normalized: FinishReason,
   raw: Schema.optional(Schema.String),
@@ -274,8 +310,10 @@ export const FinishReasonDetails = Schema.Struct({
   /** The provider's human-readable reason for a content-filter finish. */
   explanation: Schema.optional(Schema.String),
 }).annotate({ identifier: "LLM.FinishReasonDetails" })
+/** FinishReasonDetails — documented for Open MAGO Kit API/type reference. */
 export type FinishReasonDetails = Schema.Schema.Type<typeof FinishReasonDetails>
 
+/** StepFinish — documented for Open MAGO Kit API/type reference. */
 export const StepFinish = Schema.Struct({
   type: Schema.tag("step-finish"),
   index: Schema.Number,
@@ -283,8 +321,10 @@ export const StepFinish = Schema.Struct({
   usage: Schema.optional(Usage),
   providerMetadata: Schema.optional(ProviderMetadata),
 }).annotate({ identifier: "LLM.Event.StepFinish" })
+/** StepFinish — documented for Open MAGO Kit API/type reference. */
 export type StepFinish = Schema.Schema.Type<typeof StepFinish>
 
+/** Finish — documented for Open MAGO Kit API/type reference. */
 export const Finish = Schema.Struct({
   type: Schema.tag("finish"),
   reason: FinishReasonDetails,
@@ -293,6 +333,7 @@ export const Finish = Schema.Struct({
   message: Schema.optional(AssistantMessage),
   providerMetadata: Schema.optional(ProviderMetadata),
 }).annotate({ identifier: "LLM.Event.Finish" })
+/** Finish — documented for Open MAGO Kit API/type reference. */
 export type Finish = Schema.Schema.Type<typeof Finish>
 
 /** A generated media asset (image, audio, …) emitted by the model as first-class output rather than a tool result. */
@@ -301,6 +342,7 @@ export const MediaEvent = Schema.Struct({
   media: Media.AssetSchema,
   providerMetadata: Schema.optional(ProviderMetadata),
 }).annotate({ identifier: "LLM.Event.Media" })
+/** MediaEvent — documented for Open MAGO Kit API/type reference. */
 export type MediaEvent = Schema.Schema.Type<typeof MediaEvent>
 
 /** One provider frame as received, emitted before the events parsed from it when the request sets `includeRaw`. */
@@ -308,6 +350,7 @@ export const RawEvent = Schema.Struct({
   type: Schema.tag("raw"),
   data: Schema.Unknown,
 }).annotate({ identifier: "LLM.Event.Raw" })
+/** RawEvent — documented for Open MAGO Kit API/type reference. */
 export type RawEvent = Schema.Schema.Type<typeof RawEvent>
 
 const llmEventTagged = Schema.Union([
@@ -403,6 +446,7 @@ export const LLMEvent = Object.assign(llmEventTagged, {
     raw: llmEventTagged.guards.raw,
   },
 })
+/** LLMEvent — documented for Open MAGO Kit API/type reference. */
 export type LLMEvent = Schema.Schema.Type<typeof llmEventTagged>
 
 /** Joins deltas per fragment, letting an authoritative end value replace that fragment's accumulated deltas. */
@@ -670,6 +714,7 @@ const reduceResponseState = (state: ResponseState, event: LLMEvent): ResponseSta
   }
 }
 
+/** LLMResponse — documented for Open MAGO Kit API/type reference. */
 export class LLMResponse extends Schema.Class<LLMResponse>("LLM.Response")({
   message: AssistantMessage,
   events: Schema.Array(LLMEvent),
@@ -697,6 +742,7 @@ export class LLMResponse extends Schema.Class<LLMResponse>("LLM.Response")({
  * A state has a single owner: `reduce` appends to the events buffer in place, so earlier states must not be reused.
  */
 export namespace ResponseFold {
+  /** State — documented for Open MAGO Kit API/type reference. */
   export type State = ResponseState
 
   /** Initial state with a fresh events buffer. */
@@ -724,6 +770,7 @@ export namespace ResponseFold {
 }
 
 export namespace LLMResponse {
+  /** Output — documented for Open MAGO Kit API/type reference. */
   export type Output = LLMResponse | { readonly events: ReadonlyArray<LLMEvent>; readonly usage?: Usage }
 
   /** Assemble a response from a collected event list, or `undefined` if it has no terminal finish. */

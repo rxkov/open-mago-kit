@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/test/credential-legacy.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Schema } from "effect"
 import { Credential } from "../src/credential.js"

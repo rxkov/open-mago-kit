@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_permissions_policy_audit.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.permissions_policy_audit import audit_permissions_policy
 
 

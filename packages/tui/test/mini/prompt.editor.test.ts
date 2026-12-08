@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/mini/prompt.editor.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { measureEditText } from "@opentui/core"
 import { realignEditorPromptParts, resolveEditorSlashValue } from "../../src/mini/prompt.editor"

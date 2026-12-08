@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/skill.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Skill } from "@opencode/core/skill"
 import { FileNotFoundError, SkillLoadError, SkillNotFoundError } from "@opencode/protocol/errors"
 import { Effect } from "effect"
@@ -5,6 +11,7 @@ import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"
 import { response } from "../location"
 
+/** SkillHandler — documented for Open MAGO Kit API/type reference. */
 export const SkillHandler = HttpApiBuilder.group(Api, "server.skill", (handlers) =>
   handlers
     .handle("skill.list", () => response(Skill.Service.use((skill) => skill.list())))

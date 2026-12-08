@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/shell-restart.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A foreground shell call across a graceful restart, through the whole app: server 1 runs the turn, prepares a
 // handoff and is torn down mid-call, server 2 recovers the command from the same process daemon and resumes the session.
 import { describe, expect } from "bun:test"

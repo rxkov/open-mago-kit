@@ -1,7 +1,14 @@
+/**
+ * @file packages/app/src/runtime/plugin/panel-menu.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo } from "solid-js"
 import { MenuItem, type SessionPanelMenuItem } from "@opencode/plugin/gui"
 import { usePluginHost } from "./host"
 
+/** SessionPanelMenuEntry — documented for Open MAGO Kit API/type reference. */
 export type SessionPanelMenuEntry = {
   readonly key: string
   readonly item: SessionPanelMenuItem

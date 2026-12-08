@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/integration.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Integration } from "@opencode/schema/integration"
 import { Location } from "@opencode/schema/location"
 import { Form } from "@opencode/schema/form"
@@ -11,6 +17,7 @@ import {
 } from "../errors.js"
 import { LocationQuery, locationQueryOpenApi } from "./location.js"
 
+/** IntegrationGroup — documented for Open MAGO Kit API/type reference. */
 export const IntegrationGroup = HttpApiGroup.make("server.integration")
   .add(
     HttpApiEndpoint.get("integration.list", "/api/integration", {

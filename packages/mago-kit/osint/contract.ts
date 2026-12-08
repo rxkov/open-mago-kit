@@ -1,3 +1,9 @@
+/**
+ * @file packages/mago-kit/osint/contract.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Osint } from "@opencode/schema/osint"
 import { Schema } from "effect"
 
@@ -10,11 +16,13 @@ export const OSINT_RECORD_STATES = ["queued", "running", "completed", "failed", 
 /** Evidence payload recorded into OSINT history. */
 export const OsintRecordRequest = Osint.Evidence
 
+/** OsintRecordRequest — documented for Open MAGO Kit API/type reference. */
 export type OsintRecordRequest = Osint.Evidence
 
 /** Input for cancelling/removing an OSINT run record by id. */
 export const OsintDropRequest = Schema.Struct({ id: Schema.String })
 
+/** OsintDropRequest — documented for Open MAGO Kit API/type reference. */
 export type OsintDropRequest = typeof OsintDropRequest.Type
 
 /** Input for executing a real OSINT module run. */
@@ -27,6 +35,7 @@ export const OsintCaptureRequest = Schema.Struct({
   source: Schema.optionalKey(Schema.String),
 })
 
+/** OsintCaptureRequest — documented for Open MAGO Kit API/type reference. */
 export type OsintCaptureRequest = typeof OsintCaptureRequest.Type
 
 /** Normalized OSINT run/output record stored in memory and shown in GUI. */
@@ -50,6 +59,7 @@ export const OsintRecord = Schema.Struct({
   recorded_by: Schema.Literal("native"),
 })
 
+/** OsintRecord — documented for Open MAGO Kit API/type reference. */
 export type OsintRecord = typeof OsintRecord.Type
 
 /** Full OSINT IPC state. */
@@ -57,6 +67,7 @@ export const OsintState = Schema.Struct({
   records: Schema.Array(OsintRecord),
 })
 
+/** OsintState — documented for Open MAGO Kit API/type reference. */
 export type OsintState = typeof OsintState.Type
 
 /** Result of an OSINT action (capture/drop/record). */
@@ -68,6 +79,7 @@ export const OsintDecision = Schema.Struct({
   recorded_by: Schema.Literal("native"),
 })
 
+/** OsintDecision — documented for Open MAGO Kit API/type reference. */
 export type OsintDecision = typeof OsintDecision.Type
 
 /** OSINT module metadata returned by the local mago-kit CLI. */
@@ -76,10 +88,12 @@ export const OsintModule = Schema.Struct({
   name: Schema.String,
   description: Schema.String,
 })
+/** OsintModule — documented for Open MAGO Kit API/type reference. */
 export type OsintModule = typeof OsintModule.Type
 
 /** Module list payload returned by IPC. */
 export const OsintModules = Schema.Struct({
   modules: Schema.Array(OsintModule),
 })
+/** OsintModules — documented for Open MAGO Kit API/type reference. */
 export type OsintModules = typeof OsintModules.Type

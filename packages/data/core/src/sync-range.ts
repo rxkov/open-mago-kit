@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/sync-range.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { startOfIsoWeek, startOfUtcDay } from "./domain/stat"
 
 const DATALAKE_INGESTION_LAG_MS = 5 * 60_000
@@ -17,6 +23,7 @@ const INCREMENTAL_LOOKBACK_MS = 2 * 3_600_000
 // touch and the latest retention cohorts. The daily history pass recomputes the rest
 // of the display window (normalization changes, retired dimension cleanup). The two
 // never share a period or cohort, so the slow history pass can run beside them.
+/** syncRange — documented for Open MAGO Kit API/type reference. */
 export function syncRange(startedAt: Date, history = false) {
   const periodEnd = new Date(Math.floor((startedAt.getTime() - DATALAKE_INGESTION_LAG_MS) / 60_000) * 60_000)
   const incrementalStart = incrementalPeriodStart(periodEnd)

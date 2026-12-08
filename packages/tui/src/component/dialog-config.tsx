@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-config.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal } from "solid-js"
 import { useConfig, useNewDesigns } from "../config"
 import { useThemes } from "../context/theme"
@@ -24,6 +30,7 @@ type Setting = {
   open?: (dialog: DialogContext) => void
 }
 
+/** settings — documented for Open MAGO Kit API/type reference. */
 export const settings: Setting[] = [
   {
     title: "Theme",
@@ -381,10 +388,12 @@ export const settings: Setting[] = [
   },
 ]
 
+/** settingID — documented for Open MAGO Kit API/type reference. */
 export function settingID(setting: Setting) {
   return setting.path.join(".")
 }
 
+/** DialogConfig — documented for Open MAGO Kit API/type reference. */
 export function DialogConfig(props: { current?: string }) {
   const config = useConfig()
   const newDesigns = useNewDesigns()

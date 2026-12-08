@@ -1,5 +1,12 @@
+/**
+ * @file packages/tui/test/mini/fixture/tool-part.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistantTool } from "@opencode/client/promise"
 
+/** canonicalToolPart — documented for Open MAGO Kit API/type reference. */
 export function canonicalToolPart(
   name: string,
   state: SessionMessageAssistantTool["state"],

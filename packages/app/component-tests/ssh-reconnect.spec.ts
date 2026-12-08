@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/ssh-reconnect.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story("settings menu reconnect retains its prompt handler across server updates", async ({ mount, page }) => {

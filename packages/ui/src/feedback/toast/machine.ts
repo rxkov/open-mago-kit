@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/feedback/toast/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type ToastRegistryEntry<O> = {
   readonly id: number
   /** Same title, description, variant, timing and action labels coalesce into one toast. */
@@ -16,6 +22,7 @@ export type ToastRegistryState<O> = {
   readonly entries: readonly ToastRegistryEntry<O>[]
 }
 
+/** ToastShownEvent — documented for Open MAGO Kit API/type reference. */
 export type ToastShownEvent<O> = {
   readonly type: "toast.shown"
   readonly key: string
@@ -26,17 +33,20 @@ export type ToastShownEvent<O> = {
   readonly topmostLiveId: number | string | undefined
 }
 
+/** ToastRegistryEvent — documented for Open MAGO Kit API/type reference. */
 export type ToastRegistryEvent<O> =
   | { readonly type: "custom.shown" }
   | ToastShownEvent<O>
   | { readonly type: "toast.released"; readonly id: number }
   | { readonly type: "toast.dismissed"; readonly id?: number }
 
+/** ToastRegistryEffect — documented for Open MAGO Kit API/type reference. */
 export type ToastRegistryEffect<O> =
   | { readonly type: "sonner.publish"; readonly id: number; readonly options: O }
   | { readonly type: "sonner.dismiss"; readonly id?: number }
   | { readonly type: "dom.pulse"; readonly id: number }
 
+/** ToastRegistryTransition — documented for Open MAGO Kit API/type reference. */
 export type ToastRegistryTransition<O> = {
   readonly state: ToastRegistryState<O>
   /** The toast a `toast.shown` event showed. */
@@ -44,18 +54,22 @@ export type ToastRegistryTransition<O> = {
   readonly effects: readonly ToastRegistryEffect<O>[]
 }
 
+/** createToastRegistryState — documented for Open MAGO Kit API/type reference. */
 export function createToastRegistryState<O>(): ToastRegistryState<O> {
   return { nextId: 0, entries: [] }
 }
 
+/** transitionToastRegistry — documented for Open MAGO Kit API/type reference. */
 export function transitionToastRegistry<O>(
   state: ToastRegistryState<O>,
   event: ToastShownEvent<O>,
 ): ToastRegistryTransition<O> & { readonly id: number }
+/** transitionToastRegistry — documented for Open MAGO Kit API/type reference. */
 export function transitionToastRegistry<O>(
   state: ToastRegistryState<O>,
   event: ToastRegistryEvent<O>,
 ): ToastRegistryTransition<O>
+/** transitionToastRegistry — documented for Open MAGO Kit API/type reference. */
 export function transitionToastRegistry<O>(
   state: ToastRegistryState<O>,
   event: ToastRegistryEvent<O>,
@@ -104,6 +118,7 @@ export function transitionToastRegistry<O>(
   }
 }
 
+/** selectToastOptions — documented for Open MAGO Kit API/type reference. */
 export function selectToastOptions<O>(state: ToastRegistryState<O>, id: number) {
   return state.entries.find((entry) => entry.id === id)?.options
 }

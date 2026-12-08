@@ -1,11 +1,21 @@
+/**
+ * @file packages/app/src/runtime/server/scope.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ServerConnection } from "@/runtime/server/registry"
 
+/** ServerScope — documented for Open MAGO Kit API/type reference. */
 export type ServerScope = string & { readonly __brand: "ServerScope" }
 
+/** SessionRouteKey — documented for Open MAGO Kit API/type reference. */
 export type SessionRouteKey = string & { readonly __brand: "SessionRouteKey" }
 
+/** SessionStateKey — documented for Open MAGO Kit API/type reference. */
 export type SessionStateKey = string & { readonly __brand: "SessionStateKey" }
 
+/** ScopedKey — documented for Open MAGO Kit API/type reference. */
 export type ScopedKey = string & { readonly __brand: "ScopedKey" }
 
 const separator = "\u0000"
@@ -20,6 +30,7 @@ function compose(scope: ServerScope, parts: string[]) {
   return [fragment("Server scope", scope), ...parts.map((part) => fragment("Scoped key part", part))].join(separator)
 }
 
+/** ServerScope — documented for Open MAGO Kit API/type reference. */
 export const ServerScope = {
   local: "local" as ServerScope,
   fromServerKey(key: ServerConnection.Key, canonicalLocalServer?: ServerConnection.Key) {
@@ -30,12 +41,14 @@ export const ServerScope = {
   },
 }
 
+/** SessionRouteKey — documented for Open MAGO Kit API/type reference. */
 export const SessionRouteKey = {
   fromRoute(dir: string | undefined, sessionID?: string) {
     return fragment("Session route", `${dir ?? ""}${sessionID ? "/" + sessionID : ""}`) as SessionRouteKey
   },
 }
 
+/** SessionStateKey — documented for Open MAGO Kit API/type reference. */
 export const SessionStateKey = {
   is(key: string): key is SessionStateKey {
     return key.includes(separator)
@@ -59,6 +72,7 @@ export const SessionStateKey = {
   },
 }
 
+/** ScopedKey — documented for Open MAGO Kit API/type reference. */
 export const ScopedKey = {
   from(scope: ServerScope, ...parts: string[]) {
     return compose(scope, parts) as ScopedKey

@@ -1,10 +1,18 @@
+/**
+ * @file packages/app/src/session/requests/question-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FormAnswer, FormInfo, FormMultiselectField, FormStringField } from "@opencode/client/promise"
 
 // A reply that never settles gives the dock back after this long, so it cannot stay disabled forever.
+/** QUESTION_REQUEST_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const QUESTION_REQUEST_TIMEOUT_MS = 30_000
 
 type QuestionField = FormStringField | FormMultiselectField
 
+/** QuestionSpec — documented for Open MAGO Kit API/type reference. */
 export type QuestionSpec = {
   readonly field: QuestionField
   readonly header: string
@@ -15,19 +23,23 @@ export type QuestionSpec = {
 
 // One question's answer. Picked options and the typed answer are kept apart, so typing an option's value into the
 // field, or clearing the field, never picks or unpicks that option.
+/** QuestionDraft — documented for Open MAGO Kit API/type reference. */
 export type QuestionDraft = {
   readonly selected: readonly string[]
   readonly customText: string
   readonly customSelected: boolean
 }
 
+/** QuestionCacheSnapshot — documented for Open MAGO Kit API/type reference. */
 export type QuestionCacheSnapshot = {
   readonly tab: number
   readonly drafts: readonly QuestionDraft[]
 }
 
+/** QuestionSendAction — documented for Open MAGO Kit API/type reference. */
 export type QuestionSendAction = { readonly type: "reply"; readonly answer: FormAnswer } | { readonly type: "dismiss" }
 
+/** QuestionDockState — documented for Open MAGO Kit API/type reference. */
 export type QuestionDockState =
   | {
       readonly status: "answering"
@@ -51,6 +63,7 @@ export type QuestionDockState =
   // `unsent` is the draft of a reply still in flight when the dock went away, kept until the reply settles.
   | { readonly status: "disposed"; readonly attempt: number; readonly unsent: QuestionCacheSnapshot | undefined }
 
+/** QuestionDockEvent — documented for Open MAGO Kit API/type reference. */
 export type QuestionDockEvent =
   | { readonly type: "tab.select"; readonly tab: number }
   | { readonly type: "option.pick"; readonly value: string; readonly multiple: boolean }
@@ -64,6 +77,7 @@ export type QuestionDockEvent =
   | { readonly type: "resolved" }
   | { readonly type: "disposed" }
 
+/** QuestionDockEffect — documented for Open MAGO Kit API/type reference. */
 export type QuestionDockEffect =
   | { readonly type: "notify.submit" }
   | { readonly type: "cache.save"; readonly snapshot: QuestionCacheSnapshot }
@@ -72,6 +86,7 @@ export type QuestionDockEffect =
   | { readonly type: "request.abort" }
   | { readonly type: "toast.fail"; readonly error?: string }
 
+/** QuestionDockTransition — documented for Open MAGO Kit API/type reference. */
 export type QuestionDockTransition = {
   readonly state: QuestionDockState
   readonly effects: readonly QuestionDockEffect[]
@@ -79,6 +94,7 @@ export type QuestionDockTransition = {
 
 const EMPTY_DRAFT: QuestionDraft = Object.freeze({ selected: Object.freeze([]), customText: "", customSelected: false })
 
+/** questionSpecs — documented for Open MAGO Kit API/type reference. */
 export function questionSpecs(request: FormInfo): QuestionSpec[] {
   return request.fields
     .filter((field): field is QuestionField => field.type === "string" || field.type === "multiselect")
@@ -91,6 +107,7 @@ export function questionSpecs(request: FormInfo): QuestionSpec[] {
     }))
 }
 
+/** createQuestionDockState — documented for Open MAGO Kit API/type reference. */
 export function createQuestionDockState(count: number, cached?: QuestionCacheSnapshot): QuestionDockState {
   return {
     status: "answering",
@@ -100,6 +117,7 @@ export function createQuestionDockState(count: number, cached?: QuestionCacheSna
   }
 }
 
+/** transitionQuestionDock — documented for Open MAGO Kit API/type reference. */
 export function transitionQuestionDock(state: QuestionDockState, event: QuestionDockEvent): QuestionDockTransition {
   if (state.status === "disposed") return transitionDisposed(state, event)
 
@@ -245,19 +263,23 @@ function transitionDisposed(
   return changed(settled, [{ type: "request.abort" }, { type: "toast.fail" }, save])
 }
 
+/** isQuestionBusy — documented for Open MAGO Kit API/type reference. */
 export function isQuestionBusy(state: QuestionDockState) {
   return state.status !== "answering"
 }
 
+/** questionTab — documented for Open MAGO Kit API/type reference. */
 export function questionTab(state: QuestionDockState) {
   return state.status === "disposed" ? 0 : state.tab
 }
 
+/** questionDraft — documented for Open MAGO Kit API/type reference. */
 export function questionDraft(state: QuestionDockState, tab: number) {
   return (state.status === "disposed" ? undefined : state.drafts[tab]) ?? EMPTY_DRAFT
 }
 
 // The values one question answers with: picked options, then the typed answer when it is on and not one of them.
+/** questionAnswer — documented for Open MAGO Kit API/type reference. */
 export function questionAnswer(spec: Pick<QuestionSpec, "multiple">, draft: QuestionDraft): string[] {
   const custom = draft.customSelected ? draft.customText.trim() : ""
 
@@ -272,6 +294,7 @@ export function questionAnswer(spec: Pick<QuestionSpec, "multiple">, draft: Ques
   return [...draft.selected, custom]
 }
 
+/** buildFormAnswer — documented for Open MAGO Kit API/type reference. */
 export function buildFormAnswer(questions: readonly QuestionSpec[], drafts: readonly QuestionDraft[]): FormAnswer {
   return Object.fromEntries(
     questions.flatMap((question, index) => {

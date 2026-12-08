@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/selection/combobox-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   cleanPickerInput,
   displayInputDirectory,
@@ -10,6 +16,7 @@ import {
 /** Bounded fallback so a hung search cannot keep suggestions loading forever. */
 export const PICKER_SEARCH_TIMEOUT_MS = 10_000
 
+/** PickerSuggestion — documented for Open MAGO Kit API/type reference. */
 export type PickerSuggestion = { readonly absolute: string; readonly type: "file" | "directory" }
 
 /**
@@ -43,6 +50,7 @@ export type PickerComboboxState =
     }
   | { readonly status: "disposed" }
 
+/** PickerComboboxEvent — documented for Open MAGO Kit API/type reference. */
 export type PickerComboboxEvent =
   | { readonly type: "input.changed"; readonly value: string }
   | { readonly type: "cleared" }
@@ -58,6 +66,7 @@ export type PickerComboboxEvent =
   | { readonly type: "search.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** PickerComboboxEffect — documented for Open MAGO Kit API/type reference. */
 export type PickerComboboxEffect =
   | { readonly type: "search.start"; readonly attempt: number; readonly query: string; readonly timeoutMs: number }
   | { readonly type: "search.cancel" }
@@ -65,6 +74,7 @@ export type PickerComboboxEffect =
   | { readonly type: "choose.file"; readonly absolute: string; readonly submit?: true }
   | { readonly type: "submit" }
 
+/** PickerComboboxTransition — documented for Open MAGO Kit API/type reference. */
 export type PickerComboboxTransition = {
   readonly state: PickerComboboxState
   readonly effects: readonly PickerComboboxEffect[]
@@ -76,10 +86,12 @@ type LiveCombobox = Exclude<PickerComboboxState, { status: "disposed" }>
 
 type OpenCombobox = Extract<PickerComboboxState, { status: "open" }>
 
+/** createPickerComboboxState — documented for Open MAGO Kit API/type reference. */
 export function createPickerComboboxState(): PickerComboboxState {
   return { status: "closed", attempt: 0, input: "" }
 }
 
+/** transitionPickerCombobox — documented for Open MAGO Kit API/type reference. */
 export function transitionPickerCombobox(
   state: PickerComboboxState,
   event: PickerComboboxEvent,
@@ -155,6 +167,7 @@ export function transitionPickerCombobox(
   return key(state, event, context)
 }
 
+/** effectiveActiveIndex — documented for Open MAGO Kit API/type reference. */
 export function effectiveActiveIndex(state: PickerComboboxState) {
   if (state.status !== "open" || state.items.length === 0) return -1
 
@@ -165,6 +178,7 @@ export function effectiveActiveIndex(state: PickerComboboxState) {
 }
 
 // Input equal to the open root has nothing to suggest, and searches need a server location.
+/** canSearchPickerInput — documented for Open MAGO Kit API/type reference. */
 export function canSearchPickerInput(input: string, context: PickerComboboxContext) {
   if (!input || !context.locationDirectory) return false
 
@@ -173,6 +187,7 @@ export function canSearchPickerInput(input: string, context: PickerComboboxConte
   return input.replace(/\/+$/, "") !== displayPickerPath(context.root, input, context.home).replace(/\/+$/, "")
 }
 
+/** pickerComboboxView — documented for Open MAGO Kit API/type reference. */
 export function pickerComboboxView(state: PickerComboboxState) {
   const items = state.status === "open" ? state.items : []
   const active = effectiveActiveIndex(state)
@@ -187,6 +202,7 @@ export function pickerComboboxView(state: PickerComboboxState) {
 }
 
 // Escape closes an open list or drops a draft; only then does the input keep it from the dialog.
+/** ownsPickerEscape — documented for Open MAGO Kit API/type reference. */
 export function ownsPickerEscape(state: PickerComboboxState, committed: string) {
   if (state.status === "disposed") return false
 

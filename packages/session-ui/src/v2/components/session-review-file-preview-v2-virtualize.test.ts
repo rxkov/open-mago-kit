@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/v2/components/session-review-file-preview-v2-virtualize.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { virtualizeLineThreshold } from "../../pierre/virtualizer"
 import { shouldVirtualizeReviewDiff } from "./session-review-file-preview-v2-virtualize"

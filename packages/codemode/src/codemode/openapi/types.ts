@@ -1,3 +1,9 @@
+/**
+ * @file packages/codemode/src/codemode/openapi/types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { HttpClient } from "effect/http"
 import type { Tool, JsonSchema } from "../tool.js"
@@ -41,6 +47,7 @@ export type AuthResolver = (context: {
   readonly operation: Operation
 }) => Effect.Effect<Credential | undefined, unknown>
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export type Options = {
   readonly spec: Document
   /** Overrides all document, path, and operation `servers`. Required when no applicable absolute server URL exists. */
@@ -58,18 +65,23 @@ export type Skipped = {
   readonly reason: string
 }
 
+/** Tools — documented for Open MAGO Kit API/type reference. */
 export type Tools = { [name: string]: Tool<HttpClient.HttpClient> | Tools }
 
+/** Result — documented for Open MAGO Kit API/type reference. */
 export type Result = {
   /** Namespaced tools; the host places them under a key in its `tools` object. */
   readonly tools: Tools
   readonly skipped: ReadonlyArray<Skipped>
 }
 
+/** Parsed — documented for Open MAGO Kit API/type reference. */
 export type Parsed<T> = { readonly ok: true; readonly value: T } | { readonly ok: false; readonly reason: string }
 
+/** InputLocation — documented for Open MAGO Kit API/type reference. */
 export type InputLocation = "path" | "query" | "header" | "body"
 
+/** InputField — documented for Open MAGO Kit API/type reference. */
 export type InputField = {
   readonly inputName: string
   readonly name: string
@@ -80,15 +92,19 @@ export type InputField = {
   readonly explode: boolean | undefined
 }
 
+/** Body — documented for Open MAGO Kit API/type reference. */
 export type Body = { readonly required: boolean; readonly mode: "object" | "value"; readonly mediaType: string }
 
+/** OperationInput — documented for Open MAGO Kit API/type reference. */
 export type OperationInput = {
   readonly fields: ReadonlyArray<InputField>
   readonly body: Body | undefined
 }
 
+/** SecurityRequirement — documented for Open MAGO Kit API/type reference. */
 export type SecurityRequirement = Readonly<Record<string, ReadonlyArray<string>>>
 
+/** Plan — documented for Open MAGO Kit API/type reference. */
 export type Plan = {
   readonly operation: Operation
   readonly url: string
@@ -100,6 +116,7 @@ export type Plan = {
   readonly headers: Readonly<Record<string, string>>
 }
 
+/** AppliedAuth — documented for Open MAGO Kit API/type reference. */
 export type AppliedAuth = {
   readonly headers: Readonly<Record<string, string>>
   readonly query: Readonly<Record<string, string>>

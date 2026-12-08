@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/file-access-path.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import fs from "fs/promises"
 import path from "path"
 import { describe, expect, test } from "bun:test"

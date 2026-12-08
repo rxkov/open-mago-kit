@@ -1,14 +1,24 @@
+/**
+ * @file packages/desktop/src/renderer/migration-status-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ExperimentalMigrationV1StatusOutput } from "@opencode/client/promise"
 
+/** MIGRATION_POLL_MS — documented for Open MAGO Kit API/type reference. */
 export const MIGRATION_POLL_MS = 1_000
 
+/** MIGRATION_POLL_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const MIGRATION_POLL_TIMEOUT_MS = 10_000
 
 const MAX_RETRY_EXPONENT = 5
 
+/** MigrationProgress — documented for Open MAGO Kit API/type reference. */
 export type MigrationProgress = Extract<ExperimentalMigrationV1StatusOutput, { status: "running" }>["progress"]
 
 // `progress` is the last running answer: a transport failure keeps it, so the toast does not flicker.
+/** MigrationState — documented for Open MAGO Kit API/type reference. */
 export type MigrationState =
   | {
       readonly status: "waiting" | "polling"
@@ -20,6 +30,7 @@ export type MigrationState =
   | { readonly status: "failed"; readonly error: string }
   | { readonly status: "disposed" }
 
+/** MigrationEvent — documented for Open MAGO Kit API/type reference. */
 export type MigrationEvent =
   | { readonly type: "poll.due"; readonly attempt: number }
   | { readonly type: "poll.succeeded"; readonly attempt: number; readonly output: ExperimentalMigrationV1StatusOutput }
@@ -27,6 +38,7 @@ export type MigrationEvent =
   | { readonly type: "poll.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** MigrationEffect — documented for Open MAGO Kit API/type reference. */
 export type MigrationEffect =
   | { readonly type: "start-wait"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "start-poll"; readonly attempt: number; readonly timeoutMs: number }
@@ -34,11 +46,13 @@ export type MigrationEffect =
   | { readonly type: "abort-poll" }
   | { readonly type: "show-error"; readonly error: string }
 
+/** MigrationTransition — documented for Open MAGO Kit API/type reference. */
 export type MigrationTransition = {
   readonly state: MigrationState
   readonly effects: readonly MigrationEffect[]
 }
 
+/** createMigrationState — documented for Open MAGO Kit API/type reference. */
 export function createMigrationState(): MigrationTransition {
   return {
     state: { status: "waiting", attempt: 1, failures: 0, progress: undefined },
@@ -46,6 +60,7 @@ export function createMigrationState(): MigrationTransition {
   }
 }
 
+/** transitionMigration — documented for Open MAGO Kit API/type reference. */
 export function transitionMigration(state: MigrationState, event: MigrationEvent): MigrationTransition {
   if (event.type === "disposed") {
     if (state.status === "disposed") return unchanged(state)
@@ -95,12 +110,14 @@ export function transitionMigration(state: MigrationState, event: MigrationEvent
   return wait(state.attempt + 1, state.failures + 1, state.progress, before, delay)
 }
 
+/** selectMigrationProgress — documented for Open MAGO Kit API/type reference. */
 export function selectMigrationProgress(state: MigrationState) {
   if (state.status === "waiting" || state.status === "polling") return state.progress
 
   return undefined
 }
 
+/** selectMigrationToastVisible — documented for Open MAGO Kit API/type reference. */
 export function selectMigrationToastVisible(state: MigrationState) {
   return selectMigrationProgress(state) !== undefined
 }

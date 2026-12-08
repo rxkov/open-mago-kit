@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/target-environment.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Environment } from "@opencode/core/environment/index"
 import { FileAccess } from "@opencode/core/file-access"
 import { Location } from "@opencode/core/location"

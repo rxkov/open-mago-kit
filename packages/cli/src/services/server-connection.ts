@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/services/server-connection.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Service, type Endpoint, type EnsureOptions } from "@opencode/client/effect/service"
 import { ClientError, isUnauthorizedError, OpenCode } from "@opencode/client/promise"
 import { OPENCODE_VERSION } from "../version"
@@ -8,6 +14,7 @@ import { ServiceConfig } from "./service-config"
 import { start } from "./standalone"
 import { errorMessage } from "../util/error"
 
+/** Args — documented for Open MAGO Kit API/type reference. */
 export type Args = {
   readonly server?: string
   readonly standalone?: boolean
@@ -17,6 +24,7 @@ export type Args = {
   readonly onStart?: EnsureOptions["onStart"]
 }
 
+/** Resolved — documented for Open MAGO Kit API/type reference. */
 export type Resolved = {
   readonly endpoint: Endpoint
   readonly service?: ReturnType<typeof managedService>
@@ -24,6 +32,7 @@ export type Resolved = {
   readonly standalone?: boolean
 }
 
+/** resolve — documented for Open MAGO Kit API/type reference. */
 export const resolve = Effect.fn("cli.server-connection.resolve")(function* (args: Args = {}) {
   const serverFlag = yield* Effect.serviceOption(Server).pipe(Effect.map(Option.flatten))
   const standaloneFlag = yield* Effect.serviceOption(Standalone)
@@ -77,6 +86,7 @@ function managedService(options: EnsureOptions) {
   }
 }
 
+/** shutdownPersistentPty — documented for Open MAGO Kit API/type reference. */
 export const shutdownPersistentPty = Effect.fn("cli.server-connection.shutdown-persistent-pty")(function* (
   options: EnsureOptions,
 ) {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/inbox-working.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { compareWorking, workingSince } from "./inbox-working"
 

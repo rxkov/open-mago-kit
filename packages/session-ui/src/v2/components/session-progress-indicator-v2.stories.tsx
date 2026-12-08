@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/v2/components/session-progress-indicator-v2.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { SessionProgressIndicatorV2 } from "./session-progress-indicator-v2"
 import { Index } from "solid-js"
 
@@ -34,12 +40,14 @@ export default {
   },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {
   args: { size: 16 },
   argTypes: { size: { control: { type: "range", min: 8, max: 48, step: 1 } } },
   render: (args: { size: number }) => <SessionProgressIndicatorV2 width={args.size} height={args.size} />,
 }
 
+/** Sizes — documented for Open MAGO Kit API/type reference. */
 export const Sizes = {
   render: () => (
     <div style={{ display: "flex", gap: "16px", "align-items": "center" }}>
@@ -50,6 +58,7 @@ export const Sizes = {
   ),
 }
 
+/** StressTest — documented for Open MAGO Kit API/type reference. */
 export const StressTest = {
   args: { count: 16, size: 16 },
   argTypes: { count: { control: { type: "range", min: 1, max: 256, step: 1 } } },
@@ -75,6 +84,7 @@ export const StressTest = {
   ),
 }
 
+/** OnDark — documented for Open MAGO Kit API/type reference. */
 export const OnDark = {
   ...Basic,
   globals: { theme: "dark" },

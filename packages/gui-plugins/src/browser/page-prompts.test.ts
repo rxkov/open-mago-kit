@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/page-prompts.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, describe, expect, jest, test } from "bun:test"
 import { EventEmitter } from "node:events"
 import type { WebContents } from "electron"

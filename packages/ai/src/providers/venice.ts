@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/venice.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ProviderPackage } from "../provider-package.js"
 import { VeniceChat } from "../protocols/venice-chat.js"
 import { OpenAIChat } from "../protocols/openai-chat.js"
@@ -8,14 +14,18 @@ import { Endpoint } from "../route/endpoint.js"
 import { ProviderID, type ModelID, type RequestOptions } from "../schema/index.js"
 import type { OpenResponsesProviderOptionsInput } from "./open-responses-options.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("venice")
+/** ChatOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type ChatOptionsInput = VeniceChat.OptionsInput
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = Omit<RequestOptions, "providerOptions"> &
   ProviderAuthOption<"optional"> & {
     readonly baseURL?: string
     readonly queryParams?: Readonly<Record<string, string>>
     readonly providerOptions?: ChatOptionsInput | OpenResponsesProviderOptionsInput
   }
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings<Options = ChatOptionsInput> = ProviderPackage.Settings &
   Options & {
     readonly apiKey?: string | false
@@ -42,8 +52,10 @@ const responsesRoute = Route.make({
   transport: OpenResponses.httpTransport,
   options: { providerOptions: { store: false, include: ["reasoning.encrypted_content"] } },
 })
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [route, responsesRoute]
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   const { apiKey: _apiKey, auth: _auth, baseURL: endpoint, queryParams, ...rest } = input
   const options = {
@@ -62,11 +74,16 @@ export const configure = (input: Config = {}) => {
   return { id, model: chat, chat, responses, configure }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = configure()
+/** chat — documented for Open MAGO Kit API/type reference. */
 export const chat = provider.chat
+/** responses — documented for Open MAGO Kit API/type reference. */
 export const responses = provider.responses
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, ChatOptionsInput> = (modelID, settings) =>
   configure(config(settings)).model(modelID)
+/** responsesModel — documented for Open MAGO Kit API/type reference. */
 export const responsesModel: ProviderPackage.Model<
   Settings<OpenResponsesProviderOptionsInput>,
   OpenResponsesProviderOptionsInput

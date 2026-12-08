@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/virtualizer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   createVirtualizer,
   defaultRangeExtractor,
@@ -148,6 +154,7 @@ type ViewProps = {
   renderRow: (row: Accessor<TimelineRow.TimelineRow>, onSizeChange?: () => void) => JSX.Element
 }
 
+/** createTimelineVirtualizer — documented for Open MAGO Kit API/type reference. */
 export function createTimelineVirtualizer(input: Input) {
   const language = useLanguage()
   const active = () => input.active?.() !== false

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/models/provider-group.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Badge } from "@opencode/ui/badge"
 import { Icon } from "@opencode/ui/icon"
 import { IconButton } from "@opencode/ui/icon-button"
@@ -18,12 +24,14 @@ type ModelItem = { provider: ModelProvider & { integrationID?: string }; cost?: 
 
 type ModelGroup<T> = { category: string; items: T[] }
 
+/** CONSOLE_GROUP_KEY — documented for Open MAGO Kit API/type reference. */
 export const CONSOLE_GROUP_KEY = "console:opencode"
 
 function CustomManagedProviderIcon(props: { class?: string }) {
   return <img data-component="custom-managed-provider-icon" src={customManagedProvider} alt="" class={props.class} />
 }
 
+/** ProviderModelIcon — documented for Open MAGO Kit API/type reference. */
 export function ProviderModelIcon(props: { provider: ModelProvider; class?: string }) {
   // SAFETY: the cast only lets `includes` look up any string; the type guard narrows on the result.
   const icon = () =>
@@ -222,6 +230,7 @@ export function ProviderModelSections<T extends ModelItem>(props: {
   )
 }
 
+/** ProviderModelGroup — documented for Open MAGO Kit API/type reference. */
 export function ProviderModelGroup(props: {
   provider: ModelProvider
   name?: string

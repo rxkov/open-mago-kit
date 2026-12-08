@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/zht.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "檢閱",
   "tab.count.one": "{{count}} 個檔案已變更",

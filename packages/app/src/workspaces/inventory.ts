@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/inventory.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { QueryClient } from "@tanstack/solid-query"
 import type { WorktreeDirectory } from "@opencode/client/promise"
 import type { ServerApi } from "@/runtime/server/api"
@@ -5,15 +11,18 @@ import type { ServerScope } from "@/runtime/server/scope"
 import type { Project } from "@/runtime/server/types"
 import { sameDirectory } from "@opencode/util/path"
 
+/** worktreeInventoryKey — documented for Open MAGO Kit API/type reference. */
 export function worktreeInventoryKey(scope: ServerScope, projectID: string) {
   return [scope, "worktree", projectID] as const
 }
 
+/** worktreeInventoryViewKey — documented for Open MAGO Kit API/type reference. */
 export function worktreeInventoryViewKey(scope: ServerScope, projectID?: string) {
   return [scope, "settings-workspace-inventory", projectID ?? null] as const
 }
 
 // Project metadata arrives without worktrees; a loaded inventory supplies the workspace list.
+/** withWorktreeInventory — documented for Open MAGO Kit API/type reference. */
 export function withWorktreeInventory(project: Project, worktrees: readonly WorktreeDirectory[] | undefined): Project {
   if (!worktrees) return project
 
@@ -27,6 +36,7 @@ export function withWorktreeInventory(project: Project, worktrees: readonly Work
 }
 
 // Reads use saved inventory; explicit demand also discovers external worktree changes.
+/** createWorktreeInventory — documented for Open MAGO Kit API/type reference. */
 export function createWorktreeInventory(input: {
   scope: ServerScope
   queryClient: QueryClient

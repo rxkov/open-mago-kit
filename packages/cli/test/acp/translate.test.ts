@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/acp/translate.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { OpenCodeEvent, type OpenCodeEventEncoded } from "@opencode/protocol/groups/event"
 import { Session } from "@opencode/schema/session"

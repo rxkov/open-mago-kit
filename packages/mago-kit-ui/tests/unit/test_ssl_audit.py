@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_ssl_audit.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 import ssl
 
 from web.ssl_audit import audit_ssl

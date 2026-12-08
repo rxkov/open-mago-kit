@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/session/commands/export-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ServerConnection } from "@/runtime/server/registry"
 import type { SessionExportData } from "./export"
 
+/** SessionExportTarget — documented for Open MAGO Kit API/type reference. */
 export type SessionExportTarget = {
   readonly server: ServerConnection.Key
   readonly sessionID: string
@@ -18,6 +25,7 @@ export type SessionExportState =
     }
   | { readonly status: "disposed" }
 
+/** SessionExportEvent — documented for Open MAGO Kit API/type reference. */
 export type SessionExportEvent =
   | { readonly type: "export.requested"; readonly target: SessionExportTarget }
   | {
@@ -41,6 +49,7 @@ export type SessionExportEvent =
     }
   | { readonly type: "disposed" }
 
+/** SessionExportEffect — documented for Open MAGO Kit API/type reference. */
 export type SessionExportEffect =
   | { readonly type: "export.fetch"; readonly attempt: number; readonly target: SessionExportTarget }
   | {
@@ -53,6 +62,7 @@ export type SessionExportEffect =
   | { readonly type: "toast.exported"; readonly filename: string }
   | { readonly type: "toast.export-failed"; readonly message?: string }
 
+/** SessionExportTransition — documented for Open MAGO Kit API/type reference. */
 export type SessionExportTransition = {
   readonly state: SessionExportState
   readonly effects: readonly SessionExportEffect[]
@@ -60,10 +70,12 @@ export type SessionExportTransition = {
 
 const NO_EFFECTS: readonly never[] = Object.freeze([])
 
+/** createSessionExportState — documented for Open MAGO Kit API/type reference. */
 export function createSessionExportState(): SessionExportState {
   return { status: "active", issued: 0, exporting: {} }
 }
 
+/** transitionSessionExport — documented for Open MAGO Kit API/type reference. */
 export function transitionSessionExport(state: SessionExportState, event: SessionExportEvent): SessionExportTransition {
   if (state.status === "disposed") return { state, effects: NO_EFFECTS }
 
@@ -108,6 +120,7 @@ export function transitionSessionExport(state: SessionExportState, event: Sessio
   return { state: next, effects: event.saved ? [{ type: "toast.exported", filename: event.filename }] : NO_EFFECTS }
 }
 
+/** selectSessionExporting — documented for Open MAGO Kit API/type reference. */
 export function selectSessionExporting(state: SessionExportState, target: SessionExportTarget) {
   return state.status === "active" && state.exporting[sessionExportKey(target)] !== undefined
 }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/effect/layer-node/node-build.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Context, Effect, Layer, Option } from "effect"
 import { Node } from "@opencode/util/effect/app-node"

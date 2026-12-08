@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/shared.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Tool } from "@opencode/schema/tool"
 import { Effect, Option, Predicate, Schema, SchemaGetter, SchemaTransformation } from "effect"
 import { Headers, HttpClientRequest } from "effect/http"
@@ -27,11 +33,15 @@ import {
 import { Json, decodeJson, encodeJson } from "../utils/json.js"
 import { isRecord } from "../utils/record.js"
 import { foldTools, toolsUpdate, withdrawnTools } from "../tool-updates.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Json, decodeJson, encodeJson, isRecord }
 
 const isJson = Schema.is(Schema.Json)
+/** JsonObject — documented for Open MAGO Kit API/type reference. */
 export const JsonObject = Schema.Record(Schema.String, Schema.Unknown)
+/** optionalArray — documented for Open MAGO Kit API/type reference. */
 export const optionalArray = <const S extends Schema.Top>(schema: S) => Schema.optional(Schema.Array(schema))
+/** optionalNull — documented for Open MAGO Kit API/type reference. */
 export const optionalNull = <const S extends Schema.Top>(schema: S) => Schema.optional(Schema.NullOr(schema))
 /** Optional provider field where an explicit `null` means absent, so decoding never yields `null`. */
 export const optionalNullish = <const S extends Schema.Top>(schema: S) =>
@@ -110,15 +120,18 @@ export const knownString = <Known extends string>() =>
     expected: "string",
   })
 
+/** OPENAI_PROMPT_CACHE_KEY_MAX_LENGTH — documented for Open MAGO Kit API/type reference. */
 export const OPENAI_PROMPT_CACHE_KEY_MAX_LENGTH = 64
 
 // Body-level `prompt_cache_key` is off when caching is disabled or the model
 // explicitly rejects the field. Header-based affinity is unaffected.
+/** sendsPromptCacheKey — documented for Open MAGO Kit API/type reference. */
 export const sendsPromptCacheKey = (request: LLMRequest) =>
   request.cache !== "none" && request.model.capabilities?.promptCacheKey !== false
 
 // OpenAI limits `prompt_cache_key` to 64 chars; DeepSeek and Zai inherit the same
 // limit via their OpenAI-compatible APIs. Clamp with unicode-aware slicing.
+/** promptCacheKey — documented for Open MAGO Kit API/type reference. */
 export const promptCacheKey = (request: LLMRequest): string | undefined => {
   if (!sendsPromptCacheKey(request) || request.promptCacheKey === undefined) return undefined
   const chars = Array.from(request.promptCacheKey)
@@ -196,11 +209,13 @@ export const sumTokens = (...values: ReadonlyArray<number | undefined>): number 
 export const fitThinkingBudget = (budget: number, maxTokens: number | undefined, minimum = 1) =>
   maxTokens === undefined || budget <= maxTokens / 2 ? budget : Math.max(minimum, Math.floor(maxTokens / 2))
 
+/** eventError — documented for Open MAGO Kit API/type reference. */
 export const eventError = (route: string, message: string, body?: string, cause?: unknown) =>
   new AIError({
     reason: new InvalidProviderOutputError({ route, message, body, cause }),
   })
 
+/** parseJson — documented for Open MAGO Kit API/type reference. */
 export const parseJson = (route: string, input: string, message: string) =>
   Effect.try({
     try: () => decodeJson(input),
@@ -265,6 +280,7 @@ export const requireInlineMedia = (route: string, asset: Media.Asset): Effect.Ef
   return inline ? Effect.succeed(inline) : Effect.fail(inlineRequired(route, asset))
 }
 
+/** inlineRequired — documented for Open MAGO Kit API/type reference. */
 export const inlineRequired = (route: string, asset: Media.Asset) =>
   invalidRequest(
     `${route} requires inline media (bytes or base64); ${asset.source.type} sources must be materialized first`,
@@ -273,6 +289,7 @@ export const inlineRequired = (route: string, asset: Media.Asset) =>
 /** The remote URL of a `url` asset, for protocols that accept `http(s)` references natively. */
 export const mediaUrl = (asset: Media.Asset) => (asset.source.type === "url" ? asset.source.url : undefined)
 
+/** MediaReference — documented for Open MAGO Kit API/type reference. */
 export type MediaReference = { readonly type: "dataUrl" | "url" | "ref"; readonly value: string }
 
 /**
@@ -310,6 +327,7 @@ export const toolFileMedia = (item: Tool.FileContent): MediaPart => {
   return Message.media(asset, { filename: item.name })
 }
 
+/** toolResultText — documented for Open MAGO Kit API/type reference. */
 export const toolResultText = (part: ToolResultPart) => {
   if (part.result.type === "text") return String(part.result.value)
   if (part.result.type === "error") {
@@ -322,6 +340,7 @@ export const toolResultText = (part: ToolResultPart) => {
   return encodeJson(part.result.value)
 }
 
+/** errorText — documented for Open MAGO Kit API/type reference. */
 export const errorText = (error: unknown) => {
   if (error instanceof Error) return error.message
   if (typeof error === "string") return error
@@ -459,6 +478,7 @@ const flattenToolName = <Part extends ToolCallPart | ToolResultPart>(
 const sameParts = (next: ReadonlyArray<ContentPart>, previous: ReadonlyArray<ContentPart>) =>
   next.every((part, index) => part === previous[index])
 
+/** matchToolChoice — documented for Open MAGO Kit API/type reference. */
 export const matchToolChoice = <Auto, None, Required, Tool>(
   route: string,
   toolChoice: NonNullable<LLMRequest["toolChoice"]>,
@@ -485,11 +505,13 @@ const formatContentTypes = (types: ReadonlyArray<ContentType>) => {
   return `${types.slice(0, -1).join(", ")}, and ${types.at(-1)}`
 }
 
+/** supportsContent — documented for Open MAGO Kit API/type reference. */
 export const supportsContent = <const Type extends ContentType>(
   part: ContentPart,
   types: ReadonlyArray<Type>,
 ): part is Extract<ContentPart, { readonly type: Type }> => (types as ReadonlyArray<ContentType>).includes(part.type)
 
+/** unsupportedContent — documented for Open MAGO Kit API/type reference. */
 export const unsupportedContent = (
   route: string,
   role: LLMRequest["messages"][number]["role"],

@@ -1,6 +1,13 @@
+/**
+ * @file packages/ui/src/feedback/progress-circle/progress-circle.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type ComponentProps, createMemo, Show, splitProps } from "solid-js"
 import "./progress-circle.css"
 
+/** ProgressCircleProps — documented for Open MAGO Kit API/type reference. */
 export interface ProgressCircleProps extends Pick<ComponentProps<"svg">, "class" | "classList" | "style"> {
   percentage: number
   appearance?: "compact" | "indicator"
@@ -8,6 +15,7 @@ export interface ProgressCircleProps extends Pick<ComponentProps<"svg">, "class"
   strokeWidth?: number
 }
 
+/** ProgressCircle — documented for Open MAGO Kit API/type reference. */
 export function ProgressCircle(props: ProgressCircleProps) {
   const [local, rest] = splitProps(props, ["percentage", "appearance", "size", "strokeWidth", "class", "classList"])
 

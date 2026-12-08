@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/artifact.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Artifact from "./artifact.js"
 
 import { randomUUID } from "node:crypto"
@@ -27,11 +33,14 @@ import { Mime } from "./mime.js"
 import { Session } from "./session.js"
 import { State } from "./state.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Capability, Content, CreateInput, Event, ID, Info, Provider, ProviderID, UpdateInput }
 
+/** LocalProviderID — documented for Open MAGO Kit API/type reference. */
 export const LocalProviderID = ProviderID.make("local")
 const ItemPrefix = "artifact:item:"
 
+/** ProviderCreateInput — documented for Open MAGO Kit API/type reference. */
 export interface ProviderCreateInput {
   readonly id: ID
   readonly title: string
@@ -40,6 +49,7 @@ export interface ProviderCreateInput {
   readonly sessionID?: SessionID
 }
 
+/** ProviderUpdateInput — documented for Open MAGO Kit API/type reference. */
 export interface ProviderUpdateInput {
   readonly title: string
   readonly entry: string
@@ -47,10 +57,12 @@ export interface ProviderUpdateInput {
   readonly sessionID?: SessionID
 }
 
+/** ProviderResult — documented for Open MAGO Kit API/type reference. */
 export interface ProviderResult {
   readonly url?: string
 }
 
+/** ProviderImplementation — documented for Open MAGO Kit API/type reference. */
 export interface ProviderImplementation {
   readonly id: ProviderID
   readonly name: string
@@ -62,11 +74,13 @@ export interface ProviderImplementation {
   readonly delete: (id: ID) => Effect.Effect<void, unknown>
 }
 
+/** LocalFile — documented for Open MAGO Kit API/type reference. */
 export interface LocalFile {
   readonly bytes: Uint8Array
   readonly mime: string
 }
 
+/** ProviderPrompts — documented for Open MAGO Kit API/type reference. */
 export interface ProviderPrompts {
   readonly defaultProvider: {
     readonly id: ProviderID
@@ -81,12 +95,14 @@ export interface ProviderPrompts {
   }[]
 }
 
+/** DisabledError — documented for Open MAGO Kit API/type reference. */
 export class DisabledError extends Schema.TaggedError<DisabledError>()("Artifact.DisabledError", {}) {
   override get message() {
     return "Artifacts are disabled; set experimental.artifacts in config"
   }
 }
 
+/** NotFoundError — documented for Open MAGO Kit API/type reference. */
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()("Artifact.NotFoundError", {
   artifactID: ID,
 }) {
@@ -95,6 +111,7 @@ export class NotFoundError extends Schema.TaggedError<NotFoundError>()("Artifact
   }
 }
 
+/** FileMissingError — documented for Open MAGO Kit API/type reference. */
 export class FileMissingError extends Schema.TaggedError<FileMissingError>()("Artifact.FileMissingError", {
   artifactID: ID,
   path: Schema.String,
@@ -104,6 +121,7 @@ export class FileMissingError extends Schema.TaggedError<FileMissingError>()("Ar
   }
 }
 
+/** ProviderNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class ProviderNotFoundError extends Schema.TaggedError<ProviderNotFoundError>()(
   "Artifact.ProviderNotFoundError",
   {
@@ -115,6 +133,7 @@ export class ProviderNotFoundError extends Schema.TaggedError<ProviderNotFoundEr
   }
 }
 
+/** InvalidError — documented for Open MAGO Kit API/type reference. */
 export class InvalidError extends Schema.TaggedError<InvalidError>()("Artifact.InvalidError", {
   reason: Schema.String,
   field: Schema.optional(Schema.String),
@@ -124,6 +143,7 @@ export class InvalidError extends Schema.TaggedError<InvalidError>()("Artifact.I
   }
 }
 
+/** ProviderError — documented for Open MAGO Kit API/type reference. */
 export class ProviderError extends Schema.TaggedError<ProviderError>()("Artifact.ProviderError", {
   providerID: ProviderID,
   cause: Schema.Defect(),
@@ -135,6 +155,7 @@ export class ProviderError extends Schema.TaggedError<ProviderError>()("Artifact
   }
 }
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export type Error =
   | DisabledError
   | NotFoundError
@@ -144,6 +165,7 @@ export type Error =
   | ProviderError
   | Session.NotFoundError
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export type Editor = {
   add: (provider: ProviderImplementation) => void
   remove: (id: ProviderID) => void
@@ -158,6 +180,7 @@ type Data = {
   selection?: ProviderID
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   readonly enabled: () => Effect.Effect<boolean>
   readonly providers: () => Effect.Effect<readonly Provider[], DisabledError>
@@ -177,6 +200,7 @@ export interface Interface extends State.Transformable<Editor> {
   ) => Effect.Effect<LocalFile, DisabledError | NotFoundError | FileMissingError | InvalidError>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Artifact") {}
 
 const StoredRecord = Schema.Struct({
@@ -449,6 +473,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

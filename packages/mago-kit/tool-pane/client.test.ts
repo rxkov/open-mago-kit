@@ -1,3 +1,9 @@
+/**
+ * @file packages/mago-kit/tool-pane/client.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { type ToolPaneEvent, type ToolPaneEventInput, ToolPaneContractError } from "./contract"
 import { createToolPaneEnvelopeClient } from "./client"

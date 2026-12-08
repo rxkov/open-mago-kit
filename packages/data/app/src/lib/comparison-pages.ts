@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/lib/comparison-pages.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { catalogSlug, findModelCatalogEntry, type ModelCatalog, type ModelCatalogEntry } from "../routes/model-catalog"
 
 type ComparisonFamilyDefinition = {
@@ -9,10 +15,12 @@ type ComparisonFamilyDefinition = {
   preferredFamilies?: string[]
 }
 
+/** ResolvedComparisonFamily — documented for Open MAGO Kit API/type reference. */
 export type ResolvedComparisonFamily = ComparisonFamilyDefinition & {
   model: ModelCatalogEntry
 }
 
+/** comparisonFamilies — documented for Open MAGO Kit API/type reference. */
 export const comparisonFamilies: ComparisonFamilyDefinition[] = [
   {
     slug: "gpt",
@@ -150,6 +158,7 @@ export const comparisonFamilies: ComparisonFamilyDefinition[] = [
   },
 ]
 
+/** resolveComparisonFamily — documented for Open MAGO Kit API/type reference. */
 export function resolveComparisonFamily(catalog: ModelCatalog, value: string) {
   const family = findComparisonFamily(value)
   if (!family) return undefined
@@ -158,11 +167,13 @@ export function resolveComparisonFamily(catalog: ModelCatalog, value: string) {
   return { ...family, model } satisfies ResolvedComparisonFamily
 }
 
+/** findComparisonFamily — documented for Open MAGO Kit API/type reference. */
 export function findComparisonFamily(value: string) {
   const slug = catalogSlug(value)
   return comparisonFamilies.find((family) => family.slug === slug || family.aliases?.includes(slug))
 }
 
+/** comparisonFamilyCandidates — documented for Open MAGO Kit API/type reference. */
 export function comparisonFamilyCandidates(catalog: ModelCatalog, value: string) {
   const family = findComparisonFamily(value)
   if (!family) return []
@@ -172,6 +183,7 @@ export function comparisonFamilyCandidates(catalog: ModelCatalog, value: string)
   return matches.filter((model) => !isDuplicateAliasModel(model, matches))
 }
 
+/** comparisonSitemapModels — documented for Open MAGO Kit API/type reference. */
 export function comparisonSitemapModels(
   catalog: ModelCatalog,
   leaderboard: { model: string; provider: string }[] = [],
@@ -186,16 +198,19 @@ export function comparisonSitemapModels(
   ]).toSorted((a, b) => a.id.localeCompare(b.id))
 }
 
+/** canonicalModelComparisonPath — documented for Open MAGO Kit API/type reference. */
 export function canonicalModelComparisonPath(first: ModelCatalogEntry, second: ModelCatalogEntry) {
   const models = [first, second].toSorted((a, b) => a.id.localeCompare(b.id))
   return `/data/compare/${models[0].lab}/${models[0].slug}/${models[1].lab}/${models[1].slug}`
 }
 
+/** canonicalFamilyComparisonPath — documented for Open MAGO Kit API/type reference. */
 export function canonicalFamilyComparisonPath(first: ResolvedComparisonFamily, second: ResolvedComparisonFamily) {
   const families = [first, second].toSorted((a, b) => a.slug.localeCompare(b.slug))
   return `/data/compare/${families[0].slug}/${families[1].slug}`
 }
 
+/** latestFamilyComparisonPath — documented for Open MAGO Kit API/type reference. */
 export function latestFamilyComparisonPath(catalog: ModelCatalog, first: ModelCatalogEntry, second: ModelCatalogEntry) {
   const firstFamily = comparisonFamilyForModel(catalog, first)
   const secondFamily = comparisonFamilyForModel(catalog, second)
@@ -204,6 +219,7 @@ export function latestFamilyComparisonPath(catalog: ModelCatalog, first: ModelCa
   return canonicalFamilyComparisonPath(firstFamily, secondFamily)
 }
 
+/** comparisonFamilyForModel — documented for Open MAGO Kit API/type reference. */
 export function comparisonFamilyForModel(catalog: ModelCatalog, model: ModelCatalogEntry) {
   const family = comparisonFamilies.find(
     (candidate) => candidate.lab === model.lab && isFamilyModel(model, candidate) && isGeneralComparisonModel(model),

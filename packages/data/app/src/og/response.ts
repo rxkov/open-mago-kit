@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/og/response.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { bannerPng, edgeCache, renderOgCard, waitUntil } from "#resource"
 import { statsPageCacheControl } from "../routes/stats-cache"
 import type { OgCard } from "./card"
@@ -12,6 +18,7 @@ const fallbackCacheControl = "public, max-age=60, s-maxage=60"
 // The /og.png response for a lab or model page. `origin` is the request's, so each stage keeps its own entries in the
 // zone's cache; `path` is the image's path without a locale; `card` loads the page's card, or undefined when the page
 // doesn't exist.
+/** ogResponse — documented for Open MAGO Kit API/type reference. */
 export async function ogResponse(input: {
   origin: string
   path: string

@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/effect/rules/no-manual-tag-comparison.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineRule } from "@oxlint/plugins";
 
 import {
@@ -6,6 +12,7 @@ import {
 	tagMemberFromComparison,
 } from "../shared/tagged-values.ts";
 
+/** noManualTagComparisonRule — documented for Open MAGO Kit API/type reference. */
 export const noManualTagComparisonRule = defineRule({
 	meta: {
 		type: "problem",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/ar.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "تبديل إظهار شريط تصحيح الأخطاء",
   providerAriaLabel: "تشخيص أداء المزوّد",

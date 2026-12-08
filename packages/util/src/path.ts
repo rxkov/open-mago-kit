@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/path.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function getFilename(path: string | undefined) {
   if (!path) return ""
   const trimmed = path.replace(/[/\\]+$/, "")
@@ -5,6 +11,7 @@ export function getFilename(path: string | undefined) {
   return trimmed.slice(index + 1)
 }
 
+/** getDirectory — documented for Open MAGO Kit API/type reference. */
 export function getDirectory(path: string | undefined) {
   if (!path) return ""
   const trimmed = path.replace(/[/\\]+$/, "")
@@ -12,6 +19,7 @@ export function getDirectory(path: string | undefined) {
   return parts.slice(0, parts.length - 1).join("/") + "/"
 }
 
+/** getFilenameTruncated — documented for Open MAGO Kit API/type reference. */
 export function getFilenameTruncated(path: string | undefined, maxLength = 20) {
   const filename = getFilename(path)
   if (filename.length <= maxLength) return filename
@@ -22,6 +30,7 @@ export function getFilenameTruncated(path: string | undefined, maxLength = 20) {
   return filename.slice(0, available) + "…" + extension
 }
 
+/** truncateMiddle — documented for Open MAGO Kit API/type reference. */
 export function truncateMiddle(text: string, maxLength = 20) {
   if (maxLength <= 0) return ""
   if (text.length <= maxLength) return text
@@ -67,10 +76,12 @@ export function containsDirectory(parent: string, child: string) {
   return target === root || target.startsWith(root.endsWith("/") ? root : `${root}/`)
 }
 
+/** sameDirectory — documented for Open MAGO Kit API/type reference. */
 export function sameDirectory(a: string, b: string) {
   return containsDirectory(a, b) && containsDirectory(b, a)
 }
 
+/** encodeFilePath — documented for Open MAGO Kit API/type reference. */
 export function encodeFilePath(filepath: string): string {
   // Normalize Windows paths: convert backslashes to forward slashes
   const normalized = filepath.replace(/\\/g, "/")
@@ -116,10 +127,12 @@ function toLineRange(first: number, second: number) {
   }
 }
 
+/** isLineRangeHash — documented for Open MAGO Kit API/type reference. */
 export function isLineRangeHash(hash: string) {
   return lineHashPattern.test(hash)
 }
 
+/** parsePathLineSuffix — documented for Open MAGO Kit API/type reference. */
 export function parsePathLineSuffix(input: string) {
   const hashMatch = input.match(lineHashSuffixPattern)
 

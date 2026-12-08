@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/google-vertex-shared.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { AnyAuthClient, GoogleAuthOptions } from "google-auth-library"
 import { Effect, Redacted } from "effect"
 import type { ProviderPackage } from "../provider-package.js"
@@ -8,6 +14,7 @@ import { ProviderConfigurationError, ProviderID, type RequestOptions } from "../
 const SCOPE = "https://www.googleapis.com/auth/cloud-platform"
 const id = ProviderID.make("google-vertex")
 
+/** loadADCClient — documented for Open MAGO Kit API/type reference. */
 export const loadADCClient = async (project?: string) => {
   const { GoogleAuth } = await import("google-auth-library")
   // google-auth-library 10.5.0 ignores CLOUDSDK_CONFIG during ADC file discovery.
@@ -33,14 +40,17 @@ export const loadADCClient = async (project?: string) => {
   return new CloudSDKAuth({ projectId: project, scopes: [SCOPE] }).getClient()
 }
 
+/** OAuthOptions — documented for Open MAGO Kit API/type reference. */
 export type OAuthOptions =
   | { readonly accessToken?: string; readonly auth?: never }
   | { readonly accessToken?: never; readonly auth?: Auth.Definition }
 
+/** ApiKeyOptions — documented for Open MAGO Kit API/type reference. */
 export type ApiKeyOptions =
   | (OAuthOptions & { readonly apiKey?: never })
   | { readonly accessToken?: never; readonly apiKey?: string; readonly auth?: never }
 
+/** project — documented for Open MAGO Kit API/type reference. */
 export const project = (value?: string) =>
   value ??
   process.env.GOOGLE_VERTEX_PROJECT ??
@@ -48,6 +58,7 @@ export const project = (value?: string) =>
   process.env.GCP_PROJECT ??
   process.env.GCLOUD_PROJECT
 
+/** location — documented for Open MAGO Kit API/type reference. */
 export const location = (value: string | undefined) =>
   value ??
   process.env.GOOGLE_VERTEX_LOCATION ??
@@ -55,6 +66,7 @@ export const location = (value: string | undefined) =>
   process.env.VERTEX_LOCATION ??
   "global"
 
+/** host — documented for Open MAGO Kit API/type reference. */
 export const host = (location: string) => {
   if (location === "global") return "aiplatform.googleapis.com"
   // Jurisdictional multi-regions use Regional Endpoint Platform domains.
@@ -62,6 +74,7 @@ export const host = (location: string) => {
   return `${location}-aiplatform.googleapis.com`
 }
 
+/** requireProject — documented for Open MAGO Kit API/type reference. */
 export const requireProject = (value: string | undefined) => {
   if (value) return value
   throw new ProviderConfigurationError({
@@ -70,6 +83,7 @@ export const requireProject = (value: string | undefined) => {
   })
 }
 
+/** apiKey — documented for Open MAGO Kit API/type reference. */
 export const apiKey = (input: ApiKeyOptions & { readonly project?: string; readonly location?: string }) => {
   if (input.apiKey !== undefined && (input.accessToken !== undefined || input.auth !== undefined))
     throw new ProviderConfigurationError({
@@ -103,6 +117,7 @@ const adc = (project?: string) => {
   ).bearer()
 }
 
+/** oauth — documented for Open MAGO Kit API/type reference. */
 export const oauth = (input: OAuthOptions, project?: string) => {
   if (input.accessToken !== undefined && input.auth !== undefined)
     throw new ProviderConfigurationError({
@@ -114,6 +129,7 @@ export const oauth = (input: OAuthOptions, project?: string) => {
   return adc(project)
 }
 
+/** oauthRoute — documented for Open MAGO Kit API/type reference. */
 export const oauthRoute = <Body, Prepared, Compact extends CompactionOperations | undefined>(
   route: Route<Body, Prepared, Compact>,
   label: string,
@@ -140,6 +156,7 @@ export const oauthRoute = <Body, Prepared, Compact extends CompactionOperations 
   })
 }
 
+/** oauthSettings — documented for Open MAGO Kit API/type reference. */
 export const oauthSettings = <Options>(
   label: string,
   {

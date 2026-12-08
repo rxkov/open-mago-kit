@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/message/user-message-quote-parts.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** A comment split into plain text and the `@path` mentions that travel with the prompt as attached files. */
 export function commentSegments(text: string) {
   return text

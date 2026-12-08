@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/electron-import.fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "node:path"
 import electron from "electron"
 import { createHistoryStore } from "../history"

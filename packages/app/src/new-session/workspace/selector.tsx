@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/workspace/selector.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createComputed, createEffect, createSignal, onCleanup, Show, untrack } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Popover } from "@kobalte/core/popover"
@@ -24,6 +30,7 @@ import type { NewSessionWorkspaceController } from "./controller"
 
 const MAIN_CHECKOUT = Symbol("main checkout")
 
+/** BaseBranchPicker — documented for Open MAGO Kit API/type reference. */
 export function BaseBranchPicker(props: { workspace: NewSessionWorkspaceController; onDone: () => void }) {
   const language = useLanguage()
 

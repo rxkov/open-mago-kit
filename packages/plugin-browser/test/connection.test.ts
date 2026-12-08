@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin-browser/test/connection.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { hostname, tmpdir } from "node:os"
 import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from "node:fs/promises"

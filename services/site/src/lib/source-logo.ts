@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/source-logo.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { installs, sdkInstalls } from "./install-commands"
 import { forHumansRows } from "./source-logo-nav"
 
@@ -28,6 +34,7 @@ const buildStamp = stamp
   ? `v${stamp.version} · ${stamp.commit} · ${stamp.date === "dev" ? "dev" : `built ${stamp.date}`}`
   : "dev"
 
+/** sourceLogo — documented for Open MAGO Kit API/type reference. */
 export const sourceLogo = `<!--
 
                                                                     ██

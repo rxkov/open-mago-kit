@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/wsl/probe-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { AddServerProbePlan } from "./model"
 
 /** Ceiling for one probe call, above main's own 20 s `wsl.exe` timeout, in case the bridge hangs. */
@@ -35,6 +41,7 @@ export type WslProbeState =
     }
   | { readonly status: "disposed" }
 
+/** WslProbeEvent — documented for Open MAGO Kit API/type reference. */
 export type WslProbeEvent =
   | ({ readonly type: "synced" } & WslProbeInput)
   | { readonly type: "reset" }
@@ -42,6 +49,7 @@ export type WslProbeEvent =
   | ({ readonly type: "probe.failed"; readonly attempt: number; readonly cause: unknown } & WslProbeInput)
   | { readonly type: "disposed" }
 
+/** WslProbeEffect — documented for Open MAGO Kit API/type reference. */
 export type WslProbeEffect =
   | {
       readonly type: "probe.run"
@@ -52,15 +60,18 @@ export type WslProbeEffect =
   | { readonly type: "probe.abort"; readonly attempt: number }
   | { readonly type: "probe.error"; readonly cause: unknown }
 
+/** WslProbeTransition — documented for Open MAGO Kit API/type reference. */
 export type WslProbeTransition = {
   readonly state: WslProbeState
   readonly effects: readonly WslProbeEffect[]
 }
 
+/** createWslProbeState — documented for Open MAGO Kit API/type reference. */
 export function createWslProbeState(): WslProbeState {
   return { status: "idle", issued: 0, failed: new Set() }
 }
 
+/** transitionWslProbes — documented for Open MAGO Kit API/type reference. */
 export function transitionWslProbes(state: WslProbeState, event: WslProbeEvent): WslProbeTransition {
   if (state.status === "disposed") return unchanged(state)
 

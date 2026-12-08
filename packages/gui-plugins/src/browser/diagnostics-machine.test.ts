@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/diagnostics-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Schema } from "effect"
 import type { Protocol } from "devtools-protocol"

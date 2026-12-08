@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/gui/review.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileDiffInfo } from "@opencode/client/promise"
 import { Contract } from "./core.js"
 import type { SessionRef, SessionScreen } from "./host-apis.js"

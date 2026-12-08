@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/integrity.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { mkdtemp, rename, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/share/design.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The share card's options. Visitors set layout, size, style and motion in the share editor; Design mode, as on
 // opencode.ai (services/site design-mode.tsx), adds blue controls above the preview that cycle every option,
 // including the ones visitors don't get (`designOnly`). Ctrl+D turns it on under `vite dev` only.
@@ -8,6 +14,7 @@ import { defaultShareOptions, type ShareOptions } from "./card"
 const modeKey = "opencode-data-design-mode"
 const optionsKey = "opencode-data-share-options"
 
+/** shareControls — documented for Open MAGO Kit API/type reference. */
 export const shareControls = [
   {
     key: "layout",
@@ -68,11 +75,15 @@ export const shareControls = [
   options: readonly (readonly [string, string])[]
 }[]
 
+/** designOnly — documented for Open MAGO Kit API/type reference. */
 export const designOnly: readonly (keyof ShareOptions)[] = ["background", "logo", "motion"]
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const [designMode, setDesignModeState] = createSignal(false)
+/** export — documented for Open MAGO Kit API/type reference. */
 export const [shareOptions, setShareOptions] = createStore<ShareOptions>({ ...defaultShareOptions })
 
+/** cycleShareOption — documented for Open MAGO Kit API/type reference. */
 export function cycleShareOption(key: keyof ShareOptions, direction: 1 | -1) {
   const control = shareControls.find((item) => item.key === key)
   if (!control) return

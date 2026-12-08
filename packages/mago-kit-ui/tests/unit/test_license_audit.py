@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_license_audit.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from supplychain.license_audit import audit_licenses
 
 

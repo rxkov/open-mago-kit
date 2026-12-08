@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/arcade/tone.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The arcade's colour grade, shared by every version (Settings › 404 arcade › Saturation and White
    balance). The stills are neutral-white-balance grades of the paintings (*-neutral) desaturated on
    the GPU (`saturate()`) and balanced by a multiply layer; every UI colour here mixes its grey with

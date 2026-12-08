@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/i18n/tg.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   title: "Тафсилоти сессия",
   tooltip: "Хулоса",

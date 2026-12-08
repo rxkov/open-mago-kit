@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/P.0b/foreground-title.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The title after a program in the foreground: suspending the terminal clears it, and the
 // TUI sends its last title again once it is back, also one a plugin set. Rust only.
 import { definePty } from "../../pty/run"

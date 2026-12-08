@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/sheet-activate.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { SheetInfo } from "@betteroffice/xlsx"
 import { activateSheet, showSheet, type ActiveSheet } from "./sheet-activate"

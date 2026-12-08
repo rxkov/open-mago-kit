@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/uz.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "Barcha fayllar",
   "tab.notFound": "Fayl topilmadi: {{name}}",

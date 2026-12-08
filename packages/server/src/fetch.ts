@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/fetch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ServerFetch from "./fetch"
 
 import { Context, Effect, Layer } from "effect"
@@ -10,6 +16,7 @@ import { withoutParentSpan } from "./request-tracing"
 import { createRoutes } from "./routes"
 import type { ServerOptions } from "./options"
 
+/** BootOptions — documented for Open MAGO Kit API/type reference. */
 export interface BootOptions {
   /**
    * Runtime-profile service replacements, applied after the standard set so later entries

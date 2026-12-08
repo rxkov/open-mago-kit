@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade/layers-gl.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { LayerValues } from "./layers-tuning"
 
 /**
@@ -18,6 +24,7 @@ export type LayerData = {
   particles: [number, number, number, number][]
 }
 
+/** maxParticles — documented for Open MAGO Kit API/type reference. */
 export const maxParticles = 3000
 
 const quadVertex = `#version 300 es
@@ -99,6 +106,7 @@ const hex = (value: string) => [1, 3, 5].map((index) => parseInt(value.slice(ind
 const warm = [1, 0.71, 0.42]
 const cool = [0.42, 0.66, 1]
 
+/** createLightLayer — documented for Open MAGO Kit API/type reference. */
 export function createLightLayer(
   canvas: HTMLCanvasElement,
   data: LayerData,

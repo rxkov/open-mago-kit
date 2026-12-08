@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/Pr/fence.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A fence drawn by a plugin (Pr): the test plugin draws the `parity` fence of an answer in the transcript. TS loads
 // it from parity/plugins/fence as a local plugin, a Markdown code-block renderer; Rust registers its twin, a renderer
 // claim of the fence, when OPENCODE_PARITY_PLUGIN is `fence`. The fence opens the answer: after a paragraph, Rust's

@@ -1,6 +1,13 @@
+/**
+ * @file packages/tui/src/util/collapse-tool-output.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Locale } from "./locale"
 import { stringWidth } from "./string-width"
 
+/** collapseToolOutput — documented for Open MAGO Kit API/type reference. */
 export function collapseToolOutput(output: string, maxLines: number, maxChars: number) {
   const lines = output.split("\n")
   if (lines.length <= maxLines && Array.from(output).length <= maxChars) {
@@ -23,6 +30,7 @@ export function collapseToolOutput(output: string, maxLines: number, maxChars: n
   return { output: preview, overflow: true }
 }
 
+/** collapseShellOutput — documented for Open MAGO Kit API/type reference. */
 export function collapseShellOutput(input: string, output: string, maxLines: number, maxChars: number) {
   if (!input) {
     const collapsed = collapseToolOutput(output, maxLines, maxChars)

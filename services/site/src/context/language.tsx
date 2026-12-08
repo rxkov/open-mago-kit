@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/context/language.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, on } from "solid-js"
 import { getRequestEvent } from "solid-js/web"
 import { useLocation } from "@solidjs/router"
@@ -38,6 +44,7 @@ function initial() {
   return detectFromLanguages(languages)
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useLanguage, provider: LanguageProvider } = createSimpleContext({
   name: "Language",
   init: () => {

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/menu-open.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { onCleanup } from "solid-js"
 import { addMenuCloser, runMenuClosers } from "./menu-closers"
 

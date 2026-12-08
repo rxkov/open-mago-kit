@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/rows.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInboxEnqueued, SessionMessageAssistant, SessionMessageInfo } from "@opencode/client"
 import { createEffect, on, onCleanup, type Accessor } from "solid-js"
 import { createStore, produce, reconcile } from "solid-js/store"
@@ -22,6 +28,7 @@ import {
   defaultVerbosity,
 } from "./grouping/session"
 import { groupID } from "./anchors"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { CacheUsage, PartRef, SessionRow } from "./grouping/session"
 
 /**
@@ -44,6 +51,7 @@ export async function completeGroupBoundary(input: {
   }
 }
 
+/** createSessionRows — documented for Open MAGO Kit API/type reference. */
 export function createSessionRows(
   sessionID: Accessor<string>,
   onSynced?: (sessionID: string) => void,
@@ -344,6 +352,7 @@ function rowKey(row: SessionRow) {
   }
 }
 
+/** reduceSessionRows — documented for Open MAGO Kit API/type reference. */
 export function reduceSessionRows(
   messages: SessionMessageInfo[],
   inputs = new Set<string>(),
@@ -422,6 +431,7 @@ export function reduceSessionRows(
   return projectEntries(entries)
 }
 
+/** cacheReuseDrop — documented for Open MAGO Kit API/type reference. */
 export function cacheReuseDrop(previous: CacheUsage | undefined, current: CacheUsage) {
   if (previous === undefined) return
   if (
@@ -446,6 +456,7 @@ function tokenTotal(tokens: NonNullable<SessionMessageAssistant["tokens"]>) {
   return tokens.input + tokens.output + tokens.reasoning + tokens.cache.read + tokens.cache.write
 }
 
+/** messageBoundaryIDs — documented for Open MAGO Kit API/type reference. */
 export function messageBoundaryIDs(rows: SessionRow[], messages: SessionMessageInfo[]) {
   const byID = new Map(messages.map((message) => [message.id, message]))
   const seen = new Set<string>()
@@ -457,6 +468,7 @@ export function messageBoundaryIDs(rows: SessionRow[], messages: SessionMessageI
   })
 }
 
+/** sessionRowID — documented for Open MAGO Kit API/type reference. */
 export function sessionRowID(row: SessionRow, boundaryID?: string) {
   if (boundaryID) return boundaryID
   if (row.type === "part") return `session-part:${row.ref.messageID}:${row.ref.partID}`
@@ -483,6 +495,7 @@ function rowBoundaryMessageID(row: SessionRow, messages: Map<string, SessionMess
   if (message?.type === "assistant") return message.id
 }
 
+/** resolvePart — documented for Open MAGO Kit API/type reference. */
 export function resolvePart(message: SessionMessageAssistant, partID: string) {
   const tool = message.content.find((part) => part.type === "tool" && part.id === partID)
   if (tool) return tool

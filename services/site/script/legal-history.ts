@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file services/site/script/legal-history.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Reads the git history of each legal document's source files and writes the versions whose text
 // changed to src/lib/legal/history.ts, which the History list, "What changed" and the legal feed read.
 // Commits that only move or reformat the text (no sentence added or removed) are left out.

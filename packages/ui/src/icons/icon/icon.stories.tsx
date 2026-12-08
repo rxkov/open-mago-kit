@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/icons/icon/icon.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, onCleanup } from "solid-js"
 import { artworkNames } from "../catalog"
 import { registerIcons } from "../registry"
@@ -36,6 +42,7 @@ export default {
   render: Preview,
 }
 
+/** Gallery — documented for Open MAGO Kit API/type reference. */
 export const Gallery = {
   render: (args: Pick<IconProps, "size">) => (
     <div data-scrollable class="max-h-[70dvh] w-full max-w-lg overflow-auto">
@@ -60,8 +67,10 @@ export const Gallery = {
   ),
 }
 
+/** Playground — documented for Open MAGO Kit API/type reference. */
 export const Playground = {}
 
+/** Sizes — documented for Open MAGO Kit API/type reference. */
 export const Sizes = {
   render: (args: Args) => (
     <div style={{ display: "flex", gap: "12px", "align-items": "center" }}>
@@ -114,6 +123,7 @@ export const Registered = {
   },
 }
 
+/** Directional — documented for Open MAGO Kit API/type reference. */
 export const Directional = {
   args: { name: "arrow-left" },
   render: (args: Args) => (

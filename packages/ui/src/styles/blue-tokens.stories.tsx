@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/styles/blue-tokens.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show, createSignal } from "solid-js"
 import { Badge } from "../data-display/badge/badge"
 import { ProjectAvatar } from "../data-display/project-avatar/project-avatar"
@@ -202,14 +208,20 @@ export default {
 
 const review = (section: Section) => ({ render: (args: ReviewArgs) => <BlueReview {...args} section={section} /> })
 
+/** AllBlueUsage — documented for Open MAGO Kit API/type reference. */
 export const AllBlueUsage = review("all")
 
+/** PrimitiveRamp — documented for Open MAGO Kit API/type reference. */
 export const PrimitiveRamp = review("ramp")
 
+/** Accent — documented for Open MAGO Kit API/type reference. */
 export const Accent = review("accent")
 
+/** Information — documented for Open MAGO Kit API/type reference. */
 export const Information = review("information")
 
+/** BuildAndAvatar — documented for Open MAGO Kit API/type reference. */
 export const BuildAndAvatar = review("identity")
 
+/** FocusBorders — documented for Open MAGO Kit API/type reference. */
 export const FocusBorders = review("focus")

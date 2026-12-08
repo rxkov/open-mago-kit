@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/perf/fixtures/timeline.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { base64Encode } from "@opencode/util/encode"
 import type {
   JsonValue,
@@ -31,6 +37,7 @@ const model = { providerID: "opencode", modelID: "claude-opus-4-6", variant: "ma
 /** The session's scroll container. */
 export const timeline = ".scroll-view__viewport:has([data-timeline-row])"
 
+/** composer — documented for Open MAGO Kit API/type reference. */
 export const composer = '[data-component="composer-editor"]'
 
 /** The streamed reply's text part; its last delta ends with "benchmark-complete". */
@@ -308,6 +315,7 @@ function historicalMarkdown(index: number) {
 
 type SessionRow = { id: string; title: string; active: boolean }
 
+/** SessionList — documented for Open MAGO Kit API/type reference. */
 export function SessionList(props: { rows: SessionRow[] }) {
   const [selected, setSelected] = createSignal<string>()
   return (
@@ -349,6 +357,7 @@ type Message = {
   tokens: { input: number; output: number }
 }
 
+/** MessageSummary — documented for Open MAGO Kit API/type reference. */
 export function MessageSummary(props: { messages: Message[]; locale: string }) {
   const visible = createMemo(() => props.messages.filter((message) => message.text.trim()).slice(-${limit}))
   const total = createMemo(() => visible().reduce((sum, message) => sum + message.tokens.output, 0))

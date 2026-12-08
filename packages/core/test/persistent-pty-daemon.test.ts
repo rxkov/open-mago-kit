@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/persistent-pty-daemon.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { spawn } from "node:child_process"
 import { mkdir, writeFile } from "node:fs/promises"

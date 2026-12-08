@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/commands/jump-to-message-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { JumpPrompt } from "./jump-to-message"
 
 /**
@@ -22,6 +28,7 @@ export type JumpToMessageState =
     }
   | { readonly status: "closed" }
 
+/** JumpToMessageEvent — documented for Open MAGO Kit API/type reference. */
 export type JumpToMessageEvent =
   | {
       readonly type: "history.loaded"
@@ -35,6 +42,7 @@ export type JumpToMessageEvent =
   | { readonly type: "open.failed"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** JumpToMessageEffect — documented for Open MAGO Kit API/type reference. */
 export type JumpToMessageEffect =
   | { readonly type: "history.load"; readonly attempt: number }
   | {
@@ -45,6 +53,7 @@ export type JumpToMessageEffect =
   | { readonly type: "jump"; readonly id: string }
   | { readonly type: "cancel" }
 
+/** JumpToMessageTransition — documented for Open MAGO Kit API/type reference. */
 export type JumpToMessageTransition = {
   readonly state: JumpToMessageState
   readonly effects: readonly JumpToMessageEffect[]
@@ -52,6 +61,7 @@ export type JumpToMessageTransition = {
 
 const NO_EFFECTS: readonly never[] = Object.freeze([])
 
+/** startJumpToMessage — documented for Open MAGO Kit API/type reference. */
 export function startJumpToMessage(): JumpToMessageTransition {
   return {
     state: { status: "loading", attempt: 1 },
@@ -59,6 +69,7 @@ export function startJumpToMessage(): JumpToMessageTransition {
   }
 }
 
+/** transitionJumpToMessage — documented for Open MAGO Kit API/type reference. */
 export function transitionJumpToMessage(state: JumpToMessageState, event: JumpToMessageEvent): JumpToMessageTransition {
   if (state.status === "closed") return { state, effects: NO_EFFECTS }
 
@@ -141,10 +152,12 @@ export function transitionJumpToMessage(state: JumpToMessageState, event: JumpTo
   return { state, effects: NO_EFFECTS }
 }
 
+/** selectJumpHistory — documented for Open MAGO Kit API/type reference. */
 export function selectJumpHistory(state: JumpToMessageState) {
   return state.status === "ready" || state.status === "opening" ? state.history : []
 }
 
+/** selectJumpOpening — documented for Open MAGO Kit API/type reference. */
 export function selectJumpOpening(state: JumpToMessageState) {
   return state.status === "opening"
 }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/error-card.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionDocument } from "../document"
 import { CURRENT_SESSION_ID, STORY_MODEL, STORY_TIME, thinkingDocument } from "../storybook/current-session-fixtures"
 import { CurrentSessionTimelineStory } from "../storybook/current-session-story"
@@ -44,6 +50,7 @@ const document = {
   diffs: [],
 } satisfies SessionDocument
 
+/** ProviderErrors — documented for Open MAGO Kit API/type reference. */
 export const ProviderErrors = {
   render: (args: { width: number }) => (
     <CurrentSessionTimelineStory
@@ -90,6 +97,7 @@ const executionErrorsDocument = {
   diffs: [],
 } satisfies SessionDocument
 
+/** ExecutionErrors — documented for Open MAGO Kit API/type reference. */
 export const ExecutionErrors = {
   render: (args: { width: number }) => (
     <CurrentSessionTimelineStory
@@ -122,6 +130,7 @@ const linkDocument = {
   diffs: [],
 } satisfies SessionDocument
 
+/** LinkedError — documented for Open MAGO Kit API/type reference. */
 export const LinkedError = {
   render: (args: { width: number }) => (
     <CurrentSessionTimelineStory

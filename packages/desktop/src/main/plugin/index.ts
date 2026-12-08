@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/plugin/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Plugins from "./index"
 
 import { app } from "electron"
@@ -13,6 +19,7 @@ import { DesktopStorage } from "../storage"
 import type { PluginHost } from "./host"
 import { createDriver, loadedHost } from "./machine"
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /** Loads the host on first use, and again after a load failed. Main plugins activate only through `start`. */
   readonly host: () => Promise<PluginHost>
@@ -25,8 +32,10 @@ export interface Interface {
   readonly configure: (window: number, servers: readonly PluginEndpoint[]) => void
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("opencode/desktop/Plugins") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {

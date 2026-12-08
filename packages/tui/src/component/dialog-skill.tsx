@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-skill.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TextAttributes } from "@opentui/core"
 import { DialogSelect, type DialogSelectOption } from "../ui/dialog-select"
 import { createResource, createMemo, createSignal, Match, Switch } from "solid-js"
@@ -7,11 +13,13 @@ import { errorMessage } from "../util/error"
 import { useData } from "../context/data"
 import type { LocationRef } from "@opencode/client"
 
+/** DialogSkillProps — documented for Open MAGO Kit API/type reference. */
 export type DialogSkillProps = {
   location?: LocationRef
   onSelect: (skill: string) => void
 }
 
+/** DialogSkill — documented for Open MAGO Kit API/type reference. */
 export function DialogSkill(props: DialogSkillProps) {
   const dialog = useDialog()
   const data = useData()

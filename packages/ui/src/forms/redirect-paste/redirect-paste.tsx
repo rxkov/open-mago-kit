@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/forms/redirect-paste/redirect-paste.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createUniqueId, onMount, Show } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
 import { IconButton } from "@opencode/ui/icon-button"

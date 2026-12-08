@@ -1,8 +1,15 @@
+/**
+ * @file packages/ui/src/motion/spring.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export interface SpringOptions {
   omega?: number
   zeta?: number
 }
 
+/** DurationOptions — documented for Open MAGO Kit API/type reference. */
 export interface DurationOptions {
   duration: number
   bounce: number

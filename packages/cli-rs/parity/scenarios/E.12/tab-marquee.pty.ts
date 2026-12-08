@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.12/tab-marquee.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A hovered vertical tab scrolls its overflowing title (`createMarquee` in `session-tabs.tsx`): after 600 ms it steps
 // a cell every 80 ms through the title and a ` · ` separator, so the title's start comes round after the dot. Leaving
 // the tab puts the title back at its start. Mouse reports are SGR motion with no button (`35`), 1-based cells. Only

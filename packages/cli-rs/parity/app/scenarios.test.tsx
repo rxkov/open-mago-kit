@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/app/scenarios.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-APP, TypeScript side (docs/testing.md): records every parity/scenarios/*/*.app.ts through the whole TS TUI in
 // createAppFixture. Writes parity/fixtures/<step>/<name>.app.json and one cell file per checkpoint.
 // `PARITY_SCENARIO=<step>/<name>` selects one scenario.

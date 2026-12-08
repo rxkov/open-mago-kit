@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/path.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import nodePath from "path"
 import { customType } from "drizzle-orm/sqlite-core"
 import { Schema } from "effect"
@@ -12,6 +18,7 @@ function isWindowsStoragePath(input: string) {
   return /^[A-Za-z]:\//.test(input) || input.startsWith("//")
 }
 
+/** storedAbsolutePath — documented for Open MAGO Kit API/type reference. */
 export function storedAbsolutePath(input: string) {
   const result = storagePath(input)
   // Persisted projects and sessions can move between operating systems during migration.
@@ -29,6 +36,7 @@ function toPlatform(input: string) {
   return input.replaceAll("/", "\\")
 }
 
+/** absoluteColumn — documented for Open MAGO Kit API/type reference. */
 export const absoluteColumn = customType<{
   data: AbsolutePath
   driverData: string
@@ -47,6 +55,7 @@ export const absoluteColumn = customType<{
 
 // Legacy sessions may persist an empty directory. Keep that existing value
 // readable while normalizing and validating every real directory.
+/** directoryColumn — documented for Open MAGO Kit API/type reference. */
 export const directoryColumn = customType<{
   data: string
   driverData: string
@@ -63,6 +72,7 @@ export const directoryColumn = customType<{
   },
 })
 
+/** pathColumn — documented for Open MAGO Kit API/type reference. */
 export const pathColumn = customType<{
   data: string
   driverData: string
@@ -81,6 +91,7 @@ export const pathColumn = customType<{
 
 const decodeAbsoluteArray = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Array(Schema.String)))
 
+/** absoluteArrayColumn — documented for Open MAGO Kit API/type reference. */
 export const absoluteArrayColumn = customType<{
   data: AbsolutePath[]
   driverData: string

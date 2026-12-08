@@ -1,8 +1,15 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/sync/record.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionRecord from "./record.js"
 
 import { Effect, Option, Schema } from "effect"
 
 const Checkpoint = Schema.Struct({ hash: Schema.String, claudeMessageID: Schema.optional(Schema.String) })
+/** Checkpoint — documented for Open MAGO Kit API/type reference. */
 export type Checkpoint = typeof Checkpoint.Type
 const Record = Schema.Struct({
   claudeSessionID: Schema.String,
@@ -10,8 +17,10 @@ const Record = Schema.Struct({
   // After cancellation, Claude owns the partial reply; history ends at the input it received.
   interrupted: Schema.optional(Schema.Boolean),
 })
+/** Record — documented for Open MAGO Kit API/type reference. */
 export type Record = typeof Record.Type
 
+/** Storage — documented for Open MAGO Kit API/type reference. */
 export interface Storage {
   readonly get: (key: string) => Effect.Effect<unknown>
   readonly set: (key: string, value: Record) => Effect.Effect<void>
@@ -21,6 +30,7 @@ export interface Storage {
   }>
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make(storage: Storage) {
   return {
     get: Effect.fn("SessionRecord.get")(function* (sessionID: string, configDir?: string) {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/i18n/my.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.open": "ဘရောက်ဇာဖွင့်ပါ",
   "command.reload": "ဘရောက်ဇာစာမျက်နှာကို ပြန်လည်တင်ပါ",

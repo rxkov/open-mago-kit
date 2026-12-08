@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/timeline/style.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA } from "@opentui/core"
 import { blendColor, numberedStyleKeys, rgba, type DiagramRgb } from "../core/color/style.js"
 import type { TimelineBaseCellStyle, TimelineCellStyle } from "./types.js"
@@ -10,10 +16,14 @@ const DEFAULT_THEME_RGB = {
   event: [134, 225, 200],
 } as const satisfies Record<TimelineBaseCellStyle, DiagramRgb>
 
+/** TimelineStyleColors — documented for Open MAGO Kit API/type reference. */
 export type TimelineStyleColors = Required<Record<TimelineCellStyle, RGBA>>
+/** TIMELINE_SECTION_FADE_STYLES — documented for Open MAGO Kit API/type reference. */
 export const TIMELINE_SECTION_FADE_STYLES = numberedStyleKeys("sectionFade", [1, 2, 3] as const)
+/** TIMELINE_PERIOD_FADE_STYLES — documented for Open MAGO Kit API/type reference. */
 export const TIMELINE_PERIOD_FADE_STYLES = numberedStyleKeys("periodFade", [1, 2, 3] as const)
 
+/** resolveTimelineStyleColors — documented for Open MAGO Kit API/type reference. */
 export function resolveTimelineStyleColors(
   colors: Partial<Record<TimelineBaseCellStyle, RGBA | undefined>> = {},
 ): TimelineStyleColors {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/i18n/si.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.open": "බ්රවුසරය විවෘත කරන්න",
   "command.reload": "බ්‍රවුසර පිටුව නැවත පූරණය කරන්න",

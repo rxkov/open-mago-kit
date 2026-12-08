@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/codemode/job.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as CodeModeJob from "./job.js"
 
 import { Identifier } from "@opencode/schema/identifier"
@@ -10,6 +16,7 @@ import type { Session } from "../session.js"
 import type { Tool } from "../tool.js"
 import { ToolOutput } from "../tool-output.js"
 
+/** notice — documented for Open MAGO Kit API/type reference. */
 export function notice(job: Pick<Job.Info, "id" | "status" | "output" | "error">) {
   const state = job.status === "running" ? "cancelled" : job.status
   const body = job.status === "running" ? "Interrupted by server restart." : (job.output ?? job.error ?? state)
@@ -30,6 +37,7 @@ type Run = (context: Tool.Context, execute: Execute, options?: Options) => Retur
 /** Only a session drain can hand off work and report its result. */
 export const Current = Context.Reference<Run | undefined>("@opencode/CodeModeJob", { defaultValue: () => undefined })
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = Effect.fnUntraced(function* (
   jobs: Job.Interface,
   synthetic: Session.Interface["synthetic"],

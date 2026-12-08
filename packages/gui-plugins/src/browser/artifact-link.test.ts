@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/artifact-link.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { artifactAddress, artifactLink, artifactResource, artifactWebURL } from "./artifact-link"
 import { createHandlePath } from "./disk"

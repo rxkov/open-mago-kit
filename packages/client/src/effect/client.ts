@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/src/effect/client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as OpenCode from "./client.js"
 
 import { Cause, Context, Effect, Stream } from "effect"
@@ -14,6 +20,7 @@ const CurrentHeaders = Context.Reference<RpcCallOptions["headers"]>("@opencode/c
   defaultValue: () => undefined,
 })
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = Effect.fn("OpenCode.make")(function* (options?: { readonly baseUrl?: URL | string }) {
   const httpClient = yield* HttpClient.HttpClient
   const raw = yield* OpenCode.make(options).pipe(

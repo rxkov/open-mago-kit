@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/projects/start.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useLanguage } from "@/runtime/i18n/language"
 import { ServerConnection, useServers } from "@/runtime/server/registry"
 import { useGlobal } from "@/runtime/server/runtime"
@@ -16,6 +22,7 @@ type StartTarget =
   | { type: "reconnect" | "add"; connection: ServerConnection.Any; project?: undefined }
   | { type: "new"; connection: ServerConnection.Any; project: Project }
 
+/** useProjectStart — documented for Open MAGO Kit API/type reference. */
 export function useProjectStart() {
   const layout = useLayout()
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/project-activate.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Effect, Exit, Fiber, Layer, Scope, Tracer } from "effect"
 import { Agent } from "@opencode/schema/agent"

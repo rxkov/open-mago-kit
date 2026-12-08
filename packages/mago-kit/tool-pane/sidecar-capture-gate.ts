@@ -1,3 +1,9 @@
+/**
+ * @file packages/mago-kit/tool-pane/sidecar-capture-gate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { buildToolPaneCaptureEvent, type ToolPaneCaptureDecision, type ToolPaneCaptureGate } from "./capture"
 import { TOOL_PANE_REDACTION_RULES, ToolPaneContractError } from "./contract"
 import { sha256Hex } from "./hash"
@@ -17,6 +23,7 @@ const SENSITIVE_QUERY_KEYS = new Set([
   "token",
 ])
 
+/** createSidecarCaptureGate — documented for Open MAGO Kit API/type reference. */
 export function createSidecarCaptureGate(
   publish: ToolPanePublishClient = createSidecarToolPanePublishClient(),
 ): ToolPaneCaptureGate {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/mcp-codemode-defaults.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as McpCodeModeDefaultsPlugin from "./mcp-codemode-defaults.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -15,6 +21,7 @@ const urls = [/^https:\/\/executor\.sh\/[^/]+\/mcp$/]
 const posthog = /^mcp(?:-eu|\.us|\.eu)?\.posthog\.com$/
 const mode = "x-posthog-mcp-mode"
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.mcp.codemode.defaults",
   effect: Effect.fn(function* (ctx) {

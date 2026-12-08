@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/commands/palette.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { getFilename } from "@opencode/util/path"
 import type { Project } from "@/runtime/server/types"
 import type { SessionInfo } from "@opencode/client/promise"
@@ -33,6 +39,7 @@ import {
   type SessionSourceEvent,
 } from "./search-machine"
 
+/** CommandPaletteEntry — documented for Open MAGO Kit API/type reference. */
 export type CommandPaletteEntry = {
   id: string
   type: "command" | "file" | "session" | "setting"
@@ -59,6 +66,7 @@ const COMMON_COMMAND_IDS = ["session.new", "workspace.new", "session.previous", 
 
 const COMMON_VIEW_COMMAND_IDS = ["review.toggle"] as const
 
+/** uniqueCommandPaletteEntries — documented for Open MAGO Kit API/type reference. */
 export function uniqueCommandPaletteEntries(items: CommandPaletteEntry[]) {
   const seen = new Set<string>()
 
@@ -70,6 +78,7 @@ export function uniqueCommandPaletteEntries(items: CommandPaletteEntry[]) {
   })
 }
 
+/** createCommandPaletteFileEntry — documented for Open MAGO Kit API/type reference. */
 export function createCommandPaletteFileEntry(path: string, category: string): CommandPaletteEntry {
   return {
     id: "file:" + path,
@@ -80,6 +89,7 @@ export function createCommandPaletteFileEntry(path: string, category: string): C
   }
 }
 
+/** createCommandPaletteFileOpener — documented for Open MAGO Kit API/type reference. */
 export function createCommandPaletteFileOpener(onOpenFile?: (path: string) => void) {
   const links = usePluginHost().links
   const attachment = usePluginAttachment()
@@ -129,6 +139,7 @@ export function createPaletteHighlight() {
   }
 }
 
+/** createCommandPaletteModel — documented for Open MAGO Kit API/type reference. */
 export function createCommandPaletteModel(props: { filesOnly?: () => boolean; onOpenFile?: (path: string) => void }) {
   const command = useCommand()
   const language = useLanguage()
@@ -255,6 +266,7 @@ export function createCommandPaletteModel(props: { filesOnly?: () => boolean; on
   }
 }
 
+/** createCommandPaletteCommandEntry — documented for Open MAGO Kit API/type reference. */
 export function createCommandPaletteCommandEntry(option: CommandOption, category: string): CommandPaletteEntry {
   return {
     id: "command:" + option.id,
@@ -268,6 +280,7 @@ export function createCommandPaletteCommandEntry(option: CommandOption, category
   }
 }
 
+/** createServerSessionEntries — documented for Open MAGO Kit API/type reference. */
 export function createServerSessionEntries(props: {
   server: ServerConnection.Key
   /** Typed searches also match archived sessions, marked `archived` so their rows dim. Recent rows never list them. */

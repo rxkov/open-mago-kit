@@ -1,5 +1,12 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/osint/fixtures/graph.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { OsintGraph } from "../types"
 
+/** osintGraph — documented for Open MAGO Kit API/type reference. */
 export const osintGraph: OsintGraph = {
   nodes: [
     { id: "t1", label: "mago.team", kind: "target" },

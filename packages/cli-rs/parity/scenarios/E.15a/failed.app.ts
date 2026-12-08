@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.15a/failed.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The diff viewer's narrow and failed states (F15): at 80 columns the panel cannot split, so `/diff` shows it full
 // screen in the compact layout with its close footer; `diffs.source` "working" skips the base lookup, and a failed
 // diff says so. `escape` closes it.

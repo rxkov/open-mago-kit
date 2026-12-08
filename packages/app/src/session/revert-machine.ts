@@ -1,9 +1,17 @@
+/**
+ * @file packages/app/src/session/revert-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageUser } from "@opencode/client/promise"
 import type { ContextItem, Prompt } from "@/composer/state"
 
 // A hung wait, media pin or revert request fails, so undo and redo cannot stay disabled forever.
+/** REVERT_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const REVERT_TIMEOUT_MS = 30_000
 
+/** RevertDraftSnapshot — documented for Open MAGO Kit API/type reference. */
 export type RevertDraftSnapshot = {
   readonly prompt: Prompt
   readonly cursor: number | undefined
@@ -20,6 +28,7 @@ export type KnownRevert = { readonly boundary: string | undefined }
  */
 export type RevertEcho = string | undefined
 
+/** SessionRevertOperation — documented for Open MAGO Kit API/type reference. */
 export type SessionRevertOperation =
   /** An undelivered prompt has no history to rewind, so it is withdrawn from the inbox instead. */
   | { readonly type: "withdraw"; readonly message: SessionMessageUser }
@@ -30,6 +39,7 @@ export type SessionRevertOperation =
 
 // One Session's rewind, undo and redo. `attempt` advances whenever an operation starts, so a late request result or a
 // click on an older Rewound toast is ignored.
+/** SessionRevertState — documented for Open MAGO Kit API/type reference. */
 export type SessionRevertState =
   | {
       readonly status: "idle"
@@ -61,6 +71,7 @@ type RevertMessages = {
   readonly inboxIDs: ReadonlySet<string>
 }
 
+/** SessionRevertEvent — documented for Open MAGO Kit API/type reference. */
 export type SessionRevertEvent =
   | ({
       readonly type: "rewind.to"
@@ -85,6 +96,7 @@ export type SessionRevertEvent =
   | { readonly type: "revert.committed" }
   | { readonly type: "disposed" }
 
+/** SessionRevertEffect — documented for Open MAGO Kit API/type reference. */
 export type SessionRevertEffect =
   | { readonly type: "operation.run"; readonly attempt: number; readonly operation: SessionRevertOperation }
   | { readonly type: "operation.abort" }
@@ -96,15 +108,18 @@ export type SessionRevertEffect =
   | { readonly type: "toast.dismiss" }
   | { readonly type: "toast.fail"; readonly error?: string }
 
+/** SessionRevertTransition — documented for Open MAGO Kit API/type reference. */
 export type SessionRevertTransition = {
   readonly state: SessionRevertState
   readonly effects: readonly SessionRevertEffect[]
 }
 
+/** createSessionRevertState — documented for Open MAGO Kit API/type reference. */
 export function createSessionRevertState(): SessionRevertState {
   return { status: "idle", attempt: 0, echoes: [] }
 }
 
+/** transitionSessionRevert — documented for Open MAGO Kit API/type reference. */
 export function transitionSessionRevert(state: SessionRevertState, event: SessionRevertEvent): SessionRevertTransition {
   if (event.type === "rewind.to") {
     if (state.status === "running") return unchanged(state)
@@ -266,6 +281,7 @@ export function selectCursorAfterRevert(input: RevertMessages, boundary: string 
   return input.messages.filter((item) => !input.inboxIDs.has(item.id)).at(-1)?.id
 }
 
+/** viewSessionRevert — documented for Open MAGO Kit API/type reference. */
 export function viewSessionRevert(
   state: SessionRevertState,
   context: { readonly messages: readonly SessionMessageUser[]; readonly revertMessageID: string | undefined },

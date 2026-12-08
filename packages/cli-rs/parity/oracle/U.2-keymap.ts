@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/oracle/U.2-keymap.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-ORACLE for crates/ui/src/keymap: key sequences to commands through the TypeScript TUI's keymap, for every
 // default binding and an override corpus. The harness needs OpenTUI's Solid preload, which resolves from
 // packages/tui, so it runs from there. Writes parity/fixtures/U.2/keymap.json.

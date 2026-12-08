@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/P.2/mermaid-opens.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A diagram that opens the text: TS keeps its renderer's row of top margin above it, the Rust Markdown puts no row
 // before the first block (`parity/deviations/F12-mermaid-leading-row.md`).
 import { assistant, defineApp, session, user } from "../../lib/app"

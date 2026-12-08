@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin-browser/src/workspace.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { realpath } from "node:fs/promises"
 import { isAbsolute, relative, sep } from "node:path"
 import { pathToFileURL } from "node:url"

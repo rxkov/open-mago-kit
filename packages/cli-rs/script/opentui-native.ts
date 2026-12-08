@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/opentui-native.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Installs OpenTUI's native library for the client's pin from the OpenTUI release zip: the header, the static archive
 // opentui-sys links, and every licence and source-notice file of the zip (under `licenses/`). The zip is checked
 // against the sha256 in `releases` below and its `opentui.h` against the release's header hash, which opentui-sys's

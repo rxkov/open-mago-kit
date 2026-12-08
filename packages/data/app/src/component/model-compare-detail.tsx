@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/component/model-compare-detail.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Link, Meta, Title } from "@solidjs/meta"
 import { ProviderIcon } from "@opencode/ui/provider-icon"
 import {
@@ -110,6 +116,7 @@ type ComparisonModelRequest = {
   slug: string
 }
 
+/** ModelCompareDetailPageProps — documented for Open MAGO Kit API/type reference. */
 export type ModelCompareDetailPageProps = {
   first?: { lab: string; slug: string }
   second?: { lab: string; slug: string }
@@ -122,6 +129,7 @@ const getComparisonData = query(async (models: StatsModelComparisonInput[]) => {
   return runStatsEffect(getStatsModelsComparisonData(models))
 }, "getStatsModelComparisonDetailData")
 
+/** ModelCompareDetailPage — documented for Open MAGO Kit API/type reference. */
 export default function ModelCompareDetailPage(props: ModelCompareDetailPageProps = {}) {
   const event = getRequestEvent()
   setStatsPageCacheHeaders(event?.response.headers)

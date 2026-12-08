@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/heap-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type HeapCaptureResult = {
   readonly directory: string
   readonly complete: boolean
@@ -36,6 +42,7 @@ export type HeapCaptureState =
     }
   | { readonly status: "disposed" }
 
+/** HeapCaptureEvent — documented for Open MAGO Kit API/type reference. */
 export type HeapCaptureEvent =
   | {
       readonly type: "command.requested"
@@ -48,6 +55,7 @@ export type HeapCaptureEvent =
   | { readonly type: "capture.failed"; readonly attempt: number; readonly error: Error }
   | { readonly type: "disposed" }
 
+/** HeapCaptureEffect — documented for Open MAGO Kit API/type reference. */
 export type HeapCaptureEffect =
   | { readonly type: "capture.run"; readonly attempt: number; readonly root: string; readonly includeServer: boolean }
   | {
@@ -59,15 +67,18 @@ export type HeapCaptureEffect =
     }
   | { readonly type: "signal.failed"; readonly error: string }
 
+/** HeapCaptureTransition — documented for Open MAGO Kit API/type reference. */
 export type HeapCaptureTransition = {
   readonly state: HeapCaptureState
   readonly effects: readonly HeapCaptureEffect[]
 }
 
+/** createHeapCaptureState — documented for Open MAGO Kit API/type reference. */
 export function createHeapCaptureState(): HeapCaptureState {
   return { status: "idle", attempt: 0 }
 }
 
+/** transitionHeapCapture — documented for Open MAGO Kit API/type reference. */
 export function transitionHeapCapture(state: HeapCaptureState, event: HeapCaptureEvent): HeapCaptureTransition {
   if (state.status === "disposed") {
     if (event.type !== "command.requested") return { state, effects: [] }
@@ -172,12 +183,14 @@ export type HeapCommandState =
   | { readonly status: "capturing"; readonly attempt: number }
   | { readonly status: "disposed" }
 
+/** HeapCommandEvent — documented for Open MAGO Kit API/type reference. */
 export type HeapCommandEvent =
   | { readonly type: "run" }
   | { readonly type: "succeeded"; readonly attempt: number; readonly result: HeapCaptureResult }
   | { readonly type: "failed"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** HeapCommandEffect — documented for Open MAGO Kit API/type reference. */
 export type HeapCommandEffect =
   /** Shows the loading toast and asks main for the capture. */
   | { readonly type: "capture.start"; readonly attempt: number }
@@ -186,15 +199,18 @@ export type HeapCommandEffect =
   | { readonly type: "toast.result"; readonly attempt: number; readonly result: HeapCaptureResult }
   | { readonly type: "toast.failed"; readonly attempt: number }
 
+/** HeapCommandTransition — documented for Open MAGO Kit API/type reference. */
 export type HeapCommandTransition = {
   readonly state: HeapCommandState
   readonly effects: readonly HeapCommandEffect[]
 }
 
+/** createHeapCommandState — documented for Open MAGO Kit API/type reference. */
 export function createHeapCommandState(): HeapCommandState {
   return { status: "idle", issued: 0 }
 }
 
+/** transitionHeapCommand — documented for Open MAGO Kit API/type reference. */
 export function transitionHeapCommand(state: HeapCommandState, event: HeapCommandEvent): HeapCommandTransition {
   if (state.status === "disposed") return { state, effects: [] }
 

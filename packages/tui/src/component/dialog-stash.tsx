@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-stash.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useDialog } from "../ui/dialog"
 import { DialogSelect } from "../ui/dialog-select"
 import { createMemo, createSignal } from "solid-js"
@@ -26,6 +32,7 @@ function getStashPreview(input: string, maxLength: number = 50): string {
   return Locale.truncate(firstLine, maxLength)
 }
 
+/** DialogStash — documented for Open MAGO Kit API/type reference. */
 export function DialogStash(props: { onSelect: (entry: StashEntry) => void }) {
   const dialog = useDialog()
   const stash = usePromptStash()

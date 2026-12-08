@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.13/prompt-new.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `--prompt hello --session ses_new` where the server has no `ses_new` (C01): the home prompt shows the text,
 // submits it once the catalogs load, and the session it creates takes the ID `ses_new`.
 import { defineApp, session } from "../../lib/app"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/tools/activity-label.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { UiI18n } from "@opencode/ui/context/i18n"
 import { getFilename } from "@opencode/util/path"
 import { factsOf, summarize, type FactMode, type FactPart } from "../../timeline/facts"

@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/rules/no-array-filter-map.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineRule } from "@oxlint/plugins";
 
 import { arrayMethodTarget, isKnownArrayExpression, unwrapArrayExpression } from "../shared/array-method.ts";

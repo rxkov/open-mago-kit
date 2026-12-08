@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/tui-event.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as TuiEvent from "./tui-event.js"
 
 import { Effect, Schema } from "effect"
@@ -8,8 +14,10 @@ import { SessionID } from "./session-id.js"
 
 const DEFAULT_TOAST_DURATION = 5000
 
+/** PromptAppend — documented for Open MAGO Kit API/type reference. */
 export const PromptAppend = Event.ephemeral({ type: "tui.prompt.append", schema: { text: Schema.String } })
 
+/** CommandExecute — documented for Open MAGO Kit API/type reference. */
 export const CommandExecute = Event.ephemeral({
   type: "tui.command.execute",
   schema: {
@@ -37,6 +45,7 @@ export const CommandExecute = Event.ephemeral({
   },
 })
 
+/** ToastShow — documented for Open MAGO Kit API/type reference. */
 export const ToastShow = Event.ephemeral({
   type: "tui.toast.show",
   schema: {
@@ -49,6 +58,7 @@ export const ToastShow = Event.ephemeral({
   },
 })
 
+/** SessionSelect — documented for Open MAGO Kit API/type reference. */
 export const SessionSelect = Event.ephemeral({
   type: "tui.session.select",
   schema: {
@@ -56,4 +66,5 @@ export const SessionSelect = Event.ephemeral({
   },
 })
 
+/** Definitions — documented for Open MAGO Kit API/type reference. */
 export const Definitions = Event.inventory(PromptAppend, CommandExecute, ToastShow, SessionSelect)

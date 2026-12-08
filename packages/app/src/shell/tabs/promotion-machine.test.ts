@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/tabs/promotion-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { ServerKey } from "@/runtime/server/persistence"
 import { createMemoryComposerState } from "@/composer/state"

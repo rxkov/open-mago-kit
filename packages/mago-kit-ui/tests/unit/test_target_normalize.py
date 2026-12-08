@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_target_normalize.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from foundations.target_normalize import normalize_target
 
 

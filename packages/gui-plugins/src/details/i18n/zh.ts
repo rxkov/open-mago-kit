@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/i18n/zh.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   title: "会话详情",
   tooltip: "摘要",

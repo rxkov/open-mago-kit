@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/open-in-app-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   OPEN_IN_APP_CHECK_TIMEOUT_MS,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/script/config-schema.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { Config } from "../src/config.js"
 
@@ -9,6 +15,7 @@ interface JsonSchema {
 // V1 and V2 read the same opencode.json, and V2 normalizes V1 fields at load time, so the published schema accepts
 // both. The V2 shape is generated from Config.Info; V1 is frozen in config-v1.json, the last schema the V1 runtime
 // published. Fields only V1 understands are marked deprecated.
+/** generate — documented for Open MAGO Kit API/type reference. */
 export async function generate() {
   const legacy: { $defs: Record<string, JsonSchema> } = await Bun.file(
     new URL("./config-v1.json", import.meta.url),

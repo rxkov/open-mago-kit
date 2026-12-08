@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file packages/ui/script/tailwind.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 const colors = await Bun.file(import.meta.dir + "/colors.txt").text()
 

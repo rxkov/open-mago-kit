@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/settings-page-view.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For } from "solid-js"
 import { SettingsPanel } from "@/settings/navigation"
 import { useSettingsSurface } from "@/settings/surface"

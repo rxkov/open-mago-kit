@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/v2/components/line-comment-annotations-v2.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type SelectedLineRange } from "@pierre/diffs"
 import { Show, type Accessor, type JSX } from "solid-js"
 import {
@@ -17,6 +23,7 @@ import {
   type LineCommentEditorProps,
 } from "@opencode/ui/line-comment"
 
+/** LineCommentSendAction — documented for Open MAGO Kit API/type reference. */
 export type LineCommentSendAction = {
   label: string
   keys: string[]
@@ -111,6 +118,7 @@ function lineCommentDraftElementV2(view: Accessor<DraftProps>) {
   )
 }
 
+/** createLineCommentControllerV2 — documented for Open MAGO Kit API/type reference. */
 export function createLineCommentControllerV2<T extends SavedLineComment>(props: LineCommentControllerV2Props<T>) {
   const i18n = useI18n()
   const driver = createLineCommentDriver(props)

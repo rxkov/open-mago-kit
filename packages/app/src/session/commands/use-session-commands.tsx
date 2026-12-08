@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/commands/use-session-commands.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, createUniqueId, on, onCleanup, type JSX } from "solid-js"
 import { createEventListener } from "@solid-primitives/event-listener"
 import { useCommand, type CommandOption } from "@/shell/commands/command"
@@ -48,6 +54,7 @@ type SessionCommandSource = {
   layout: SessionModel["layout"]
 }
 
+/** SessionCommandContext — documented for Open MAGO Kit API/type reference. */
 export type SessionCommandContext = {
   session: SessionCommandSource
   region: Region
@@ -95,6 +102,7 @@ async function loadDialog(kind: SessionDialogKind, context: SessionCommandContex
   return () => <DialogSelectMcp />
 }
 
+/** useSessionCommands — documented for Open MAGO Kit API/type reference. */
 export const useSessionCommands = (actions: SessionCommandContext) => {
   const command = useCommand()
   const dialog = useDialog()

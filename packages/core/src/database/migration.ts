@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/migration.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as DatabaseMigration from "./migration.js"
 
 import { sql } from "drizzle-orm"
@@ -13,6 +19,7 @@ import { Global } from "@opencode/util/global"
 type Database = EffectDrizzleSqlite.EffectSQLiteDatabase & { readonly $client?: SqlClient.SqlClient }
 type Transaction = Parameters<Parameters<Database["transaction"]>[0]>[0]
 
+/** Migration — documented for Open MAGO Kit API/type reference. */
 export type Migration = {
   id: string
   foreignKeys?: boolean
@@ -21,6 +28,7 @@ export type Migration = {
 
 // Not serialized here: the Database layer holds a lock scoped to the database
 // it is bootstrapping, since two instances over one file must not race.
+/** apply — documented for Open MAGO Kit API/type reference. */
 export function apply(db: Database, options = { legacyCredentials: true }) {
   return Effect.gen(function* () {
     // OpenCode owns the unprefixed table namespace. Embedders sharing this
@@ -54,6 +62,7 @@ export function apply(db: Database, options = { legacyCredentials: true }) {
   })
 }
 
+/** applyOnly — documented for Open MAGO Kit API/type reference. */
 export function applyOnly(db: Database, input: Migration[]) {
   return Effect.gen(function* () {
     yield* db.run(

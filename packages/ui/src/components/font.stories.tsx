@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/font.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // @ts-nocheck
 import * as mod from "./font"
 
@@ -37,6 +43,7 @@ export default {
   },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {
   render: () => (
     <div style={{ display: "grid", gap: "8px" }}>

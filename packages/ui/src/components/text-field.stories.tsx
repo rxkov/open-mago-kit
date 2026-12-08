@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/text-field.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal } from "solid-js"
 import { TextField, type TextFieldProps } from "./text-field"
 
@@ -69,8 +75,10 @@ export default {
   },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = { args: { placeholder: "Type here...", defaultValue: "Hello" } }
 
+/** Variants — documented for Open MAGO Kit API/type reference. */
 export const Variants = {
   args: { label: "Normal", placeholder: "Type here...", defaultValue: "Value" },
   render: (args: TextFieldProps) => (
@@ -81,6 +89,7 @@ export const Variants = {
   ),
 }
 
+/** Multiline — documented for Open MAGO Kit API/type reference. */
 export const Multiline = {
   args: {
     label: "Description",
@@ -89,6 +98,7 @@ export const Multiline = {
   },
 }
 
+/** Copyable — documented for Open MAGO Kit API/type reference. */
 export const Copyable = {
   args: {
     label: "Invite link",
@@ -98,6 +108,7 @@ export const Copyable = {
   },
 }
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export const Error = {
   args: {
     label: "Email",
@@ -107,6 +118,7 @@ export const Error = {
   },
 }
 
+/** Disabled — documented for Open MAGO Kit API/type reference. */
 export const Disabled = {
   args: {
     label: "Disabled",
@@ -115,6 +127,7 @@ export const Disabled = {
   },
 }
 
+/** ReadOnly — documented for Open MAGO Kit API/type reference. */
 export const ReadOnly = {
   args: {
     label: "Read only",
@@ -123,6 +136,7 @@ export const ReadOnly = {
   },
 }
 
+/** HiddenLabel — documented for Open MAGO Kit API/type reference. */
 export const HiddenLabel = {
   args: {
     label: "Hidden label",

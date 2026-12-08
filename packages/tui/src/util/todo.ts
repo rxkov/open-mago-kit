@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/util/todo.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   SessionMessageAssistantTool,
   SessionMessageInfo,
@@ -5,8 +11,10 @@ import type {
 } from "@opencode/client"
 import { isRecord } from "./record"
 
+/** TodoStatus — documented for Open MAGO Kit API/type reference. */
 export type TodoStatus = "pending" | "in_progress" | "completed" | "cancelled"
 
+/** Todo — documented for Open MAGO Kit API/type reference. */
 export type Todo = {
   content: string
   status: TodoStatus
@@ -14,6 +22,7 @@ export type Todo = {
 
 const statuses = new Set<unknown>(["pending", "in_progress", "completed", "cancelled"])
 
+/** parseTodos — documented for Open MAGO Kit API/type reference. */
 export function parseTodos(value: unknown): Todo[] {
   if (!Array.isArray(value)) return []
   return value.flatMap((item) => {
@@ -22,6 +31,7 @@ export function parseTodos(value: unknown): Todo[] {
   })
 }
 
+/** todoMarker — documented for Open MAGO Kit API/type reference. */
 export function todoMarker(status: TodoStatus, ascii = false) {
   if (status === "completed") return ascii ? "[x]" : "[✓]"
   if (status === "in_progress") return ascii ? "[>]" : "[•]"

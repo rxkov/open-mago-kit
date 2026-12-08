@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/vercel-ai-gateway.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { AnthropicMessages } from "../protocols/anthropic-messages.js"
 import { OpenAIChat } from "../protocols/openai-chat.js"
@@ -28,9 +34,11 @@ import {
 import type { OpenResponsesProviderOptionsInput } from "./open-responses-options.js"
 import { bearerRouteDefaults, toConfig } from "./settings.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("vercel-ai-gateway")
 const baseURL = "https://ai-gateway.vercel.sh/v1"
 
+/** GatewayOptions — documented for Open MAGO Kit API/type reference. */
 export interface GatewayOptions {
   /** Service-owned options added by the Gateway without requiring an SDK update. */
   readonly [key: string]: unknown
@@ -83,6 +91,7 @@ export interface GatewayOptions {
   }
 }
 
+/** ProviderOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type ProviderOptionsInput = OpenResponsesProviderOptionsInput &
   Omit<AnthropicMessages.OptionsInput, "thinking"> & {
     /** Reasoning configuration for Messages (`thinking`) or Chat (`reasoning.enabled` + `reasoning.max_tokens`). */
@@ -103,12 +112,14 @@ export type ProviderOptionsInput = OpenResponsesProviderOptionsInput &
     readonly cacheAnchorItems?: number
   }
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = Omit<RequestOptions, "providerOptions"> &
   ProviderAuthOption<"optional"> & {
     readonly baseURL?: string
     readonly providerOptions?: ProviderOptionsInput
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = ProviderPackage.Settings & ProviderOptionsInput & { readonly apiKey?: string | false }
 
 const GatewayOptionsSchema = Schema.Struct({
@@ -215,6 +226,7 @@ const chatRoute = route({
   framing: OpenAIChat.framing,
 })
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [messagesRoute, responsesRoute, chatRoute]
 
 // The Gateway passes `size` through to most image models, but Grok ignores it and renders 1024x1024; it only reads
@@ -225,6 +237,7 @@ const imageSizing: OpenAIImageSizing = (request) => {
   return { providerOptions: { xai: { aspect_ratio: request.aspect, resolution: XAIImages.resolution(request) } } }
 }
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   const configured = bearerRouteDefaults(input, ["AI_GATEWAY_API_KEY", "VERCEL_OIDC_TOKEN"], baseURL)
   const messages = (modelID: string | ModelID) =>
@@ -267,31 +280,45 @@ export const configure = (input: Config = {}) => {
   return { id, model, messages, responses, chat, image, decision, embedding, configure }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = configure()
+/** decision — documented for Open MAGO Kit API/type reference. */
 export const decision = provider.decision
+/** embedding — documented for Open MAGO Kit API/type reference. */
 export const embedding = provider.embedding
+/** messages — documented for Open MAGO Kit API/type reference. */
 export const messages = provider.messages
+/** responses — documented for Open MAGO Kit API/type reference. */
 export const responses = provider.responses
+/** chat — documented for Open MAGO Kit API/type reference. */
 export const chat = provider.chat
+/** image — documented for Open MAGO Kit API/type reference. */
 export const image = provider.image
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, ProviderOptionsInput> = (modelID, settings) =>
   configure(toConfig(settings)).model(modelID)
+/** messagesModel — documented for Open MAGO Kit API/type reference. */
 export const messagesModel: ProviderPackage.Model<Settings, ProviderOptionsInput> = (modelID, settings) =>
   configure(toConfig(settings)).messages(modelID)
+/** responsesModel — documented for Open MAGO Kit API/type reference. */
 export const responsesModel: ProviderPackage.Model<Settings, ProviderOptionsInput> = (modelID, settings) =>
   configure(toConfig(settings)).responses(modelID)
+/** chatModel — documented for Open MAGO Kit API/type reference. */
 export const chatModel: ProviderPackage.Model<Settings, ProviderOptionsInput> = (modelID, settings) =>
   configure(toConfig(settings)).chat(modelID)
+/** imageModel — documented for Open MAGO Kit API/type reference. */
 export const imageModel = (modelID: string, settings?: Settings) => {
   const input = toConfig(settings)
   return configure(input).image(modelID, input.providerOptions)
 }
+/** decisionModel — documented for Open MAGO Kit API/type reference. */
 export const decisionModel = (modelID: string, settings?: Settings) => {
   const input = toConfig(settings)
   return configure(input).decision(modelID, input.providerOptions)
 }
 
+/** embeddingModel — documented for Open MAGO Kit API/type reference. */
 export const embeddingModel = (modelID: string, settings?: Settings) => {
   const input = toConfig(settings)
   return configure(input).embedding(modelID, input.providerOptions)

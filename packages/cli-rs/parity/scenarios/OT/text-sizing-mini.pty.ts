@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/OT/text-sizing-mini.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Mini starts under a shell's output in a terminal that draws OSC 66 as kitty does. The client takes kitty's text
 // sizing from its XTVERSION reply and draws no probe over the shell rows (OpenTUI #2056, on both sides since 0.9.4).
 import { definePty } from "../../pty/run"

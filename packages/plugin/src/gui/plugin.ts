@@ -1,8 +1,15 @@
+/**
+ * @file packages/plugin/src/gui/plugin.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SetupContext } from "./context.js"
 import type { Cleanup } from "./core.js"
 import type { Declarations, Icons, Stores } from "./declarations.js"
 import type { MainContext } from "./main.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { Cleanup, Declarations }
 
 /**

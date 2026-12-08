@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/identity.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as IdentityPlugin from "./identity.js"
 
 import { SystemPart } from "@opencode/ai/effect"
@@ -7,6 +13,7 @@ import { Model } from "@opencode/schema/model"
 import { Effect } from "effect"
 import { OptimizePlugin } from "./optimize.js"
 
+/** identity — documented for Open MAGO Kit API/type reference. */
 export function identity(model: { readonly name: string; readonly ref: Model.Ref }) {
   return [
     "# Your Model",
@@ -16,6 +23,7 @@ export function identity(model: { readonly name: string; readonly ref: Model.Ref
   ].join("\n")
 }
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.prompt.identity",
   effect: Effect.fn("IdentityPlugin")(function* (ctx) {

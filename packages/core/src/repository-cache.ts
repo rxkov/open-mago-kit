@@ -1,4 +1,10 @@
 /**
+ * @file packages/core/src/repository-cache.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Local tracking checkouts for remote Git references, one per remote and
  * branch. Each checkout permanently tracks a single ref: the requested branch
  * when the cache key has one, otherwise the remote default branch. Content
@@ -21,6 +27,7 @@ const Refresh = Schema.Struct({
 })
 const refreshInterval = Duration.toMillis(Duration.days(1))
 
+/** Result — documented for Open MAGO Kit API/type reference. */
 export type Result = {
   readonly repository: string
   readonly host: string
@@ -31,6 +38,7 @@ export type Result = {
   readonly branch?: string
 }
 
+/** EnsureInput — documented for Open MAGO Kit API/type reference. */
 export type EnsureInput = {
   readonly reference: Repository.RemoteReference
   /** `daily` throttles existing checkouts; `true` forces a refresh. */
@@ -38,21 +46,25 @@ export type EnsureInput = {
   readonly branch?: string
 }
 
+/** InvalidBranchError — documented for Open MAGO Kit API/type reference. */
 export class InvalidBranchError extends Schema.TaggedError<InvalidBranchError>()("RepositoryCacheInvalidBranchError", {
   branch: Schema.String,
   message: Schema.String,
 }) {}
 
+/** CloneFailedError — documented for Open MAGO Kit API/type reference. */
 export class CloneFailedError extends Schema.TaggedError<CloneFailedError>()("RepositoryCacheCloneFailedError", {
   repository: Schema.String,
   message: Schema.String,
 }) {}
 
+/** FetchFailedError — documented for Open MAGO Kit API/type reference. */
 export class FetchFailedError extends Schema.TaggedError<FetchFailedError>()("RepositoryCacheFetchFailedError", {
   repository: Schema.String,
   message: Schema.String,
 }) {}
 
+/** CheckoutFailedError — documented for Open MAGO Kit API/type reference. */
 export class CheckoutFailedError extends Schema.TaggedError<CheckoutFailedError>()(
   "RepositoryCacheCheckoutFailedError",
   {
@@ -62,22 +74,26 @@ export class CheckoutFailedError extends Schema.TaggedError<CheckoutFailedError>
   },
 ) {}
 
+/** ResetFailedError — documented for Open MAGO Kit API/type reference. */
 export class ResetFailedError extends Schema.TaggedError<ResetFailedError>()("RepositoryCacheResetFailedError", {
   repository: Schema.String,
   message: Schema.String,
 }) {}
 
+/** LockFailedError — documented for Open MAGO Kit API/type reference. */
 export class LockFailedError extends Schema.TaggedError<LockFailedError>()("RepositoryCacheLockFailedError", {
   localPath: Schema.String,
   message: Schema.String,
 }) {}
 
+/** CacheOperationError — documented for Open MAGO Kit API/type reference. */
 export class CacheOperationError extends Schema.TaggedError<CacheOperationError>()("RepositoryCacheOperationError", {
   operation: Schema.String,
   path: Schema.String,
   message: Schema.String,
 }) {}
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export type Error =
   | InvalidBranchError
   | CloneFailedError
@@ -87,12 +103,15 @@ export type Error =
   | LockFailedError
   | CacheOperationError
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly ensure: (input: EnsureInput) => Effect.Effect<Result, Error>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/RepositoryCache") {}
 
+/** isError — documented for Open MAGO Kit API/type reference. */
 export const isError: (error: unknown) => error is Error = Schema.is(
   Schema.Union([
     InvalidBranchError,
@@ -105,6 +124,7 @@ export const isError: (error: unknown) => error is Error = Schema.is(
   ]),
 )
 
+/** validateBranch — documented for Open MAGO Kit API/type reference. */
 export const validateBranch = Effect.fn("RepositoryCache.validateBranch")(function* (branch: string) {
   return yield* Effect.try({
     try: () => Repository.validateBranch(branch),
@@ -232,6 +252,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({
   service: Service,
   layer,

@@ -1,10 +1,18 @@
+/**
+ * @file packages/plugin-browser/src/tunnel-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as BrowserTunnelMachine from "./tunnel-machine.js"
 
 // The server end of one desktop attachment's TCP tunnels. A tunnel leaves the pool when the desktop
 // closes it or once both directions are finished, so a lost `tunnel.close` cannot hold a slot forever.
 
+/** MAX_TUNNELS — documented for Open MAGO Kit API/type reference. */
 export const MAX_TUNNELS = 64
 
+/** Entry — documented for Open MAGO Kit API/type reference. */
 export type Entry =
   /** The slot is claimed before the first `await`, so concurrent opens cannot pass the cap. */
   | { readonly status: "connecting" }
@@ -20,14 +28,18 @@ export type Entry =
       readonly error: Error | undefined
     }
 
+/** State — documented for Open MAGO Kit API/type reference. */
 export type State =
   | { readonly status: "active"; readonly entries: ReadonlyMap<string, Entry> }
   | { readonly status: "disposed" }
 
+/** ReadOutcome — documented for Open MAGO Kit API/type reference. */
 export type ReadOutcome = "chunk" | "eof" | "error" | "interrupted"
 
+/** WriteOutcome — documented for Open MAGO Kit API/type reference. */
 export type WriteOutcome = "ok" | "error" | "interrupted"
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export type Event =
   | { readonly type: "open.started"; readonly id: string }
   | { readonly type: "open.connected"; readonly id: string }
@@ -47,14 +59,18 @@ export type Event =
   | { readonly type: "tunnel.closed"; readonly id: string }
   | { readonly type: "disposed" }
 
+/** SocketEffect — documented for Open MAGO Kit API/type reference. */
 export type SocketEffect = { readonly type: "destroy-socket"; readonly id: string }
 
+/** Transition — documented for Open MAGO Kit API/type reference. */
 export type Transition = { readonly state: State; readonly effects: readonly SocketEffect[] }
 
+/** initial — documented for Open MAGO Kit API/type reference. */
 export const initial = (): State => ({ status: "active", entries: new Map() })
 
 const DISPOSED: State = { status: "disposed" }
 
+/** transition — documented for Open MAGO Kit API/type reference. */
 export function transition(state: State, event: Event): Transition {
   if (state.status === "disposed") {
     // A connect that lands after disposal still owns a socket.

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-phase-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** A completed render waits this long for inline path checks before it reports ready anyway. */
 export const INLINE_PATH_CHECK_TIMEOUT_MS = 2_000
 
@@ -21,6 +27,7 @@ export type MarkdownPhaseState =
   | { readonly status: "ready"; readonly mode: MarkdownMode; readonly attempts: number }
   | { readonly status: "disposed" }
 
+/** MarkdownPhaseEvent — documented for Open MAGO Kit API/type reference. */
 export type MarkdownPhaseEvent =
   | { readonly type: "props.sync"; readonly streaming: boolean }
   | {
@@ -48,14 +55,18 @@ const READY = {
   settled: Object.freeze({ status: "ready", mode: "settled", attempts: 0 }),
 } as const satisfies Record<MarkdownMode, MarkdownPhaseState>
 
+/** DISPOSED_MARKDOWN_PHASE_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_MARKDOWN_PHASE_STATE: MarkdownPhaseState = Object.freeze({ status: "disposed" })
 
+/** DISPOSED_MARKDOWN_PHASE_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_MARKDOWN_PHASE_EVENT: MarkdownPhaseEvent = Object.freeze({ type: "disposed" })
 
+/** createMarkdownPhaseState — documented for Open MAGO Kit API/type reference. */
 export function createMarkdownPhaseState(streaming: boolean): MarkdownPhaseState {
   return streaming ? PENDING.streaming : PENDING.static
 }
 
+/** transitionMarkdownPhase — documented for Open MAGO Kit API/type reference. */
 export function transitionMarkdownPhase(state: MarkdownPhaseState, event: MarkdownPhaseEvent): MarkdownPhaseState {
   if (state.status === "disposed") return state
 
@@ -87,10 +98,12 @@ export function transitionMarkdownPhase(state: MarkdownPhaseState, event: Markdo
   return { status: "checking", mode: state.mode, attempt: attempts + 1 }
 }
 
+/** markdownMode — documented for Open MAGO Kit API/type reference. */
 export function markdownMode(state: MarkdownPhaseState): MarkdownMode {
   return state.status === "disposed" ? "static" : state.mode
 }
 
+/** markdownReady — documented for Open MAGO Kit API/type reference. */
 export function markdownReady(state: MarkdownPhaseState) {
   return state.status === "ready"
 }

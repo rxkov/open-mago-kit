@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/row.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   SessionMessageAssistant,
   SessionMessageInfo,
@@ -85,6 +91,7 @@ type FramedTimelineRow = Exclude<TimelineRow.TimelineRow, TimelineRow.TurnGap>
 
 type Outcome = "completed" | "error" | "cancelled"
 
+/** SessionUserPresentation — documented for Open MAGO Kit API/type reference. */
 export type SessionUserPresentation = {
   displayText?: string
   comments?: SessionUserComment[]

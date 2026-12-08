@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_security_headers.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from typing import ClassVar
 
 from web.security_headers import audit_headers

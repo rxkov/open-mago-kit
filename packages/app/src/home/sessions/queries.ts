@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/sessions/queries.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 import { queryOptions, skipToken } from "@tanstack/solid-query"
 import type { ServerConnection } from "@/runtime/server/registry"
@@ -12,6 +18,7 @@ import { HOME_SESSIONS_FETCH_TIMEOUT_MS } from "./load-machine"
 // Keep the immutable result opaque so Solid Query does not recursively unwrap every session on mount.
 const selectSessions = (sessions: SessionInfo[]) => () => sessions
 
+/** homeSessionsQuery — documented for Open MAGO Kit API/type reference. */
 export function homeSessionsQuery(conn: ServerConnection.Any | undefined, ctx: ServerCtx | undefined) {
   return queryOptions({
     queryKey: ["home-sessions", conn] as const,
@@ -28,10 +35,12 @@ export function homeSessionsQuery(conn: ServerConnection.Any | undefined, ctx: S
   })
 }
 
+/** projectSessionDirectories — documented for Open MAGO Kit API/type reference. */
 export function projectSessionDirectories(project: LocalProject) {
   return [project.worktree, ...workspaceSelectionDirectories(project, [])]
 }
 
+/** lookupHomeSession — documented for Open MAGO Kit API/type reference. */
 export async function lookupHomeSession(ctx: ServerCtx, sessionID: string, signal?: AbortSignal) {
   const session = await ctx.sdk.api.session.get({ sessionID }, { signal }).catch((cause: unknown) => {
     if (!isSessionNotFoundError(cause, sessionID)) throw cause

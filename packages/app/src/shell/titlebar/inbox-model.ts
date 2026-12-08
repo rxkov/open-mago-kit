@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/inbox-model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { isSessionNotFoundError, type SessionInfo } from "@opencode/client/promise"
 import { useQueries, useQueryClient } from "@tanstack/solid-query"
 import { createStore } from "solid-js/store"
@@ -49,8 +55,10 @@ const INDEX_LIMIT = 50
 // The index excludes archived sessions, so a view that lists them loads the newest archived ones separately.
 const ARCHIVED_LIMIT = 50
 
+/** InboxStatus — documented for Open MAGO Kit API/type reference. */
 export type InboxStatus = "approval" | "input" | "working" | "failed" | "done" | "ready"
 
+/** InboxEntry — documented for Open MAGO Kit API/type reference. */
 export type InboxEntry = {
   key: string
   conn: ServerConnection.Any
@@ -513,8 +521,10 @@ export function createSessionInbox(options: { archived?: boolean } = {}) {
   }
 }
 
+/** SessionInbox — documented for Open MAGO Kit API/type reference. */
 export type SessionInbox = ReturnType<typeof createSessionInbox>
 
+/** inboxArchived — documented for Open MAGO Kit API/type reference. */
 export function inboxArchived(entry: InboxEntry) {
   return entry.session.time.archived !== undefined
 }
@@ -524,6 +534,7 @@ export function inboxWaiting(entry: Pick<InboxEntry, "status">) {
   return entry.status === "approval" || entry.status === "input"
 }
 
+/** inboxBusy — documented for Open MAGO Kit API/type reference. */
 export function inboxBusy(status: InboxStatus) {
   return status === "working" || status === "approval" || status === "input"
 }
@@ -532,6 +543,7 @@ function locationKey(entry: InboxEntry) {
   return `${entry.server}\0${pathKey(entry.session.location.directory)}`
 }
 
+/** inboxInWorktree — documented for Open MAGO Kit API/type reference. */
 export function inboxInWorktree(entry: InboxEntry) {
   const root = entry.ctx.projects.forSession(entry.session)?.worktree
 

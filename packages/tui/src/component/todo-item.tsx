@@ -1,7 +1,14 @@
+/**
+ * @file packages/tui/src/component/todo-item.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TextAttributes } from "@opentui/core"
 import type { ResolvedTheme } from "@opencode/theme/tui"
 import { todoMarker, type Todo } from "../util/todo"
 
+/** TodoItem — documented for Open MAGO Kit API/type reference. */
 export function TodoItem(props: { theme: ResolvedTheme; todo: Todo }) {
   const fg = () => {
     if (props.todo.status === "in_progress") return props.theme.text.feedback.warning.base

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/attention.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /// <reference path="./audio.d.ts" />
 import type {
   Attention,
@@ -82,6 +88,7 @@ function focusSkip(when: AttentionWhen, focus: FocusState) {
   if (when === "focused" && focus === "blurred") return "blurred"
 }
 
+/** createTuiAttention — documented for Open MAGO Kit API/type reference. */
 export function createTuiAttention(input: {
   renderer: AttentionRenderer
   config: Pick<Config.Resolved, "attention">

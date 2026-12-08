@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/quote-background.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 type Rect = { left: number; top: number; right: number; bottom: number }
 
 /** Native selection fills line boxes; custom highlights only fill the smaller font boxes. */

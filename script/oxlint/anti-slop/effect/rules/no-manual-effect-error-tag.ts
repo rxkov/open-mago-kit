@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/effect/rules/no-manual-effect-error-tag.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineRule } from "@oxlint/plugins";
 
 import {
@@ -7,6 +13,7 @@ import {
 	tagMemberFromComparison,
 } from "../shared/tagged-values.ts";
 
+/** noManualEffectErrorTagRule — documented for Open MAGO Kit API/type reference. */
 export const noManualEffectErrorTagRule = defineRule({
 	meta: {
 		type: "problem",

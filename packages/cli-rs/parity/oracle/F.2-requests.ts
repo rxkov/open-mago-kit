@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/oracle/F.2-requests.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-ORACLE for F.2: records the requests the TypeScript Promise client builds, for
 // crates/api/tests/all/oracle.rs to compare with the generated Rust client. Writes parity/fixtures/F.2/requests.json.
 // The raw generated client: the exported `OpenCode.make` wraps it (one shared event subscription without

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/requests/websearch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   isFormAlreadySettledError,
   isFormNotFoundError,
@@ -15,6 +21,7 @@ import {
   type WebSearchEvent,
 } from "./websearch-machine"
 
+/** createWebSearchRequest — documented for Open MAGO Kit API/type reference. */
 export function createWebSearchRequest(input: {
   owner: () => string | undefined
   connected: () => boolean
@@ -149,4 +156,5 @@ export function createWebSearchRequest(input: {
   }
 }
 
+/** WebSearchRequestModel — documented for Open MAGO Kit API/type reference. */
 export type WebSearchRequestModel = ReturnType<typeof createWebSearchRequest>

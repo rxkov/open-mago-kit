@@ -1,6 +1,13 @@
+/**
+ * @file services/site/src/lib/platform.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { getRequestEvent, isServer } from "solid-js/web"
 import { browserPlatform, platformFromUserAgent, platforms, type Platform } from "./user-agent"
 
+/** Platform — documented for Open MAGO Kit API/type reference. */
 export { platformFromUserAgent, platforms, type Platform } from "./user-agent"
 
 // The visitor's platform, for OS-dependent copy (download buttons, install commands, ⌘ or Ctrl).
@@ -13,6 +20,7 @@ export { platformFromUserAgent, platforms, type Platform } from "./user-agent"
  * parameter). Like the preview, they work on the development server only.
  */
 export const platformParam = "_device"
+/** platformFrameAttribute — documented for Open MAGO Kit API/type reference. */
 export const platformFrameAttribute = "data-device-preview-os"
 /** Dispatched on the document to open the device preview, such as from Settings or the search. */
 export const devicePreviewOpenEvent = "opencode-site-device-preview-open"
@@ -48,6 +56,7 @@ export function isApple(platform: Platform | undefined) {
   return platform === "macos" || platform === "ios"
 }
 
+/** parsePlatform — documented for Open MAGO Kit API/type reference. */
 export function parsePlatform(value: string | null | undefined) {
   return platforms.find((platform) => platform === value)
 }

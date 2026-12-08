@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/site-auth.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { challengeAnswer, challengeKey, MAX_SIGN_IN_ATTEMPTS, type Challenge } from "./site-auth"
 

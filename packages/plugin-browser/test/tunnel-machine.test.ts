@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin-browser/test/tunnel-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { BrowserTunnelMachine } from "../src/tunnel-machine.js"
 import { BrowserProxyMachine } from "../src/proxy-machine.js"

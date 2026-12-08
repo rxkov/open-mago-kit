@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/prompt-keys.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { promptKeyOwner, type PromptKey } from "./prompt-keys"
 

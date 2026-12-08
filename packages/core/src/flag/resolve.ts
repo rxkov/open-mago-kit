@@ -1,9 +1,16 @@
+/**
+ * @file packages/core/src/flag/resolve.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as FlagResolve from "./resolve.js"
 
 import { Context, Record } from "effect"
 import { ConfigFlag } from "@opencode/schema/config/flag"
 import type { Document, Entry } from "@opencode/schema/config"
 
+/** State — documented for Open MAGO Kit API/type reference. */
 export interface State {
   readonly enabled: boolean
   /** Where `enabled` came from, highest priority first. */

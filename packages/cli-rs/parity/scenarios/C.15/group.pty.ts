@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.15/group.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `debug --wizard`: picks a subcommand, then sets its optional choice argument, and runs the command.
 import { definePty } from "../../pty/run"
 import { down, enter, first, press } from "../C.5/keys"

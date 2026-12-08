@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/state/drawing.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { BorderChars, type BorderCharacters, type BorderStyle } from "@opentui/core"
 import { DiagramCanvas, DiagramCanvasSizeError, type DiagramCanvasCell } from "../core/canvas.js"
 import { directionBetween, orthogonalPathPoints, type DiagramDirection } from "../core/geometry.js"
@@ -201,10 +207,12 @@ function drawTransitionJunctionPlans(
   }
 }
 
+/** drawStateDiagramGrid — documented for Open MAGO Kit API/type reference. */
 export function drawStateDiagramGrid(sourceDiagram: StateDiagram, options: StateDiagramRenderOptions = {}): StateGrid {
   return createStateDiagramDrawing(sourceDiagram, options).grid
 }
 
+/** createStateDiagramDrawing — documented for Open MAGO Kit API/type reference. */
 export function createStateDiagramDrawing(sourceDiagram: StateDiagram, options: StateDiagramRenderOptions = {}) {
   const direction = options.direction ?? sourceDiagram.direction
   if (direction !== "LR" && direction !== "RL") {

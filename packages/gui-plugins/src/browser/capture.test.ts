@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/capture.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { CAPTURE_DEADLINE_MS, captureCoordinator, captureScale, cropPixels, FULL_PAGE_DEADLINE_MS, jpegFits, pngFits, undrawable, undrawableMessage } from "./capture"
 

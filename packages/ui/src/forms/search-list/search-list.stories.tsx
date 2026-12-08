@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/forms/search-list/search-list.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Keybind } from "@opencode/ui/keybind"
@@ -97,12 +103,17 @@ export default {
   },
 }
 
+/** Palette — documented for Open MAGO Kit API/type reference. */
 export const Palette = {}
 
+/** LongLists — documented for Open MAGO Kit API/type reference. */
 export const LongLists = { args: { sections: 6, rows: 120 } }
 
+/** Searching — documented for Open MAGO Kit API/type reference. */
 export const Searching = { args: { query: "desk" } }
 
+/** WithoutStickyHeaders — documented for Open MAGO Kit API/type reference. */
 export const WithoutStickyHeaders = { args: { sticky: false } }
 
+/** Empty — documented for Open MAGO Kit API/type reference. */
 export const Empty = { args: { query: "no matches" } }

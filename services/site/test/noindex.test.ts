@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/noindex.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, test } from "bun:test"
 import { H3, HTTPError } from "nitro/h3"
 import { noindexDev } from "../src/lib/noindex"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/plugin/manager.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { pluginEnabled } from "@opencode/plugin/gui/host"
 import { openDatabase } from "../storage/database"

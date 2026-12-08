@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/location-menu.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DiffChanges } from "@opencode/ui/diff-changes"
 import { Icon } from "@opencode/ui/icon"
 import { Menu } from "@opencode/ui/menu"
@@ -7,6 +13,7 @@ import type Details from "./index"
 import { Changes } from "@opencode/plugin/gui/review"
 import { ReviewDetails } from "../review/contract"
 
+/** SessionLocationMenu — documented for Open MAGO Kit API/type reference. */
 export default function SessionLocationMenu(props: { session: MountedSession; screen: SessionScreen; shown: boolean }) {
   const ctx = usePlugin<typeof Details>()
   const changes = ctx.use(Changes)

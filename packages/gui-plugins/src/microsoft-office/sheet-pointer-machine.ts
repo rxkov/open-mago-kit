@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/sheet-pointer-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { CellAddr } from "@betteroffice/xlsx/headless"
 
 /** What a drag moves the selection's far corner along. */
@@ -35,6 +41,7 @@ export type SheetPointerMoved = {
   readonly focusCol: number
 }
 
+/** SheetPointerEvent — documented for Open MAGO Kit API/type reference. */
 export type SheetPointerEvent =
   | {
       readonly type: "pointer.down"
@@ -49,6 +56,7 @@ export type SheetPointerEvent =
   | { readonly type: "pointer.cancelled"; readonly pointerId: number }
   | { readonly type: "disposed" }
 
+/** SheetPointerEffect — documented for Open MAGO Kit API/type reference. */
 export type SheetPointerEffect =
   | { readonly type: "capture-pointer"; readonly pointerId: number }
   | { readonly type: "select-all" }
@@ -58,13 +66,16 @@ export type SheetPointerEffect =
   | { readonly type: "extend-selection"; readonly focus: CellAddr }
   | { readonly type: "follow-link"; readonly cell: CellAddr }
 
+/** SheetPointerTransition — documented for Open MAGO Kit API/type reference. */
 export type SheetPointerTransition = {
   readonly state: SheetPointerState
   readonly effects: readonly SheetPointerEffect[]
 }
 
+/** IDLE_SHEET_POINTER_STATE — documented for Open MAGO Kit API/type reference. */
 export const IDLE_SHEET_POINTER_STATE: SheetPointerState = Object.freeze({ status: "idle" })
 
+/** DISPOSED_SHEET_POINTER_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_SHEET_POINTER_STATE: SheetPointerState = Object.freeze({ status: "disposed" })
 
 const NONE: readonly SheetPointerEffect[] = []
@@ -73,6 +84,7 @@ const IDLE: SheetPointerTransition = Object.freeze({ state: IDLE_SHEET_POINTER_S
 
 const DISPOSED: SheetPointerTransition = Object.freeze({ state: DISPOSED_SHEET_POINTER_STATE, effects: NONE })
 
+/** transitionSheetPointer — documented for Open MAGO Kit API/type reference. */
 export function transitionSheetPointer(state: SheetPointerState, event: SheetPointerEvent): SheetPointerTransition {
   if (state.status === "disposed") return DISPOSED
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/pane-drag.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, on, onCleanup, Show, untrack, type Accessor } from "solid-js"
 import { Portal } from "solid-js/web"
 import { SESSION_PANES, type SessionPane } from "@/shell/state/session-tabs"
@@ -260,6 +266,7 @@ export function createPaneDrag(input: {
   }
 }
 
+/** PaneDrag — documented for Open MAGO Kit API/type reference. */
 export type PaneDrag = ReturnType<typeof createPaneDrag>
 
 function paneOf(value: string | undefined) {

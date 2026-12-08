@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/effect-flock.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "path"
 import os from "os"
 import { randomUUID } from "crypto"
@@ -14,10 +20,12 @@ export namespace EffectFlock {
   // Errors
   // ---------------------------------------------------------------------------
 
+  /** LockTimeoutError — documented for Open MAGO Kit API/type reference. */
   export class LockTimeoutError extends Schema.TaggedError<LockTimeoutError>()("LockTimeoutError", {
     key: Schema.String,
   }) {}
 
+  /** LockCompromisedError — documented for Open MAGO Kit API/type reference. */
   export class LockCompromisedError extends Schema.TaggedError<LockCompromisedError>()("LockCompromisedError", {
     detail: Schema.String,
   }) {}
@@ -34,8 +42,10 @@ export namespace EffectFlock {
   /** Internal: signals "lock is held, retry later". Never leaks to callers. */
   class NotAcquired extends Schema.TaggedError<NotAcquired>()("NotAcquired", {}) {}
 
+  /** LockError — documented for Open MAGO Kit API/type reference. */
   export type LockError = LockTimeoutError | LockCompromisedError
 
+  /** Options — documented for Open MAGO Kit API/type reference. */
   export interface Options {
     readonly staleMs?: number
     readonly timeoutMs?: number
@@ -79,6 +89,7 @@ export namespace EffectFlock {
   // Service
   // ---------------------------------------------------------------------------
 
+  /** Interface — documented for Open MAGO Kit API/type reference. */
   export interface Interface {
     readonly acquire: (key: string, dir?: string, options?: Options) => Effect.Effect<void, LockError, Scope.Scope>
     readonly withLock: {
@@ -87,6 +98,7 @@ export namespace EffectFlock {
     }
   }
 
+  /** Service — documented for Open MAGO Kit API/type reference. */
   export class Service extends Context.Service<Service, Interface>()("EffectFlock") {}
 
   // ---------------------------------------------------------------------------
@@ -309,5 +321,6 @@ export namespace EffectFlock {
     }),
   )
 
+  /** node — documented for Open MAGO Kit API/type reference. */
   export const node = makeGlobalNode({ service: Service, layer: layer, deps: [Global.node, FSUtil.node] })
 }

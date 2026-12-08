@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/title-shimmer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   BoxRenderable,
   OptimizedBuffer,
@@ -24,6 +30,7 @@ const TRANSPARENT = RGBA.fromValues(0, 0, 0, 0)
 // Native text draws wide glyphs as a head followed by flagged continuation cells.
 const CONTINUATION = 0xc0000000 | 0
 
+/** TitleShimmerRenderable — documented for Open MAGO Kit API/type reference. */
 export class TitleShimmerRenderable extends TextRenderable {
   private _rename: TitleShimmerOptions["rename"]
   private _enabled: boolean

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/workspaces/project-extensions.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { Icon } from "@opencode/ui/icon"
 import { Switch } from "@opencode/ui/switch"
@@ -248,6 +254,7 @@ const ProjectLanguageServers: Component = () => {
   )
 }
 
+/** ProjectSettingsExtensions — documented for Open MAGO Kit API/type reference. */
 export const ProjectSettingsExtensions: Component<{
   subtab?: "mcps" | "plugins" | "skills" | "lsps"
   onSubtab: (value: "mcps" | "plugins" | "skills" | "lsps") => void

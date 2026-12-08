@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/automation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Automation } from "@opencode/schema/automation"
 import { Session } from "@opencode/schema/session"
 import { Schema } from "effect"
@@ -17,15 +23,19 @@ const annotations = (identifier: string, summary: string, description: string) =
     transform: (operation) => ({ ...operation, tags: ["experimental"] }),
   })
 
+/** CreatePayload — documented for Open MAGO Kit API/type reference. */
 export const CreatePayload = Automation.CreateInput.annotate({ identifier: "Automation.CreatePayload" })
+/** CreatePayload — documented for Open MAGO Kit API/type reference. */
 export type CreatePayload = typeof CreatePayload.Type
 
+/** ListQuery — documented for Open MAGO Kit API/type reference. */
 export const ListQuery = Schema.Struct({
   sessionID: Session.ID.pipe(Schema.optional).annotate({ description: "Only automations created by this Session." }),
   directory: Schema.String.pipe(Schema.optional).annotate({
     description: "Only automations in the project that owns this directory.",
   }),
 }).annotate({ identifier: "Automation.ListQuery" })
+/** ListQuery — documented for Open MAGO Kit API/type reference. */
 export type ListQuery = typeof ListQuery.Type
 
 /** Lives in the `server.experimental` group (see `groups/experimental.ts`). */

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/state.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as State from "./state.js"
 
 import { Cause, Context, Effect, Exit, Fiber, Scope } from "effect"
@@ -9,8 +15,10 @@ import { Cause, Context, Effect, Exit, Fiber, Scope } from "effect"
  * plugin/config code. Transforms synchronously rebuild derived state.
  */
 type TransformCallback<Editor> = (editor: Editor) => void
+/** MakeEditor — documented for Open MAGO Kit API/type reference. */
 export type MakeEditor<State, Editor> = (state: State) => Editor
 
+/** Registration — documented for Open MAGO Kit API/type reference. */
 export interface Registration {
   readonly dispose: Effect.Effect<void>
 }
@@ -26,11 +34,13 @@ export type Transform<Editor> = (
 /** Invalidates the current value after captured inputs change and notifies like a registration would. */
 export type Reload = () => Effect.Effect<void>
 
+/** Transformable — documented for Open MAGO Kit API/type reference. */
 export interface Transformable<Editor> {
   readonly transform: Transform<Editor>
   readonly reload: Reload
 }
 
+/** Failure — documented for Open MAGO Kit API/type reference. */
 export interface Failure {
   readonly state: string
   readonly cause: unknown
@@ -145,11 +155,13 @@ export function changes<State>(
     })
 }
 
+/** inherit — documented for Open MAGO Kit API/type reference. */
 export const inherit = Effect.fnUntraced(function* () {
   const batch = yield* CurrentBatch
   return <A, E, R>(effect: Effect.Effect<A, E, R>) => Effect.provideService(effect, CurrentBatch, batch)
 })
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export interface Options<State, Editor> {
   readonly name?: string
   /** Creates the empty base value for every rebuild. */
@@ -164,6 +176,7 @@ export interface Options<State, Editor> {
   readonly notify?: (state: State) => Effect.Effect<void>
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface<State, Editor> extends Transformable<Editor> {
   /**
    * Rebuilds synchronously when transforms changed since the last read. Each rebuild produces a new
@@ -176,6 +189,7 @@ export interface Interface<State, Editor> extends Transformable<Editor> {
   readonly revision: () => number
 }
 
+/** create — documented for Open MAGO Kit API/type reference. */
 export function create<State, Editor>(options: Options<State, Editor>): Interface<State, Editor> {
   let state = options.initial()
   const transforms = new Set<{ run: TransformCallback<Editor>; group: RegistrationGroup | undefined }>()

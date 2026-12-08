@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/session-layout.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useParams } from "@solidjs/router"
 import { createMemo } from "solid-js"
 import { useLayout } from "@/shell/state/layout"
@@ -20,6 +26,7 @@ const useSessionKey = () => {
   return { params, sessionKey, workspaceKey }
 }
 
+/** useSessionLayout — documented for Open MAGO Kit API/type reference. */
 export const useSessionLayout = () => {
   const layout = useLayout()
   const tabs = useTabs()

@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/windows/defaults.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { resolveThemeVariant } from "@opencode/ui/theme/resolve"
 import type { DesktopTheme } from "@opencode/ui/theme/types"
 import { desktopZoomLevels } from "@opencode/app/desktop-menu"
@@ -14,8 +20,10 @@ import { getStore } from "../storage/store"
 const oc2Theme = oc2ThemeJson as DesktopTheme
 
 // Match the renderer's 36px titlebar plus its former 8px content inset.
+/** titlebarHeight — documented for Open MAGO Kit API/type reference. */
 export const titlebarHeight = 44
 
+/** tone — documented for Open MAGO Kit API/type reference. */
 export function tone() {
   return nativeTheme.shouldUseDarkColors ? "dark" : "light"
 }
@@ -23,6 +31,7 @@ export function tone() {
 // The colour the renderer reported on its last run, or the default theme's for the system tone, so
 // a window shown before the renderer paints already has the right background. Resolving a palette
 // costs tens of milliseconds before the first window, so it only happens when nothing is stored.
+/** storedBackgroundColor — documented for Open MAGO Kit API/type reference. */
 export function storedBackgroundColor() {
   const saved = savedBackgroundColor()
 
@@ -33,6 +42,7 @@ export function storedBackgroundColor() {
 }
 
 // The colour the renderer reported on its last run, if it ever did.
+/** savedBackgroundColor — documented for Open MAGO Kit API/type reference. */
 export function savedBackgroundColor() {
   const stored = getStore().get(BACKGROUND_COLOR_KEY)
 
@@ -40,12 +50,14 @@ export function savedBackgroundColor() {
 }
 
 // The zoom level chosen in settings or with Zoom In and Zoom Out, or 100% when none was saved.
+/** storedZoomLevel — documented for Open MAGO Kit API/type reference. */
 export function storedZoomLevel() {
   const stored = getStore().get(ZOOM_LEVEL_KEY)
 
   return desktopZoomLevels.find((level) => level === stored) ?? 1
 }
 
+/** titlebarOverlay — documented for Open MAGO Kit API/type reference. */
 export function titlebarOverlay(mode: "light" | "dark" = tone(), zoom = 1) {
   return {
     color: "#00000000",
@@ -64,6 +76,7 @@ function captionSymbolColor(mode: "light" | "dark") {
 }
 
 // macOS and Windows hide the titlebar; Windows draws its window controls in an overlay sized to the zoom.
+/** platformFrame — documented for Open MAGO Kit API/type reference. */
 export function platformFrame(mode: "light" | "dark", zoom: number) {
   const frame: BrowserWindowConstructorOptions = {}
 

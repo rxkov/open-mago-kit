@@ -1,5 +1,12 @@
+/**
+ * @file packages/session-ui/src/components/dock-prompt.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { JSX } from "solid-js"
 
+/** DockPrompt — documented for Open MAGO Kit API/type reference. */
 export function DockPrompt(props: {
   kind: "question" | "permission"
   variant?: "experimental"

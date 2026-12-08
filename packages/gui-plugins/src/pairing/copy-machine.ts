@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/pairing/copy-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long "Copied" shows after a copy. */
 export const COPY_FEEDBACK_MS = 2_000
 
@@ -15,6 +21,7 @@ export type CopyState =
   | { readonly status: "failed"; readonly attempt: number; readonly url: string }
   | { readonly status: "disposed" }
 
+/** CopyEvent — documented for Open MAGO Kit API/type reference. */
 export type CopyEvent =
   | { readonly type: "copy.requested"; readonly url: string }
   | { readonly type: "copy.succeeded"; readonly attempt: number }
@@ -25,6 +32,7 @@ export type CopyEvent =
   | { readonly type: "reset" }
   | { readonly type: "disposed" }
 
+/** CopyEffect — documented for Open MAGO Kit API/type reference. */
 export type CopyEffect =
   /** Writes the link and arms its timeout in the button's one timer. */
   | { readonly type: "write"; readonly attempt: number; readonly url: string; readonly timeoutMs: number }
@@ -32,14 +40,17 @@ export type CopyEffect =
   | { readonly type: "schedule-feedback"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "cancel-timer" }
 
+/** CopyTransition — documented for Open MAGO Kit API/type reference. */
 export type CopyTransition = { readonly state: CopyState; readonly effects: readonly CopyEffect[] }
 
 const NONE: readonly CopyEffect[] = []
 
+/** createCopyState — documented for Open MAGO Kit API/type reference. */
 export function createCopyState(): CopyState {
   return { status: "idle", attempt: 0 }
 }
 
+/** transitionCopy — documented for Open MAGO Kit API/type reference. */
 export function transitionCopy(state: CopyState, event: CopyEvent): CopyTransition {
   if (state.status === "disposed") return { state, effects: NONE }
 
@@ -99,6 +110,7 @@ export function viewCopy(state: CopyState, url: string | undefined): CopyView {
   return { icon: "copy", label: "copyLink", disabled: phase === "copying", error: phase === "failed" }
 }
 
+/** CopyView — documented for Open MAGO Kit API/type reference. */
 export type CopyView = {
   readonly icon: "check" | "copy"
   readonly label: "common.copied" | "copyLink"

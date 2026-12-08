@@ -1,5 +1,13 @@
+/**
+ * @file packages/data/server/src/schedule.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Keep in sync with the schedules in services/data/sync.config.ts.
+/** HOURLY_SCHEDULE — documented for Open MAGO Kit API/type reference. */
 export const HOURLY_SCHEDULE = "5 * * * *"
+/** HISTORY_SCHEDULE — documented for Open MAGO Kit API/type reference. */
 export const HISTORY_SCHEDULE = "20 3 * * *"
 
 const HOUR_MS = 3_600_000
@@ -10,9 +18,11 @@ const HOURLY_LOOKBACK = 6
 const HISTORY_LOOKBACK = 3
 const ACTIVE = new Set(["queued", "running", "waiting", "paused", "waitingForPause"])
 
+/** DataSyncParams — documented for Open MAGO Kit API/type reference. */
 export type DataSyncParams = { history?: boolean; startedAt?: string }
 
 // One ID per schedule slot, so a repeated trigger cannot start a second run.
+/** instanceId — documented for Open MAGO Kit API/type reference. */
 export function instanceId(scheduledAt: Date, history: boolean) {
   if (history) return `data-history-${scheduledAt.toISOString().slice(0, 10)}`
   return `data-hourly-${scheduledAt.toISOString().slice(0, 13)}`
@@ -21,6 +31,7 @@ export function instanceId(scheduledAt: Date, history: boolean) {
 // The newest IDs of the same kind a run may still be using, starting with this
 // slot's own. Hourly and history runs cover different periods and their writes
 // are idempotent, so one kind never waits for the other.
+/** recentInstanceIds — documented for Open MAGO Kit API/type reference. */
 export function recentInstanceIds(scheduledAt: Date, history: boolean) {
   return Array.from({ length: history ? HISTORY_LOOKBACK : HOURLY_LOOKBACK }, (_, index) =>
     instanceId(new Date(scheduledAt.getTime() - index * (history ? DAY_MS : HOUR_MS)), history),
@@ -29,6 +40,7 @@ export function recentInstanceIds(scheduledAt: Date, history: boolean) {
 
 // Runs of one kind never overlap: two would repeat R2 SQL spend for the same
 // periods. `undefined` means the instance does not exist.
+/** skipReason — documented for Open MAGO Kit API/type reference. */
 export function skipReason(id: string, instances: { id: string; status: string | undefined }[]) {
   const own = instances.find((instance) => instance.id === id && instance.status !== undefined)
   if (own) return { reason: "already created", instance: own.id, status: own.status }
@@ -38,6 +50,7 @@ export function skipReason(id: string, instances: { id: string; status: string |
 
 // Workflow bindings reject with plain Errors whose message carries the code, as
 // "instance.not_found" or "(instance.already_exists) Instance already exists".
+/** isWorkflowError — documented for Open MAGO Kit API/type reference. */
 export function isWorkflowError(error: unknown, code: "instance.not_found" | "instance.already_exists") {
   return error instanceof Error && error.message.includes(code)
 }

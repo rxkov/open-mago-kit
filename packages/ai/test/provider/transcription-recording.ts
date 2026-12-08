@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/transcription-recording.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { HttpRecorder } from "@opencode/http-recorder"
 import { Effect } from "effect"
 import { Media } from "../../src/effect.js"
@@ -31,6 +37,7 @@ const redactAudio = (body: string) => {
 const contentType = (snapshot: HttpRecorder.RequestSnapshot) =>
   snapshot.headers["content-type"]?.replace(/boundary=.*/, "")
 
+/** audioRecording — documented for Open MAGO Kit API/type reference. */
 export const audioRecording: HttpRecorder.RecorderOptions = {
   redact: { body: redactAudio },
   match: (incoming, recorded) =>

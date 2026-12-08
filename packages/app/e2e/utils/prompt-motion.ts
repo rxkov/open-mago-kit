@@ -1,9 +1,17 @@
+/**
+ * @file packages/app/e2e/utils/prompt-motion.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Page } from "@playwright/test"
 
+/** PromptPosition — documented for Open MAGO Kit API/type reference. */
 export type PromptPosition = { frame: number; top: number | null }
 
 // Paint user bubbles a test-only blue that the frame reader can tell from everything else, whatever the theme colour.
 // The bubble's colour transition would otherwise paint the next frames in a blend of grey and blue.
+/** markPrompt — documented for Open MAGO Kit API/type reference. */
 export async function markPrompt(page: Page) {
   await page.addStyleTag({
     content: '[data-slot="user-message-text"] { background: rgb(0 0 255) !important; transition: none !important; }',
@@ -11,6 +19,7 @@ export async function markPrompt(page: Page) {
 }
 
 // Records painted compositor frames; the returned stop function reads the prompt position in each frame.
+/** capturePromptMotion — documented for Open MAGO Kit API/type reference. */
 export async function capturePromptMotion(page: Page, view: { x: number; y: number; width: number }) {
   await markPrompt(page)
   const session = await page.context().newCDPSession(page)
@@ -53,6 +62,7 @@ export async function capturePromptMotion(page: Page, view: { x: number; y: numb
 }
 
 // Finds the top of the only blue ink (the user prompt) in the top 200px of `view` in each JPEG frame.
+/** readPromptPositions — documented for Open MAGO Kit API/type reference. */
 export async function readPromptPositions(
   page: Page,
   frames: string[],
@@ -100,6 +110,7 @@ export async function readPromptPositions(
 }
 
 // After the prompt first paints it must stay painted and never move up by more than 2px.
+/** promptMotionIssues — documented for Open MAGO Kit API/type reference. */
 export function promptMotionIssues(positions: PromptPosition[]) {
   const first = positions.findIndex((position) => position.top !== null)
 

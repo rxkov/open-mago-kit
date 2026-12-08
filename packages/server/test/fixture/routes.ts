@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/fixture/routes.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { LocationServiceMap } from "@opencode/core/location-service-map"
 import { Plugin } from "@opencode/core/plugin"
 import { Location } from "@opencode/schema/location"
@@ -10,6 +16,7 @@ import { createRoutes } from "../../src/routes"
 
 // The server never waits for a Location's plugins to load. A test that sets up a Location does, so it can
 // exercise plugin-provided entries without polling.
+/** pluginsLoaded — documented for Open MAGO Kit API/type reference. */
 export const pluginsLoaded = (context: Context.Context<LocationServiceMap.Service>, directory: string) =>
   Plugin.awaitActivation.pipe(
     Effect.provide(
@@ -20,6 +27,7 @@ export const pluginsLoaded = (context: Context.Context<LocationServiceMap.Servic
   )
 
 // Serves the routes in this process so the test can reach the Location's plugins.
+/** serveRoutes — documented for Open MAGO Kit API/type reference. */
 export const serveRoutes = Effect.fnUntraced(function* (
   options: ServerOptions,
   overrides: LayerNode.Replacements = [],

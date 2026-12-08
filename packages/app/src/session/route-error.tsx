@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/route-error.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { createMemo, Show } from "solid-js"
 import { ErrorPage } from "@/shell/errors/error"
@@ -9,6 +15,7 @@ import { useTabs } from "@/shell/tabs/tabs"
 import { isSessionNotFoundError } from "@/runtime/server/errors"
 import { ServerUnavailablePanel } from "./server-unavailable-panel"
 
+/** SessionErrorFallback — documented for Open MAGO Kit API/type reference. */
 export function SessionErrorFallback(props: { error: unknown; sessionID?: string; serverKey?: ServerConnection.Key }) {
   const activeServer = useServer()
   const tabs = useTabs()
@@ -35,6 +42,7 @@ export function SessionErrorFallback(props: { error: unknown; sessionID?: string
   )
 }
 
+/** SessionNotFoundPanel — documented for Open MAGO Kit API/type reference. */
 export function SessionNotFoundPanel(props: { sessionID: string; serverKey: ServerConnection.Key }) {
   const language = useLanguage()
   const server = useServers()

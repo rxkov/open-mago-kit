@@ -1,18 +1,29 @@
+/**
+ * @file packages/ui/src/data-display/accordion/accordion.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Content, Header, Item, Root, Trigger } from "@kobalte/core/accordion"
 import { splitProps } from "solid-js"
 import type { ComponentProps, ParentProps } from "solid-js"
 
+/** AccordionProps — documented for Open MAGO Kit API/type reference. */
 export interface AccordionProps extends Omit<ComponentProps<typeof Root>, "value"> {
   /** Controlled expanded items. Kobalte reads this iterable into its own selection; it never mutates this array. */
   value?: readonly string[]
 }
 
+/** AccordionItemProps — documented for Open MAGO Kit API/type reference. */
 export interface AccordionItemProps extends ComponentProps<typeof Item> {}
 
+/** AccordionHeaderProps — documented for Open MAGO Kit API/type reference. */
 export interface AccordionHeaderProps extends ComponentProps<typeof Header> {}
 
+/** AccordionTriggerProps — documented for Open MAGO Kit API/type reference. */
 export interface AccordionTriggerProps extends ComponentProps<typeof Trigger> {}
 
+/** AccordionContentProps — documented for Open MAGO Kit API/type reference. */
 export interface AccordionContentProps extends ComponentProps<typeof Content> {}
 
 function AccordionRoot(props: AccordionProps) {
@@ -98,6 +109,7 @@ function AccordionContent(props: ParentProps<AccordionContentProps>) {
   )
 }
 
+/** Accordion — documented for Open MAGO Kit API/type reference. */
 export const Accordion = Object.assign(AccordionRoot, {
   Item: AccordionItem,
   Header: AccordionHeader,

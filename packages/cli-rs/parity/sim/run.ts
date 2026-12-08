@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/sim/run.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-TUI runner (docs/testing.md):
 //
 //   bun run --cwd packages/cli-rs parity:sim [--sides ts,rs] [parity/scenarios/<step>/<name>.sim.ts ...]

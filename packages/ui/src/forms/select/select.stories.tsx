@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/forms/select/select.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal } from "solid-js"
 import { Field } from "@opencode/ui/field"
 import { Select, type SelectProps } from "./select"
@@ -125,21 +131,26 @@ export default {
   },
 }
 
+/** Playground — documented for Open MAGO Kit API/type reference. */
 export const Playground = {}
 
+/** Grouped — documented for Open MAGO Kit API/type reference. */
 export const Grouped = {
   render: (args: Controls) => (
     <Sample {...args} options={cities} value={(x) => x.city} label={(x) => x.city} groupBy={(x) => x.region} />
   ),
 }
 
+/** Invalid — documented for Open MAGO Kit API/type reference. */
 export const Invalid = { args: { invalid: true } }
 
+/** Disabled — documented for Open MAGO Kit API/type reference. */
 export const Disabled = {
   args: { disabled: true },
   render: (args: Controls) => <Sample {...args} options={fruits} current="Cherry" />,
 }
 
+/** Appearances — documented for Open MAGO Kit API/type reference. */
 export const Appearances = {
   args: { appearance: "small", placeholder: "Small (24px)" },
   render: (args: Controls) => (
@@ -152,6 +163,7 @@ export const Appearances = {
   ),
 }
 
+/** Surfaces — documented for Open MAGO Kit API/type reference. */
 export const Surfaces = {
   args: { appearance: "base", placeholder: "Base (default)" },
   render: (args: Controls) => (
@@ -165,6 +177,7 @@ export const Surfaces = {
   ),
 }
 
+/** HighlightPreview — documented for Open MAGO Kit API/type reference. */
 export const HighlightPreview = {
   args: { appearance: "base", placeholder: "" },
   render: (args: Controls) => {
@@ -193,6 +206,7 @@ export const HighlightPreview = {
   },
 }
 
+/** WithField — documented for Open MAGO Kit API/type reference. */
 export const WithField = {
   parameters: { frameHeight: "500px" },
   render: (args: Controls) => (

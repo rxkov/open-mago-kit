@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_subdomain_aggregate.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from recon.subdomain_aggregate import aggregate_subdomains
 
 

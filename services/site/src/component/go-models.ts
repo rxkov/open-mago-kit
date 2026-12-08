@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/go-models.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 type GoModel = {
   id: string
   name: string
@@ -11,6 +17,7 @@ type GoModel = {
 }
 
 // Requests are per 5 hours; allowances are monthly usage at official API prices.
+/** goModels — documented for Open MAGO Kit API/type reference. */
 export const goModels: GoModel[] = [
   { id: "kimi-k3", name: "Kimi K3", requests: 110, allowance: 15 },
   {
@@ -183,6 +190,7 @@ const teamsLimits: Record<string, [number, number]> = {
 }
 
 // A bonus multiplies a model's usual allowance, which is shown crossed out beside the current limits.
+/** goPlanModels — documented for Open MAGO Kit API/type reference. */
 export const goPlanModels = goModels.map((model) => {
   const [plusRequests, plusAllowance] = plusLimits[model.id]!
   const [teamsRequests, teamsAllowance] = teamsLimits[model.id]!

@@ -1,3 +1,9 @@
+/**
+ * @file packages/http-recorder/test/websocket.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Deferred, Effect, Exit, Fiber, Layer } from "effect"
 import { Socket } from "effect/socket"

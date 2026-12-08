@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/panel.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { createPanelState } from "../src/context/panel"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/ssh/askpass.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeSocketServer } from "@effect/platform-node"
 import { Deferred, Effect, Fiber, Predicate, Schema, Semaphore } from "effect"
 import { Socket } from "effect/socket"
@@ -8,6 +14,7 @@ const Request = Schema.fromJsonString(
   Schema.Struct({ token: Schema.String, text: Schema.String, confirm: Schema.Boolean }),
 )
 
+/** createAskpass — documented for Open MAGO Kit API/type reference. */
 export const createAskpass = Effect.fn("Ssh.askpass")(function* (input: {
   binary: string
   prompt: (prompt: { id: string; text: string; confirm: boolean }) => Effect.Effect<void>

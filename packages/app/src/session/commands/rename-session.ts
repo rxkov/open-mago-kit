@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/src/session/commands/rename-session.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 import { useQueryClient } from "@tanstack/solid-query"
 import { useLanguage } from "@/runtime/i18n/language"
 import { ServerConnection } from "@/runtime/server/registry"
 import { useGlobal } from "@/runtime/server/runtime"
 
+/** createSessionRenamer — documented for Open MAGO Kit API/type reference. */
 export function createSessionRenamer() {
   const global = useGlobal()
 

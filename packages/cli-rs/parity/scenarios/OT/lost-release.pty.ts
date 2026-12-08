@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/OT/lost-release.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A drag over the prompt text whose release never comes, then a new press, drag and release over "text". The press
 // ends the old drag, the new gesture selects and copies "text", and `Z` replaces it (OpenTUI #2065, on both sides
 // since 0.9.4).

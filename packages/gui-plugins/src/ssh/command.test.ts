@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/ssh/command.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { PlatformError } from "effect"
 import { parseTarget, quote, sshArgs, tunnelArgs, commandFailureDetail, SshFailure } from "./command"

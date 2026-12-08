@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/ui/spinner.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ColorInput } from "@opentui/core"
 import { RGBA } from "@opentui/core"
 import type { ColorGenerator } from "../component/spinner-renderable"
@@ -243,8 +249,10 @@ export function deriveInactiveColor(brightColor: ColorInput, factor: number = 0.
   return RGBA.fromValues(baseRgba.r, baseRgba.g, baseRgba.b, factor)
 }
 
+/** KnightRiderStyle — documented for Open MAGO Kit API/type reference. */
 export type KnightRiderStyle = "blocks" | "diamonds"
 
+/** KnightRiderOptions — documented for Open MAGO Kit API/type reference. */
 export interface KnightRiderOptions {
   width?: number
   style?: KnightRiderStyle

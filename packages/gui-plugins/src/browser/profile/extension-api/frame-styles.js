@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/frame-styles.js
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Runs only in a pane document's sandboxed isolated preload world. No function or IPC channel is exposed to
 // page JS. The native keys belong to this document (including in an out-of-process child), never to a URL.
 if (process.type === "renderer" && process.contextIsolated && process.sandboxed && /^(https?:|about:)/.test(location.protocol)) {

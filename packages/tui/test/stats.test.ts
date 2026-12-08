@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/stats.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { SessionStatsInfo } from "@opencode/client"
 import { statsMetrics, statsNumber } from "../src/feature-plugins/system/stats-data"

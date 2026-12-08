@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/src/adapters/ad/base.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from __future__ import annotations
 
 from abc import ABC, abstractmethod

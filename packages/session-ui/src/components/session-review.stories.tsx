@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/session-review.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createStore } from "solid-js/store"
 import { parseDiffFromFile } from "@pierre/diffs"
 import { CurrentSessionProviders } from "../storybook/current-session-story"
@@ -40,17 +46,20 @@ export default {
   },
 }
 
+/** Unified — documented for Open MAGO Kit API/type reference. */
 export const Unified = {
   args: { split: false, empty: false, disableLineNumbers: false, overflow: "wrap" },
   argTypes: { overflow: { options: ["wrap", "scroll"] } },
   render: (args: ReviewArgs) => <ReviewStory {...args} />,
 }
 
+/** Split — documented for Open MAGO Kit API/type reference. */
 export const Split = {
   ...Unified,
   args: { ...Unified.args, split: true },
 }
 
+/** UnifiedDark — documented for Open MAGO Kit API/type reference. */
 export const UnifiedDark = {
   ...Unified,
   globals: { theme: "dark" },
@@ -105,6 +114,7 @@ function InteractiveCommentsStory() {
   )
 }
 
+/** InteractiveComments — documented for Open MAGO Kit API/type reference. */
 export const InteractiveComments = { render: () => <InteractiveCommentsStory /> }
 
 // A parent asks the review to reveal a saved comment, as a composer chip does. "Focus missing comment" names a
@@ -149,6 +159,7 @@ function FocusedCommentStory() {
   )
 }
 
+/** FocusedComment — documented for Open MAGO Kit API/type reference. */
 export const FocusedComment = { render: () => <FocusedCommentStory /> }
 
 const gitDiffs = [
@@ -184,6 +195,7 @@ index 10f6680097..ef26792ffe 100644
 @@ -15,7 +15,7 @@ export interface Input {
  }
 \x20
+ /** isRetryable — documented for Open MAGO Kit API/type reference. */
  export function isRetryable(error: AIError) {
 -  const override = "http" in error.reason ? error.reason.http?.response?.headers["x-should-retry"] : undefined
 +  const override = error.reason.http?.headers["x-should-retry"]
@@ -194,6 +206,7 @@ index 10f6680097..ef26792ffe 100644
   },
 ]
 
+/** InlineChanges — documented for Open MAGO Kit API/type reference. */
 export const InlineChanges = {
   args: { split: false },
   render: (args: { split: boolean }) => (
@@ -210,6 +223,7 @@ export const InlineChanges = {
   ),
 }
 
+/** LargeFile — documented for Open MAGO Kit API/type reference. */
 export const LargeFile = {
   args: { split: false, source: "files" },
   argTypes: { source: { control: "select", options: ["files", "metadata"] } },

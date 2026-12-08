@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/btw/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { batch, createSignal, onCleanup, untrack } from "solid-js"
 import { createStore } from "solid-js/store"
 import { showToast } from "@opencode/ui/toast"
@@ -219,4 +225,5 @@ export function createBtw(ctx: SetupContext<typeof Btw>) {
   }
 }
 
+/** BtwModel — documented for Open MAGO Kit API/type reference. */
 export type BtwModel = ReturnType<typeof createBtw>

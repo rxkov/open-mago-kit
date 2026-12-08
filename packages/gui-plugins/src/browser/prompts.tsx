@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/prompts.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { Checkbox } from "@opencode/ui/checkbox"
 import { DialogBody, DialogFooter } from "@opencode/ui/dialog"

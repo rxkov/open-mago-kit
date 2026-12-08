@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/notifications/notification.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, onCleanup, untrack } from "solid-js"
 import { Schema } from "effect"
 import { isSessionNotFoundError, type SessionInfo } from "@opencode/client/promise"
@@ -36,6 +42,7 @@ const requestTitles = {
   "websearch.provider": "notification.permission.title",
 } as const
 
+/** openNotificationSession — documented for Open MAGO Kit API/type reference. */
 export function openNotificationSession(tabs: NotificationTabs, server: ServerConnection.Key, sessionID: string) {
   const tab = tabs.addSessionTab({ server, sessionId: sessionID })
 
@@ -89,6 +96,7 @@ const LEGACY_MIGRATION_CONCURRENCY = 4
 // Manual unread is client-local: the server's viewed watermark can only move forwards.
 const ManualUnreadStore = Persistence.struct({ sessions: Persistence.array(Schema.String) })
 
+/** createServerNotificationState — documented for Open MAGO Kit API/type reference. */
 export function createServerNotificationState(input: {
   sdk: ServerSDK
   data: Data
@@ -519,6 +527,7 @@ export function createServerNotificationState(input: {
   }
 }
 
+/** useNotification — documented for Open MAGO Kit API/type reference. */
 export const useNotification = () => {
   const server = useServer()
 

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/settings-panel.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./settings-panel.css"
 import { createMemo, createSignal, For, type JSX, onMount, Show } from "solid-js"
 import { Chevron } from "./icons"
@@ -86,6 +92,7 @@ import type { themes } from "./icons"
 /** The development settings panel, loaded the first time Settings opens. */
 const navShown = ["shown", "hidden", "deleted"] as const
 
+/** SettingsPanel — documented for Open MAGO Kit API/type reference. */
 export default function SettingsPanel(props: {
   onClose: () => void
   /** Page-specific settings for each section. */

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/commands/fork-dialog.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Component, createMemo, For, Show } from "solid-js"
 import { useParams } from "@solidjs/router"
 import { useData } from "@/runtime/server/current"
@@ -24,6 +30,7 @@ function formatTime(date: Date): string {
   return date.toLocaleTimeString(undefined, { timeStyle: "short" })
 }
 
+/** DialogFork — documented for Open MAGO Kit API/type reference. */
 export const DialogFork: Component = () => {
   const params = useParams()
   const data = useData()
@@ -73,6 +80,7 @@ export const DialogFork: Component = () => {
   )
 }
 
+/** ForkDialog — documented for Open MAGO Kit API/type reference. */
 export function ForkDialog(props: {
   messages: ForkableMessage[]
   disabled?: boolean

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/decision-client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Context, Effect, Layer } from "effect"
 import type {
   DecisionAnswer,
@@ -11,21 +17,26 @@ import type {
 import { RequestExecutor } from "./route/executor.js"
 import { AIError, InvalidProviderOutputError } from "./schema/index.js"
 
+/** Execute — documented for Open MAGO Kit API/type reference. */
 export type Execute = RequestExecutor.Interface["execute"]
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly generate: <Options extends DecisionOptions, const Questions extends DecisionQuestions>(
     request: DecisionRequest<DecisionModel<Options>, Questions>,
   ) => Effect.Effect<DecisionResponseFor<Questions>, AIError>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/AI/DecisionClient") {}
 
+/** generate — documented for Open MAGO Kit API/type reference. */
 export const generate = <Options extends DecisionOptions, const Questions extends DecisionQuestions>(
   request: DecisionRequest<DecisionModel<Options>, Questions>,
 ): Effect.Effect<DecisionResponseFor<Questions>, AIError, Service> =>
   Effect.flatMap(Service, (client) => client.generate(request))
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer: Layer.Layer<Service, never, RequestExecutor.Service> = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -47,6 +58,7 @@ export const layer: Layer.Layer<Service, never, RequestExecutor.Service> = Layer
     })
   }),
 )
+/** fetchLayer — documented for Open MAGO Kit API/type reference. */
 export const fetchLayer = layer.pipe(Layer.provideMerge(RequestExecutor.fetchLayer))
 
 /** Host bugs (a missing or extra answer, an option that wasn't offered, a score off the scale) fail the whole call. */
@@ -80,6 +92,7 @@ const sameMembers = <A>(expected: ReadonlyArray<A>, received: ReadonlyArray<A>) 
   new Set(received).size === received.length &&
   received.every((item) => expected.includes(item))
 
+/** DecisionClient — documented for Open MAGO Kit API/type reference. */
 export const DecisionClient = {
   Service,
   layer,

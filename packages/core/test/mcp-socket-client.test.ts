@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/mcp-socket-client.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Client, type JSONRPCMessage } from "@modelcontextprotocol/client"
 import { fromJsonSchema, McpServer } from "@modelcontextprotocol/server"

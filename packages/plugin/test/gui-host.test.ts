@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/test/gui-host.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { evaluatePluginBundle, inertModule, pluginIdAvailable, type InertModule } from "../src/gui/host"
 import { Contract } from "../src/gui/core"

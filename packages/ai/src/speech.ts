@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/speech.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema, Stream } from "effect"
 import { ProgressEvent } from "./generation.js"
 import { Media } from "./media.js"
@@ -17,10 +23,13 @@ import { SpeechClient, Service } from "./speech-client.js"
 // Model
 // ---------------------------------------------------------------------------
 
+/** SpeechOptions — documented for Open MAGO Kit API/type reference. */
 export type SpeechOptions = MediaModel.Options
 
+/** SpeechRoute — documented for Open MAGO Kit API/type reference. */
 export type SpeechRoute = MediaRoute.AnyRoute<SpeechRequest, SpeechEvent, SpeechResponse>
 
+/** SpeechModel — documented for Open MAGO Kit API/type reference. */
 export class SpeechModel<Options extends SpeechOptions = SpeechOptions> extends MediaModel<SpeechRoute, Options> {
   declare protected readonly _SpeechModel: void
 
@@ -58,6 +67,7 @@ export class SpeechModel<Options extends SpeechOptions = SpeechOptions> extends 
   }
 }
 
+/** SpeechModelSchema — documented for Open MAGO Kit API/type reference. */
 export const SpeechModelSchema = Schema.declare((value): value is SpeechModel => value instanceof SpeechModel, {
   expected: "Speech.Model",
 })
@@ -70,8 +80,10 @@ export const SpeechModelSchema = Schema.declare((value): value is SpeechModel =>
 export const SpeechVoice = Schema.Union([Schema.String, Schema.Struct({ id: Schema.String })]).annotate({
   identifier: "Speech.Voice",
 })
+/** SpeechVoice — documented for Open MAGO Kit API/type reference. */
 export type SpeechVoice = Schema.Schema.Type<typeof SpeechVoice>
 
+/** SpeechFormat — documented for Open MAGO Kit API/type reference. */
 export type SpeechFormat = OpenString<"mp3" | "wav" | "pcm" | "opus" | "aac" | "flac">
 
 /** Granularity is provider-native: characters on ElevenLabs, words on Cartesia. */
@@ -80,6 +92,7 @@ export const SpeechTimestamp = Schema.Struct({
   startSeconds: Schema.Number,
   endSeconds: Schema.Number,
 }).annotate({ identifier: "Speech.Timestamp" })
+/** SpeechTimestamp — documented for Open MAGO Kit API/type reference. */
 export type SpeechTimestamp = Schema.Schema.Type<typeof SpeechTimestamp>
 
 const SpeechRequestSchema = Schema.Struct({
@@ -101,6 +114,7 @@ export type SpeechRequest<Model extends SpeechModel = SpeechModel> = Omit<
 > &
   BaseRequest<Model, SpeechModelOptions<Model>> & { readonly format?: SpeechFormat }
 
+/** SpeechModelOptions — documented for Open MAGO Kit API/type reference. */
 export type SpeechModelOptions<Model> = Model extends SpeechModel<infer Options> ? Options : never
 
 /** Input accepted by `Speech.request` and the calls; a `SpeechRequest` is also a valid input. */
@@ -115,6 +129,7 @@ export type SpeechRequestInput<Model extends SpeechModel = SpeechModel> = Omit<
 // Response and events
 // ---------------------------------------------------------------------------
 
+/** SpeechResponse — documented for Open MAGO Kit API/type reference. */
 export class SpeechResponse extends Schema.Class<SpeechResponse>("Speech.Response")({
   /** The complete audio. Headerless PCM carries `info.encoding`, `info.sampleRate`, and `info.channels`. */
   audio: Media.AssetSchema,
@@ -123,11 +138,13 @@ export class SpeechResponse extends Schema.Class<SpeechResponse>("Speech.Respons
   providerMetadata: Schema.optional(ProviderMetadata),
 }) {}
 
+/** SpeechAudioDeltaEvent — documented for Open MAGO Kit API/type reference. */
 export const SpeechAudioDeltaEvent = Schema.Struct({
   type: Schema.tag("audio-delta"),
   chunk: Schema.Uint8Array,
 }).annotate({ identifier: "Speech.Event.AudioDelta" })
 
+/** SpeechTimestampsEvent — documented for Open MAGO Kit API/type reference. */
 export const SpeechTimestampsEvent = Schema.Struct({
   type: Schema.tag("timestamps"),
   items: Schema.Array(SpeechTimestamp),
@@ -147,6 +164,7 @@ const speechEventTagged = Schema.Union([
   SpeechTimestampsEvent,
   SpeechFinishEvent,
 ]).pipe(Schema.toTaggedUnion("type"))
+/** SpeechEvent — documented for Open MAGO Kit API/type reference. */
 export const SpeechEvent = Object.assign(speechEventTagged, {
   is: {
     generationProgress: speechEventTagged.guards["generation-progress"],
@@ -155,6 +173,7 @@ export const SpeechEvent = Object.assign(speechEventTagged, {
     finish: speechEventTagged.guards.finish,
   },
 })
+/** SpeechEvent — documented for Open MAGO Kit API/type reference. */
 export type SpeechEvent = Schema.Schema.Type<typeof speechEventTagged>
 
 const collectResponse = (events: ReadonlyArray<SpeechEvent>): Effect.Effect<SpeechResponse> => {
@@ -190,20 +209,25 @@ const requestEffect = (input: SpeechRequestInput) =>
     return normalized
   })
 
+/** generate — documented for Open MAGO Kit API/type reference. */
 export function generate<const Model extends SpeechModel>(
   input: SpeechRequestInput<Model>,
 ): Effect.Effect<SpeechResponse, AIError, Service>
+/** generate — documented for Open MAGO Kit API/type reference. */
 export function generate(input: SpeechRequestInput) {
   return requestEffect(input).pipe(Effect.flatMap((request) => SpeechClient.generate(request)))
 }
 
+/** stream — documented for Open MAGO Kit API/type reference. */
 export function stream<const Model extends SpeechModel>(
   input: SpeechRequestInput<Model>,
 ): Stream.Stream<SpeechEvent, AIError, Service>
+/** stream — documented for Open MAGO Kit API/type reference. */
 export function stream(input: SpeechRequestInput) {
   return Stream.unwrap(requestEffect(input).pipe(Effect.map((request) => SpeechClient.stream(request))))
 }
 
+/** Speech — documented for Open MAGO Kit API/type reference. */
 export const Speech = {
   request,
   generate,

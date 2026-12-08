@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/line-comment-annotations.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type DiffLineAnnotation, type SelectedLineRange } from "@pierre/diffs"
 import { createEffect, createMemo, createSignal, onCleanup, Show, untrack, type Accessor, type JSX } from "solid-js"
 import { render as renderSolid } from "solid-js/web"
@@ -15,10 +21,12 @@ import {
   type LineCommentMode,
 } from "./line-comment-machine"
 
+/** LineCommentAnnotationMeta — documented for Open MAGO Kit API/type reference. */
 export type LineCommentAnnotationMeta<T> =
   | { kind: "comment"; key: string; comment: T }
   | { kind: "draft"; key: string; range: SelectedLineRange }
 
+/** LineCommentAnnotation — documented for Open MAGO Kit API/type reference. */
 export type LineCommentAnnotation<T> = {
   lineNumber: number
   side?: "additions" | "deletions"
@@ -43,6 +51,7 @@ export type LineCommentMachine = {
   dispatch: (event: LineCommentEvent) => readonly LineCommentEffect[]
 }
 
+/** SavedLineComment — documented for Open MAGO Kit API/type reference. */
 export type SavedLineComment = {
   id: string
   selection: SelectedLineRange
@@ -97,6 +106,7 @@ type DraftProps = {
 // Generic host machinery shared by the inline and panel annotation renderers: each
 // annotation key gets a detached DOM host with its own Solid root, updated in
 // place through a signal so Pierre can reparent the host without re-rendering.
+/** createLineCommentAnnotationRenderer — documented for Open MAGO Kit API/type reference. */
 export function createLineCommentAnnotationRenderer<T, C, D>(props: {
   renderComment: (comment: T) => C
   renderDraft: (range: SelectedLineRange) => D
@@ -231,6 +241,7 @@ function lineCommentDraftElement(view: Accessor<DraftProps>) {
 }
 
 // Runs a line-comment machine and turns its effects into the controller's callbacks.
+/** createLineCommentDriver — documented for Open MAGO Kit API/type reference. */
 export function createLineCommentDriver<T extends SavedLineComment>(props: LineCommentDriverProps<T>) {
   const machine = props.machine ?? createLocalLineCommentMachine()
 
@@ -289,12 +300,15 @@ type LineCommentController<T extends SavedLineComment, A> = {
   commentSelection: Accessor<((range: SelectedLineRange) => void) | undefined>
 }
 
+/** createLineCommentController — documented for Open MAGO Kit API/type reference. */
 export function createLineCommentController<T extends SavedLineComment>(
   props: LineCommentControllerWithSideProps<T>,
 ): LineCommentController<T, DiffLineAnnotation<LineCommentAnnotationMeta<T>>>
+/** createLineCommentController — documented for Open MAGO Kit API/type reference. */
 export function createLineCommentController<T extends SavedLineComment>(
   props: LineCommentControllerProps<T>,
 ): LineCommentController<T, LineCommentAnnotation<T>>
+/** createLineCommentController — documented for Open MAGO Kit API/type reference. */
 export function createLineCommentController<T extends SavedLineComment>(
   props: LineCommentControllerProps<T> | LineCommentControllerWithSideProps<T>,
 ) {
@@ -397,12 +411,15 @@ export function createLineCommentController<T extends SavedLineComment>(
   }
 }
 
+/** createLineCommentAnnotations — documented for Open MAGO Kit API/type reference. */
 export function createLineCommentAnnotations<T>(
   props: LineCommentAnnotationsWithSideProps<T>,
 ): Accessor<DiffLineAnnotation<LineCommentAnnotationMeta<T>>[]>
+/** createLineCommentAnnotations — documented for Open MAGO Kit API/type reference. */
 export function createLineCommentAnnotations<T>(
   props: LineCommentAnnotationsProps<T>,
 ): Accessor<LineCommentAnnotation<T>[]>
+/** createLineCommentAnnotations — documented for Open MAGO Kit API/type reference. */
 export function createLineCommentAnnotations<T>(
   props: LineCommentAnnotationsProps<T> | LineCommentAnnotationsWithSideProps<T>,
 ) {
@@ -508,6 +525,7 @@ function sameAnnotationLists(previous: AnnotationListItem[], next: AnnotationLis
   })
 }
 
+/** createManagedLineCommentAnnotationRenderer — documented for Open MAGO Kit API/type reference. */
 export function createManagedLineCommentAnnotationRenderer<T, C, D>(props: {
   annotations: Accessor<LineCommentAnnotation<T>[]>
   renderComment: (comment: T) => C
@@ -535,6 +553,7 @@ export function createManagedLineCommentAnnotationRenderer<T, C, D>(props: {
   }
 }
 
+/** createLineCommentGutterRenderer — documented for Open MAGO Kit API/type reference. */
 export function createLineCommentGutterRenderer(props: {
   label: string
   getSelectedRange: Accessor<SelectedLineRange | null>

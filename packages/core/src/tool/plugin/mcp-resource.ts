@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/mcp-resource.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as McpResourceTools from "./mcp-resource.js"
 
 import { ToolFailure } from "@opencode/ai/effect"
@@ -7,6 +13,7 @@ import { Mcp } from "../../mcp/index.js"
 import { Permission } from "../../permission.js"
 import { ReadToolFileSystem } from "../read-filesystem.js"
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tools.mcp-resources",
   effect: Effect.fn("McpResourceTools.Plugin")(function* (ctx: Context) {

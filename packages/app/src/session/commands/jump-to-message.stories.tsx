@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/commands/jump-to-message.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { Keybind } from "@opencode/ui/keybind"
@@ -213,14 +219,20 @@ export default {
   parameters: { layout: "fullscreen" },
 }
 
+/** Browse — documented for Open MAGO Kit API/type reference. */
 export const Browse = {}
 
+/** MultilineMatch — documented for Open MAGO Kit API/type reference. */
 export const MultilineMatch = { args: { query: "loading dock" } }
 
+/** Empty — documented for Open MAGO Kit API/type reference. */
 export const Empty = { args: { scene: "empty" } }
 
+/** HistoryFailed — documented for Open MAGO Kit API/type reference. */
 export const HistoryFailed = { args: { scene: "failed" } }
 
+/** NoMatches — documented for Open MAGO Kit API/type reference. */
 export const NoMatches = { args: { query: "missing bookmark" } }
 
+/** MixedDirection — documented for Open MAGO Kit API/type reference. */
 export const MixedDirection = { args: { query: "ليلى" } }

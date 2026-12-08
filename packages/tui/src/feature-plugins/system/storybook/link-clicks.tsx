@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/storybook/link-clicks.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Plugin } from "@opencode/plugin/tui"
 import type { SessionMessageAssistant, SessionMessageAssistantText } from "@opencode/client"
 import { useTerminalDimensions } from "@opentui/solid"
@@ -118,6 +124,7 @@ function LinkClicksStory(props: { context: Plugin.Context }) {
   )
 }
 
+/** linkClicksStory — documented for Open MAGO Kit API/type reference. */
 export const linkClicksStory: Story = {
   id: "link-clicks",
   title: "Link clicks",

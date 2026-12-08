@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/data-display/diff-changes/diff-changes.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ComponentProps } from "solid-js"
 import { DiffChanges } from "./diff-changes"
 
@@ -47,8 +53,10 @@ export default {
   render: Preview,
 }
 
+/** Default — documented for Open MAGO Kit API/type reference. */
 export const Default = {}
 
+/** Appearances — documented for Open MAGO Kit API/type reference. */
 export const Appearances = {
   render: (args: Args) => (
     <div class="flex items-center gap-4">
@@ -58,6 +66,8 @@ export const Appearances = {
   ),
 }
 
+/** MultipleFiles — documented for Open MAGO Kit API/type reference. */
 export const MultipleFiles = { args: { multipleFiles: true, additions: 4, deletions: 1 } }
 
+/** Zero — documented for Open MAGO Kit API/type reference. */
 export const Zero = { args: { additions: 0, deletions: 0 } }

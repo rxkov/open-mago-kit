@@ -1,12 +1,20 @@
+/**
+ * @file packages/core/src/event/sql.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { sqliteTable, text, integer, index, uniqueIndex } from "drizzle-orm/sqlite-core"
 import { Event } from "@opencode/schema/event"
 
+/** EventSequenceTable — documented for Open MAGO Kit API/type reference. */
 export const EventSequenceTable = sqliteTable("event_sequence", {
   aggregate_id: text().notNull().primaryKey(),
   seq: integer().notNull(),
   owner_id: text(),
 })
 
+/** EventTable — documented for Open MAGO Kit API/type reference. */
 export const EventTable = sqliteTable(
   "event",
   {

@@ -1,10 +1,18 @@
+/**
+ * @file packages/core/src/push/crypto.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PushCrypto from "./crypto.js"
 
 import { createCipheriv, createECDH, hkdfSync, randomBytes, type ECDH } from "node:crypto"
 import { Option } from "effect"
 
+/** context — documented for Open MAGO Kit API/type reference. */
 export const context = "OpenCode mobile notifications v2"
 
+/** Agreement — documented for Open MAGO Kit API/type reference. */
 export interface Agreement {
   readonly serverKey: string
   readonly secret: string
@@ -24,6 +32,7 @@ export const agree = (server: ECDH, phoneKey: string, id: string): Option.Option
 // Throws when the bytes are not a point on the curve.
 const computeSecret = Option.liftThrowable((server: ECDH, phone: Buffer) => server.computeSecret(phone))
 
+/** newServerKey — documented for Open MAGO Kit API/type reference. */
 export const newServerKey = () => {
   const server = createECDH("prime256v1")
   server.generateKeys()

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/files.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `-f`: text files go inline in the prompt text, an image and a binary file as data URLs; one file
 // is in a subdirectory.
 import { defineCli } from "../../cli/run"

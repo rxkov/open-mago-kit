@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_doc_metadata_native.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 import zipfile
 
 from osint.email.doc_metadata import extract_metadata_native

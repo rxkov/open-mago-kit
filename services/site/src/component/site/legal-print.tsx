@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/legal-print.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createContext, createSignal, For, Match, onMount, Show, Switch, useContext } from "solid-js"
 import { Dynamic } from "solid-js/web"
 import { encode } from "uqr"
@@ -90,6 +96,7 @@ function facts(document: LegalDocumentContent, sections: { title: string }[]) {
   }
 }
 
+/** Facts — documented for Open MAGO Kit API/type reference. */
 export type Facts = ReturnType<typeof facts>
 
 /** What the cover and the page heads say about a document (exported for the layout editor). */

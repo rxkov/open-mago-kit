@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/clipboard.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   createClipboard,
   createHostClipboard,
@@ -8,8 +14,10 @@ import {
 } from "@opentui/core"
 import type { ClipboardContent, ClipboardService } from "./context/clipboard"
 
+/** OwnedClipboardService — documented for Open MAGO Kit API/type reference. */
 export type OwnedClipboardService = Required<ClipboardService> & Readonly<{ dispose(): Promise<void> }>
 
+/** createTuiClipboard — documented for Open MAGO Kit API/type reference. */
 export function createTuiClipboard(renderer: RendererClipboardBoundary): OwnedClipboardService {
   return createClipboardAdapter(
     createClipboard({
@@ -19,6 +27,7 @@ export function createTuiClipboard(renderer: RendererClipboardBoundary): OwnedCl
   )
 }
 
+/** createClipboardAdapter — documented for Open MAGO Kit API/type reference. */
 export function createClipboardAdapter(clipboard: CoreClipboardService): OwnedClipboardService {
   return {
     async read(): Promise<ClipboardContent | undefined> {

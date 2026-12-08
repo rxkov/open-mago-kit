@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/tab.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { JSX } from "solid-js"
 import { Show } from "solid-js"
 import type { PersistentPtyInfo } from "@opencode/client"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/context/client-mcp.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { connectClientMcp, type ClientMcpConnection } from "@opencode/client/mcp"
 import { createEffect, onCleanup, untrack } from "solid-js"
 import { useClientMcpExperiment } from "../config"
@@ -9,6 +15,7 @@ import { useSessionTabs } from "./session-tabs"
 import { useSessionTerminals } from "./session-terminals"
 
 // Serves TUI tools to the server as the client MCP server "tui", so the model sees them as `tui_<tool>`.
+/** ClientMcp — documented for Open MAGO Kit API/type reference. */
 export function ClientMcp() {
   const client = useClient()
   const enabled = useClientMcpExperiment()

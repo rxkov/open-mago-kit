@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.6b/theme-switch.sim.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A reply streams a Rust fence, holds inside it, and the theme changes through `/themes` while the fence streams and
 // again after the reply completes. TS restyles in place; Rust remounts the route, and OpenTUI #2091 restyles a kept
 // code view's highlight without parsing again. Both show the fence and the table in each new theme.

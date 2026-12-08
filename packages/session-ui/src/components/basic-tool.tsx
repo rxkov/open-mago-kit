@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/basic-tool.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, For, Match, Show, Switch, type Accessor, type JSX } from "solid-js"
 import { Option, Schema } from "effect"
 import { useI18n } from "@opencode/ui/context/i18n"
@@ -6,6 +12,7 @@ import type { IconProps } from "@opencode/ui/icon"
 import { TextShimmer } from "@opencode/ui/text-shimmer"
 import { createDisclosure } from "./disclosure"
 
+/** TriggerTitle — documented for Open MAGO Kit API/type reference. */
 export type TriggerTitle = {
   title: string
   titleClass?: string
@@ -19,6 +26,7 @@ export type TriggerTitle = {
 const isTriggerTitle = (value: TriggerTitle | JSX.Element): value is TriggerTitle =>
   value instanceof Object && !("nodeType" in value) && "title" in value
 
+/** BasicToolProps — documented for Open MAGO Kit API/type reference. */
 export interface BasicToolProps {
   icon: IconProps["name"]
   trigger: TriggerTitle | JSX.Element | ((open: Accessor<boolean>) => JSX.Element)
@@ -46,6 +54,7 @@ export interface BasicToolProps {
   action?: JSX.Element
 }
 
+/** BasicTool — documented for Open MAGO Kit API/type reference. */
 export function BasicTool(props: BasicToolProps) {
   const pending = () => props.status === "streaming" || props.status === "running"
   const hasChildren = () => props.hasContent ?? (props.defer ? "children" in props : props.children)
@@ -240,6 +249,7 @@ function args(input: GenericToolInput | undefined) {
     .slice(0, 3)
 }
 
+/** GenericTool — documented for Open MAGO Kit API/type reference. */
 export function GenericTool(props: { tool: string; status?: string; hideDetails?: boolean; input?: GenericToolInput }) {
   const i18n = useI18n()
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/components-lab/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 type Stage = {
   /** The story's state names, in order. */
   readonly names: readonly string[]
@@ -9,11 +15,13 @@ type Stage = {
   readonly attempt: number
 }
 
+/** LabStageState — documented for Open MAGO Kit API/type reference. */
 export type LabStageState =
   | ({ readonly status: "paused" } & Stage)
   | ({ readonly status: "playing" } & Stage)
   | { readonly status: "disposed" }
 
+/** LabStageEvent — documented for Open MAGO Kit API/type reference. */
 export type LabStageEvent =
   | { readonly type: "play" }
   /** The Pause button, a press in the story or a knob edit. */
@@ -29,6 +37,7 @@ export type LabStageEvent =
   | { readonly type: "motion.flushed" }
   | { readonly type: "disposed" }
 
+/** LabStageEffect — documented for Open MAGO Kit API/type reference. */
 export type LabStageEffect =
   /** Dispatch `tick` with `attempt` once the hold has passed. */
   | { readonly type: "timer.schedule"; readonly attempt: number }
@@ -42,15 +51,18 @@ export type LabStageEffect =
   | { readonly type: "motion.queue" }
   | { readonly type: "motion.sync" }
 
+/** LabStageTransition — documented for Open MAGO Kit API/type reference. */
 export type LabStageTransition = {
   readonly state: LabStageState
   readonly effects: readonly LabStageEffect[]
 }
 
+/** createLabStageState — documented for Open MAGO Kit API/type reference. */
 export function createLabStageState(names: readonly string[]): LabStageState {
   return { status: "paused", names, index: 0, motionQueued: false, attempt: 0 }
 }
 
+/** transitionLabStage — documented for Open MAGO Kit API/type reference. */
 export function transitionLabStage(state: LabStageState, event: LabStageEvent): LabStageTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -154,6 +166,7 @@ export type LabBrowseState =
   | { readonly status: "idle"; readonly gesture: LabTreeGesture }
   | { readonly status: "browsing"; readonly redirects: 1 | 2 | 3; readonly gesture: LabTreeGesture }
 
+/** LabBrowseEvent — documented for Open MAGO Kit API/type reference. */
 export type LabBrowseEvent =
   | { readonly type: "pointer.down"; readonly inTree: boolean }
   | { readonly type: "pointer.ended" }
@@ -164,15 +177,19 @@ export type LabBrowseEvent =
   /** Focus moved into the stage. */
   | { readonly type: "stage.focused" }
 
+/** LabBrowseEffect — documented for Open MAGO Kit API/type reference. */
 export type LabBrowseEffect = { readonly type: "focus.tree" }
 
+/** LabBrowseTransition — documented for Open MAGO Kit API/type reference. */
 export type LabBrowseTransition = {
   readonly state: LabBrowseState
   readonly effects: readonly LabBrowseEffect[]
 }
 
+/** INITIAL_LAB_BROWSE_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_LAB_BROWSE_STATE: LabBrowseState = Object.freeze({ status: "idle", gesture: "none" })
 
+/** transitionLabBrowse — documented for Open MAGO Kit API/type reference. */
 export function transitionLabBrowse(state: LabBrowseState, event: LabBrowseEvent): LabBrowseTransition {
   if (event.type === "pointer.down") {
     const gesture = event.inTree ? "pointer" : "none"

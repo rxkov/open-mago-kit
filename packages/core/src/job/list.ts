@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/job/list.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as JobList from "./list.js"
 
 import { Job } from "@opencode/schema/job"
@@ -8,8 +14,10 @@ import type { Info } from "../job.js"
 import { type Recovery, RecoverySchema } from "./recovery.js"
 import { JobTable } from "./sql.js"
 
+/** Item — documented for Open MAGO Kit API/type reference. */
 export type Item = Job.Info
 
+/** Live — documented for Open MAGO Kit API/type reference. */
 export type Live = {
   readonly info: Info
   readonly isBackgrounded: boolean
@@ -100,6 +108,7 @@ export function item(info: Info, recovery: Recovery): Job.Info {
   })
 }
 
+/** read — documented for Open MAGO Kit API/type reference. */
 export function read<Entry extends Live>(
   db: Database.Interface["db"],
   jobs: SynchronizedRef.SynchronizedRef<Map<string, Entry>>,

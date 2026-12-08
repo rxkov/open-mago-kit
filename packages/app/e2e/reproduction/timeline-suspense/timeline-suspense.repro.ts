@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/reproduction/timeline-suspense/timeline-suspense.repro.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test, type Page } from "@playwright/test"
 
 test.beforeEach(async ({ page }) => {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/btw/panel.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, Match, Show, Switch } from "solid-js"
 import { Button } from "@opencode/ui/button"
 import { useI18n } from "@opencode/ui/context/i18n"
@@ -12,6 +18,7 @@ import { usePlugin, type MountedSession } from "@opencode/plugin/gui"
 import type { BtwFailure } from "./machine"
 import type { BtwModel } from "./model"
 
+/** SessionBtwPanel — documented for Open MAGO Kit API/type reference. */
 export default function SessionBtwPanel(props: { btw: BtwModel; session: MountedSession; id: string }) {
   const ctx = usePlugin()
   const i18n = useI18n()

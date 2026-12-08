@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/theme/v2/types.typecheck.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { selectTheme } from "@opencode/theme/tui"
 import type { BackgroundDefinition, TextDefinition, ThemeDefinition, ThemeDocument } from "@opencode/theme/tui"
 import { getOpenCodeClassicTheme } from "../../../src/theme"
@@ -44,12 +50,15 @@ const definition = {
   "@dialog": { background: { base: "$background.raised.base" } },
 } satisfies ThemeDefinition
 
+/** document — documented for Open MAGO Kit API/type reference. */
 export const document = {
   base: getOpenCodeClassicTheme().base,
   light: { hue: definition.hue },
   dark: definition,
 } satisfies ThemeDocument
+/** lightOnly — documented for Open MAGO Kit API/type reference. */
 export const lightOnly = { base: getOpenCodeClassicTheme().base, light: { hue: definition.hue } } satisfies ThemeDocument
+/** darkOnly — documented for Open MAGO Kit API/type reference. */
 export const darkOnly = { base: getOpenCodeClassicTheme().base, dark: definition } satisfies ThemeDocument
 // @ts-expect-error A theme document must provide at least one mode.
 export const empty = {} satisfies ThemeDocument

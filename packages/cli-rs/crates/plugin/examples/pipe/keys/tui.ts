@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/crates/plugin/examples/pipe/keys/tui.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Modal composer input probe. Its log lets the harness compare plugin and host key order.
 
 import { appendFileSync } from "node:fs"

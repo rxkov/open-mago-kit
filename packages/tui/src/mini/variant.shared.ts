@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/variant.shared.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Model variant resolution and persistence.
 //
 // Variants are provider-specific reasoning effort levels (e.g., "high", "max").
@@ -10,6 +16,7 @@ import { createSession, sessionVariant, type RunSession, type SessionMessages } 
 import type { RunInput, RunProvider } from "./types"
 import { cycleModelVariant, normalizeModelVariant } from "../model-preference"
 
+/** modelInfo — documented for Open MAGO Kit API/type reference. */
 export function modelInfo(providers: RunProvider[] | undefined, model: NonNullable<RunInput["model"]>) {
   const provider = providers?.find((item) => item.id === model.providerID)
   return {
@@ -18,6 +25,7 @@ export function modelInfo(providers: RunProvider[] | undefined, model: NonNullab
   }
 }
 
+/** formatModelLabel — documented for Open MAGO Kit API/type reference. */
 export function formatModelLabel(
   model: NonNullable<RunInput["model"]>,
   variant: string | undefined,
@@ -28,10 +36,12 @@ export function formatModelLabel(
   return `${names.model} · ${names.provider}${label}`
 }
 
+/** cycleVariant — documented for Open MAGO Kit API/type reference. */
 export function cycleVariant(current: string | undefined, variants: string[]): string | undefined {
   return cycleModelVariant(current, variants)
 }
 
+/** pickVariant — documented for Open MAGO Kit API/type reference. */
 export function pickVariant(model: RunInput["model"], input: RunSession | SessionMessages): string | undefined {
   return sessionVariant(Array.isArray(input) ? createSession(input) : input, model)
 }
@@ -44,6 +54,7 @@ function fitVariant(value: string | undefined, variants: string[]): string | und
 // Picks the active variant. CLI flag wins, then valid session history, then the
 // saved preference. Saved and session values are dropped when the provider no
 // longer offers them.
+/** resolveVariant — documented for Open MAGO Kit API/type reference. */
 export function resolveVariant(
   input: string | undefined,
   session: string | undefined,

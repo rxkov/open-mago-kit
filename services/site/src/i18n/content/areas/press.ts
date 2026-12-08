@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/i18n/content/areas/press.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { interpolate } from "~/i18n"
 import { english } from "~/i18n/english"
 import { pressContent } from "~/lib/press-content"

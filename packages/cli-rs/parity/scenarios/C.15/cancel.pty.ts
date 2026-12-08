@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.15/cancel.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Ctrl+C in a text prompt of `session import --wizard`: "Wizard cancelled.", exit 0, nothing imported.
 import { definePty } from "../../pty/run"
 import { enter, first, press } from "../C.5/keys"

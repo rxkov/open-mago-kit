@@ -1,7 +1,14 @@
+/**
+ * @file packages/gui-plugins/src/ssh/command.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, PlatformError, Predicate, Schema, Stream } from "effect"
 import { ChildProcess, ChildProcessSpawner } from "effect/process"
 import { RemoteCli } from "./remote-cli"
 
+/** SshFailure — documented for Open MAGO Kit API/type reference. */
 export class SshFailure extends Schema.TaggedError<SshFailure>()("SshFailure", {
   code: Schema.Literals([
     "input",
@@ -39,10 +46,12 @@ export class SshFailure extends Schema.TaggedError<SshFailure>()("SshFailure", {
   }
 }
 
+/** quote — documented for Open MAGO Kit API/type reference. */
 export function quote(value: string) {
   return `'${value.replaceAll("'", "'\\''")}'`
 }
 
+/** parseTarget — documented for Open MAGO Kit API/type reference. */
 export function parseTarget(input: string) {
   const tokens: string[] = []
   const state = { word: "", quote: "", started: false }
@@ -133,8 +142,10 @@ export function parseTarget(input: string) {
   return { host, args }
 }
 
+/** sshExecutable — documented for Open MAGO Kit API/type reference. */
 export const sshExecutable = () => (process.platform === "win32" ? "ssh.exe" : "ssh")
 
+/** sshArgs — documented for Open MAGO Kit API/type reference. */
 export function sshArgs(target: ReturnType<typeof parseTarget>) {
   return [
     "-T",
@@ -154,6 +165,7 @@ export function sshArgs(target: ReturnType<typeof parseTarget>) {
   ]
 }
 
+/** tunnelArgs — documented for Open MAGO Kit API/type reference. */
 export function tunnelArgs(
   target: ReturnType<typeof parseTarget>,
   localPort: number,
@@ -176,6 +188,7 @@ export function tunnelArgs(
   ]
 }
 
+/** runSsh — documented for Open MAGO Kit API/type reference. */
 export const runSsh = Effect.fn("Ssh.run")(function* (input: {
   args: string[]
   env?: NodeJS.ProcessEnv
@@ -232,6 +245,7 @@ export const runSsh = Effect.fn("Ssh.run")(function* (input: {
   }).pipe(Effect.scoped, Effect.timeout(input.timeout ?? 600_000), Effect.mapError(SshFailure.from))
 })
 
+/** commandFailureDetail — documented for Open MAGO Kit API/type reference. */
 export function commandFailureDetail(code: number | null, output: { stdout: string; stderr: string }) {
   // The CLI may report failures on stdout. Never include its private bootstrap
   // response in diagnostic text, even if shutdown fails after printing it.

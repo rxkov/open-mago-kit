@@ -1,7 +1,14 @@
+/**
+ * @file packages/core/src/codemode/catalog.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as CodeModeCatalog from "./catalog.js"
 
 import { Schema } from "effect"
 
+/** Tool — documented for Open MAGO Kit API/type reference. */
 export type Tool = {
   readonly type: "tool"
   readonly name: string
@@ -11,6 +18,7 @@ export type Tool = {
   readonly pinned?: boolean
 }
 
+/** Namespace — documented for Open MAGO Kit API/type reference. */
 export type Namespace = {
   readonly type: "namespace"
   readonly name: string
@@ -18,6 +26,7 @@ export type Namespace = {
   readonly tools: ReadonlyArray<Tool | Namespace>
 }
 
+/** Inventory — documented for Open MAGO Kit API/type reference. */
 export type Inventory = {
   readonly tools: ReadonlyArray<Tool | Namespace>
 }
@@ -26,6 +35,7 @@ const Listing = Schema.Struct({
   path: Schema.String,
   line: Schema.String,
 })
+/** Listing — documented for Open MAGO Kit API/type reference. */
 export type Listing = typeof Listing.Type
 
 const NamespaceSummary = Schema.Struct({
@@ -35,14 +45,18 @@ const NamespaceSummary = Schema.Struct({
   tools: Schema.Array(Schema.String),
   entries: Schema.Array(Listing),
 })
+/** NamespaceSummary — documented for Open MAGO Kit API/type reference. */
 export type NamespaceSummary = typeof NamespaceSummary.Type
 
+/** Summary — documented for Open MAGO Kit API/type reference. */
 export const Summary = Schema.Struct({
   total: Schema.Number,
   namespaces: Schema.Array(NamespaceSummary),
 })
+/** Summary — documented for Open MAGO Kit API/type reference. */
 export type Summary = typeof Summary.Type
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export type Options = {
   readonly budget?: number
 }
@@ -53,6 +67,7 @@ const INLINE_BUDGET = 2_000
 
 // Keep every namespace visible, then select full listings one per namespace per round, in path order, until the
 // inline budget is exhausted. The selection depends only on the tools, and only selected signatures are rendered.
+/** summarize — documented for Open MAGO Kit API/type reference. */
 export function summarize(inventory: Inventory, options: Options = {}): Summary {
   const budget = options.budget ?? INLINE_BUDGET
   const flattened = flatten(inventory.tools)
@@ -165,6 +180,7 @@ function flatten(entries: ReadonlyArray<Tool | Namespace>, path: ReadonlyArray<s
   return { tools, namespaces }
 }
 
+/** namespaceLine — documented for Open MAGO Kit API/type reference. */
 export function namespaceLine(namespace: NamespaceSummary, shown = namespace.entries.length) {
   const count = namespace.tools.length === 1 ? "1 tool" : `${namespace.tools.length} tools`
   const label =
@@ -172,6 +188,7 @@ export function namespaceLine(namespace: NamespaceSummary, shown = namespace.ent
   return `- ${namespace.name} (${label})${namespace.description === undefined ? "" : ` // ${namespace.description}`}`
 }
 
+/** cost — documented for Open MAGO Kit API/type reference. */
 export function cost(text: string) {
   return Math.round(text.length / CHARACTERS_PER_TOKEN)
 }

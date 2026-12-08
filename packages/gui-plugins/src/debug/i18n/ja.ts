@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/ja.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "デバッグバーを切り替え",
   providerAriaLabel: "プロバイダーのパフォーマンス診断",

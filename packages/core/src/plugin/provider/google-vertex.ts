@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/google-vertex.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Option, Schema, Stream } from "effect"
 import path from "node:path"
 import { define } from "@opencode/plugin/effect/plugin"
@@ -51,6 +57,7 @@ function replaceVertexVars(value: string, project: string | undefined, location:
     .replaceAll("${GOOGLE_VERTEX_ENDPOINT}", vertexEndpoint(location))
 }
 
+/** GoogleVertexPlugin — documented for Open MAGO Kit API/type reference. */
 export const GoogleVertexPlugin = define({
   id: "opencode.provider.google.vertex",
   effect: Effect.fn(function* (ctx) {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.p/messages.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Without a terminal: the same lines, no colors.
 import { defineCli } from "../../cli/run"
 import { demo } from "./demo"

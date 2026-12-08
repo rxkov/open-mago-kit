@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/terminal-pane.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { EmbeddedTerminalRenderable, type RGBA } from "@opentui/core"
 import { decodePersistentPtyMessage, persistentPtyFrame } from "@opencode/client/solid"
 import { rgbToOklch, type ResolvedThemeTokens } from "@opencode/theme/tui"
@@ -24,6 +30,7 @@ type StreamItem =
   | { type: "resize"; size: TerminalSize; checkpoint?: Uint8Array }
   | { type: "ready" }
 
+/** TerminalPane — documented for Open MAGO Kit API/type reference. */
 export function TerminalPane(props: {
   ptyID: string
   resizing?: boolean
@@ -319,6 +326,7 @@ function sameSize(first: TerminalSize | undefined, second: TerminalSize | undefi
   return !!first && !!second && first.cols === second.cols && first.rows === second.rows
 }
 
+/** terminalPalette — documented for Open MAGO Kit API/type reference. */
 export function terminalPalette(theme: ResolvedThemeTokens, mode: "light" | "dark", background: RGBA) {
   const black = theme.hue.neutral[mode === "dark" ? 800 : 200]
   const white = theme.hue.neutral[mode === "dark" ? 200 : 800]

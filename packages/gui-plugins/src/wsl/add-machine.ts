@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/wsl/add-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The "Add WSL server" dialog, whose chunk loads on the first click. Each load takes the next attempt number, so a load
 // the plugin's cleanup overtook never opens its dialog.
 
@@ -14,6 +20,7 @@ export type WslAddState =
   | { readonly status: "loading"; readonly attempt: number }
   | { readonly status: "disposed" }
 
+/** WslAddEvent — documented for Open MAGO Kit API/type reference. */
 export type WslAddEvent<M> =
   | { readonly type: "add.requested" }
   | { readonly type: "add.loaded"; readonly attempt: number; readonly module: M }
@@ -21,15 +28,19 @@ export type WslAddEvent<M> =
   | { readonly type: "add.failed"; readonly attempt: number; readonly error: string }
   | { readonly type: "disposed" }
 
+/** WslAddEffect — documented for Open MAGO Kit API/type reference. */
 export type WslAddEffect<M> =
   | { readonly type: "load"; readonly attempt: number }
   | { readonly type: "open"; readonly module: M }
   | { readonly type: "toast-failed"; readonly error: string }
 
+/** WslAddTransition — documented for Open MAGO Kit API/type reference. */
 export type WslAddTransition<M> = { readonly state: WslAddState; readonly effects: readonly WslAddEffect<M>[] }
 
+/** initialWslAdd — documented for Open MAGO Kit API/type reference. */
 export const initialWslAdd: WslAddState = { status: "idle", issued: 0 }
 
+/** transitionWslAdd — documented for Open MAGO Kit API/type reference. */
 export function transitionWslAdd<M>(state: WslAddState, event: WslAddEvent<M>): WslAddTransition<M> {
   if (state.status === "disposed") return unchanged(state)
 

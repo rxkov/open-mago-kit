@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/oracle/F.3-identifier.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-ORACLE for crates/api/src/id.rs: the time prefix TypeScript's Identifier.create mints for a fixed call
 // sequence, counter restarts and overflow past 0xfff included. Each case calls create `repeat` times and
 // records the last prefix. Writes parity/fixtures/F.3/identifier.json.

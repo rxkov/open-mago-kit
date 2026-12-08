@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.2/running-reply.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A reply while it runs (rs-ms1-accept problems 4 and 5): the step has started and nothing streamed yet, then
 // reasoning streams in, then the reasoning ends and a shell call runs. The session is running throughout.
 import { defineApp, session, user } from "../../lib/app"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/media.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Media from "./media.js"
 
 import { Effect, FileSystem, Result, Schema, SchemaGetter, Stream } from "effect"
@@ -15,6 +21,7 @@ import {
 } from "./route/executor-service.js"
 import { detectMediaType, fileMediaType } from "./utils/media-type.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { detectMediaType } from "./utils/media-type.js"
 
 const OCTET_STREAM = "application/octet-stream"
@@ -51,24 +58,31 @@ const RefSource = Schema.Struct({
   mediaType: Schema.optional(Schema.String),
 })
 
+/** Source — documented for Open MAGO Kit API/type reference. */
 export const Source = Schema.Union([BytesSource, Base64Source, UrlSource, RefSource])
   .pipe(Schema.toTaggedUnion("type"))
   .annotate({ identifier: "Media.Source" })
+/** Source — documented for Open MAGO Kit API/type reference. */
 export type Source = Schema.Schema.Type<typeof Source>
 
 // ---------------------------------------------------------------------------
 // Kind, Info
 // ---------------------------------------------------------------------------
 
+/** AspectRatio — documented for Open MAGO Kit API/type reference. */
 export type AspectRatio = `${number}:${number}`
+/** AspectRatio — documented for Open MAGO Kit API/type reference. */
 export const AspectRatio = Schema.declare<AspectRatio>(
   (value): value is AspectRatio => typeof value === "string" && /^\d+(?:\.\d+)?:\d+(?:\.\d+)?$/.test(value),
   { title: "Media.AspectRatio" },
 )
 
+/** Kind — documented for Open MAGO Kit API/type reference. */
 export const Kind = Schema.Literals(["image", "video", "audio", "document", "other"])
+/** Kind — documented for Open MAGO Kit API/type reference. */
 export type Kind = Schema.Schema.Type<typeof Kind>
 
+/** kindOf — documented for Open MAGO Kit API/type reference. */
 export const kindOf = (mediaType: string): Kind => {
   const lower = mediaType.toLowerCase()
   if (lower.startsWith("image/")) return "image"
@@ -88,6 +102,7 @@ export const Info = Schema.Struct({
   encoding: Schema.optional(Schema.String),
   format: Schema.optional(Schema.String),
 }).annotate({ identifier: "Media.Info" })
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = Schema.Schema.Type<typeof Info>
 
 // ---------------------------------------------------------------------------
@@ -104,6 +119,7 @@ export interface Inline {
   readonly dataUrl: string
 }
 
+/** Asset — documented for Open MAGO Kit API/type reference. */
 export class Asset {
   readonly source: Source
   /** Derived from the source: declared type, sniffed magic bytes, then `application/octet-stream`. */
@@ -210,6 +226,7 @@ export class Asset {
 }
 
 export namespace Asset {
+  /** Input — documented for Open MAGO Kit API/type reference. */
   export interface Input {
     readonly source: Source
     readonly info?: Info
@@ -266,6 +283,7 @@ export const ImageAssetSchema = AssetInstance.check(
       `expected an image, got ${asset.mediaType}`,
   ),
 ).pipe(Schema.brand("Media.ImageAsset"))
+/** ImageAsset — documented for Open MAGO Kit API/type reference. */
 export type ImageAsset = typeof ImageAssetSchema.Type
 
 const download = Effect.fn("Media.download")(function* (
@@ -296,16 +314,21 @@ const downloadStream = Effect.fn("Media.downloadStream")(function* (
 // Constructors
 // ---------------------------------------------------------------------------
 
+/** AssetOptions — documented for Open MAGO Kit API/type reference. */
 export type AssetOptions = Omit<Asset.Input, "source">
 
+/** from — documented for Open MAGO Kit API/type reference. */
 export const from = (source: Source, options?: AssetOptions) => new Asset({ ...options, source })
 
+/** bytes — documented for Open MAGO Kit API/type reference. */
 export const bytes = (data: Uint8Array, mediaType?: string, options?: AssetOptions) =>
   from({ type: "bytes", data, mediaType: mediaType ?? detectMediaType(data) ?? OCTET_STREAM }, options)
 
+/** base64 — documented for Open MAGO Kit API/type reference. */
 export const base64 = (data: string, mediaType: string, options?: AssetOptions) =>
   from({ type: "base64", data, mediaType }, options)
 
+/** url — documented for Open MAGO Kit API/type reference. */
 export const url = (
   value: string,
   options?: AssetOptions & Omit<Extract<Source, { readonly type: "url" }>, "type" | "url">,
@@ -314,6 +337,7 @@ export const url = (
   return from({ type: "url", url: value, mediaType, expiresAt }, rest)
 }
 
+/** ref — documented for Open MAGO Kit API/type reference. */
 export const ref = (provider: string | ProviderID, id: string, mediaType?: string, options?: AssetOptions) =>
   from({ type: "ref", provider: ProviderID.make(provider), id, mediaType }, options)
 

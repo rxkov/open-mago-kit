@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/docs-content.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { config } from "~/config"
 import { docsUrl, v1DocsUrl } from "~/lib/docs"
 import { docsInstalls } from "~/lib/install-commands"
@@ -6,6 +12,7 @@ import { blocks, codeFence, link, richToMarkdown, type RichText } from "~/lib/ma
 // The docs mock in the new site layout, shared by the page and its Markdown version. Content mirrors
 // https://opencode.ai/docs/ (the Intro page).
 
+/** docsProducts — documented for Open MAGO Kit API/type reference. */
 export const docsProducts = [
   { label: "Docs", href: docsUrl() },
   { label: "CLI", href: docsUrl("/cli") },
@@ -15,6 +22,7 @@ export const docsProducts = [
   { label: "V1", href: v1DocsUrl() },
 ]
 
+/** docsPages — documented for Open MAGO Kit API/type reference. */
 export const docsPages = [
   { label: "Intro", href: docsUrl() },
   { label: "Config", href: docsUrl("/config") },
@@ -22,6 +30,7 @@ export const docsPages = [
   { label: "Troubleshoot", href: docsUrl("/troubleshooting") },
 ]
 
+/** docsConfigure — documented for Open MAGO Kit API/type reference. */
 export const docsConfigure = [
   "Agents",
   "Models",
@@ -49,12 +58,15 @@ export const docsConfigure = [
   href: docsUrl(`/${label === "Web search" ? "websearch" : label.toLowerCase().replaceAll(" ", "-")}`),
 }))
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { docsInstalls }
 
 const update = "https://opencode.ai/update/api/latest"
 
+/** DownloadGroup — documented for Open MAGO Kit API/type reference. */
 export type DownloadGroup = { platform: string; links: string[][] }
 
+/** cliDownloads — documented for Open MAGO Kit API/type reference. */
 export const cliDownloads: DownloadGroup[] = [
   {
     platform: "macOS",
@@ -90,6 +102,7 @@ export const cliDownloads: DownloadGroup[] = [
   },
 ]
 
+/** desktopDownloads — documented for Open MAGO Kit API/type reference. */
 export const desktopDownloads: DownloadGroup[] = [
   {
     platform: "macOS",
@@ -128,6 +141,7 @@ export const desktopDownloads: DownloadGroup[] = [
   },
 ]
 
+/** docsToc — documented for Open MAGO Kit API/type reference. */
 export const docsToc = [
   { id: "cli", label: "CLI" },
   { id: "desktop", label: "Desktop" },

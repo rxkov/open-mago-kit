@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/attention-sounds.node.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createRequire } from "node:module"
 import path from "node:path"
 
@@ -9,8 +15,13 @@ const resolve = (name: string) => {
     : require.resolve(key)
 }
 
+/** defaultSoundPath — documented for Open MAGO Kit API/type reference. */
 export const defaultSoundPath = resolve("bip-bop-01.mp3")
+/** questionSoundPath — documented for Open MAGO Kit API/type reference. */
 export const questionSoundPath = resolve("bip-bop-03.mp3")
+/** permissionSoundPath — documented for Open MAGO Kit API/type reference. */
 export const permissionSoundPath = resolve("staplebops-06.mp3")
+/** errorSoundPath — documented for Open MAGO Kit API/type reference. */
 export const errorSoundPath = resolve("nope-03.mp3")
+/** subagentDoneSoundPath — documented for Open MAGO Kit API/type reference. */
 export const subagentDoneSoundPath = resolve("yup-01.mp3")

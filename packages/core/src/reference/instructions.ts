@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/reference/instructions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ReferenceInstructions from "./instructions.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -42,10 +48,12 @@ const update = Instructions.listUpdate<typeof Summary.Type>({
   },
 })
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly load: () => Effect.Effect<Instructions.List>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/ReferenceInstructions") {}
 
 const layer = Layer.effect(
@@ -79,4 +87,5 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({ service: Service, layer, deps: [Reference.node] })

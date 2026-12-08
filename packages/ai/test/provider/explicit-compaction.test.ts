@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/explicit-compaction.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Effect, Schema } from "effect"
 import { ai, Message, ToolDefinition } from "../../src/effect.js"

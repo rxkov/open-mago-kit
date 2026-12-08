@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/oracle/E.4-stash.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // P-FILE helper for E.4, driven by crates/tui/tests/all/attach.rs. Run it from <ts-root>/packages/tui with
 // OpenTUI's Solid preload, as parity/lib/provider.ts says.
 //

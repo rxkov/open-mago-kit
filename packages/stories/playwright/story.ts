@@ -1,6 +1,13 @@
+/**
+ * @file packages/stories/playwright/story.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "@playwright/test"
 import type { Locator } from "@playwright/test"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { expect }
 
 /**
@@ -9,6 +16,7 @@ export { expect }
  */
 export const sourceURL = (url: URL) => `/@fs${url.pathname}`
 
+/** story — documented for Open MAGO Kit API/type reference. */
 export const story = test.extend<{
   mount: (
     id: string,

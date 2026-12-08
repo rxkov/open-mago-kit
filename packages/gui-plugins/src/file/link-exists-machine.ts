@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/link-exists-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long a found path stays styled as a link before it is checked again. */
 export const LINK_EXISTS_POSITIVE_TTL_MS = 60_000
 
@@ -29,6 +35,7 @@ export type LinkExistsState = {
   readonly entries: ReadonlyMap<string, LinkExistsEntry>
 }
 
+/** LinkExistsEvent — documented for Open MAGO Kit API/type reference. */
 export type LinkExistsEvent =
   | { readonly type: "check.requested"; readonly key: string; readonly now: number }
   | {
@@ -41,11 +48,13 @@ export type LinkExistsEvent =
   /** The check failed, was cancelled because the user moved on, or timed out. */
   | { readonly type: "check.dropped"; readonly key: string; readonly attempt: number }
 
+/** LinkExistsEffect — documented for Open MAGO Kit API/type reference. */
 export type LinkExistsEffect =
   | { readonly type: "run-check"; readonly key: string; readonly attempt: number; readonly timeoutMs: number }
   /** Ends a check's controller and timeout; callers still waiting on it read false. */
   | { readonly type: "abort-check"; readonly attempt: number }
 
+/** LinkExistsTransition — documented for Open MAGO Kit API/type reference. */
 export type LinkExistsTransition = { readonly state: LinkExistsState; readonly effects: readonly LinkExistsEffect[] }
 
 /** What a link reads now: a value, or the check to wait for. */
@@ -59,10 +68,12 @@ const YES: LinkExistsAnswer = { kind: "value", value: true }
 
 const NO: LinkExistsAnswer = { kind: "value", value: false }
 
+/** createLinkExistsState — documented for Open MAGO Kit API/type reference. */
 export function createLinkExistsState(): LinkExistsState {
   return { issued: 0, entries: new Map() }
 }
 
+/** transitionLinkExists — documented for Open MAGO Kit API/type reference. */
 export function transitionLinkExists(state: LinkExistsState, event: LinkExistsEvent): LinkExistsTransition {
   const entry = state.entries.get(event.key)
 
@@ -124,6 +135,7 @@ export function transitionLinkExists(state: LinkExistsState, event: LinkExistsEv
   return { state: { issued: state.issued, entries }, effects }
 }
 
+/** linkExistsAnswer — documented for Open MAGO Kit API/type reference. */
 export function linkExistsAnswer(state: LinkExistsState, key: string): LinkExistsAnswer {
   const entry = state.entries.get(key)
 

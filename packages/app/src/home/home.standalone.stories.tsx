@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/home.standalone.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 import { createEffect, createMemo, on, onCleanup, Show } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -247,14 +253,20 @@ export default {
   ),
 }
 
+/** Populated — documented for Open MAGO Kit API/type reference. */
 export const Populated = {}
 
+/** ProjectFilter — documented for Open MAGO Kit API/type reference. */
 export const ProjectFilter = { args: { project: "docs" } }
 
+/** SessionSearch — documented for Open MAGO Kit API/type reference. */
 export const SessionSearch = { args: { search: "review" } }
 
+/** Loading — documented for Open MAGO Kit API/type reference. */
 export const Loading = { args: { scenario: "loading" } }
 
+/** Empty — documented for Open MAGO Kit API/type reference. */
 export const Empty = { args: { scenario: "empty" } }
 
+/** Offline — documented for Open MAGO Kit API/type reference. */
 export const Offline = { args: { scenario: "offline" } }

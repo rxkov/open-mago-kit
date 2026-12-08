@@ -1,12 +1,22 @@
+/**
+ * @file packages/app/src/session/timeline/history-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A detached reader within this distance of the top loads the next older page.
+/** HISTORY_SCROLL_THRESHOLD — documented for Open MAGO Kit API/type reference. */
 export const HISTORY_SCROLL_THRESHOLD = 200
 
 // A page that never settles fails, so paging cannot stay "loading" forever.
+/** HISTORY_LOAD_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const HISTORY_LOAD_TIMEOUT_MS = 30_000
 
 // After a failed page, scrolling near the top waits this long before it retries.
+/** HISTORY_RETRY_COOLDOWN_MS — documented for Open MAGO Kit API/type reference. */
 export const HISTORY_RETRY_COOLDOWN_MS = 2_000
 
+/** HistoryTarget — documented for Open MAGO Kit API/type reference. */
 export type HistoryTarget = {
   readonly sessionKey: string
   readonly sessionID: string
@@ -19,6 +29,7 @@ export type HistoryTarget = {
 export type HistoryProbe = "fill" | "top"
 
 // `attempt` advances on every change of phase, so a probe, page or cooldown result from an earlier one is ignored.
+/** TimelineHistoryState — documented for Open MAGO Kit API/type reference. */
 export type TimelineHistoryState =
   /** No session, or its first messages are not loaded yet. */
   | { readonly status: "inactive"; readonly attempt: number }
@@ -50,6 +61,7 @@ export type TimelineHistoryState =
       readonly stalled?: { readonly oldest: string | undefined }
     }
 
+/** TimelineHistoryEvent — documented for Open MAGO Kit API/type reference. */
 export type TimelineHistoryEvent =
   | {
       readonly type: "sync"
@@ -81,6 +93,7 @@ export type TimelineHistoryEvent =
   | { readonly type: "cooldown.settled"; readonly attempt: number; readonly following: boolean }
   | { readonly type: "disposed" }
 
+/** TimelineHistoryEffect — documented for Open MAGO Kit API/type reference. */
 export type TimelineHistoryEffect =
   | { readonly type: "probe.schedule"; readonly probe: HistoryProbe; readonly attempt: number }
   | { readonly type: "probe.cancel" }
@@ -89,6 +102,7 @@ export type TimelineHistoryEffect =
   | { readonly type: "cooldown.start"; readonly attempt: number }
   | { readonly type: "cooldown.cancel" }
 
+/** TimelineHistoryTransition — documented for Open MAGO Kit API/type reference. */
 export type TimelineHistoryTransition = {
   readonly state: TimelineHistoryState
   readonly effects: readonly TimelineHistoryEffect[]
@@ -97,12 +111,16 @@ export type TimelineHistoryTransition = {
 type Active = Exclude<TimelineHistoryState, { readonly status: "inactive" }>
 
 // Shared events for the frequent dispatches, so scrolling and resizing allocate nothing.
+/** SCROLL_TOP_EVENT — documented for Open MAGO Kit API/type reference. */
 export const SCROLL_TOP_EVENT: TimelineHistoryEvent = Object.freeze({ type: "scroll.top" })
 
+/** FILL_REQUESTED_EVENT — documented for Open MAGO Kit API/type reference. */
 export const FILL_REQUESTED_EVENT: TimelineHistoryEvent = Object.freeze({ type: "fill.requested" })
 
+/** SEEK_REQUESTED_EVENT — documented for Open MAGO Kit API/type reference. */
 export const SEEK_REQUESTED_EVENT: TimelineHistoryEvent = Object.freeze({ type: "seek.requested" })
 
+/** DISPOSED_HISTORY_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_HISTORY_EVENT: TimelineHistoryEvent = Object.freeze({ type: "disposed" })
 
 const NO_EFFECTS: readonly TimelineHistoryEffect[] = Object.freeze([])
@@ -113,10 +131,12 @@ const LOAD_ABORT: readonly TimelineHistoryEffect[] = Object.freeze([{ type: "loa
 
 const COOLDOWN_CANCEL: readonly TimelineHistoryEffect[] = Object.freeze([{ type: "cooldown.cancel" }])
 
+/** createTimelineHistoryState — documented for Open MAGO Kit API/type reference. */
 export function createTimelineHistoryState(): TimelineHistoryState {
   return { status: "inactive", attempt: 0 }
 }
 
+/** transitionTimelineHistory — documented for Open MAGO Kit API/type reference. */
 export function transitionTimelineHistory(
   state: TimelineHistoryState,
   event: TimelineHistoryEvent,
@@ -185,6 +205,7 @@ export function canSeekHistory(state: TimelineHistoryState) {
   return state.status === "idle"
 }
 
+/** HistorySeekStatus — documented for Open MAGO Kit API/type reference. */
 export type HistorySeekStatus = "loading" | "seekable" | "exhausted" | "failed"
 
 /** How paging toward a target that is not loaded yet stands: it can start, is under way, ran out or failed. */

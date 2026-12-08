@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/changelog.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { query } from "@solidjs/router"
 import { changelogEntryView, changelogView, type ChangelogView, type ReleaseNotes } from "~/lib/changelog-notes"
 import { loadChangelog } from "~/lib/changelog-releases"
@@ -5,10 +11,12 @@ import { loadChangelog } from "~/lib/changelog-releases"
 // Types and queries for pages. Loading the releases is server-only (lib/changelog-releases.ts): the
 // queries read it only inside their server functions, so it stays out of the browser's bundle.
 
+/** HighlightMedia — documented for Open MAGO Kit API/type reference. */
 export type HighlightMedia =
   | { type: "video"; src: string }
   | { type: "image"; src: string; width: string; height: string }
 
+/** HighlightItem — documented for Open MAGO Kit API/type reference. */
 export type HighlightItem = {
   title: string
   description: string
@@ -16,11 +24,13 @@ export type HighlightItem = {
   media: HighlightMedia
 }
 
+/** HighlightGroup — documented for Open MAGO Kit API/type reference. */
 export type HighlightGroup = {
   source: string
   items: HighlightItem[]
 }
 
+/** ChangelogRelease — documented for Open MAGO Kit API/type reference. */
 export type ChangelogRelease = {
   tag: string
   name: string
@@ -31,6 +41,7 @@ export type ChangelogRelease = {
   notes: ReleaseNotes
 }
 
+/** ChangelogData — documented for Open MAGO Kit API/type reference. */
 export type ChangelogData = {
   ok: boolean
   /** Served from the last good response because GitHub failed just now. */

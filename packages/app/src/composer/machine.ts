@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessage } from "@opencode/schema/session-message"
 import type { ComposerDelivery, ComposerSelection, ComposerSession } from "./adapter"
 import { parseSlashCommand } from "./client-slash-command"
@@ -8,6 +14,7 @@ import { claimRetry, type ComposerRetry } from "./retry"
 import { isCommentItem, type ComposerStore, type ImageAttachmentPart, type Prompt } from "./state"
 import type { ComposerStateTarget } from "./submission-state"
 
+/** ComposerSubmission — documented for Open MAGO Kit API/type reference. */
 export type ComposerSubmission = {
   id: SessionMessage.ID
   mode: "normal" | "shell"
@@ -59,6 +66,7 @@ export type ShownHold = { session: ComposerSession; cleared: Prompt | undefined 
  */
 export type SendGate = "none" | "pending" | "settled"
 
+/** ComposerSubmitState — documented for Open MAGO Kit API/type reference. */
 export type ComposerSubmitState =
   | { type: "idle"; attempt: number }
   // A send pressed while a cold Location loads its agents and models; it goes through once they load. A prompt to a
@@ -97,6 +105,7 @@ export type ComposerSubmitState =
   // submits nothing else, so sends leave in the order they were made, and Stop cancels this one.
   | { type: "sending"; attempt: number; done: SubmitDone }
 
+/** SubmitSnapshot — documented for Open MAGO Kit API/type reference. */
 export type SubmitSnapshot = {
   draft: CapturedDraft
   /** The composer's prompt as JSON, to notice an edit while the send is held. */
@@ -117,6 +126,7 @@ export type SubmitSnapshot = {
   session: ComposerSession | undefined
 }
 
+/** CommentSnapshot — documented for Open MAGO Kit API/type reference. */
 export type CommentSnapshot = {
   key: string
   item: CommentItem | undefined
@@ -127,6 +137,7 @@ export type CommentSnapshot = {
   session: ComposerSession
 }
 
+/** ComposerSubmitEvent — documented for Open MAGO Kit API/type reference. */
 export type ComposerSubmitEvent =
   | { type: "submit"; snapshot: SubmitSnapshot; done: SubmitDone }
   | { type: "comment"; snapshot: CommentSnapshot; done: SubmitDone }
@@ -156,6 +167,7 @@ export type ComposerSubmitEvent =
   /** What the send of `attempt` waited for is ready, or timed out: its request may leave. */
   | { type: "gate.settled"; attempt: number }
 
+/** ComposerSubmitEffect — documented for Open MAGO Kit API/type reference. */
 export type ComposerSubmitEffect =
   | { type: "done"; done: SubmitDone; sent: boolean }
   | { type: "notify.missing-selection" }
@@ -214,12 +226,15 @@ export type ComposerSubmitEffect =
       cleared: Prompt | undefined
     }
 
+/** ComposerSubmitTransition — documented for Open MAGO Kit API/type reference. */
 export type ComposerSubmitTransition = { state: ComposerSubmitState; effects: ComposerSubmitEffect[] }
 
+/** createComposerSubmitState — documented for Open MAGO Kit API/type reference. */
 export function createComposerSubmitState(): ComposerSubmitState {
   return { type: "idle", attempt: 0 }
 }
 
+/** transitionComposerSubmit — documented for Open MAGO Kit API/type reference. */
 export function transitionComposerSubmit(
   state: ComposerSubmitState,
   event: ComposerSubmitEvent,
@@ -361,6 +376,7 @@ export function transitionComposerSubmit(
   return settle(state, true, [clear])
 }
 
+/** composerSubmitView — documented for Open MAGO Kit API/type reference. */
 export function composerSubmitView(state: ComposerSubmitState) {
   return {
     // Stop and Escape cancel the send rather than interrupt the Session.

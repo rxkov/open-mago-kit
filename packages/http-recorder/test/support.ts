@@ -1,3 +1,9 @@
+/**
+ * @file packages/http-recorder/test/support.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeFileSystem } from "@effect/platform-node-shared"
 import { Cause, Effect, Exit } from "effect"
 import { HttpBody, HttpClient, HttpClientRequest } from "effect/http"
@@ -7,6 +13,7 @@ import { join } from "node:path"
 import { decodeCassette, type Interaction } from "../src/cassette/model"
 import { Service, fileSystem } from "../src/cassette/store"
 
+/** tempDirectory — documented for Open MAGO Kit API/type reference. */
 export const tempDirectory = (prefix: string) => {
   const directory = mkdtempSync(join(tmpdir(), prefix))
   return {
@@ -17,6 +24,7 @@ export const tempDirectory = (prefix: string) => {
   }
 }
 
+/** post — documented for Open MAGO Kit API/type reference. */
 export const post = (url: string, body: object) =>
   Effect.gen(function* () {
     const http = yield* HttpClient.HttpClient
@@ -29,11 +37,14 @@ export const post = (url: string, body: object) =>
     return yield* response.text
   })
 
+/** readCassette — documented for Open MAGO Kit API/type reference. */
 export const readCassette = (file: string) => decodeCassette(JSON.parse(readFileSync(file, "utf8")))
 
+/** runFileCassette — documented for Open MAGO Kit API/type reference. */
 export const runFileCassette = <A, E>(directory: string, effect: Effect.Effect<A, E, Service>) =>
   Effect.runPromise(effect.pipe(Effect.provide(fileSystem({ directory })), Effect.provide(NodeFileSystem.layer)))
 
+/** seedCassetteDirectory — documented for Open MAGO Kit API/type reference. */
 export const seedCassetteDirectory = (directory: string, name: string, interactions: ReadonlyArray<Interaction>) =>
   runFileCassette(
     directory,
@@ -43,6 +54,7 @@ export const seedCassetteDirectory = (directory: string, name: string, interacti
     }),
   )
 
+/** withEnvironment — documented for Open MAGO Kit API/type reference. */
 export const withEnvironment = async <A>(name: string, value: string | undefined, run: () => Promise<A>) => {
   const previous = process.env[name]
   if (value === undefined) delete process.env[name]
@@ -55,6 +67,7 @@ export const withEnvironment = async <A>(name: string, value: string | undefined
   }
 }
 
+/** failureText — documented for Open MAGO Kit API/type reference. */
 export const failureText = (exit: Exit.Exit<unknown, unknown>) => {
   if (Exit.isSuccess(exit)) return ""
   return Cause.prettyErrors(exit.cause).join("\n")

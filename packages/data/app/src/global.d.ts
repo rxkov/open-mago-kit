@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/global.d.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /// <reference types="@solidjs/start/env" />
 
 interface ImportMetaEnv {

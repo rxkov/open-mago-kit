@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/codemode.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { CodeModeTool } from "@opencode/core/codemode/tool"
 import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
 import { Environments } from "@opencode/core/environment/environments"

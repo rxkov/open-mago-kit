@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/provider-error.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Option, Schema, SchemaGetter } from "effect"
 import {
   AuthenticationError,
@@ -69,12 +75,14 @@ const exclusions = [
   /too many tokens(?: per day)?, please wait/i,
 ]
 
+/** isContextOverflow — documented for Open MAGO Kit API/type reference. */
 export const isContextOverflow = (message: string) =>
   !exclusions.some((pattern) => pattern.test(message)) &&
   (patterns.some((pattern) => pattern.test(message)) || /^4(?:00|13)\s*(status code)?\s*\(no body\)/i.test(message))
 
 const isPayloadTooLarge = (message: string) => payloadPatterns.some((pattern) => pattern.test(message))
 
+/** isContextOverflowFailure — documented for Open MAGO Kit API/type reference. */
 export const isContextOverflowFailure = (failure: unknown) =>
   failure instanceof AIError &&
   failure.reason._tag === "InvalidRequest" &&
@@ -193,8 +201,10 @@ const decodeMessage = Schema.decodeUnknownOption(
   ),
 )
 
+/** providerErrorMessage — documented for Open MAGO Kit API/type reference. */
 export const providerErrorMessage = (body: string) => Option.getOrUndefined(decodeMessage(body))
 
+/** ProviderFailure — documented for Open MAGO Kit API/type reference. */
 export interface ProviderFailure {
   readonly message: string
   readonly status?: number | undefined
@@ -215,6 +225,7 @@ export interface ProviderFailure {
 // retry policy treats as retry-eligible because transient failures arrive in
 // unpredictable shapes while deterministic rejections almost always carry a
 // status or known code.
+/** classifyProviderFailure — documented for Open MAGO Kit API/type reference. */
 export function classifyProviderFailure(input: ProviderFailure): AIError["reason"] {
   const details = { message: input.message, body: input.rawBody, http: input.http, cause: input.cause }
   const body = input.rawBody ?? ""

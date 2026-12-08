@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider-options/openai-compatible-responses.types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ai } from "../../src/effect.js"
 import { OpenAICompatibleResponses } from "../../src/providers.js"
 

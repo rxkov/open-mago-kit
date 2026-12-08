@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/perf/startup.bench.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { app, bench, command, type LaunchContext, type Milestone } from "@hona/strobe"
 import { Service } from "@opencode/client/service"
 import { spawn, spawnSync } from "node:child_process"

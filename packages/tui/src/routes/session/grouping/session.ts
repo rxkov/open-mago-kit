@@ -1,16 +1,25 @@
+/**
+ * @file packages/tui/src/routes/session/grouping/session.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant, SessionMessageInfo } from "@opencode/client"
 import { groupEntries, mergeGroups, splitGroups, type GroupNode } from "./tree"
 
+/** PartRef — documented for Open MAGO Kit API/type reference. */
 export type PartRef = {
   messageID: string
   partID: string
 }
 
+/** CacheUsage — documented for Open MAGO Kit API/type reference. */
 export type CacheUsage = {
   read: number
   model: SessionMessageAssistant["model"]
 }
 
+/** SessionEntry — documented for Open MAGO Kit API/type reference. */
 export type SessionEntry =
   | { type: "message"; messageID: string }
   | { type: "compaction-queued"; inboxID: string }
@@ -18,8 +27,11 @@ export type SessionEntry =
   | { type: "assistant-footer"; messageID: string }
   | { type: "turn-usage"; messageIDs: string[]; previousCache?: CacheUsage }
 
+/** GroupKind — documented for Open MAGO Kit API/type reference. */
 export type GroupKind = "activity" | "reasoning" | "exploration" | "instructions"
+/** SessionNode — documented for Open MAGO Kit API/type reference. */
 export type SessionNode = GroupNode<SessionEntry, GroupKind>
+/** SessionGroup — documented for Open MAGO Kit API/type reference. */
 export type SessionGroup = {
   type: "group"
   children: readonly GroupNode<SessionEntry, GroupKind>[]
@@ -29,15 +41,19 @@ export type SessionGroup = {
 
 /** Experimental transcript detail; undefined selects the default production rules. */
 export type Verbosity = "low" | "medium" | "high"
+/** defaultVerbosity — documented for Open MAGO Kit API/type reference. */
 export const defaultVerbosity: Verbosity = "low"
 
+/** SessionRow — documented for Open MAGO Kit API/type reference. */
 export type SessionRow = SessionEntry | SessionGroup
 
+/** AppendPart — documented for Open MAGO Kit API/type reference. */
 export type AppendPart =
   | { type: "text" }
   | { type: "reasoning"; time?: { completed?: number } }
   | { type: "tool"; name: string }
 
+/** ProjectionEntry — documented for Open MAGO Kit API/type reference. */
 export type ProjectionEntry = {
   entry: SessionEntry
   part?: AppendPart
@@ -141,6 +157,7 @@ export function append(
   )
 }
 
+/** completePrevious — documented for Open MAGO Kit API/type reference. */
 export function completePrevious(rows: SessionRow[], index = rows.length) {
   const previous = rows[index - 1]
   if (previous?.type === "group") previous.completed = true
@@ -160,6 +177,7 @@ export function groupRefs(row: SessionGroup, includePending = false): PartRef[] 
   return visit(row.children)
 }
 
+/** partitionPending — documented for Open MAGO Kit API/type reference. */
 export function partitionPending(rows: SessionRow[], pending: Set<string>) {
   rows.forEach((row) => {
     if (row.type !== "group" || (row.kind !== "exploration" && row.kind !== "activity")) return
@@ -175,6 +193,7 @@ export function partitionPending(rows: SessionRow[], pending: Set<string>) {
   })
 }
 
+/** hasPart — documented for Open MAGO Kit API/type reference. */
 export function hasPart(rows: SessionRow[], ref: PartRef) {
   return rows.some((row) => {
     if (row.type === "part") return row.ref.messageID === ref.messageID && row.ref.partID === ref.partID

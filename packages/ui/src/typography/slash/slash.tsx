@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/typography/slash/slash.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./slash.css"
 
 /**

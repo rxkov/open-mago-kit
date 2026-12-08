@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.10a/export-location.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The export options' Location row (DLG31, #62490): under Format, `project` by default; Down selects it and Space
 // switches it to `temp`, which stays when Right turns the format to JSON. Escape closes without saving: the saved
 // path depends on the machine's temporary directory and wraps in the result dialog, so

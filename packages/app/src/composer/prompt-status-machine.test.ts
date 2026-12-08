@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/prompt-status-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   SERVER_PROMPT_STATUS,

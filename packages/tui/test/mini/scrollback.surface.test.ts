@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/mini/scrollback.surface.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, expect, test } from "bun:test"
 import type { SessionMessageAssistantTool } from "@opencode/client/promise"
 import { Writable } from "node:stream"

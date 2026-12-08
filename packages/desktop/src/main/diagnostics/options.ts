@@ -1,5 +1,12 @@
+/**
+ * @file packages/desktop/src/main/diagnostics/options.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { debugBuild } from "@opencode/gui-plugins/debug/options"
 
+/** debuggingSwitches — documented for Open MAGO Kit API/type reference. */
 export function debuggingSwitches(build: { packaged: boolean; channel: string }, env: string | undefined, port: string | undefined, pipe: boolean) {
   if (!debugBuild(build)) return { port: undefined, pipe: false }
 

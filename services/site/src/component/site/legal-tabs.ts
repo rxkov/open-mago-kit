@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/legal-tabs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The legal pages' Document and History tabs, shared with the static pages' script
 // (src/client/islands/legal.ts), which drives them there.
 

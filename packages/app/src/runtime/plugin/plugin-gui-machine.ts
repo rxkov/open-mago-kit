@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/plugin-gui-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PluginOptions } from "@opencode/plugin/gui"
 import type { BridgePluginGui, BridgePluginGuis, Entry } from "@opencode/plugin/gui/host"
 
@@ -38,6 +44,7 @@ export type PluginGuiState =
   | { readonly status: "failed"; readonly attempt: number }
   | { readonly status: "disposed" }
 
+/** PluginGuiEvent — documented for Open MAGO Kit API/type reference. */
 export type PluginGuiEvent =
   | { readonly type: "initial.resolved"; readonly attempt: number; readonly guis: BridgePluginGuis }
   | { readonly type: "initial.failed"; readonly attempt: number; readonly cause: unknown }
@@ -47,6 +54,7 @@ export type PluginGuiEvent =
   | { readonly type: "evaluate.failed"; readonly attempt: number; readonly cause: unknown }
   | { readonly type: "disposed" }
 
+/** PluginGuiEffect — documented for Open MAGO Kit API/type reference. */
 export type PluginGuiEffect =
   | { readonly type: "fetch.initial"; readonly attempt: number }
   | { readonly type: "timer.start"; readonly attempt: number }
@@ -55,6 +63,7 @@ export type PluginGuiEffect =
   | { readonly type: "publish"; readonly plugins: readonly LoadedPluginGui[]; readonly reserved: readonly string[] }
   | { readonly type: "log"; readonly cause: unknown }
 
+/** PluginGuiTransition — documented for Open MAGO Kit API/type reference. */
 export type PluginGuiTransition = {
   readonly state: PluginGuiState
   readonly effects: readonly PluginGuiEffect[]
@@ -73,6 +82,7 @@ export function createPluginGuiState(): PluginGuiTransition {
   }
 }
 
+/** transitionPluginGui — documented for Open MAGO Kit API/type reference. */
 export function transitionPluginGui(state: PluginGuiState, event: PluginGuiEvent): PluginGuiTransition {
   if (state.status === "disposed") return { state, effects: [] }
 

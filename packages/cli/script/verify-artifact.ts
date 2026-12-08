@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/script/verify-artifact.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { stat } from "node:fs/promises"
 import path from "node:path"
 import { collectFiles } from "./files"
@@ -21,12 +27,14 @@ const forbidden = [
 ]
 const overlap = Math.max(...forbidden.map((value) => value.length)) - 1
 
+/** verifyArtifact — documented for Open MAGO Kit API/type reference. */
 export async function verifyArtifact(target: string) {
   const files = await artifactFiles(target)
   if (files.length === 0) throw new Error(`Artifact contains no published files: ${target}`)
   for (const file of files) await scan(file)
 }
 
+/** verifySimulationGraph — documented for Open MAGO Kit API/type reference. */
 export function verifySimulationGraph(inputs: Iterable<string>) {
   const modules = Array.from(inputs, (input) => input.replaceAll("\\", "/"))
   const required = [

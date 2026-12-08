@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/retained-image.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeServices } from "@effect/platform-node"
 import { expect } from "bun:test"
 import { Effect, FileSystem } from "effect"

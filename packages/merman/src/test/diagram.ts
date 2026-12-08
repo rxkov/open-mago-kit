@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/test/diagram.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 
 function normalizeDiagram(value: string): string {
@@ -11,6 +17,7 @@ function normalizeDiagram(value: string): string {
   return lines.map((line) => line.slice(trimBy)).join("\n")
 }
 
+/** expectDiagram — documented for Open MAGO Kit API/type reference. */
 export function expectDiagram(value: string): {
   toEqualDiagram(expected: string): void
   toContainInOrder(...needles: string[]): void

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/google.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Auth } from "../route/auth.js"
 import { AuthOptions, type ProviderAuthOption } from "../route/auth-options.js"
 import { MediaRoute } from "../route/media.js"
@@ -16,26 +22,39 @@ import { GoogleSpeech } from "../protocols/google-speech.js"
 import { GoogleTranscription } from "../protocols/google-transcription.js"
 import { toConfig } from "./settings.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { OptionsInput as GoogleEmbeddingOptions } from "../protocols/google-embed-content.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { GoogleImageOptions } from "../protocols/google-images.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { GoogleVideoOptions } from "../protocols/google-interactions-video.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { GoogleSpeechOptions } from "../protocols/google-speech.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { GoogleTranscriptionOptions } from "../protocols/google-transcription.js"
+/** GeminiOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type GeminiOptionsInput = Gemini.OptionsInput
+/** GeminiProviderOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type GeminiProviderOptionsInput = Gemini.ProviderOptionsInput
+/** GoogleInteractionsOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type GoogleInteractionsOptionsInput = GoogleInteractions.OptionsInput
+/** GoogleDecisionsOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type GoogleDecisionsOptionsInput = GoogleDecisions.OptionsInput
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("google")
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [Gemini.route, GoogleInteractions.route]
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = RequestOptions &
   ProviderAuthOption<"optional"> & {
     readonly baseURL?: string
     readonly providerOptions?: Gemini.ProviderOptionsInput & GoogleInteractions.ProviderOptionsInput
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = ProviderPackage.Settings &
   Gemini.ProviderOptionsInput & {
     readonly apiKey?: string | false
@@ -55,6 +74,7 @@ const interactionsRoute = (input: Config) => {
   return GoogleInteractions.route.with({ ...rest, endpoint: { baseURL }, auth: auth(input) })
 }
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   const route = configuredRoute(input)
   const media = MediaRoute.deployment(input, auth(input))
@@ -91,31 +111,45 @@ export const configure = (input: Config = {}) => {
   }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = configure()
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, Gemini.ProviderOptionsInput> = (modelID, settings) =>
   configure(toConfig(settings)).model(modelID)
+/** imageModel — documented for Open MAGO Kit API/type reference. */
 export const imageModel = (modelID: string, settings?: Settings) => {
   const input = toConfig(settings)
   return configure(input).image(modelID, input.providerOptions)
 }
+/** videoModel — documented for Open MAGO Kit API/type reference. */
 export const videoModel = (modelID: string, settings?: Settings) => {
   const input = toConfig(settings)
   return configure(input).video(modelID, input.providerOptions)
 }
+/** embeddingModel — documented for Open MAGO Kit API/type reference. */
 export const embeddingModel = (modelID: string, settings?: Settings) => {
   const input = toConfig(settings)
   return configure(input).embedding(modelID, input.providerOptions)
 }
+/** decisionModel — documented for Open MAGO Kit API/type reference. */
 export const decisionModel = (modelID: string, settings?: Settings) => {
   const input = toConfig(settings)
   return configure(input).decision(modelID, input.providerOptions)
 }
 
+/** image — documented for Open MAGO Kit API/type reference. */
 export const image = provider.image
+/** video — documented for Open MAGO Kit API/type reference. */
 export const video = provider.video
+/** embedding — documented for Open MAGO Kit API/type reference. */
 export const embedding = provider.embedding
+/** gemini — documented for Open MAGO Kit API/type reference. */
 export const gemini = provider.gemini
+/** interactions — documented for Open MAGO Kit API/type reference. */
 export const interactions = provider.interactions
+/** speech — documented for Open MAGO Kit API/type reference. */
 export const speech = provider.speech
+/** transcription — documented for Open MAGO Kit API/type reference. */
 export const transcription = provider.transcription
+/** decision — documented for Open MAGO Kit API/type reference. */
 export const decision = provider.decision

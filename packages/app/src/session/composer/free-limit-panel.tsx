@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/free-limit-panel.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, onCleanup, Show } from "solid-js"
 import { Schema } from "effect"
 import { Button } from "@opencode/ui/button"
@@ -19,6 +25,7 @@ const FreeLimitState = Persistence.struct({ resetAt: Schema.NullOr(Schema.Finite
 
 // Free usage is counted per network, not per session, so one refusal anywhere holds until it resets. Connecting a paid
 // provider ends it early.
+/** useFreeLimit — documented for Open MAGO Kit API/type reference. */
 export function useFreeLimit(paid: () => boolean) {
   const location = useWorkspaceLocation()
   const [state, setState] = persisted(Persist.global("free-limit"), FreeLimitState, { resetAt: null })
@@ -53,6 +60,7 @@ export function useFreeLimit(paid: () => boolean) {
 }
 
 // Stands in for the composer while free usage is used up: with no paid provider there is nothing the composer can send.
+/** SessionFreeLimitPanel — documented for Open MAGO Kit API/type reference. */
 export function SessionFreeLimitPanel(props: { resetAt: number | null; selection: () => ModelSelection | undefined }) {
   const language = useLanguage()
   const platform = usePlatform()

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/tab-rename-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const TAB_RENAME_SAVE_TIMEOUT_MS = 15_000
 
 /** What started a rename: a double-click on the title, or the tab's context menu. */
@@ -49,6 +55,7 @@ export type TabRenameState =
     })
   | { readonly status: "disposed" }
 
+/** TabRenameEvent — documented for Open MAGO Kit API/type reference. */
 export type TabRenameEvent =
   | { readonly type: "menu.changed"; readonly open: boolean }
   /** `enabled` is false while the tab is dragged. */
@@ -78,6 +85,7 @@ export type TabRenameEvent =
   | { readonly type: "save.timed-out"; readonly attempt: number; readonly currentTitle: string | undefined }
   | { readonly type: "disposed" }
 
+/** TabRenameEffect — documented for Open MAGO Kit API/type reference. */
 export type TabRenameEffect =
   /** Focus the title: a double-click at once and again next frame, a menu pick once the menu has closed. */
   | { readonly type: "editor.arm"; readonly attempt: number; readonly source: TabRenameSource; readonly text: string }
@@ -96,11 +104,13 @@ export type TabRenameEffect =
   | { readonly type: "save.clear-timers" }
   | { readonly type: "toast.failed"; readonly error: unknown }
 
+/** TabRenameTransition — documented for Open MAGO Kit API/type reference. */
 export type TabRenameTransition = {
   readonly state: TabRenameState
   readonly effects: readonly TabRenameEffect[]
 }
 
+/** INITIAL_TAB_RENAME_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_TAB_RENAME_STATE: TabRenameState = Object.freeze({
   status: "idle",
   editIssued: 0,
@@ -113,6 +123,7 @@ const DISPOSED: TabRenameState = Object.freeze({ status: "disposed" })
 
 const NONE: readonly TabRenameEffect[] = []
 
+/** transitionTabRename — documented for Open MAGO Kit API/type reference. */
 export function transitionTabRename(state: TabRenameState, event: TabRenameEvent): TabRenameTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -217,14 +228,17 @@ export function transitionTabRename(state: TabRenameState, event: TabRenameEvent
   }
 }
 
+/** isTabRenaming — documented for Open MAGO Kit API/type reference. */
 export function isTabRenaming(state: TabRenameState) {
   return state.status === "arming" || state.status === "editing"
 }
 
+/** selectTabMenuOpen — documented for Open MAGO Kit API/type reference. */
 export function selectTabMenuOpen(state: TabRenameState) {
   return state.status !== "disposed" && state.menuOpen
 }
 
+/** selectTabPreviewBlocked — documented for Open MAGO Kit API/type reference. */
 export function selectTabPreviewBlocked(state: TabRenameState) {
   return isTabRenaming(state) || selectTabMenuOpen(state)
 }

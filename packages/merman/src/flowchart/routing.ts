@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/flowchart/routing.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   advanceCoordinate,
   afterFarthestCoordinate,
@@ -39,6 +45,7 @@ import type {
   FlowchartSubgraphBounds,
 } from "./types.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { directionBetween as flowchartDirectionBetween } from "../core/geometry.js"
 
 const BUS_CLEARANCE = 3
@@ -1334,6 +1341,7 @@ function avoidLabelOverlap(
   return route
 }
 
+/** routeFlowchartEdges — documented for Open MAGO Kit API/type reference. */
 export function routeFlowchartEdges(
   diagram: FlowchartDiagram,
   bounds: Map<string, FlowchartNodeBounds>,
@@ -1445,6 +1453,7 @@ export function routeFlowchartEdges(
   }, [])
 }
 
+/** avoidFlowchartFrameBorders — documented for Open MAGO Kit API/type reference. */
 export function avoidFlowchartFrameBorders(
   routes: readonly FlowchartEdgeRoute[],
   bounds: ReadonlyMap<string, FlowchartNodeBounds>,
@@ -1528,6 +1537,7 @@ function connectorChar(side: DiagramSide): string {
   }
 }
 
+/** flowchartSourceConnector — documented for Open MAGO Kit API/type reference. */
 export function flowchartSourceConnector(
   from: FlowchartEndpointBounds,
   sourcePoint: FlowchartPoint,

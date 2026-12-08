@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/download-sections.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The download lists (download-sections.tsx). */
 /* The sections stay part of the page's flow, as if they were its own children. */
 [data-component="download-sections"] {

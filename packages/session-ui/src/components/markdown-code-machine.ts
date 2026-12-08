@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-code-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { MarkdownCodeBlock, MarkdownCodeBlockMatch } from "../context/markdown"
 
 /** A complete block as plugin content or actions received it; another key means the content must mount again. */
@@ -10,6 +16,7 @@ export type CodeBlockKey = {
 /** What a Mermaid render draws: whole lines while the block streams, the full source once it is complete. */
 export type MermaidInput = { readonly input: string; readonly complete: boolean }
 
+/** MermaidRender — documented for Open MAGO Kit API/type reference. */
 export type MermaidRender = MermaidInput & { readonly attempt: number }
 
 type Shared = {
@@ -37,6 +44,7 @@ export type CodeDecorationState =
     })
   | (Shared & { readonly status: "plugin"; readonly plugin: CodeBlockKey })
 
+/** CodeDecorationEvent — documented for Open MAGO Kit API/type reference. */
 export type CodeDecorationEvent =
   | {
       readonly type: "sync"
@@ -50,6 +58,7 @@ export type CodeDecorationEvent =
   | { readonly type: "plugin.failed"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** CodeDecorationEffect — documented for Open MAGO Kit API/type reference. */
 export type CodeDecorationEffect =
   | { readonly type: "clear-actions" }
   | { readonly type: "clear-plugin" }
@@ -57,6 +66,7 @@ export type CodeDecorationEffect =
   | { readonly type: "mount-plugin"; readonly attempt: number; readonly block: MarkdownCodeBlock }
   | { readonly type: "render-mermaid"; readonly attempt: number; readonly input: string }
 
+/** CodeDecorationTransition — documented for Open MAGO Kit API/type reference. */
 export type CodeDecorationTransition = {
   readonly state: CodeDecorationState
   readonly effects: readonly CodeDecorationEffect[]
@@ -64,10 +74,13 @@ export type CodeDecorationTransition = {
 
 type Sync = Extract<CodeDecorationEvent, { type: "sync" }>
 
+/** INITIAL_CODE_DECORATION_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_CODE_DECORATION_STATE: CodeDecorationState = Object.freeze({ status: "code", attempts: 0 })
 
+/** EMPTY_CODE_EFFECTS — documented for Open MAGO Kit API/type reference. */
 export const EMPTY_CODE_EFFECTS: readonly CodeDecorationEffect[] = Object.freeze([])
 
+/** transitionCodeDecoration — documented for Open MAGO Kit API/type reference. */
 export function transitionCodeDecoration(
   state: CodeDecorationState,
   event: CodeDecorationEvent,
@@ -98,6 +111,7 @@ export function transitionCodeDecoration(
   return settle(state, { ...shared, status: "code", tried: render })
 }
 
+/** viewCodeDecoration — documented for Open MAGO Kit API/type reference. */
 export function viewCodeDecoration(state: CodeDecorationState) {
   return {
     diagram: state.status === "diagram-pending" || state.status === "diagram",

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade/coin-settings.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, For } from "solid-js"
 import { SettingsSlider } from "../site"
 import {

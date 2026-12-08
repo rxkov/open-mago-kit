@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/ipc-client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Effect } from "effect"
 import type { RpcMessage } from "effect/rpc"
 import type { DesktopRpcClient } from "../shared/ipc-rpc"
@@ -69,17 +75,20 @@ request("DesktopEvents", null, (values) => {
 
 // SAFETY: as for `beforeDispose`, the callback's result is only awaited, never read.
 // oxlint-disable-next-line anti-slop/no-unknown-returns -- see SAFETY above
+/** onBeforeDispose — documented for Open MAGO Kit API/type reference. */
 export function onBeforeDispose(callback: () => Promise<unknown> | void) {
   beforeDispose.add(callback)
 
   return () => beforeDispose.delete(callback)
 }
 
+/** invoke — documented for Open MAGO Kit API/type reference. */
 export function invoke<Tag extends InvokeTag>(tag: Tag, ...payload: InvokeArgs<Tag>): Promise<InvokeResult<Tag>> {
   // SAFETY: main replies with the success value of `tag`'s RPC; its encoding is JSON-native or bytes, as decoded.
   return request(tag, payload[0] ?? null) as Promise<InvokeResult<Tag>>
 }
 
+/** send — documented for Open MAGO Kit API/type reference. */
 export function send<Tag extends InvokeTag>(tag: Tag, ...payload: InvokeArgs<Tag>) {
   void invoke(tag, ...payload).catch(() => undefined)
 }
@@ -94,6 +103,7 @@ export function cancellable<Tag extends InvokeTag>(
   return request(tag, payload ?? null, undefined, signal) as Promise<InvokeResult<Tag>>
 }
 
+/** listen — documented for Open MAGO Kit API/type reference. */
 export function listen<Tag extends EventTag>(tag: Tag, listener: (value: EventValue<Tag>) => void) {
   // SAFETY: events dispatch by tag, so this listener only receives `Tag` events.
   const callback = listener as (value: DesktopEvent) => void

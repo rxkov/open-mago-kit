@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/crates/plugin/src/pipe/host.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The JS host runs all TypeScript plugins in one Bun process. Standard input is a duplex protocol channel; stdout
 // and stderr belong to plugin logs. Acknowledge sequenced calls on receipt and commit their effects on return.
 // Each mount may have only one tree awaiting adoption.

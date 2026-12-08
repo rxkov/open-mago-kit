@@ -1,3 +1,9 @@
+/**
+ * @file packages/stories/src/index-plugin.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import type { Plugin } from "vite"

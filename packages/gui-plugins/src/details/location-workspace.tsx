@@ -1,9 +1,16 @@
+/**
+ * @file packages/gui-plugins/src/details/location-workspace.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Icon } from "@opencode/ui/icon"
 import { Menu } from "@opencode/ui/menu"
 import { Show } from "solid-js"
 import type { BuiltinSlotMap } from "@opencode/plugin/gui/builtin"
 import { SessionWorkspaceMenu, type WorkspaceMoveControllers } from "./workspace-menu"
 
+/** SessionLocationWorkspace — documented for Open MAGO Kit API/type reference. */
 export default function SessionLocationWorkspace(
   props: BuiltinSlotMap["session.location.workspace"] & { moves: WorkspaceMoveControllers },
 ) {

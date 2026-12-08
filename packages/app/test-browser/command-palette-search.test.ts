@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/command-palette-search.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { createComputed, createRoot, createSignal } from "solid-js"
 import type { CommandPaletteEntry } from "@/shell/commands/palette"

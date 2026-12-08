@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/overlays/tooltip/tooltip.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import { Tooltip } from "./tooltip"
 import { Button } from "@opencode/ui/button"
@@ -43,12 +49,16 @@ function SimpleTip(props: { forceOpen?: boolean; inactive?: boolean }) {
   )
 }
 
+/** Simple — documented for Open MAGO Kit API/type reference. */
 export const Simple = { render: () => <SimpleTip /> }
 
+/** Open — documented for Open MAGO Kit API/type reference. */
 export const Open = { render: () => <SimpleTip forceOpen /> }
 
+/** Inactive — documented for Open MAGO Kit API/type reference. */
 export const Inactive = { render: () => <SimpleTip inactive /> }
 
+/** WithButton — documented for Open MAGO Kit API/type reference. */
 export const WithButton = {
   render: () => {
     const [count, setCount] = createSignal(0)
@@ -69,6 +79,7 @@ export const WithButton = {
   },
 }
 
+/** Appearances — documented for Open MAGO Kit API/type reference. */
 export const Appearances = {
   render: () => (
     <div style={{ padding: "80px", display: "flex", gap: "32px", "justify-content": "center" }}>
@@ -85,6 +96,7 @@ export const Appearances = {
   ),
 }
 
+/** WithKeybind — documented for Open MAGO Kit API/type reference. */
 export const WithKeybind = {
   render: () => (
     <div style={{ padding: "80px", display: "flex", "justify-content": "center" }}>
@@ -102,6 +114,7 @@ export const WithKeybind = {
   ),
 }
 
+/** WithMenu — documented for Open MAGO Kit API/type reference. */
 export const WithMenu = {
   render: () => (
     <div style={{ padding: "80px", display: "flex", "justify-content": "center" }}>
@@ -120,6 +133,7 @@ export const WithMenu = {
   ),
 }
 
+/** Path — documented for Open MAGO Kit API/type reference. */
 export const Path = {
   render: () => (
     <div style={{ padding: "80px", display: "flex", "justify-content": "center" }}>
@@ -136,6 +150,7 @@ export const Path = {
   ),
 }
 
+/** TitleDescription — documented for Open MAGO Kit API/type reference. */
 export const TitleDescription = {
   render: () => (
     <div style={{ padding: "80px", display: "flex", "justify-content": "center" }}>

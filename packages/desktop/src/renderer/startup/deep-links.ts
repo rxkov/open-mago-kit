@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/startup/deep-links.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ElectronAPI } from "../api-types"
 
 type Listener = (urls: string[]) => void
@@ -9,6 +15,7 @@ const listeners = new Set<Listener>()
 
 // Main sends each link to one renderer at a time and forgets it once acknowledged, so a reload or a new window
 // never handles it again.
+/** startDeepLinks — documented for Open MAGO Kit API/type reference. */
 export function startDeepLinks(api: Pick<ElectronAPI, "onDeepLink" | "acknowledgeDeepLinks" | "readyDeepLinks">) {
   api.onDeepLink((delivery) => {
     deliver(delivery.urls)

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/request-queue.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   classifyRequest,
   createRequestQueueState,
@@ -24,6 +30,7 @@ const requestHeadersTimeoutMs = 60_000
 // kills the script midway and leaves a registered but half-initialised worktree behind.
 const setupRequestHeadersTimeoutMs = 10 * 60_000
 
+/** createRequestQueue — documented for Open MAGO Kit API/type reference. */
 export function createRequestQueue(input: {
   fetch: typeof globalThis.fetch
   /** The server URL's path, such as `/opencode`, when the server sits under a prefix. */

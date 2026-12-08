@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/pa.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "ساریاں فائلاں",
   "tab.notFound": "فائل نئیں ملی: ⁨{{name}}⁩",

@@ -1,6 +1,13 @@
+/**
+ * @file packages/merman/src/test/layout-audit/fixtures.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FlowchartDirection } from "../../flowchart/types.js"
 import type { StateDiagramDirection } from "../../state/types.js"
 
+/** LayoutFixture — documented for Open MAGO Kit API/type reference. */
 export type LayoutFixture = {
   id: string
   kind: "flowchart" | "state"
@@ -426,6 +433,7 @@ const stateFamilies = {
   },
 } satisfies Record<string, (direction: StateDiagramDirection, profile: LabelProfile) => string>
 
+/** deploymentArchitectureSource — documented for Open MAGO Kit API/type reference. */
 export const deploymentArchitectureSource = `flowchart LR
     Client[OpenCode client]
 
@@ -466,6 +474,7 @@ export const deploymentArchitectureSource = `flowchart LR
     API --> OTEL
     ECR --> API`
 
+/** layoutFixtures — documented for Open MAGO Kit API/type reference. */
 export function layoutFixtures(): readonly LayoutFixture[] {
   const flowcharts = Object.entries(flowFamilies).flatMap(([family, source]) =>
     flowVariants.map(([direction, profile]) => ({

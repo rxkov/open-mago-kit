@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/connect/chatgpt-welcome.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { onMount } from "solid-js"
@@ -20,4 +26,5 @@ export default {
   id: "app-dialog-chatgpt-welcome",
 }
 
+/** ChatGPTPlanWelcome — documented for Open MAGO Kit API/type reference. */
 export const ChatGPTPlanWelcome = { render: () => <WelcomeStory /> }

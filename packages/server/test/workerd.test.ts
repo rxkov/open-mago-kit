@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/workerd.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Cause, Effect, Exit, Layer, Sink, Stream } from "effect"
 import { ChildProcessSpawner } from "effect/process"

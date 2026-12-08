@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/gui/plugin.typecheck.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Type-level contract of `Plugin.define`, checked by `bun typecheck`. Nothing imports this file. Each `@ts-expect-error`
 // fails the typecheck if its line stops being an error.
 
@@ -8,6 +14,7 @@ const Notes = Contract.define<{ count(): number }, "acme.notes">("acme.notes")
 
 const Pinger = Ipc.define({ id: "acme", methods: { ping: { output: Schema.String } } })
 
+/** plugin — documented for Open MAGO Kit API/type reference. */
 export const plugin = Plugin.define({
   stores: { prefs: Store.global(Schema.Struct({ on: Schema.Boolean }), { on: true }) },
   icons: { logo: "<svg viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' stroke='currentColor'/></svg>" },
@@ -41,8 +48,10 @@ const setup: Plugin.Setup<typeof declared> = (ctx) => {
 // @ts-expect-error only `ctx.icons` gives the name of a plugin's icon
 export const forged: IconName = "acme:mark"
 
+/** split — documented for Open MAGO Kit API/type reference. */
 export const split = Plugin.define({ ...declared, setup })
 
+/** wrongImpl — documented for Open MAGO Kit API/type reference. */
 export const wrongImpl = Plugin.define({
   setup(ctx) {
     // @ts-expect-error the implementation must match the contract
@@ -50,6 +59,7 @@ export const wrongImpl = Plugin.define({
   },
 })
 
+/** asyncWindow — documented for Open MAGO Kit API/type reference. */
 export const asyncWindow = Plugin.define({
   // @ts-expect-error a window setup is synchronous
   async setup() {},

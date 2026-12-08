@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/location.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Context, Effect, Layer } from "effect"
 import { ChildProcessSpawner } from "effect/process"
 import { Info, Ref, response } from "@opencode/schema/location"
@@ -10,14 +16,18 @@ import { makeLocationNode, tags } from "@opencode/util/effect/app-node"
 
 export * as Location from "./location.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Info, Ref, response }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends Info {
   readonly vcs?: Project.Vcs
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Location") {}
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = LayerNode.unbound(Service, tags.values.location)
 
 const layer = (ref: Ref) =>
@@ -41,6 +51,7 @@ const layer = (ref: Ref) =>
     }),
   )
 
+/** boundNode — documented for Open MAGO Kit API/type reference. */
 export const boundNode = (ref: Ref) =>
   makeLocationNode({
     service: Service,

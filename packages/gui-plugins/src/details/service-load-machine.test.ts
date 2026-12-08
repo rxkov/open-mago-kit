@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/service-load-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   initialServiceLoadState,

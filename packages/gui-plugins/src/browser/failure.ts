@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/failure.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // What the person sees when something in the pane fails. A page that did not load is explained where the page would
 // be, as a browser does. A command that failed says what the person tried. Nothing here returns the app's generic
 // "Request failed": a code this file does not know gets a sentence from what was being attempted, and is reported
@@ -82,6 +88,7 @@ export function loadFailure(error: string) {
   return { kind, ...LOAD_COPY[kind], reload: true, code }
 }
 
+/** LoadFailure — documented for Open MAGO Kit API/type reference. */
 export type LoadFailure = ReturnType<typeof loadFailure>
 
 /** The sentence for an address or file the pane refused to open. */
@@ -141,6 +148,7 @@ export function commandFailure(code: string, action: Browser.Action["type"] | un
   return notice(attempted(action), { retry: retriable(action), known: false })
 }
 
+/** CommandFailure — documented for Open MAGO Kit API/type reference. */
 export type CommandFailure = ReturnType<typeof commandFailure>
 
 function notice<Text extends string>(text: Text, options: { lasting?: boolean; retry?: boolean; known?: boolean }) {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.13b/scripts.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Running work (#64956, #64790): the prompt footer counts the session's background Code Mode scripts and the
 // subagents that own running jobs ("2 scripts · 1 subagent"), and Down opens the picker on its first busy tab,
 // Scripts. A script is named by the first line of its `execute` code, else its title. Down moves, Ctrl+D cancels a

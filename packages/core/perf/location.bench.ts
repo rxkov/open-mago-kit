@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/perf/location.bench.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { bench, script } from "@hona/strobe"
 
 export default bench({

@@ -1,6 +1,13 @@
+/**
+ * @file packages/core/src/plugin/provider/neon.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { define } from "@opencode/plugin/effect/plugin"
 
+/** NeonPlugin — documented for Open MAGO Kit API/type reference. */
 export const NeonPlugin = define({
   id: "opencode.provider.neon",
   effect: Effect.fn(function* (ctx) {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/sidebar.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useData } from "../../context/data"
 import { createMemo, Show } from "solid-js"
 import { useTheme } from "../../context/theme"
@@ -10,6 +16,7 @@ import "../../component/title-shimmer"
 import { getScrollAcceleration } from "../../util/scroll"
 import { SESSION_SIDEBAR_WIDTH } from "../../ui/layout"
 
+/** Sidebar — documented for Open MAGO Kit API/type reference. */
 export function Sidebar(props: { sessionID: string }) {
   const data = useData()
   const theme = useTheme()

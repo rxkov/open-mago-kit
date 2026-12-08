@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/rolling.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "@kitlangton/rolling-number/styles.css"
 import { RollingNumber, RollingText } from "@kitlangton/rolling-number/solid"
 import { createEffect, createSignal, For, onCleanup, onMount } from "solid-js"

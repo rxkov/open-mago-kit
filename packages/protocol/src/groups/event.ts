@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/event.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Space } from "@opencode/schema/space"
 import { Event } from "@opencode/schema/event"
 import { EventManifest } from "@opencode/schema/event-manifest"
@@ -82,13 +88,19 @@ const make = <const Definitions extends ReadonlyArray<Definition>>(definitions: 
   }
 }
 
+/** makeEventGroup — documented for Open MAGO Kit API/type reference. */
 export const makeEventGroup = <const Definitions extends ReadonlyArray<Definition>>(definitions: Definitions) =>
   make(definitions).group
 
 const event = make(EventManifest.ServerDefinitions)
+/** EventGroup — documented for Open MAGO Kit API/type reference. */
 export const EventGroup = event.group
+/** OpenCodeEvent — documented for Open MAGO Kit API/type reference. */
 export const OpenCodeEvent = event.schema
+/** OpenCodeEvent — documented for Open MAGO Kit API/type reference. */
 export type OpenCodeEvent = typeof OpenCodeEvent.Type
+/** OpenCodeEventEncoded — documented for Open MAGO Kit API/type reference. */
 export type OpenCodeEventEncoded = typeof OpenCodeEvent.Encoded
+/** isOpenCodeEvent — documented for Open MAGO Kit API/type reference. */
 export const isOpenCodeEvent = (event: { readonly type: string }): event is OpenCodeEvent =>
   event.type === "server.connected" || EventManifest.isServer(event) || event.type.startsWith("rpc.")

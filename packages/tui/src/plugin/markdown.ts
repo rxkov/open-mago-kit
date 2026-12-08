@@ -1,7 +1,14 @@
+/**
+ * @file packages/tui/src/plugin/markdown.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMarkdownCodeBlockRenderer, type MarkdownCodeBlockRenderer } from "@opentui/core"
 import { isShallowEqual } from "remeda"
 import { createMemo } from "solid-js"
 
+/** createMarkdownRenderer — documented for Open MAGO Kit API/type reference. */
 export function createMarkdownRenderer(
   sources: () => ReadonlyArray<Readonly<Record<string, MarkdownCodeBlockRenderer>>>,
 ) {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/typography/text-shimmer/text-shimmer.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TextShimmer } from "./text-shimmer"
 
 type Args = { text: string; active: boolean; offset: number; as: "span" | "div" }
@@ -48,10 +54,13 @@ export default {
   },
 }
 
+/** Active — documented for Open MAGO Kit API/type reference. */
 export const Active = {}
 
+/** Inactive — documented for Open MAGO Kit API/type reference. */
 export const Inactive = { args: { text: "Static text", active: false } }
 
+/** WithOffset — documented for Open MAGO Kit API/type reference. */
 export const WithOffset = {
   args: { text: "First line", offset: 5 },
   render: (args: Args) => (

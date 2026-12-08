@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/meta-responses.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { Base64 } from "effect/encoding"
 import { Protocol } from "../route/protocol.js"
@@ -10,6 +16,7 @@ import { detectMediaType } from "../utils/media-type.js"
 const ADAPTER = "meta-responses"
 const NAME = "Meta Responses"
 
+/** WebSearch — documented for Open MAGO Kit API/type reference. */
 export const WebSearch = Schema.Struct({
   type: Schema.Literal("web_search"),
   search_context_size: Schema.optional(Schema.String),
@@ -24,6 +31,7 @@ export const WebSearch = Schema.Struct({
   ),
 })
 
+/** ImageGeneration — documented for Open MAGO Kit API/type reference. */
 export const ImageGeneration = Schema.Struct({
   type: Schema.Literal("image_generation"),
   size: Schema.optional(Schema.String),
@@ -233,6 +241,7 @@ const step = Effect.fnUntraced(function* (state: ParserState, input: OpenRespons
   return [{ ...result[0], completedItems }, [...events, ...result[1]]] as const
 })
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = Protocol.make({
   id: ADAPTER,
   body: { schema: OpenResponses.OpenResponsesBody, from: fromRequest },
@@ -244,6 +253,7 @@ export const protocol = Protocol.make({
   },
 })
 
+/** httpTransport — documented for Open MAGO Kit API/type reference. */
 export const httpTransport = OpenResponses.httpTransport
 
 export * as MetaResponses from "./meta-responses.js"

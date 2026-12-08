@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/credential-settings.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import type { Context } from "@opencode/plugin/effect/plugin"
 import { Credential } from "../../credential.js"

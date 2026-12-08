@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade/sound.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal } from "solid-js"
 import { siteSettings } from "../settings"
 import { mediaUrl } from "~/lib/media"
@@ -49,6 +55,7 @@ const volumes = new Map<SoundName, number>()
 
 /** True while sound is actually audible: not muted, and the browser let the context start. */
 export const audible = () => running() && !muted()
+/** export — documented for Open MAGO Kit API/type reference. */
 export { muted }
 
 /** Set up on mount: read the mute choice, try to start (autoplay), and fall back to the first gesture. */
@@ -93,6 +100,7 @@ export function unlockAudio() {
   if (context && context.state !== "running") void context.resume()
 }
 
+/** setMuted — documented for Open MAGO Kit API/type reference. */
 export function setMuted(value: boolean) {
   setMutedSignal(value)
   localStorage.setItem(muteKey, value ? "1" : "0")

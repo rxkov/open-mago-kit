@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/ipc-handlers/app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { BrowserWindow } from "electron"
 import { parseDesktopNativeBundle } from "@opencode/app/i18n/desktop-native"
 import { Effect } from "effect"
@@ -16,6 +22,7 @@ import { SidecarCredentials } from "../service/sidecar-credentials"
 import { getWindowID, setBackgroundColor } from "../windows"
 import { sender } from "./context"
 
+/** appHandlers — documented for Open MAGO Kit API/type reference. */
 export const appHandlers = AppRpcs.toLayer(
   Effect.gen(function* () {
     const handoff = yield* IpcPortHandoff

@@ -1,5 +1,12 @@
+/**
+ * @file packages/patchmark/src/types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type MathDelimiter = "dollar" | "double-dollar" | "paren"
 
+/** InlineNode — documented for Open MAGO Kit API/type reference. */
 export type InlineNode =
   | { type: "text"; text: string }
   | { type: "strong"; children: InlineNode[] }
@@ -12,15 +19,19 @@ export type InlineNode =
   | { type: "html_inline"; raw: string }
   | { type: "br" }
 
+/** TableAlign — documented for Open MAGO Kit API/type reference. */
 export type TableAlign = "left" | "center" | "right" | null
 
+/** HeadingLevel — documented for Open MAGO Kit API/type reference. */
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
 
+/** ListItemNode — documented for Open MAGO Kit API/type reference. */
 export interface ListItemNode {
   checked?: boolean | null
   blocks: BlockKind[]
 }
 
+/** BlockKind — documented for Open MAGO Kit API/type reference. */
 export type BlockKind =
   | {
       type: "paragraph"
@@ -84,6 +95,7 @@ export type BlockKind =
       blocks: BlockKind[]
     }
 
+/** MarkdownBlock — documented for Open MAGO Kit API/type reference. */
 export interface MarkdownBlock {
   /** Monotonic stable block ID within the stream (0, 1, 2, ...) */
   id: number
@@ -105,12 +117,14 @@ export interface MarkdownBlock {
   liveRaw?: string
 }
 
+/** BlockPatch — documented for Open MAGO Kit API/type reference. */
 export type BlockPatch =
   | { op: "append"; block: MarkdownBlock }
   | { op: "replace"; id: number; index: number; block: MarkdownBlock }
   | { op: "finalize"; id: number; index: number; block: MarkdownBlock }
   | { op: "truncate"; keepCount: number }
 
+/** StreamFrame — documented for Open MAGO Kit API/type reference. */
 export interface StreamFrame {
   /** Full accumulated source text */
   text: string
@@ -126,6 +140,7 @@ export interface StreamFrame {
   charsScanned: number
 }
 
+/** StreamOptions — documented for Open MAGO Kit API/type reference. */
 export interface StreamOptions {
   /** Enable GFM tables, strikethrough, task lists, and autolinks (default: true) */
   gfm?: boolean

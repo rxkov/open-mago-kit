@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/timeline-virtualizer.fixture.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TimelineRow } from "@opencode/session-ui/timeline/projection"
 import { createComputed, createMemo, createSignal, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -6,6 +12,7 @@ import { LanguageProvider } from "../src/runtime/i18n/language"
 import { createTimelineFollow } from "../src/session/timeline/follow"
 import { createTimelineVirtualizer } from "../src/session/timeline/virtualizer"
 
+/** mountTimelineVirtualizer — documented for Open MAGO Kit API/type reference. */
 export function mountTimelineVirtualizer(input: {
   count: number
   rowHeight: number

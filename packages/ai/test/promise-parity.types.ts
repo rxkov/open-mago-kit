@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/promise-parity.types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Effect, Stream } from "effect"
 import type { Client, GenerationHandle, RunOptions } from "../src/index.js"
 import type { Generation, ai } from "../src/effect.js"
@@ -57,6 +63,7 @@ type EffectShape<F> =
 type PromiseShape<F> =
   Signatures<F> extends infer S ? (S extends [infer A, infer R] ? [Positional<A>, Options<A>, R] : never) : never
 
+/** Drift — documented for Open MAGO Kit API/type reference. */
 export type Drift<Promise, Effect> = {
   readonly [K in keyof Promise | keyof Effect]: K extends keyof Promise
     ? K extends keyof Effect
@@ -69,6 +76,7 @@ type Same<A, B> = [Exclude<A, B> | Exclude<B, A>] extends [never]
   ? true
   : { readonly drift: Exclude<A, B> | Exclude<B, A> }
 
+/** Checks — documented for Open MAGO Kit API/type reference. */
 export type Checks = [
   Assert<{ handle: Same<keyof GenerationHandle<unknown>, Exclude<keyof Generation<unknown>, "route">> }>,
   Assert<{ keys: Same<Exclude<keyof PromiseAI, Helpers>, keyof EffectAI> }>,

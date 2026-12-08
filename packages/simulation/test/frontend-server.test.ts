@@ -1,3 +1,9 @@
+/**
+ * @file packages/simulation/test/frontend-server.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Effect, FileSystem, Queue } from "effect"
 import { SimulationActions } from "../src/frontend/actions"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/platform/files.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Platform } from "@opencode/app/desktop"
 import type { ElectronAPI } from "../api-types"
 
@@ -21,6 +27,7 @@ type DesktopFileAPI = Pick<
   | "writeClipboardText"
 >
 
+/** createDesktopFiles — documented for Open MAGO Kit API/type reference. */
 export function createDesktopFiles(api: DesktopFileAPI, os: DesktopOS) {
   const attachmentPaths = new WeakMap<File, string>()
 

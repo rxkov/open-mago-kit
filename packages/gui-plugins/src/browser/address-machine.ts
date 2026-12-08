@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/address-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The browser's address field. At rest it shows the page's URL; editing shows the user's text and suggestions; a
 // submitted address stays in the field until the page reports where it went. The page's reports are counted by
 // `nextAddressEpoch`, and a submit keeps the counts it saw, so the next URL change, finished load or rejection ends
@@ -72,6 +78,7 @@ export type SubmittedHold = {
   readonly moved: number
 }
 
+/** AddressState — documented for Open MAGO Kit API/type reference. */
 export type AddressState = {
   /** The last question main's history was asked for this field; an answer to any other is stale. */
   readonly asked: number
@@ -100,6 +107,7 @@ export type AddressState = {
   | { readonly status: "submitted"; readonly hold: SubmittedHold }
 )
 
+/** AddressEvent — documented for Open MAGO Kit API/type reference. */
 export type AddressEvent =
   | { readonly type: "focused"; readonly epoch: AddressEpoch }
   | { readonly type: "blurred"; readonly epoch: AddressEpoch }
@@ -138,6 +146,7 @@ export type AddressEvent =
   /** A click on a row of the list or a recent page. */
   | { readonly type: "navigated"; readonly url: string; readonly epoch: AddressEpoch }
 
+/** AddressEffect — documented for Open MAGO Kit API/type reference. */
 export type AddressEffect =
   | { readonly type: "select-input" }
   /** Selects the completed address: the field's text from `start`, after what was typed, to its end. */
@@ -152,8 +161,10 @@ export type AddressEffect =
   /** Forgets a page: in main's history, and in the window's list of the last pages. */
   | { readonly type: "forget"; readonly url: string }
 
+/** AddressTransition — documented for Open MAGO Kit API/type reference. */
 export type AddressTransition = { readonly state: AddressState; readonly effects: readonly AddressEffect[] }
 
+/** initialAddressState — documented for Open MAGO Kit API/type reference. */
 export const initialAddressState: AddressState = { status: "rest", asked: 0 }
 
 const SELECT: AddressEffect = { type: "select-input" }
@@ -170,6 +181,7 @@ const CLOSED: AddressList = { type: "closed" }
 
 type Editing = Extract<AddressState, { status: "editing" }>
 
+/** transitionAddress — documented for Open MAGO Kit API/type reference. */
 export function transitionAddress(state: AddressState, event: AddressEvent): AddressTransition {
   switch (event.type) {
     case "focused": {

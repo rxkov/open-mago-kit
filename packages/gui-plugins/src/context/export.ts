@@ -1,5 +1,12 @@
+/**
+ * @file packages/gui-plugins/src/context/export.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { OpenCodeClient, SessionInfo, SessionMessageInfo } from "@opencode/client/promise"
 
+/** SessionExportData — documented for Open MAGO Kit API/type reference. */
 export type SessionExportData = {
   info: SessionInfo
   messages: SessionMessageInfo[]
@@ -8,6 +15,7 @@ export type SessionExportData = {
 /** Bounds each request rather than the whole export, so a long history still exports. */
 export const EXPORT_REQUEST_TIMEOUT_MS = 60_000
 
+/** fetchSessionExport — documented for Open MAGO Kit API/type reference. */
 export async function fetchSessionExport(input: {
   sessionID: string
   api: Pick<OpenCodeClient, "session" | "message">
@@ -44,6 +52,7 @@ export async function fetchSessionExport(input: {
   }
 }
 
+/** sessionExportFilename — documented for Open MAGO Kit API/type reference. */
 export function sessionExportFilename(session: { id: string; title?: string; slug?: string }) {
   const name = session.title || session.slug || session.id
 

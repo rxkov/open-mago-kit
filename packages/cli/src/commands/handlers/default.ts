@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/default.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { LayerNode } from "@opencode/util/effect/layer-node"
 import { Global } from "@opencode/util/global"
 import { run } from "@opencode/tui"

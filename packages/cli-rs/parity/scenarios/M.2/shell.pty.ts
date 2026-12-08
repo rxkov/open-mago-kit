@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.2/shell.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `!` at the start enters shell mode, Escape leaves it, Backspace at the start leaves it; Enter runs the command
 // with `session.shell` and the composer returns to normal mode.
 import { definePty } from "../../pty/run"

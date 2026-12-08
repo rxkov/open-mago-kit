@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/OT/extmark-chips.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Two `[Image 1]` labels with the space between them deleted. From the end of the second, Left skips only the second
 // label; from the line start, two Rights skip only the first (OpenTUI #2104, on both sides since 0.9.4). A typed key
 // shows where the cursor is.

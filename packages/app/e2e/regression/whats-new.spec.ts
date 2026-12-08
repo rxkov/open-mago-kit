@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/regression/whats-new.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test, type Page } from "@playwright/test"
 import pkg from "../../package.json" with { type: "json" }
 import { SERVER, type SeedInput } from "../utils/app"

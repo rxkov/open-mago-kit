@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/component-tests/session-shell.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story("requests live output only when the shell is expanded", async ({ mount }) => {

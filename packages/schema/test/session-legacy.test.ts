@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/test/session-legacy.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Schema } from "effect"
 import { Durable } from "../src/durable-event-manifest.js"

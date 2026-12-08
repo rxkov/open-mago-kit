@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/lib/records.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The record-per-line JSON layout of the oracle fixtures. `records(value, paths)` returns the same JSON value
 // as `JSON.stringify(value)`, with the same key order, but laid out so that each record (one test case) sits
 // on one compact line. A re-record then diffs one line per changed case, and readers keep parsing it with
@@ -11,6 +17,7 @@
 type Json = null | boolean | number | string | Json[] | { [key: string]: Json }
 type Step = string | number
 
+/** records — documented for Open MAGO Kit API/type reference. */
 export function records(value: unknown, paths: string[]) {
   const patterns = paths.map((path) => path.split(".").flatMap(segments))
   return render(JSON.parse(JSON.stringify(value)) as Json, [], patterns, "") + "\n"

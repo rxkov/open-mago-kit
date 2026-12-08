@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.4/permission-diff.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // An edit waits for permission with its diff: the footer draws it with line numbers and signs, as the scrollback
 // draws an edit.
 import { definePty } from "../../pty/run"

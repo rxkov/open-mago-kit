@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.5/subagents.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Two child sessions from the history's subagent calls: the status row counts the running one; subagents always
 // run in the background, so it offers no `session.background` key. The command menu lists them; Down on the empty
 // prompt opens the subagent panel with the running child, Tab shows the finished one, and Enter inspects its

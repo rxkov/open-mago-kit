@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/generate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Generate from "./generate.js"
 
 import {
@@ -30,11 +36,13 @@ import { ModelResolver } from "./model-resolver.js"
 import { Model } from "./model.js"
 import { ModelRetry } from "./model-retry.js"
 
+/** TextInput — documented for Open MAGO Kit API/type reference. */
 export interface TextInput {
   readonly prompt: string
   readonly model?: Model.Ref
 }
 
+/** VideoInput — documented for Open MAGO Kit API/type reference. */
 export interface VideoInput {
   readonly model: Model.Ref
   readonly prompt: string
@@ -65,11 +73,13 @@ export interface VideoFile {
   readonly stream: Stream.Stream<Uint8Array, Error>
 }
 
+/** UnavailableError — documented for Open MAGO Kit API/type reference. */
 export class UnavailableError extends Schema.TaggedError<UnavailableError>()("Generate.UnavailableError", {
   message: Schema.String,
   service: Schema.optional(Schema.String),
 }) {}
 
+/** ModelNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class ModelNotFoundError extends Schema.TaggedError<ModelNotFoundError>()("Generate.ModelNotFoundError", {
   providerID: Schema.String,
   modelID: Schema.String,
@@ -87,11 +97,13 @@ export class UnsupportedModelError extends Schema.TaggedError<UnsupportedModelEr
   },
 ) {}
 
+/** InvalidRequestError — documented for Open MAGO Kit API/type reference. */
 export class InvalidRequestError extends Schema.TaggedError<InvalidRequestError>()("Generate.InvalidRequestError", {
   message: Schema.String,
   field: Schema.optional(Schema.String),
 }) {}
 
+/** ProviderFailure — documented for Open MAGO Kit API/type reference. */
 export const ProviderFailure = Schema.Literals([
   "authentication",
   "rate_limit",
@@ -110,6 +122,7 @@ export class ProviderRequestError extends Schema.TaggedError<ProviderRequestErro
   retryAfterMs: Schema.optional(Schema.Int),
 }) {}
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export type Error =
   | ModelNotFoundError
   | UnsupportedModelError
@@ -117,6 +130,7 @@ export type Error =
   | ProviderRequestError
   | UnavailableError
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly text: (input: TextInput) => Effect.Effect<string, Error>
   readonly image: (input: ImageRequest) => Effect.Effect<ImageResult, Error>
@@ -134,9 +148,11 @@ export interface Interface {
   }
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Generate") {}
 
 // Image and decision clients are built here, on the shared request executor, so only Generate depends on them.
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -390,6 +406,7 @@ function failureReason(tag: AIError["reason"]["_tag"], status: number | undefine
   return "provider"
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

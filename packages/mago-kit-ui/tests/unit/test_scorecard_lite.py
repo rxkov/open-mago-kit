@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_scorecard_lite.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from supplychain.scorecard_lite import check_repo
 
 

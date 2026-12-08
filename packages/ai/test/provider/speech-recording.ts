@@ -1,9 +1,17 @@
+/**
+ * @file packages/ai/test/provider/speech-recording.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Effect, Stream } from "effect"
 import { SpeechEvent } from "../../src/experimental.js"
 
+/** TEXT — documented for Open MAGO Kit API/type reference. */
 export const TEXT = "Hello from OpenCode."
 
+/** collectSpeech — documented for Open MAGO Kit API/type reference. */
 export const collectSpeech = <E, R>(stream: Stream.Stream<SpeechEvent, E, R>) =>
   Effect.gen(function* () {
     const events = Array.from(yield* Stream.runCollect(stream))

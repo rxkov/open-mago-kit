@@ -1,5 +1,12 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/tool-pane/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ToolPaneEvent } from "./contract"
 
+/** ToolPaneStreamState — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneStreamState = {
   lifecycle: ToolPaneEvent["lifecycle"]
   pane_id: string | undefined
@@ -11,6 +18,7 @@ export type ToolPaneStreamState = {
   failure: ToolPaneEvent["failure"]
 }
 
+/** createToolPaneStream — documented for Open MAGO Kit API/type reference. */
 export function createToolPaneStream(): ToolPaneStreamState {
   return {
     lifecycle: "registered",
@@ -24,6 +32,7 @@ export function createToolPaneStream(): ToolPaneStreamState {
   }
 }
 
+/** applyToolPaneEvent — documented for Open MAGO Kit API/type reference. */
 export function applyToolPaneEvent(state: ToolPaneStreamState, event: ToolPaneEvent): ToolPaneStreamState {
   if (state.lifecycle === "detached" || state.lifecycle === "failed") {
     return { ...state, dropped_late_count: state.dropped_late_count + 1 }

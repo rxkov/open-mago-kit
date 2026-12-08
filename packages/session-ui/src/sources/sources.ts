@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/sources/sources.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant, SessionMessageAssistantTool, SessionMessageInfo } from "@opencode/client/promise"
 import { Option, Schema } from "effect"
 import { currentToolError, currentToolInput, currentToolOutput } from "../message/current-tool-state"
@@ -6,6 +12,7 @@ const decodeQuery = Schema.decodeUnknownOption(Schema.Struct({ query: Schema.Str
 
 const decodeURL = Schema.decodeUnknownOption(Schema.Struct({ url: Schema.String }))
 
+/** SourceResult — documented for Open MAGO Kit API/type reference. */
 export type SourceResult = {
   url: string
   title?: string
@@ -17,10 +24,12 @@ export type SourceResult = {
 
 type StepStatus = "running" | "completed" | "error"
 
+/** SourceStep — documented for Open MAGO Kit API/type reference. */
 export type SourceStep =
   | { type: "search"; id: string; query: string; status: StepStatus; results: SourceResult[]; error?: string }
   | ({ type: "fetch"; id: string; path: string; status: StepStatus; error?: string } & SourceResult)
 
+/** TurnSources — documented for Open MAGO Kit API/type reference. */
 export type TurnSources = {
   steps: SourceStep[]
   /** Distinct sources in the order the turn met them: search results and opened pages, deduped by URL. */

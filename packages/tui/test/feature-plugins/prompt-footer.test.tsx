@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/feature-plugins/prompt-footer.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { expect, test } from "bun:test"
 import { RGBA, TextRenderable, type Renderable } from "@opentui/core"

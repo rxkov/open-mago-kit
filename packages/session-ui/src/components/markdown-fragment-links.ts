@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-fragment-links.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** A heading's anchor as GitHub writes it: lowercased, punctuation dropped, spaces as hyphens. */
 export function headingSlug(text: string) {
   return text

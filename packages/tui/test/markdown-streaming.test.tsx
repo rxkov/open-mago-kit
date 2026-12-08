@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/markdown-streaming.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, expect, test } from "bun:test"
 import { CodeRenderable, MarkdownRenderable, SyntaxStyle } from "@opentui/core"
 import { testRender, useRenderer } from "@opentui/solid"

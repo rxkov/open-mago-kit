@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/tips/queue.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { selectTip, type Tip } from "./queue"
 

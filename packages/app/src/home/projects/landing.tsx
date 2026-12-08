@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/projects/landing.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { displayName } from "@opencode/ui/project-avatar"
 import { uuid } from "@opencode/util/uuid"
@@ -11,6 +17,7 @@ import type { LayoutRoute } from "@/shell/state/layout"
 import { useProjectBrowser } from "./browse"
 import { useProjectStart } from "./start"
 
+/** ProjectLanding — documented for Open MAGO Kit API/type reference. */
 export function ProjectLanding() {
   const tabs = useTabs()
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/routes/compare/[firstFamily]/[secondFamily].tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Title } from "@solidjs/meta"
 import { createAsync, useParams } from "@solidjs/router"
 import { createMemo, Show } from "solid-js"
@@ -6,6 +12,7 @@ import { NotFoundMeta } from "../../../component/not-found-meta"
 import { resolveComparisonFamily } from "../../../lib/comparison-pages"
 import { getModelCatalog } from "../../model-catalog"
 
+/** ModelCompareFamily — documented for Open MAGO Kit API/type reference. */
 export default function ModelCompareFamily() {
   const params = useParams()
   const catalog = createAsync(() => getModelCatalog())

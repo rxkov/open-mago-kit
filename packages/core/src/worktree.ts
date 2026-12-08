@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/worktree.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Worktree from "./worktree.js"
 
 import { Context, Effect, Layer, Schema } from "effect"
@@ -26,49 +32,69 @@ import { ChildProcess, ChildProcessSpawner } from "effect/process"
 import { EnvironmentUnavailable } from "./environment/unavailable.js"
 import { WorktreeStrategies } from "./worktree/strategies.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { Strategy, Editor } from "./worktree/strategies.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { DirectoryUnavailableError } from "./worktree/directory.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { OperationError } from "@opencode/schema/worktree"
 
+/** StrategyID — documented for Open MAGO Kit API/type reference. */
 export const StrategyID = Worktree.StrategyID
+/** StrategyID — documented for Open MAGO Kit API/type reference. */
 export type StrategyID = typeof StrategyID.Type
 
+/** CreateInput — documented for Open MAGO Kit API/type reference. */
 export const CreateInput = Worktree.CreateInput
+/** CreateInput — documented for Open MAGO Kit API/type reference. */
 export type CreateInput = typeof CreateInput.Type
 
+/** RemoveInput — documented for Open MAGO Kit API/type reference. */
 export const RemoveInput = Worktree.RemoveInput
+/** RemoveInput — documented for Open MAGO Kit API/type reference. */
 export type RemoveInput = typeof RemoveInput.Type
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Worktree.Info
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = typeof Info.Type
 
+/** List — documented for Open MAGO Kit API/type reference. */
 export const List = Worktree.List
+/** List — documented for Open MAGO Kit API/type reference. */
 export type List = typeof List.Type
 
+/** ListEntry — documented for Open MAGO Kit API/type reference. */
 export const ListEntry = Worktree.ListEntry
+/** ListEntry — documented for Open MAGO Kit API/type reference. */
 export type ListEntry = typeof ListEntry.Type
 
+/** SourceDirectoryNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class SourceDirectoryNotFoundError extends Schema.TaggedError<SourceDirectoryNotFoundError>()(
   "Worktree.SourceDirectoryNotFoundError",
   { projectID: Project.ID, directory: Schema.optional(AbsolutePath) },
 ) {}
 
+/** DestinationExistsError — documented for Open MAGO Kit API/type reference. */
 export class DestinationExistsError extends Schema.TaggedError<DestinationExistsError>()(
   "Worktree.DestinationExistsError",
   { directory: AbsolutePath },
 ) {}
 
+/** InvalidDirectoryError — documented for Open MAGO Kit API/type reference. */
 export class InvalidDirectoryError extends Schema.TaggedError<InvalidDirectoryError>()(
   "Worktree.InvalidDirectoryError",
   { directory: AbsolutePath },
 ) {}
 
+/** StrategyUnavailableError — documented for Open MAGO Kit API/type reference. */
 export class StrategyUnavailableError extends Schema.TaggedError<StrategyUnavailableError>()(
   "Worktree.StrategyUnavailableError",
   { strategy: StrategyID },
 ) {}
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export type Error =
   | FileSystem.DirectoryNotFoundError
   | Project.NotFoundError
@@ -81,6 +107,7 @@ export type Error =
   | AppProcess.AppProcessError
   | Git.WorktreeError
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = Worktree.Event
 
 interface StoredInput {
@@ -92,6 +119,7 @@ interface StoredInput {
 type DatabaseClient = EffectDrizzleSqlite.EffectSQLiteDatabase
 type Transaction = Parameters<Parameters<DatabaseClient["transaction"]>[0]>[0]
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly list: (input: { projectID: Project.ID }) => Effect.Effect<List, Project.NotFoundError>
   // The plugin bridge supplies its registry so canonical-project setup can use registrations made so far.
@@ -103,6 +131,7 @@ export interface Interface {
   ) => Effect.Effect<void, Error>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Worktree") {}
 
 const layer = Layer.effect(
@@ -345,6 +374,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node: LayerNode.Provider<Service, never, typeof Node.tags.values.global> = Node.makeGlobalNode({
   service: Service,
   layer,

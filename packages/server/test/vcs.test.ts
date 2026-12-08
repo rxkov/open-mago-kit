@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/vcs.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "node:path"
 import { $ } from "bun"
 import { describe, expect } from "bun:test"

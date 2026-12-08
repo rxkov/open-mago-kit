@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/voice/gate-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Adapted from voice-lab's QuietGate. User speech is never subject to the chatter cap; a held announcement may
 // interrupt only the agent, and only after holding for five seconds.
 
@@ -16,12 +22,14 @@ const ANSWER_PROTECT_MS = 15_000
 /** How long a held announcement waits on assistant chatter before it may interrupt. */
 const CHATTER_CAP_MS = 5_000
 
+/** VoiceSpeechActivity — documented for Open MAGO Kit API/type reference. */
 export type VoiceSpeechActivity =
   /** `endedAt` is when speech last stopped. */
   | { readonly status: "silent"; readonly endedAt: number }
   /** `at` is the latest moment speech was heard. */
   | { readonly status: "speaking"; readonly at: number }
 
+/** VoiceAnswerWindow — documented for Open MAGO Kit API/type reference. */
 export type VoiceAnswerWindow =
   | { readonly status: "none" }
   /** An answer was just sent; assistant speech starting within `ANSWER_START_MS` claims the protected window. */
@@ -35,11 +43,13 @@ type VoiceGateTracks = {
   readonly answer: VoiceAnswerWindow
 }
 
+/** VoiceGateState — documented for Open MAGO Kit API/type reference. */
 export type VoiceGateState =
   | ({ readonly status: "open" } & VoiceGateTracks)
   /** A session reply waits to be announced; `heldAt` starts its chatter cap. */
   | ({ readonly status: "holding"; readonly heldAt: number } & VoiceGateTracks)
 
+/** VoiceGateEvent — documented for Open MAGO Kit API/type reference. */
 export type VoiceGateEvent =
   /** One meter tick. */
   | { readonly type: "speech"; readonly user: boolean; readonly assistant: boolean; readonly now: number }
@@ -59,6 +69,7 @@ const SILENT: VoiceSpeechActivity = Object.freeze({ status: "silent", endedAt: -
 
 const NO_ANSWER: VoiceAnswerWindow = Object.freeze({ status: "none" })
 
+/** INITIAL_VOICE_GATE_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_VOICE_GATE_STATE: VoiceGateState = Object.freeze({
   status: "open",
   user: SILENT,
@@ -66,6 +77,7 @@ export const INITIAL_VOICE_GATE_STATE: VoiceGateState = Object.freeze({
   answer: NO_ANSWER,
 })
 
+/** transitionVoiceGate — documented for Open MAGO Kit API/type reference. */
 export function transitionVoiceGate(state: VoiceGateState, event: VoiceGateEvent): VoiceGateState {
   if (event.type === "reset") return INITIAL_VOICE_GATE_STATE
 

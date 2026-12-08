@@ -1,7 +1,14 @@
+/**
+ * @file packages/cli/src/ui/integration-picker.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { AutocompletePrompt } from "@clack/core"
 import { S_BAR, S_BAR_END, S_RADIO_ACTIVE, S_RADIO_INACTIVE, symbol } from "@clack/prompts"
 import color from "picocolors"
 
+/** IntegrationChoice — documented for Open MAGO Kit API/type reference. */
 export type IntegrationChoice = {
   value: string
   label: string
@@ -10,6 +17,7 @@ export type IntegrationChoice = {
   hint?: string
 }
 
+/** selectIntegration — documented for Open MAGO Kit API/type reference. */
 export async function selectIntegration(choices: IntegrationChoice[], kind = "integration") {
   const result = await new AutocompletePrompt<IntegrationChoice>({
     options: choices,

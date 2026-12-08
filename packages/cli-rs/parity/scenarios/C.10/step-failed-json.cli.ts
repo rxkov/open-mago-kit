@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/step-failed-json.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // As `step-failed`, in JSON.
 import { defineCli } from "../../cli/run"
 import { event, nowMask, server } from "./fixture"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/codemode-agents-e2e.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import path from "path"
 import { AIError, InvalidRequestError, LanguageModel } from "@opencode/ai/effect"

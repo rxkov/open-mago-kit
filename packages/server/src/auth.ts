@@ -1,20 +1,30 @@
+/**
+ * @file packages/server/src/auth.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ServerAuth from "./auth"
 
 import { Context, Layer, Option, Redacted } from "effect"
 import { createHmac, timingSafeEqual } from "node:crypto"
 
+/** DecodedCredentials — documented for Open MAGO Kit API/type reference. */
 export type DecodedCredentials = {
   readonly username: string
   readonly password: Redacted.Redacted
 }
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = {
   readonly password: Option.Option<string>
   readonly username: string
 }
 
+/** SESSION_TTL_SECONDS — documented for Open MAGO Kit API/type reference. */
 export const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export class Config extends Context.Service<Config, Info>()("@opencode/ServerAuthConfig") {
   static configLayer(input: Pick<Info, "password">) {
     return Layer.succeed(this, this.of({ ...input, username: "opencode" }))
@@ -25,11 +35,13 @@ export class Config extends Context.Service<Config, Info>()("@opencode/ServerAut
   }
 }
 
+/** required — documented for Open MAGO Kit API/type reference. */
 export function required(config: Info) {
   return Option.isSome(config.password) && config.password.value !== ""
 }
 
 // Session tokens issued by pairing links are accepted anywhere the password is.
+/** authorized — documented for Open MAGO Kit API/type reference. */
 export function authorized(credentials: DecodedCredentials, config: Info) {
   if (Option.isNone(config.password) || credentials.username !== config.username) return false
   const password = Redacted.value(credentials.password)
@@ -37,12 +49,14 @@ export function authorized(credentials: DecodedCredentials, config: Info) {
 }
 
 // Sessions are signed with a key derived from the server password, so rotating the password revokes every session.
+/** issueSession — documented for Open MAGO Kit API/type reference. */
 export function issueSession(config: Info, now = Date.now()) {
   if (Option.isNone(config.password)) return
   const expires = String(Math.floor(now / 1000) + SESSION_TTL_SECONDS)
   return `${expires}.${sign(config.password.value, expires)}`
 }
 
+/** verifySession — documented for Open MAGO Kit API/type reference. */
 export function verifySession(token: string, config: Info, now = Date.now()) {
   if (Option.isNone(config.password)) return false
   const parts = token.split(".")
@@ -55,6 +69,7 @@ export function verifySession(token: string, config: Info, now = Date.now()) {
 }
 
 // Browsers share cookies across ports on the same host, so the name carries the port to keep local servers apart.
+/** sessionCookieName — documented for Open MAGO Kit API/type reference. */
 export function sessionCookieName(host: string | undefined) {
   const port = URL.parse(`http://${host ?? ""}`)?.port
   return port ? `opencode_session_${port}` : "opencode_session"

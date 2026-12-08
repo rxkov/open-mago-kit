@@ -1,6 +1,14 @@
+/**
+ * @file packages/app/src/composer/comment-focus-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // An unanswered request stops waiting for its view, so a panel opened minutes later does not jump to an old comment.
+/** COMMENT_FOCUS_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const COMMENT_FOCUS_TIMEOUT_MS = 5_000
 
+/** CommentTarget — documented for Open MAGO Kit API/type reference. */
 export type CommentTarget = {
   readonly file: string
   readonly id: string
@@ -23,6 +31,7 @@ export type CommentFocusState =
     }
   | { readonly status: "disposed" }
 
+/** CommentFocusEvent — documented for Open MAGO Kit API/type reference. */
 export type CommentFocusEvent =
   /** A view or a new comment asks for `target` to be revealed; `null` is a view's acknowledgement. */
   | { readonly type: "focus.set"; readonly target: CommentTarget | null }
@@ -34,15 +43,18 @@ export type CommentFocusEvent =
   | { readonly type: "focus.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** CommentFocusEffect — documented for Open MAGO Kit API/type reference. */
 export type CommentFocusEffect =
   | { readonly type: "timer.start"; readonly attempt: number }
   | { readonly type: "timer.clear" }
 
+/** CommentFocusTransition — documented for Open MAGO Kit API/type reference. */
 export type CommentFocusTransition = {
   readonly state: CommentFocusState
   readonly effects: readonly CommentFocusEffect[]
 }
 
+/** INITIAL_COMMENT_FOCUS_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_COMMENT_FOCUS_STATE: CommentFocusState = Object.freeze({
   status: "idle",
   attempt: 0,
@@ -53,6 +65,7 @@ const NO_EFFECTS: readonly CommentFocusEffect[] = Object.freeze([])
 
 const CLEAR_TIMER: readonly CommentFocusEffect[] = Object.freeze([{ type: "timer.clear" }])
 
+/** transitionCommentFocus — documented for Open MAGO Kit API/type reference. */
 export function transitionCommentFocus(state: CommentFocusState, event: CommentFocusEvent): CommentFocusTransition {
   if (state.status === "disposed") return stay(state)
 

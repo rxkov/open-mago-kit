@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.5/leader-timeout-config.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A configured `leader.timeout` of 1,000 ms (`keymap.tsx:143`): 200 ms after Ctrl+X, `l` still completes
 // `session.list` (<leader>l); 1,600 ms after it, under the 2,000 ms default, `l` is typed into the prompt.
 import { definePty } from "../../pty/run"

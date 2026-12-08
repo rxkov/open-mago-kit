@@ -1,7 +1,14 @@
+/**
+ * @file packages/tui/src/mini/entry.body.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { toolEntryBody } from "./tool"
 import { monoPrefix, monoToolText } from "./mono"
 import type { RunEntryBody, ScrollbackOptions, StreamCommit } from "./types"
 
+/** EntryFlags — documented for Open MAGO Kit API/type reference. */
 export type EntryFlags = {
   startOnNewLine: boolean
   trailingNewline: boolean
@@ -106,6 +113,7 @@ function monoBody(body: RunEntryBody): RunEntryBody {
   )
 }
 
+/** entryFlags — documented for Open MAGO Kit API/type reference. */
 export function entryFlags(commit: StreamCommit): EntryFlags {
   if (commit.summary) {
     return {
@@ -162,6 +170,7 @@ export function entryFlags(commit: StreamCommit): EntryFlags {
   }
 }
 
+/** entryDone — documented for Open MAGO Kit API/type reference. */
 export function entryDone(commit: StreamCommit): boolean {
   if (commit.kind === "assistant" || commit.kind === "reasoning") {
     return commit.phase === "final"
@@ -174,6 +183,7 @@ export function entryDone(commit: StreamCommit): boolean {
   return true
 }
 
+/** entryCanStream — documented for Open MAGO Kit API/type reference. */
 export function entryCanStream(commit: StreamCommit, body: RunEntryBody): boolean {
   if (commit.phase !== "progress") {
     return false
@@ -190,6 +200,7 @@ export function entryCanStream(commit: StreamCommit, body: RunEntryBody): boolea
   return commit.kind === "assistant" || commit.kind === "reasoning"
 }
 
+/** entryBody — documented for Open MAGO Kit API/type reference. */
 export function entryBody(commit: StreamCommit, options?: ScrollbackOptions): RunEntryBody {
   if (commit.summary) {
     return RUN_ENTRY_NONE

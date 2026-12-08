@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/session-wait.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Effect, Layer } from "effect"
 import { Database } from "@opencode/core/database/database"

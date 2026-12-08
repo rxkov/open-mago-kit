@@ -1,10 +1,18 @@
+/**
+ * @file packages/core/src/v1/config/provider.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigProviderV1 from "./provider.js"
 
 import { Schema } from "effect"
 import { PositiveInt } from "../../schema.js"
 
+/** ModelStatus — documented for Open MAGO Kit API/type reference. */
 export const ModelStatus = Schema.Literals(["alpha", "beta", "deprecated", "active"])
 
+/** Model — documented for Open MAGO Kit API/type reference. */
 export const Model = Schema.Struct({
   id: Schema.optional(Schema.String),
   name: Schema.optional(Schema.String),
@@ -74,6 +82,7 @@ export const Model = Schema.Struct({
   ),
 })
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Schema.Struct({
   api: Schema.optional(Schema.String),
   name: Schema.optional(Schema.String),
@@ -110,4 +119,5 @@ export const Info = Schema.Struct({
   ),
   models: Schema.optional(Schema.Record(Schema.String, Model)),
 }).annotate({ identifier: "ProviderConfig" })
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = Schema.Schema.Type<typeof Info>

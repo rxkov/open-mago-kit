@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/generate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Generate } from "@opencode/core/generate"
 import { VideoGeneration } from "@opencode/core/video-generation"
 import { Location } from "@opencode/core/location"
@@ -19,6 +25,7 @@ import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"
 import { locationErrors } from "../location"
 
+/** GenerateHandler — documented for Open MAGO Kit API/type reference. */
 export const GenerateHandler = HttpApiBuilder.group(Api, "server.generate", (handlers) =>
   Effect.gen(function* () {
     const global = yield* Global.Service

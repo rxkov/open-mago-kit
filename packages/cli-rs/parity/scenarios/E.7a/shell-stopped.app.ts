@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.7a/shell-stopped.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A shell call the user stopped (#62977): it fails with its output followed by the notice its metadata names. The
 // output shows clipped like the finished call's above it, and only the notice shows as the error.
 import { defineApp, session } from "../../lib/app"

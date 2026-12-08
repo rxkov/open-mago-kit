@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin-browser/src/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as BrowserMachine from "./machine.js"
 
 import type { Permission } from "@opencode/schema/permission"
@@ -46,6 +52,7 @@ export type SessionState =
     }
   | { readonly status: "revoking"; readonly sync: PermissionSync; readonly deleted: boolean }
 
+/** RevokingSession — documented for Open MAGO Kit API/type reference. */
 export type RevokingSession = Extract<SessionState, { readonly status: "revoking" }>
 
 type AttachingSession = Extract<SessionState, { readonly status: "attaching" }>
@@ -68,10 +75,12 @@ export type ConnectionState =
 /** How an `attach` call ends: its result, or `unavailable` when the grant failed. */
 export type AttachmentOutcome = "closed" | "replaced" | "unavailable"
 
+/** RequestSettlement — documented for Open MAGO Kit API/type reference. */
 export type RequestSettlement =
   | { readonly ok: true; readonly result: Browser.Result }
   | { readonly ok: false; readonly error: Tool.Error }
 
+/** ConnectionEvent — documented for Open MAGO Kit API/type reference. */
 export type ConnectionEvent =
   /** `attempt` is the state's `nextAttempt`, read when the driver registered the attachment's handle. */
   | {
@@ -134,6 +143,7 @@ export type ConnectionEvent =
   | { readonly type: "session.deleted"; readonly sessionID: Session.ID }
   | { readonly type: "disposed" }
 
+/** ConnectionEffect — documented for Open MAGO Kit API/type reference. */
 export type ConnectionEffect =
   | {
       readonly type: "sync-permissions"
@@ -156,6 +166,7 @@ export type ConnectionEffect =
   /** The disposed plugin has no revoke left in flight. */
   | { readonly type: "notify-drained" }
 
+/** ConnectionTransition — documented for Open MAGO Kit API/type reference. */
 export type ConnectionTransition = { readonly state: ConnectionState; readonly effects: readonly ConnectionEffect[] }
 
 type SessionEvent = Exclude<ConnectionEvent, { readonly type: "disposed" }>
@@ -166,10 +177,12 @@ type Step<S extends SessionState> = {
   readonly effects: readonly ConnectionEffect[]
 }
 
+/** createConnectionState — documented for Open MAGO Kit API/type reference. */
 export function createConnectionState(): ConnectionState {
   return { status: "active", nextAttempt: 1, sessions: new Map() }
 }
 
+/** transitionConnection — documented for Open MAGO Kit API/type reference. */
 export function transitionConnection(state: ConnectionState, event: ConnectionEvent): ConnectionTransition {
   if (event.type === "disposed") return dispose(state)
 
@@ -589,6 +602,7 @@ export function selectBrowserRule(rules: readonly Permission.Rule[], operation: 
 }
 
 
+/** isConnectionDisposed — documented for Open MAGO Kit API/type reference. */
 export function isConnectionDisposed(state: ConnectionState) {
   return state.status === "disposed"
 }
@@ -613,6 +627,7 @@ export function selectAttachment(state: ConnectionState, sessionID: Session.ID, 
   return entry.attempt
 }
 
+/** isAttachedConnection — documented for Open MAGO Kit API/type reference. */
 export function isAttachedConnection(state: ConnectionState, sessionID: Session.ID, connectionID: string) {
   if (state.status === "disposed") return false
   const entry = state.sessions.get(sessionID)
@@ -620,6 +635,7 @@ export function isAttachedConnection(state: ConnectionState, sessionID: Session.
   return entry?.status === "attached" && entry.connectionID === connectionID
 }
 
+/** selectPendingCommand — documented for Open MAGO Kit API/type reference. */
 export function selectPendingCommand(
   state: ConnectionState,
   sessionID: Session.ID,

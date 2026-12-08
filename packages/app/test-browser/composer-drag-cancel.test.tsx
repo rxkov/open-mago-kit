@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/composer-drag-cancel.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { render } from "solid-js/web"
 import { createComposerAttachments } from "@/composer/attachments/attachments"

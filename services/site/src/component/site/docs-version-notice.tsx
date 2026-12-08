@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/docs-version-notice.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./docs-version-notice.css"
 import { useI18n } from "~/context/i18n"
 import { Show } from "solid-js"

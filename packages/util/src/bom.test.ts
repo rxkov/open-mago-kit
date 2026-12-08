@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/bom.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Bom } from "./bom.js"
 

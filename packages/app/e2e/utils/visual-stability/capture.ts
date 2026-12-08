@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/e2e/utils/visual-stability/capture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { CDPSession, Page } from "@playwright/test"
 import type { CapturedFrame } from "./model"
 
+/** VisualCapture — documented for Open MAGO Kit API/type reference. */
 export type VisualCapture = {
   session: CDPSession
   frames: CapturedFrame[]
@@ -9,6 +16,7 @@ export type VisualCapture = {
   capture: Promise<void>
 }
 
+/** startVisualCapture — documented for Open MAGO Kit API/type reference. */
 export async function startVisualCapture(page: Page, startedAtEpoch: number) {
   if (process.env.OPENCODE_STABILITY_CAPTURE !== "1") return
   const session = await page.context().newCDPSession(page)
@@ -43,6 +51,7 @@ export async function startVisualCapture(page: Page, startedAtEpoch: number) {
   return recording
 }
 
+/** stopVisualCapture — documented for Open MAGO Kit API/type reference. */
 export async function stopVisualCapture(recording: VisualCapture | undefined) {
   if (!recording) return []
   recording.running = false

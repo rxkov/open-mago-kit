@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/utils/visual-stability/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type VisualRegionSample = {
   present: boolean
   visible: boolean
@@ -16,6 +22,7 @@ export type VisualRegionSample = {
   text: string
 }
 
+/** VisualViewportSample — documented for Open MAGO Kit API/type reference. */
 export type VisualViewportSample = {
   top: number
   bottom: number
@@ -25,6 +32,7 @@ export type VisualViewportSample = {
   distanceFromBottom: number
 }
 
+/** VisualObservation — documented for Open MAGO Kit API/type reference. */
 export type VisualObservation<RegionName extends string = string> = {
   at: number
   regions: string extends RegionName
@@ -33,15 +41,19 @@ export type VisualObservation<RegionName extends string = string> = {
   viewport?: VisualViewportSample
 }
 
+/** VisualMarker — documented for Open MAGO Kit API/type reference. */
 export type VisualMarker = { at: number; label: string }
 
+/** VisualStabilityTrace — documented for Open MAGO Kit API/type reference. */
 export type VisualStabilityTrace<RegionName extends string = string> = {
   markers: VisualMarker[]
   samples: VisualObservation<RegionName>[]
 }
 
+/** CapturedFrame — documented for Open MAGO Kit API/type reference. */
 export type CapturedFrame = { at: number; data: string }
 
+/** VisualProbeResult — documented for Open MAGO Kit API/type reference. */
 export type VisualProbeResult<RegionName extends string = string> = VisualStabilityTrace<RegionName> & {
   frames: CapturedFrame[]
 }

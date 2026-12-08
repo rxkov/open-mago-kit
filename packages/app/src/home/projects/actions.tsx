@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/projects/actions.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { useLocation } from "@solidjs/router"
 import { createSignal, onCleanup, untrack } from "solid-js"
@@ -23,6 +29,7 @@ import {
 } from "./import-machine"
 import { useRevealProject } from "./reveal"
 
+/** createProjectActions — documented for Open MAGO Kit API/type reference. */
 export function createProjectActions() {
   const platform = usePlatform()
 

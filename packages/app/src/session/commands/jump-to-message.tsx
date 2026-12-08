@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/commands/jump-to-message.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { Dialog, DialogBody, DialogTitle, DialogTitleGroup } from "@opencode/ui/dialog"
 import { Icon } from "@opencode/ui/icon"
@@ -11,8 +17,10 @@ import "@/shell/commands/dialog.css"
 import "@/shell/palette-menu.css"
 import "@/shell/search-list.css"
 
+/** JumpPrompt — documented for Open MAGO Kit API/type reference. */
 export type JumpPrompt = { id: string; text: string; created: number }
 
+/** JumpToMessage — documented for Open MAGO Kit API/type reference. */
 export function JumpToMessage(props: {
   prompts: JumpPrompt[]
   initialQuery?: string

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/shell-result.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { ShellResult } from "@opencode/core/shell/result"
 import { Shell } from "@opencode/schema/shell"

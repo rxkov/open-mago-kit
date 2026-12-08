@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/lib/component.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP, TypeScript side: renders one TUI component in createTestRenderer at a fixed size and theme and
 // writes its cells to parity/fixtures/<fixture>.json (format in cells.ts). Run each component script
@@ -23,6 +29,7 @@ import { readCells, writeFixture } from "./cells"
 
 type Setup = Awaited<ReturnType<typeof testRender>>
 
+/** ComponentOptions — documented for Open MAGO Kit API/type reference. */
 export type ComponentOptions = {
   // Path under parity/fixtures without ".json", for example "U.3/alert".
   fixture: string
@@ -45,6 +52,7 @@ export type ComponentOptions = {
   act?: (setup: Setup) => Promise<void> | void
 }
 
+/** renderComponent — documented for Open MAGO Kit API/type reference. */
 export async function renderComponent(options: ComponentOptions) {
   const setup = await testRender(options.bare ?? (() => <Providers {...options} />), {
     width: options.width,

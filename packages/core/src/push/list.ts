@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/push/list.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PushList from "./list.js"
 
 import { Clock, Context, Effect, Layer, Option, Schema, Semaphore, Stream } from "effect"
@@ -9,7 +15,9 @@ import { Bus } from "../bus.js"
 import { KV } from "../kv.js"
 import { PushCrypto } from "./crypto.js"
 
+/** Stored — documented for Open MAGO Kit API/type reference. */
 export interface Stored extends Schema.Schema.Type<typeof Stored> {}
+/** Stored — documented for Open MAGO Kit API/type reference. */
 export const Stored = Schema.Struct({
   id: Push.DeviceID,
   name: Schema.String,
@@ -26,6 +34,7 @@ export const Stored = Schema.Struct({
   updatedAt: Push.Time,
 })
 
+/** InvalidError — documented for Open MAGO Kit API/type reference. */
 export class InvalidError extends Schema.TaggedError<InvalidError>()("PushList.InvalidError", {
   reason: Schema.String,
 }) {
@@ -34,6 +43,7 @@ export class InvalidError extends Schema.TaggedError<InvalidError>()("PushList.I
   }
 }
 
+/** NotFoundError — documented for Open MAGO Kit API/type reference. */
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()("PushList.NotFoundError", {
   id: Push.DeviceID,
 }) {
@@ -42,6 +52,7 @@ export class NotFoundError extends Schema.TaggedError<NotFoundError>()("PushList
   }
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly register: (id: Push.DeviceID, input: Push.Register) => Effect.Effect<Push.Registered, InvalidError>
   readonly remove: (id: Push.DeviceID) => Effect.Effect<void>
@@ -62,12 +73,14 @@ export interface Interface {
   readonly targets: () => Effect.Effect<Targets>
 }
 
+/** Targets — documented for Open MAGO Kit API/type reference. */
 export interface Targets {
   readonly settings: Push.Settings
   readonly devices: readonly Stored[]
   readonly sessions: Record<string, Push.Bell>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/PushList") {}
 
 const deviceKey = (id: Push.DeviceID) => `push:device:${id}`
@@ -104,6 +117,7 @@ const liveBells = (bells: Record<string, Push.Bell>, now: number) => {
   return live
 }
 
+/** toDevice — documented for Open MAGO Kit API/type reference. */
 export const toDevice = (stored: Stored): Push.Device => ({
   id: stored.id,
   name: stored.name,
@@ -377,4 +391,5 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [Bus.node, KV.node] })

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/environment/driver.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as EnvironmentDriver from "./driver.js"
 
 import { Effect, PlatformError, Scope } from "effect"
@@ -6,6 +12,7 @@ import type { Options } from "./environment.js"
 import { makeFiles } from "./exec-defaults.js"
 import { Failed, type Files, type FilesImpl } from "./files.js"
 
+/** DriverOptions — documented for Open MAGO Kit API/type reference. */
 export type DriverOptions = Omit<Options, "local">
 
 /**
@@ -21,6 +28,7 @@ export interface Driver {
   readonly options?: DriverOptions
 }
 
+/** LazyOptions — documented for Open MAGO Kit API/type reference. */
 export interface LazyOptions {
   readonly module: string
   readonly spawnDescription: string

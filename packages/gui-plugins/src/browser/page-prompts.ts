@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/page-prompts.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { WebContents } from "electron"
 import { Browser } from "@opencode/plugin-browser/rpc"
 import { CodedError } from "./errors"
@@ -620,6 +626,7 @@ export function createPagePrompts(input: {
   }
 }
 
+/** PagePrompts — documented for Open MAGO Kit API/type reference. */
 export type PagePrompts = ReturnType<typeof createPagePrompts>
 
 /**

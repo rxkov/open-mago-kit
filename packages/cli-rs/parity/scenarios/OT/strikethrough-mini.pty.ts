@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/OT/strikethrough-mini.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Mini replays an answer and its reasoning that both contain `~~gone~~`: the tildes hide and the text is struck
 // through (OpenTUI #2079, on both sides since 0.9.4).
 import { definePty } from "../../pty/run"

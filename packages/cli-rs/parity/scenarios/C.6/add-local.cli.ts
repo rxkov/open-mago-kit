@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.6/add-local.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineCli } from "../../cli/run"
 
 // `mcp add` with a command after `--` writes a local server into a new `opencode.json`.

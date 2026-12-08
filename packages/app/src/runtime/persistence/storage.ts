@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/persistence/storage.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Platform, usePlatform } from "@/runtime/platform/platform"
 import { messageSync, type AsyncStorage, type SyncStorage } from "@solid-primitives/storage"
 import { checksum } from "@opencode/util/encode"
@@ -65,6 +71,7 @@ export function localStorageNoticePending() {
   return isStorageNoticePending(localStorageState())
 }
 
+/** acknowledgeLocalStorageNotice — documented for Open MAGO Kit API/type reference. */
 export function acknowledgeLocalStorageNotice() {
   dispatchLocalStorage({ type: "notice.shown" })
 }
@@ -439,10 +446,12 @@ function localStorageView(prefix?: string): LocalStorageView {
 
 const DRAFT_PERSISTED_KEYS = ["prompt", "comments", "file-view", "layout"]
 
+/** draftPersistedKeys — documented for Open MAGO Kit API/type reference. */
 export function draftPersistedKeys() {
   return DRAFT_PERSISTED_KEYS
 }
 
+/** Persist — documented for Open MAGO Kit API/type reference. */
 export const Persist = {
   global(key: string): PersistTarget {
     return { storage: GLOBAL_STORAGE, key }
@@ -531,6 +540,7 @@ export function removePersisted(
   })
 }
 
+/** persisted — documented for Open MAGO Kit API/type reference. */
 export function persisted<S extends Schema.ConstraintCodec<object, unknown>>(
   target: string | PersistTarget,
   schema: S | Persistence.Migrated<S>,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/storybook/subcell-spinner.fixtures.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   BLOCK_LOW_COMET,
   BLOCK_SOFT_SLIDE,
@@ -95,6 +101,7 @@ const patterns = [
   },
 ]
 
+/** SUBCELL_SPINNERS — documented for Open MAGO Kit API/type reference. */
 export const SUBCELL_SPINNERS: SpinnerFixture[] = patterns.flatMap((pattern) =>
   (pattern.blockOnly ? ["block"] : ["block", "dot"]).map((style) => ({
     name: `${style} ${pattern.name}`,

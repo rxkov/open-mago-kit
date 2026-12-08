@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/sources/renderer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, lazy, onCleanup, Show, Suspense } from "solid-js"
 import { turnMessages, turnSources } from "@opencode/session-ui/sources"
 import { sourcesExperiment } from "@opencode/session-ui/sources/experiment"

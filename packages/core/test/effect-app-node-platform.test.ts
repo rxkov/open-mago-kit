@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/effect-app-node-platform.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { WebSocketTransport } from "@opencode/ai/route"
 import { WebSocketConstructor } from "@opencode/core/effect/websocket-constructor"

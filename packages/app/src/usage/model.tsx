@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/usage/model.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { onMount } from "solid-js"
 import { isFreeModel } from "@/providers/models/models"
 import { useLanguage } from "@/runtime/i18n/language"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/location-service-map.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Context, Effect, Exit, Layer, LayerMap, RcMap } from "effect"
 import { LayerNode } from "@opencode/util/effect/layer-node"
 import { Node } from "@opencode/util/effect/app-node"
@@ -6,6 +12,7 @@ import path from "path"
 import { Location } from "./location.js"
 import type { Instance } from "./instance.js"
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<
   Service,
   LayerMap.LayerMap<Location.Ref, Instance.Services, Instance.Error>
@@ -15,8 +22,10 @@ export class Service extends Context.Service<
   }
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = LayerNode.unbound(Service, Node.tags.values.global)
 
+/** reload — documented for Open MAGO Kit API/type reference. */
 export const reload = Effect.fn("LocationServiceMap.reload")(function* () {
   const locations = yield* Service
   const refs = Array.from(yield* RcMap.keys(locations.rcMap))

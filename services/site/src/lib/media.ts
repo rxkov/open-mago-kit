@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/media.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Heavy media (video, audio, download zips and 3D models) is not in git and not in the Worker's
 // static assets. It lives in the files bucket behind the existing /files route (services/files),
 // under one dated folder, at the same path it has under public/ (media-manifest.txt lists every

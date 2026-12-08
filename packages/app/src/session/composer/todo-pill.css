@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/app/src/session/composer/todo-pill.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-composer-pill-panel][data-slot="session-todo-panel"] {
   width: max-content;
   min-width: max(var(--kb-popper-anchor-width, 0px), 240px);

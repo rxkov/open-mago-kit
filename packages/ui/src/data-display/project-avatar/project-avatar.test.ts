@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/data-display/project-avatar/project-avatar.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createHash } from "crypto"
 import { describe, expect, test } from "bun:test"
 import { getProjectAvatarSource } from "./project-avatar"

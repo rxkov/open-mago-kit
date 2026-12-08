@@ -1,13 +1,22 @@
+/**
+ * @file packages/app/src/runtime/persistence/namespace-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const NAMESPACE_FLUSH_DELAY_MS = 100
 
 // Retries after failed batches double the flush delay up to 2^8 × 100 ms (about 26 s).
+/** NAMESPACE_RETRY_MAX_EXPONENT — documented for Open MAGO Kit API/type reference. */
 export const NAMESPACE_RETRY_MAX_EXPONENT = 8
 
+/** NamespaceRemote — documented for Open MAGO Kit API/type reference. */
 export type NamespaceRemote = { readonly value: string | null; readonly revision: number }
 
 // One key's write lifecycle. A local write is `dirty` until a batch carries it and `inflight` until the host acks that
 // batch. While it is either, nothing external may replace it: the newest external change waits in `deferred` and wins
 // after the ack only if the host applied it later.
+/** NamespaceEntry — documented for Open MAGO Kit API/type reference. */
 export type NamespaceEntry =
   | { readonly status: "synced"; readonly value: string | null; readonly revision: number }
   | { readonly status: "dirty"; readonly value: string | null; readonly deferred: NamespaceRemote | undefined }
@@ -21,6 +30,7 @@ export type NamespaceEntry =
 // The namespace's load lifecycle. `floor` is the revision the snapshot (or a clear) reflected for every key, `batch` the
 // id of the last batch cut, and `failures` the consecutive failed batches that set the retry backoff. A flush timer is
 // armed exactly while some entry is `dirty`.
+/** NamespaceState — documented for Open MAGO Kit API/type reference. */
 export type NamespaceState = {
   readonly status: "unloaded" | "loading" | "loaded"
   readonly entries: ReadonlyMap<string, NamespaceEntry>
@@ -29,6 +39,7 @@ export type NamespaceState = {
   readonly failures: number
 }
 
+/** NamespaceEvent — documented for Open MAGO Kit API/type reference. */
 export type NamespaceEvent =
   | { readonly type: "load" }
   | { readonly type: "load.succeeded"; readonly items: Readonly<Record<string, string>>; readonly revision: number }
@@ -45,6 +56,7 @@ export type NamespaceEvent =
     }
   | { readonly type: "clear" }
 
+/** NamespaceEffect — documented for Open MAGO Kit API/type reference. */
 export type NamespaceEffect =
   | { readonly type: "load" }
   | {
@@ -56,6 +68,7 @@ export type NamespaceEffect =
   | { readonly type: "timer.arm"; readonly delayMs: number }
   | { readonly type: "timer.cancel" }
 
+/** NamespaceTransition — documented for Open MAGO Kit API/type reference. */
 export type NamespaceTransition = {
   readonly state: NamespaceState
   readonly effects: readonly NamespaceEffect[]
@@ -65,6 +78,7 @@ type Dirty = Extract<NamespaceEntry, { status: "dirty" }>
 
 type Inflight = Extract<NamespaceEntry, { status: "inflight" }>
 
+/** INITIAL_NAMESPACE_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_NAMESPACE_STATE: NamespaceState = {
   status: "unloaded",
   entries: new Map(),
@@ -73,6 +87,7 @@ export const INITIAL_NAMESPACE_STATE: NamespaceState = {
   failures: 0,
 }
 
+/** transitionNamespace — documented for Open MAGO Kit API/type reference. */
 export function transitionNamespace(state: NamespaceState, event: NamespaceEvent): NamespaceTransition {
   if (event.type === "load") {
     if (state.status !== "unloaded") return unchanged(state)
@@ -232,10 +247,12 @@ export function transitionNamespace(state: NamespaceState, event: NamespaceEvent
   )
 }
 
+/** selectNamespaceItem — documented for Open MAGO Kit API/type reference. */
 export function selectNamespaceItem(state: NamespaceState, key: string) {
   return state.entries.get(key)?.value ?? null
 }
 
+/** selectNamespaceKeys — documented for Open MAGO Kit API/type reference. */
 export function selectNamespaceKeys(state: NamespaceState) {
   return [...state.entries].flatMap(([key, entry]) => (entry.value === null ? [] : [key]))
 }

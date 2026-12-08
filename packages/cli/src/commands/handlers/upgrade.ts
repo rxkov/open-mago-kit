@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/upgrade.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { intro, log, outro, spinner } from "@clack/prompts"
 import { Effect, Option } from "effect"
 import { Commands } from "../commands"

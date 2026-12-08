@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/credential-legacy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as CredentialLegacy from "./credential-legacy.js"
 
 import { Schema, SchemaTransformation } from "effect"

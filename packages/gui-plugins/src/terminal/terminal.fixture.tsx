@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/terminal.fixture.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { OpenCode } from "@opencode/client/promise"
 import { ThemeProvider } from "@opencode/ui/theme/context"
 import { createSignal } from "solid-js"

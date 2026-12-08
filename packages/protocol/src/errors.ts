@@ -1,13 +1,21 @@
+/**
+ * @file packages/protocol/src/errors.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { Skill } from "@opencode/schema/skill"
 import { Location } from "@opencode/schema/location"
 
+/** LocationNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class LocationNotFoundError extends Schema.TaggedError<LocationNotFoundError>()(
   "LocationNotFoundError",
   { location: Location.PublicRef, message: Schema.String },
   { httpApiStatus: 404 },
 ) {}
 
+/** InvalidRequestError — documented for Open MAGO Kit API/type reference. */
 export class InvalidRequestError extends Schema.TaggedError<InvalidRequestError>()(
   "InvalidRequestError",
   {
@@ -18,6 +26,7 @@ export class InvalidRequestError extends Schema.TaggedError<InvalidRequestError>
   { httpApiStatus: 400 },
 ) {}
 
+/** RpcError — documented for Open MAGO Kit API/type reference. */
 export class RpcError extends Schema.TaggedError<RpcError>()(
   "RpcError",
   {
@@ -28,6 +37,7 @@ export class RpcError extends Schema.TaggedError<RpcError>()(
   { httpApiStatus: 400 },
 ) {}
 
+/** RpcInternalError — documented for Open MAGO Kit API/type reference. */
 export class RpcInternalError extends Schema.TaggedError<RpcInternalError>()(
   "RpcInternalError",
   {
@@ -38,12 +48,14 @@ export class RpcInternalError extends Schema.TaggedError<RpcInternalError>()(
   { httpApiStatus: 500 },
 ) {}
 
+/** UnauthorizedError — documented for Open MAGO Kit API/type reference. */
 export class UnauthorizedError extends Schema.TaggedError<UnauthorizedError>()(
   "UnauthorizedError",
   { message: Schema.String },
   { httpApiStatus: 401 },
 ) {}
 
+/** ConflictError — documented for Open MAGO Kit API/type reference. */
 export class ConflictError extends Schema.TaggedError<ConflictError>()(
   "ConflictError",
   {
@@ -53,6 +65,7 @@ export class ConflictError extends Schema.TaggedError<ConflictError>()(
   { httpApiStatus: 409 },
 ) {}
 
+/** SessionBusyError — documented for Open MAGO Kit API/type reference. */
 export class SessionBusyError extends Schema.TaggedError<SessionBusyError>()(
   "SessionBusyError",
   {
@@ -62,6 +75,7 @@ export class SessionBusyError extends Schema.TaggedError<SessionBusyError>()(
   { httpApiStatus: 409 },
 ) {}
 
+/** ServiceUnavailableError — documented for Open MAGO Kit API/type reference. */
 export class ServiceUnavailableError extends Schema.TaggedError<ServiceUnavailableError>()(
   "ServiceUnavailableError",
   {
@@ -71,6 +85,7 @@ export class ServiceUnavailableError extends Schema.TaggedError<ServiceUnavailab
   { httpApiStatus: 503 },
 ) {}
 
+/** UnknownError — documented for Open MAGO Kit API/type reference. */
 export class UnknownError extends Schema.TaggedError<UnknownError>()(
   "UnknownError",
   {
@@ -80,6 +95,7 @@ export class UnknownError extends Schema.TaggedError<UnknownError>()(
   { httpApiStatus: 500 },
 ) {}
 
+/** ProviderNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class ProviderNotFoundError extends Schema.TaggedError<ProviderNotFoundError>()(
   "ProviderNotFoundError",
   {
@@ -89,6 +105,7 @@ export class ProviderNotFoundError extends Schema.TaggedError<ProviderNotFoundEr
   { httpApiStatus: 404 },
 ) {}
 
+/** IntegrationNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class IntegrationNotFoundError extends Schema.TaggedError<IntegrationNotFoundError>()(
   "IntegrationNotFoundError",
   {
@@ -98,6 +115,7 @@ export class IntegrationNotFoundError extends Schema.TaggedError<IntegrationNotF
   { httpApiStatus: 404 },
 ) {}
 
+/** IntegrationAttemptNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class IntegrationAttemptNotFoundError extends Schema.TaggedError<IntegrationAttemptNotFoundError>()(
   "IntegrationAttemptNotFoundError",
   {
@@ -108,6 +126,7 @@ export class IntegrationAttemptNotFoundError extends Schema.TaggedError<Integrat
   { httpApiStatus: 404 },
 ) {}
 
+/** IntegrationMethodNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class IntegrationMethodNotFoundError extends Schema.TaggedError<IntegrationMethodNotFoundError>()(
   "IntegrationMethodNotFoundError",
   {
@@ -118,6 +137,7 @@ export class IntegrationMethodNotFoundError extends Schema.TaggedError<Integrati
   { httpApiStatus: 404 },
 ) {}
 
+/** ProjectNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class ProjectNotFoundError extends Schema.TaggedError<ProjectNotFoundError>()(
   "ProjectNotFoundError",
   {
@@ -127,6 +147,7 @@ export class ProjectNotFoundError extends Schema.TaggedError<ProjectNotFoundErro
   { httpApiStatus: 404 },
 ) {}
 
+/** FileNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class FileNotFoundError extends Schema.TaggedError<FileNotFoundError>()(
   "FileNotFoundError",
   {
@@ -136,6 +157,7 @@ export class FileNotFoundError extends Schema.TaggedError<FileNotFoundError>()(
   { httpApiStatus: 404 },
 ) {}
 
+/** PluginNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class PluginNotFoundError extends Schema.TaggedError<PluginNotFoundError>()(
   "PluginNotFoundError",
   {
@@ -144,6 +166,7 @@ export class PluginNotFoundError extends Schema.TaggedError<PluginNotFoundError>
   },
   { httpApiStatus: 404 },
 ) {}
+/** AgentNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class AgentNotFoundError extends Schema.TaggedError<AgentNotFoundError>()(
   "AgentNotFoundError",
   {
@@ -153,6 +176,7 @@ export class AgentNotFoundError extends Schema.TaggedError<AgentNotFoundError>()
   { httpApiStatus: 404 },
 ) {}
 
+/** SessionNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class SessionNotFoundError extends Schema.TaggedError<SessionNotFoundError>()(
   "SessionNotFoundError",
   {
@@ -162,6 +186,7 @@ export class SessionNotFoundError extends Schema.TaggedError<SessionNotFoundErro
   { httpApiStatus: 404 },
 ) {}
 
+/** MessageNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class MessageNotFoundError extends Schema.TaggedError<MessageNotFoundError>()(
   "MessageNotFoundError",
   {
@@ -172,6 +197,7 @@ export class MessageNotFoundError extends Schema.TaggedError<MessageNotFoundErro
   { httpApiStatus: 404 },
 ) {}
 
+/** SkillNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class SkillNotFoundError extends Schema.TaggedError<SkillNotFoundError>()(
   "SkillNotFoundError",
   {
@@ -181,6 +207,7 @@ export class SkillNotFoundError extends Schema.TaggedError<SkillNotFoundError>()
   { httpApiStatus: 404 },
 ) {}
 
+/** SkillLoadError — documented for Open MAGO Kit API/type reference. */
 export class SkillLoadError extends Schema.TaggedError<SkillLoadError>()(
   "SkillLoadError",
   {
@@ -190,6 +217,7 @@ export class SkillLoadError extends Schema.TaggedError<SkillLoadError>()(
   { httpApiStatus: 502 },
 ) {}
 
+/** McpServerNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class McpServerNotFoundError extends Schema.TaggedError<McpServerNotFoundError>()(
   "McpServerNotFoundError",
   {
@@ -199,6 +227,7 @@ export class McpServerNotFoundError extends Schema.TaggedError<McpServerNotFound
   { httpApiStatus: 404 },
 ) {}
 
+/** CommandNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class CommandNotFoundError extends Schema.TaggedError<CommandNotFoundError>()(
   "CommandNotFoundError",
   {
@@ -208,6 +237,7 @@ export class CommandNotFoundError extends Schema.TaggedError<CommandNotFoundErro
   { httpApiStatus: 404 },
 ) {}
 
+/** CommandExecutionError — documented for Open MAGO Kit API/type reference. */
 export class CommandExecutionError extends Schema.TaggedError<CommandExecutionError>()(
   "CommandExecutionError",
   {
@@ -217,12 +247,14 @@ export class CommandExecutionError extends Schema.TaggedError<CommandExecutionEr
   { httpApiStatus: 500 },
 ) {}
 
+/** InvalidCursorError — documented for Open MAGO Kit API/type reference. */
 export class InvalidCursorError extends Schema.TaggedError<InvalidCursorError>()(
   "InvalidCursorError",
   { message: Schema.String },
   { httpApiStatus: 400 },
 ) {}
 
+/** PermissionNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class PermissionNotFoundError extends Schema.TaggedError<PermissionNotFoundError>()(
   "PermissionNotFoundError",
   {
@@ -232,6 +264,7 @@ export class PermissionNotFoundError extends Schema.TaggedError<PermissionNotFou
   { httpApiStatus: 404 },
 ) {}
 
+/** PermissionSavedNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class PermissionSavedNotFoundError extends Schema.TaggedError<PermissionSavedNotFoundError>()(
   "PermissionSavedNotFoundError",
   {
@@ -241,6 +274,7 @@ export class PermissionSavedNotFoundError extends Schema.TaggedError<PermissionS
   { httpApiStatus: 404 },
 ) {}
 
+/** FormNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class FormNotFoundError extends Schema.TaggedError<FormNotFoundError>()(
   "FormNotFoundError",
   {
@@ -250,6 +284,7 @@ export class FormNotFoundError extends Schema.TaggedError<FormNotFoundError>()(
   { httpApiStatus: 404 },
 ) {}
 
+/** FormAlreadySettledError — documented for Open MAGO Kit API/type reference. */
 export class FormAlreadySettledError extends Schema.TaggedError<FormAlreadySettledError>()(
   "FormAlreadySettledError",
   {
@@ -259,6 +294,7 @@ export class FormAlreadySettledError extends Schema.TaggedError<FormAlreadySettl
   { httpApiStatus: 409 },
 ) {}
 
+/** FormInvalidAnswerError — documented for Open MAGO Kit API/type reference. */
 export class FormInvalidAnswerError extends Schema.TaggedError<FormInvalidAnswerError>()(
   "FormInvalidAnswerError",
   {
@@ -268,12 +304,14 @@ export class FormInvalidAnswerError extends Schema.TaggedError<FormInvalidAnswer
   { httpApiStatus: 400 },
 ) {}
 
+/** ForbiddenError — documented for Open MAGO Kit API/type reference. */
 export class ForbiddenError extends Schema.TaggedError<ForbiddenError>()(
   "ForbiddenError",
   { message: Schema.String },
   { httpApiStatus: 403 },
 ) {}
 
+/** PtyNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class PtyNotFoundError extends Schema.TaggedError<PtyNotFoundError>()(
   "PtyNotFoundError",
   {
@@ -283,6 +321,7 @@ export class PtyNotFoundError extends Schema.TaggedError<PtyNotFoundError>()(
   { httpApiStatus: 404 },
 ) {}
 
+/** PtyFeatureUnsupportedError — documented for Open MAGO Kit API/type reference. */
 export class PtyFeatureUnsupportedError extends Schema.TaggedError<PtyFeatureUnsupportedError>()(
   "PtyFeatureUnsupportedError",
   {
@@ -292,6 +331,7 @@ export class PtyFeatureUnsupportedError extends Schema.TaggedError<PtyFeatureUns
   { httpApiStatus: 501 },
 ) {}
 
+/** ShellNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class ShellNotFoundError extends Schema.TaggedError<ShellNotFoundError>()(
   "ShellNotFoundError",
   {
@@ -301,6 +341,7 @@ export class ShellNotFoundError extends Schema.TaggedError<ShellNotFoundError>()
   { httpApiStatus: 404 },
 ) {}
 
+/** ModelNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class ModelNotFoundError extends Schema.TaggedError<ModelNotFoundError>()(
   "ModelNotFoundError",
   {
@@ -343,6 +384,7 @@ export class ProviderRequestError extends Schema.TaggedError<ProviderRequestErro
   { httpApiStatus: 502 },
 ) {}
 
+/** AutomationNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class AutomationNotFoundError extends Schema.TaggedError<AutomationNotFoundError>()(
   "AutomationNotFoundError",
   {
@@ -352,6 +394,7 @@ export class AutomationNotFoundError extends Schema.TaggedError<AutomationNotFou
   { httpApiStatus: 404 },
 ) {}
 
+/** VideoNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class VideoNotFoundError extends Schema.TaggedError<VideoNotFoundError>()(
   "VideoNotFoundError",
   {
@@ -361,6 +404,7 @@ export class VideoNotFoundError extends Schema.TaggedError<VideoNotFoundError>()
   { httpApiStatus: 404 },
 ) {}
 
+/** BlobNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class BlobNotFoundError extends Schema.TaggedError<BlobNotFoundError>()(
   "BlobNotFoundError",
   {
@@ -370,6 +414,7 @@ export class BlobNotFoundError extends Schema.TaggedError<BlobNotFoundError>()(
   { httpApiStatus: 404 },
 ) {}
 
+/** ArtifactNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class ArtifactNotFoundError extends Schema.TaggedError<ArtifactNotFoundError>()(
   "ArtifactNotFoundError",
   {
@@ -379,6 +424,7 @@ export class ArtifactNotFoundError extends Schema.TaggedError<ArtifactNotFoundEr
   { httpApiStatus: 404 },
 ) {}
 
+/** MachineNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class MachineNotFoundError extends Schema.TaggedError<MachineNotFoundError>()(
   "MachineNotFoundError",
   {
@@ -388,6 +434,7 @@ export class MachineNotFoundError extends Schema.TaggedError<MachineNotFoundErro
   { httpApiStatus: 404 },
 ) {}
 
+/** PushDeviceNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class PushDeviceNotFoundError extends Schema.TaggedError<PushDeviceNotFoundError>()(
   "PushDeviceNotFoundError",
   {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/updater/web.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Icon } from "@opencode/ui/icon"
 import { showToast, toaster } from "@opencode/ui/toast"
 import { createSignal, lazy, onCleanup, Suspense } from "solid-js"

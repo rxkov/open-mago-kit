@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/lib/page-data.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   getStatsHomeData,
   getStatsLabData,
@@ -24,6 +30,7 @@ const DAY_MS = 86_400_000
 const NEW_MODEL_DAYS = 30
 const NEW_MODEL_LIMIT = 8
 
+/** loadHomePage — documented for Open MAGO Kit API/type reference. */
 export async function loadHomePage(): Promise<HomePageData> {
   if (import.meta.env.DEV && !process.env.DATA_DATABASE_HOST) {
     const { loadPublicHomePage } = await import("./page-data.public")
@@ -56,8 +63,10 @@ async function loadDatabaseHomePage() {
   }
 }
 
+/** HomePageData — documented for Open MAGO Kit API/type reference. */
 export type HomePageData = Awaited<ReturnType<typeof loadDatabaseHomePage>>
 
+/** loadLabPage — documented for Open MAGO Kit API/type reference. */
 export async function loadLabPage(labParam: string) {
   const [catalog, home] = await Promise.all([loadModelCatalog(), runStatsEffect(getStatsHomeData())])
   const lab = findModelCatalogLab(catalog, labParam) ?? null
@@ -78,8 +87,10 @@ export async function loadLabPage(labParam: string) {
   }
 }
 
+/** LabPageData — documented for Open MAGO Kit API/type reference. */
 export type LabPageData = Awaited<ReturnType<typeof loadLabPage>>
 
+/** loadModelPage — documented for Open MAGO Kit API/type reference. */
 export async function loadModelPage(labParam: string, modelParam: string) {
   const catalog = await loadModelCatalog()
   const entry = findModelCatalogEntry(catalog, modelParam, labParam) ?? null
@@ -110,8 +121,10 @@ export async function loadModelPage(labParam: string, modelParam: string) {
   }
 }
 
+/** ModelPageData — documented for Open MAGO Kit API/type reference. */
 export type ModelPageData = Awaited<ReturnType<typeof loadModelPage>>
 
+/** loadComparePage — documented for Open MAGO Kit API/type reference. */
 export async function loadComparePage(params: string[]) {
   const catalog = await loadModelCatalog()
   const requests =
@@ -138,6 +151,7 @@ export async function loadComparePage(params: string[]) {
   }
 }
 
+/** ComparePageData — documented for Open MAGO Kit API/type reference. */
 export type ComparePageData = Awaited<ReturnType<typeof loadComparePage>>
 
 function priceTokenCostFromCatalog(data: TokenCostEntry[], catalog: ModelCatalog) {

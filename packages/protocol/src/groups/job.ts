@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/job.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Job } from "@opencode/schema/job"
 import { Session } from "@opencode/schema/session"
 import { Schema, SchemaGetter } from "effect"
@@ -11,6 +17,7 @@ const BooleanFromString = Schema.Literals(["true", "false"]).pipe(
   }),
 )
 
+/** ListQuery — documented for Open MAGO Kit API/type reference. */
 export const ListQuery = Schema.Struct({
   sessionID: Schema.optional(Session.ID).annotate({
     description: "Filter to background jobs owned by this session.",
@@ -25,6 +32,7 @@ export const ListQuery = Schema.Struct({
     description: "When sessionID is set, also include background jobs owned by child and nested subagent sessions.",
   }),
 }).annotate({ identifier: "Job.ListQuery" })
+/** ListQuery — documented for Open MAGO Kit API/type reference. */
 export type ListQuery = typeof ListQuery.Type
 
 /** Lives in the `server.experimental` group (see `groups/experimental.ts`). */

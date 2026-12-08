@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/todo-pill.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageInfo } from "@opencode/client/promise"
 import type { SessionDocument } from "@opencode/session-ui/document"
 import { CURRENT_SESSION_ID, STORY_MODEL, STORY_TIME, editThenTestDocument } from "@opencode/session-ui/storybook"
@@ -143,16 +149,23 @@ export default {
   },
 }
 
+/** Collapsed — documented for Open MAGO Kit API/type reference. */
 export const Collapsed = {}
 
+/** Open — documented for Open MAGO Kit API/type reference. */
 export const Open = { args: { open: true } }
 
+/** WithoutActivity — documented for Open MAGO Kit API/type reference. */
 export const WithoutActivity = { args: { activity: false } }
 
+/** Cancelled — documented for Open MAGO Kit API/type reference. */
 export const Cancelled = { args: { scenario: "cancelled", open: true } }
 
+/** SeveralInProgress — documented for Open MAGO Kit API/type reference. */
 export const SeveralInProgress = { args: { scenario: "parallel", open: true } }
 
+/** PendingPlan — documented for Open MAGO Kit API/type reference. */
 export const PendingPlan = { args: { scenario: "pending", progress: 0 } }
 
+/** FinishedPlan — documented for Open MAGO Kit API/type reference. */
 export const FinishedPlan = { args: { progress: plan.length } }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/fork.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, on, onCleanup, type Accessor } from "solid-js"
 import { useNavigate, useParams } from "@solidjs/router"
 import { base64Encode } from "@opencode/util/encode"
@@ -17,6 +23,7 @@ import {
   type SessionForkEvent,
 } from "./fork-machine"
 
+/** SessionForkControllerOptions — documented for Open MAGO Kit API/type reference. */
 export type SessionForkControllerOptions =
   | { readonly surface: "inline" }
   | { readonly surface: "dialog"; readonly closing: Accessor<boolean>; readonly onClose: () => void }

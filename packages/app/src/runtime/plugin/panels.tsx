@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/panels.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   batch,
   createEffect,
@@ -51,6 +57,7 @@ type Tabs = Accessor<{
   target(pane: SessionPane, plugin?: string, index?: number): void
 }>
 
+/** RegionEntry — documented for Open MAGO Kit API/type reference. */
 export type RegionEntry = {
   readonly key: string
   readonly plugin: string
@@ -541,6 +548,7 @@ export function createRegion(input: {
   }
 }
 
+/** Region — documented for Open MAGO Kit API/type reference. */
 export type Region = ReturnType<typeof createRegion>
 
 /**

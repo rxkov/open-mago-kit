@@ -1,6 +1,13 @@
+/**
+ * @file packages/session-ui/src/pierre/file-selection.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type SelectedLineRange } from "@pierre/diffs"
 import { toRange } from "./selection-bridge"
 
+/** findElement — documented for Open MAGO Kit API/type reference. */
 export function findElement(node: Node | null): HTMLElement | undefined {
   if (!node) return
 
@@ -9,6 +16,7 @@ export function findElement(node: Node | null): HTMLElement | undefined {
   return node.parentElement ?? undefined
 }
 
+/** findFileLineNumber — documented for Open MAGO Kit API/type reference. */
 export function findFileLineNumber(node: Node | null): number | undefined {
   const el = findElement(node)
 
@@ -25,6 +33,7 @@ export function findFileLineNumber(node: Node | null): number | undefined {
   return value
 }
 
+/** findDiffLineNumber — documented for Open MAGO Kit API/type reference. */
 export function findDiffLineNumber(node: Node | null): number | undefined {
   const el = findElement(node)
 
@@ -43,6 +52,7 @@ export function findDiffLineNumber(node: Node | null): number | undefined {
   if (!Number.isNaN(alt)) return alt
 }
 
+/** findCodeSelectionSide — documented for Open MAGO Kit API/type reference. */
 export function findCodeSelectionSide(node: Node | null): SelectedLineRange["side"] {
   const el = findElement(node)
 

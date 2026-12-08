@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/viewport.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, onCleanup } from "solid-js"
 import { getRequestEvent, isServer } from "solid-js/web"
 
@@ -9,6 +15,7 @@ import { getRequestEvent, isServer } from "solid-js/web"
 const callers = new Set<object>()
 const [changed, setChanged] = createSignal(undefined, { equals: false })
 
+/** viewportContent — documented for Open MAGO Kit API/type reference. */
 export const viewportContent = () =>
   (isServer ? getRequestEvent()?.locals.viewportCover : (changed(), callers.size > 0))
     ? "width=device-width, initial-scale=1, viewport-fit=cover"

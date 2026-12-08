@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/memory-infra.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Option, Schema } from "effect"
 
 /** The trace config that makes Chromium dump every process's memory, broken down by allocator. */

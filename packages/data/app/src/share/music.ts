@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/share/music.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Soundtracks for share videos: 90s East Coast boom-bap rap songs with our own lyrics, for the kinds of data on the
 // page: seven of the originals (two explicit), then seven explicit ones. ElevenLabs Music v2.5, one take each with
 // custom lyrics, on one grid: 96 BPM, a bar is 2.5 s, a spoken line over the filtered intro (bars 1 and 2), a 4-bar
@@ -6,6 +12,7 @@
 // fading out, loudness-matched to -14 LUFS. public/share-music has the files.
 
 // `bar` and `verse` are seconds (one bar, and where the verse and the full beat start); `length` is where the track stops.
+/** ShareTrack — documented for Open MAGO Kit API/type reference. */
 export type ShareTrack = {
   id: string
   name: string
@@ -22,6 +29,7 @@ export type ShareTrack = {
 }
 
 // The originals first, as recorded, their own beat carrying on under the closing slides; then the explicit set.
+/** shareTracks — documented for Open MAGO Kit API/type reference. */
 export const shareTracks: ShareTrack[] = [
   { id: "market", name: "Hold the Block", mood: "Piano stabs and baritone sax", beat: 0.035 },
   { id: "models", name: "Rank and File", mood: "Tremolo guitar and horns", beat: 0.15 },

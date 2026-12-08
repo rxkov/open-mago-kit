@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/media-uri.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { HttpServerRequest } from "effect/http"
 
 const CAPABILITIES_HEADER = "x-opencode-capabilities"

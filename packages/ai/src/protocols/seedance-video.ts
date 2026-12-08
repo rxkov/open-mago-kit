@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/seedance-video.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Duration, Effect, Schema } from "effect"
 import type { HttpClientResponse } from "effect/http"
 import { Media } from "../media.js"
@@ -8,8 +14,11 @@ import { VideoModel, VideoResponse, seconds, type VideoRequest } from "../video.
 import { ProviderShared, optionalNull } from "./shared.js"
 
 // One Ark API (`/contents/generations/tasks`) served by Volcengine Ark in China and BytePlus ModelArk elsewhere.
+/** VOLCENGINE_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const VOLCENGINE_BASE_URL = "https://ark.cn-beijing.volces.com/api/v3"
+/** BYTEPLUS_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const BYTEPLUS_BASE_URL = "https://ark.ap-southeast.bytepluses.com/api/v3"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/contents/generations/tasks"
 // Video and last-frame URLs are documented as valid for 24 hours.
 const OUTPUT_RETENTION = Duration.hours(24)
@@ -40,6 +49,7 @@ export type SeedanceVideoOptions = {
   readonly safety_identifier?: string
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = VideoRequest<VideoModel<SeedanceVideoOptions>>
 
 // ---------------------------------------------------------------------------
@@ -48,6 +58,7 @@ export type Request = VideoRequest<VideoModel<SeedanceVideoOptions>>
 
 /** The provider's job ID; it is all a later status, result or cancel call needs. */
 export const Token = Schema.String
+/** Token — documented for Open MAGO Kit API/type reference. */
 export type Token = Schema.Schema.Type<typeof Token>
 
 const StartResponse = Schema.Struct({ id: Schema.String })
@@ -142,6 +153,7 @@ const durationSeconds = (task: Schema.Schema.Type<typeof Task>) => {
 // 6. Protocol and model, one per provider so assets and metadata carry the right provider ID
 // ---------------------------------------------------------------------------
 
+/** Provider — documented for Open MAGO Kit API/type reference. */
 export type Provider = "volcengine" | "byteplus"
 
 const make = (provider: Provider) => {
@@ -295,6 +307,7 @@ const make = (provider: Provider) => {
   return { protocol, model }
 }
 
+/** SeedanceVideo — documented for Open MAGO Kit API/type reference. */
 export const SeedanceVideo = {
   volcengine: make("volcengine"),
   byteplus: make("byteplus"),

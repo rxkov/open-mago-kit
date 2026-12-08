@@ -1,4 +1,10 @@
 /**
+ * @file packages/plugin/src/gui/host.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Host-internal contract between the renderer host (packages/app) and the main host (packages/desktop).
  * Plugins never use this directly; they use Ipc tokens.
  * Payloads are structured-clone values already encoded with the Ipc's schemas. The `ipc` fields name an Ipc by id.
@@ -11,8 +17,10 @@ import type { Cleanup, OS, PluginOptions } from "./core.js"
 import type { Declarations } from "./declarations.js"
 import type { MainSetup } from "./plugin.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Scope } from "./scope.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { DrawerContext, LifetimeContext, liveAccessor, PanelContext, PluginContext } from "./internal.js"
 
 /**
@@ -113,6 +121,7 @@ export function pluginEnabled(
   return state.find((item) => item.id === plugin.id)?.enabled ?? true
 }
 
+/** PluginModule — documented for Open MAGO Kit API/type reference. */
 export { pluginSharedModules, pluginWindowModules, type PluginModule } from "./modules.js"
 
 // Node's `builtinModules`, which a window cannot import; bundles may name them with or without `node:`.

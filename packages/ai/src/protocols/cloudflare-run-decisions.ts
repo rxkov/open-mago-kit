@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/cloudflare-run-decisions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { DecisionRoute } from "../route/decision.js"
 import { Endpoint } from "../route/endpoint.js"
@@ -52,4 +58,5 @@ export const route = DecisionRoute.make({
   endpoint: Endpoint.path(""),
 })
 
+/** CloudflareRunDecisions — documented for Open MAGO Kit API/type reference. */
 export const CloudflareRunDecisions = { protocol, route } as const

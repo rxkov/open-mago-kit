@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/runtime.queue.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Serial prompt queue for direct interactive mode.
 //
 // Prompts arrive from the footer (user types and hits enter) and local
@@ -17,6 +23,7 @@ type Trace = {
   write(type: string, data?: unknown): void
 }
 
+/** QueueInput — documented for Open MAGO Kit API/type reference. */
 export type QueueInput = {
   footer: FooterApi
   initialInput?: string
@@ -43,6 +50,7 @@ type State = {
 // Subscribes to footer prompt events and drains operations through input.run().
 // Ordinary prompts submitted during an ordinary active turn are admitted as
 // durable queued work instead of remaining editable process-local state.
+/** runPromptQueue — documented for Open MAGO Kit API/type reference. */
 export async function runPromptQueue(input: QueueInput): Promise<void> {
   const stop = Promise.withResolvers<{ type: "closed" }>()
   const done = Promise.withResolvers<void>()

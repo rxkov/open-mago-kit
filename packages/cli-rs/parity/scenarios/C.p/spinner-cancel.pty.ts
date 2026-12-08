@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.p/spinner-cancel.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Ctrl+C while a spinner runs: Clack prints its cancel message as a success line and exits with 0.
 import { definePty } from "../../pty/run"
 import { demo } from "./demo"

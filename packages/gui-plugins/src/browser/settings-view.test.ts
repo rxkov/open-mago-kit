@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/settings-view.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import en from "./i18n/en"
 import { accessSummary, ADVANCED_ENTRIES, advancedOpen, unvettedSource, verdict } from "./settings-view"

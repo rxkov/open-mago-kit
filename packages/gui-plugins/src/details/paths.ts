@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/paths.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { sameDirectory } from "@opencode/util/path"
 
 /** The parts of a project that name its checkouts. */

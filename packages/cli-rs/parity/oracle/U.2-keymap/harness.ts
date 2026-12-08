@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/oracle/U.2-keymap/harness.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Runs key sequences through the TypeScript TUI's real Keymap.Provider and records the commands they run.
 // U.2-keymap.ts runs this with OpenTUI's Solid preload from packages/tui. OpenTUI and Solid resolve as packages/tui
 // resolves them, so that this file and the TUI sources share one Solid instance. Writes

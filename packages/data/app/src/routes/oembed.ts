@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/routes/oembed.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { APIEvent } from "@solidjs/start/server"
 import { dataFlag } from "../lib/flag"
 import { baseUrl, fromPathname, route } from "../lib/language"

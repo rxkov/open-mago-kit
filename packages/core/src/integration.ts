@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/integration.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Integration from "./integration.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -27,36 +33,57 @@ import { AppProcess } from "@opencode/util/process"
 import { ChildProcess } from "effect/process"
 import { Form } from "./form.js"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Integration.ID
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = Integration.ID
 
+/** MethodID — documented for Open MAGO Kit API/type reference. */
 export const MethodID = Integration.MethodID
+/** MethodID — documented for Open MAGO Kit API/type reference. */
 export type MethodID = Integration.MethodID
 
+/** AttemptID — documented for Open MAGO Kit API/type reference. */
 export const AttemptID = Integration.AttemptID
+/** AttemptID — documented for Open MAGO Kit API/type reference. */
 export type AttemptID = typeof AttemptID.Type
 
+/** OAuthMethod — documented for Open MAGO Kit API/type reference. */
 export const OAuthMethod = Integration.OAuthMethod
+/** OAuthMethod — documented for Open MAGO Kit API/type reference. */
 export type OAuthMethod = Integration.OAuthMethod
 
+/** CommandMethod — documented for Open MAGO Kit API/type reference. */
 export const CommandMethod = Integration.CommandMethod
+/** CommandMethod — documented for Open MAGO Kit API/type reference. */
 export type CommandMethod = Integration.CommandMethod
 
+/** KeyMethod — documented for Open MAGO Kit API/type reference. */
 export const KeyMethod = Integration.KeyMethod
+/** KeyMethod — documented for Open MAGO Kit API/type reference. */
 export type KeyMethod = Integration.KeyMethod
 
+/** ExternalMethod — documented for Open MAGO Kit API/type reference. */
 export const ExternalMethod = Integration.ExternalMethod
+/** ExternalMethod — documented for Open MAGO Kit API/type reference. */
 export type ExternalMethod = Integration.ExternalMethod
 
+/** EnvMethod — documented for Open MAGO Kit API/type reference. */
 export const EnvMethod = Integration.EnvMethod
+/** EnvMethod — documented for Open MAGO Kit API/type reference. */
 export type EnvMethod = Integration.EnvMethod
 
+/** Method — documented for Open MAGO Kit API/type reference. */
 export const Method = Integration.Method
+/** Method — documented for Open MAGO Kit API/type reference. */
 export type Method = Integration.Method
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Integration.Info
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = Integration.Info
 
+/** OAuthAuthorization — documented for Open MAGO Kit API/type reference. */
 export type OAuthAuthorization = {
   readonly url: string
   readonly instructions: string
@@ -74,6 +101,7 @@ export type OAuthAuthorization = {
     }
 )
 
+/** OAuthImplementation — documented for Open MAGO Kit API/type reference. */
 export interface OAuthImplementation {
   readonly integrationID: ID
   readonly method: OAuthMethod
@@ -84,26 +112,31 @@ export interface OAuthImplementation {
   readonly label?: (credential: Credential.OAuth) => string | undefined
 }
 
+/** KeyImplementation — documented for Open MAGO Kit API/type reference. */
 export interface KeyImplementation {
   readonly integrationID: ID
   readonly method: KeyMethod
 }
 
+/** ExternalImplementation — documented for Open MAGO Kit API/type reference. */
 export interface ExternalImplementation {
   readonly integrationID: ID
   readonly method: ExternalMethod
 }
 
+/** CommandImplementation — documented for Open MAGO Kit API/type reference. */
 export interface CommandImplementation {
   readonly integrationID: ID
   readonly method: CommandMethod
 }
 
+/** EnvImplementation — documented for Open MAGO Kit API/type reference. */
 export interface EnvImplementation {
   readonly integrationID: ID
   readonly method: EnvMethod
 }
 
+/** Implementation — documented for Open MAGO Kit API/type reference. */
 export type Implementation =
   | OAuthImplementation
   | CommandImplementation
@@ -111,22 +144,32 @@ export type Implementation =
   | ExternalImplementation
   | EnvImplementation
 
+/** Attempt — documented for Open MAGO Kit API/type reference. */
 export const Attempt = Integration.Attempt
+/** Attempt — documented for Open MAGO Kit API/type reference. */
 export type Attempt = Integration.Attempt
 
+/** AttemptStatus — documented for Open MAGO Kit API/type reference. */
 export const AttemptStatus = Integration.AttemptStatus
+/** AttemptStatus — documented for Open MAGO Kit API/type reference. */
 export type AttemptStatus = typeof AttemptStatus.Type
 
+/** CommandAttempt — documented for Open MAGO Kit API/type reference. */
 export const CommandAttempt = Integration.CommandAttempt
+/** CommandAttempt — documented for Open MAGO Kit API/type reference. */
 export type CommandAttempt = Integration.CommandAttempt
 
+/** CommandAttemptStatus — documented for Open MAGO Kit API/type reference. */
 export const CommandAttemptStatus = Integration.CommandAttemptStatus
+/** CommandAttemptStatus — documented for Open MAGO Kit API/type reference. */
 export type CommandAttemptStatus = Integration.CommandAttemptStatus
 
+/** CodeRequiredError — documented for Open MAGO Kit API/type reference. */
 export class CodeRequiredError extends Schema.TaggedError<CodeRequiredError>()("Integration.CodeRequired", {
   attemptID: AttemptID,
 }) {}
 
+/** AuthorizationError — documented for Open MAGO Kit API/type reference. */
 export class AuthorizationError extends Schema.TaggedError<AuthorizationError>()("Integration.Authorization", {
   cause: Schema.Defect(),
 }) {
@@ -137,16 +180,21 @@ export class AuthorizationError extends Schema.TaggedError<AuthorizationError>()
   }
 }
 
+/** AttemptNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class AttemptNotFoundError extends Schema.TaggedError<AttemptNotFoundError>()("Integration.AttemptNotFound", {
   integrationID: ID,
   attemptID: AttemptID,
 }) {}
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export type Error = CodeRequiredError | AuthorizationError | AttemptNotFoundError
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Event } from "@opencode/schema/integration"
 
+/** Ref — documented for Open MAGO Kit API/type reference. */
 export const Ref = Integration.Ref
+/** Ref — documented for Open MAGO Kit API/type reference. */
 export type Ref = Integration.Ref
 
 type Entry = {
@@ -159,6 +207,7 @@ type Data = {
   integrations: Map<ID, Entry>
 }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export type Editor = {
   list: () => readonly Types.DeepMutable<Ref>[]
   get: (id: ID) => Types.DeepMutable<Ref> | undefined
@@ -171,6 +220,7 @@ export type Editor = {
   }
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   /** Revision of integration definitions; credential values remain owned by Credential. */
   readonly revision: () => number
@@ -260,6 +310,7 @@ export interface Interface extends State.Transformable<Editor> {
   }
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Integration") {}
 
 const attemptLifetime = Duration.toMillis(Duration.minutes(10))
@@ -862,6 +913,7 @@ const answerError = (form: ReadonlyArray<Form.Field> | undefined, answer: Form.A
   if (method && Object.keys(answer).length > 0) return `${method} method does not accept a form answer`
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

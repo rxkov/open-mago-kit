@@ -1,7 +1,14 @@
+/**
+ * @file packages/app/src/session/commands/export.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo, SessionMessageInfo } from "@opencode/client/promise"
 import type { ServerApi } from "@/runtime/server/api"
 import type { Platform } from "@/runtime/platform/platform"
 
+/** SessionExportData — documented for Open MAGO Kit API/type reference. */
 export type SessionExportData = {
   info: SessionInfo
   messages: SessionMessageInfo[]
@@ -10,6 +17,7 @@ export type SessionExportData = {
 /** Bounds each request rather than the whole export, so a long history with large media still exports. */
 export const EXPORT_REQUEST_TIMEOUT_MS = 60_000
 
+/** fetchSessionExport — documented for Open MAGO Kit API/type reference. */
 export async function fetchSessionExport(input: {
   sessionID: string
   api: Pick<ServerApi, "session" | "message">
@@ -49,6 +57,7 @@ export async function fetchSessionExport(input: {
   }
 }
 
+/** sessionExportFilename — documented for Open MAGO Kit API/type reference. */
 export function sessionExportFilename(session: { id: string; title?: string; slug?: string }) {
   const name = session.title || session.slug || session.id
 
@@ -61,6 +70,7 @@ export function sessionExportFilename(session: { id: string; title?: string; slu
   return `${clean || session.id}.json`
 }
 
+/** downloadSessionExport — documented for Open MAGO Kit API/type reference. */
 export function downloadSessionExport(filename: string, data: SessionExportData) {
   const json = JSON.stringify(data, null, 2)
   const blob = new Blob([json], { type: "application/json" })
@@ -74,6 +84,7 @@ export function downloadSessionExport(filename: string, data: SessionExportData)
   URL.revokeObjectURL(url)
 }
 
+/** saveSessionExport — documented for Open MAGO Kit API/type reference. */
 export async function saveSessionExport(
   filename: string,
   data: SessionExportData,

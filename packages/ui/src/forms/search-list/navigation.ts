@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/forms/search-list/navigation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type SearchListMove = "next" | "previous" | "nextSection" | "previousSection" | "first" | "last"
 
 /** The move a key asks of a search list, or nothing when the key belongs to the input. */

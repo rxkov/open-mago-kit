@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/cloudflare-ai-gateway.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Config, Redacted } from "effect"
 import type { ProviderPackage } from "../provider-package.js"
 import { CloudflareRunDecisions } from "../protocols/cloudflare-run-decisions.js"
@@ -9,7 +15,9 @@ import { encodeJson } from "../utils/json.js"
 import type { OpenAIProviderOptionsInput } from "./openai-options.js"
 import { CloudflareShared } from "./cloudflare-shared.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("cloudflare-ai-gateway")
+/** authEnvVars — documented for Open MAGO Kit API/type reference. */
 export const authEnvVars = ["CLOUDFLARE_API_TOKEN", "CF_AIG_TOKEN"] as const
 
 type GatewayURL = AtLeastOne<{
@@ -26,6 +34,7 @@ type GatewayOptions = {
   readonly collectLog?: boolean
 }
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = GatewayURL &
   GatewayOptions &
   Omit<RequestOptions, "providerOptions"> &
@@ -34,6 +43,7 @@ export type Config = GatewayURL &
     readonly providerOptions?: OpenAIProviderOptionsInput
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = ProviderPackage.Settings &
   OpenAIProviderOptionsInput &
   GatewayURL &
@@ -42,6 +52,7 @@ export type Settings = ProviderPackage.Settings &
     readonly gatewayApiKey?: string
   }
 
+/** baseURL — documented for Open MAGO Kit API/type reference. */
 export const baseURL = (input: GatewayURL) => CloudflareShared.baseURL(input, id, "CloudflareAIGateway")
 
 /** The Run API (`/ai/run`) next to the OpenAI-compatible `/ai/v1` base. */
@@ -54,24 +65,28 @@ const passthroughURL = (input: GatewayURL & GatewayOptions, provider: "anthropic
 
 const gatewayId = (input: GatewayOptions) => input.gatewayId?.trim() || "default"
 
+/** responsesRoute — documented for Open MAGO Kit API/type reference. */
 export const responsesRoute = OpenAIResponses.route.with({
   id: "cloudflare-ai-gateway-responses",
   provider: id,
   endpoint: { baseURL: undefined },
 })
 
+/** messagesRoute — documented for Open MAGO Kit API/type reference. */
 export const messagesRoute = AnthropicMessages.route.with({
   id: "cloudflare-ai-gateway-messages",
   provider: id,
   endpoint: { baseURL: undefined },
 })
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export const route = OpenAIChat.route.with({
   id: "cloudflare-ai-gateway-chat",
   provider: id,
   endpoint: { baseURL: undefined },
 })
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [responsesRoute, messagesRoute, route]
 
 const credential = (input: Config, apply: (credential: Auth.Credential) => Auth.Definition) =>
@@ -90,6 +105,7 @@ const headers = (input: Config) => ({
   ...input.headers,
 })
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config) => {
   const custom = "auth" in input && input.auth ? input.auth : undefined
   const rest = {
@@ -149,16 +165,22 @@ export const configure = (input: Config) => {
   }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = { id, configure }
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, OpenAIProviderOptionsInput> = (modelID, settings) =>
   configure(config(settings)).model(modelID)
+/** chat — documented for Open MAGO Kit API/type reference. */
 export const chat: ProviderPackage.Model<Settings, OpenAIProviderOptionsInput> = (modelID, settings) =>
   configure(config(settings)).chat(modelID)
+/** responses — documented for Open MAGO Kit API/type reference. */
 export const responses: ProviderPackage.Model<Settings, OpenAIProviderOptionsInput> = (modelID, settings) =>
   configure(config(settings)).responses(modelID)
+/** messages — documented for Open MAGO Kit API/type reference. */
 export const messages: ProviderPackage.Model<Settings, OpenAIProviderOptionsInput> = (modelID, settings) =>
   configure(config(settings)).messages(modelID)
+/** decisionModel — documented for Open MAGO Kit API/type reference. */
 export const decisionModel = (modelID: string, settings: Settings) => {
   const input = config(settings)
   return configure(input).decision(modelID, input.providerOptions)

@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/domain/inference.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Resource } from "../resource"
 import type { R2SqlData } from "../r2-sql"
 import type { CatalogIdentity } from "./catalog-identity"
@@ -26,13 +32,16 @@ import {
   type StatGrain,
 } from "./stat"
 
+/** StatDimension — documented for Open MAGO Kit API/type reference. */
 export type StatDimension = "model" | "provider" | "geo" | "geo_model"
+/** StatsQuerySource — documented for Open MAGO Kit API/type reference. */
 export type StatsQuerySource = {
   namespace: string
   table: string
   dataset: string
   hiddenModels?: readonly string[]
 }
+/** RetentionQuery — documented for Open MAGO Kit API/type reference. */
 export type RetentionQuery = { cohortDates: string[]; query: string }
 type StatsQueryFamily = "usage" | "geo"
 
@@ -48,9 +57,12 @@ const GO_PRODUCTS = ["go", "go-plus", "go-teams"]
 // and carry no usage. Counting them would publish any requested model name as a stats page.
 const ROUTED_ONLY = "attempts > 0"
 
+/** StatPeriod — documented for Open MAGO Kit API/type reference. */
 export type StatPeriod = { grain: StatGrain; key: string; start: Date; end: Date }
+/** RetentionPeriod — documented for Open MAGO Kit API/type reference. */
 export type RetentionPeriod = { start: Date; end: Date; returnStart: Date; returnEnd: Date }
 
+/** buildStatsQueries — documented for Open MAGO Kit API/type reference. */
 export function buildStatsQueries(
   periodStart: Date,
   periodEnd: Date,
@@ -63,11 +75,13 @@ export function buildStatsQueries(
 // R2 SQL results are cursor-paginated after aggregation. Separate usage and geo
 // queries per day/week avoid combining costly distinct user/session aggregates
 // with the high-cardinality geo dimensions.
+/** buildPeriodStatsQueries — documented for Open MAGO Kit API/type reference. */
 export function buildPeriodStatsQueries(period: StatPeriod, input?: StatsQuerySource, catalog?: CatalogIdentity) {
   const source = input ?? defaultSource()
   return [buildStatsQuery(period, source, "usage", catalog), buildStatsQuery(period, source, "geo", catalog)]
 }
 
+/** buildRetentionQueries — documented for Open MAGO Kit API/type reference. */
 export function buildRetentionQueries(
   periodStart: Date,
   periodEnd: Date,
@@ -79,6 +93,7 @@ export function buildRetentionQueries(
 
 // Bound the user-level joins to one activity week and its return week.
 // Combining the entire display window makes full syncs much more expensive.
+/** buildPeriodRetentionQuery — documented for Open MAGO Kit API/type reference. */
 export function buildPeriodRetentionQuery(
   period: RetentionPeriod,
   input?: StatsQuerySource,
@@ -366,6 +381,7 @@ GROUP BY GROUPING SETS (
 `
 }
 
+/** toModelAggregate — documented for Open MAGO Kit API/type reference. */
 export function toModelAggregate(data: R2SqlData, catalog?: CatalogIdentity): ModelStatAggregate[] {
   const model = statModel(data.model, data.provider_model)
   const provider = catalog ? data.provider || "unknown" : statProvider(model, data.provider_model, data.provider)
@@ -376,6 +392,7 @@ export function toModelAggregate(data: R2SqlData, catalog?: CatalogIdentity): Mo
   ])
 }
 
+/** toProviderAggregate — documented for Open MAGO Kit API/type reference. */
 export function toProviderAggregate(data: R2SqlData, catalog?: CatalogIdentity): ProviderStatAggregate[] {
   return toStatBaseAggregate(data).flatMap((base) => [
     {
@@ -385,6 +402,7 @@ export function toProviderAggregate(data: R2SqlData, catalog?: CatalogIdentity):
   ])
 }
 
+/** toGeoAggregate — documented for Open MAGO Kit API/type reference. */
 export function toGeoAggregate(data: R2SqlData, catalog?: CatalogIdentity): GeoStatAggregate[] {
   return toStatBaseAggregate(data).flatMap((base) => [
     {
@@ -397,6 +415,7 @@ export function toGeoAggregate(data: R2SqlData, catalog?: CatalogIdentity): GeoS
   ])
 }
 
+/** toRetentionAggregate — documented for Open MAGO Kit API/type reference. */
 export function toRetentionAggregate(data: R2SqlData, catalog?: CatalogIdentity): RetentionStatAggregate[] {
   if (!data.cohort_date || !data.model) return []
   return [
@@ -470,6 +489,7 @@ function sqlIdentifier(value: string) {
   return `"${value.replace(/"/g, '""')}"`
 }
 
+/** hiddenStatModels — documented for Open MAGO Kit API/type reference. */
 export function hiddenStatModels() {
   return Resource.DataHiddenModels.value
     .split(",")
@@ -485,6 +505,7 @@ function sqlString(value: string) {
   return `'${value.replace(/'/g, "''")}'`
 }
 
+/** statPeriods — documented for Open MAGO Kit API/type reference. */
 export function statPeriods(periodStart: Date, periodEnd: Date) {
   return [...grainPeriods("week", periodStart, periodEnd), ...grainPeriods("day", periodStart, periodEnd)]
 }
@@ -504,6 +525,7 @@ function grainPeriods(grain: StatGrain, periodStart: Date, periodEnd: Date): Sta
   })
 }
 
+/** retentionPeriods — documented for Open MAGO Kit API/type reference. */
 export function retentionPeriods(periodStart: Date, periodEnd: Date): RetentionPeriod[] {
   const first = startOfIsoWeek(periodStart)
   const completeEnd = startOfIsoWeek(periodEnd)

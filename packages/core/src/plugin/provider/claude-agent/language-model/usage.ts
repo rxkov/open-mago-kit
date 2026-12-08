@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/language-model/usage.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ClaudeUsage from "./usage.js"
 
 import type { LanguageModelV3Usage } from "@ai-sdk/provider"
@@ -10,6 +16,7 @@ interface Usage {
   readonly output_tokens_details?: { readonly thinking_tokens?: number } | null
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make() {
   const messages = new Map<string, { input: number; read: number; write: number; output: number; reasoning: number }>()
   let last: string | undefined

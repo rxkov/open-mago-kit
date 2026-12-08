@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/og/worker.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The private OG Worker (services/data/og.config.ts). The data Worker posts a card to it over a Service Binding and gets a
 // PNG back. It is its own Worker so the data Worker doesn't load its Wasm engines and fonts.
 // script/build-og-worker.ts bundles it and writes the modules imported here next to it.

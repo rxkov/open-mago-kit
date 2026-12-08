@@ -1,9 +1,16 @@
+/**
+ * @file packages/gui-plugins/src/browser/system-media.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import electron from "electron"
 
 // The system's privacy setting for the camera and microphone, and the one place the pane asks the system for them.
 // Pages never reach the system before the user allowed the site in the bar: `deviceStep` decides each step from the
 // site's answer and this setting, and `createSystemMedia` is the only code that calls the system.
 
+/** MediaDevice — documented for Open MAGO Kit API/type reference. */
 export type MediaDevice = "camera" | "microphone"
 
 /** What the system lets this app do with a device: use it, ask the user first (macOS only), or nothing. */
@@ -56,6 +63,7 @@ export function deviceStep(input: {
   return "grant" as const
 }
 
+/** SystemMedia — documented for Open MAGO Kit API/type reference. */
 export type SystemMedia = ReturnType<typeof createSystemMedia>
 
 /**

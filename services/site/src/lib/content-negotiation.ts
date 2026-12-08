@@ -1,4 +1,11 @@
+/**
+ * @file services/site/src/lib/content-negotiation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Shared by the console proxy and the stats app so both agree on which requests get Markdown.
+/** prefersMarkdown — documented for Open MAGO Kit API/type reference. */
 export function prefersMarkdown(accept: string | null | undefined) {
   if (!accept) return false
   const weights = new Map(

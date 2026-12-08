@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/range.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ByteRange from "./range"
 
 /** A single `bytes=` range of a `size`-byte body, inclusive. Undefined serves the whole body. */

@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/session/commands/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // --- Session commands: /compact and opening the /fork, /open and /mcp dialogs ---
 
 // A dialog's chunk that has not loaded by then is reported as a failed request.
+/** SESSION_DIALOG_LOAD_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const SESSION_DIALOG_LOAD_TIMEOUT_MS = 15_000
 
 /** The lazily loaded dialogs: the /fork picker, the /open file palette and the /mcp list. */
@@ -27,6 +34,7 @@ export type SessionCommandsState =
     }
   | { readonly status: "disposed" }
 
+/** SessionCommandsEvent — documented for Open MAGO Kit API/type reference. */
 export type SessionCommandsEvent =
   | { readonly type: "compact.requested"; readonly sessionID: string }
   | { readonly type: "compact.succeeded"; readonly attempt: number; readonly sessionID: string }
@@ -38,6 +46,7 @@ export type SessionCommandsEvent =
   | { readonly type: "session.changed"; readonly sessionKey: string }
   | { readonly type: "disposed" }
 
+/** SessionCommandsEffect — documented for Open MAGO Kit API/type reference. */
 export type SessionCommandsEffect =
   | { readonly type: "compact.run"; readonly attempt: number; readonly sessionID: string }
   | {
@@ -51,15 +60,18 @@ export type SessionCommandsEffect =
   | { readonly type: "dialog.show"; readonly kind: SessionDialogKind }
   | { readonly type: "toast.request-failed"; readonly cause: unknown }
 
+/** SessionCommandsTransition — documented for Open MAGO Kit API/type reference. */
 export type SessionCommandsTransition = {
   readonly state: SessionCommandsState
   readonly effects: readonly SessionCommandsEffect[]
 }
 
+/** createSessionCommandsState — documented for Open MAGO Kit API/type reference. */
 export function createSessionCommandsState(): SessionCommandsState {
   return { status: "active", issued: 0, compacting: {}, dialog: { status: "closed" } }
 }
 
+/** transitionSessionCommands — documented for Open MAGO Kit API/type reference. */
 export function transitionSessionCommands(
   state: SessionCommandsState,
   event: SessionCommandsEvent,
@@ -134,6 +146,7 @@ export function transitionSessionCommands(
 // --- ⌘W after the side panel empties ---
 
 // How long ⌘W must rest after the side panel closes before it closes the session tab.
+/** CLOSE_TAB_GUARD_QUIET_MS — documented for Open MAGO Kit API/type reference. */
 export const CLOSE_TAB_GUARD_QUIET_MS = 500
 
 /**
@@ -153,6 +166,7 @@ export type CloseTabGuardState =
     }
   | { readonly status: "disposed" }
 
+/** CloseTabGuardEvent — documented for Open MAGO Kit API/type reference. */
 export type CloseTabGuardEvent =
   | {
       readonly type: "close.completed"
@@ -169,17 +183,20 @@ export type CloseTabGuardEvent =
   | { readonly type: "layout.synced"; readonly tabKey: string | undefined; readonly sideOpened: boolean }
   | { readonly type: "disposed" }
 
+/** CloseTabGuardEffect — documented for Open MAGO Kit API/type reference. */
 export type CloseTabGuardEffect =
   | { readonly type: "settle.schedule"; readonly attempt: number }
   | { readonly type: "settle.cancel" }
   | { readonly type: "quiet.schedule"; readonly attempt: number; readonly timeoutMs: number }
   | { readonly type: "quiet.cancel" }
 
+/** CloseTabGuardTransition — documented for Open MAGO Kit API/type reference. */
 export type CloseTabGuardTransition = {
   readonly state: CloseTabGuardState
   readonly effects: readonly CloseTabGuardEffect[]
 }
 
+/** createCloseTabGuardState — documented for Open MAGO Kit API/type reference. */
 export function createCloseTabGuardState(): CloseTabGuardState {
   return { status: "disarmed", issued: 0 }
 }
@@ -188,6 +205,7 @@ const MODIFIER_KEYS = new Set(["Meta", "Control", "Shift", "Alt"])
 
 const NO_GUARD_EFFECTS: readonly CloseTabGuardEffect[] = []
 
+/** transitionCloseTabGuard — documented for Open MAGO Kit API/type reference. */
 export function transitionCloseTabGuard(state: CloseTabGuardState, event: CloseTabGuardEvent): CloseTabGuardTransition {
   if (state.status === "disposed") return { state, effects: NO_GUARD_EFFECTS }
 

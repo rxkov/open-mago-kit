@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/history/match.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { markMatches, parseQuery } from "./match"
 import { MAX_TITLE_LENGTH, MAX_URL_LENGTH, pageKey, pageTitle } from "./page"

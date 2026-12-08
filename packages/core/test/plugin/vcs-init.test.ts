@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/vcs-init.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Plugin } from "@opencode/plugin"
 import type { VcsDefinition } from "@opencode/plugin/effect/vcs"

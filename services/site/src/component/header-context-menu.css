@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/header-context-menu.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 .context-menu {
   position: fixed;
   z-index: 1000;

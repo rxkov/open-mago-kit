@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/route.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Navigate, useSearchParams } from "@solidjs/router"
 import { createMemo, ErrorBoundary, Show, type ParentProps } from "solid-js"
 import { CommentsProvider } from "@/composer/comments"
@@ -16,6 +22,7 @@ import { ServerSignedOutPanel, ServerUnavailablePanel } from "@/session/server-u
 import { ErrorPage } from "@/shell/errors/error"
 import { SessionPanelFrame, SessionRouteFrame } from "@/session/session-frame"
 
+/** DraftRoute — documented for Open MAGO Kit API/type reference. */
 export function DraftRoute() {
   const [search] = useSearchParams<{ draftId?: string }>()
   const tabs = useTabs()

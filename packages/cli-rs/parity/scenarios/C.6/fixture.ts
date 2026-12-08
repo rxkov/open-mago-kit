@@ -1,7 +1,14 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.6/fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // MCP servers and routes the C.6 (`mcp`) scenarios share; the integrations are C.5's.
 import type { Route } from "../../lib/fake-server"
 import { location } from "../C.5/fixture"
 
+/** servers — documented for Open MAGO Kit API/type reference. */
 export const servers = [
   { name: "linear", status: { status: "needs_auth", error: "Unauthorized" }, integrationID: "mcp-linear" },
   { name: "github", status: { status: "connected" }, integrationID: "mcp-github" },
@@ -11,11 +18,13 @@ export const servers = [
   { name: "slow", status: { status: "pending" } },
 ]
 
+/** mcpRoute — documented for Open MAGO Kit API/type reference. */
 export function mcpRoute(data: unknown[] = servers): Route {
   return { path: "/api/mcp", json: { location, data } }
 }
 
 // A project config with comments and a server already in place, as people write them.
+/** commented — documented for Open MAGO Kit API/type reference. */
 export const commented = `{
   // Project config
   "$schema": "https://opencode.ai/config.json",

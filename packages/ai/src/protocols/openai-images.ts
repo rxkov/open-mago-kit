@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/openai-images.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema, SchemaGetter, Stream } from "effect"
 import {
   ImageFinishEvent,
@@ -18,8 +24,11 @@ import { ImageSizing } from "./utils/image-sizing.js"
 import { MediaInput } from "./utils/media-input.js"
 
 const route = MediaProtocol.identity({ id: "openai-images", name: "OpenAI Images", provider: "openai" })
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.openai.com/v1"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/images/generations"
+/** EDIT_PATH — documented for Open MAGO Kit API/type reference. */
 export const EDIT_PATH = "/images/edits"
 
 // ---------------------------------------------------------------------------
@@ -41,6 +50,7 @@ export type OpenAIImageOptions = {
   readonly partialImages?: number
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = ImageRequest<ImageModel<OpenAIImageOptions>>
 
 // ---------------------------------------------------------------------------
@@ -407,6 +417,7 @@ const makeProtocol = (options: Options) =>
     finish,
   })
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = makeProtocol({ sizing: pixelSize, imageInput: "edits" })
 
 /**
@@ -435,6 +446,7 @@ export const model = (
   )
 }
 
+/** OpenAIImages — documented for Open MAGO Kit API/type reference. */
 export const OpenAIImages = {
   protocol,
   model,

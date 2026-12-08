@@ -1,8 +1,15 @@
+/**
+ * @file packages/gui-plugins/src/ssh/main-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SshConfig, SshError, SshHttp, SshItem, SshPrompt, SshStart } from "./contract"
 
 /** Failures in a row after which main stops reconnecting a saved server by itself. */
 export const SSH_RETRY_LIMIT = 5
 
+/** SSH_RETRY_DELAY_MS — documented for Open MAGO Kit API/type reference. */
 export const SSH_RETRY_DELAY_MS = 3_000
 
 /** Where a saved server returns when the window that started an attempt cancels it. */
@@ -46,6 +53,7 @@ export type SshServerPhase =
       readonly retry?: { readonly attempt: number }
     }
 
+/** SshServerRecord — documented for Open MAGO Kit API/type reference. */
 export type SshServerRecord = {
   readonly config: SshConfig
   /** The config last saved; a saved server keeps it while an attempt tries another target or name. */
@@ -63,6 +71,7 @@ export type SshMainState = {
   readonly servers: readonly SshServerRecord[]
 }
 
+/** SshMainEvent — documented for Open MAGO Kit API/type reference. */
 export type SshMainEvent =
   | { readonly type: "start"; readonly request: SshStart; readonly owner?: number }
   | {
@@ -104,6 +113,7 @@ export type SshMainEvent =
   | { readonly type: "window.detached"; readonly owner: number }
   | { readonly type: "close" }
 
+/** SshMainEffect — documented for Open MAGO Kit API/type reference. */
 export type SshMainEffect =
   | {
       readonly type: "attempt.start"
@@ -126,6 +136,7 @@ export type SshMainEffect =
   | { readonly type: "waiters.resolve"; readonly waiters: readonly number[]; readonly http: SshHttp | null }
   | { readonly type: "configs.save"; readonly configs: readonly SshConfig[] }
 
+/** SshMainTransition — documented for Open MAGO Kit API/type reference. */
 export type SshMainTransition = {
   readonly state: SshMainState
   readonly effects: readonly SshMainEffect[]
@@ -135,6 +146,7 @@ type Active = Extract<SshServerPhase, { status: "connecting" | "authenticating" 
 
 const DISCONNECTED: SshServerPhase = { status: "disconnected" }
 
+/** createSshMainState — documented for Open MAGO Kit API/type reference. */
 export function createSshMainState(configs: readonly SshConfig[]): SshMainState {
   return {
     status: "open",
@@ -143,6 +155,7 @@ export function createSshMainState(configs: readonly SshConfig[]): SshMainState 
   }
 }
 
+/** transitionSshMain — documented for Open MAGO Kit API/type reference. */
 export function transitionSshMain(state: SshMainState, event: SshMainEvent): SshMainTransition {
   if (state.status === "closed") {
     if (event.type === "resolve.requested") return { state, effects: [resolved([event.waiter], null)] }

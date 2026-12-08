@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/overlays/mcp-sign-in/mcp-sign-in.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, onCleanup, onMount, untrack } from "solid-js"
 import {
   selectMcpSignInView,
@@ -8,6 +14,7 @@ import {
   type McpSignInEvent,
 } from "./machine"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { McpSignInAttemptStatus, McpSignInFailure, McpSignInView } from "./machine"
 
 /** The server and host calls of one MCP sign-in; the app and the details plugin bind them to their own SDK. */

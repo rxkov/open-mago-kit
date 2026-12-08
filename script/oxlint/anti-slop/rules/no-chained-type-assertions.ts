@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/rules/no-chained-type-assertions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineRule } from "@oxlint/plugins";
 import type { ESTree } from "@oxlint/plugins";
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.19a/failed-toast-other.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A failed execution of a session that is not open shows the error toast with an "Open" action (F09, the plugin
 // toast's `sessionID`), here on home.
 import { defineApp, HOME_PLACEHOLDER } from "../../lib/app"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/spinner-radar.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { spinnerCss } from "../../script/generate-spinner"
 import { radarDots, radarOpacity } from "./spinner-radar"

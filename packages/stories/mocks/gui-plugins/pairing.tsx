@@ -1,3 +1,9 @@
+/**
+ * @file packages/stories/mocks/gui-plugins/pairing.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useDialog } from "@opencode/ui/context/dialog"
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query"
 import type { JSX } from "solid-js"
@@ -9,6 +15,7 @@ import type { PairingServer } from "../../../gui-plugins/src/pairing/page"
 // The pairing page renders inside the app's settings page, which brings these styles.
 import "@/settings/settings.css"
 
+/** pairingResponses — documented for Open MAGO Kit API/type reference. */
 export const pairingResponses = [
   "Normal",
   "Remote read fails",

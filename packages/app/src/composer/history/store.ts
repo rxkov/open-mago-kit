@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/history/store.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type SetStoreFunction, type Store } from "solid-js/store"
 import type { Prompt } from "@/composer/state"
 import { Persist, persisted } from "@/runtime/persistence/storage"
@@ -11,6 +17,7 @@ import {
 import { clonePrompt } from "../prompt-parts"
 import { PromptHistoryState } from "../schema"
 
+/** ComposerHistoryStore — documented for Open MAGO Kit API/type reference. */
 export type ComposerHistoryStore = {
   entries: (mode: "normal" | "shell") => PromptHistoryStoredEntry[]
   add: (prompt: Prompt, mode: "normal" | "shell", comments: PromptHistoryComment[]) => void
@@ -46,6 +53,7 @@ function createComposerHistoryStore(
   }
 }
 
+/** createComposerHistory — documented for Open MAGO Kit API/type reference. */
 export function createComposerHistory() {
   const [normal, setNormal, normalInit] = persisted(
     Persist.prompt(Persist.global("prompt-history")),

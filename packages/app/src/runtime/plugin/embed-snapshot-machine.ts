@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/embed-snapshot-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long a still of a covered embed may take before the native view hides over the box background instead. */
 export const SNAPSHOT_CAPTURE_TIMEOUT_MS = 5_000
 
@@ -40,6 +46,7 @@ export type EmbedSnapshotState =
     }
   | { readonly status: "disposed" }
 
+/** EmbedSnapshotEvent — documented for Open MAGO Kit API/type reference. */
 export type EmbedSnapshotEvent =
   | {
       readonly type: "sync"
@@ -58,6 +65,7 @@ export type EmbedSnapshotEvent =
   | { readonly type: "thaw.settled"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** EmbedSnapshotEffect — documented for Open MAGO Kit API/type reference. */
 export type EmbedSnapshotEffect =
   | { readonly type: "capture"; readonly attempt: number; readonly id: string }
   | { readonly type: "capture-timer.start"; readonly attempt: number; readonly delayMs: number }
@@ -70,6 +78,7 @@ export type EmbedSnapshotEffect =
   /** Measure again, so the native view's visibility follows the new state. */
   | { readonly type: "layout.schedule" }
 
+/** EmbedSnapshotTransition — documented for Open MAGO Kit API/type reference. */
 export type EmbedSnapshotTransition = {
   readonly state: EmbedSnapshotState
   readonly effects: readonly EmbedSnapshotEffect[]
@@ -77,8 +86,10 @@ export type EmbedSnapshotTransition = {
 
 type ActiveSnapshot = Exclude<EmbedSnapshotState, { readonly status: "live" | "disposed" }>
 
+/** INITIAL_SNAPSHOT_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_SNAPSHOT_STATE: EmbedSnapshotState = Object.freeze({ status: "live", issued: 0 })
 
+/** DISPOSED_SNAPSHOT_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_SNAPSHOT_STATE: EmbedSnapshotState = Object.freeze({ status: "disposed" })
 
 const EMPTY_EFFECTS: readonly EmbedSnapshotEffect[] = Object.freeze([])
@@ -87,6 +98,7 @@ const LAYOUT: readonly EmbedSnapshotEffect[] = Object.freeze([{ type: "layout.sc
 
 const THAW_STOP: readonly EmbedSnapshotEffect[] = Object.freeze([{ type: "thaw-timer.stop" }])
 
+/** transitionEmbedSnapshot — documented for Open MAGO Kit API/type reference. */
 export function transitionEmbedSnapshot(state: EmbedSnapshotState, event: EmbedSnapshotEvent): EmbedSnapshotTransition {
   // A capture that settles after its attempt ended still owns its URL.
   if (event.type === "capture.settled" && (state.status !== "capturing" || state.attempt !== event.attempt))

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/verbosity.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as VerbosityPlugin from "./verbosity.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -19,6 +25,7 @@ const gateways = new Set([
   Provider.aisdk("@ai-sdk/gateway"),
 ])
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.prompt.verbosity",
   effect: Effect.fn("VerbosityPlugin")(function* (ctx) {

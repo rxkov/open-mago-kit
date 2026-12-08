@@ -1,26 +1,41 @@
+/**
+ * @file packages/ui/src/context/i18n.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createContext, useContext, type Accessor, type ParentProps } from "solid-js"
 import { I18nProvider } from "@kobalte/core/i18n"
 import { dict as en } from "../i18n/en"
 import type { Key, LocaleKey, PluralCategory, PluralKey, PluralLookupKey } from "../i18n/en"
 
+/** UiI18nKey — documented for Open MAGO Kit API/type reference. */
 export type UiI18nKey = Key
 
+/** UiI18nPluralKey — documented for Open MAGO Kit API/type reference. */
 export type UiI18nPluralKey = PluralKey
 
+/** UiPluralCategory — documented for Open MAGO Kit API/type reference. */
 export type UiPluralCategory = PluralCategory
 
+/** UiI18nPluralLookupKey — documented for Open MAGO Kit API/type reference. */
 export type UiI18nPluralLookupKey = PluralLookupKey
 
+/** UiI18nLocaleKey — documented for Open MAGO Kit API/type reference. */
 export type UiI18nLocaleKey = LocaleKey
 
 type UiTranslationKey<Value extends string> = Value extends UiI18nPluralLookupKey ? never : Value
 
+/** UiI18nOrdinaryKey — documented for Open MAGO Kit API/type reference. */
 export type UiI18nOrdinaryKey = UiTranslationKey<UiI18nKey>
 
+/** UiI18nParams — documented for Open MAGO Kit API/type reference. */
 export type UiI18nParams = Record<string, string | number | boolean>
 
+/** UiTranslate — documented for Open MAGO Kit API/type reference. */
 export type UiTranslate = <Value extends string>(key: UiTranslationKey<Value>, params?: UiI18nParams) => string
 
+/** UiI18nSource — documented for Open MAGO Kit API/type reference. */
 export type UiI18nSource = {
   locale: Accessor<string>
   layoutLocale?: Accessor<string>
@@ -29,6 +44,7 @@ export type UiI18nSource = {
   pluralForm?: (key: UiI18nPluralKey, category: UiPluralCategory, params?: UiI18nParams) => string
 }
 
+/** UiI18n — documented for Open MAGO Kit API/type reference. */
 export type UiI18n = UiI18nSource & {
   /** Preserve runtime-generated English copy while using the keyed dictionary for every other locale. */
   tDynamic: (key: UiI18nOrdinaryKey, source: string, params?: UiI18nParams) => string
@@ -38,6 +54,7 @@ export type UiI18n = UiI18nSource & {
 
 const rules = new Map<string, Intl.PluralRules>()
 
+/** pluralCategory — documented for Open MAGO Kit API/type reference. */
 export function pluralCategory(locale: string, count: number): UiPluralCategory {
   const cached = rules.get(locale)
 
@@ -50,11 +67,13 @@ export function pluralCategory(locale: string, count: number): UiPluralCategory 
   return next.select(count)
 }
 
+/** pluralKey — documented for Open MAGO Kit API/type reference. */
 export function pluralKey(key: UiI18nPluralKey, category: UiPluralCategory) {
   // SAFETY: `PluralKey` names a base whose `.one`/`.other` forms exist, so `${key}.${category}` is a lookup key.
   return `${key}.${category}` as UiI18nPluralLookupKey
 }
 
+/** localizedListSeparator — documented for Open MAGO Kit API/type reference. */
 export function localizedListSeparator(locale: string, index: number, count: number) {
   if (index <= 0 || index >= count) return ""
 
@@ -74,6 +93,7 @@ export function localizedListSeparator(locale: string, index: number, count: num
     .join("")
 }
 
+/** resolveTemplate — documented for Open MAGO Kit API/type reference. */
 export function resolveTemplate(text: string, params?: UiI18nParams) {
   if (!params) return text
 
@@ -85,6 +105,7 @@ export function resolveTemplate(text: string, params?: UiI18nParams) {
   })
 }
 
+/** createUiI18n — documented for Open MAGO Kit API/type reference. */
 export function createUiI18n(source: UiI18nSource): UiI18n {
   return {
     ...source,
@@ -137,8 +158,10 @@ function UiI18nProvider(props: ParentProps<{ value: UiI18nSource }>) {
   )
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { UiI18nProvider as I18nProvider }
 
+/** useI18n — documented for Open MAGO Kit API/type reference. */
 export function useI18n() {
   return useContext(Context)
 }

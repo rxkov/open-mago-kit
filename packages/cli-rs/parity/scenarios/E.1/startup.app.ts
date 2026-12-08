@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.1/startup.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `--session ses_b --fork` (T02): the session is forked, and the fork opens instead of the session.
 import { assistant, defineApp, session, user } from "../../lib/app"
 

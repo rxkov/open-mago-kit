@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/vercel-ai-gateway.recorded.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Effect } from "effect"
 import { ai, LLMClient, LLMEvent } from "../../src/effect.js"

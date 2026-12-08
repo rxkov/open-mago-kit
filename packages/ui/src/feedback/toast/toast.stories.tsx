@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/feedback/toast/toast.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { onCleanup, onMount } from "solid-js"
 import { Toast, showToast, toaster, type ToastRegionProps } from "./toast"
 import { Button } from "@opencode/ui/button"
@@ -45,6 +51,7 @@ export default {
   },
 }
 
+/** AllExamples — documented for Open MAGO Kit API/type reference. */
 export const AllExamples = {
   render: (props: ToastRegionProps) => (
     <div style={{ display: "grid", gap: "12px" }}>
@@ -176,6 +183,7 @@ function StackButton() {
   )
 }
 
+/** Stacked — documented for Open MAGO Kit API/type reference. */
 export const Stacked = {
   render: (props: ToastRegionProps) => (
     <>

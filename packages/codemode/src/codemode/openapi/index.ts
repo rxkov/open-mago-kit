@@ -1,3 +1,9 @@
+/**
+ * @file packages/codemode/src/codemode/openapi/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { HttpClient } from "effect/http"
 import { make, type Tool } from "../tool.js"
 import { invoke } from "./runtime.js"
@@ -19,6 +25,7 @@ import {
 } from "./spec.js"
 import type { Operation, Options, Result, Skipped, Tools } from "./types.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type {
   AuthResolver,
   Credential,

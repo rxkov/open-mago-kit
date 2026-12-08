@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/context/i18n/vi.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "Ngữ cảnh",
   "mobile.title": "Cách sử dụng",

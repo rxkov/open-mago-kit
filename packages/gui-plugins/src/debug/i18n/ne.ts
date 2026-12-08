@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/ne.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "डिबग बार टगल गर्नुहोस्",
   providerAriaLabel: "प्रदायकको कार्यसम्पादन निदान",

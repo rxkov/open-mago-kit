@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/plugin-slot-output.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { createAppFixture } from "./fixture/app"
 import { copyPlugin } from "./fixture/fixture"

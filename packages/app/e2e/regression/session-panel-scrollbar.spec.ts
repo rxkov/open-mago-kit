@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/regression/session-panel-scrollbar.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "@playwright/test"
 import { setupTimeline } from "../utils/timeline"
 

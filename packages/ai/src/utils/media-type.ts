@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/utils/media-type.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 const ascii = (bytes: Uint8Array, start: number, end: number) => String.fromCharCode(...bytes.subarray(start, end))
 
 const startsWith = (bytes: Uint8Array, prefix: ReadonlyArray<number>) =>
@@ -87,6 +93,7 @@ const EXTENSION_ALIASES: Readonly<Record<string, string>> = {
   "audio/x-flac": "flac",
 }
 
+/** mediaTypeExtension — documented for Open MAGO Kit API/type reference. */
 export const mediaTypeExtension = (mediaType: string): string | undefined => {
   const type = mediaType.split(";", 1)[0].trim().toLowerCase()
   return EXTENSION_ALIASES[type] ?? Object.entries(EXTENSIONS).find(([, known]) => known === type)?.[0]

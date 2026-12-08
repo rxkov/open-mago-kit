@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/sanitize.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Schema } from "effect"
 import { ai, type LLMRequest, Message, ToolCallPart, ToolDefinition } from "../src/effect.js"

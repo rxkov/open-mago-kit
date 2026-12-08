@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider-github-copilot.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { App } from "@opencode/core/app"
 import { Agent } from "@opencode/schema/agent"
 import { Session } from "@opencode/core/session"

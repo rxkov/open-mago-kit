@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/docs-samples.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, For, type JSX } from "solid-js"
 import { ogImage } from "~/lib/og"
 import { CodeFrame, CopyButton } from "./code-frame"
@@ -674,8 +680,10 @@ export function DocsSamples(props: {
   )
 }
 
+/** DocsSampleSection — documented for Open MAGO Kit API/type reference. */
 export type DocsSampleSection = (typeof docsSampleSections)[number]
 
+/** docsSampleSections — documented for Open MAGO Kit API/type reference. */
 export const docsSampleSections = [
   {
     id: "typography",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/server/src/sync.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { R2Sql } from "@opencode/data-core/r2-sql"
 import { layer } from "@opencode/data-core/runtime"
 import { syncData } from "@opencode/data-core/stat-sync"

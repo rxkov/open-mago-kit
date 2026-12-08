@@ -1,5 +1,12 @@
+/**
+ * @file packages/ui/src/navigation/tab-state-indicator.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { splitProps, type ComponentProps } from "solid-js"
 
+/** TabStateIndicator — documented for Open MAGO Kit API/type reference. */
 export function TabStateIndicator(props: ComponentProps<"svg">) {
   const [local, rest] = splitProps(props, ["class", "classList", "width", "height"])
 

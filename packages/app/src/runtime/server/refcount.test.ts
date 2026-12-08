@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/refcount.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { createRefCountMap } from "./refcount"

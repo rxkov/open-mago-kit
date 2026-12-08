@@ -1,3 +1,9 @@
+/**
+ * @file packages/http-recorder/test/redaction.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { HttpBody, HttpClientRequest } from "effect/http"
 import { redactedErrorRequest } from "../src/http/recorder"

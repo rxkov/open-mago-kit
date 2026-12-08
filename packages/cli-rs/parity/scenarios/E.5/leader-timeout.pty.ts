@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.5/leader-timeout.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The leader sequence expires `leader.timeout` (2,000 ms by default) after the leader key (`keymap.tsx:137-146`).
 // One second after Ctrl+X, `l` still completes `session.list` (<leader>l); past the timeout, `l` is typed into the
 // prompt. `settle` waits at least that long, so the first wait stays under the timeout and the second goes past it.

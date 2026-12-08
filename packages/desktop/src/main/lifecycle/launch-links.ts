@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/lifecycle/launch-links.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { app } from "electron"
 import type { Event } from "electron"
 
@@ -11,6 +17,7 @@ const early = (event: Event, url: string) => {
   pending.push(url)
 }
 
+/** captureLaunchLinks — documented for Open MAGO Kit API/type reference. */
 export function captureLaunchLinks() {
   pending.push(...deepLinkArguments(process.argv))
   app.on("open-url", early)
@@ -23,6 +30,7 @@ export function takeLaunchLinks() {
   return pending.splice(0)
 }
 
+/** deepLinkArguments — documented for Open MAGO Kit API/type reference. */
 export function deepLinkArguments(argv: readonly string[]) {
   return argv.filter((arg) => arg.startsWith("opencode://"))
 }

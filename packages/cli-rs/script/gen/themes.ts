@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/gen/themes.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Writes crates/ui/src/theme/generated/themes.json: every built-in theme as the V2 document the TypeScript TUI
 // resolves under the `new-designs` experiment, so the Rust resolver starts from the same documents. V1 themes are
 // migrated here, once per migration: `mini` is the `migrateV1` document, as mini parses without the experiment.

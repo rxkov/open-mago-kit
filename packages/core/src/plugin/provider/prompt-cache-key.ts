@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/prompt-cache-key.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { define } from "@opencode/plugin/effect/plugin"
 
@@ -21,6 +27,7 @@ const providerIDs = [
   "venice",
 ] as const
 
+/** PromptCacheKeyPlugin — documented for Open MAGO Kit API/type reference. */
 export const PromptCacheKeyPlugin = define({
   id: "opencode.provider.prompt-cache-key",
   effect: Effect.fn(function* (ctx) {

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/transfer.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { z } from "zod"
 
 /** The Settings › Export format. Every setting is included, defaults too, so an import restores it exactly. */

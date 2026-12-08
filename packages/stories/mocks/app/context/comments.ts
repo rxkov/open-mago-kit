@@ -1,3 +1,9 @@
+/**
+ * @file packages/stories/mocks/app/context/comments.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 
 type Comment = {
@@ -12,6 +18,7 @@ const [list, setList] = createSignal<Comment[]>([])
 const [focus, setFocus] = createSignal<{ file: string; id: string } | null>(null)
 const [active, setActive] = createSignal<{ file: string; id: string } | null>(null)
 
+/** useComments — documented for Open MAGO Kit API/type reference. */
 export function useComments() {
   return {
     all: list,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/persistent-pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { PersistentPty } from "@opencode/schema/persistent-pty"
 import { Pty } from "@opencode/schema/pty"
 import { PtyTicket } from "@opencode/schema/pty-ticket"
@@ -13,12 +19,15 @@ import {
 } from "../errors.js"
 import { PTY_CONNECT_TICKET_QUERY, PTY_CONNECT_TOKEN_HEADER, PTY_CONNECT_TOKEN_HEADER_VALUE } from "./pty.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { PTY_CONNECT_TICKET_QUERY, PTY_CONNECT_TOKEN_HEADER, PTY_CONNECT_TOKEN_HEADER_VALUE }
 
+/** PERSISTENT_PTY_CONNECT_PATH — documented for Open MAGO Kit API/type reference. */
 export const PERSISTENT_PTY_CONNECT_PATH = "/api/experimental/persistent-pty/:ptyID/connect"
 
 const PERSISTENT_PTY_CONNECT_URL = /^\/api\/experimental\/persistent-pty\/[^/]+\/connect$/
 
+/** hasPersistentPtyConnectTicketURL — documented for Open MAGO Kit API/type reference. */
 export function hasPersistentPtyConnectTicketURL(url: URL) {
   return PERSISTENT_PTY_CONNECT_URL.test(url.pathname) && !!url.searchParams.get(PTY_CONNECT_TICKET_QUERY)
 }
@@ -26,6 +35,7 @@ export function hasPersistentPtyConnectTicketURL(url: URL) {
 const errors = [InvalidRequestError, ServiceUnavailableError] as const
 const terminalErrors = [PtyNotFoundError, ServiceUnavailableError] as const
 
+/** PersistentPtyGroup — documented for Open MAGO Kit API/type reference. */
 export const PersistentPtyGroup = HttpApiGroup.make("server.experimental")
   .add(
     HttpApiEndpoint.get("persistentPty.read", "/api/experimental/session/:sessionID/terminal/read", {

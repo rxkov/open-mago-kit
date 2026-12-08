@@ -1,7 +1,14 @@
+/**
+ * @file packages/app/e2e/utils/drafts.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Page } from "@playwright/test"
 import { Schema } from "effect"
 
 // Reads committed inline prompt text so reload tests do not race the draft writer.
+/** readSessionDraftText — documented for Open MAGO Kit API/type reference. */
 export async function readSessionDraftText(page: Page, sessionID: string) {
   const raw = await page.evaluate(async (sessionID) => {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {

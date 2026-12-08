@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/src/session/list.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionApi, SessionInfo, SessionListInput } from "@opencode/client/promise"
 
+/** listAllSessions — documented for Open MAGO Kit API/type reference. */
 export async function listAllSessions(
   api: Pick<SessionApi, "list">,
   input: Omit<SessionListInput, "cursor">,

@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/src/new-session/location/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PromptProject, PromptServer } from "@/new-session/project/selector"
 
+/** LocationEntry — documented for Open MAGO Kit API/type reference. */
 export type LocationEntry =
   | { readonly id: string; readonly type: "project"; readonly project: PromptProject }
   | { readonly id: string; readonly type: "add" }
@@ -25,6 +32,7 @@ export type LocationHistoryItem =
       readonly active: string | undefined
     }
 
+/** LocationDialogState — documented for Open MAGO Kit API/type reference. */
 export type LocationDialogState =
   | { readonly type: "projects"; readonly query: string; readonly history: readonly LocationHistoryItem[] }
   | { readonly type: "others"; readonly query: string; readonly history: readonly LocationHistoryItem[] }
@@ -38,6 +46,7 @@ export type LocationDialogState =
       readonly history: readonly LocationHistoryItem[]
     }
 
+/** LocationDialogEvent — documented for Open MAGO Kit API/type reference. */
 export type LocationDialogEvent =
   | { readonly type: "query.changed"; readonly query: string }
   | { readonly type: "drilled"; readonly project: PromptProject }
@@ -60,6 +69,7 @@ export type LocationDialogEvent =
       readonly drillable: boolean
     }
 
+/** LocationDialogEffect — documented for Open MAGO Kit API/type reference. */
 export type LocationDialogEffect =
   | { readonly type: "focus"; readonly active: string | undefined }
   | { readonly type: "project.add"; readonly server?: string }
@@ -67,6 +77,7 @@ export type LocationDialogEffect =
   | { readonly type: "workspace.select"; readonly project: PromptProject; readonly value: string }
   | { readonly type: "close" }
 
+/** LocationDialogTransition — documented for Open MAGO Kit API/type reference. */
 export type LocationDialogTransition = {
   readonly state: LocationDialogState
   readonly effects: readonly LocationDialogEffect[]
@@ -88,6 +99,7 @@ export function createLocationDialogState(drilled?: PromptProject, only = false)
   }
 }
 
+/** transitionLocationDialog — documented for Open MAGO Kit API/type reference. */
 export function transitionLocationDialog(
   state: LocationDialogState,
   event: LocationDialogEvent,
@@ -173,6 +185,7 @@ function key(state: LocationDialogState, event: Extract<LocationDialogEvent, { t
   return same(state)
 }
 
+/** locationDialogView — documented for Open MAGO Kit API/type reference. */
 export function locationDialogView(state: LocationDialogState) {
   switch (state.type) {
     case "projects":
@@ -210,6 +223,7 @@ export function locationDialogView(state: LocationDialogState) {
   }
 }
 
+/** projectEntryID — documented for Open MAGO Kit API/type reference. */
 export function projectEntryID(project: PromptProject) {
   return `project:${project.server?.key ?? ""}:${project.worktree}`
 }

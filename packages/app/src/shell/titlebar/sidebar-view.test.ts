@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/sidebar-view.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { sidebarView, type SidebarRow, type SidebarViewState } from "./sidebar-view"
 

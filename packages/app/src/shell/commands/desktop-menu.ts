@@ -1,7 +1,15 @@
+/**
+ * @file packages/app/src/shell/commands/desktop-menu.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { DesktopNativeKey } from "@/runtime/i18n/desktop-native"
 
+/** DesktopMenuPlatform — documented for Open MAGO Kit API/type reference. */
 export type DesktopMenuPlatform = "macos" | "windows"
 
+/** DesktopMenuAction — documented for Open MAGO Kit API/type reference. */
 export type DesktopMenuAction =
   | "app.installCli"
   | "app.relaunch"
@@ -23,6 +31,7 @@ export type DesktopMenuAction =
   | "window.minimize"
   | "window.toggleMaximize"
 
+/** DesktopMenuRole — documented for Open MAGO Kit API/type reference. */
 export type DesktopMenuRole =
   | "about"
   | "close"
@@ -41,6 +50,7 @@ export type DesktopMenuRole =
   | "unhide"
   | "windowMenu"
 
+/** DesktopMenuItem — documented for Open MAGO Kit API/type reference. */
 export type DesktopMenuItem = {
   type: "item"
   labelKey?: DesktopNativeKey
@@ -52,16 +62,20 @@ export type DesktopMenuItem = {
   platforms?: DesktopMenuPlatform[]
 }
 
+/** DesktopMenuSeparator — documented for Open MAGO Kit API/type reference. */
 export type DesktopMenuSeparator = {
   type: "separator"
   platforms?: DesktopMenuPlatform[]
 }
 
+/** DesktopMenuEntry — documented for Open MAGO Kit API/type reference. */
 export type DesktopMenuEntry = DesktopMenuItem | DesktopMenuSeparator
 
 // Chromium's zoom levels from 50% to 200%. Zoom In, Zoom Out and the Appearance setting all pick one.
+/** desktopZoomLevels — documented for Open MAGO Kit API/type reference. */
 export const desktopZoomLevels = [0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2] as const
 
+/** DesktopZoomLevel — documented for Open MAGO Kit API/type reference. */
 export type DesktopZoomLevel = (typeof desktopZoomLevels)[number]
 
 /** The level after `factor` in `direction`. A pinch can leave `factor` between two levels. */
@@ -73,6 +87,7 @@ export function nextDesktopZoomLevel(factor: number, direction: "in" | "out"): D
   return desktopZoomLevels.findLast((level) => level < factor - 0.01) ?? desktopZoomLevels[0]
 }
 
+/** DesktopMenu — documented for Open MAGO Kit API/type reference. */
 export type DesktopMenu = {
   id: string
   labelKey: DesktopNativeKey
@@ -81,6 +96,7 @@ export type DesktopMenu = {
   platforms?: DesktopMenuPlatform[]
 }
 
+/** DESKTOP_MENU — documented for Open MAGO Kit API/type reference. */
 export const DESKTOP_MENU: DesktopMenu[] = [
   {
     id: "app",
@@ -290,6 +306,7 @@ export const DESKTOP_MENU: DesktopMenu[] = [
   },
 ]
 
+/** desktopMenuVisible — documented for Open MAGO Kit API/type reference. */
 export function desktopMenuVisible(item: { platforms?: DesktopMenuPlatform[] }, platform: DesktopMenuPlatform) {
   return !item.platforms || item.platforms.includes(platform)
 }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/app.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { existsSync } from "fs"
 import path from "path"
 import { render, useRenderer, useTerminalDimensions } from "@opentui/solid"
@@ -188,6 +194,7 @@ const appBindingCommands = [
   "app.toggle.paste_summary",
 ] as const
 
+/** TuiInput — documented for Open MAGO Kit API/type reference. */
 export type TuiInput = {
   app: TuiApp
   server: {
@@ -214,6 +221,7 @@ export type TuiInput = {
   log?: LogSink
 }
 
+/** run — documented for Open MAGO Kit API/type reference. */
 export const run = Effect.fn("Tui.run")(function* (input: TuiInput) {
   const log = input.log ?? (() => {})
   const global = yield* Global.Service

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/session/list.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { OpenCode, type SessionInfo } from "@opencode/client"
 import { Service } from "@opencode/client/effect/service"
 import { Effect, Option, Stream } from "effect"

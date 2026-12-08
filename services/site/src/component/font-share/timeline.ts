@@ -1,14 +1,24 @@
 /**
+ * @file services/site/src/component/font-share/timeline.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * A tiny deterministic timeline for the share canvases: one-shot actions at fixed times and a
  * virtual pointer that follows keyframes, dispatching real pointer and mouse events to whatever
  * is under it. `step(t)` may be called with any monotonic t; going backwards restarts the loop.
  */
 
 export type Cursor = { x: number; y: number; down: boolean } | undefined
+/** Point — documented for Open MAGO Kit API/type reference. */
 export type Point = readonly [number, number]
+/** Target — documented for Open MAGO Kit API/type reference. */
 export type Target = string | Point | { at: string; x?: number; y?: number } | (() => Point | undefined) | null
+/** Context — documented for Open MAGO Kit API/type reference. */
 export type Context = ReturnType<typeof context>
 
+/** Timeline — documented for Open MAGO Kit API/type reference. */
 export type Timeline = {
   actions?: [number, (ctx: Context) => void][]
   path?: [number, Target][]
@@ -20,6 +30,7 @@ export type Timeline = {
   tick?: (t: number, ctx: Context) => void
 }
 
+/** timeline — documented for Open MAGO Kit API/type reference. */
 export function timeline(frame: HTMLElement, setCursor: (cursor: Cursor) => void, def: Timeline) {
   const ctx = context(frame, def.cursor === false ? () => {} : setCursor, def.map)
   const actions = [...(def.actions ?? [])].sort((a, b) => a[0] - b[0])
@@ -53,6 +64,7 @@ function locate(path: [number, Target][], t: number, ctx: Context) {
   return [from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k] as const
 }
 
+/** inOut — documented for Open MAGO Kit API/type reference. */
 export const inOut = (t: number) => {
   const x = Math.min(1, Math.max(0, t))
   return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2

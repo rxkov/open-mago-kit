@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/server-panel.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PluginInfo } from "@opencode/client"
 import { Button } from "@opencode/ui/button"
 import { Dialog, DialogBody, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
@@ -97,6 +103,7 @@ type ServiceSource = {
   Footer: Component
 }
 
+/** SessionServerPanel — documented for Open MAGO Kit API/type reference. */
 export function SessionServerPanel(props: ServiceProps & { mobile?: boolean; mcp: McpControllers }) {
   const ctx = usePlugin()
   const name = () => (ctx.servers.list().length < 2 ? ctx.t("server") : props.session.server.name)

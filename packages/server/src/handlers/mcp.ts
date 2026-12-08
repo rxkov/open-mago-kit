@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/mcp.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Location } from "@opencode/core/location"
 import { LocationServiceMap } from "@opencode/core/location-service-map"
 import { Mcp } from "@opencode/core/mcp/index"
@@ -16,6 +22,7 @@ import { holdLocation, type Outbound, runPtySocket } from "./pty-socket"
 const notFound = <A, R>(effect: Effect.Effect<A, Mcp.NotFoundError, R>) =>
   effect.pipe(Effect.mapError((error) => new McpServerNotFoundError({ server: error.server, message: error.message })))
 
+/** McpHandler — documented for Open MAGO Kit API/type reference. */
 export const McpHandler = HttpApiBuilder.group(Api, "server.mcp", (handlers) =>
   Effect.gen(function* () {
     const locations = yield* LocationServiceMap.Service

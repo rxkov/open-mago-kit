@@ -1,6 +1,13 @@
+/**
+ * @file packages/core/src/environment/unavailable.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Layer, PlatformError } from "effect"
 import { ChildProcessSpawner, make } from "effect/process/ChildProcessSpawner"
 
+/** spawner — documented for Open MAGO Kit API/type reference. */
 export const spawner = make(() =>
   Effect.fail(
     PlatformError.systemError({
@@ -12,6 +19,7 @@ export const spawner = make(() =>
   ),
 )
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.succeed(ChildProcessSpawner, spawner)
 
 export * as EnvironmentUnavailable from "./unavailable.js"

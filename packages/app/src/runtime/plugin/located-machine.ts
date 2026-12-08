@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/src/runtime/plugin/located-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** A write held for a session whose location stays unknown this long is dropped, so it cannot ambush a later visit. */
 export const LOCATED_WRITE_TTL_MS = 30_000
 
 /** Held writes beyond this drop the oldest, so a session that never locates cannot grow the queue without bound. */
 export const LOCATED_WRITE_MAX_QUEUE = 256
 
+/** HeldLocatedWrite — documented for Open MAGO Kit API/type reference. */
 export type HeldLocatedWrite = { readonly id: number; readonly key: string; readonly run: () => void }
 
 /**
@@ -21,6 +28,7 @@ export type LocatedWritesState =
   /** The owner went away: held writes are dropped and new ones never run. */
   | { readonly status: "disposed" }
 
+/** LocatedWritesEvent — documented for Open MAGO Kit API/type reference. */
 export type LocatedWritesEvent =
   | { readonly type: "write"; readonly key: string; readonly located: boolean; readonly run: () => void }
   /** The session's location became known. */
@@ -30,21 +38,25 @@ export type LocatedWritesEvent =
   | { readonly type: "expire"; readonly id: number }
   | { readonly type: "disposed" }
 
+/** LocatedWritesEffect — documented for Open MAGO Kit API/type reference. */
 export type LocatedWritesEffect =
   | { readonly type: "run"; readonly run: () => void }
   | { readonly type: "drain"; readonly key: string }
   | { readonly type: "schedule.expire"; readonly id: number; readonly timeoutMs: number }
   | { readonly type: "cancel.expire"; readonly ids: readonly number[] }
 
+/** LocatedWritesTransition — documented for Open MAGO Kit API/type reference. */
 export type LocatedWritesTransition = {
   readonly state: LocatedWritesState
   readonly effects: readonly LocatedWritesEffect[]
 }
 
+/** createLocatedWritesState — documented for Open MAGO Kit API/type reference. */
 export function createLocatedWritesState(): LocatedWritesState {
   return { status: "active", nextId: 0, draining: [], queue: [] }
 }
 
+/** transitionLocatedWrites — documented for Open MAGO Kit API/type reference. */
 export function transitionLocatedWrites(state: LocatedWritesState, event: LocatedWritesEvent): LocatedWritesTransition {
   if (state.status === "disposed") return step(state)
 
@@ -109,6 +121,7 @@ export function selectLocatedSessionBusy(state: LocatedWritesState, key: string)
   return state.status === "active" && (state.draining.includes(key) || state.queue.some((item) => item.key === key))
 }
 
+/** selectLocatedDraining — documented for Open MAGO Kit API/type reference. */
 export function selectLocatedDraining(state: LocatedWritesState, key: string) {
   return state.status === "active" && state.draining.includes(key)
 }

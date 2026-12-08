@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/install.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { mkdir, mkdtemp, readdir, rename, rm } from "node:fs/promises"
 import path from "node:path"
 import type { Session } from "electron"
@@ -64,6 +70,7 @@ export async function download(session: Session, target: { id: string; store: "c
   }
 }
 
+/** storeRedirect — documented for Open MAGO Kit API/type reference. */
 export function storeRedirect(store: "chrome" | "edge", location: string) {
   const url = URL.parse(location)
 

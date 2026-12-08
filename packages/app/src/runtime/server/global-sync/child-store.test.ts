@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/global-sync/child-store.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { createRoot, getOwner } from "solid-js"
 import { createStore } from "solid-js/store"

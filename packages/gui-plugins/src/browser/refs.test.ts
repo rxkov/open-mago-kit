@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/refs.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Schema } from "effect"
 import { createRefs, documentRefs, RefsStore } from "./refs"

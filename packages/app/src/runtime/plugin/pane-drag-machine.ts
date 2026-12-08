@@ -1,8 +1,15 @@
+/**
+ * @file packages/app/src/runtime/plugin/pane-drag-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionPane } from "@/shell/state/session-tabs"
 
 /** How far the pointer moves from the press before the tab drags; a shorter press is a click. */
 export const DRAG_THRESHOLD_PX = 4
 
+/** Rect — documented for Open MAGO Kit API/type reference. */
 export type Rect = { readonly left: number; readonly top: number; readonly width: number; readonly height: number }
 
 /** Where a dragged tab lands: before a tab in a pane's strip (its end without `before`), or in a pane. */
@@ -13,6 +20,7 @@ export type PaneDropTarget = {
   readonly rect: Rect
 }
 
+/** PaneDragState — documented for Open MAGO Kit API/type reference. */
 export type PaneDragState =
   | { readonly status: "idle" }
   /** The primary button is down on a tab, but has not moved far enough to drag it. */
@@ -36,8 +44,10 @@ export type PaneDragState =
     }
   | { readonly status: "disposed" }
 
+/** DraggingPaneState — documented for Open MAGO Kit API/type reference. */
 export type DraggingPaneState = Extract<PaneDragState, { readonly status: "dragging" }>
 
+/** PaneDragEvent — documented for Open MAGO Kit API/type reference. */
 export type PaneDragEvent =
   | {
       readonly type: "pointer.down"
@@ -63,8 +73,10 @@ export type PaneDragEvent =
   | { readonly type: "session.changed" }
   | { readonly type: "disposed" }
 
+/** PaneDragCursor — documented for Open MAGO Kit API/type reference. */
 export type PaneDragCursor = "grabbing" | ""
 
+/** PaneDragEffect — documented for Open MAGO Kit API/type reference. */
 export type PaneDragEffect =
   /** Listens on the window for the gesture's pointer, Escape and blur. */
   | { readonly type: "gesture.attach" }
@@ -77,13 +89,16 @@ export type PaneDragEffect =
   | { readonly type: "click-suppression.clear" }
   | { readonly type: "drop"; readonly key: string; readonly target: PaneDropTarget }
 
+/** PaneDragTransition — documented for Open MAGO Kit API/type reference. */
 export type PaneDragTransition = {
   readonly state: PaneDragState
   readonly effects: readonly PaneDragEffect[]
 }
 
+/** INITIAL_PANE_DRAG_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_PANE_DRAG_STATE: PaneDragState = Object.freeze({ status: "idle" })
 
+/** DISPOSED_PANE_DRAG_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_PANE_DRAG_STATE: PaneDragState = Object.freeze({ status: "disposed" })
 
 const EMPTY_EFFECTS: readonly PaneDragEffect[] = Object.freeze([])
@@ -111,6 +126,7 @@ const DISPOSE_PRESSED: readonly PaneDragEffect[] = Object.freeze([...CLEANUP_PRE
 
 const DISPOSE_DRAGGING: readonly PaneDragEffect[] = Object.freeze([...CLEANUP_DRAGGING, ...DISPOSE_IDLE])
 
+/** transitionPaneDrag — documented for Open MAGO Kit API/type reference. */
 export function transitionPaneDrag(state: PaneDragState, event: PaneDragEvent): PaneDragTransition {
   if (state.status === "disposed") return unchanged(state)
 

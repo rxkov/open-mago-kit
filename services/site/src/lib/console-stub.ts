@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/console-stub.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { install } from "./console-api"
 
 /** Set when a visitor quits OpenCode Lite: it no longer starts on its own in this browser until opencode.try(). */

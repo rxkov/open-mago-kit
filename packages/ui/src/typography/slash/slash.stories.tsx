@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/typography/slash/slash.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Slash } from "./slash"
 
 export default {
@@ -8,6 +14,7 @@ export default {
   argTypes: { gap: { control: { type: "range", min: 0, max: 24, step: 1 } } },
 }
 
+/** Paths — documented for Open MAGO Kit API/type reference. */
 export const Paths = {
   render: (args: { gap: number }) => (
     <div class="flex flex-col items-start gap-4 p-6 text-[13px] leading-4 text-v2-text-text-muted">

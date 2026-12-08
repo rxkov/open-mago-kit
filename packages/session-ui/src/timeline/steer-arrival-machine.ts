@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/steer-arrival-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Predicate } from "effect"
 import type { TimelineRow } from "./timeline-row"
 
@@ -18,6 +24,7 @@ export type SteerArrivalState =
     }
   | { readonly status: "disposed" }
 
+/** SteerArrivalEvent — documented for Open MAGO Kit API/type reference. */
 export type SteerArrivalEvent =
   | {
       readonly type: "sync"
@@ -31,6 +38,7 @@ export type SteerArrivalEvent =
 
 const EMPTY: ReadonlySet<string> = new Set()
 
+/** INITIAL_STEER_ARRIVAL_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_STEER_ARRIVAL_STATE: SteerArrivalState = Object.freeze({
   status: "tracking",
   sessionID: "",
@@ -39,11 +47,14 @@ export const INITIAL_STEER_ARRIVAL_STATE: SteerArrivalState = Object.freeze({
   growing: EMPTY,
 })
 
+/** DISPOSED_STEER_ARRIVAL_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_STEER_ARRIVAL_STATE: SteerArrivalState = Object.freeze({ status: "disposed" })
 
+/** DISPOSED_STEER_ARRIVAL_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_STEER_ARRIVAL_EVENT: SteerArrivalEvent = Object.freeze({ type: "disposed" })
 
 // Row projections run on every streamed change, so a sync that adds no row and keeps the steers returns the same state.
+/** transitionSteerArrival — documented for Open MAGO Kit API/type reference. */
 export function transitionSteerArrival(state: SteerArrivalState, event: SteerArrivalEvent): SteerArrivalState {
   if (state.status === "disposed") return state
 
@@ -108,6 +119,7 @@ export function transitionSteerArrival(state: SteerArrivalState, event: SteerArr
   }
 }
 
+/** shouldGrowUserMessage — documented for Open MAGO Kit API/type reference. */
 export function shouldGrowUserMessage(state: SteerArrivalState, messageID: string) {
   return state.status === "tracking" && state.arriving.has(messageID)
 }

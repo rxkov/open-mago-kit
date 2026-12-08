@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/session-question-dock.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Locator } from "@playwright/test"
 import type { MotionKnob } from "@opencode/ui/motion-tuning"
 import { expect, sourceURL, story } from "../../stories/playwright/story"

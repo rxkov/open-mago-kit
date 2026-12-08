@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/message.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Session } from "@opencode/schema/session"
 import { SessionMessage } from "@opencode/schema/session-message"
 import { Location } from "@opencode/schema/location"
@@ -20,6 +26,7 @@ const MessageTypes = {
   idle: true,
 } satisfies Record<SessionMessage.Type, true>
 
+/** SessionMessagesQuery — documented for Open MAGO Kit API/type reference. */
 export const SessionMessagesQuery = Schema.Struct({
   limit: Schema.optional(
     Schema.NumberFromString.check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1), Schema.isLessThanOrEqualTo(200)),
@@ -51,6 +58,7 @@ const PublicLocationSwitched = Schema.Struct({
   }).pipe(Schema.optional),
 }).annotate({ identifier: "Session.Message.LocationSwitched" })
 
+/** PublicSessionMessage — documented for Open MAGO Kit API/type reference. */
 export const PublicSessionMessage = Schema.Union([
   SessionMessage.AgentSelected,
   SessionMessage.ModelSelected,
@@ -97,6 +105,7 @@ export const SessionMediaMessagesResponse = Schema.Struct({
 /** Experimental: the `session.message` response for clients that opt into `experimental-media-uri`. */
 export const SessionMediaMessageResponse = Schema.Struct({ data: PublicMediaSessionMessage })
 
+/** MessageGroup — documented for Open MAGO Kit API/type reference. */
 export const MessageGroup = HttpApiGroup.make("server.message")
   .add(
     HttpApiEndpoint.get("session.messages", "/api/session/:sessionID/message", {

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/css-variants.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defaultRootAttributes, defaultScopedAttributes } from "./preload-settings"
 import { siteSettingsDefaults } from "./settings"
 

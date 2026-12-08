@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/mini-host.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import path from "node:path"
 import { Readable } from "node:stream"

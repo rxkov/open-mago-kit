@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/structured-data.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { config } from "~/config"
 
 // Structured data (https://schema.org) for search engines, one JSON-LD script per type.
@@ -24,6 +30,7 @@ export const organizationData = {
   sameAs: ["https://github.com/anomalyco", config.social.twitter, config.social.discord],
 }
 
+/** websiteData — documented for Open MAGO Kit API/type reference. */
 export function websiteData(language: string) {
   return {
     "@type": "WebSite",
@@ -35,6 +42,7 @@ export function websiteData(language: string) {
   }
 }
 
+/** softwareData — documented for Open MAGO Kit API/type reference. */
 export function softwareData(props: {
   name: string
   description: string

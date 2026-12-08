@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/prompt/draft-stash.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { WidthMethod } from "@opentui/core"
 import { appendPrompt, type PromptInfo } from "../../prompt/history"
 import type { PromptRef } from "./index"
@@ -5,16 +11,19 @@ import type { PromptRef } from "./index"
 // Holds one in-progress draft per tab across Prompt remounts. A draft is
 // consumed on take: restoring it moves it out of the stash, so a stale copy
 // never shadows newer input.
+/** DraftEntry — documented for Open MAGO Kit API/type reference. */
 export type DraftEntry = { prompt: PromptInfo; cursor: number }
 
 const byTab = new Map<string | undefined, DraftEntry>()
 
+/** takeDraft — documented for Open MAGO Kit API/type reference. */
 export function takeDraft(sessionID: string | undefined) {
   const entry = byTab.get(sessionID)
   byTab.delete(sessionID)
   return entry
 }
 
+/** saveDraft — documented for Open MAGO Kit API/type reference. */
 export function saveDraft(sessionID: string | undefined, entry: DraftEntry) {
   byTab.set(sessionID, entry)
 }

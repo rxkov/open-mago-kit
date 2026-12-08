@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/sources/sources-chip.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useI18n } from "@opencode/ui/context/i18n"
 import { Icon } from "@opencode/ui/icon"
 import { frameLoop, prefersReducedMotion, Spring } from "@opencode/ui/motion"

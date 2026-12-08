@@ -1,9 +1,16 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/sync/decide.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SyncDecision from "./decide.js"
 
 import type { LanguageModelV3Prompt } from "@ai-sdk/provider"
 import { Fingerprint } from "./fingerprint.js"
 import type { SessionRecord } from "./record.js"
 
+/** decide — documented for Open MAGO Kit API/type reference. */
 export function decide(prompt: LanguageModelV3Prompt, record?: SessionRecord.Record) {
   const saved = record?.history ?? []
   const groups = Fingerprint.groups(prompt, record?.interrupted ? saved : undefined)
@@ -32,6 +39,7 @@ export function decide(prompt: LanguageModelV3Prompt, record?: SessionRecord.Rec
 }
 
 // A branch must not end between a native tool call and its results.
+/** boundary — documented for Open MAGO Kit API/type reference. */
 export function boundary(prompt: LanguageModelV3Prompt, record?: SessionRecord.Record) {
   const groups = Fingerprint.groups(prompt)
   const history = record?.history ?? []

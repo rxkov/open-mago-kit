@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/layout/project-avatar-state.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, type Accessor } from "solid-js"
 import type { SessionInfo } from "@opencode/client/promise"
 import { useGlobal, useServerCtx, type ServerCtx } from "@/runtime/server/runtime"
@@ -10,6 +16,7 @@ import { useTabs } from "@/shell/tabs/tabs"
 type ServerData = ServerCtx["data"]
 
 // Without a server (no session in view) the session reads as idle and read.
+/** useSessionTabAvatarState — documented for Open MAGO Kit API/type reference. */
 export function useSessionTabAvatarState(
   server: Accessor<ServerConnection.Key | undefined>,
   sessionId: Accessor<string>,
@@ -50,6 +57,7 @@ export function useSessionTabAvatarState(
 
 // The pending permission and form request that waits on the user anywhere in the session (or its family, for roots).
 // A permission counts by the same rule as the dock, so one auto-approve gave up on still marks the session.
+/** sessionRequests — documented for Open MAGO Kit API/type reference. */
 export function sessionRequests(ctx: ServerCtx, sessionId: string, root: boolean, autoApprove: boolean) {
   const data = ctx.data
 
@@ -69,9 +77,11 @@ export function sessionRequests(ctx: ServerCtx, sessionId: string, root: boolean
   }
 }
 
+/** SessionSidebarStatus — documented for Open MAGO Kit API/type reference. */
 export type SessionSidebarStatus = "input" | "failed" | "unread" | "running" | "idle"
 
 // The same status the session tab avatar shows, readable for many sessions at once (to filter and sort the sidebar).
+/** sessionStatus — documented for Open MAGO Kit API/type reference. */
 export function sessionStatus(
   ctx: ServerCtx,
   sessionId: string,
@@ -104,8 +114,10 @@ function running(data: ServerData, sessionId: string, root: boolean) {
   return sessionBusy(data, sessionId)
 }
 
+/** SessionRequests — documented for Open MAGO Kit API/type reference. */
 export type SessionRequests = ReturnType<typeof sessionRequests>
 
+/** WindowTabActivity — documented for Open MAGO Kit API/type reference. */
 export type WindowTabActivity = {
   readonly waiting: number
   /** Tabs that wait on the user or finished a run this window hasn't viewed: the taskbar badge's count. */
@@ -149,6 +161,7 @@ export function useWindowTabActivity(): Accessor<WindowTabActivity> {
 }
 
 // Like the TUI, work waiting in the inbox counts as busy; parked synthetic context does not.
+/** sessionBusy — documented for Open MAGO Kit API/type reference. */
 export function sessionBusy(data: ServerData, sessionId: string) {
   return (
     data.session.status(sessionId) === "running" ||

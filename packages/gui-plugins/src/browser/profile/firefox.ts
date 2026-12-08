@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/firefox.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "node:path"
 import type { CookieRead, ImportedCookie } from "./cookie"
 import { snapshotDatabase, type SnapshotScratch } from "./database"

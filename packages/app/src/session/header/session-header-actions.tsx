@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/header/session-header-actions.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
 import { IconButton } from "@opencode/ui/icon-button"
@@ -10,6 +16,7 @@ import { useSessionLayout } from "@/session/session-layout"
 /** The review toggle's pane fill, scaled from the panel's edge to `open` of its width. */
 export const reviewGlyphFill = (open: number) => `matrix(${open} 0 0 1 ${2.917 * (1 - open)} 0)`
 
+/** SessionReviewToggle — documented for Open MAGO Kit API/type reference. */
 export function SessionReviewToggle(props: { onToggle: () => void; glyph?: (fill: SVGPathElement) => void }) {
   const command = useCommand()
   const language = useLanguage()
@@ -29,6 +36,7 @@ export function SessionReviewToggle(props: { onToggle: () => void; glyph?: (fill
   )
 }
 
+/** SessionHeaderActionsState — documented for Open MAGO Kit API/type reference. */
 export type SessionHeaderActionsState = {
   reviewLabel: string
   reviewKeybind: string[]
@@ -39,6 +47,7 @@ export type SessionHeaderActionsState = {
   reviewGlyph?: (fill: SVGPathElement) => void
 }
 
+/** SessionHeaderActions — documented for Open MAGO Kit API/type reference. */
 export function SessionHeaderActions(props: { state: SessionHeaderActionsState }) {
   return (
     <div class="flex items-center gap-2">

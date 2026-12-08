@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/test/session-parent-create.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { OpenCode } from "../src/promise/index"
 

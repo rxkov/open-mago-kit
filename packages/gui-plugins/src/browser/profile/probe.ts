@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/probe.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "node:path"
 import type { Session } from "electron"
 import { PROBE_COOKIE } from "./cookie"

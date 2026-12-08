@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/mini/footer.view.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { afterAll, expect, test } from "bun:test"
 import {

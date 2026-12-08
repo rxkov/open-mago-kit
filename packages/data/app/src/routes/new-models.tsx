@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/routes/new-models.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ProviderIcon } from "@opencode/ui/provider-icon"
 import { createMemo, createSignal, For, Show } from "solid-js"
 import { ChartDataTable } from "../component/chart-data-table"
@@ -14,6 +20,7 @@ type NewModel = HomePageData["newModels"][number]
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
+/** NewModelsSection — documented for Open MAGO Kit API/type reference. */
 export function NewModelsSection(props: {
   data: NewModel[]
   catalogLabs: readonly string[]

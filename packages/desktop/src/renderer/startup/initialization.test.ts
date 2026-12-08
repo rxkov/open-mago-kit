@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/startup/initialization.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { createSidecarResolver, localServerStartupError } from "./initialization"
 

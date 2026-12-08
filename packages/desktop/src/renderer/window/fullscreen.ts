@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/window/fullscreen.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import { api } from "../api"
 import {
@@ -26,4 +32,5 @@ void api.getWindowFullscreen().then(
   () => dispatch({ type: "fullscreen.seed-failed" }),
 )
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { windowFullscreen }

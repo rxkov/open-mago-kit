@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/servers/registry/management.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { ServerConnection } from "@/runtime/server/registry"
 import { replaceServerConnection } from "./management"

@@ -1,4 +1,10 @@
 /**
+ * @file packages/desktop/src/main/lifecycle/onboarding-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * First-launch onboarding as main sees it, for every window at once. The first window to finish claims the run before
  * it creates the default project, so a second window that finishes meanwhile creates nothing and opens no draft. A
  * failed run releases the claim for a retry.
@@ -10,6 +16,7 @@ export type MainOnboardingState =
   | { readonly status: "finishing"; readonly attempt: number }
   | { readonly status: "completed" }
 
+/** MainOnboardingEvent — documented for Open MAGO Kit API/type reference. */
 export type MainOnboardingEvent =
   | { readonly type: "initialized"; readonly complete: boolean }
   /** `directory` is the default project to create, or null when the window does not create one. */
@@ -17,11 +24,13 @@ export type MainOnboardingEvent =
   | { readonly type: "finish.succeeded"; readonly attempt: number }
   | { readonly type: "finish.failed"; readonly attempt: number }
 
+/** MainOnboardingCommand — documented for Open MAGO Kit API/type reference. */
 export type MainOnboardingCommand =
   | { readonly type: "make-directory"; readonly attempt: number; readonly directory: string }
   /** Records that onboarding completed, so later launches skip it. */
   | { readonly type: "persist-complete" }
 
+/** MainOnboardingTransition — documented for Open MAGO Kit API/type reference. */
 export type MainOnboardingTransition = {
   readonly state: MainOnboardingState
   readonly commands: readonly MainOnboardingCommand[]
@@ -31,10 +40,12 @@ const UNKNOWN: MainOnboardingState = Object.freeze({ status: "unknown" })
 
 const COMPLETED: MainOnboardingState = Object.freeze({ status: "completed" })
 
+/** createMainOnboardingState — documented for Open MAGO Kit API/type reference. */
 export function createMainOnboardingState(): MainOnboardingState {
   return UNKNOWN
 }
 
+/** transitionMainOnboarding — documented for Open MAGO Kit API/type reference. */
 export function transitionMainOnboarding(
   state: MainOnboardingState,
   event: MainOnboardingEvent,

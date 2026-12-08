@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/viewport-toolbar-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { App } from "@opencode/plugin/gui"
 import type { Browser } from "@opencode/plugin-browser/rpc"
 import type { PageEvent } from "./connection"
@@ -6,11 +12,13 @@ type Target = { sessionKey: string; tabID: Browser.TabID }
 
 type Context = { target: Target | undefined; available: boolean; page: PageEvent | undefined }
 
+/** ViewportToolbarState — documented for Open MAGO Kit API/type reference. */
 export type ViewportToolbarState =
   | { status: "following"; attempt: number; dismissed?: PageEvent }
   | { status: "toggling" | "selected"; attempt: number; target: Target; open: boolean; dismissed?: PageEvent }
   | { status: "disposed" }
 
+/** ViewportToolbarEvent — documented for Open MAGO Kit API/type reference. */
 export type ViewportToolbarEvent =
   | { type: "toggled" | "notice.dismissed"; context: Context }
   | { type: "succeeded"; attempt: number }
@@ -21,6 +29,7 @@ type Effect = { type: "toggle"; attempt: number; target: Target; open: boolean }
 
 type Transition = { state: ViewportToolbarState; effect?: Effect }
 
+/** initialViewportToolbar — documented for Open MAGO Kit API/type reference. */
 export const initialViewportToolbar: ViewportToolbarState = { status: "following", attempt: 0 }
 
 /** Device previews are unreleased: only local and dev builds offer the toolbar. */
@@ -28,6 +37,7 @@ export function viewportToolbarAvailable(channel: App["channel"]) {
   return channel === "local" || channel === "dev"
 }
 
+/** viewportToolbarView — documented for Open MAGO Kit API/type reference. */
 export function viewportToolbarView(state: ViewportToolbarState, context: Context) {
   if (state.status === "disposed") return { visible: false, notice: undefined }
   const fixed = context.page?.viewport.mode === "fixed"
@@ -43,6 +53,7 @@ export function viewportToolbarView(state: ViewportToolbarState, context: Contex
   return { visible: context.available && !!context.target && open, notice }
 }
 
+/** transitionViewportToolbar — documented for Open MAGO Kit API/type reference. */
 export function transitionViewportToolbar(state: ViewportToolbarState, event: ViewportToolbarEvent): Transition {
   if (state.status === "disposed") return { state }
 

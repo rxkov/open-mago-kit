@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/fixture/tui-environment.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import {
   TuiPathsProvider,
@@ -16,6 +22,7 @@ const clipboard: ClipboardService = {
   async write() {},
 }
 
+/** TestTuiContexts — documented for Open MAGO Kit API/type reference. */
 export function TestTuiContexts(
   props: ParentProps<{
     cwd?: string

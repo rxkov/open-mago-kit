@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/changelog-releases.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { config } from "~/config"
 import { githubSnapshot, type GithubRelease } from "~/lib/github-snapshot"
 import { staleValue } from "~/lib/edge-cache"
@@ -39,6 +45,7 @@ const releases = staleValue<ChangelogRelease[]>({
 /** How long feeds, JSON and the sitemap wait for GitHub before answering from the stale value or snapshot. */
 export const feedWait = 500
 
+/** loadChangelog — documented for Open MAGO Kit API/type reference. */
 export async function loadChangelog(wait?: number): Promise<ChangelogData> {
   const result = await releases(wait)
   if (!result.value?.length) return { ok: false, releases: [] }

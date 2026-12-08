@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/websec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as WebSecTool from "./websec.js"
 
 import { WebSec } from "@opencode/schema/websec"
@@ -8,8 +14,10 @@ import { AbsolutePath } from "../../schema.js"
 import { Skill } from "../../skill.js"
 import { toolFailure } from "../runtime.js"
 
+/** name — documented for Open MAGO Kit API/type reference. */
 export const name = "websec"
 
+/** description — documented for Open MAGO Kit API/type reference. */
 export const description =
   "Use this native tool instead of curl or code mode to record HTTP evidence during security testing: it captures the method, HTTP(S) URL, optional response status, finding ID, title, severity, request ID, and tool-pane ID, and shows the evidence and finding in the Open MAGO Kit WebSec panel. It records evidence only; it does not send the request. Use the in-app browser or an authorized HTTP client for the request itself."
 
@@ -48,6 +56,7 @@ const PaneID = Schema.optionalKey(Schema.String).annotate({
   description: "Identifier of the WebSec tool pane this evidence belongs to",
 })
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = Schema.Struct({
   method: Method,
   url: Url,
@@ -59,6 +68,7 @@ export const Input = Schema.Struct({
   pane_id: PaneID,
 })
 
+/** Output — documented for Open MAGO Kit API/type reference. */
 export const Output = Schema.Struct({
   method: Method,
   url: Url,
@@ -70,8 +80,10 @@ export const Output = Schema.Struct({
   pane_id: PaneID,
 })
 
+/** skillID — documented for Open MAGO Kit API/type reference. */
 export const skillID = Skill.ID.make("websec")
 
+/** skill — documented for Open MAGO Kit API/type reference. */
 export const skill = Skill.Info.make({
   id: skillID,
   name: Skill.Name.make("WebSec"),
@@ -110,6 +122,7 @@ const evidence = (input: typeof Output.Type): WebSec.Evidence => ({
   occurred_at: new Date().toISOString(),
 })
 
+/** toModelContent — documented for Open MAGO Kit API/type reference. */
 export const toModelContent = (output: typeof Output.Type) => {
   const safe = redacted(output)
 
@@ -118,6 +131,7 @@ export const toModelContent = (output: typeof Output.Type) => {
     .join(" ")
 }
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.websec",
   effect: Effect.fn("WebSecTool.Plugin")(function* (ctx: Context) {

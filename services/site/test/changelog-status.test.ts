@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/changelog-status.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { ChangelogRelease } from "../src/lib/changelog"
 import { changelogEntryView, entryStatus, parseReleaseNotes } from "../src/lib/changelog-notes"

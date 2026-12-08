@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/queued-recording.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Poll } from "../../src/effect.js"
 
 /**

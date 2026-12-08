@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/wsl/servers.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { randomUUID } from "node:crypto"
 import type { MainContext } from "@opencode/plugin/gui/main"
 import type { WslOpencodeCheck, WslServerConfig } from "./contract"
@@ -31,6 +37,7 @@ type WslServersControllerOptions = {
   writeServers: (servers: WslServerConfig[]) => void
 }
 
+/** wslServerIdForDistro — documented for Open MAGO Kit API/type reference. */
 export function wslServerIdForDistro(distro: string) {
   return `wsl:${distro}`
 }

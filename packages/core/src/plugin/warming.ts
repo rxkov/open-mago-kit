@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/warming.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as WarmingPlugin from "./warming.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -36,6 +42,7 @@ const Decision = Data.taggedEnum<Decision>()
 const fallbackInterval = Duration.minutes(4)
 const fallbackTTL = Duration.minutes(5)
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.warming",
   effect: Effect.fn(function* (ctx) {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/text-reveal.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, For, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
 import { TextReveal } from "./text-reveal"
@@ -109,6 +115,7 @@ const headingSlot = {
   "font-weight": "400",
 } as const
 
+/** Playground — documented for Open MAGO Kit API/type reference. */
 export const Playground = {
   render: (args: typeof defaults) => {
     const [state, setState] = createStore({

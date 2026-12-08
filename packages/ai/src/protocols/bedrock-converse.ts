@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/bedrock-converse.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { Base64 } from "effect/encoding"
 import { Route } from "../route/client.js"
@@ -34,6 +40,7 @@ import { concatBytes } from "../utils/bytes.js"
 
 const ADAPTER = "bedrock-converse"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { Credentials as BedrockCredentials } from "./utils/bedrock-auth.js"
 
 // =============================================================================
@@ -178,6 +185,7 @@ const BedrockBodyFields = {
   requestMetadata: Schema.optional(Schema.Record(Schema.String, Schema.String)),
 }
 const BedrockConverseBody = Schema.Struct(BedrockBodyFields)
+/** BedrockConverseBody — documented for Open MAGO Kit API/type reference. */
 export type BedrockConverseBody = Schema.Schema.Type<typeof BedrockConverseBody>
 
 const BedrockUsageSchema = Schema.Struct({
@@ -966,6 +974,7 @@ export const protocol = Protocol.make({
   },
 })
 
+/** route — documented for Open MAGO Kit API/type reference. */
 export const route = Route.make({
   id: ADAPTER,
   provider: "bedrock",

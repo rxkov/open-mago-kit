@@ -1,27 +1,38 @@
+/**
+ * @file packages/tui/src/util/marquee.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Locale } from "./locale"
 import { stringWidth } from "./string-width"
 
 const GAP = " · "
 
+/** MarqueeTextPart — documented for Open MAGO Kit API/type reference. */
 export type MarqueeTextPart = {
   value: string
   separator: boolean
 }
 
+/** marqueeCycleWidth — documented for Open MAGO Kit API/type reference. */
 export function marqueeCycleWidth(value: string) {
   return stringWidth(value + GAP)
 }
 
+/** marqueeOverflows — documented for Open MAGO Kit API/type reference. */
 export function marqueeOverflows(value: string, width: number) {
   return stringWidth(value) > width
 }
 
+/** marqueeText — documented for Open MAGO Kit API/type reference. */
 export function marqueeText(value: string, width: number, offset: number) {
   return marqueeTextParts(value, width, offset)
     .map((part) => part.value)
     .join("")
 }
 
+/** marqueeTextParts — documented for Open MAGO Kit API/type reference. */
 export function marqueeTextParts(value: string, width: number, offset: number): MarqueeTextPart[] {
   if (width <= 0) return []
   if (stringWidth(value) <= width || offset <= 0)

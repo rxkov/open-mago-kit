@@ -1,9 +1,17 @@
+/**
+ * @file services/site/src/component/site/theme-switch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The footer's theme switch on the pages that never hydrate: the static pages (src/client/theme.ts)
 // and the docs (src/docs/client.ts). Site (site.tsx) renders the same from its theme signal
 // (ThemeCycle, themeColor). The choice is saved as `opencode-theme`, which both share; the inline
 // theme script (preload-settings.ts themeScript) applied it before first paint.
 
+/** themes — documented for Open MAGO Kit API/type reference. */
 export const themes = ["system", "light", "dark"] as const
+/** Theme — documented for Open MAGO Kit API/type reference. */
 export type Theme = (typeof themes)[number]
 
 /**

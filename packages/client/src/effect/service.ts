@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/src/effect/service.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, FileSystem, Option, Schedule, Schema } from "effect"
 import type { DiscoverOptions, EnsureOptions, StopOptions } from "../service.js"
 import { contenderPool, spawnServiceContender } from "../service-contender.js"
@@ -7,6 +13,7 @@ import { PtyHandoff } from "../pty-handoff.js"
 import { decide, fallback, headers, probeResult, same } from "../service-probe.js"
 
 export * from "../service.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { headers }
 /** Contents of the local service registration file. */
 export type Info = typeof Info.Type

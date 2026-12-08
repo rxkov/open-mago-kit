@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/tools/shell-output.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { isShellNotFoundError, type ShellOutputInput, type ShellOutputOutput } from "@opencode/client/promise"
 import {
   createShellFollowerState,
@@ -76,6 +82,7 @@ export function createShellFollower(input: {
   }
 }
 
+/** followShellOutput — documented for Open MAGO Kit API/type reference. */
 export function followShellOutput(input: Parameters<typeof createShellFollower>[0]) {
   return createShellFollower(input).dispose
 }

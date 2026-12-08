@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/lib/provider.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // What the P-FILE helpers for the prompt's state files share (oracle/E.2-history.ts, E.3-frecency.ts,
 // E.4-stash.ts): they mount one real provider on a state directory and watch its unawaited writes. Run from
 // <ts-root>/packages/tui with OpenTUI's Solid preload; Solid and OpenTUI resolve as packages/tui resolves them, so
@@ -8,6 +14,7 @@ import fs from "node:fs/promises"
 
 // The provider's writes of `names` are not awaited, so their calls are counted where they run. Call it before the
 // TUI modules load.
+/** countWrites — documented for Open MAGO Kit API/type reference. */
 export function countWrites(names: ("writeFile" | "appendFile")[]) {
   const writes = { started: 0, pending: 0 }
   const counted =
@@ -26,6 +33,7 @@ export function countWrites(names: ("writeFile" | "appendFile")[]) {
 
 // Renders the provider `provider` of the TUI module `module` under `TuiPathsProvider`, and returns what its hook
 // `hook` gives inside it.
+/** mount — documented for Open MAGO Kit API/type reference. */
 export async function mount<T>(
   root: string,
   module: string,
@@ -58,6 +66,7 @@ export async function mount<T>(
 }
 
 // Waits for a condition, up to 30 s: a loaded machine can take seconds to read or write the file.
+/** until — documented for Open MAGO Kit API/type reference. */
 export async function until(what: string, done: () => Promise<boolean> | boolean) {
   const deadline = Date.now() + 30_000
   while (!(await done())) {

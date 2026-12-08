@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/sessions/open.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function shouldOpenSessionInBackground(input: {
   button: number
   mac: boolean

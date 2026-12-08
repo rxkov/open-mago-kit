@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/voice-delegation.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { parseVoiceDelegation } from "./voice-delegation"
 

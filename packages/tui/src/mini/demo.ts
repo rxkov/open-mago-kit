@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/demo.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Demo mode for testing direct interactive mode without a real SDK.
 //
 // Enabled with `--demo`. Intercepts prompt submissions and drives the same
@@ -933,6 +939,7 @@ function intro(state: State): void {
   )
 }
 
+/** createRunDemo — documented for Open MAGO Kit API/type reference. */
 export function createRunDemo(input: Input) {
   const state: State = {
     id: input.sessionID,

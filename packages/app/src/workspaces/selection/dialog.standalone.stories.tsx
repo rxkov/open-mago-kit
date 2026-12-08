@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/selection/dialog.standalone.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { onMount } from "solid-js"
@@ -41,6 +47,7 @@ export default {
   id: "app-dialog-directory-picker",
 }
 
+/** OpenProject — documented for Open MAGO Kit API/type reference. */
 export const OpenProject = {
   render: () => (
     <DialogStoryRuntime>
@@ -49,6 +56,7 @@ export const OpenProject = {
   ),
 }
 
+/** SelectFile — documented for Open MAGO Kit API/type reference. */
 export const SelectFile = {
   render: () => (
     <DialogStoryRuntime>
@@ -57,6 +65,7 @@ export const SelectFile = {
   ),
 }
 
+/** MissingDirectory — documented for Open MAGO Kit API/type reference. */
 export const MissingDirectory = {
   render: () => (
     <DialogStoryRuntime>

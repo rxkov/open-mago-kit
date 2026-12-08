@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file packages/ui/script/build-oc2-v2-overrides.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import { V2_PRIMITIVES_DEFAULT } from "../src/theme/v2/default-primitives"
 import type { DesktopTheme } from "../src/theme/types"

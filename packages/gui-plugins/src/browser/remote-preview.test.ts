@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/remote-preview.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterAll, beforeAll, expect, test } from "bun:test"
 import { GlobalRegistrator } from "@happy-dom/global-registrator"
 import { remotePreview } from "./remote-preview"

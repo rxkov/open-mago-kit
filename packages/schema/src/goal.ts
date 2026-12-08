@@ -1,13 +1,23 @@
+/**
+ * @file packages/schema/src/goal.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Goal from "./goal.js"
 
 import { Schema } from "effect"
 import { Rpc } from "./rpc.js"
 import { optional } from "./schema.js"
 
+/** Status — documented for Open MAGO Kit API/type reference. */
 export const Status = Schema.Literals(["active", "paused", "complete"])
+/** Status — documented for Open MAGO Kit API/type reference. */
 export type Status = typeof Status.Type
 
+/** State — documented for Open MAGO Kit API/type reference. */
 export interface State extends Schema.Schema.Type<typeof State> {}
+/** State — documented for Open MAGO Kit API/type reference. */
 export const State = Schema.Struct({
   id: Schema.String,
   objective: Schema.String,

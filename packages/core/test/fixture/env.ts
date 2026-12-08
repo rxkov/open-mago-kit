@@ -1,5 +1,12 @@
+/**
+ * @file packages/core/test/fixture/env.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 
+/** withEnv — documented for Open MAGO Kit API/type reference. */
 export function withEnv<A, E, R>(variables: Record<string, string | undefined>, effect: () => Effect.Effect<A, E, R>) {
   return Effect.acquireUseRelease(
     Effect.sync(() => {

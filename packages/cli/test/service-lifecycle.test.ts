@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/service-lifecycle.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeFileSystem } from "@effect/platform-node"
 import { Service } from "@opencode/client/effect/service"
 import { expect, test } from "bun:test"

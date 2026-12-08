@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/prompt-scope.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { ServerConnection } from "@/runtime/server/registry"
 import { selectPromptTab } from "@/composer/persistence"

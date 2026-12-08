@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/connect/dialog.standalone.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { onMount } from "solid-js"
@@ -80,6 +86,7 @@ export default {
   id: "app-dialog-connect-provider",
 }
 
+/** Picker — documented for Open MAGO Kit API/type reference. */
 export const Picker = {
   render: () => (
     <DialogStoryRuntime>
@@ -88,6 +95,7 @@ export const Picker = {
   ),
 }
 
+/** ChooseMethod — documented for Open MAGO Kit API/type reference. */
 export const ChooseMethod = {
   render: renderConnection("opencode"),
 }
@@ -105,24 +113,30 @@ const consoleAccountOnly: IntegrationInfo[] = [
   },
 ]
 
+/** ConsoleSignIn — documented for Open MAGO Kit API/type reference. */
 export const ConsoleSignIn = { render: renderConnection("opencode", { integrations: consoleAccountOnly }) }
 
+/** ApiKey — documented for Open MAGO Kit API/type reference. */
 export const ApiKey = {
   render: renderConnection("openrouter"),
 }
 
+/** LoginMethods — documented for Open MAGO Kit API/type reference. */
 export const LoginMethods = {
   render: renderConnection("openai"),
 }
 
+/** ClaudeAgentSetup — documented for Open MAGO Kit API/type reference. */
 export const ClaudeAgentSetup = { render: renderConnection("claude-agent") }
 
+/** ClaudeAgentNotInstalled — documented for Open MAGO Kit API/type reference. */
 export const ClaudeAgentNotInstalled = {
   render: renderConnection("claude-agent", {
     integrations: claudeWithProblem("Claude Code is not installed. Install it, then run `claude auth login`."),
   }),
 }
 
+/** ClaudeAgentNotSignedIn — documented for Open MAGO Kit API/type reference. */
 export const ClaudeAgentNotSignedIn = {
   render: renderConnection("claude-agent", {
     integrations: claudeWithProblem("Claude Code is not logged in. Run `claude auth login` in a terminal."),
@@ -178,6 +192,7 @@ export const PasteCode = { render: renderConnection("acme-code") }
 export const Failed = { render: renderConnection("acme-broken") }
 
 // The fixture refuses requests to this server. Submitting a sample service key shows the real error and retry.
+/** LockedRemoteServer — documented for Open MAGO Kit API/type reference. */
 export const LockedRemoteServer = {
   render: () => (
     <DialogStoryRuntime servers={[STORY_LOCKED_SERVER]}>

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/byos-options.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./byos-options.css"
 import { For, Show } from "solid-js"
 import { useI18n } from "~/context/i18n"
@@ -41,6 +47,7 @@ export function ByosOptionLeads() {
   )
 }
 
+/** ByosOptions — documented for Open MAGO Kit API/type reference. */
 export function ByosOptions() {
   const i18n = useI18n()
   const providersLink = docsUrl("/providers/")

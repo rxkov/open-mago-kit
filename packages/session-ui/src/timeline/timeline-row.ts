@@ -1,11 +1,19 @@
+/**
+ * @file packages/session-ui/src/timeline/timeline-row.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Data, Match, Predicate } from "effect"
 import { isScriptFilePartID } from "./facts"
 
+/** PartRef — documented for Open MAGO Kit API/type reference. */
 export type PartRef = {
   messageID: string
   partID: string
 }
 
+/** PartGroup — documented for Open MAGO Kit API/type reference. */
 export type PartGroup =
   | {
       key: string
@@ -25,28 +33,34 @@ export type PartGroup =
     }
 
 export namespace TimelineRow {
+  /** TurnGap — documented for Open MAGO Kit API/type reference. */
   export class TurnGap extends Data.TaggedClass("TurnGap")<{
     userMessageID: string
   }> {}
 
+  /** UserMessage — documented for Open MAGO Kit API/type reference. */
   export class UserMessage extends Data.TaggedClass("UserMessage")<{
     userMessageID: string
   }> {}
 
+  /** Shell — documented for Open MAGO Kit API/type reference. */
   export class Shell extends Data.TaggedClass("Shell")<{
     userMessageID: string
     messageID: string
   }> {}
 
+  /** Notice — documented for Open MAGO Kit API/type reference. */
   export class Notice extends Data.TaggedClass("Notice")<{
     userMessageID: string
     messageID: string
   }> {}
 
+  /** TurnDivider — documented for Open MAGO Kit API/type reference. */
   export class TurnDivider extends Data.TaggedClass("TurnDivider")<{
     userMessageID: string
   }> {}
 
+  /** AssistantPart — documented for Open MAGO Kit API/type reference. */
   export class AssistantPart extends Data.TaggedClass("AssistantPart")<{
     userMessageID: string
     group: PartGroup
@@ -111,6 +125,7 @@ export namespace TimelineRow {
     userMessageID: string
   }> {}
 
+  /** TimelineRow — documented for Open MAGO Kit API/type reference. */
   export type TimelineRow =
     | TurnGap
     | UserMessage
@@ -126,6 +141,7 @@ export namespace TimelineRow {
     | Worked
     | Activity
 
+  /** key — documented for Open MAGO Kit API/type reference. */
   export const key: (row: TimelineRow) => string = Match.typeTags<TimelineRow>()({
     TurnGap: (row) => `turn-gap:${row.userMessageID}`,
     UserMessage: (row) => `user-message:${row.userMessageID}`,
@@ -198,6 +214,7 @@ export namespace TimelineRow {
     return refs.length > 0 && refs.every((ref) => isScriptFilePartID(ref.partID))
   }
 
+  /** equals — documented for Open MAGO Kit API/type reference. */
   export function equals(a: TimelineRow, b: TimelineRow) {
     return a === b || (a.userMessageID === b.userMessageID && sameFields(a)(b))
   }
@@ -223,6 +240,7 @@ function sameRef(a: PartRef, b: PartRef) {
   return a.messageID === b.messageID && a.partID === b.partID
 }
 
+/** TimelineRowMap — documented for Open MAGO Kit API/type reference. */
 export type TimelineRowMap = {
   TurnGap: { userMessageID: string }
   UserMessage: { userMessageID: string }

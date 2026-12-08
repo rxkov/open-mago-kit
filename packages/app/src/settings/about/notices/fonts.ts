@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/about/notices/fonts.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import license from "./fonts/OFL-1.1.txt?raw"
 
 /**

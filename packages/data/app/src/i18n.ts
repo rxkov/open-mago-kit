@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/i18n.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { tag, type Locale } from "./lib/language"
 import { dict as ar } from "./i18n/ar"
 import { dict as br } from "./i18n/br"
@@ -409,7 +415,9 @@ const en = {
   "share.calendar.wholeRange": "Whole range",
 } as const
 
+/** Key — documented for Open MAGO Kit API/type reference. */
 export type Key = keyof typeof en
+/** Dict — documented for Open MAGO Kit API/type reference. */
 export type Dict = Record<Key, string>
 
 const dictionaries = {
@@ -433,10 +441,12 @@ const dictionaries = {
   zht,
 } satisfies Record<Locale, Dict>
 
+/** dict — documented for Open MAGO Kit API/type reference. */
 export function dict(locale: Locale) {
   return dictionaries[locale]
 }
 
+/** translate — documented for Open MAGO Kit API/type reference. */
 export function translate(locale: Locale, key: Key, params?: Record<string, string | number>) {
   const text = dictionaries[locale][key]
   if (!params) return text

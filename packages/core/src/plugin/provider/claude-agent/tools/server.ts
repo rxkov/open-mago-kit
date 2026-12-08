@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/tools/server.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ToolServer from "./server.js"
 
 import type { LanguageModelV3FunctionTool } from "@ai-sdk/provider"
@@ -6,6 +12,7 @@ import type { Tool } from "@modelcontextprotocol/server"
 import { ToolNames } from "./names.js"
 import type { PendingTools } from "./pending.js"
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export async function make(
   tools: readonly LanguageModelV3FunctionTool[],
   pending: PendingTools.Interface,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/integrity.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createHash } from "node:crypto"
 import { lstat, open, opendir } from "node:fs/promises"
 import path from "node:path"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/files/tree-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { FileNode } from "@/runtime/server/types"
 import {

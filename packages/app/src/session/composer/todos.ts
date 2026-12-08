@@ -1,8 +1,16 @@
+/**
+ * @file packages/app/src/session/composer/todos.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageInfo } from "@opencode/client/promise"
 import { Option, Schema } from "effect"
 
+/** TodoStatus — documented for Open MAGO Kit API/type reference. */
 export type TodoStatus = "pending" | "in_progress" | "completed" | "cancelled"
 
+/** Todo — documented for Open MAGO Kit API/type reference. */
 export type Todo = {
   content: string
   status: TodoStatus
@@ -19,6 +27,7 @@ const decodeTodos = Schema.decodeUnknownOption(
 
 // The experimental `todowrite` tool keeps no server state: the current list is the input of the latest completed call
 // before the revert boundary.
+/** sessionTodos — documented for Open MAGO Kit API/type reference. */
 export function sessionTodos(messages: readonly SessionMessageInfo[], boundary?: string): Todo[] {
   const end = boundary ? messages.findIndex((message) => message.id === boundary) : -1
 
@@ -45,4 +54,5 @@ export function currentTodo(todos: readonly Todo[]) {
   )
 }
 
+/** todoFinished — documented for Open MAGO Kit API/type reference. */
 export const todoFinished = (todo: Todo) => todo.status === "completed" || todo.status === "cancelled"

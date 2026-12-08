@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/tab-order.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** The nearest other tab in the offset's direction, wrapping around, that `include` accepts. */
 export function adjacentTabKey(
   order: string[],
@@ -16,6 +22,7 @@ export function adjacentTabKey(
   ).find(include)
 }
 
+/** mergeVisibleTabOrder — documented for Open MAGO Kit API/type reference. */
 export function mergeVisibleTabOrder(all: string[], current: string[], next: string[]) {
   const visible = new Set(current)
   const reordered = next.values()

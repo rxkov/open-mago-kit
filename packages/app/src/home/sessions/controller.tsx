@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/sessions/controller.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { Button } from "@opencode/ui/button"
@@ -53,16 +59,20 @@ import {
 import type { HomeController } from "../model"
 import { buildHomeSessionRecords, homeProjectForSession, homeSessionLocation, type HomeSessionRecord } from "./records"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { HomeSessionRecord } from "./records"
 
+/** HomeSessionGroup — documented for Open MAGO Kit API/type reference. */
 export type HomeSessionGroup = {
   id: "today" | "yesterday" | "older"
   title: string
   sessions: HomeSessionRecord[]
 }
 
+/** OpenSessionOptions — documented for Open MAGO Kit API/type reference. */
 export type OpenSessionOptions = { background?: boolean }
 
+/** createHomeSessionsController — documented for Open MAGO Kit API/type reference. */
 export function createHomeSessionsController(home: HomeController) {
   const tabs = useTabs()
   const command = useCommand()
@@ -609,6 +619,7 @@ function animateHomeRowsUp(tops: Map<string | undefined, number>) {
   })
 }
 
+/** homeSessionSearchKey — documented for Open MAGO Kit API/type reference. */
 export function homeSessionSearchKey(record: HomeSessionRecord) {
   return `${pathKey(record.session.location.directory)}:${record.session.id}`
 }
@@ -618,6 +629,7 @@ function localDay(date: Date) {
   return date.getFullYear() * 10_000 + date.getMonth() * 100 + date.getDate()
 }
 
+/** groupSessions — documented for Open MAGO Kit API/type reference. */
 export function groupSessions(
   records: HomeSessionRecord[],
   language: ReturnType<typeof useLanguage>,
@@ -645,8 +657,10 @@ export function groupSessions(
   ].filter((group) => group.sessions.length > 0)
 }
 
+/** HomeSessionsController — documented for Open MAGO Kit API/type reference. */
 export type HomeSessionsController = ReturnType<typeof createHomeSessionsController>
 
+/** HomeSessionStatusController — documented for Open MAGO Kit API/type reference. */
 export function HomeSessionStatusController(props: {
   server: ServerConnection.Key
   record: HomeSessionRecord

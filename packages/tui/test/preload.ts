@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/preload.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NativeError, NativeStatus, OptimizedBuffer } from "@opentui/core"
 
 // Workaround: OpenTUI's test renderer can read a frame while the native writer is still flushing

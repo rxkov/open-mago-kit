@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/ipc.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { untrack } from "solid-js"
 import { createStore, reconcile } from "solid-js/store"
 import { Exit, Schema } from "effect"

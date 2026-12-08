@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_mixed_content_audit.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.mixed_content_audit import audit_mixed_content
 
 

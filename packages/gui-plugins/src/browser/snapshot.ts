@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/snapshot.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Protocol } from "devtools-protocol"
 import { setImmediate } from "node:timers/promises"
 

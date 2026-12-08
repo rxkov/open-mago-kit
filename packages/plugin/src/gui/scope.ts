@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/gui/scope.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Cleanup } from "./core.js"
 
 /**

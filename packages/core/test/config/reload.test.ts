@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/config/reload.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "path"
 import fs from "fs/promises"
 import { writeFileSync } from "node:fs"

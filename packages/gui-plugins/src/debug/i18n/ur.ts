@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/ur.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "ڈی بگ بار کو ٹوگل کریں",
   providerAriaLabel: "فراہم کنندہ کی کارکردگی کی تشخیص",

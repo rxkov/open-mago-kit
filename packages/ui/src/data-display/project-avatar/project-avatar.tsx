@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/data-display/project-avatar/project-avatar.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   type ComponentProps,
   createContext,
@@ -15,6 +21,7 @@ import { attachGeneratedAvatar } from "./animation"
 import { generateProjectIcon, GENERATED_PROJECT_ICON_STYLE, type GeneratedProjectIcon } from "./generated"
 import "./project-avatar.css"
 
+/** GeneratedProjectIcon — documented for Open MAGO Kit API/type reference. */
 export { generateProjectIcon, GENERATED_PROJECT_ICON_STYLE, type GeneratedProjectIcon } from "./generated"
 
 const avatarChoice = motionTuning.choice("projectAvatar.style", {
@@ -51,6 +58,7 @@ function first(value: string) {
   return segmenter.segment(value)[Symbol.iterator]().next().value?.segment ?? Array.from(value)[0] ?? ""
 }
 
+/** PROJECT_AVATAR_VARIANTS — documented for Open MAGO Kit API/type reference. */
 export const PROJECT_AVATAR_VARIANTS = [
   "orange",
   "yellow",
@@ -63,9 +71,11 @@ export const PROJECT_AVATAR_VARIANTS = [
   "gray",
 ] as const
 
+/** ProjectAvatarVariant — documented for Open MAGO Kit API/type reference. */
 export type ProjectAvatarVariant = (typeof PROJECT_AVATAR_VARIANTS)[number]
 
 // "outline" is a neutral, muted style (e.g. recently closed projects) and is not part of the color rotation.
+/** ProjectAvatarStyle — documented for Open MAGO Kit API/type reference. */
 export type ProjectAvatarStyle = ProjectAvatarVariant | "outline"
 
 // Project IDs hash the normalized origin remote (`git-remote:github.com/anomalyco/opencode`); V1 used the root commit.
@@ -75,6 +85,7 @@ const OPENCODE_PROJECT_IDS = new Set([
   "4b0ea68d7af9a6031a7ffda7ad66e0cb83315750",
 ])
 
+/** getProjectAvatarSource — documented for Open MAGO Kit API/type reference. */
 export function getProjectAvatarSource(id?: string, icon?: { color?: string; url?: string; override?: string }) {
   if (icon?.override) return icon.override
 
@@ -85,6 +96,7 @@ export function getProjectAvatarSource(id?: string, icon?: { color?: string; url
   return icon?.url
 }
 
+/** getProjectAvatarVariant — documented for Open MAGO Kit API/type reference. */
 export function getProjectAvatarVariant(key?: string): ProjectAvatarVariant {
   if (key === "mint") return "cyan"
 
@@ -117,6 +129,7 @@ export type ProjectIconStore = {
 
 const ProjectIconStoreContext = createContext<ProjectIconStore>()
 
+/** ProjectIconStoreProvider — documented for Open MAGO Kit API/type reference. */
 export const ProjectIconStoreProvider = ProjectIconStoreContext.Provider
 
 /**
@@ -133,6 +146,7 @@ export function getProjectAvatarGenerated(project?: {
   return project.id && project.id !== "global" ? project.id : project.worktree || undefined
 }
 
+/** displayName — documented for Open MAGO Kit API/type reference. */
 export const displayName = (project: { name?: string; worktree: string }) => {
   const trimmed = project.worktree.replace(/[/\\]+$/, "")
   const filename = trimmed.slice(Math.max(trimmed.lastIndexOf("/"), trimmed.lastIndexOf("\\")) + 1)
@@ -140,6 +154,7 @@ export const displayName = (project: { name?: string; worktree: string }) => {
   return project.name || filename || project.worktree
 }
 
+/** ProjectAvatarProps — documented for Open MAGO Kit API/type reference. */
 export interface ProjectAvatarProps extends ComponentProps<"div"> {
   fallback: string
   src?: string
@@ -151,6 +166,7 @@ export interface ProjectAvatarProps extends ComponentProps<"div"> {
   label?: string
 }
 
+/** ProjectAvatar — documented for Open MAGO Kit API/type reference. */
 export function ProjectAvatar(props: ProjectAvatarProps) {
   const [split, rest] = splitProps(props, [
     "fallback",

@@ -1,5 +1,12 @@
+/**
+ * @file services/site/src/lib/legal/terms-of-service.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { LegalDocumentContent } from "~/lib/legal"
 
+/** termsOfService — documented for Open MAGO Kit API/type reference. */
 export const termsOfService: LegalDocumentContent = {
   path: "/legal/terms-of-service",
   title: "Terms of Use",

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/changelog-notes.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Turns GitHub release notes into the changelog timeline: one entry per release (tiny releases on
 // the same day merge), each with a title and summary taken from the notes themselves.
 
@@ -14,6 +20,7 @@ export type ChangelogNote = { text: string; areas: string[]; prs: string[]; cred
 /** An image or video in the release notes, with its text alternative (empty when the notes give none). */
 export type ChangelogMedia = { type: "image" | "video"; src: string; alt: string }
 
+/** ReleaseNotes — documented for Open MAGO Kit API/type reference. */
 export type ReleaseNotes = {
   features: ChangelogFeature[]
   breaking: ChangelogFeature[]
@@ -22,6 +29,7 @@ export type ReleaseNotes = {
   media: ChangelogMedia[]
 }
 
+/** ChangelogEntry — documented for Open MAGO Kit API/type reference. */
 export type ChangelogEntry = {
   /** `YYYY-MM-DD`, in UTC. */
   date: string
@@ -67,6 +75,7 @@ export type ChangelogView = {
 /** Entries per changelog page. */
 export const changelogPageSize = 10
 
+/** BodyBlock — documented for Open MAGO Kit API/type reference. */
 export type BodyBlock =
   | { type: "p"; text: string }
   | { type: "list"; items: string[] }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/regression/automations.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { AutomationInfo } from "@opencode/client/promise"
 import { expect, test } from "@playwright/test"
 import { project, provider, REMOTE_SERVER, seed, SERVER, sessionHref } from "../utils/app"

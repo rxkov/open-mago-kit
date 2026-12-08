@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/xai-images.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import type { HttpClientResponse } from "effect/http"
 import { ImageModel, ImageResponse, type ImageRequest } from "../image.js"
@@ -10,8 +16,11 @@ import { ImageSizing } from "./utils/image-sizing.js"
 import { MediaInput } from "./utils/media-input.js"
 
 const route = MediaProtocol.identity({ id: "xai-images", name: "xAI Images", provider: "xai" })
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.x.ai/v1"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/images/generations"
+/** EDIT_PATH — documented for Open MAGO Kit API/type reference. */
 export const EDIT_PATH = "/images/edits"
 
 // ---------------------------------------------------------------------------
@@ -25,6 +34,7 @@ export type XAIImageOptions = {
   readonly response_format?: OpenString<"url" | "b64_json">
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = ImageRequest<ImageModel<XAIImageOptions>>
 
 // ---------------------------------------------------------------------------
@@ -119,17 +129,20 @@ const decodeResponse = Effect.fn("XAIImages.decodeResponse")(function* (
 // 7. Protocol and route
 // ---------------------------------------------------------------------------
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = MediaProtocol.inline<Request, ImageResponse>(route, {
   body: { from: fromRequest },
   response: { decode: decodeResponse },
 })
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = (input: MediaRoute.ModelInput) =>
   ImageModel.fromRoute<XAIImageOptions>(
     { protocol, baseURL: DEFAULT_BASE_URL, path: ({ request }) => (isEdit(request) ? EDIT_PATH : PATH) },
     input,
   )
 
+/** XAIImages — documented for Open MAGO Kit API/type reference. */
 export const XAIImages = {
   protocol,
   model,

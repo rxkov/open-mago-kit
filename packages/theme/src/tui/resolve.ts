@@ -1,3 +1,9 @@
+/**
+ * @file packages/theme/src/tui/resolve.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA } from "@opentui/core"
 import { Schema } from "effect"
 import { expandTheme, mergeTheme } from "./expand.js"
@@ -36,12 +42,14 @@ function decodeThemeDefinition(input: unknown) {
   }
 }
 
+/** themeDecodeError — documented for Open MAGO Kit API/type reference. */
 export function themeDecodeError(error: unknown, name: string) {
   const message = Schema.isSchemaError(error) ? error.message : String(error)
   const value = /got ("[^"]*"|\S+)/.exec(message)?.[1] ?? "value"
   return new Error(`Invalid theme: ${name} ${value} is an invalid value`, { cause: error })
 }
 
+/** parseThemeDocument — documented for Open MAGO Kit API/type reference. */
 export function parseThemeDocument(input: unknown, name = "theme") {
   try {
     const document = decodeThemeDocumentSchema(input)
@@ -52,12 +60,14 @@ export function parseThemeDocument(input: unknown, name = "theme") {
   }
 }
 
+/** resolveThemeDocument — documented for Open MAGO Kit API/type reference. */
 export function resolveThemeDocument(document: ThemeDocument, mode?: Mode) {
   const selected = selectThemeMode(document, mode)
   const definition = expandTheme(selected.theme)
   return resolveExpandedTheme(definition)
 }
 
+/** resolveTheme — documented for Open MAGO Kit API/type reference. */
 export function resolveTheme(definition: ThemeDefinition): ResolvedTheme {
   return resolveExpandedTheme(expandTheme(decodeThemeDefinition(definition)))
 }

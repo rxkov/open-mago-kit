@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Config from "./config.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -27,11 +33,13 @@ import { WellKnown } from "./wellknown.js"
 import { AppProcess } from "@opencode/util/process"
 import { ChildProcess } from "effect/process"
 
+/** latest — documented for Open MAGO Kit API/type reference. */
 export function latest<K extends keyof Info>(entries: readonly Entry[], key: K): Info[K] | undefined {
   return entries.findLast((entry): entry is Document => entry.type === "document" && entry.info[key] !== undefined)
     ?.info[key]
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /** Returns location config documents and discovery sources from lowest to highest priority. */
   readonly entries: () => Effect.Effect<Entry[]>
@@ -59,6 +67,7 @@ export interface Interface {
   ) => Effect.Effect<void>
 }
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export const Options = Schema.Struct({
   project: Schema.optional(Schema.Boolean),
   // false skips the system and global config dirs, ~/.claude, and ~/.agents;
@@ -70,10 +79,13 @@ export const Options = Schema.Struct({
   file: Schema.optional(Schema.String),
   content: Schema.optional(Schema.String),
 })
+/** Options — documented for Open MAGO Kit API/type reference. */
 export type Options = typeof Options.Type
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Config") {}
 
+/** TestInterface — documented for Open MAGO Kit API/type reference. */
 export interface TestInterface extends Interface {
   /** Replaces the entries returned by subsequent entries() calls. */
   readonly setEntries: (entries: Entry[]) => Effect.Effect<void>
@@ -81,6 +93,7 @@ export interface TestInterface extends Interface {
   readonly emitChange: (update: Watcher.Update) => Effect.Effect<void>
 }
 
+/** Test — documented for Open MAGO Kit API/type reference. */
 export class Test extends Context.Service<Test, TestInterface>()("@opencode/Config/Test") {}
 
 /** In-memory config for tests: static entries with replaceable state and a test-driven change feed. */
@@ -118,6 +131,7 @@ export const testLayer = (
     }),
   )
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = (options?: Options) =>
   Layer.effect(
     Service,
@@ -553,6 +567,7 @@ export const layer = (options?: Options) =>
     }),
   )
 
+/** configured — documented for Open MAGO Kit API/type reference. */
 export function configured(options?: Options) {
   return makeLocationNode({
     service: Service,
@@ -571,4 +586,5 @@ export function configured(options?: Options) {
   })
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = configured()

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/prompt-keys.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { pageLetter } from "./keys"
 
 // Who a key pressed in the app window belongs to while a page prompt (alert, confirm, prompt, "Leave site?", a
@@ -5,11 +11,13 @@ import { pageLetter } from "./keys"
 // keybinds and the native menu's key equivalents do not run (the prompt is a modal alert dialog), and the
 // prompt cancels what the window itself would do behind it. Keys outside the prompt are the app's.
 
+/** PromptKey — documented for Open MAGO Kit API/type reference. */
 export type PromptKey = Pick<
   KeyboardEvent,
   "key" | "code" | "keyCode" | "ctrlKey" | "metaKey" | "altKey" | "shiftKey" | "isComposing" | "getModifierState"
 >
 
+/** PromptKeyOwner — documented for Open MAGO Kit API/type reference. */
 export type PromptKeyOwner =
   /** The prompt answers or moves within itself: Enter accepts, Escape cancels, Tab and Shift+Tab cycle. */
   | "prompt"

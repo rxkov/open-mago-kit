@@ -1,6 +1,13 @@
+/**
+ * @file packages/tui/src/ui/pane-resize-handle.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useTheme } from "../context/theme"
 import type { createPaneResize } from "./pane-resize"
 
+/** PaneResizeHandle — documented for Open MAGO Kit API/type reference. */
 export function PaneResizeHandle(props: {
   resize: ReturnType<typeof createPaneResize>
   left: number

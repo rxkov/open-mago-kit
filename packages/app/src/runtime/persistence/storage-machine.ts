@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/persistence/storage-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 const EVICTION_RETRY_BASE_MS = 5_000
 
 const EVICTION_RETRY_MAX_MS = 60_000
@@ -14,6 +20,7 @@ export type LocalStorageState = {
   readonly notice: "none" | "pending" | "shown"
 }
 
+/** LocalStorageEvent — documented for Open MAGO Kit API/type reference. */
 export type LocalStorageEvent =
   /** A write failed without trying eviction: a non-quota error, or a quota error during the cooldown. */
   | { readonly type: "write.failed" }
@@ -21,11 +28,13 @@ export type LocalStorageEvent =
   | { readonly type: "eviction.failed"; readonly now: number }
   | { readonly type: "notice.shown" }
 
+/** INITIAL_LOCAL_STORAGE_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_LOCAL_STORAGE_STATE: LocalStorageState = Object.freeze({
   eviction: Object.freeze({ status: "ready" }),
   notice: "none",
 })
 
+/** transitionLocalStorage — documented for Open MAGO Kit API/type reference. */
 export function transitionLocalStorage(state: LocalStorageState, event: LocalStorageEvent): LocalStorageState {
   if (event.type === "notice.shown") return state.notice === "pending" ? { ...state, notice: "shown" } : state
 
@@ -47,6 +56,7 @@ export function canEvict(state: LocalStorageState, now: number) {
   return state.eviction.status === "ready" || now >= state.eviction.retryAt
 }
 
+/** isStorageNoticePending — documented for Open MAGO Kit API/type reference. */
 export function isStorageNoticePending(state: LocalStorageState) {
   return state.notice === "pending"
 }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.5/login-picker.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `auth login` on a terminal: the integration picker (categories, connected marks), typing filters, then
 // the Acme form one prompt per field, and the external connect with the answers.
 import { definePty } from "../../pty/run"

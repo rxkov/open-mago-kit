@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.13/command-defect.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A command the server fails with a handler defect (#64022): `session.command` declares the 500, whose body is the
 // protocol's `UnknownError`, a message and a log ref. The toast shows the message alone, without the tag or the ref.
 import { defineApp, session, user } from "../../lib/app"

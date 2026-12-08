@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/usage/limits.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { UsageLimitsBudget, UsageLimitsInfo } from "@opencode/client/promise"
 
 /** The model the member is using, so a per-model budget shows this model's own counter. */
@@ -11,6 +17,7 @@ export type BudgetLabel =
   | { readonly kind: "models"; readonly names: readonly string[]; readonly each: boolean }
   | { readonly kind: "each" }
 
+/** BudgetNote — documented for Open MAGO Kit API/type reference. */
 export type BudgetNote =
   | { readonly kind: "runs-out-first" }
   | { readonly kind: "paused" }
@@ -18,6 +25,7 @@ export type BudgetNote =
   | { readonly kind: "paused-by"; readonly shared: boolean }
   | { readonly kind: "current-model"; readonly name: string }
 
+/** BudgetRow — documented for Open MAGO Kit API/type reference. */
 export type BudgetRow = {
   readonly id: string
   readonly label: BudgetLabel
@@ -33,10 +41,12 @@ export type BudgetRow = {
   readonly fill: number
 }
 
+/** Callout — documented for Open MAGO Kit API/type reference. */
 export type Callout =
   | { readonly kind: "credits" }
   | { readonly kind: "workspace" | "personal"; readonly resetsAt: number }
 
+/** LimitAction — documented for Open MAGO Kit API/type reference. */
 export type LimitAction =
   | { readonly kind: "other-models"; readonly vendors: readonly string[] }
   | {
@@ -47,10 +57,12 @@ export type LimitAction =
       readonly suggestion?: { readonly name: string; readonly left: number }
     }
 
+/** Footer — documented for Open MAGO Kit API/type reference. */
 export type Footer =
   | { readonly kind: "resets" | "budgets-reset"; readonly resetsAt: number }
   | { readonly kind: "credits-only" }
 
+/** GoRow — documented for Open MAGO Kit API/type reference. */
 export type GoRow = {
   readonly window: "rolling" | "weekly" | "monthly"
   readonly percent: number
@@ -58,6 +70,7 @@ export type GoRow = {
   readonly resetsAt: number
 }
 
+/** UsageView — documented for Open MAGO Kit API/type reference. */
 export type UsageView = {
   readonly workspace: string | undefined
   readonly callout?: Callout

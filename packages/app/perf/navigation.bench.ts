@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/perf/navigation.bench.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Moving around the app at 1440×900: Home, new sessions, child sessions, restored tabs and the command palette, on the
 // stress fixture (a 12-turn and a 72-turn session with every tool and diffs up to 300 lines, and a subagent's child
 // session), paginated as the server does. Every case starts from a fresh document, so each run pays what the first

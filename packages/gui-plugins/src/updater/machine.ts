@@ -1,10 +1,18 @@
+/**
+ * @file packages/gui-plugins/src/updater/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Cause, Deferred, Effect, Exit, Fiber } from "effect"
 import type { UpdaterState } from "@opencode/plugin/gui/updater"
 
+/** UpdateTarget — documented for Open MAGO Kit API/type reference. */
 export type UpdateTarget =
   | { readonly mode: "restart"; readonly version: string }
   | { readonly mode: "external"; readonly version: string; readonly url: string }
 
+/** Platform — documented for Open MAGO Kit API/type reference. */
 export type Platform = {
   readonly checkForUpdate: Effect.Effect<UpdateTarget | undefined, unknown>
   readonly stageUpdate: (options: { readonly differential: boolean }) => Effect.Effect<unknown, unknown>
@@ -13,6 +21,7 @@ export type Platform = {
   readonly externalInstall?: (url: string) => Effect.Effect<void, unknown>
 }
 
+/** Dependencies — documented for Open MAGO Kit API/type reference. */
 export type Dependencies = {
   readonly currentVersion: string
   readonly platform?: Platform
@@ -340,6 +349,7 @@ export type UpdaterMachineState =
 
 type Active = Exclude<UpdaterMachineState, { readonly status: "disabled" | "disposed" }>
 
+/** UpdaterMachineEvent — documented for Open MAGO Kit API/type reference. */
 export type UpdaterMachineEvent =
   | { readonly type: "check.requested"; readonly waiter: number }
   | { readonly type: "install.requested"; readonly waiter: number }
@@ -356,12 +366,14 @@ export type UpdaterMachineEvent =
 
 type Settled = Extract<UpdaterMachineEvent, { readonly attempt: number }>
 
+/** UpdaterFailure — documented for Open MAGO Kit API/type reference. */
 export type UpdaterFailure =
   | { readonly kind: "not-ready" }
   | { readonly kind: "external-unavailable" }
   | { readonly kind: "disposed" }
   | { readonly kind: "error"; readonly error: Error }
 
+/** UpdaterMachineEffect — documented for Open MAGO Kit API/type reference. */
 export type UpdaterMachineEffect =
   | { readonly type: "platform.check"; readonly attempt: number }
   | { readonly type: "platform.stage"; readonly attempt: number; readonly differential: boolean }
@@ -380,11 +392,13 @@ export type UpdaterMachineEffect =
       readonly data: Readonly<Record<string, string>>
     }
 
+/** UpdaterMachineTransition — documented for Open MAGO Kit API/type reference. */
 export type UpdaterMachineTransition = {
   readonly state: UpdaterMachineState
   readonly effects: readonly UpdaterMachineEffect[]
 }
 
+/** initUpdaterMachine — documented for Open MAGO Kit API/type reference. */
 export function initUpdaterMachine(input: {
   readonly currentVersion: string
   readonly enabled: boolean
@@ -408,6 +422,7 @@ export function initUpdaterMachine(input: {
   }
 }
 
+/** transitionUpdater — documented for Open MAGO Kit API/type reference. */
 export function transitionUpdater(state: UpdaterMachineState, event: UpdaterMachineEvent): UpdaterMachineTransition {
   if (state.status === "disposed") return afterDispose(state, event)
 

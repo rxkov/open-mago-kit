@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/lib/og.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * A page's link preview card: its file (a site path) and alt text, rendered by script/og.ts.
  * Cards from OG Studio can also have a video (og:video) and a translated image for each locale.
  */

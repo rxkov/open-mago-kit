@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/persistence/drafts.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { AsyncStorage } from "@solid-primitives/storage"
 import { Option, Schema } from "effect"
 import { mediaHashFromUri } from "@/runtime/server/media"
@@ -31,6 +37,7 @@ type Driver = {
   getBlob(id: string): Promise<Blob | null>
 }
 
+/** DraftStore — documented for Open MAGO Kit API/type reference. */
 export type DraftStore = AsyncStorage & {
   putBlob(blob: Blob): Promise<BlobReference>
   /** Persist an already-encoded document without re-parsing its serialized form. */
@@ -39,12 +46,15 @@ export type DraftStore = AsyncStorage & {
 
 // Strings at least this long leave the document as fixed-size content-addressed chunks. Typing
 // after a large paste changes only the final chunk, so a save uploads one chunk, not the paste.
+/** draftTextThreshold — documented for Open MAGO Kit API/type reference. */
 export const draftTextThreshold = 16 * 1024
 
+/** draftTextChunk — documented for Open MAGO Kit API/type reference. */
 export const draftTextChunk = 64 * 1024
 
 const textCacheLimit = 64
 
+/** retainedBlobGrace — documented for Open MAGO Kit API/type reference. */
 export const retainedBlobGrace = RETAINED_BLOB_GRACE_MS
 
 let retention = createDraftRetentionState()
@@ -81,6 +91,7 @@ function dispatch(event: DraftRetentionEvent) {
   })
 }
 
+/** setMediaBlobLoader — documented for Open MAGO Kit API/type reference. */
 export function setMediaBlobLoader(key: string, next: MediaBlobLoader | undefined) {
   mediaLoaders.delete(key)
 
@@ -195,6 +206,7 @@ async function detach(blob: Blob) {
   return blob instanceof File ? new Blob([await blob.arrayBuffer()], { type: blob.type }) : blob
 }
 
+/** createBlobReference — documented for Open MAGO Kit API/type reference. */
 export async function createBlobReference(source: Blob): Promise<BlobReference> {
   const blob = await detach(source)
   const id = await blobID(blob)
@@ -202,6 +214,7 @@ export async function createBlobReference(source: Blob): Promise<BlobReference> 
   return { id, url: blobUrl(id, blob) }
 }
 
+/** createDraftStore — documented for Open MAGO Kit API/type reference. */
 export function createDraftStore(driver: Driver, options: { grace?: number } = {}): DraftStore {
   const grace = options.grace ?? retainedBlobGrace
   const storeId = retention.nextStoreId
@@ -531,6 +544,7 @@ function split(text: string) {
   return pieces
 }
 
+/** createBrowserDraftStore — documented for Open MAGO Kit API/type reference. */
 export function createBrowserDraftStore(): DraftStore {
   const request = indexedDB.open("opencode-drafts", 1)
   request.addEventListener("upgradeneeded", () => {
@@ -644,6 +658,7 @@ function referenced(json: string) {
 
 // Submits always carry the bytes, so a send never depends on a server blob that may have been swept.
 // A `media:` ref goes out only when no bytes are reachable here; the server still resolves it if it can.
+/** blobDataUrl — documented for Open MAGO Kit API/type reference. */
 export async function blobDataUrl(blob: BlobReference, mime: string) {
   const kept = selectRetainedBlob(retention, blob.id)
   const url = kept ? undefined : await resolveBlobUrl(blob)
@@ -682,6 +697,7 @@ export async function pinMediaBlob(blob: BlobReference): Promise<BlobReference> 
 
 // A `media:<hash>` ref is no URL a renderer can load, so it keeps the empty URL a draft-store id has and resolves
 // through `resolveBlobUrl`; drafts saved this way stay readable by versions that predate media refs.
+/** createLegacyBlobReference — documented for Open MAGO Kit API/type reference. */
 export function createLegacyBlobReference(dataUrl: string): BlobReference {
   return { id: dataUrl, url: mediaHashFromUri(dataUrl) ? "" : dataUrl }
 }

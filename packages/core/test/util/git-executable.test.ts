@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/util/git-executable.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import path from "path"
 import { darwinDeveloperDirs, resolveGitExecutable } from "@opencode/core/util/git-executable"

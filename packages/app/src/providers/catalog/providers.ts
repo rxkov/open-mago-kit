@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/catalog/providers.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useData } from "@/runtime/server/current"
 import { useServerSDK } from "@/runtime/server/client"
 import { normalizeProviderList } from "@/runtime/server/global-sync/utils"
@@ -7,12 +13,14 @@ import type { ProviderListResponse } from "@/runtime/server/types"
 import { useIntegrations } from "./integrations"
 import { popularProviders } from "./order"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { popularProviders } from "./order"
 
 const emptyProviderCatalog: ProviderListResponse = { all: new Map(), connected: [], default: {} }
 
 const popularProviderSet = new Set(popularProviders)
 
+/** useProviders — documented for Open MAGO Kit API/type reference. */
 export function useProviders(directory: Accessor<string | undefined>) {
   const data = useData()
   const sdk = useServerSDK()

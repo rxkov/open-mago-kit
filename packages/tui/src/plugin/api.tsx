@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/plugin/api.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { PluginContextProvider } from "@opencode/plugin/tui"
 import {
   children,
@@ -47,13 +53,16 @@ import { useLocal } from "../context/local"
 import { errorMessage } from "../util/error"
 import { abbreviateHome } from "../util/path-format"
 
+/** Dispose — documented for Open MAGO Kit API/type reference. */
 export type Dispose = () => Promise<void>
 
 // Slot inputs erased to their union: the registry stores one render shape
 // regardless of which path a claim targets.
+/** SlotRender — documented for Open MAGO Kit API/type reference. */
 export type SlotRender = (input: SlotMap[SlotPath]) => JSX.Element
 
 // A registered claim as stored by the plugin provider's registry.
+/** RegisteredSlot — documented for Open MAGO Kit API/type reference. */
 export type RegisteredSlot = {
   readonly placement: Placement
   readonly render: SlotRender
@@ -64,6 +73,7 @@ const placements = ["prepend", "append", "before", "after", "replace"] as const 
 // The provider's registration store, narrowed to what a plugin context needs:
 // route/slot registration lands there, but ordering and lifecycle stay owned
 // by the provider.
+/** Registry — documented for Open MAGO Kit API/type reference. */
 export type Registry = {
   has(kind: "routes" | "slots" | "markdown", name: string): boolean
   set(kind: "routes", name: string, page: Page): void
@@ -75,6 +85,7 @@ export type Registry = {
 
 // The host services a plugin context adapts. Collected once by the provider
 // (hooks must run during component setup) and shared by every activation.
+/** usePluginHost — documented for Open MAGO Kit API/type reference. */
 export function usePluginHost() {
   return {
     owner: getOwner(),
@@ -102,6 +113,7 @@ export function usePluginHost() {
 // Build the API surface handed to one plugin activation: host services
 // adapted to the plugin contract, with everything registered through it
 // unwinding via `owned` when the activation is disposed.
+/** createPluginContext — documented for Open MAGO Kit API/type reference. */
 export function createPluginContext(input: {
   host: ReturnType<typeof usePluginHost>
   id: string
@@ -344,6 +356,7 @@ function settle<T>(resolve: (value: T) => void) {
   }
 }
 
+/** createDialogApi — documented for Open MAGO Kit API/type reference. */
 export function createDialogApi(
   dialog: ReturnType<typeof useDialog>,
   provide: (render: () => JSX.Element) => JSX.Element,
@@ -449,6 +462,7 @@ export function createDialogApi(
 
 // Contain render-time plugin crashes: a throwing slot, route or dialog must not
 // take down the app or the other plugins. The crash surfaces as one error toast.
+/** PluginBoundary — documented for Open MAGO Kit API/type reference. */
 export function PluginBoundary(props: ParentProps<{ id: string; where: string; onCrash?: () => void }>) {
   const toast = useToast()
   return (

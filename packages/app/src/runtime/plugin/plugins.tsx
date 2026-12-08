@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/plugins.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, onCleanup, untrack } from "solid-js"
 import type { PluginOptions } from "@opencode/plugin/gui"
 import type { Bridge, BridgePluginGui, Entry } from "@opencode/plugin/gui/host"

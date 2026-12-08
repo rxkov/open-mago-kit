@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/observability.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Observability from "./observability.js"
 
 import { filesystem } from "./effect/app-node-platform.js"
@@ -8,6 +14,7 @@ import { OtlpExporter, OtlpSerialization } from "effect/observability"
 import { Logging } from "./observability/logging.js"
 import { Otlp } from "./observability/otlp.js"
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export const Options = Schema.Struct({
   endpoint: Schema.optional(Schema.String),
   headers: Schema.optional(Schema.String),
@@ -15,8 +22,10 @@ export const Options = Schema.Struct({
   version: Schema.optional(Schema.String),
   channel: Schema.optional(Schema.String),
 })
+/** Options — documented for Open MAGO Kit API/type reference. */
 export type Options = typeof Options.Type
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export function layer(
   options: Options = {
     endpoint: process.env.OTEL_EXPORTER_OTLP_ENDPOINT,
@@ -53,6 +62,7 @@ export function layer(
 
 // Layer.suspend: constructing the loggers eagerly at module scope performs
 // I/O (file logger, run id) that workerd forbids in global scope.
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = LayerNode.make({
   name: "observability",
   layer: Layer.suspend(() => layer()),

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/git.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Git from "./git.js"
 
 import os from "os"
@@ -13,6 +19,7 @@ import { KeyedMutex } from "./effect/keyed-mutex.js"
 import { VcsPatch } from "./vcs/patch.js"
 import { gitExecutable } from "./util/git-executable.js"
 
+/** Repository — documented for Open MAGO Kit API/type reference. */
 export class Repository extends Schema.Class<Repository>("Git.Repository")({
   worktree: AbsolutePath,
   gitDirectory: AbsolutePath,
@@ -40,7 +47,9 @@ const snapshotConfig = `[core]
 	threads = true
 `
 
+/** TreeID — documented for Open MAGO Kit API/type reference. */
 export const TreeID = Schema.String.pipe(Schema.brand("Git.TreeID"))
+/** TreeID — documented for Open MAGO Kit API/type reference. */
 export type TreeID = typeof TreeID.Type
 
 const temporaryIndexPrefix = "index.opencode-"
@@ -51,6 +60,7 @@ const argumentBudget = process.platform === "win32" ? 24_000 : 128 * 1024
 const looseObjectLimit = 2048
 const packCountLimit = 16
 
+/** CaptureInput — documented for Open MAGO Kit API/type reference. */
 export interface CaptureInput {
   readonly repository: Repository
   readonly scopes: readonly RelativePath[]
@@ -62,6 +72,7 @@ export interface CaptureInput {
   readonly maximumUntrackedFileBytes?: number
 }
 
+/** OperationError — documented for Open MAGO Kit API/type reference. */
 export class OperationError extends Schema.TaggedError<OperationError>()("Git.OperationError", {
   operation: Schema.Literals([
     "clone",
@@ -88,11 +99,13 @@ export class CommandError extends Schema.TaggedError<CommandError>()("Git.Comman
   cause: Schema.optional(Schema.Defect()),
 }) {}
 
+/** Worktree — documented for Open MAGO Kit API/type reference. */
 export class Worktree extends Schema.Class<Worktree>("Git.Worktree")({
   directory: AbsolutePath,
   kind: Schema.Literals(["main", "linked"]),
 }) {}
 
+/** WorktreeError — documented for Open MAGO Kit API/type reference. */
 export class WorktreeError extends Schema.TaggedError<WorktreeError>()("Git.WorktreeError", {
   operation: Schema.Literals(["create", "remove", "list"]),
   message: Schema.String,
@@ -101,6 +114,7 @@ export class WorktreeError extends Schema.TaggedError<WorktreeError>()("Git.Work
   cause: Schema.optional(Schema.Defect()),
 }) {}
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly repo: {
     readonly discover: (input: AbsolutePath) => Effect.Effect<Repository | undefined>
@@ -200,6 +214,7 @@ export interface Interface {
   }
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Git") {}
 
 const layer = Layer.effect(
@@ -1471,6 +1486,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer: layer, deps: [FSUtil.node, AppProcess.node] })
 
 interface Result {

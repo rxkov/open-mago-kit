@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file packages/desktop/script/pack.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { $ } from "bun"
 import { cp, mkdir, readdir, rm } from "node:fs/promises"
 import path from "node:path"

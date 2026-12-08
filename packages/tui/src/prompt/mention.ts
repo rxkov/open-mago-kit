@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/prompt/mention.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { PromptInput, PromptMention } from "@opencode/schema"
 import { measureEditText, type WidthMethod } from "@opentui/core"
 import type { EditablePromptInput } from "./codec"
@@ -17,6 +23,7 @@ type CandidateRange = TextRange & {
   offset: number
 }
 
+/** realignPromptMentions — documented for Open MAGO Kit API/type reference. */
 export function realignPromptMentions(
   content: string,
   mentions: readonly (PromptMention | undefined)[],
@@ -50,6 +57,7 @@ export function realignPromptMentions(
   return aligned
 }
 
+/** realignPromptInputMentions — documented for Open MAGO Kit API/type reference. */
 export function realignPromptInputMentions(
   content: string,
   input: PromptInput.Prompt,
@@ -103,6 +111,7 @@ export function promptMentionsToCells<T extends PromptInput.Prompt>(prompt: T, w
   }
 }
 
+/** expandPromptInputPastedText — documented for Open MAGO Kit API/type reference. */
 export function expandPromptInputPastedText(
   input: PromptInput.Prompt,
   pasted: readonly { text: string; source: { start: number; end: number } }[],

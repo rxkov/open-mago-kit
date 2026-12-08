@@ -1,17 +1,26 @@
+/**
+ * @file packages/sdk/src/workerd.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as OpenCodeWorkerd from "./workerd"
 
 import { WorkerdProfile } from "./internal/workerd"
 import type { LogOptions } from "./logging"
 import { PromiseSdk } from "./promise"
 
+/** Configuration — documented for Open MAGO Kit API/type reference. */
 export type Configuration = WorkerdProfile.Configuration
 
+/** CreateOptions — documented for Open MAGO Kit API/type reference. */
 export interface CreateOptions extends WorkerdProfile.Options {
   readonly log?: LogOptions
   readonly plugins?: PromiseSdk.CreateOptions["plugins"]
   readonly instances?: PromiseSdk.CreateOptions["instances"]
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export type Interface = PromiseSdk.Interface & {
   /** Suspends any workspaces past their idle threshold; call from the Durable Object's `alarm()` method. */
   readonly alarm: () => Promise<void>

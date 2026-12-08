@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/dev/error-overlay.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /* @refresh skip */
 import { BoxRenderable, TextAttributes } from "@opentui/core"
 import { Portal, useRenderer, useTerminalDimensions } from "@opentui/solid"
@@ -6,6 +12,7 @@ import { useTheme } from "../../tui/src/context/theme"
 import { Dialog } from "../../tui/src/ui/dialog"
 import { Keymap } from "../../tui/src/context/keymap"
 
+/** ErrorOverlay — documented for Open MAGO Kit API/type reference. */
 export function ErrorOverlay(props: { component: string; error: unknown; onClose: () => void }) {
   const renderer = useRenderer()
   const dimensions = useTerminalDimensions()

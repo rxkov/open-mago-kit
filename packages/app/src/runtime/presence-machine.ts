@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/src/runtime/presence-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Exit length assumed when the computed styles report no duration. */
 export const PRESENCE_DEFAULT_EXIT_MS = 250
 
 /** Slack past the computed CSS duration and delay before the fallback timer hides the element. */
 export const PRESENCE_EXIT_GRACE_MS = 50
 
+/** PresencePhase — documented for Open MAGO Kit API/type reference. */
 export type PresencePhase = "present" | "hiding" | "hidden"
 
 /** What the element's computed styles say about its exit, read once when `show` turns false. */
@@ -14,6 +21,7 @@ export type PresenceExit =
 
 // `pending` is mutable: an intermediate `animationend` or `transitionend` counts down in place and returns the same
 // state, so a multi-part exit allocates nothing and writes no signal until its last part ends.
+/** PresenceState — documented for Open MAGO Kit API/type reference. */
 export type PresenceState =
   | {
       readonly status: "present"
@@ -35,6 +43,7 @@ export type PresenceState =
   | { readonly status: "hidden"; readonly attempt: number }
   | { readonly status: "disposed" }
 
+/** PresenceEvent — documented for Open MAGO Kit API/type reference. */
 export type PresenceEvent =
   | { readonly type: "show" }
   | { readonly type: "hide"; readonly exit: PresenceExit }
@@ -47,26 +56,36 @@ export type PresenceEvent =
   | { readonly type: "timeout"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** NO_EXIT — documented for Open MAGO Kit API/type reference. */
 export const NO_EXIT: PresenceExit = Object.freeze({ kind: "none" })
 
+/** SHOW_PRESENCE_EVENT — documented for Open MAGO Kit API/type reference. */
 export const SHOW_PRESENCE_EVENT: PresenceEvent = Object.freeze({ type: "show" })
 
+/** HIDE_INSTANT_EVENT — documented for Open MAGO Kit API/type reference. */
 export const HIDE_INSTANT_EVENT: PresenceEvent = Object.freeze({ type: "hide", exit: NO_EXIT })
 
+/** TRANSITION_END_EVENT — documented for Open MAGO Kit API/type reference. */
 export const TRANSITION_END_EVENT: PresenceEvent = Object.freeze({ type: "transition.ended" })
 
+/** ELEMENT_CHANGED_EVENT — documented for Open MAGO Kit API/type reference. */
 export const ELEMENT_CHANGED_EVENT: PresenceEvent = Object.freeze({ type: "element.changed" })
 
+/** REDUCED_PRESENCE_EVENT — documented for Open MAGO Kit API/type reference. */
 export const REDUCED_PRESENCE_EVENT: PresenceEvent = Object.freeze({ type: "reduced" })
 
+/** DISPOSED_PRESENCE_EVENT — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_PRESENCE_EVENT: PresenceEvent = Object.freeze({ type: "disposed" })
 
+/** DISPOSED_PRESENCE_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_PRESENCE_STATE: PresenceState = Object.freeze({ status: "disposed" })
 
+/** createPresenceState — documented for Open MAGO Kit API/type reference. */
 export function createPresenceState(show: boolean): PresenceState {
   return show ? { status: "present", attempt: 0, started: "none" } : { status: "hidden", attempt: 0 }
 }
 
+/** transitionPresence — documented for Open MAGO Kit API/type reference. */
 export function transitionPresence(state: PresenceState, event: PresenceEvent): PresenceState {
   if (state.status === "disposed") return state
 
@@ -133,14 +152,17 @@ function settle(state: Extract<PresenceState, { status: "hiding" }>): PresenceSt
   return state
 }
 
+/** selectPresencePhase — documented for Open MAGO Kit API/type reference. */
 export function selectPresencePhase(state: PresenceState): PresencePhase {
   return state.status === "disposed" ? "hidden" : state.status
 }
 
+/** selectPresent — documented for Open MAGO Kit API/type reference. */
 export function selectPresent(state: PresenceState): boolean {
   return state.status === "present" || state.status === "hiding"
 }
 
+/** AnimatedPresenceState — documented for Open MAGO Kit API/type reference. */
 export type AnimatedPresenceState<T> =
   | {
       readonly status: "shown"
@@ -168,6 +190,7 @@ export type AnimatedPresenceState<T> =
       readonly animate: boolean
     }
 
+/** AnimatedPresenceEvent — documented for Open MAGO Kit API/type reference. */
 export type AnimatedPresenceEvent<T> =
   | {
       readonly type: "sync"
@@ -179,6 +202,7 @@ export type AnimatedPresenceEvent<T> =
     }
   | { readonly type: "linger.elapsed"; readonly attempt: number }
 
+/** createAnimatedPresenceState — documented for Open MAGO Kit API/type reference. */
 export function createAnimatedPresenceState<T>(input: {
   value: T | undefined
   identity: unknown
@@ -197,6 +221,7 @@ export function createAnimatedPresenceState<T>(input: {
   }
 }
 
+/** transitionAnimatedPresence — documented for Open MAGO Kit API/type reference. */
 export function transitionAnimatedPresence<T>(
   state: AnimatedPresenceState<T>,
   event: AnimatedPresenceEvent<T>,
@@ -268,14 +293,17 @@ export function transitionAnimatedPresence<T>(
   return { status: "hidden", attempt: state.attempt, identity: state.identity, value: state.value, animate: true }
 }
 
+/** selectAnimatedShow — documented for Open MAGO Kit API/type reference. */
 export function selectAnimatedShow<T>(state: AnimatedPresenceState<T>): boolean {
   return state.status === "shown" || state.status === "lingering"
 }
 
+/** selectAnimatedAnimate — documented for Open MAGO Kit API/type reference. */
 export function selectAnimatedAnimate<T>(state: AnimatedPresenceState<T>): boolean {
   return state.animate
 }
 
+/** selectAnimatedValue — documented for Open MAGO Kit API/type reference. */
 export function selectAnimatedValue<T>(state: AnimatedPresenceState<T>): T | undefined {
   return state.value
 }

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/routes/press/index.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Rich } from "~/component/site/rich-text"
 import { rich } from "~/i18n/rich"
 import { Marked } from "~/component/site/marked"
@@ -51,6 +57,7 @@ const projectLines: Record<string, string> = {
   OpenTunnel: "Encrypted public URLs for apps on your machine.",
 }
 
+/** Press — documented for Open MAGO Kit API/type reference. */
 export default function Press() {
   const i18n = useI18n()
   const language = useLanguage()

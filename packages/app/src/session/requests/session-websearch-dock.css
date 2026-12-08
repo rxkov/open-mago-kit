@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/app/src/session/requests/session-websearch-dock.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-component="session-websearch-dock"] {
   width: 100%;
   background-color: var(--v2-background-bg-base);

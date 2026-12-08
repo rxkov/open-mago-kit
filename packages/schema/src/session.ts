@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/session.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Session from "./session.js"
 
 import { Effect, Result, Schema, SchemaGetter, SchemaParser } from "effect"
@@ -16,19 +22,29 @@ import { TokenUsage } from "./token-usage.js"
 import { Revert } from "./session-revert.js"
 import { SessionFork } from "./session-fork.js"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = SessionID
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = SessionID
 
+/** Metadata — documented for Open MAGO Kit API/type reference. */
 export const Metadata = SessionMetadata
+/** Metadata — documented for Open MAGO Kit API/type reference. */
 export type Metadata = SessionMetadata
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = SessionEvent
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Revert }
+/** ForkBoundary — documented for Open MAGO Kit API/type reference. */
 export const ForkBoundary = SessionFork.Boundary
+/** ForkBoundary — documented for Open MAGO Kit API/type reference. */
 export type ForkBoundary = SessionFork.Boundary
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export interface Info extends Schema.Schema.Type<typeof Info> {}
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Schema.Struct({
   id: ID,
   parentID: ID.pipe(optional),
@@ -62,11 +78,13 @@ export const Info = Schema.Struct({
   revert: Revert.pipe(optional),
 }).annotate({ identifier: "Session.Info" })
 
+/** ListAnchor — documented for Open MAGO Kit API/type reference. */
 export const ListAnchor = Schema.Struct({
   id: ID,
   time: Schema.Finite,
   direction: Schema.Literals(["previous", "next"]),
 }).annotate({ identifier: "Session.ListAnchor" })
+/** ListAnchor — documented for Open MAGO Kit API/type reference. */
 export interface ListAnchor extends Schema.Schema.Type<typeof ListAnchor> {}
 
 // These fields are also the session.list HTTP query parameters. Raw Schema.optional keeps that
@@ -101,12 +119,14 @@ const ListFilterFields = {
     .pipe(Schema.optional),
 }
 
+/** ListFilter — documented for Open MAGO Kit API/type reference. */
 export const ListFilter = Schema.Struct({
   ...ListFilterFields,
   directory: AbsolutePath.pipe(Schema.optional),
   project: Project.ID.pipe(Schema.optional),
   subpath: RelativePath.pipe(Schema.optional),
 }).annotate({ identifier: "Session.ListFilter" })
+/** ListFilter — documented for Open MAGO Kit API/type reference. */
 export interface ListFilter extends Schema.Schema.Type<typeof ListFilter> {}
 
 const ListCursorInput = Schema.Union([
@@ -123,6 +143,7 @@ const ListCursorJson = Schema.fromJsonString(ListCursorInput)
 const encodeListCursor = Schema.encodeSync(ListCursorJson)
 const decodeListCursor = Schema.decodeUnknownEffect(ListCursorJson)
 
+/** ListCursor — documented for Open MAGO Kit API/type reference. */
 export const ListCursor = Schema.String.pipe(
   Schema.brand("SessionsCursor"),
   Schema.annotate({
@@ -144,4 +165,5 @@ export const ListCursor = Schema.String.pipe(
     }
   }),
 )
+/** ListCursor — documented for Open MAGO Kit API/type reference. */
 export type ListCursor = typeof ListCursor.Type

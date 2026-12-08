@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/OT/split-paste.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A bracketed paste whose start marker arrives in two reads, 300 ms apart. The client waits for the rest of the
 // marker and inserts the paste whole, on two rows, so the prompt grows by one (OpenTUI #2046, on both sides since
 // 0.9.4).

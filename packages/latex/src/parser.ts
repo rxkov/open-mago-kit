@@ -1,3 +1,9 @@
+/**
+ * @file packages/latex/src/parser.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   LatexParseError,
   type AccentKind,
@@ -60,12 +66,14 @@ const variants: Readonly<Record<string, MathVariant>> = {
   mathfrak: "fraktur",
 }
 
+/** parseLatex — documented for Open MAGO Kit API/type reference. */
 export function parseLatex(source: string, options: ParseOptions = {}): MathNode {
   const expanded = expandLatexMacros(source, options)
   const maxDepth = resolvePositiveInteger(options.maxDepth, DEFAULT_MAX_NESTING_DEPTH, "maxDepth")
   return new Parser(expanded, options.strict ?? false, maxDepth).parse()
 }
 
+/** expandLatexMacros — documented for Open MAGO Kit API/type reference. */
 export function expandLatexMacros(source: string, options: ParseOptions = {}): string {
   const maxSourceLength = resolvePositiveInteger(options.maxSourceLength, DEFAULT_MAX_SOURCE_LENGTH, "maxSourceLength")
   const maxExpandedLength = resolvePositiveInteger(options.maxExpandedLength, maxSourceLength, "maxExpandedLength")

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/open-responses-continuation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { AIError, TransportError } from "../schema/index.js"
 import type {
   ChannelCheckpoint,
@@ -25,6 +31,7 @@ interface CheckpointValue {
  */
 export type Shape = (request: Readonly<Record<string, unknown>>) => Readonly<Record<string, unknown>> | undefined
 
+/** DriverInput — documented for Open MAGO Kit API/type reference. */
 export interface DriverInput {
   readonly id: string
   readonly name: string
@@ -141,6 +148,7 @@ const rejected = (
   }),
 })
 
+/** driver — documented for Open MAGO Kit API/type reference. */
 export const driver = (input: DriverInput): WebSocketChannelDriver => {
   const { previous_response_id: _previousResponseID, ...request } = input.request
   const shape = input.continuation ?? ((fields: Readonly<Record<string, unknown>>) => fields)

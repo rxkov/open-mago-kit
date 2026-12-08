@@ -1,12 +1,20 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.5/fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Integrations, credentials, and routes the C.5 (`auth`) and C.6 (`mcp`) scenarios share. Nothing here
 // is a real account: the fake server answers every request, and URL opens go to a sink (`sink`).
 import path from "node:path"
 import type { Route } from "../../lib/fake-server"
 
+/** location — documented for Open MAGO Kit API/type reference. */
 export const location = { directory: "/srv/project/app" }
 
 const time = { created: 1_762_268_645_123, expires: 1_762_269_245_123 }
 
+/** integrations — documented for Open MAGO Kit API/type reference. */
 export const integrations = [
   {
     id: "openai",
@@ -95,6 +103,7 @@ export const integrations = [
   },
 ]
 
+/** credentials — documented for Open MAGO Kit API/type reference. */
 export const credentials = [
   {
     id: "cred_aaaaaaaa0001",
@@ -119,6 +128,7 @@ export const credentials = [
   },
 ]
 
+/** integrationRoutes — documented for Open MAGO Kit API/type reference. */
 export function integrationRoutes(data: unknown[] = integrations): Route[] {
   return [
     // `loadIntegrations` waits for the default model first.
@@ -128,16 +138,19 @@ export function integrationRoutes(data: unknown[] = integrations): Route[] {
 }
 
 // An OAuth integration whose form has one field of a type neither client knows (a newer server's).
+/** futureRoutes — documented for Open MAGO Kit API/type reference. */
 export function futureRoutes(field: Record<string, unknown>): Route[] {
   const form = [{ key: "region", type: "future-choice", ...field }]
   const methods = [{ id: "oauth", type: "oauth", label: "OAuth", form }]
   return [...integrationRoutes([{ id: "future", name: "Future", methods, connections: [] }]), ...oauthRoutes("future")]
 }
 
+/** credentialRoute — documented for Open MAGO Kit API/type reference. */
 export function credentialRoute(data: unknown[] = credentials): Route {
   return { path: "/api/credential", json: { data } }
 }
 
+/** oauthRoutes — documented for Open MAGO Kit API/type reference. */
 export const oauthRoutes = (integrationID: string, mode: "auto" | "code" = "auto"): Route[] => [
   {
     method: "POST",
@@ -161,6 +174,7 @@ export const oauthRoutes = (integrationID: string, mode: "auto" | "code" = "auto
   { method: "DELETE", path: `/api/integration/${integrationID}/connect/oauth/att_test0001`, status: 204 },
 ]
 
+/** commandRoutes — documented for Open MAGO Kit API/type reference. */
 export const commandRoutes = (integrationID: string): Route[] => [
   {
     method: "POST",
@@ -174,6 +188,7 @@ export const commandRoutes = (integrationID: string): Route[] => [
   { method: "DELETE", path: `/api/integration/${integrationID}/connect/command/att_test0002`, status: 204 },
 ]
 
+/** credentialWrites — documented for Open MAGO Kit API/type reference. */
 export const credentialWrites: Route[] = [
   { method: "DELETE", path: "/api/credential/:id", status: 204 },
   { method: "POST", path: "/api/credential/:id/activate", status: 204 },
@@ -182,9 +197,11 @@ export const credentialWrites: Route[] = [
 // The URL-opener sink: `xdg-open` for Rust and `BROWSER` for the TS `open` package's bundled `xdg-open`.
 // Neither client reaches a real browser.
 const sinkDir = path.join(import.meta.dir, "sink")
+/** sink — documented for Open MAGO Kit API/type reference. */
 export const sink = {
   PATH: `${sinkDir}:${process.env.PATH ?? "/usr/bin:/bin"}`,
   BROWSER: path.join(sinkDir, "browser"),
 }
 
+/** exportFile — documented for Open MAGO Kit API/type reference. */
 export const exportFile = path.join(import.meta.dir, "credentials.json")

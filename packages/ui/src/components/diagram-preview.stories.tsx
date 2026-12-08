@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/diagram-preview.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, onMount } from "solid-js"
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "../context/dialog"
@@ -55,8 +61,11 @@ function DiagramStory(props: { wide: boolean; opened: boolean }) {
 
 export default { title: "UI/DiagramPreview", id: "ui-diagram-preview" }
 
+/** Inline — documented for Open MAGO Kit API/type reference. */
 export const Inline = { render: () => <DiagramStory wide={false} opened={false} /> }
 
+/** Open — documented for Open MAGO Kit API/type reference. */
 export const Open = { render: () => <DiagramStory wide={false} opened /> }
 
+/** Wide — documented for Open MAGO Kit API/type reference. */
 export const Wide = { render: () => <DiagramStory wide opened /> }

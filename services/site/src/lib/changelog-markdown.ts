@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/changelog-markdown.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { config } from "~/config"
 import {
   areaLabel,

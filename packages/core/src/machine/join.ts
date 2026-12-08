@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/machine/join.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Join from "./join.js"
 
 import { Option, Schema } from "effect"
@@ -7,6 +13,7 @@ export const Reach = Schema.Union([
   Schema.Struct({ type: Schema.Literal("url"), url: Schema.String }),
   Schema.Struct({ type: Schema.Literal("iroh") }),
 ])
+/** Reach — documented for Open MAGO Kit API/type reference. */
 export type Reach = typeof Reach.Type
 
 const PREFIX = "ocjoin_"
@@ -24,6 +31,7 @@ const Wire = Schema.Struct({
   reach: Schema.Array(Schema.Record(Schema.String, Schema.Unknown)),
 })
 
+/** Value — documented for Open MAGO Kit API/type reference. */
 export interface Value {
   readonly v: 1
   readonly home: Uint8Array
@@ -36,8 +44,10 @@ const decodeReach = Schema.decodeUnknownOption(Reach)
 const decodeWire = Schema.decodeUnknownOption(Schema.fromJsonString(Wire))
 const encodeWire = Schema.encodeSync(Schema.fromJsonString(Wire))
 
+/** encode — documented for Open MAGO Kit API/type reference. */
 export const encode = (value: Value) => `${PREFIX}${Buffer.from(encodeWire(value)).toString("base64url")}`
 
+/** decode — documented for Open MAGO Kit API/type reference. */
 export const decode = (text: string) => {
   if (text.length > MAX_LENGTH || !text.startsWith(PREFIX)) return Option.none()
   const encoded = text.slice(PREFIX.length)

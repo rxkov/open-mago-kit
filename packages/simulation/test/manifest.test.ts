@@ -1,3 +1,9 @@
+/**
+ * @file packages/simulation/test/manifest.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { ConfigProvider, Effect, FileSystem, Layer } from "effect"
 import { DriveManifest } from "../src/manifest"

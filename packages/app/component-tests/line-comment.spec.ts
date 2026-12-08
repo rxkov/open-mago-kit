@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/line-comment.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story("keeps the comment options button pressed while its menu is open", async ({ mount, page }) => {

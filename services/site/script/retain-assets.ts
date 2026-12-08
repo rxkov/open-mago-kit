@@ -1,3 +1,9 @@
+/**
+ * @file services/site/script/retain-assets.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Keeps the hashed scripts, stylesheets and fonts of the last 20 builds a deploy replaced in its
 // assets, each for up to a week after it stopped being live, so a page rendered by an earlier build
 // still loads the code for the next page it opens. Workers Static Assets serve only the deployed version's files and have no

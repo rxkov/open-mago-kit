@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/fs-util.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path, { dirname, join, type PlatformPath } from "path"
 import { realpathSync } from "fs"
 import { lookup } from "mime-types"
@@ -9,6 +15,7 @@ import { filesystem } from "./effect/app-node-platform.js"
 import { sameDirectory } from "./path.js"
 
 export namespace FSUtil {
+  /** FileSystemError — documented for Open MAGO Kit API/type reference. */
   export class FileSystemError extends Schema.TaggedError<FileSystemError>()("FileSystemError", {
     method: Schema.String,
     cause: Schema.optional(Schema.Defect()),
@@ -19,8 +26,10 @@ export namespace FSUtil {
     }
   }
 
+  /** Error — documented for Open MAGO Kit API/type reference. */
   export type Error = PlatformError | FileSystemError
 
+  /** UpOptions — documented for Open MAGO Kit API/type reference. */
   export interface UpOptions {
     readonly targets: string[]
     readonly start: string
@@ -30,6 +39,7 @@ export namespace FSUtil {
     readonly type?: "file" | "directory"
   }
 
+  /** Interface — documented for Open MAGO Kit API/type reference. */
   export interface Interface extends FileSystem.FileSystem {
     readonly isDir: (path: string) => Effect.Effect<boolean>
     readonly isFile: (path: string) => Effect.Effect<boolean>
@@ -47,10 +57,12 @@ export namespace FSUtil {
     readonly globMatch: (pattern: string, filepath: string) => boolean
   }
 
+  /** Service — documented for Open MAGO Kit API/type reference. */
   export class Service extends Context.Service<Service, Interface>()("@opencode/FSUtil") {}
 
   // Exported so simulation can wrap this layer and override the methods that
   // bypass the injected FileSystem (scan, globUp).
+  /** layer — documented for Open MAGO Kit API/type reference. */
   export const layer = Layer.effect(
     Service,
     Effect.gen(function* () {
@@ -211,6 +223,7 @@ export namespace FSUtil {
     }),
   )
 
+  /** node — documented for Open MAGO Kit API/type reference. */
   export const node = makeGlobalNode({ service: Service, layer: layer, deps: [filesystem] })
 
   /** Permission denial, including macOS sandbox and privacy denials that surface as Unknown with an EPERM cause. */
@@ -223,10 +236,12 @@ export namespace FSUtil {
   }
 
   // Pure helpers that don't need Effect (path manipulation, sync operations)
+  /** mimeType — documented for Open MAGO Kit API/type reference. */
   export function mimeType(p: string): string {
     return lookup(p) || "application/octet-stream"
   }
 
+  /** normalizePath — documented for Open MAGO Kit API/type reference. */
   export function normalizePath(p: string): string {
     if (process.platform !== "win32") return p
     const resolved = path.resolve(windowsPath(p))
@@ -237,6 +252,7 @@ export namespace FSUtil {
     }
   }
 
+  /** resolve — documented for Open MAGO Kit API/type reference. */
   export function resolve(p: string): string {
     const resolved = path.resolve(windowsPath(p))
     try {
@@ -247,6 +263,7 @@ export namespace FSUtil {
     }
   }
 
+  /** windowsPath — documented for Open MAGO Kit API/type reference. */
   export function windowsPath(p: string): string {
     if (process.platform !== "win32") return p
     return p
@@ -256,14 +273,18 @@ export namespace FSUtil {
       .replace(/^\/mnt\/([a-zA-Z])(?:\/|$)/, (_, drive) => `${drive.toUpperCase()}:/`)
   }
 
+  /** ignoredDirectories — documented for Open MAGO Kit API/type reference. */
   export const ignoredDirectories = ["node_modules", ".git", ".venv", "venv", "__pycache__"]
 
+  /** ignoreGlobs — documented for Open MAGO Kit API/type reference. */
   export const ignoreGlobs = [...ignoredDirectories, `**/{${ignoredDirectories.join(",")}}/**`]
 
+  /** overlaps — documented for Open MAGO Kit API/type reference. */
   export function overlaps(a: string, b: string) {
     return contains(a, b) || contains(b, a)
   }
 
+  /** contains — documented for Open MAGO Kit API/type reference. */
   export function contains(parent: string, child: string, platform: PlatformPath = path) {
     const result = platform.relative(parent, child)
     return result === "" || (!platform.isAbsolute(result) && result !== ".." && !result.startsWith(`..${platform.sep}`))

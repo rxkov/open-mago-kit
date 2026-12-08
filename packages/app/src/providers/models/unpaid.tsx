@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/models/unpaid.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DialogBody, DialogHeader, DialogTitle, Dialog } from "@opencode/ui/dialog"
 import { Badge } from "@opencode/ui/badge"
 import { Icon } from "@opencode/ui/icon"
@@ -20,6 +26,7 @@ const featuredProviders = ["opencode", "openai", "anthropic", "google", "github-
 
 const displayModelName = (name: string) => name.replace(/\s+(?:\(free\)|free)$/i, "")
 
+/** DialogSelectModelUnpaid — documented for Open MAGO Kit API/type reference. */
 export const DialogSelectModelUnpaid: Component<{ model?: ModelState }> = (props) => {
   const local = useLocal()
   const model = props.model ?? local.model

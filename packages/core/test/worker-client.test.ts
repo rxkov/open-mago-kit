@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/worker-client.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { randomBytes } from "node:crypto"
 import { Cause, Deferred, Effect, Exit, Fiber, Layer, Queue, Result, Schema, Scope, Sink, Stream } from "effect"

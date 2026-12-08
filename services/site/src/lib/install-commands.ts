@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/install-commands.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Every OpenCode install command the site shows: the home install row, the Terminal, Mini and SDK
 // pages, the docs, llms.txt, the view-source comment, voice answers and the console API.
 // Checked on 5 Nov 2026 against the release workflow on origin/dev (.github/release/publish-npm.sh,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.2/export-picker.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `session export` without an ID on a terminal: the picker (on stderr) lists the sessions with their
 // time and short ID, typing filters, Enter exports the focused one.
 import { definePty } from "../../pty/run"

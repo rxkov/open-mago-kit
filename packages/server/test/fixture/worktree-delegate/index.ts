@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/fixture/worktree-delegate/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/plugin"
 
 export default Plugin.define({

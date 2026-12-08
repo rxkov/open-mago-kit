@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/connect/chatgpt-welcome.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { Dialog, DialogTitle } from "@opencode/ui/dialog"
@@ -5,6 +11,7 @@ import { ProviderIcon } from "@opencode/ui/provider-icon"
 import { useLanguage } from "@/runtime/i18n/language"
 import { ExternalLink } from "@/runtime/platform/external-link"
 
+/** DialogChatGPTPlanWelcome — documented for Open MAGO Kit API/type reference. */
 export function DialogChatGPTPlanWelcome() {
   const dialog = useDialog()
   const language = useLanguage()

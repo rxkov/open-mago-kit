@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/src/home/projects/add.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ServerCtx } from "@/runtime/server/runtime"
 
+/** addProjects — documented for Open MAGO Kit API/type reference. */
 export async function addProjects(context: ServerCtx, directories: string[]) {
   const projects = await Promise.all(directories.map((directory) => context.projects.add(directory)))
 

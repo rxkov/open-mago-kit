@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/data.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, expect, setSystemTime, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { createData, type CreateDataInput } from "@opencode/client/solid"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/route/executor.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Cause, Clock, Duration, Effect, Layer, Stream } from "effect"
 import {
   FetchHttpClient,
@@ -35,6 +41,7 @@ import {
   type Interface,
 } from "./executor-service.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export {
   composeMiddleware,
   CurrentMiddleware,
@@ -47,6 +54,7 @@ export {
   Service,
   withMiddleware,
 } from "./executor-service.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { HttpHandler, HttpMiddleware, Interface, RequestExecutorService } from "./executor-service.js"
 
 const normalizedHeaders = (headers: Headers.Headers) =>
@@ -246,6 +254,7 @@ const withBodyTimeouts = (
   )
 }
 
+/** stream — documented for Open MAGO Kit API/type reference. */
 export const stream = (
   executor: Interface,
   request: HttpClientRequest.HttpClientRequest,
@@ -258,6 +267,7 @@ export const stream = (
     }),
   )
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer: Layer.Layer<Service, never, HttpClient.HttpClient> = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -309,6 +319,7 @@ export const layer: Layer.Layer<Service, never, HttpClient.HttpClient> = Layer.e
   }),
 )
 
+/** fetchLayer — documented for Open MAGO Kit API/type reference. */
 export const fetchLayer = layer.pipe(Layer.provide(FetchHttpClient.layer))
 
 /**

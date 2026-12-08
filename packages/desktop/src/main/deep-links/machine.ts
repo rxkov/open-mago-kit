@@ -1,9 +1,17 @@
+/**
+ * @file packages/desktop/src/main/deep-links/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { consoleReturnWindow } from "../lifecycle/deep-link"
 
+/** DeepLinkWindow — documented for Open MAGO Kit API/type reference. */
 export type DeepLinkWindow = { readonly status: "loading" } | { readonly status: "ready"; readonly clientID: number }
 
 // `target` is the window a console return names; a link without one, or whose window is gone, opens in the
 // preferred window.
+/** DeepLink — documented for Open MAGO Kit API/type reference. */
 export type DeepLink =
   | { readonly status: "queued"; readonly url: string; readonly target: string | undefined }
   | {
@@ -14,6 +22,7 @@ export type DeepLink =
       readonly attempt: number
     }
 
+/** DeepLinkState — documented for Open MAGO Kit API/type reference. */
 export type DeepLinkState = {
   readonly windows: Readonly<Record<string, DeepLinkWindow>>
   readonly focusedWindowID: string | undefined
@@ -21,6 +30,7 @@ export type DeepLinkState = {
   readonly nextAttempt: number
 }
 
+/** DeepLinkEvent — documented for Open MAGO Kit API/type reference. */
 export type DeepLinkEvent =
   | { readonly type: "links.received"; readonly urls: readonly string[] }
   | { readonly type: "window.opened"; readonly windowID: string }
@@ -30,6 +40,7 @@ export type DeepLinkEvent =
   | { readonly type: "client.disconnected"; readonly clientID: number }
   | { readonly type: "delivery.acknowledged"; readonly clientID: number; readonly attempt: number }
 
+/** DeepLinkCommand — documented for Open MAGO Kit API/type reference. */
 export type DeepLinkCommand =
   | {
       readonly type: "links.deliver"
@@ -40,15 +51,18 @@ export type DeepLinkCommand =
     }
   | { readonly type: "window.focus"; readonly windowID: string }
 
+/** DeepLinkTransition — documented for Open MAGO Kit API/type reference. */
 export type DeepLinkTransition = {
   readonly state: DeepLinkState
   readonly commands: readonly DeepLinkCommand[]
 }
 
+/** createDeepLinkState — documented for Open MAGO Kit API/type reference. */
 export function createDeepLinkState(): DeepLinkState {
   return { windows: {}, focusedWindowID: undefined, links: [], nextAttempt: 1 }
 }
 
+/** transitionDeepLinks — documented for Open MAGO Kit API/type reference. */
 export function transitionDeepLinks(state: DeepLinkState, event: DeepLinkEvent): DeepLinkTransition {
   switch (event.type) {
     case "links.received": {

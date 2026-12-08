@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/servers/connect/dialog.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from "@opencode/ui/dialog"
 import { Divider } from "@opencode/ui/divider"
@@ -22,6 +28,7 @@ type DialogLifecycle = Pick<
   "surface" | "closing" | "onClose"
 >
 
+/** DialogServer — documented for Open MAGO Kit API/type reference. */
 export function DialogServer(props: {
   mode: "add" | "edit"
   server?: ServerConnection.Http

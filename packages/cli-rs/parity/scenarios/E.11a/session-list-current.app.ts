@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.11a/session-list-current.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The session list opened from a session that is not the newest (DLG16): the selection starts on the first row, not
 // on the current session (`focusCurrent={false}`).
 import { assistant, defineApp, HOME_PLACEHOLDER, session, user } from "../../lib/app"

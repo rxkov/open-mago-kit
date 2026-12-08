@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/src/runtime/i18n/en.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DESKTOP_NATIVE_ENGLISH } from "./desktop-native"
 
+/** dict — documented for Open MAGO Kit API/type reference. */
 export const dict = {
   "app.name": "MAGO KIT",
   "experiment.voiceCalls": "Voice calls",

@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/test/v1-isolation.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import path from "node:path"
 import { LegacyEventV1 } from "../src/legacy-event.js"

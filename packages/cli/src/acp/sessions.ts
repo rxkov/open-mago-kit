@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/acp/sessions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { isDeepStrictEqual } from "node:util"
 import type { McpServer, SessionConfigOption } from "@agentclientprotocol/sdk"
 import type { OpenCodeClient, OpenCodeEvent } from "@opencode/client/effect"
@@ -12,14 +18,17 @@ import { availableCommands, configOptions, type Change, type Selection } from ".
 import { ACPConnection } from "./connection"
 import { ACPError } from "./error"
 
+/** SupportedMcpServer — documented for Open MAGO Kit API/type reference. */
 export type SupportedMcpServer = Exclude<McpServer, { readonly type: "acp" | "sse" }>
 
+/** Attached — documented for Open MAGO Kit API/type reference. */
 export type Attached = {
   readonly id: Session.ID
   readonly cwd: string
   readonly selection: Ref.Ref<Selection>
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly attach: (
     session: Session.Info,
@@ -53,6 +62,7 @@ type McpState = {
 type SelectedEvent = Extract<OpenCodeEvent, { type: "session.model.selected" | "session.agent.selected" }>
 type ForwardedEvent = Extract<OpenCodeEvent, { type: "session.renamed" | "location.shutdown" }> | SelectedEvent
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = Effect.fnUntraced(function* (input: {
   readonly client: OpenCodeClient
   readonly connection: ACPConnection.Interface

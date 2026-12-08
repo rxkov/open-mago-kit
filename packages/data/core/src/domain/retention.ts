@@ -1,10 +1,18 @@
+/**
+ * @file packages/data/core/src/domain/retention.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { and, eq, inArray } from "drizzle-orm"
 import { Context, Effect, Layer } from "effect"
 import { DatabaseError, DrizzleClient } from "../database"
 import { modelRetention } from "../database/schema"
 import { chunks, UPSERT_CHUNK_SIZE } from "./stat"
 
+/** RetentionStatRow — documented for Open MAGO Kit API/type reference. */
 export type RetentionStatRow = typeof modelRetention.$inferInsert
+/** RetentionStatAggregate — documented for Open MAGO Kit API/type reference. */
 export type RetentionStatAggregate = {
   cohortDate: string
   dataset: string
@@ -16,6 +24,7 @@ export type RetentionStatAggregate = {
 }
 
 export declare namespace RetentionStatRepo {
+  /** Service — documented for Open MAGO Kit API/type reference. */
   export interface Service {
     readonly available: () => Effect.Effect<boolean, DatabaseError>
     readonly replace: (
@@ -25,6 +34,7 @@ export declare namespace RetentionStatRepo {
   }
 }
 
+/** RetentionStatRepo — documented for Open MAGO Kit API/type reference. */
 export class RetentionStatRepo extends Context.Service<RetentionStatRepo, RetentionStatRepo.Service>()(
   "@opencode/data/RetentionStatRepo",
 ) {
@@ -78,6 +88,7 @@ export class RetentionStatRepo extends Context.Service<RetentionStatRepo, Retent
   )
 }
 
+/** rowsFromAggregates — documented for Open MAGO Kit API/type reference. */
 export function rowsFromAggregates(aggregates: RetentionStatAggregate[]): RetentionStatRow[] {
   return aggregates.map((row) => ({
     cohort_date: row.cohortDate,
@@ -90,6 +101,7 @@ export function rowsFromAggregates(aggregates: RetentionStatAggregate[]): Retent
   }))
 }
 
+/** isMissingRetentionTable — documented for Open MAGO Kit API/type reference. */
 export function isMissingRetentionTable(cause: unknown): boolean {
   const text = errorText(cause).toLowerCase()
   return text.includes("model_retention") && text.includes("exist")

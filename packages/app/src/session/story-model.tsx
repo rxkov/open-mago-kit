@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/story-model.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ModelSelection } from "@/providers/models/selection"
 import { Composer } from "@/composer/composer"
 import type { ComposerModel } from "@/composer/model"
@@ -83,6 +89,7 @@ const modelSelection = {
   },
 } satisfies ModelSelection
 
+/** SessionPreviewProps — documented for Open MAGO Kit API/type reference. */
 export type SessionPreviewProps = {
   title: string
   description: string
@@ -106,6 +113,7 @@ export type SessionPreviewProps = {
   side?: JSX.Element
 }
 
+/** SessionPreview — documented for Open MAGO Kit API/type reference. */
 export function SessionPreview(props: SessionPreviewProps) {
   const [state, setState] = createStore({ revision: 1 })
   const queryClient = new QueryClient({ defaultOptions: { mutations: { retry: false } } })
@@ -134,6 +142,7 @@ export function SessionPreview(props: SessionPreviewProps) {
   )
 }
 
+/** createPromptController — documented for Open MAGO Kit API/type reference. */
 export function createPromptController(input: {
   initial: string
   placeholder: string

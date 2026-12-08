@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/home/sessions/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo, SessionsResponse } from "@opencode/client/promise"
 import { pathKey } from "@/workspaces/path-key"
 import { mergeRootSessionIndex } from "@/runtime/server/session-index"
@@ -5,8 +11,10 @@ import { SESSION_RECENT_LIMIT, SESSION_RECENT_WINDOW } from "@/runtime/server/gl
 
 // One bounded page of the newest root sessions. Home shows 64 and the sidebar a handful per project, so older history
 // is reached through the titlebar's server-backed search instead of downloading every session on startup.
+/** HOME_SESSION_PAGE_LIMIT — documented for Open MAGO Kit API/type reference. */
 export const HOME_SESSION_PAGE_LIMIT = 500
 
+/** HOME_SESSION_LIMIT — documented for Open MAGO Kit API/type reference. */
 export const HOME_SESSION_LIMIT = 64
 
 // Rows kept per directory from the fetched index: the visible limit plus the
@@ -14,8 +22,10 @@ export const HOME_SESSION_LIMIT = 64
 // removals into this subset resolves exactly like merging into the complete
 // index, so Home shows the same rows, order, and search results while the
 // query cache and every per-update re-merge stay bounded by directory count.
+/** HOME_SESSION_INDEX_LIMIT — documented for Open MAGO Kit API/type reference. */
 export const HOME_SESSION_INDEX_LIMIT = HOME_SESSION_LIMIT + SESSION_RECENT_LIMIT
 
+/** loadHomeSessionIndex — documented for Open MAGO Kit API/type reference. */
 export async function loadHomeSessionIndex(
   list: (
     input: {
@@ -34,14 +44,17 @@ export async function loadHomeSessionIndex(
 }
 
 // Keep this filter for locally known sessions merged into the fetched index.
+/** parseHomeSessionIndex — documented for Open MAGO Kit API/type reference. */
 export function parseHomeSessionIndex(sessions: SessionInfo[]) {
   return sessions.filter((session) => !session.parentID && session.time.archived === undefined)
 }
 
+/** mergeHomeSessionIndex — documented for Open MAGO Kit API/type reference. */
 export function mergeHomeSessionIndex(fetched: readonly SessionInfo[], known: readonly SessionInfo[]) {
   return mergeRootSessionIndex(fetched, known).filter((session) => session.time.archived === undefined)
 }
 
+/** retainHomeSessions — documented for Open MAGO Kit API/type reference. */
 export function retainHomeSessions(sessions: SessionInfo[], limit: number, now: number) {
   return [...Map.groupBy(sessions, (session) => pathKey(session.location.directory)).values()].flatMap((items) => {
     const sorted = items.toSorted((a, b) => {

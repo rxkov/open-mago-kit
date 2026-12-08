@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/sql.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { blob, sqliteTable, text, integer, index, primaryKey, real, uniqueIndex } from "drizzle-orm/sqlite-core"
 import { sql } from "drizzle-orm"
 import { directoryColumn, pathColumn } from "../database/path.js"
@@ -23,8 +29,10 @@ type SessionMessageData = DistributiveOmit<
   Exclude<(typeof SessionMessage.Info)["Encoded"], { readonly type: "user" }> | (typeof SessionStored.User)["Encoded"],
   "type" | "id"
 >
+/** SessionPartData — documented for Open MAGO Kit API/type reference. */
 export type SessionPartData = SessionMessage.AssistantContentEncoded
 
+/** SessionTable — documented for Open MAGO Kit API/type reference. */
 export const SessionTable = sqliteTable(
   "session_v2",
   {
@@ -83,6 +91,7 @@ export const SessionTable = sqliteTable(
   ],
 )
 
+/** SessionMessageTable — documented for Open MAGO Kit API/type reference. */
 export const SessionMessageTable = sqliteTable(
   "session_message",
   {
@@ -104,6 +113,7 @@ export const SessionMessageTable = sqliteTable(
   ],
 )
 
+/** SessionPartTable — documented for Open MAGO Kit API/type reference. */
 export const SessionPartTable = sqliteTable(
   "session_part",
   {
@@ -127,6 +137,7 @@ export const SessionPartTable = sqliteTable(
   ],
 )
 
+/** SessionInboxTable — documented for Open MAGO Kit API/type reference. */
 export const SessionInboxTable = sqliteTable(
   "session_inbox",
   {
@@ -151,6 +162,7 @@ export const SessionInboxTable = sqliteTable(
   ],
 )
 
+/** InstructionEntryTable — documented for Open MAGO Kit API/type reference. */
 export const InstructionEntryTable = sqliteTable(
   "instruction_entry",
   {
@@ -166,11 +178,13 @@ export const InstructionEntryTable = sqliteTable(
   (table) => [primaryKey({ columns: [table.session_id, table.key] })],
 )
 
+/** InstructionBlobTable — documented for Open MAGO Kit API/type reference. */
 export const InstructionBlobTable = sqliteTable("instruction_blob", {
   hash: text().$type<Instruction.Hash>().primaryKey(),
   value: text({ mode: "json" }).$type<Schema.Json>(),
 })
 
+/** InstructionStateTable — documented for Open MAGO Kit API/type reference. */
 export const InstructionStateTable = sqliteTable("instruction_state", {
   session_id: text()
     .$type<SessionSchema.ID>()
@@ -182,6 +196,7 @@ export const InstructionStateTable = sqliteTable("instruction_state", {
   current_values: text({ mode: "json" }).notNull().$type<Instruction.Values>(),
 })
 
+/** BlobTable — documented for Open MAGO Kit API/type reference. */
 export const BlobTable = sqliteTable("blob", {
   hash: text().primaryKey(),
   mime: text().notNull(),
@@ -194,6 +209,7 @@ export const BlobTable = sqliteTable("blob", {
     .$default(() => Date.now()),
 })
 
+/** BlobRefTable — documented for Open MAGO Kit API/type reference. */
 export const BlobRefTable = sqliteTable(
   "blob_ref",
   {

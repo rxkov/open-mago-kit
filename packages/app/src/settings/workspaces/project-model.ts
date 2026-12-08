@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/workspaces/project-model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, on, onCleanup, untrack } from "solid-js"
 import { useServer } from "@/runtime/server/current"
 import { useLanguage } from "@/runtime/i18n/language"
@@ -16,6 +22,7 @@ import {
   type ProjectTarget,
 } from "./project-machine"
 
+/** createEditProjectModel — documented for Open MAGO Kit API/type reference. */
 export function createEditProjectModel(props: { project: LocalProject; server: ServerConnection.Any }) {
   const language = useLanguage()
   const serverCtx = useServer().ctx

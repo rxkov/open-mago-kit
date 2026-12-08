@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/updater/whats-new.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { usePlugin } from "@opencode/plugin/gui"
@@ -33,6 +39,8 @@ function Open(props: { highlights: Highlight[] }) {
 
 export default { title: "App/Dialogs/What's New", id: "app-dialog-whats-new" }
 
+/** Paged — documented for Open MAGO Kit API/type reference. */
 export const Paged = { render: () => <Open highlights={highlights} /> }
 
+/** Single — documented for Open MAGO Kit API/type reference. */
 export const Single = { render: () => <Open highlights={highlights.slice(0, 1)} /> }

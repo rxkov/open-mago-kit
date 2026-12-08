@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/codemode/execution.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as CodeModeExecution from "./execution.js"
 
 import type { Context as ToolContext } from "@opencode/schema/tool"

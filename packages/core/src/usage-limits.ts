@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/usage-limits.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as UsageLimits from "./usage-limits.js"
 
 import { Model } from "@opencode/schema/model"
@@ -12,20 +18,26 @@ import { ConsoleAccess } from "./console-access.js"
 import type { Credential } from "./credential.js"
 import { Integration } from "./integration.js"
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = UsageLimits.Info
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = UsageLimits.Info
 
+/** UnavailableError — documented for Open MAGO Kit API/type reference. */
 export class UnavailableError extends Schema.TaggedError<UnavailableError>()("UsageLimits.UnavailableError", {
   message: Schema.String,
 }) {}
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /** The usage limits of the OpenCode Console workspace this location is signed in to, if it is. */
   readonly get: () => Effect.Effect<Info | undefined, UnavailableError>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/UsageLimits") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -66,6 +78,7 @@ export const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

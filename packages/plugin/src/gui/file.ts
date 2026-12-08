@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/gui/file.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Component, JSX } from "solid-js"
 import type { ArtifactKind } from "@opencode/util/artifact"
 import type { ChangeKind } from "./review.js"

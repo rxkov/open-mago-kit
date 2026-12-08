@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/platform/drag-out.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { dragOutText, draggingOut, startDragOut } from "./drag-out"
 

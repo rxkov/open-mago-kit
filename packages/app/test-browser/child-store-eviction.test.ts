@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/child-store-eviction.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { createMemo, createRoot, getOwner } from "solid-js"
 import { createStore, reconcile } from "solid-js/store"

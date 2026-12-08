@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/requests/auto-approve.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, onCleanup, untrack } from "solid-js"
 import { createStore, produce } from "solid-js/store"
 import type { PermissionRequest } from "@opencode/client/promise"
@@ -22,6 +28,7 @@ const repliedLimit = 1000
 
 // Auto-approves permission requests on one server connection for the projects
 // the client-local settings cover: the app-wide default, unless a project overrides it.
+/** createPermissionAutoApprover — documented for Open MAGO Kit API/type reference. */
 export function createPermissionAutoApprover(input: { sdk: ServerSDK; data: Data }) {
   const permissions = useSettings().permissions
   const enabled = () => permissions.autoApprovesOnServer(input.sdk.scope)

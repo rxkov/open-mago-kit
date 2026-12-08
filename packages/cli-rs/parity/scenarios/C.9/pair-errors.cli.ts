@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.9/pair-errors.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The errors before anything connects: --remote with --url, and the disabled service. (An invalid --url is a
 // usage error, which the Rust parser reports in its own format; see the C.8 report.)
 import { defineCli } from "../../cli/run"

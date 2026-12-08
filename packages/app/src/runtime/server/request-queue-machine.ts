@@ -1,28 +1,41 @@
+/**
+ * @file packages/app/src/runtime/server/request-queue-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Chromium allows six connections per origin. The event stream holds one for the life of the
 // connection and health probes use their own fetch, so the app's API calls stay below that or
 // a burst stalls probes and user actions inside the browser where nothing can observe it.
+/** REQUEST_QUEUE_LIMIT — documented for Open MAGO Kit API/type reference. */
 export const REQUEST_QUEUE_LIMIT = 4
 
 // Endpoints that shell out to git or walk the filesystem take seconds on a large repository. They
 // may hold at most this many slots, so a session mount's small reads never queue behind them.
+/** REQUEST_QUEUE_SLOW_LIMIT — documented for Open MAGO Kit API/type reference. */
 export const REQUEST_QUEUE_SLOW_LIMIT = 2
 
 // A mount legitimately fires a dozen requests at once; only a request that has waited this long
 // for a slot indicates the server is not keeping up.
+/** REQUEST_STALL_MS — documented for Open MAGO Kit API/type reference. */
 export const REQUEST_STALL_MS = 2_000
 
+/** REQUEST_STALL_COOLDOWN_MS — documented for Open MAGO Kit API/type reference. */
 export const REQUEST_STALL_COOLDOWN_MS = 10_000
 
 const slowRequestPaths = ["/api/vcs", "/api/worktree"]
 
+/** RequestQueueConfig — documented for Open MAGO Kit API/type reference. */
 export type RequestQueueConfig = {
   readonly limit: number
   readonly slowLimit: number
   readonly stallMs: number
 }
 
+/** RequestPriority — documented for Open MAGO Kit API/type reference. */
 export type RequestPriority = 0 | 1 | 2
 
+/** RequestEntry — documented for Open MAGO Kit API/type reference. */
 export type RequestEntry = {
   readonly id: number
   readonly method: string
@@ -33,8 +46,10 @@ export type RequestEntry = {
   readonly priority: RequestPriority
 }
 
+/** RequestStallItem — documented for Open MAGO Kit API/type reference. */
 export type RequestStallItem = { readonly method: string; readonly url: string; readonly ms: number }
 
+/** RequestStallSnapshot — documented for Open MAGO Kit API/type reference. */
 export type RequestStallSnapshot = {
   readonly limit: number
   readonly inflight: readonly RequestStallItem[]
@@ -63,6 +78,7 @@ export type RequestQueueState =
     }
   | { readonly status: "disposed" }
 
+/** RequestQueueEvent — documented for Open MAGO Kit API/type reference. */
 export type RequestQueueEvent =
   | {
       readonly type: "request.arrived"
@@ -77,6 +93,7 @@ export type RequestQueueEvent =
   | { readonly type: "watch.due"; readonly now: number }
   | { readonly type: "disposed" }
 
+/** RequestQueueEffect — documented for Open MAGO Kit API/type reference. */
 export type RequestQueueEffect =
   | { readonly type: "request.start"; readonly id: number }
   | { readonly type: "request.cancel"; readonly ids: readonly number[] }
@@ -84,11 +101,13 @@ export type RequestQueueEffect =
   | { readonly type: "watcher.stop" }
   | { readonly type: "log.stall"; readonly data: RequestStallSnapshot }
 
+/** RequestQueueTransition — documented for Open MAGO Kit API/type reference. */
 export type RequestQueueTransition = {
   readonly state: RequestQueueState
   readonly effects: readonly RequestQueueEffect[]
 }
 
+/** RequestClassification — documented for Open MAGO Kit API/type reference. */
 export type RequestClassification =
   | { readonly bypass: true }
   | { readonly bypass: false; readonly slow: boolean; readonly setup: boolean; readonly priority: RequestPriority }
@@ -99,10 +118,12 @@ const stop: RequestQueueEffect = { type: "watcher.stop" }
 
 const bypass: RequestClassification = { bypass: true }
 
+/** createRequestQueueState — documented for Open MAGO Kit API/type reference. */
 export function createRequestQueueState(): RequestQueueState {
   return { status: "running", nextId: 1, warnedAt: -Infinity, inflight: [] }
 }
 
+/** transitionRequestQueue — documented for Open MAGO Kit API/type reference. */
 export function transitionRequestQueue(
   state: RequestQueueState,
   event: RequestQueueEvent,
@@ -130,18 +151,22 @@ export function transitionRequestQueue(
   }
 }
 
+/** selectInflightCount — documented for Open MAGO Kit API/type reference. */
 export function selectInflightCount(state: RequestQueueState) {
   return state.status === "disposed" ? 0 : state.inflight.length
 }
 
+/** selectQueuedCount — documented for Open MAGO Kit API/type reference. */
 export function selectQueuedCount(state: RequestQueueState) {
   return state.status === "queued" ? state.waiting.length : 0
 }
 
+/** selectQueueDisposed — documented for Open MAGO Kit API/type reference. */
 export function selectQueueDisposed(state: RequestQueueState) {
   return state.status === "disposed"
 }
 
+/** isRequestInflight — documented for Open MAGO Kit API/type reference. */
 export function isRequestInflight(state: RequestQueueState, id: number) {
   return state.status !== "disposed" && state.inflight.some((entry) => entry.id === id)
 }

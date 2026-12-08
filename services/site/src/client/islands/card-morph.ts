@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/islands/card-morph.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { cardMorphKey, clearCardMorph, onScreen } from "~/component/site/card-morph"
 import { stillSizes } from "~/component/site/still-sizes"
 import { $, html, on, reducedMotion, site, target } from "../dom"

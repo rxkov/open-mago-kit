@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/lib/websocket-server.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Buffer } from "node:buffer"
 import { Effect } from "effect"
 
@@ -5,6 +11,7 @@ interface ConnectionData {
   readonly id: number
 }
 
+/** WebSocketServerState — documented for Open MAGO Kit API/type reference. */
 export interface WebSocketServerState {
   readonly headers: Array<Record<string, string>>
   readonly messages: string[]
@@ -13,11 +20,13 @@ export interface WebSocketServerState {
   pongs: number
 }
 
+/** WebSocketServerFixture — documented for Open MAGO Kit API/type reference. */
 export interface WebSocketServerFixture {
   readonly url: string
   readonly state: WebSocketServerState
 }
 
+/** WebSocketServerOptions — documented for Open MAGO Kit API/type reference. */
 export interface WebSocketServerOptions {
   readonly http?: (request: Request) => Response | Promise<Response>
   readonly upgrade?: (request: Request) => boolean
@@ -25,6 +34,7 @@ export interface WebSocketServerOptions {
   readonly message?: (socket: Bun.ServerWebSocket<ConnectionData>, message: string | Buffer) => void
 }
 
+/** makeWebSocketServer — documented for Open MAGO Kit API/type reference. */
 export const makeWebSocketServer = (options: WebSocketServerOptions = {}) =>
   Effect.acquireRelease(
     Effect.sync(() => {

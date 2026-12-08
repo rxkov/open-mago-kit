@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/dialog-message.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo } from "solid-js"
 import { useRenderer } from "@opentui/solid"
 import { useData } from "../../context/data"
@@ -10,6 +16,7 @@ import { DialogFork } from "./dialog-fork"
 import { usePromptRestore } from "../../prompt/restore"
 import { appendToSessionPrompt } from "../../component/prompt/draft-stash"
 
+/** DialogMessage — documented for Open MAGO Kit API/type reference. */
 export function DialogMessage(props: { messageID: string; sessionID: string }) {
   const data = useData()
   const clipboard = useClipboard()

@@ -1,9 +1,16 @@
+/**
+ * @file packages/tui/src/ui/file-path.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { RGBA } from "@opentui/core"
 import { createMemo } from "solid-js"
 import { stringWidth } from "../util/string-width"
 
 const graphemeSegmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" })
 
+/** FilePathProps — documented for Open MAGO Kit API/type reference. */
 export interface FilePathProps {
   value: string
   maxWidth: number
@@ -11,6 +18,7 @@ export interface FilePathProps {
   basenameFg?: RGBA
 }
 
+/** FilePath — documented for Open MAGO Kit API/type reference. */
 export function FilePath(props: FilePathProps) {
   const display = createMemo(() => {
     const value = truncateFilePath(props.value, props.maxWidth)
@@ -28,6 +36,7 @@ export function FilePath(props: FilePathProps) {
   )
 }
 
+/** truncateFilePath — documented for Open MAGO Kit API/type reference. */
 export function truncateFilePath(value: string, maxWidth: number) {
   if (maxWidth <= 0) return ""
   if (stringWidth(value) <= maxWidth) return value

@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file packages/cli/script/service-smoke.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 import { NodeFileSystem } from "@effect/platform-node"
 import { Service } from "@opencode/client/effect/service"

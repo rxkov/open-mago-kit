@@ -1,8 +1,15 @@
+/**
+ * @file packages/app/src/settings/providers/account-name.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { InlineInput } from "@opencode/ui/inline-input"
 import { useLanguage } from "@/runtime/i18n/language"
 import { showToast } from "@/shell/notifications/toast"
 import { createInlineRename } from "@/settings/rename"
 
+/** AccountNameInput — documented for Open MAGO Kit API/type reference. */
 export function AccountNameInput(props: {
   value: string
   class?: string

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/about/notices/notices.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import apache from "./apache-2.0.txt?raw"
 import betterOfficeNotice from "./betteroffice-notice.txt?raw"
 import { crates, crateTexts } from "./crates"

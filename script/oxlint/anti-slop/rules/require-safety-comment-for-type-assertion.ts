@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/rules/require-safety-comment-for-type-assertion.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineRule } from "@oxlint/plugins";
 
 import type { ESTree, SourceCode } from "@oxlint/plugins";

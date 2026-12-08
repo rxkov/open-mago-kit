@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/shell/permissions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ShellPermissions from "./permissions.js"
 
 import { Effect, Result, Schema } from "effect"
@@ -5,6 +11,7 @@ import { FileAccess } from "../file-access.js"
 import { PermissionPolicy } from "../permission/policy.js"
 import { ShellParse } from "./parse.js"
 
+/** UnverifiableError — documented for Open MAGO Kit API/type reference. */
 export class UnverifiableError extends Schema.TaggedError<UnverifiableError>()("ShellPermissions.UnverifiableError", {
   reason: Schema.String,
 }) {
@@ -13,6 +20,7 @@ export class UnverifiableError extends Schema.TaggedError<UnverifiableError>()("
   }
 }
 
+/** requests — documented for Open MAGO Kit API/type reference. */
 export const requests = Effect.fnUntraced(function* <E>(
   access: FileAccess.Interface,
   input: {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/retry.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { retry } from "./retry.js"
 

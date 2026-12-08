@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/connect/mcp-dialog.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import type { McpServer } from "@opencode/client/promise"
@@ -76,14 +82,18 @@ export default {
   id: "app-dialog-mcp",
 }
 
+/** Default — documented for Open MAGO Kit API/type reference. */
 export const Default = {
   render: () => <McpDialogStory />,
 }
 
+/** ConnectionError — documented for Open MAGO Kit API/type reference. */
 export const ConnectionError = {
   render: () => <McpDialogStory server="unreachable-server" />,
 }
 
+/** NoServers — documented for Open MAGO Kit API/type reference. */
 export const NoServers = { render: () => <McpDialogStory empty /> }
 
+/** SigningIn — documented for Open MAGO Kit API/type reference. */
 export const SigningIn = { render: () => <McpDialogStory signingIn /> }

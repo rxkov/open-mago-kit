@@ -1,10 +1,19 @@
+/**
+ * @file packages/gui-plugins/src/terminal/connection-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { decodePersistentPtyMessage, persistentPtyFrame, type PersistentPtyMessage } from "@opencode/client/solid"
 import { Option } from "effect"
 
+/** TerminalSize — documented for Open MAGO Kit API/type reference. */
 export type TerminalSize = { readonly cols: number; readonly rows: number }
 
+/** TerminalFailure — documented for Open MAGO Kit API/type reference. */
 export type TerminalFailure = "disconnected" | "failed" | "outdated"
 
+/** ConnectionRole — documented for Open MAGO Kit API/type reference. */
 export type ConnectionRole = "controller" | "observer"
 
 /**
@@ -52,6 +61,7 @@ export type ConnectionState =
   | { readonly status: "failed"; readonly failure: TerminalFailure }
   | { readonly status: "disposed" }
 
+/** ConnectionEvent — documented for Open MAGO Kit API/type reference. */
 export type ConnectionEvent =
   /** The HTTP snapshot restores the screen before the socket's output. */
   | { readonly type: "snapshot.restored"; readonly size: TerminalSize; readonly checkpoint: string }
@@ -69,6 +79,7 @@ export type ConnectionEvent =
   | { readonly type: "socket.errored" }
   | { readonly type: "disposed" }
 
+/** ConnectionEffect — documented for Open MAGO Kit API/type reference. */
 export type ConnectionEffect =
   /** Queues a canonical resize on the writer, then the base64 checkpoint, after a terminal reset when `reset`. */
   | {
@@ -85,6 +96,7 @@ export type ConnectionEffect =
   /** Drops what the writer has not written yet. */
   | { readonly type: "clear-writer" }
 
+/** ConnectionTransition — documented for Open MAGO Kit API/type reference. */
 export type ConnectionTransition = { readonly state: ConnectionState; readonly effects: readonly ConnectionEffect[] }
 
 type Attaching = Extract<ConnectionState, { status: "restoring" | "replaying" }>
@@ -97,10 +109,12 @@ const EXITED: ConnectionState = { status: "exited" }
 
 const DISPOSED: ConnectionState = { status: "disposed" }
 
+/** createConnectionState — documented for Open MAGO Kit API/type reference. */
 export function createConnectionState(attachmentID: string): ConnectionState {
   return { status: "restoring", attachmentID, desired: undefined, wantsControl: false, pendingInput: EMPTY_INPUT }
 }
 
+/** transitionConnection — documented for Open MAGO Kit API/type reference. */
 export function transitionConnection(state: ConnectionState, event: ConnectionEvent): ConnectionTransition {
   if (state.status === "disposed") return unchanged(state)
 

@@ -1,7 +1,14 @@
+/**
+ * @file packages/app/src/session/requests/question-switch-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The experimental question dock's frame loop. `measuring` is a layout read queued for the next frame; `running` is the
 // frame job stepping the dock's springs, with the copies of a question switch under way (`into` arriving, `ghost`
 // leaving) and whether a measure waits for the springs to come to rest. Frames return the same state while nothing
 // finishes, so a running loop allocates nothing.
+/** QuestionLoopState — documented for Open MAGO Kit API/type reference. */
 export type QuestionLoopState<TInto, TGhost> =
   | { readonly phase: "idle" }
   | { readonly phase: "measuring" }
@@ -12,6 +19,7 @@ export type QuestionLoopState<TInto, TGhost> =
       readonly ghost: TGhost | undefined
     }
 
+/** QuestionLoopEvent — documented for Open MAGO Kit API/type reference. */
 export type QuestionLoopEvent<TInto, TGhost> =
   | { readonly type: "measure.requested" }
   | { readonly type: "measure.completed" }
@@ -22,11 +30,14 @@ export type QuestionLoopEvent<TInto, TGhost> =
   | { readonly type: "still" }
   | { readonly type: "disposed" }
 
+/** IDLE_QUESTION_LOOP — documented for Open MAGO Kit API/type reference. */
 export const IDLE_QUESTION_LOOP = Object.freeze({ phase: "idle" as const })
 
+/** MEASURING_QUESTION_LOOP — documented for Open MAGO Kit API/type reference. */
 export const MEASURING_QUESTION_LOOP = Object.freeze({ phase: "measuring" as const })
 
 // The frames in which no copy finishes, reused so a running loop builds no event.
+/** FRAME_MOVING_EVENT — documented for Open MAGO Kit API/type reference. */
 export const FRAME_MOVING_EVENT = Object.freeze({
   type: "frame" as const,
   intoDone: false,
@@ -34,6 +45,7 @@ export const FRAME_MOVING_EVENT = Object.freeze({
   moving: true,
 })
 
+/** FRAME_RESTING_EVENT — documented for Open MAGO Kit API/type reference. */
 export const FRAME_RESTING_EVENT = Object.freeze({
   type: "frame" as const,
   intoDone: false,
@@ -50,6 +62,7 @@ const RUNNING_DEFERRED = Object.freeze({
   ghost: undefined,
 })
 
+/** transitionQuestionLoop — documented for Open MAGO Kit API/type reference. */
 export function transitionQuestionLoop<TInto, TGhost>(
   state: QuestionLoopState<TInto, TGhost>,
   event: QuestionLoopEvent<TInto, TGhost>,
@@ -117,14 +130,17 @@ function running<TInto, TGhost>(
   return { phase: "running", measureDeferred, into, ghost }
 }
 
+/** selectSwitchInto — documented for Open MAGO Kit API/type reference. */
 export function selectSwitchInto<TInto, TGhost>(state: QuestionLoopState<TInto, TGhost>) {
   return state.phase === "running" ? state.into : undefined
 }
 
+/** selectSwitchGhost — documented for Open MAGO Kit API/type reference. */
 export function selectSwitchGhost<TInto, TGhost>(state: QuestionLoopState<TInto, TGhost>) {
   return state.phase === "running" ? state.ghost : undefined
 }
 
+/** isSwitchSliding — documented for Open MAGO Kit API/type reference. */
 export function isSwitchSliding<TInto, TGhost>(state: QuestionLoopState<TInto, TGhost>) {
   return state.phase === "running" && !!(state.into || state.ghost)
 }

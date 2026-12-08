@@ -1,3 +1,9 @@
+/**
+ * @file packages/http-recorder/src/websocket/recorder.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeFileSystem } from "@effect/platform-node-shared"
 import { Cause, Deferred, Effect, Exit, Layer, Ref, Scope, Semaphore } from "effect"
 import { Socket } from "effect/socket"
@@ -351,6 +357,7 @@ const recordingLayer = (
     }),
   )
 
+/** layerSocket — documented for Open MAGO Kit API/type reference. */
 export const layerSocket = (
   name: string,
   options: SocketRecorderOptions = {},
@@ -576,6 +583,7 @@ const makeReplayWebSocketConstructor = (
     }
   })
 
+/** layerWebSocketConstructor — documented for Open MAGO Kit API/type reference. */
 export const layerWebSocketConstructor = (
   name: string,
   options: SocketRecorderOptions = {},

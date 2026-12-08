@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/oracle/E.18a-settings.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // E.18a helper, driven by crates/tui/tests/all/settings.rs: prints the TS `settings` table of
 // packages/tui/src/component/dialog-config.tsx as JSON, every field the Rust `SETTINGS` copies. `format` becomes
 // its output at min, min + step, the default, and max. Run it from parity/ so the TUI preloads apply.

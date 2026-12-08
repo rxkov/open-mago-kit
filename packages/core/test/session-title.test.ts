@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/session-title.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { beforeEach, expect } from "bun:test"
 import {
   AIError,

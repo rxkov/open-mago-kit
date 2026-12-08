@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/download-content.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   androidSoon,
   installs,

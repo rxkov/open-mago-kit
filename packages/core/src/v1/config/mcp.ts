@@ -1,8 +1,15 @@
+/**
+ * @file packages/core/src/v1/config/mcp.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigMCPV1 from "./mcp.js"
 
 import { Schema } from "effect"
 import { PositiveInt } from "../../schema.js"
 
+/** Local — documented for Open MAGO Kit API/type reference. */
 export const Local = Schema.Struct({
   type: Schema.Literal("local").annotate({ description: "Type of MCP server connection" }),
   command: Schema.mutable(Schema.Array(Schema.String)).annotate({
@@ -24,8 +31,10 @@ export const Local = Schema.Struct({
     description: "Timeout in ms for MCP server requests. Defaults to 5000 (5 seconds) if not specified.",
   }),
 }).annotate({ identifier: "McpLocalConfig" })
+/** Local — documented for Open MAGO Kit API/type reference. */
 export type Local = Schema.Schema.Type<typeof Local>
 
+/** OAuth — documented for Open MAGO Kit API/type reference. */
 export const OAuth = Schema.Struct({
   clientId: Schema.optional(Schema.String).annotate({
     description: "OAuth client ID. If not provided, dynamic client registration (RFC 7591) will be attempted.",
@@ -42,8 +51,10 @@ export const OAuth = Schema.Struct({
     description: "OAuth redirect URI (default: http://127.0.0.1:19876/mcp/oauth/callback).",
   }),
 }).annotate({ identifier: "McpOAuthConfig" })
+/** OAuth — documented for Open MAGO Kit API/type reference. */
 export type OAuth = Schema.Schema.Type<typeof OAuth>
 
+/** Remote — documented for Open MAGO Kit API/type reference. */
 export const Remote = Schema.Struct({
   type: Schema.Literal("remote").annotate({ description: "Type of MCP server connection" }),
   url: Schema.String.annotate({ description: "URL of the remote MCP server" }),
@@ -63,7 +74,10 @@ export const Remote = Schema.Struct({
     description: "Timeout in ms for MCP server requests. Defaults to 5000 (5 seconds) if not specified.",
   }),
 }).annotate({ identifier: "McpRemoteConfig" })
+/** Remote — documented for Open MAGO Kit API/type reference. */
 export type Remote = Schema.Schema.Type<typeof Remote>
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Schema.Union([Local, Remote]).annotate({ discriminator: "type" })
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = Schema.Schema.Type<typeof Info>

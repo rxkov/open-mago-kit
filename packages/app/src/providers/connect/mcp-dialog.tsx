@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/connect/mcp-dialog.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Component, createEffect, createMemo, createSignal, onCleanup, Show, untrack } from "solid-js"
 import fuzzysort from "fuzzysort"
 import type { McpServer } from "@opencode/client/promise"
@@ -48,6 +54,7 @@ export const DialogMcp: Component<{ directory: string; server?: string }> = (pro
   )
 }
 
+/** McpDialog — documented for Open MAGO Kit API/type reference. */
 export function McpDialog(props: {
   servers: McpServer[] | undefined
   server?: string

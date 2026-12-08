@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/brand-drawings.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The Brand page's drawings (routes/brand/index.tsx), fitted around their labels and kept on whole
 // pixels, for the hydrated page and its static render (src/client/islands/brand.ts).
 

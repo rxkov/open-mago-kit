@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/analytics-choice.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The status line keeps the document's reading width. */
 [data-slot="analytics-choice"] p {
   max-inline-size: var(--measure);

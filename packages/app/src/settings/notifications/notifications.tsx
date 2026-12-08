@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/notifications/notifications.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Component } from "solid-js"
 import { Select } from "@opencode/ui/select"
 import { Switch } from "@opencode/ui/switch"
@@ -59,6 +65,7 @@ const SoundSetting: Component<{
   )
 }
 
+/** SettingsNotifications — documented for Open MAGO Kit API/type reference. */
 export const SettingsNotifications: Component = () => {
   const language = useLanguage()
   const settings = useSettings()

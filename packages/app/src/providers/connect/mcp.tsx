@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/connect/mcp.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type Accessor, createMemo, createSignal, onCleanup, untrack } from "solid-js"
 import { useLanguage } from "@/runtime/i18n/language"
 import { useServer } from "@/runtime/server/current"
@@ -16,6 +22,7 @@ import {
 } from "./mcp-machine"
 import { DialogMcpSignIn } from "./mcp-sign-in"
 
+/** McpControls — documented for Open MAGO Kit API/type reference. */
 export type McpControls = {
   readonly preview: boolean
   readonly states: Readonly<Record<string, boolean>>

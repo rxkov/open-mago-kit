@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/message/attachment-card.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { JSX } from "solid-js"
 import "./attachment-card.css"
 

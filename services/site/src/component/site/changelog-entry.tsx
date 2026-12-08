@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/changelog-entry.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Key } from "~/i18n"
 import { Marked } from "./marked"
 import "./changelog-entry.css"

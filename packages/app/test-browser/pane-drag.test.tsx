@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/pane-drag.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, expect, test } from "bun:test"
 import { createRoot, createSignal } from "solid-js"
 import { createPaneDrag } from "@/runtime/plugin/pane-drag"

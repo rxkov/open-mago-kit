@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_stix_extract.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 import json
 
 from intel.stix_extract import extract_stix

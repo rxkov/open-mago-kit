@@ -1,10 +1,18 @@
+/**
+ * @file packages/ai/src/route/endpoint.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { LLMRequest } from "../schema/index.js"
 
+/** EndpointInput — documented for Open MAGO Kit API/type reference. */
 export interface EndpointInput<Body, Request = LLMRequest> {
   readonly request: Request
   readonly body: Body
 }
 
+/** EndpointPart — documented for Open MAGO Kit API/type reference. */
 export type EndpointPart<Body, Request = LLMRequest> = string | ((input: EndpointInput<Body, Request>) => string)
 
 /**
@@ -24,6 +32,7 @@ export interface Definition<Body, Request = LLMRequest> {
   readonly query?: Record<string, string>
 }
 
+/** EndpointPatch — documented for Open MAGO Kit API/type reference. */
 export type EndpointPatch<Body, Request = LLMRequest> = Partial<Definition<Body, Request>>
 
 /** Construct an `Endpoint` from a path string or path function. */
@@ -35,6 +44,7 @@ export const path = <Body, Request = LLMRequest>(
   path: value,
 })
 
+/** merge — documented for Open MAGO Kit API/type reference. */
 export const merge = <Body, Request = LLMRequest>(
   base: Definition<Body, Request>,
   patch: EndpointPatch<Body, Request>,
@@ -46,11 +56,13 @@ export const merge = <Body, Request = LLMRequest>(
   query: patch.query === undefined ? base.query : { ...base.query, ...patch.query },
 })
 
+/** trimBaseUrl — documented for Open MAGO Kit API/type reference. */
 export const trimBaseUrl = (value: string) => value.replace(/\/+$/, "")
 
 const renderPart = <Body, Request>(part: EndpointPart<Body, Request>, input: EndpointInput<Body, Request>) =>
   typeof part === "function" ? part(input) : part
 
+/** render — documented for Open MAGO Kit API/type reference. */
 export const render = <Body, Request = LLMRequest>(
   endpoint: Definition<Body, Request>,
   input: EndpointInput<Body, Request>,

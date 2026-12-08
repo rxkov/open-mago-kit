@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/server-shell.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Match } from "effect"
 import { createEffect, createMemo, Show, type ParentProps } from "solid-js"
 import { usePlatform } from "@/runtime/platform/platform"

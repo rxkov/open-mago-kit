@@ -1,8 +1,16 @@
+/**
+ * @file packages/http-recorder/src/redaction/redactor.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Option, Schema } from "effect"
 import type { RequestSnapshot, ResponseSnapshot } from "../http/model.js"
 import type { RedactOptions } from "../options.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { RedactOptions } from "../options.js"
+/** REDACTED — documented for Open MAGO Kit API/type reference. */
 export const REDACTED = "[REDACTED]"
 
 const DEFAULT_REDACT_HEADERS = [
@@ -32,6 +40,7 @@ const decodeJson = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Unkno
 const redactionSet = (values: ReadonlyArray<string> | undefined, defaults: ReadonlyArray<string>) =>
   new Set([...defaults, ...(values ?? [])].map((value) => value.toLowerCase()))
 
+/** redactUrl — documented for Open MAGO Kit API/type reference. */
 export const redactUrl = (
   raw: string,
   query: ReadonlyArray<string> = DEFAULT_REDACT_QUERY,
@@ -46,6 +55,7 @@ export const redactUrl = (
   return transform?.(url.toString()) ?? url.toString()
 }
 
+/** redactHeaders — documented for Open MAGO Kit API/type reference. */
 export const redactHeaders = (
   headers: Record<string, string>,
   allow: ReadonlyArray<string>,
@@ -66,11 +76,13 @@ const DEFAULT_REQUEST_HEADERS: ReadonlyArray<string> = ["content-type", "accept"
 const DEFAULT_RESPONSE_HEADERS: ReadonlyArray<string> = ["content-type"]
 const identity = <T>(value: T) => value
 
+/** Redactor — documented for Open MAGO Kit API/type reference. */
 export interface Redactor {
   readonly request: (snapshot: RequestSnapshot) => RequestSnapshot
   readonly response: (snapshot: ResponseSnapshot) => ResponseSnapshot
 }
 
+/** compose — documented for Open MAGO Kit API/type reference. */
 export const compose = (...redactors: ReadonlyArray<Partial<Redactor>>): Redactor => {
   const requests = redactors
     .map((redactor) => redactor.request)
@@ -153,6 +165,7 @@ const redactBody = (value: string, fields: ReadonlySet<string>, transform: ((bod
   return transform?.(redacted) ?? redacted
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = (options: RedactOptions = {}): Redactor => {
   const fields = new Set([...DEFAULT_REDACT_JSON_FIELDS, ...(options.jsonFields ?? [])].map(normalizeField))
   return compose(

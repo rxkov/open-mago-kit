@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/open-in-app.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, For, onCleanup, Show, type JSX, type ParentProps } from "solid-js"
 import { AppIcon } from "@opencode/ui/app-icon"
 import { Icon } from "@opencode/ui/icon"
@@ -74,6 +80,7 @@ const showRequestError = (ctx: Context, err: Error | string) => {
   })
 }
 
+/** useOpenInApp — documented for Open MAGO Kit API/type reference. */
 export function useOpenInApp(input: { session: MountedSession; path: () => string }) {
   const ctx = usePlugin()
   const desktop = ctx.desktop
@@ -160,6 +167,7 @@ export function useOpenInApp(input: { session: MountedSession; path: () => strin
 
 type OpenInAppState = ReturnType<typeof useOpenInApp>
 
+/** OpenInAppMenuItem — documented for Open MAGO Kit API/type reference. */
 export function OpenInAppMenuItem(props: { session: MountedSession }) {
   const ctx = usePlugin()
 
@@ -180,6 +188,7 @@ export function OpenInAppMenuItem(props: { session: MountedSession }) {
   )
 }
 
+/** OpenInAppButton — documented for Open MAGO Kit API/type reference. */
 export default function OpenInAppButton(props: { session: MountedSession; screen: SessionScreen }) {
   const ctx = usePlugin()
   const directory = () => props.screen.file.root
@@ -230,6 +239,7 @@ export default function OpenInAppButton(props: { session: MountedSession; screen
   )
 }
 
+/** OpenInAppMenuItemsV2 — documented for Open MAGO Kit API/type reference. */
 export function OpenInAppMenuItemsV2(props: {
   state: OpenInAppState
   path?: () => string
@@ -309,6 +319,7 @@ export function OpenInAppMenuItemsV2(props: {
   )
 }
 
+/** OpenInAppContextMenuV2 — documented for Open MAGO Kit API/type reference. */
 export function OpenInAppContextMenuV2(
   props: ParentProps<{
     state?: OpenInAppState

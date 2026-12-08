@@ -1,3 +1,9 @@
+/**
+ * @file packages/theme/src/tui/expand.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   BackgroundDefinition,
   DialogTokensDefinition,
@@ -8,6 +14,7 @@ import type {
 } from "./index.js"
 import { ActionState } from "./schema.js"
 
+/** expandTheme — documented for Open MAGO Kit API/type reference. */
 export function expandTheme<Definition extends ModeDefinition>(definition: Definition): Definition {
   return {
     ...definition,
@@ -23,6 +30,7 @@ function expandDialog(definition: DialogTokensDefinition): DialogTokensDefinitio
   }
 }
 
+/** expandTokens — documented for Open MAGO Kit API/type reference. */
 export function expandTokens(definition: ThemeTokensDefinition): ThemeTokensDefinition {
   return {
     ...definition,
@@ -31,6 +39,7 @@ export function expandTokens(definition: ThemeTokensDefinition): ThemeTokensDefi
   }
 }
 
+/** mergeTheme — documented for Open MAGO Kit API/type reference. */
 export function mergeTheme(...values: unknown[]): Record<string, unknown> {
   return values.reduce<Record<string, unknown>>((result, value) => {
     if (!isRecord(value)) return result

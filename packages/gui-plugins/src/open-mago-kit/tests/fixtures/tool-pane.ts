@@ -1,7 +1,15 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/tests/fixtures/tool-pane.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type ToolPaneEvent, type ToolPaneEventInput, validateToolPaneEvent } from "../../tool-pane/contract"
 
+/** toolPaneHash — documented for Open MAGO Kit API/type reference. */
 export const toolPaneHash = `sha256:${"1".repeat(64)}`
 
+/** toolPaneEvent — documented for Open MAGO Kit API/type reference. */
 export function toolPaneEvent(overrides: Partial<ToolPaneEventInput> = {}): ToolPaneEventInput {
   return {
     schema_version: "1.0.0",
@@ -32,6 +40,7 @@ export function toolPaneEvent(overrides: Partial<ToolPaneEventInput> = {}): Tool
   }
 }
 
+/** validToolPaneEvent — documented for Open MAGO Kit API/type reference. */
 export function validToolPaneEvent(overrides: Partial<ToolPaneEventInput> = {}): ToolPaneEvent {
   return validateToolPaneEvent(toolPaneEvent(overrides))
 }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/preview-controls.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal } from "solid-js"
 import { PreviewControls } from "./preview-controls"
 
@@ -31,10 +37,14 @@ export default {
   },
 }
 
+/** Fit — documented for Open MAGO Kit API/type reference. */
 export const Fit = {}
 
+/** Minimum — documented for Open MAGO Kit API/type reference. */
 export const Minimum = { args: { zoom: 50 } }
 
+/** Maximum — documented for Open MAGO Kit API/type reference. */
 export const Maximum = { args: { zoom: 200 } }
 
+/** Disabled — documented for Open MAGO Kit API/type reference. */
 export const Disabled = { args: { disabled: true } }

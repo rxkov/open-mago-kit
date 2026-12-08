@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/question-switch.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { activeQuestionRequest, questionPendingDocument } from "@opencode/session-ui/storybook"
 import { SessionPreview } from "./story-model"
 import { SettingsExperimental } from "@/settings/experimental/experimental"
@@ -19,6 +25,7 @@ export default {
   },
 }
 
+/** Experiments — documented for Open MAGO Kit API/type reference. */
 export const Experiments = {
   render: () => (
     <SessionPreview
@@ -32,6 +39,7 @@ export const Experiments = {
 }
 
 // Several questions of different lengths and kinds in a row.
+/** QuestionSeries — documented for Open MAGO Kit API/type reference. */
 export const QuestionSeries = {
   render: () => (
     <SessionPreview
@@ -104,6 +112,7 @@ export const QuestionSeries = {
 }
 
 // A question whose text includes a URL to open before answering.
+/** LinkPrompt — documented for Open MAGO Kit API/type reference. */
 export const LinkPrompt = {
   render: () => (
     <SessionPreview
@@ -132,6 +141,7 @@ export const LinkPrompt = {
 }
 
 // A pick-any question with more answers than the dock has room for, then a short one.
+/** LongList — documented for Open MAGO Kit API/type reference. */
 export const LongList = {
   render: () => (
     <SessionPreview
@@ -289,6 +299,7 @@ const tallMobilePrompt = [
 ].join(" ")
 
 // Twelve verbose options followed by a question prompt taller than a phone viewport.
+/** LongPrompt — documented for Open MAGO Kit API/type reference. */
 export const LongPrompt = {
   render: () => (
     <SessionPreview
@@ -354,6 +365,7 @@ export const LongPrompt = {
   ),
 }
 
+/** FreeResponse — documented for Open MAGO Kit API/type reference. */
 export const FreeResponse = {
   render: () => (
     <SessionPreview

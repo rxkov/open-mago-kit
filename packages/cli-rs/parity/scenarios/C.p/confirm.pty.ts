@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.p/confirm.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Arrows flip the answer, Enter submits; Y answers the second prompt at once.
 import { definePty } from "../../pty/run"
 import { demo, press } from "./demo"

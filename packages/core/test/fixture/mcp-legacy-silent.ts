@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/mcp-legacy-silent.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createInterface } from "node:readline"
 
 // A 2025-11-25 stdio server that never answers requests it doesn't know, such as server/discover.

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/public/arcade3d/basis/basis_transcoder.js
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 var BASIS = (() => {
   var _scriptName = typeof document != 'undefined' ? document.currentScript?.src : undefined;

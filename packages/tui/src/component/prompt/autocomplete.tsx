@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/prompt/autocomplete.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   measureEditText,
   type RGBA,
@@ -44,12 +50,14 @@ import { parseFileLineRange, stripFileLineRange } from "../../prompt/parse"
 import { moveSelection, reconcileSelectionWindow, revealSelectionOffset } from "../../ui/select-controller"
 import { directoryAutocomplete, slashArgumentAutocomplete } from "../../prompt/directory-completion"
 
+/** AutocompleteRef — documented for Open MAGO Kit API/type reference. */
 export type AutocompleteRef = {
   onInput: (value: string) => void
   visible: false | "reference" | "command" | "directory"
   completeQueueableCommand: () => boolean
 }
 
+/** AutocompleteOption — documented for Open MAGO Kit API/type reference. */
 export type AutocompleteOption = {
   display: string
   value?: string
@@ -73,6 +81,7 @@ type AutocompleteResults = {
   resolved: boolean
 }
 
+/** Autocomplete — documented for Open MAGO Kit API/type reference. */
 export function Autocomplete(props: {
   value: string
   sessionID?: string

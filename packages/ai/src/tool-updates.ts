@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/tool-updates.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A request's top-level `tools` is shorthand for a leading `Message.tools({ add: tools })`: tool state is one
 // ordered list of declarations, that leading one and then each marker in message order. Folding the whole list
 // gives the tools a route without in-place changes sends. A protocol that can send some changes in place keeps
@@ -6,6 +12,7 @@ import { Message, SystemMessage, type LLMRequest, type ToolChanges, type ToolEnt
 import type { Capabilities } from "./schema/options.js"
 import { flattenTools } from "./protocols/shared.js"
 
+/** ToolUpdate — documented for Open MAGO Kit API/type reference. */
 export type ToolUpdate = NonNullable<NonNullable<Capabilities["tools"]>["updates"]>[number]
 
 /** What a protocol can send in place of a `Message.tools(...)` marker; the model's `tools.updates` narrows it. */
@@ -17,6 +24,7 @@ export interface ToolUpdateEncoding {
   readonly declarable?: (tool: ToolEntry) => boolean
 }
 
+/** toolsUpdate — documented for Open MAGO Kit API/type reference. */
 export const toolsUpdate = (message: Message): ToolChanges | undefined =>
   message.role === "system" ? message.tools : undefined
 

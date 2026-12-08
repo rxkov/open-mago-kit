@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/pairing/page.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { Dialog, DialogBody, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
 import { Loader } from "@opencode/ui/loader"
@@ -44,6 +50,7 @@ export type PairingServer = {
   }
 }
 
+/** PairingPage — documented for Open MAGO Kit API/type reference. */
 export default function PairingPage(props: {
   server: Accessor<PairingServer | undefined>
   pairing: Accessor<Live<Client>>

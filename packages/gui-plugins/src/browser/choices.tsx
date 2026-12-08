@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/choices.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show } from "solid-js"
 import { usePlugin, type IconName } from "@opencode/plugin/gui"
 import type { ProfileSource } from "./profile/ipc"

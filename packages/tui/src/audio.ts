@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/audio.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Audio, type AudioErrorContext, type AudioPlayOptions, type AudioSound } from "@opentui/core"
 import { readFile } from "node:fs/promises"
 
@@ -20,6 +26,7 @@ function getAudio() {
   }
 }
 
+/** loadSoundFile — documented for Open MAGO Kit API/type reference. */
 export function loadSoundFile(file: string) {
   const current = getAudio()
   if (!current) return Promise.resolve(null)
@@ -35,6 +42,7 @@ export function loadSoundFile(file: string) {
   return task
 }
 
+/** play — documented for Open MAGO Kit API/type reference. */
 export function play(sound: AudioSound, options?: AudioPlayOptions) {
   const current = getAudio()
   if (!current) return null
@@ -42,6 +50,7 @@ export function play(sound: AudioSound, options?: AudioPlayOptions) {
   return current.play(sound, options)
 }
 
+/** dispose — documented for Open MAGO Kit API/type reference. */
 export function dispose() {
   audio?.dispose()
   audio = undefined

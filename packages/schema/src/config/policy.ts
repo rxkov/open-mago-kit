@@ -1,8 +1,16 @@
+/**
+ * @file packages/schema/src/config/policy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigPolicy from "./policy.js"
 
 import { Schema, SchemaGetter } from "effect"
 
+/** Effect — documented for Open MAGO Kit API/type reference. */
 export const Effect = Schema.Literals(["allow", "deny"])
+/** Effect — documented for Open MAGO Kit API/type reference. */
 export type Effect = typeof Effect.Type
 
 /**
@@ -25,6 +33,7 @@ export const Action = Schema.Literals([
   "plugin.use",
   "websearch.use",
 ])
+/** Action — documented for Open MAGO Kit API/type reference. */
 export type Action = typeof Action.Type
 
 const Statement = Schema.Struct({
@@ -42,6 +51,7 @@ const legacy = new Map<string, Action>([
   ["plugin", "plugin.use"],
 ])
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Statement.pipe(
   Schema.decodeTo(Schema.toType(Statement), {
     decode: SchemaGetter.transform((policy) => {
@@ -54,4 +64,5 @@ export const Info = Statement.pipe(
     encode: SchemaGetter.passthrough(),
   }),
 )
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = typeof Info.Type

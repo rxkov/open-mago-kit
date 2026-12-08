@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/css-variants.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import path from "node:path"
 import { preprocessCSS, resolveConfig } from "vite"

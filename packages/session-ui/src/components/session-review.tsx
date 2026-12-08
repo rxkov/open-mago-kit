@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/session-review.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Accordion } from "@opencode/ui/accordion"
 import { Button } from "@opencode/ui/button"
 import { Menu } from "@opencode/ui/menu"
@@ -57,8 +63,10 @@ import {
   type SessionReviewState,
 } from "./session-review-machine"
 
+/** SessionReviewDiffStyle — documented for Open MAGO Kit API/type reference. */
 export type SessionReviewDiffStyle = "unified" | "split"
 
+/** SessionReviewComment — documented for Open MAGO Kit API/type reference. */
 export type SessionReviewComment = {
   id: string
   file: string
@@ -66,6 +74,7 @@ export type SessionReviewComment = {
   comment: string
 }
 
+/** SessionReviewLineComment — documented for Open MAGO Kit API/type reference. */
 export type SessionReviewLineComment = {
   file: string
   selection: SelectedLineRange
@@ -74,15 +83,18 @@ export type SessionReviewLineComment = {
   send?: boolean
 }
 
+/** SessionReviewCommentUpdate — documented for Open MAGO Kit API/type reference. */
 export type SessionReviewCommentUpdate = SessionReviewLineComment & {
   id: string
 }
 
+/** SessionReviewCommentDelete — documented for Open MAGO Kit API/type reference. */
 export type SessionReviewCommentDelete = {
   id: string
   file: string
 }
 
+/** SessionReviewCommentActions — documented for Open MAGO Kit API/type reference. */
 export type SessionReviewCommentActions = {
   moreLabel: string
   editLabel: string
@@ -90,6 +102,7 @@ export type SessionReviewCommentActions = {
   saveLabel: string
 }
 
+/** SessionReviewFocus — documented for Open MAGO Kit API/type reference. */
 export type SessionReviewFocus = { file: string; id: string }
 
 type RawReviewDiff = (PresentationFileDiff | FileDiffInfo) & {
@@ -100,6 +113,7 @@ type ReviewDiff = ((PresentationFileDiff & { file: string }) | FileDiffInfo) & {
   preloaded?: PreloadMultiFileDiffResult<unknown, undefined>
 }
 
+/** SessionReviewProps — documented for Open MAGO Kit API/type reference. */
 export interface SessionReviewProps {
   title?: JSX.Element
   empty?: JSX.Element
@@ -202,6 +216,7 @@ function diffId(file: string): string | undefined {
   return `session-review-diff-${sum}`
 }
 
+/** SessionReview — documented for Open MAGO Kit API/type reference. */
 export const SessionReview = (props: SessionReviewProps) => {
   let scroll: HTMLDivElement | undefined
   let frameId: number | undefined

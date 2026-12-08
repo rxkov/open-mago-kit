@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/ui/dialog-export-options.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Keymap } from "../context/keymap"
 import { useNewDesigns } from "../config"
 import { useTheme } from "../context/theme"
@@ -6,9 +12,12 @@ import { DialogSelect, DialogSelectChoice } from "./dialog-select"
 import { createStore } from "solid-js/store"
 import { createMemo, createSignal, For, Show } from "solid-js"
 
+/** ExportFormat — documented for Open MAGO Kit API/type reference. */
 export type ExportFormat = "markdown" | "json"
+/** ExportLocation — documented for Open MAGO Kit API/type reference. */
 export type ExportLocation = "project" | "temp"
 
+/** DialogExportOptionsProps — documented for Open MAGO Kit API/type reference. */
 export type DialogExportOptionsProps = {
   defaultThinking: boolean
   onConfirm?: (options: {
@@ -24,6 +33,7 @@ export type DialogExportOptionsProps = {
 
 type Active = ExportFormat | "thinking" | "tools" | "sanitize" | "copy" | "export"
 
+/** DialogExportOptions — documented for Open MAGO Kit API/type reference. */
 export function DialogExportOptions(props: DialogExportOptionsProps) {
   const newDesigns = useNewDesigns()
   return (

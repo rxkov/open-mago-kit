@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_security_txt.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.security_txt import fetch_security_txt
 
 

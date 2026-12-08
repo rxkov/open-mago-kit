@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/config-file.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ConfigEntry } from "@opencode/client"
 
 type ConfigInfo = Extract<ConfigEntry, { type: "document" }>["info"]

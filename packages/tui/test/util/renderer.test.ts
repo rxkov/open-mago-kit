@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/util/renderer.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { RendererControlState } from "@opentui/core"
 import { createTestRenderer } from "@opentui/core/testing"

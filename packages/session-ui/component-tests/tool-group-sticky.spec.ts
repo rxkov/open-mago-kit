@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/component-tests/tool-group-sticky.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story("keeps the open Used header below the session title while scrolling", async ({ mount }) => {

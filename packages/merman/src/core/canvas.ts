@@ -1,17 +1,26 @@
+/**
+ * @file packages/merman/src/core/canvas.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import stringWidth from "string-width"
 import { diagramTextGraphemes } from "./text.js"
 
+/** DiagramCanvasCell — documented for Open MAGO Kit API/type reference. */
 export type DiagramCanvasCell<Style extends string, Metadata extends object = object> = {
   char: string
   style?: Style
 } & Partial<Metadata>
 
+/** DiagramCanvasRun — documented for Open MAGO Kit API/type reference. */
 export interface DiagramCanvasRun<Style extends string, Metadata extends object = object> {
   text: string
   style: Style | undefined
   cell: DiagramCanvasCell<Style, Metadata>
 }
 
+/** DiagramCanvasOptions — documented for Open MAGO Kit API/type reference. */
 export interface DiagramCanvasOptions<Style extends string, Metadata extends object = object> {
   measure?: (text: string) => number
   mergeCell?: (
@@ -20,20 +29,24 @@ export interface DiagramCanvasOptions<Style extends string, Metadata extends obj
   ) => DiagramCanvasCell<Style, Metadata>
 }
 
+/** DiagramCanvasTextOptions — documented for Open MAGO Kit API/type reference. */
 export interface DiagramCanvasTextOptions {
   trimTop?: boolean
   trimBottom?: boolean
 }
 
+/** DiagramCanvasTextSize — documented for Open MAGO Kit API/type reference. */
 export interface DiagramCanvasTextSize {
   width: number
   height: number
 }
 
+/** DiagramCanvasTextMetadata — documented for Open MAGO Kit API/type reference. */
 export type DiagramCanvasTextMetadata<Metadata extends object> =
   | Partial<Metadata>
   | ((x: number, y: number) => Partial<Metadata>)
 
+/** DiagramCanvasRunOptions — documented for Open MAGO Kit API/type reference. */
 export interface DiagramCanvasRunOptions<Style extends string, Metadata extends object = object> {
   key?: (cell: DiagramCanvasCell<Style, Metadata>) => readonly unknown[]
   trimTop?: boolean
@@ -42,6 +55,7 @@ export interface DiagramCanvasRunOptions<Style extends string, Metadata extends 
 
 const MAX_DIAGRAM_CELLS = 250_000
 
+/** DiagramCanvasSizeError — documented for Open MAGO Kit API/type reference. */
 export class DiagramCanvasSizeError extends Error {
   constructor(
     readonly width: number,
@@ -65,6 +79,7 @@ function sameKey(left: readonly unknown[] | undefined, right: readonly unknown[]
   return Boolean(left && left.length === right.length && left.every((value, index) => Object.is(value, right[index])))
 }
 
+/** DiagramCanvas — documented for Open MAGO Kit API/type reference. */
 export class DiagramCanvas<Style extends string, Metadata extends object = object> {
   private readonly cells: Array<Array<DiagramCanvasCell<Style, Metadata>>>
   private readonly measure: (text: string) => number

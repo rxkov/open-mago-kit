@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/moonshot.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { ConfigProvider, Effect } from "effect"
 import { Headers } from "effect/http"

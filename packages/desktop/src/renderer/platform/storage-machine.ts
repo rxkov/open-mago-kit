@@ -1,10 +1,18 @@
+/**
+ * @file packages/desktop/src/renderer/platform/storage-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { StorageSnapshot } from "../../shared/ipc-transport"
 
+/** StorageItems — documented for Open MAGO Kit API/type reference. */
 export type StorageItems = { items: Record<string, string>; revision: number }
 
 /** Settles a namespace's `items(name)` read. */
 export type StorageItemsReply = PromiseWithResolvers<StorageItems>
 
+/** StorageChange — documented for Open MAGO Kit API/type reference. */
 export type StorageChange = {
   readonly name: string
   readonly insert: Record<string, string>
@@ -16,6 +24,7 @@ export type StorageChange = {
 // snapshot, which follows main's changes until then, so a change another window made while this one booted is not lost.
 // `seeding` holds the reads and changes that arrive before the snapshot does; `ready` holds the seeds not read yet.
 // `opened` is every namespace this window opened, which hears main's changes directly.
+/** DesktopStorageState — documented for Open MAGO Kit API/type reference. */
 export type DesktopStorageState<Namespace> =
   | {
       readonly status: "seeding"
@@ -30,6 +39,7 @@ export type DesktopStorageState<Namespace> =
     }
   | { readonly status: "disposed"; readonly opened: ReadonlyMap<string, Namespace> }
 
+/** DesktopStorageEvent — documented for Open MAGO Kit API/type reference. */
 export type DesktopStorageEvent<Namespace> =
   | { readonly type: "snapshot.settled"; readonly snapshot: StorageSnapshot }
   | { readonly type: "namespace.opened"; readonly name: string; readonly namespace: Namespace }
@@ -37,21 +47,25 @@ export type DesktopStorageEvent<Namespace> =
   | ({ readonly type: "store.changed" } & StorageChange)
   | { readonly type: "disposed" }
 
+/** DesktopStorageEffect — documented for Open MAGO Kit API/type reference. */
 export type DesktopStorageEffect<Namespace> =
   | { readonly type: "resolve-items"; readonly reply: StorageItemsReply; readonly value: StorageItems }
   | { readonly type: "fetch-items"; readonly name: string; readonly reply: StorageItemsReply }
   | { readonly type: "reject-items"; readonly reply: StorageItemsReply }
   | ({ readonly type: "accept-remote"; readonly namespace: Namespace } & Omit<StorageChange, "name">)
 
+/** DesktopStorageTransition — documented for Open MAGO Kit API/type reference. */
 export type DesktopStorageTransition<Namespace> = {
   readonly state: DesktopStorageState<Namespace>
   readonly effects: readonly DesktopStorageEffect<Namespace>[]
 }
 
+/** createDesktopStorageState — documented for Open MAGO Kit API/type reference. */
 export function createDesktopStorageState<Namespace>(): DesktopStorageState<Namespace> {
   return { status: "seeding", opened: new Map(), reads: [], changes: [] }
 }
 
+/** transitionDesktopStorage — documented for Open MAGO Kit API/type reference. */
 export function transitionDesktopStorage<Namespace>(
   state: DesktopStorageState<Namespace>,
   event: DesktopStorageEvent<Namespace>,
@@ -133,10 +147,12 @@ export function transitionDesktopStorage<Namespace>(
   return { state: { status: "ready", opened: state.opened, seeds }, effects }
 }
 
+/** selectOpenedNamespace — documented for Open MAGO Kit API/type reference. */
 export function selectOpenedNamespace<Namespace>(state: DesktopStorageState<Namespace>, name: string) {
   return state.opened.get(name)
 }
 
+/** selectOpenedNamespaces — documented for Open MAGO Kit API/type reference. */
 export function selectOpenedNamespaces<Namespace>(state: DesktopStorageState<Namespace>) {
   return [...state.opened.values()]
 }

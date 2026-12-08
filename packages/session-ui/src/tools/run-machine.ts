@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/tools/run-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { stripAnsi } from "./ansi"
 
 /** A shell tool call as the renderer decoded it: tool state, input and metadata. */
@@ -8,6 +14,7 @@ type ShellTool = {
   readonly output: string | undefined
 }
 
+/** ShellRunProps — documented for Open MAGO Kit API/type reference. */
 export type ShellRunProps = {
   readonly status: string | undefined
   readonly command: string
@@ -23,6 +30,7 @@ export type ShellRunProps = {
 // shell reports `running` for good, so its output keeps coming from the shell.
 const SAVED_STATUSES = new Set(["completed", "exited", "timeout", "killed"])
 
+/** shellRunProps — documented for Open MAGO Kit API/type reference. */
 export function shellRunProps(tool: ShellTool, shellRunning: (id: string) => boolean): ShellRunProps {
   const shellID = tool.metadata.shellID
 
@@ -48,14 +56,17 @@ export type ShellRunState =
   | (ShellRunFollowed & { readonly status: "exited"; readonly saved: boolean })
   | (ShellRunFollowed & { readonly status: "error" })
 
+/** ShellRunEvent — documented for Open MAGO Kit API/type reference. */
 export type ShellRunEvent =
   | { readonly type: "sync"; readonly props: ShellRunProps }
   | { readonly type: "output.received"; readonly shellID: string; readonly output: string }
 
+/** createShellRunState — documented for Open MAGO Kit API/type reference. */
 export function createShellRunState(props: ShellRunProps): ShellRunState {
   return fromProps(props, "")
 }
 
+/** transitionShellRun — documented for Open MAGO Kit API/type reference. */
 export function transitionShellRun(state: ShellRunState, event: ShellRunEvent): ShellRunState {
   if (event.type === "output.received") {
     if (state.status === "writing" || (state.status === "exited" && state.saved)) return state
@@ -80,6 +91,7 @@ const SHELL_BASIC_STATUS = {
   error: "error",
 } as const satisfies Record<ShellRunState["status"], string>
 
+/** viewShellRun — documented for Open MAGO Kit API/type reference. */
 export function viewShellRun(state: ShellRunState) {
   const followed = state.status === "writing" || (state.status === "exited" && state.saved) ? undefined : state
   const id = followed?.shellID
@@ -141,12 +153,14 @@ type SubagentTool = {
   readonly metadata: { readonly status?: string }
 }
 
+/** SubagentRunProps — documented for Open MAGO Kit API/type reference. */
 export type SubagentRunProps = {
   readonly status: string | undefined
   /** The child session is busy, which outlives the call because every subagent runs in the background. */
   readonly childBusy: boolean
 }
 
+/** subagentRunProps — documented for Open MAGO Kit API/type reference. */
 export function subagentRunProps(tool: SubagentTool, childBusy: boolean): SubagentRunProps {
   return {
     status: tool.status,
@@ -159,10 +173,13 @@ export type SubagentRunState =
   | { readonly status: "delegating" }
   | { readonly status: "running" | "completed" | "error" }
 
+/** SubagentRunEvent — documented for Open MAGO Kit API/type reference. */
 export type SubagentRunEvent = { readonly type: "sync"; readonly props: SubagentRunProps }
 
+/** INITIAL_SUBAGENT_RUN_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_SUBAGENT_RUN_STATE: SubagentRunState = Object.freeze({ status: "delegating" })
 
+/** transitionSubagentRun — documented for Open MAGO Kit API/type reference. */
 export function transitionSubagentRun(state: SubagentRunState, event: SubagentRunEvent): SubagentRunState {
   const props = event.props
 
@@ -176,6 +193,7 @@ export function transitionSubagentRun(state: SubagentRunState, event: SubagentRu
   return { status }
 }
 
+/** viewSubagentRun — documented for Open MAGO Kit API/type reference. */
 export function viewSubagentRun(state: SubagentRunState) {
   return {
     delegating: state.status === "delegating",

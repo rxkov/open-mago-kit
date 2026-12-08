@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/search-reveal.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { settingsScroller } from "./scroller"
 import type { SettingsView } from "./route"
 

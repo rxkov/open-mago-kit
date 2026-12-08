@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useI18n } from "@opencode/ui/context/i18n"
 import { abort } from "@opencode/util/abort"
 import { checksum } from "@opencode/util/encode"
@@ -885,6 +891,7 @@ function pendingProjection(text: string): Projection {
   return { text, blocks: text ? [{ raw: text, src: text, mode: "live" }] : [] }
 }
 
+/** Markdown — documented for Open MAGO Kit API/type reference. */
 export function Markdown(
   props: ComponentProps<"div"> & {
     text: string

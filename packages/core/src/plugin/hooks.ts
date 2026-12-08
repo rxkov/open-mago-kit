@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/hooks.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PluginHooks from "./hooks.js"
 
 import type { AISDKHooks } from "@opencode/plugin/effect/aisdk"
@@ -10,6 +16,7 @@ import { Context, Effect, Layer, Scope } from "effect"
 import { makeLocationNode } from "@opencode/util/effect/app-node"
 import { State } from "../state.js"
 
+/** Domains — documented for Open MAGO Kit API/type reference. */
 export interface Domains {
   readonly aisdk: AISDKHooks
   readonly session: SessionHooks
@@ -39,6 +46,7 @@ const eventProviderID = (event: unknown) => {
   return typeof model.providerID === "string" ? model.providerID : undefined
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly has: <Domain extends keyof Domains>(
     domain: Domain,
@@ -58,6 +66,7 @@ export interface Interface {
   ) => Effect.Effect<Domains[Domain][Name], Failures[Domain][Name]>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/PluginHooks") {}
 
 const layer = Layer.effect(
@@ -105,4 +114,5 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({ service: Service, layer, deps: [] })

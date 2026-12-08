@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/plugin/module.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import path from "node:path"
 import { evaluateMain } from "./module"

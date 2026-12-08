@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/session-background.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { JobInfo, SessionInfo, SessionMessageAssistantTool, ShellInfo } from "@opencode/client/promise"
 import { createRoot, createSignal } from "solid-js"

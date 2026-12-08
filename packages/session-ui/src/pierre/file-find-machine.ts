@@ -1,5 +1,12 @@
+/**
+ * @file packages/session-ui/src/pierre/file-find-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type FindRenderer = "highlights" | "overlay"
 
+/** FindBarPosition — documented for Open MAGO Kit API/type reference. */
 export type FindBarPosition = {
   readonly top: number
   readonly right: number
@@ -8,6 +15,7 @@ export type FindBarPosition = {
 /** Where a fresh scan puts the current match: the first one, the same index, or one step from it. */
 export type FindScanCursor = "reset" | "keep" | { readonly step: 1 | -1 }
 
+/** DEFAULT_FIND_POS — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_FIND_POS: FindBarPosition = Object.freeze({ top: 8, right: 8 })
 
 /**
@@ -27,6 +35,7 @@ export type FileFindState<M = Range> =
     }
   | { readonly status: "disposed" }
 
+/** FileFindEvent — documented for Open MAGO Kit API/type reference. */
 export type FileFindEvent<M = Range> =
   | { readonly type: "open.requested"; readonly preferredRenderer: FindRenderer }
   | { readonly type: "focus.frame"; readonly attempt: number }
@@ -47,6 +56,7 @@ export type FileFindEvent<M = Range> =
   | { readonly type: "close.requested" }
   | { readonly type: "disposed" }
 
+/** FileFindEffect — documented for Open MAGO Kit API/type reference. */
 export type FileFindEffect<M = Range> =
   | { readonly type: "activate-host" }
   | { readonly type: "deactivate-host" }
@@ -72,13 +82,16 @@ export type FileFindEffect<M = Range> =
   | { readonly type: "clear-marks" }
   | { readonly type: "scroll-to-match"; readonly match: M }
 
+/** FileFindTransition — documented for Open MAGO Kit API/type reference. */
 export type FileFindTransition<M = Range> = {
   readonly state: FileFindState<M>
   readonly effects: readonly FileFindEffect<M>[]
 }
 
+/** INITIAL_FILE_FIND_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_FILE_FIND_STATE: FileFindState<never> = Object.freeze({ status: "closed", attempt: 0 })
 
+/** DISPOSED_FILE_FIND_STATE — documented for Open MAGO Kit API/type reference. */
 export const DISPOSED_FILE_FIND_STATE: FileFindState<never> = Object.freeze({ status: "disposed" })
 
 const NO_EFFECTS: readonly never[] = Object.freeze([])
@@ -97,6 +110,7 @@ const CLEAR_MARKS = Object.freeze({ type: "clear-marks" as const })
 
 const FOCUS_INPUT = Object.freeze({ type: "focus-input" as const })
 
+/** transitionFileFind — documented for Open MAGO Kit API/type reference. */
 export function transitionFileFind<M>(state: FileFindState<M>, event: FileFindEvent<M>): FileFindTransition<M> {
   if (state.status === "disposed") return { state, effects: NO_EFFECTS }
 
@@ -204,6 +218,7 @@ export function transitionFileFind<M>(state: FileFindState<M>, event: FileFindEv
   return { state, effects: NO_EFFECTS }
 }
 
+/** viewFileFind — documented for Open MAGO Kit API/type reference. */
 export function viewFileFind<M>(state: FileFindState<M>) {
   if (state.status !== "open") return { open: false, query: "", count: 0, index: 0, pos: DEFAULT_FIND_POS }
 
@@ -240,6 +255,7 @@ export type FindHostRegistryState<H> = {
   readonly preferred: H | undefined
 }
 
+/** FindHostRegistryEvent — documented for Open MAGO Kit API/type reference. */
 export type FindHostRegistryEvent<H> =
   | { readonly type: "host.registered"; readonly host: H }
   | { readonly type: "host.unregistered"; readonly host: H }
@@ -247,19 +263,23 @@ export type FindHostRegistryEvent<H> =
   | { readonly type: "host.activated"; readonly host: H }
   | { readonly type: "host.deactivated"; readonly host: H }
 
+/** FindHostRegistryEffect — documented for Open MAGO Kit API/type reference. */
 export type FindHostRegistryEffect<H> =
   | { readonly type: "close-host"; readonly host: H }
   | { readonly type: "clear-shared-highlights" }
 
+/** FindHostRegistryTransition — documented for Open MAGO Kit API/type reference. */
 export type FindHostRegistryTransition<H> = {
   readonly state: FindHostRegistryState<H>
   readonly effects: readonly FindHostRegistryEffect<H>[]
 }
 
+/** createFindHostRegistryState — documented for Open MAGO Kit API/type reference. */
 export function createFindHostRegistryState<H>(): FindHostRegistryState<H> {
   return { hosts: new Set(), active: undefined, preferred: undefined }
 }
 
+/** transitionFindHostRegistry — documented for Open MAGO Kit API/type reference. */
 export function transitionFindHostRegistry<H>(
   state: FindHostRegistryState<H>,
   event: FindHostRegistryEvent<H>,

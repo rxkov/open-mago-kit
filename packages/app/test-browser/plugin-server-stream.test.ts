@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/plugin-server-stream.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, mock, test } from "bun:test"
 import { createRoot, createSignal } from "solid-js"
 import type { ServerConnection } from "@/runtime/server/registry"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/codemode/src/codemode/tool-runtime.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Cause, Effect, Exit, Formatter, Schema } from "effect"
 import type { DiagnosticKind } from "./codemode.js"
 import { ToolError, toolError } from "./tool-error.js"
@@ -16,6 +22,7 @@ import { isNamespace, type Namespace } from "./namespace.js"
 import { type Durable, type ExecuteFn, isTool, type Tool, type ToolContext } from "./tool.js"
 import type { Tools } from "./tools.js"
 
+/** Services — documented for Open MAGO Kit API/type reference. */
 export type Services<T> = ServicesOf<T, []>
 
 type ServicesOf<T, Depth extends ReadonlyArray<unknown>> = Depth["length"] extends 8
@@ -28,6 +35,7 @@ type ServicesOf<T, Depth extends ReadonlyArray<unknown>> = Depth["length"] exten
         : ServicesOf<T[keyof T], [...Depth, unknown]>
       : never
 
+/** ToolCall — documented for Open MAGO Kit API/type reference. */
 export type ToolCall = {
   readonly name: string
 }
@@ -86,6 +94,7 @@ export const hooked = <Call, A, R>(
   return before === undefined ? observed : Effect.andThen(before(call), observed)
 }
 
+/** ToolDescription — documented for Open MAGO Kit API/type reference. */
 export type ToolDescription = {
   readonly path: string
   readonly description: string
@@ -111,6 +120,7 @@ const SearchOutput = Schema.Struct({
   remaining: NonNegativeInt,
   next: Schema.NullOr(Schema.Struct({ offset: NonNegativeInt })),
 })
+/** toolExpression — documented for Open MAGO Kit API/type reference. */
 export const toolExpression = (path: string) =>
   "tools" +
   path
@@ -193,6 +203,7 @@ export type Prepared<R = never> = {
   readonly searchIndex: ReadonlyArray<SearchEntry>
 }
 
+/** SearchEntry — documented for Open MAGO Kit API/type reference. */
 export type SearchEntry = {
   readonly description: ToolDescription
   /** Position in the full search index, for scoring through the word index. */
@@ -504,6 +515,7 @@ const toSearchEntry = <R>(visible: VisibleTool<R>, position: number): SearchEntr
   }
 }
 
+/** prepare — documented for Open MAGO Kit API/type reference. */
 export const prepare = <R>(tools: Tools<R>): Prepared<R> => {
   const root = toolTrie(tools)
   let searchIndex: ReadonlyArray<SearchEntry> | undefined

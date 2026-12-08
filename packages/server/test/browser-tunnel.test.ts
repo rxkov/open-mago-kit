@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/browser-tunnel.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { NodeHttpClient } from "@effect/platform-node"
 import { WebSocket } from "@effect/platform-node-shared/NodeWS"

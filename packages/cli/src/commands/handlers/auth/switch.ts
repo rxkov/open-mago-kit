@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/auth/switch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { intro, outro, spinner } from "@clack/prompts"
 import { Effect, Option } from "effect"
 import { Commands } from "../../commands"

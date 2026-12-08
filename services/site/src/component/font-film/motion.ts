@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/font-film/motion.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Pure motion curves for the film, kept apart from the scenes so they can be checked frame by frame. */
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value))

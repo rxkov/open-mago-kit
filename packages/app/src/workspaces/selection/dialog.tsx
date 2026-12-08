@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/selection/dialog.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "@pierre/trees/web-components"
 import { FileTree } from "@pierre/trees"
 import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from "@opencode/ui/dialog"
@@ -75,6 +81,7 @@ interface DirectoryPickerDialogProps {
   start?: string
 }
 
+/** DirectoryPickerDialog — documented for Open MAGO Kit API/type reference. */
 export function DirectoryPickerDialog(props: DirectoryPickerDialogProps) {
   const servers = useServers()
   const serverCtx = useServer().ctx

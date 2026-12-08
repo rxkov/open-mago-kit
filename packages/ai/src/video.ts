@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/video.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Duration, Effect, Schema } from "effect"
 import type { Reason, Status } from "./generation.js"
 import { Media } from "./media.js"
@@ -17,11 +23,13 @@ import { VideoClient, Service } from "./video-client.js"
 // Model
 // ---------------------------------------------------------------------------
 
+/** VideoOptions — documented for Open MAGO Kit API/type reference. */
 export type VideoOptions = MediaModel.Options
 
 /** Video generation is always a queued job: submit, then read its status and result by the provider's job ID. */
 export type VideoRoute = MediaRoute.QueuedRoute<VideoRequest, VideoResponse>
 
+/** VideoModel — documented for Open MAGO Kit API/type reference. */
 export class VideoModel<Options extends VideoOptions = VideoOptions> extends MediaModel<VideoRoute, Options> {
   declare protected readonly _VideoModel: void
 
@@ -40,6 +48,7 @@ export class VideoModel<Options extends VideoOptions = VideoOptions> extends Med
   }
 }
 
+/** VideoModelSchema — documented for Open MAGO Kit API/type reference. */
 export const VideoModelSchema = Schema.declare((value): value is VideoModel => value instanceof VideoModel, {
   expected: "Video.Model",
 })
@@ -50,6 +59,7 @@ export const VideoModelSchema = Schema.declare((value): value is VideoModel => v
 
 /** A `width:height` ratio, or `auto` to follow the input image. */
 export type VideoAspectRatio = Media.AspectRatio | "auto"
+/** VideoAspectRatio — documented for Open MAGO Kit API/type reference. */
 export const VideoAspectRatio = Schema.Union([Media.AspectRatio, Schema.Literal("auto")])
 
 /** Common output resolutions; protocols convert them to their provider's spelling and pass other values through. */
@@ -57,6 +67,7 @@ export type VideoResolution = OpenString<"480p" | "720p" | "1080p" | "4k">
 
 /** Output length as an Effect duration string in seconds, such as `"8 seconds"`. */
 export type VideoDuration = `${number} second` | `${number} seconds`
+/** VideoDuration — documented for Open MAGO Kit API/type reference. */
 export const VideoDuration = Schema.declare<VideoDuration>(
   (value): value is VideoDuration => typeof value === "string" && /^\d+(?:\.\d+)? seconds?$/.test(value),
   { title: "Video.Duration" },
@@ -86,6 +97,7 @@ export type VideoRequest<Model extends VideoModel = VideoModel> = Omit<
 > &
   BaseRequest<Model, VideoModelOptions<Model>> & { readonly resolution?: VideoResolution }
 
+/** VideoModelOptions — documented for Open MAGO Kit API/type reference. */
 export type VideoModelOptions<Model> = Model extends VideoModel<infer Options> ? Options : never
 
 /** Input accepted by `ai.video.request` and `ai.video.start`; a `VideoRequest` is also a valid input. */
@@ -113,6 +125,7 @@ export interface VideoJob {
   readonly id: string
 }
 
+/** VideoStatus — documented for Open MAGO Kit API/type reference. */
 export interface VideoStatus {
   readonly status: Status
   /** Set when `status` is `error`. */
@@ -121,6 +134,7 @@ export interface VideoStatus {
   readonly progress?: number
 }
 
+/** VideoResponse — documented for Open MAGO Kit API/type reference. */
 export class VideoResponse extends Schema.Class<VideoResponse>("Video.Response")({
   videos: Schema.Array(Media.AssetSchema),
   usage: Schema.optional(MediaUsage),
@@ -156,6 +170,7 @@ const requestEffect = (input: VideoRequestInput) =>
 export function start<const Model extends VideoModel>(
   input: VideoRequestInput<Model>,
 ): Effect.Effect<VideoJob, AIError, Service>
+/** start — documented for Open MAGO Kit API/type reference. */
 export function start(input: VideoRequestInput) {
   return requestEffect(input).pipe(Effect.flatMap((request) => VideoClient.start(request)))
 }
@@ -172,6 +187,7 @@ export const result = (model: VideoModel, id: string): Effect.Effect<VideoRespon
 export const cancel = (model: VideoModel, id: string): Effect.Effect<void, AIError, Service> =>
   VideoClient.cancel(model, id)
 
+/** Video — documented for Open MAGO Kit API/type reference. */
 export const Video = {
   request,
   start,

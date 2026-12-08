@@ -1,3 +1,9 @@
+/**
+ * @file packages/httpapi-codegen/test/write.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { join } from "node:path"
 import { ByteSize, Effect, FileSystem, Option } from "effect"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/my.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "ဒီဘတ်ဂ်ဘားကို ပြောင်းရန်",
   providerAriaLabel: "ဝန်ဆောင်မှုပေးသူ စွမ်းဆောင်ရည် အဖြေရှာခြင်း",

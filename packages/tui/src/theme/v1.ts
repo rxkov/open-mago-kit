@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/theme/v1.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ThemeV1Json } from "@opencode/theme/tui/v1"
 import aura from "./assets/aura.json" with { type: "json" }
 import ayu from "./assets/ayu.json" with { type: "json" }
@@ -32,8 +38,10 @@ import vercel from "./assets/vercel.json" with { type: "json" }
 import vesper from "./assets/vesper.json" with { type: "json" }
 import zenburn from "./assets/zenburn.json" with { type: "json" }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { ColorValue, Theme, ThemeColor, ThemeV1Json } from "@opencode/theme/tui/v1"
 
+/** DEFAULT_THEMES — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_THEMES: Record<string, ThemeV1Json> = {
   aura,
   ayu,

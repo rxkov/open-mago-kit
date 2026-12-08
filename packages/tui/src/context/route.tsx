@@ -1,9 +1,16 @@
+/**
+ * @file packages/tui/src/context/route.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createStore, reconcile } from "solid-js/store"
 import type { LocationRef } from "@opencode/client"
 import { createSimpleContext } from "./helper"
 import type { PromptInfo } from "../prompt/history"
 import { useTuiStartup } from "./runtime"
 
+/** HomeRoute — documented for Open MAGO Kit API/type reference. */
 export type HomeRoute = {
   type: "home"
   prompt?: PromptInfo
@@ -11,12 +18,14 @@ export type HomeRoute = {
   location?: LocationRef
 }
 
+/** SessionRoute — documented for Open MAGO Kit API/type reference. */
 export type SessionRoute = {
   type: "session"
   sessionID: string
   prompt?: PromptInfo
 }
 
+/** PluginRoute — documented for Open MAGO Kit API/type reference. */
 export type PluginRoute = {
   type: "plugin"
   id: string
@@ -24,8 +33,10 @@ export type PluginRoute = {
   data?: Record<string, unknown>
 }
 
+/** Route — documented for Open MAGO Kit API/type reference. */
 export type Route = HomeRoute | SessionRoute | PluginRoute
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useRoute, provider: RouteProvider } = createSimpleContext({
   name: "Route",
   init: (props: { initialRoute?: Route }) => {
@@ -67,6 +78,7 @@ function initialRoute(value: unknown): Route | undefined {
   }
 }
 
+/** useRouteData — documented for Open MAGO Kit API/type reference. */
 export function useRouteData<T extends Route["type"]>(type: T) {
   const route = useRoute()
   return route.data as Extract<Route, { type: typeof type }>

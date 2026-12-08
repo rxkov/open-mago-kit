@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/font/display.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js"
 import { arrangements, fontContent, glyphs, isLetter, subAnagrams, words } from "~/lib/font-content"
 import { CoverTitle } from "./cover-title"

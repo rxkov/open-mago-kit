@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/nav-menus/src/nav-menus.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The OpenCode nav logo menu (index.ts) and shared header lockup: cards with blue hover, as on opencode.ai.
    No panel; each item is a card on the see-through pop-up surface, its thumbnail, a divider, then its label. The menu
    sits in the page's body (or the top layer), so only these rules style it. A host recolours it by setting these on an

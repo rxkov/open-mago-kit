@@ -1,9 +1,16 @@
+/**
+ * @file packages/protocol/src/groups/debug.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Location } from "@opencode/schema/location"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/http-api"
 import { InvalidRequestError, UnknownError } from "../errors.js"
 import { LocationQuery, locationQueryOpenApi } from "./location.js"
 
+/** DebugGroup — documented for Open MAGO Kit API/type reference. */
 export const DebugGroup = HttpApiGroup.make("server.debug")
   .add(
     HttpApiEndpoint.post("debug.heapDump", "/api/debug/heap-dump", {

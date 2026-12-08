@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/project.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Project from "./project.js"
 
 import { Cache, Context, Duration, Effect, Layer, Schedule, Schema, Scope } from "effect"
@@ -20,25 +26,37 @@ import { ProjectTable, upsertProject } from "./project/sql.js"
 import { ProjectIcon } from "./project/icon.js"
 import { WorktreeTable } from "./worktree/sql.js"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = ProjectSchema.ID
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = ProjectSchema.ID
 
+/** Vcs — documented for Open MAGO Kit API/type reference. */
 export const Vcs = ProjectSchema.Vcs
+/** Vcs — documented for Open MAGO Kit API/type reference. */
 export type Vcs = ProjectSchema.Vcs
 
+/** Current — documented for Open MAGO Kit API/type reference. */
 export const Current = ProjectSchema.Current
+/** Current — documented for Open MAGO Kit API/type reference. */
 export type Current = ProjectSchema.Current
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = ProjectSchema.Info
+/** Info — documented for Open MAGO Kit API/type reference. */
 export interface Info extends Schema.Schema.Type<typeof Info> {}
 
+/** UpdateInput — documented for Open MAGO Kit API/type reference. */
 export const UpdateInput = ProjectSchema.UpdateInput
+/** UpdateInput — documented for Open MAGO Kit API/type reference. */
 export type UpdateInput = ProjectSchema.UpdateInput
 
+/** NotFoundError — documented for Open MAGO Kit API/type reference. */
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()("Project.NotFoundError", {
   projectID: ID,
 }) {}
 
+/** Resolved — documented for Open MAGO Kit API/type reference. */
 export interface Resolved {
   readonly previous?: ID
   readonly id: ID
@@ -49,6 +67,7 @@ export interface Resolved {
 }
 
 // Keep this filesystem-only; permission checks use it and should not execute VCS commands.
+/** root — documented for Open MAGO Kit API/type reference. */
 export const root = Effect.fn("Project.root")(
   function* (
     fs: { readonly exists: (path: string) => Effect.Effect<boolean, unknown> },
@@ -66,20 +85,24 @@ export const root = Effect.fn("Project.root")(
   Effect.orElseSucceed(() => undefined),
 )
 
+/** ACTIVATE_INTERVAL — documented for Open MAGO Kit API/type reference. */
 export const ACTIVATE_INTERVAL = 60_000
 const SWEEP_INTERVAL = Duration.hours(1)
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export interface Options {
   readonly now?: () => number
 }
 
 const Now = Context.Reference<() => number>("@opencode/Project/Now", { defaultValue: () => Date.now })
 
+/** ListInput — documented for Open MAGO Kit API/type reference. */
 export interface ListInput {
   /** Includes archived Projects when true. */
   readonly archived?: boolean
 }
 
+/** ResolveOptions — documented for Open MAGO Kit API/type reference. */
 export interface ResolveOptions {
   /** Discover ownership without persisting or announcing it. */
   readonly persist?: boolean
@@ -87,11 +110,13 @@ export interface ResolveOptions {
   readonly local?: boolean
 }
 
+/** ActivateOptions — documented for Open MAGO Kit API/type reference. */
 export interface ActivateOptions {
   /** Forks unthrottled persistence writes into `forkIn` instead of blocking the caller. */
   readonly forkIn?: Scope.Scope
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly list: (input?: ListInput) => Effect.Effect<ReadonlyArray<Info>>
   readonly update: (input: UpdateInput) => Effect.Effect<Info, NotFoundError>
@@ -103,6 +128,7 @@ export interface Interface {
   readonly sweep: () => Effect.Effect<void>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Project") {}
 
 function fromRow(row: typeof ProjectTable.$inferSelect): Info {
@@ -531,6 +557,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** configured — documented for Open MAGO Kit API/type reference. */
 export function configured(options?: Options) {
   return makeGlobalNode({
     service: Service,
@@ -539,8 +566,10 @@ export function configured(options?: Options) {
   })
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = configured()
 
+/** sweepNode — documented for Open MAGO Kit API/type reference. */
 export const sweepNode = makeGlobalNode({
   name: "project-archive-sweep",
   layer: Layer.effectDiscard(

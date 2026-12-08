@@ -1,13 +1,22 @@
+/**
+ * @file packages/app/src/composer/model-chip-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A catalog load that never settles must not open the dialog long after the click.
+/** MODEL_CHIP_DEFER_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const MODEL_CHIP_DEFER_TIMEOUT_MS = 10_000
 
 // A previewed chip is visible before the model catalog loads. A click then waits in `deferred` for the catalog, and
 // `attempt` names that wait so a timer from an earlier click cannot cancel a later one.
+/** ModelChipState — documented for Open MAGO Kit API/type reference. */
 export type ModelChipState =
   | { readonly status: "idle"; readonly attempt: number }
   | { readonly status: "deferred"; readonly attempt: number; readonly detail: number }
   | { readonly status: "disposed" }
 
+/** ModelChipEvent — documented for Open MAGO Kit API/type reference. */
 export type ModelChipEvent =
   | {
       readonly type: "clicked"
@@ -21,20 +30,24 @@ export type ModelChipEvent =
   | { readonly type: "timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** ModelChipEffect — documented for Open MAGO Kit API/type reference. */
 export type ModelChipEffect =
   | { readonly type: "open"; readonly detail: number }
   | { readonly type: "timer.start"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "timer.clear" }
 
+/** ModelChipTransition — documented for Open MAGO Kit API/type reference. */
 export type ModelChipTransition = {
   readonly state: ModelChipState
   readonly effects: readonly ModelChipEffect[]
 }
 
+/** createModelChipState — documented for Open MAGO Kit API/type reference. */
 export function createModelChipState(): ModelChipState {
   return { status: "idle", attempt: 0 }
 }
 
+/** transitionModelChip — documented for Open MAGO Kit API/type reference. */
 export function transitionModelChip(state: ModelChipState, event: ModelChipEvent): ModelChipTransition {
   if (state.status === "disposed") return { state, effects: [] }
 

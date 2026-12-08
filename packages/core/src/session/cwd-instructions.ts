@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/cwd-instructions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionCwdInstructions from "./cwd-instructions.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -27,6 +33,7 @@ type Outcome =
   /** A read that failed for now, such as a machine that is offline. */
   | { readonly _tag: "Unavailable" }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /**
    * Loads the working directory's own instruction file: AGENTS.md, or the CLAUDE.md that stands in
@@ -38,6 +45,7 @@ export interface Interface {
   ) => Effect.Effect<Instructions.List>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/SessionCwdInstructions") {}
 
 const source = (read: Effect.Effect<InstructionDiscovery.File | Instructions.Unavailable | Instructions.Removed>) =>
@@ -140,6 +148,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

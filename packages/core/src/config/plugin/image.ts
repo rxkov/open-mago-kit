@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/plugin/image.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigImagePlugin from "./image.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -6,6 +12,7 @@ import { Config } from "../../config.js"
 import { Image } from "../../image.js"
 import { ConfigEntryObserver } from "./entry-observer.js"
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.config.image",
   effect: Effect.fn(function* (ctx) {

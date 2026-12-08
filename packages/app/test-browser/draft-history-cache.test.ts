@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/draft-history-cache.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { resolveObjectURL } from "node:buffer"
 import { createDraftStore, resolveBlobUrl } from "@/runtime/persistence/drafts"

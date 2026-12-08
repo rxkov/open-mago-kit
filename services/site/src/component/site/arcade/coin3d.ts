@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade/coin3d.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { anomalyMark } from "./anomaly-mark"
 
 /**
@@ -46,6 +52,7 @@ export type CoinLight = {
   rim: number
 }
 
+/** createCoinLayer — documented for Open MAGO Kit API/type reference. */
 export async function createCoinLayer(canvas: HTMLCanvasElement, onLoad: () => void) {
   const {
     ACESFilmicToneMapping,
@@ -276,6 +283,7 @@ export async function createCoinLayer(canvas: HTMLCanvasElement, onLoad: () => v
   }
 }
 
+/** CoinLayer — documented for Open MAGO Kit API/type reference. */
 export type CoinLayer = Awaited<ReturnType<typeof createCoinLayer>>
 
 // The face, 1024 px across the disc: `raised` on `field`, softened by `blur` px for the bevels.

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/navigation/menu/menu.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import { Menu } from "./menu"
 import { Button } from "@opencode/ui/button"
@@ -57,10 +63,13 @@ function FileMenu(props: { disabled?: boolean }) {
   )
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = { render: () => <FileMenu /> }
 
+/** DisabledTrigger — documented for Open MAGO Kit API/type reference. */
 export const DisabledTrigger = { render: () => <FileMenu disabled /> }
 
+/** ProgrammaticAndNonModal — documented for Open MAGO Kit API/type reference. */
 export const ProgrammaticAndNonModal = {
   render: () => {
     const [open, setOpen] = createSignal(false)
@@ -95,6 +104,7 @@ export const ProgrammaticAndNonModal = {
   },
 }
 
+/** Appearances — documented for Open MAGO Kit API/type reference. */
 export const Appearances = {
   render: () => (
     <div style={{ display: "flex", gap: "16px" }}>
@@ -120,6 +130,7 @@ export const Appearances = {
   ),
 }
 
+/** Rich — documented for Open MAGO Kit API/type reference. */
 export const Rich = {
   render: () => (
     <Menu gutter={6}>
@@ -150,6 +161,7 @@ export const Rich = {
   ),
 }
 
+/** WithItemRow — documented for Open MAGO Kit API/type reference. */
 export const WithItemRow = {
   render: () => {
     const [zoom, setZoom] = createSignal(100)
@@ -213,10 +225,13 @@ function ViewMenu(props: { initiallyOpen?: boolean }) {
   )
 }
 
+/** WithCheckbox — documented for Open MAGO Kit API/type reference. */
 export const WithCheckbox = { render: () => <ViewMenu /> }
 
+/** OpenWithCheckbox — documented for Open MAGO Kit API/type reference. */
 export const OpenWithCheckbox = { render: () => <ViewMenu initiallyOpen /> }
 
+/** WithRadio — documented for Open MAGO Kit API/type reference. */
 export const WithRadio = {
   render: () => {
     const [theme, setTheme] = createSignal("system")
@@ -272,10 +287,13 @@ function RecentFilesMenu(props: { initiallyOpen?: boolean }) {
   )
 }
 
+/** WithSubmenu — documented for Open MAGO Kit API/type reference. */
 export const WithSubmenu = { render: () => <RecentFilesMenu /> }
 
+/** OpenSubmenu — documented for Open MAGO Kit API/type reference. */
 export const OpenSubmenu = { render: () => <RecentFilesMenu initiallyOpen /> }
 
+/** Context — documented for Open MAGO Kit API/type reference. */
 export const Context = {
   render: () => (
     <Menu.Context gutter={6}>

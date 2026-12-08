@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/voice-delegation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Option, Schema } from "effect"
 
 // Voice calls send each request as plain prompt text: a header line, then a JSON body. Nothing else marks the

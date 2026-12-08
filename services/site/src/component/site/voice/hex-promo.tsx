@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/voice/hex-promo.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./orb.css"
 import { createSignal, onCleanup, Show } from "solid-js"
 import { Dynamic } from "solid-js/web"

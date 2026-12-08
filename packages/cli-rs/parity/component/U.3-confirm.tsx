@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/U.3-confirm.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixtures for DialogConfirm (packages/tui/src/ui/dialog-confirm.tsx): crates/ui/tests/all/dialogs.rs. The
 // second one presses Left, which moves the legacy footer from Confirm to Cancel.

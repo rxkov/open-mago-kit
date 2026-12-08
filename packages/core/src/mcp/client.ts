@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/mcp/client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as McpClient from "./client.js"
 
 import { pathToFileURL } from "node:url"
@@ -52,6 +58,7 @@ import { codecFor } from "../tool/runtime.js"
 import { McpStdio } from "./stdio.js"
 import { EventStreamRejectedError, EventStreamTerminatedError, reopen } from "./event-stream.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { EventStreamRejectedError, EventStreamTerminatedError }
 
 const DEFAULT_STARTUP_TIMEOUT = 30_000
@@ -105,12 +112,14 @@ export const EventType = Schema.Struct({
   inputSchema: Schema.Record(Schema.String, Schema.Unknown),
   payloadSchema: Schema.Record(Schema.String, Schema.Unknown),
 })
+/** EventType — documented for Open MAGO Kit API/type reference. */
 export type EventType = typeof EventType.Type
 const EventError = Schema.Struct({
   code: Schema.Int,
   message: Schema.String,
   data: Schema.optional(Schema.Record(Schema.String, Schema.Json)),
 })
+/** EventError — documented for Open MAGO Kit API/type reference. */
 export type EventError = typeof EventError.Type
 // An absent cursor means null: the event type has no replay.
 const Cursor = Schema.optional(Schema.NullOr(Schema.String))
@@ -168,10 +177,13 @@ export type EventMessage =
 // the events extension's NotFound, Forbidden and Unsupported.
 const EVENT_STREAM_REJECTED = new Set([-32601, -32602, -32023, -32024, -32026])
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { GetPromptResult, Prompt, ReadResourceResult, Resource }
 /** Experimental: MCP Skills is a beta extension; may change without compatibility guarantees. */
 export type Skill = SdkSkill
+/** SkillFile — documented for Open MAGO Kit API/type reference. */
 export type SkillFile = SdkSkillFile
+/** ResourceTemplate — documented for Open MAGO Kit API/type reference. */
 export type ResourceTemplate = ResourceTemplateType
 
 /** A listed tool, keeping the server's fields except `icons`, each only when it has the right type. */
@@ -191,11 +203,13 @@ export interface Tool {
   readonly _meta?: Record<string, unknown>
 }
 
+/** NeedsAuthError — documented for Open MAGO Kit API/type reference. */
 export class NeedsAuthError extends Schema.TaggedError<NeedsAuthError>()("MCP.NeedsAuthError", {
   server: Schema.String,
   message: Schema.String,
 }) {}
 
+/** ConnectError — documented for Open MAGO Kit API/type reference. */
 export class ConnectError extends Schema.TaggedError<ConnectError>()("MCP.ConnectError", {
   server: Schema.String,
   message: Schema.String,
@@ -212,20 +226,26 @@ export class SessionExpiredError extends Schema.TaggedError<SessionExpiredError>
   }
 }
 
+/** CallToolContent — documented for Open MAGO Kit API/type reference. */
 export type CallToolContent =
   | { readonly type: "text"; readonly text: string }
   | { readonly type: "media"; readonly data: string; readonly mimeType: string; readonly uri?: string }
 
+/** CallToolResult — documented for Open MAGO Kit API/type reference. */
 export interface CallToolResult {
   readonly isError: boolean
   readonly structured?: unknown
   readonly content: ReadonlyArray<CallToolContent>
 }
 
+/** ElicitationFormParams — documented for Open MAGO Kit API/type reference. */
 export type ElicitationFormParams = ElicitRequestFormParams
+/** ElicitationParams — documented for Open MAGO Kit API/type reference. */
 export type ElicitationParams = ElicitRequestParams
+/** ElicitationResult — documented for Open MAGO Kit API/type reference. */
 export type ElicitationResult = ElicitResult
 
+/** ElicitationHandler — documented for Open MAGO Kit API/type reference. */
 export interface ElicitationHandler {
   readonly create: (input: {
     readonly server: string
@@ -341,6 +361,7 @@ export interface Attached {
   readonly protocol?: ConfigMCP.Protocol
 }
 
+/** ConnectOptions — documented for Open MAGO Kit API/type reference. */
 export interface ConnectOptions {
   readonly server: string
   readonly config: typeof ConfigMCP.Server.Type | Attached

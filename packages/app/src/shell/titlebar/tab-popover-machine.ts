@@ -1,8 +1,16 @@
+/**
+ * @file packages/app/src/shell/titlebar/tab-popover-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Initial hover delay before the preview appears, per design.
+/** TAB_PREVIEW_OPEN_DELAY_MS — documented for Open MAGO Kit API/type reference. */
 export const TAB_PREVIEW_OPEN_DELAY_MS = 750
 
 // After a preview closes, hovering a neighbouring tab within this window skips the open delay, as the tooltip's
 // skipDelayDuration does, so moving across tabs doesn't re-wait the full delay each time.
+/** TAB_PREVIEW_SKIP_WINDOW_MS — documented for Open MAGO Kit API/type reference. */
 export const TAB_PREVIEW_SKIP_WINDOW_MS = 500
 
 /** One tab's preview. `close` asks that tab to close its preview when another one takes over. */
@@ -24,26 +32,31 @@ export type TabPreviewState =
     }
   | { readonly status: "warm"; readonly attempt: number; readonly instant: boolean }
 
+/** TabPreviewEvent — documented for Open MAGO Kit API/type reference. */
 export type TabPreviewEvent =
   | { readonly type: "preview.opened"; readonly owner: TabPreviewOwner }
   | { readonly type: "preview.closed"; readonly owner: TabPreviewOwner }
   | { readonly type: "owner.disposed"; readonly owner: TabPreviewOwner }
   | { readonly type: "warm.expired"; readonly attempt: number }
 
+/** TabPreviewEffect — documented for Open MAGO Kit API/type reference. */
 export type TabPreviewEffect =
   | { readonly type: "owner.close"; readonly owner: TabPreviewOwner }
   | { readonly type: "warm.start"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "warm.clear" }
 
+/** TabPreviewTransition — documented for Open MAGO Kit API/type reference. */
 export type TabPreviewTransition = {
   readonly state: TabPreviewState
   readonly effects: readonly TabPreviewEffect[]
 }
 
+/** INITIAL_TAB_PREVIEW_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_TAB_PREVIEW_STATE: TabPreviewState = Object.freeze({ status: "cold", attempt: 0 })
 
 const NONE: readonly never[] = []
 
+/** transitionTabPreview — documented for Open MAGO Kit API/type reference. */
 export function transitionTabPreview(state: TabPreviewState, event: TabPreviewEvent): TabPreviewTransition {
   if (event.type === "preview.opened") {
     if (state.status === "open" && state.owner === event.owner) return unchanged(state)
@@ -83,6 +96,7 @@ export function selectTabPreviewOpenDelay(state: TabPreviewState) {
   return state.status === "cold" ? TAB_PREVIEW_OPEN_DELAY_MS : 0
 }
 
+/** selectTabPreviewInstant — documented for Open MAGO Kit API/type reference. */
 export function selectTabPreviewInstant(state: TabPreviewState) {
   return state.status !== "cold" && state.instant
 }

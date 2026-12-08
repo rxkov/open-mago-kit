@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/sigint.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // SIGINT while the session is still working: the run interrupts the session, waits for it to go idle,
 // then exits with 130.
 import { defineCli } from "../../cli/run"

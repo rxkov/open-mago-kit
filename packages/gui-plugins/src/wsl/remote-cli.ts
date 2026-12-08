@@ -1,6 +1,13 @@
+/**
+ * @file packages/gui-plugins/src/wsl/remote-cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The part of the SSH plugin's remote CLI scripts that WSL uses. Plugins share only contracts, so
 // keep the two copies in step.
 
+/** quote — documented for Open MAGO Kit API/type reference. */
 export function quote(value: string) {
   return `'${value.replaceAll("'", "'\\''")}'`
 }
@@ -11,6 +18,7 @@ function requireVersion(version: string) {
   return version
 }
 
+/** discoverScript — documented for Open MAGO Kit API/type reference. */
 export function discoverScript() {
   return `cli=""
 if [ -z "$cli" ] && [ -x "$HOME/.opencode/bin/opencode" ]; then cli="$HOME/.opencode/bin/opencode"; fi
@@ -19,10 +27,12 @@ if [ -n "$cli" ]; then printf '%s\\n' "$cli"; fi
 }
 
 // Adapters supply a quoted shell expression, including remote HOME or wslpath expansion.
+/** versionScript — documented for Open MAGO Kit API/type reference. */
 export function versionScript(command: string) {
   return `if [ -x ${command} ]; then ${command} --version 2>/dev/null || true; fi\n`
 }
 
+/** parseVersion — documented for Open MAGO Kit API/type reference. */
 export function parseVersion(output: string) {
   const line = output
     .split(/\r?\n/)

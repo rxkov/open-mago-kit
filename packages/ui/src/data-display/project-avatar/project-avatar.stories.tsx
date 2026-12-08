@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/data-display/project-avatar/project-avatar.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For } from "solid-js"
 import image from "../../assets/favicon/apple-touch-icon.png"
 import { ProjectAvatar, PROJECT_AVATAR_VARIANTS, type ProjectAvatarProps } from "./project-avatar"
@@ -61,8 +67,10 @@ function Preview(args: ProjectAvatarProps) {
   )
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {}
 
+/** WithImage — documented for Open MAGO Kit API/type reference. */
 export const WithImage = {
   args: {
     src: image,
@@ -71,6 +79,7 @@ export const WithImage = {
   },
 }
 
+/** AllVariants — documented for Open MAGO Kit API/type reference. */
 export const AllVariants = {
   render: (args: ProjectAvatarProps) => (
     <div style={{ display: "flex", gap: "16px", "align-items": "center" }}>
@@ -81,6 +90,7 @@ export const AllVariants = {
   ),
 }
 
+/** Outline — documented for Open MAGO Kit API/type reference. */
 export const Outline = {
   args: {
     fallback: "O",
@@ -88,6 +98,7 @@ export const Outline = {
   },
 }
 
+/** Unread — documented for Open MAGO Kit API/type reference. */
 export const Unread = {
   args: {
     fallback: "O",
@@ -96,6 +107,7 @@ export const Unread = {
   },
 }
 
+/** AllVariantsUnread — documented for Open MAGO Kit API/type reference. */
 export const AllVariantsUnread = {
   args: { unread: true },
   render: AllVariants.render,

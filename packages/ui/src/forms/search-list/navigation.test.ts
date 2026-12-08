@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/forms/search-list/navigation.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { searchListMove, searchListTarget, type SearchListMove } from "./navigation"
 

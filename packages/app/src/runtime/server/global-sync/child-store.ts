@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/global-sync/child-store.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { getOwner, onCleanup, runWithOwner, type Owner } from "solid-js"
 import { createStore, type SetStoreFunction, type Store } from "solid-js/store"
 import { Persist, persisted } from "@/runtime/persistence/storage"
@@ -15,6 +21,7 @@ type ChildHandle = {
   setMeta: SetStoreFunction<typeof ProjectState.Type>
 }
 
+/** createChildStoreManager — documented for Open MAGO Kit API/type reference. */
 export function createChildStoreManager(input: {
   owner: Owner
   scope: ServerScope

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/routes/font/index.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./index.css"
 import { Title, Meta } from "@solidjs/meta"
 import { LocaleLinks } from "~/component/locale-links"
@@ -12,6 +18,7 @@ import { useMarkdown } from "~/component/site/use-markdown"
 import { useI18n } from "~/context/i18n"
 import { fontContent, fontMarkdown } from "~/lib/font-content"
 
+/** Font — documented for Open MAGO Kit API/type reference. */
 export default function Font() {
   const i18n = useI18n()
   const markdown = useMarkdown("/font", fontMarkdown)

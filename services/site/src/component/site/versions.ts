@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/component/site/versions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Named saved versions of one setting's value, with a built-in, read-only "Default". The setting
  * itself always holds the live value; a version is a snapshot of it. Switching copies a version into
  * the setting, saving copies the setting into a new version, updating overwrites the active one.
@@ -7,8 +13,10 @@
 
 export type Version<T> = { id: string; name: string; config: T }
 
+/** defaultVersionID — documented for Open MAGO Kit API/type reference. */
 export const defaultVersionID = "default"
 
+/** createVersions — documented for Open MAGO Kit API/type reference. */
 export function createVersions<T>(options: {
   /** The saved versions, without Default. */
   versions: () => readonly Version<T>[]

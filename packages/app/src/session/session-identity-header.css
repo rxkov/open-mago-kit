@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/app/src/session/session-identity-header.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 .session-options-menu [data-component="menu-v2-item"] {
   padding-inline-end: 30px;
 }

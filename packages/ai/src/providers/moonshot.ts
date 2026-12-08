@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/moonshot.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import type { ProviderPackage } from "../provider-package.js"
 import { AnthropicMessages } from "../protocols/anthropic-messages.js"
@@ -12,10 +18,13 @@ import { Protocol } from "../route/protocol.js"
 import { ProviderID, type LLMRequest, type ModelID, type RequestOptions } from "../schema/index.js"
 import { bearerRouteDefaults, toConfig } from "./settings.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("moonshotai")
 
+/** ReasoningEffort — documented for Open MAGO Kit API/type reference. */
 export type ReasoningEffort = "low" | "high" | "max" | (string & {})
 
+/** ChatOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type ChatOptionsInput = {
   /** K3 always reasons; omitted effort uses the model's default. */
   readonly reasoningEffort?: ReasoningEffort
@@ -26,16 +35,19 @@ export type ChatOptionsInput = {
   }
 }
 
+/** MessagesOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type MessagesOptionsInput = {
   readonly effort?: ReasoningEffort
   readonly metadata?: AnthropicMessages.OptionsInput["metadata"]
 }
 
+/** ResponsesOptionsInput — documented for Open MAGO Kit API/type reference. */
 export type ResponsesOptionsInput = {
   readonly reasoningEffort?: ReasoningEffort
   readonly safetyIdentifier?: string
 }
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = Omit<RequestOptions, "providerOptions"> &
   ProviderAuthOption<"optional"> & {
     /** Overrides the selected API's base URL, including its version prefix. */
@@ -43,6 +55,7 @@ export type Config = Omit<RequestOptions, "providerOptions"> &
     readonly providerOptions?: ChatOptionsInput | MessagesOptionsInput | ResponsesOptionsInput
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings<Options = ChatOptionsInput> = ProviderPackage.Settings &
   Options & {
     readonly apiKey?: string | false
@@ -97,8 +110,10 @@ const responsesRoute = Route.make({
   framing: Framing.sse,
 })
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [chatRoute, messagesRoute, responsesRoute]
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   const defaults = bearerRouteDefaults(input, ["MOONSHOT_API_KEY", "MOONSHOTAI_API_KEY"])
   const chat = (modelID: string | ModelID) =>
@@ -123,11 +138,16 @@ export const configure = (input: Config = {}) => {
   return { id, model: chat, chat, messages, responses, configure }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = configure()
+/** chat — documented for Open MAGO Kit API/type reference. */
 export const chat = provider.chat
+/** messages — documented for Open MAGO Kit API/type reference. */
 export const messages = provider.messages
+/** responses — documented for Open MAGO Kit API/type reference. */
 export const responses = provider.responses
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, ChatOptionsInput> = (modelID, settings) =>
   configure(toConfig(settings)).model(modelID)
 

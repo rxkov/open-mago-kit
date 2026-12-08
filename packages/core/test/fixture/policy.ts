@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/policy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Config } from "@opencode/core/config"
 import { ConfigIntegration } from "@opencode/core/config/integration"
 import { ConfigPolicyPlugin } from "@opencode/core/config/plugin/policy"
@@ -30,6 +36,7 @@ export const setOrganizationPolicy = Effect.fn(function* (policies: ConfigPolicy
 })
 
 // Exercise the real policy plugin against supplied catalogs without unrelated provider/permission setup.
+/** registerIntegrationPolicy — documented for Open MAGO Kit API/type reference. */
 export const registerIntegrationPolicy = Effect.fn(function* (input: {
   mcp?: Mcp.Interface
   skill?: Skill.Interface

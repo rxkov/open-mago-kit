@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/gen/config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Writes crates/local/src/generated/config.rs: the keybind names `cli.json` accepts, in definition order (the
 // order Effect Schema decodes them in), and the V1 names and command map the V1 migration reads.
 import { Definitions } from "../../../tui/src/config/keybind"

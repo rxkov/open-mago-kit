@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/product-data.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Product copy shared by the carousel, the product pages and the Markdown versions of the pages.
 // Product order rule: copy that lists the products names them as desktop, terminal, mobile, SDK.
 
@@ -7,11 +13,13 @@ import { isMobile, requestPlatform } from "~/lib/platform"
 /** Where the SDK's "Read docs" action leads: the @opencode/sdk docs (the in-process host). */
 export const sdkDocs = docsUrl("/build/sdk/")
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { installs } from "~/lib/install-commands"
 
 // The real v2 @opencode/sdk API (packages/sdk README, opencode.ai/docs/build/sdk), trimmed from
 // the script in the SDK video. `sessions.create()` without a location uses the working directory.
 // Lines stay within 32 characters so the card sizes code to its width.
+/** sdkSnippet — documented for Open MAGO Kit API/type reference. */
 export const sdkSnippet = [
   `<span data-k>import</span> <span data-p>{</span> <span data-v>OpenCode</span> <span data-p>}</span>`,
   `  <span data-k>from</span> <span data-s>"@opencode/sdk"</span>`,
@@ -26,6 +34,7 @@ export const sdkSnippet = [
   `<span data-p>})</span>`,
 ].join("\n")
 
+/** ProductSlug — documented for Open MAGO Kit API/type reference. */
 export type ProductSlug = "desktop" | "terminal" | "mobile" | "sdk"
 /** The products after the carousel's four, with pages of their own and cards on /product. */
 export type MoreSlug = "mini"
@@ -117,6 +126,7 @@ export const extensions = {
  * Android as "Coming soon" with no link and leads every visitor with the iPhone app instead.
  */
 export const androidStatus = "available" as "coming-soon" | "available"
+/** androidSoon — documented for Open MAGO Kit API/type reference. */
 export const androidSoon = androidStatus === "coming-soon"
 
 /**

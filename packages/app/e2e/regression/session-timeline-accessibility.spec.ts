@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/regression/session-timeline-accessibility.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test, type Locator } from "@playwright/test"
 import {
   assistantMessage,

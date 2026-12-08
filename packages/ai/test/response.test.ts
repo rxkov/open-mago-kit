@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/response.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { LLMEvent, LLMResponse } from "../src/effect.js"
 import { ResponseFold } from "../src/schema/index.js"

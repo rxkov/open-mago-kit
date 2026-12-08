@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/flock-worker.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import fs from "fs/promises"
 import { Flock } from "@opencode/util/flock"
 

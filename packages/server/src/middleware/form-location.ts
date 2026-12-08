@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/middleware/form-location.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Instance } from "@opencode/core/instance/service"
 import { LocationServiceMap } from "@opencode/core/location-services"
 import { Session } from "@opencode/core/session"
@@ -7,6 +13,7 @@ import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http"
 import { HttpApiMiddleware } from "effect/http-api"
 import { locationErrors, requestRef, sessionInfo, type LocationServices } from "../location"
 
+/** FormLocationMiddleware — documented for Open MAGO Kit API/type reference. */
 export class FormLocationMiddleware extends HttpApiMiddleware.Service<
   FormLocationMiddleware,
   { provides: LocationServices }
@@ -14,6 +21,7 @@ export class FormLocationMiddleware extends HttpApiMiddleware.Service<
   error: [InvalidRequestError, SessionNotFoundError, LocationNotFoundError],
 }) {}
 
+/** formLocationLayer — documented for Open MAGO Kit API/type reference. */
 export const formLocationLayer = Layer.effect(
   FormLocationMiddleware,
   Effect.gen(function* () {

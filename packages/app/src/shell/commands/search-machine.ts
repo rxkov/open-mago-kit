@@ -1,8 +1,16 @@
+/**
+ * @file packages/app/src/shell/commands/search-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 import type { CommandPaletteEntry } from "./palette"
 
+/** PALETTE_SEARCH_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const PALETTE_SEARCH_TIMEOUT_MS = 10_000
 
+/** PALETTE_SESSION_DEBOUNCE_MS — documented for Open MAGO Kit API/type reference. */
 export const PALETTE_SESSION_DEBOUNCE_MS = 150
 
 /** A source's last answer and the query it answered. */
@@ -34,6 +42,7 @@ export type PaletteSourceState =
       readonly seen: readonly CommandPaletteEntry[]
     }
 
+/** PaletteSearchState — documented for Open MAGO Kit API/type reference. */
 export type PaletteSearchState =
   | { readonly status: "uninitialized"; readonly count: number }
   | {
@@ -44,6 +53,7 @@ export type PaletteSearchState =
     }
   | { readonly status: "disposed" }
 
+/** PaletteSearchEvent — documented for Open MAGO Kit API/type reference. */
 export type PaletteSearchEvent =
   | { readonly type: "query.changed"; readonly query: string }
   | {
@@ -56,6 +66,7 @@ export type PaletteSearchEvent =
   | { readonly type: "source.timed-out"; readonly index: number; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** PaletteSearchEffect — documented for Open MAGO Kit API/type reference. */
 export type PaletteSearchEffect =
   | {
       readonly type: "source.load"
@@ -66,6 +77,7 @@ export type PaletteSearchEffect =
     }
   | { readonly type: "source.abort"; readonly attempt: number }
 
+/** PaletteSearchTransition — documented for Open MAGO Kit API/type reference. */
 export type PaletteSearchTransition = {
   readonly state: PaletteSearchState
   readonly effects: readonly PaletteSearchEffect[]
@@ -75,10 +87,12 @@ const EMPTY_SETTLED: PaletteSearchSettled = Object.freeze({ query: "", items: Ob
 
 const DISPOSED_SEARCH: PaletteSearchState = Object.freeze({ status: "disposed" })
 
+/** createPaletteSearchState — documented for Open MAGO Kit API/type reference. */
 export function createPaletteSearchState(count: number): PaletteSearchState {
   return { status: "uninitialized", count }
 }
 
+/** transitionPaletteSearch — documented for Open MAGO Kit API/type reference. */
 export function transitionPaletteSearch(state: PaletteSearchState, event: PaletteSearchEvent): PaletteSearchTransition {
   if (state.status === "disposed") return { state, effects: [] }
 
@@ -145,6 +159,7 @@ export function transitionPaletteSearch(state: PaletteSearchState, event: Palett
   }
 }
 
+/** selectPaletteSearchLoading — documented for Open MAGO Kit API/type reference. */
 export function selectPaletteSearchLoading(state: PaletteSearchState) {
   return state.status === "active" && state.sources.some((source) => source.status === "loading")
 }
@@ -154,6 +169,7 @@ export function selectPaletteSearchFailed(state: PaletteSearchState) {
   return state.status === "active" && state.sources.some((source) => source.status === "failed")
 }
 
+/** selectPaletteSearchSources — documented for Open MAGO Kit API/type reference. */
 export function selectPaletteSearchSources(state: PaletteSearchState): readonly PaletteSourceState[] {
   return state.status === "active" ? state.sources : []
 }
@@ -192,6 +208,7 @@ export type SessionSourceState =
     }
   | { readonly status: "disposed"; readonly loaded: readonly SessionInfo[] }
 
+/** SessionSourceEvent — documented for Open MAGO Kit API/type reference. */
 export type SessionSourceEvent =
   | { readonly type: "search.requested"; readonly query: string; readonly delayMs: number }
   | { readonly type: "debounce.fired"; readonly attempt: number }
@@ -201,6 +218,7 @@ export type SessionSourceEvent =
   | { readonly type: "fetch.failed"; readonly attempt: number; readonly error: unknown }
   | { readonly type: "disposed" }
 
+/** SessionSourceEffect — documented for Open MAGO Kit API/type reference. */
 export type SessionSourceEffect =
   | { readonly type: "debounce.start"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "fetch.start"; readonly attempt: number; readonly query: string }
@@ -214,17 +232,20 @@ export type SessionSourceEffect =
     }
   | { readonly type: "attempt.reject"; readonly attempt: number; readonly error: unknown }
 
+/** SessionSourceTransition — documented for Open MAGO Kit API/type reference. */
 export type SessionSourceTransition = {
   readonly state: SessionSourceState
   readonly effects: readonly SessionSourceEffect[]
 }
 
+/** INITIAL_SESSION_SOURCE_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_SESSION_SOURCE_STATE: SessionSourceState = Object.freeze({
   status: "idle",
   issued: 0,
   loaded: Object.freeze([]),
 })
 
+/** transitionSessionSource — documented for Open MAGO Kit API/type reference. */
 export function transitionSessionSource(state: SessionSourceState, event: SessionSourceEvent): SessionSourceTransition {
   if (state.status === "disposed") return { state, effects: [] }
 

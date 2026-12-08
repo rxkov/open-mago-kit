@@ -1,7 +1,14 @@
+/**
+ * @file packages/ui/src/components/mago-run-card.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
 import type { MagoRunState, MagoSeverity } from "./mago-workbench"
 
+/** MagoRunCardProps — documented for Open MAGO Kit API/type reference. */
 export type MagoRunCardProps = {
   tool: string
   target: string
@@ -38,6 +45,7 @@ function fmtMs(ms?: number) {
   return `${(ms / 1000).toFixed(1)}s`
 }
 
+/** MagoRunCard — documented for Open MAGO Kit API/type reference. */
 export function MagoRunCard(props: MagoRunCardProps) {
   const top = () => (props.findings ?? []).slice(0, 3)
   const rest = () => Math.max(0, (props.findings ?? []).length - top().length)

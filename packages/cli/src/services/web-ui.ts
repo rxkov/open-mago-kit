@@ -1,9 +1,16 @@
+/**
+ * @file packages/cli/src/services/web-ui.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { FSUtil } from "@opencode/util/fs-util"
 import { Effect, FileSystem } from "effect"
 import { HttpServerError, HttpServerRequest, HttpServerResponse } from "effect/http"
 import { createHash } from "node:crypto"
 import { load, type AssetMap, type BrotliMap } from "../app-assets"
 
+/** handler — documented for Open MAGO Kit API/type reference. */
 export const handler = Effect.fn("cli.web-ui.handler")(function* (options?: {
   readonly assets?: AssetMap
   readonly brotli?: BrotliMap

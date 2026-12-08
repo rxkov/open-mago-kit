@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/image-detail.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Effect, Schema } from "effect"
 import { ai, Media, Message } from "../../src/effect.js"

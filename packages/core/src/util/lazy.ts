@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/util/lazy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function lazy<T>(fn: () => T) {
   let value: T | undefined
   let loaded = false

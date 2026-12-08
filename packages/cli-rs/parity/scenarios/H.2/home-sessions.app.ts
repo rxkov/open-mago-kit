@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/H.2/home-sessions.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Home with two sessions, the session list, and opening the newest session from it (T01, DLG14).
 import { assistant, defineApp, HOME_PLACEHOLDER, session, user } from "../../lib/app"
 

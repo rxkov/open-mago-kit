@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/automations/route.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { Dialog, DialogFooter, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
@@ -6,6 +12,7 @@ import { AutomationInspector, AutomationListRow } from "./view"
 import { CollapsedSidebarToggleSpace } from "@/shell/sidebar-toggle"
 import { type AutomationItem, createAutomationsController } from "./model"
 
+/** AutomationsScreen — documented for Open MAGO Kit API/type reference. */
 export function AutomationsScreen() {
   const controller = createAutomationsController()
   const dialog = useDialog()

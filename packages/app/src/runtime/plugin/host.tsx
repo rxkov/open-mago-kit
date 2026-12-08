@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/host.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { abort } from "@opencode/util/abort"
 import {
   batch,
@@ -85,6 +91,7 @@ import { createSessionStore, whenLoaded } from "./stores"
 
 type Contribution = { key: string; registry: string; plugin: string; value: Accessor<unknown> }
 
+/** Item — documented for Open MAGO Kit API/type reference. */
 export type Item<T> = { readonly key: string; readonly plugin: string; readonly value: T }
 
 /**
@@ -151,6 +158,7 @@ const inactive = {
 
 const HostContext = createContext<ReturnType<typeof createHost>>()
 
+/** usePluginHost — documented for Open MAGO Kit API/type reference. */
 export function usePluginHost() {
   const host = useContext(HostContext)
 
@@ -185,6 +193,7 @@ type HostInput = {
   ipcFailed?: (token: Ipc) => boolean
 }
 
+/** PluginHostProvider — documented for Open MAGO Kit API/type reference. */
 export function PluginHostProvider(props: ParentProps<HostInput>) {
   const host = createHost(props)
 

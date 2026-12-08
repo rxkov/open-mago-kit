@@ -1,7 +1,14 @@
+/**
+ * @file packages/session-ui/src/components/file-search.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Portal } from "solid-js/web"
 import { useI18n } from "@opencode/ui/context/i18n"
 import { Icon } from "@opencode/ui/icon"
 
+/** FileSearchBar — documented for Open MAGO Kit API/type reference. */
 export function FileSearchBar(props: {
   pos: { top: number; right: number }
   query: string

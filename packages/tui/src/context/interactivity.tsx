@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/context/interactivity.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createContext, createMemo, getOwner, useContext, type Accessor, type ParentProps } from "solid-js"
 
 const Context = createContext<Accessor<boolean>>(() => true)

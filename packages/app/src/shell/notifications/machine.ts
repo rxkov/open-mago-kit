@@ -1,13 +1,23 @@
+/**
+ * @file packages/app/src/shell/notifications/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 
+/** VIEW_RETRY_DELAY — documented for Open MAGO Kit API/type reference. */
 export const VIEW_RETRY_DELAY = 250
 
+/** VIEW_RETRY_MAX_DELAY — documented for Open MAGO Kit API/type reference. */
 export const VIEW_RETRY_MAX_DELAY = 5_000
 
+/** VIEW_RETRY_LIMIT — documented for Open MAGO Kit API/type reference. */
 export const VIEW_RETRY_LIMIT = 6
 
 // One root session's `session.view` report. `attempt` names one request, so a result for a watermark that a newer
 // one replaced can never settle it. `reporting` covers both the request in flight and the backoff before a retry.
+/** ViewReportState — documented for Open MAGO Kit API/type reference. */
 export type ViewReportState =
   | { readonly status: "unreported"; readonly attempt: number }
   | { readonly status: "reporting"; readonly idle: number; readonly attempt: number; readonly failures: number }
@@ -15,6 +25,7 @@ export type ViewReportState =
   | { readonly status: "failed"; readonly idle: number; readonly attempt: number }
   | { readonly status: "disposed" }
 
+/** ViewReportEvent — documented for Open MAGO Kit API/type reference. */
 export type ViewReportEvent =
   | { readonly type: "view"; readonly idle: number }
   | { readonly type: "report.succeeded"; readonly attempt: number }
@@ -22,22 +33,27 @@ export type ViewReportEvent =
   | { readonly type: "connected" }
   | { readonly type: "disposed" }
 
+/** ViewReportEffect — documented for Open MAGO Kit API/type reference. */
 export type ViewReportEffect =
   | { readonly type: "send"; readonly idle: number; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "send.cancel" }
   | { readonly type: "forget" }
 
+/** ViewReportTransition — documented for Open MAGO Kit API/type reference. */
 export type ViewReportTransition = {
   readonly state: ViewReportState
   readonly effects: readonly ViewReportEffect[]
 }
 
+/** INITIAL_VIEW_REPORT_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_VIEW_REPORT_STATE: ViewReportState = Object.freeze({ status: "unreported", attempt: 0 })
 
+/** viewRetryDelay — documented for Open MAGO Kit API/type reference. */
 export function viewRetryDelay(failures: number) {
   return Math.min(VIEW_RETRY_DELAY * 2 ** (failures - 1), VIEW_RETRY_MAX_DELAY)
 }
 
+/** transitionViewReport — documented for Open MAGO Kit API/type reference. */
 export function transitionViewReport(state: ViewReportState, event: ViewReportEvent): ViewReportTransition {
   if (state.status === "disposed") return { state, effects: [] }
 
@@ -95,17 +111,22 @@ function report(state: Exclude<ViewReportState, { status: "disposed" }>, idle: n
 }
 
 // The carry-over waits this long after connecting so it doesn't compete with startup requests.
+/** LEGACY_MIGRATION_DELAY — documented for Open MAGO Kit API/type reference. */
 export const LEGACY_MIGRATION_DELAY = 5_000
 
+/** LEGACY_MIGRATION_RETRY_MAX_DELAY — documented for Open MAGO Kit API/type reference. */
 export const LEGACY_MIGRATION_RETRY_MAX_DELAY = 30_000
 
+/** LEGACY_MIGRATION_RETRY_LIMIT — documented for Open MAGO Kit API/type reference. */
 export const LEGACY_MIGRATION_RETRY_LIMIT = 3
 
+/** LegacyListItem — documented for Open MAGO Kit API/type reference. */
 export type LegacyListItem = {
   readonly session?: string
   readonly viewed: boolean
 }
 
+/** LegacyCarry — documented for Open MAGO Kit API/type reference. */
 export type LegacyCarry = {
   // Sessions the old list still had unread.
   readonly unseen: ReadonlySet<string>
@@ -113,6 +134,7 @@ export type LegacyCarry = {
   readonly started: number
 }
 
+/** LegacyViewReport — documented for Open MAGO Kit API/type reference. */
 export type LegacyViewReport = {
   readonly sessionID: string
   readonly idle: number
@@ -121,6 +143,7 @@ export type LegacyViewReport = {
 // The background carry-over of the list Desktop kept before unread state moved to the server. `reported` keeps the
 // watermarks it posted, so rows drawn from an older fetched copy of a session stay read after the list is deleted.
 // `migrating` covers the delay before a run and the run itself.
+/** LegacyMigrationState — documented for Open MAGO Kit API/type reference. */
 export type LegacyMigrationState =
   | { readonly status: "loading" }
   | {
@@ -139,6 +162,7 @@ export type LegacyMigrationState =
   | { readonly status: "done"; readonly reported: ReadonlyMap<string, number> }
   | { readonly status: "disposed" }
 
+/** LegacyMigrationEvent — documented for Open MAGO Kit API/type reference. */
 export type LegacyMigrationEvent =
   | {
       readonly type: "hydrated"
@@ -153,25 +177,30 @@ export type LegacyMigrationEvent =
   | { readonly type: "run.failed"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** LegacyMigrationEffect — documented for Open MAGO Kit API/type reference. */
 export type LegacyMigrationEffect =
   | { readonly type: "persist.started"; readonly started: number }
   | { readonly type: "persist.remove" }
   | { readonly type: "run"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "run.cancel" }
 
+/** LegacyMigrationTransition — documented for Open MAGO Kit API/type reference. */
 export type LegacyMigrationTransition = {
   readonly state: LegacyMigrationState
   readonly effects: readonly LegacyMigrationEffect[]
 }
 
+/** INITIAL_LEGACY_MIGRATION_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_LEGACY_MIGRATION_STATE: LegacyMigrationState = Object.freeze({ status: "loading" })
 
 const EMPTY_REPORTED: ReadonlyMap<string, number> = new Map()
 
+/** legacyRetryDelay — documented for Open MAGO Kit API/type reference. */
 export function legacyRetryDelay(failures: number) {
   return Math.min(LEGACY_MIGRATION_DELAY * 2 ** (failures - 1), LEGACY_MIGRATION_RETRY_MAX_DELAY)
 }
 
+/** transitionLegacyMigration — documented for Open MAGO Kit API/type reference. */
 export function transitionLegacyMigration(
   state: LegacyMigrationState,
   event: LegacyMigrationEvent,

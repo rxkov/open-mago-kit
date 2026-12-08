@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.p/select-long.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A list longer than `maxItems`: the window follows the cursor with "..." rows, and wraps around.
 import { definePty } from "../../pty/run"
 import { demo, press } from "./demo"

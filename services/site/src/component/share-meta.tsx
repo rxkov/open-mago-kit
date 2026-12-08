@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/share-meta.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Meta } from "@solidjs/meta"
 import { For } from "solid-js"
 import { config } from "~/config"

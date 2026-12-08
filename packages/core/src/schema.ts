@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/schema.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   AbsolutePath,
   DateTimeUtcFromMillis,
@@ -8,6 +14,7 @@ import {
   statics,
 } from "@opencode/schema/schema"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { AbsolutePath, DateTimeUtcFromMillis, NonNegativeInt, optional, PositiveInt, RelativePath, statics }
 
 /**
@@ -28,6 +35,7 @@ export { AbsolutePath, DateTimeUtcFromMillis, NonNegativeInt, optional, Positive
  * widen them to unbounded arrays.
  */
 // eslint-disable-next-line @typescript-eslint/ban-types
+/** DeepMutable — documented for Open MAGO Kit API/type reference. */
 export type DeepMutable<T> = T extends string | number | boolean | bigint | symbol | Function
   ? T
   : T extends readonly [unknown, ...unknown[]]

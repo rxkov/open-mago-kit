@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/wsl/dialog-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Ceiling for the dialog's quick calls (`refreshDistros`, `addServer`), above main's 20 s `wsl.exe` timeout. */
 export const WSL_ACTION_TIMEOUT_MS = 60_000
 
@@ -15,6 +21,7 @@ export type WslMainOp =
   | { readonly kind: "install-opencode"; readonly distro: string }
   | { readonly kind: "add-server"; readonly distro: string }
 
+/** WslDialogAction — documented for Open MAGO Kit API/type reference. */
 export type WslDialogAction = WslMainOp | { readonly kind: "install-distro"; readonly distro: string }
 
 /**
@@ -73,6 +80,7 @@ export type WslDialogEvent =
   | { readonly type: "availability.changed"; readonly available: boolean }
   | { readonly type: "disposed" }
 
+/** WslDialogEffect — documented for Open MAGO Kit API/type reference. */
 export type WslDialogEffect =
   | {
       readonly type: "action.run"
@@ -87,15 +95,18 @@ export type WslDialogEffect =
   | { readonly type: "dialog.close" }
   | { readonly type: "toast.error"; readonly cause?: unknown }
 
+/** WslDialogTransition — documented for Open MAGO Kit API/type reference. */
 export type WslDialogTransition = {
   readonly state: WslDialogState
   readonly effects: readonly WslDialogEffect[]
 }
 
+/** createWslDialogState — documented for Open MAGO Kit API/type reference. */
 export function createWslDialogState(): WslDialogState {
   return { status: "main", issued: 0, selectedDistro: null }
 }
 
+/** transitionWslDialog — documented for Open MAGO Kit API/type reference. */
 export function transitionWslDialog(state: WslDialogState, event: WslDialogEvent): WslDialogTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -293,10 +304,12 @@ export function selectWslDialogSelectedDistro(state: WslDialogState) {
   return state.status === "disposed" ? null : state.selectedDistro
 }
 
+/** selectWslDialogCatalogSearch — documented for Open MAGO Kit API/type reference. */
 export function selectWslDialogCatalogSearch(state: WslDialogState) {
   return state.status === "catalog" || state.status === "catalog-installing" ? state.catalogSearch : ""
 }
 
+/** selectWslDialogCatalogTarget — documented for Open MAGO Kit API/type reference. */
 export function selectWslDialogCatalogTarget(state: WslDialogState) {
   return state.status === "catalog" || state.status === "catalog-installing" ? state.catalogTarget : null
 }
@@ -311,10 +324,12 @@ export function selectWslDialogAdding(state: WslDialogState) {
   return (state.status === "main-running" && state.op.kind === "add-server") || state.status === "completed"
 }
 
+/** selectWslDialogInstallingCatalog — documented for Open MAGO Kit API/type reference. */
 export function selectWslDialogInstallingCatalog(state: WslDialogState) {
   return state.status === "catalog-installing"
 }
 
+/** selectWslDialogInstallingOpencode — documented for Open MAGO Kit API/type reference. */
 export function selectWslDialogInstallingOpencode(state: WslDialogState, distro: string | null) {
   return (
     !!distro && state.status === "main-running" && state.op.kind === "install-opencode" && state.op.distro === distro

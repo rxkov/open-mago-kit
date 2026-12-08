@@ -1,5 +1,12 @@
+/**
+ * @file packages/ui/src/theme/color.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { HexColor, OklchColor } from "./types"
 
+/** RgbColor — documented for Open MAGO Kit API/type reference. */
 export interface RgbColor {
   r: number
   g: number
@@ -14,6 +21,7 @@ function hue(v: number) {
   return ((v % 360) + 360) % 360
 }
 
+/** hexToRgb — documented for Open MAGO Kit API/type reference. */
 export function hexToRgb(hex: HexColor): RgbColor {
   const h = hex.replace("#", "")
 
@@ -36,6 +44,7 @@ export function hexToRgb(hex: HexColor): RgbColor {
   }
 }
 
+/** rgbToHex — documented for Open MAGO Kit API/type reference. */
 export function rgbToHex(r: number, g: number, b: number): HexColor {
   const toHex = (v: number) => {
     const clamped = clamp(v, 0, 1)
@@ -59,6 +68,7 @@ function srgbToLinear(c: number): number {
   return Math.pow((c + 0.055) / 1.055, 2.4)
 }
 
+/** rgbToOklch — documented for Open MAGO Kit API/type reference. */
 export function rgbToOklch(r: number, g: number, b: number): OklchColor {
   const lr = srgbToLinear(r)
   const lg = srgbToLinear(g)
@@ -84,6 +94,7 @@ export function rgbToOklch(r: number, g: number, b: number): OklchColor {
   return { l: L, c: C, h: H }
 }
 
+/** oklchToRgb — documented for Open MAGO Kit API/type reference. */
 export function oklchToRgb(oklch: OklchColor): RgbColor {
   const { l: L, c: C, h: H } = oklch
 
@@ -109,6 +120,7 @@ export function oklchToRgb(oklch: OklchColor): RgbColor {
   }
 }
 
+/** hexToOklch — documented for Open MAGO Kit API/type reference. */
 export function hexToOklch(hex: HexColor): OklchColor {
   const { r, g, b } = hexToRgb(hex)
 
@@ -119,6 +131,7 @@ function inSrgbGamut(rgb: RgbColor) {
   return rgb.r >= 0 && rgb.r <= 1 && rgb.g >= 0 && rgb.g <= 1 && rgb.b >= 0 && rgb.b <= 1
 }
 
+/** fitOklch — documented for Open MAGO Kit API/type reference. */
 export function fitOklch(oklch: OklchColor): OklchColor {
   const base = {
     l: clamp(oklch.l, 0, 1),
@@ -140,6 +153,7 @@ export function fitOklch(oklch: OklchColor): OklchColor {
   return { ...base, c: 0 }
 }
 
+/** fitOklchExact — documented for Open MAGO Kit API/type reference. */
 export function fitOklchExact(oklch: OklchColor): OklchColor {
   const base = {
     l: clamp(oklch.l, 0, 1),
@@ -167,24 +181,28 @@ export function fitOklchExact(oklch: OklchColor): OklchColor {
   return { ...base, c: lo }
 }
 
+/** oklchToHex — documented for Open MAGO Kit API/type reference. */
 export function oklchToHex(oklch: OklchColor): HexColor {
   const { r, g, b } = oklchToRgb(fitOklch(oklch))
 
   return rgbToHex(r, g, b)
 }
 
+/** oklchToHexExact — documented for Open MAGO Kit API/type reference. */
 export function oklchToHexExact(oklch: OklchColor): HexColor {
   const { r, g, b } = oklchToRgb(fitOklchExact(oklch))
 
   return rgbToHex(r, g, b)
 }
 
+/** hueDistance — documented for Open MAGO Kit API/type reference. */
 export function hueDistance(a: number, b: number) {
   const diff = Math.abs(hue(a) - hue(b))
 
   return diff > 180 ? 360 - diff : diff
 }
 
+/** ensureContrast — documented for Open MAGO Kit API/type reference. */
 export function ensureContrast(
   color: HexColor,
   background: HexColor,
@@ -222,6 +240,7 @@ export function ensureContrast(
   return oklchToHexExact({ l: goLighter ? hi : lo, c: base.c, h: base.h })
 }
 
+/** generateScale — documented for Open MAGO Kit API/type reference. */
 export function generateScale(seed: HexColor, isDark: boolean): HexColor[] {
   const base = hexToOklch(seed)
   const scale: HexColor[] = []
@@ -260,6 +279,7 @@ export function generateScale(seed: HexColor, isDark: boolean): HexColor[] {
   return scale
 }
 
+/** generateNeutralScale — documented for Open MAGO Kit API/type reference. */
 export function generateNeutralScale(seed: HexColor, isDark: boolean, ink?: HexColor): HexColor[] {
   if (ink) {
     const base = hexToOklch(seed)
@@ -312,6 +332,7 @@ export function generateNeutralScale(seed: HexColor, isDark: boolean, ink?: HexC
   return scale
 }
 
+/** mixColors — documented for Open MAGO Kit API/type reference. */
 export function mixColors(color1: HexColor, color2: HexColor, amount: number): HexColor {
   const c1 = hexToOklch(color1)
   const c2 = hexToOklch(color2)
@@ -324,6 +345,7 @@ export function mixColors(color1: HexColor, color2: HexColor, amount: number): H
   })
 }
 
+/** shift — documented for Open MAGO Kit API/type reference. */
 export function shift(color: HexColor, value: { l?: number; c?: number; h?: number }): HexColor {
   const base = hexToOklch(color)
 
@@ -334,6 +356,7 @@ export function shift(color: HexColor, value: { l?: number; c?: number; h?: numb
   })
 }
 
+/** contrastRatio — documented for Open MAGO Kit API/type reference. */
 export function contrastRatio(foreground: HexColor, background: HexColor) {
   const linear = (c: number) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
 
@@ -351,6 +374,7 @@ export function contrastRatio(foreground: HexColor, background: HexColor) {
   return (lighter + 0.05) / (darker + 0.05)
 }
 
+/** blend — documented for Open MAGO Kit API/type reference. */
 export function blend(color: HexColor, background: HexColor, alpha: number): HexColor {
   const fg = hexToRgb(color)
   const bg = hexToRgb(background)
@@ -362,6 +386,7 @@ export function blend(color: HexColor, background: HexColor, alpha: number): Hex
   )
 }
 
+/** withAlpha — documented for Open MAGO Kit API/type reference. */
 export function withAlpha(color: HexColor, alpha: number): string {
   const { r, g, b } = hexToRgb(color)
 

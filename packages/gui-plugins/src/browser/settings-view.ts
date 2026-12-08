@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/settings-view.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // What Settings › Browser shows, decided apart from its markup.
 import type { ExtensionCompatibility, InstallResult } from "./profile/ipc"
 

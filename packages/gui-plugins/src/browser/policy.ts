@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/policy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // URL policy shared by the pane and page. Electron-free so it stays unit-testable under Bun.
 
 import { Browser } from "@opencode/plugin-browser/rpc"
@@ -6,6 +12,7 @@ import { remotePath } from "./remote-address"
 import { artifactAddress } from "./artifact-link"
 import { windowsPreviewSegment } from "@opencode/plugin-browser/preview-path"
 
+/** destinationOrigin — documented for Open MAGO Kit API/type reference. */
 export function destinationOrigin(input: string) {
   if (!URL.canParse(input)) return
   const url = new URL(input)
@@ -118,6 +125,7 @@ export function pagePermission(permission: string, origin: string, declared: (id
  */
 export type TabActivity = { agentRuns: number; control?: "agent" | "reclaimed" }
 
+/** recordPageInput — documented for Open MAGO Kit API/type reference. */
 export function recordPageInput(activity: TabActivity, origin: "agent" | "user") {
   if (origin === "agent") activity.control = "agent"
 
@@ -306,6 +314,7 @@ export function agentFrames(trees: FrameTrees) {
   return Array.from(index.frames.values(), (entry) => entry.info).filter((frame) => index.access(frame.id) === "frame")
 }
 
+/** AgentFrameAccess — documented for Open MAGO Kit API/type reference. */
 export type AgentFrameAccess =
   | { type: "frame"; frame: AgentFrameInfo }
   | { type: "extension"; message: string }
@@ -335,6 +344,7 @@ export function agentFrame(trees: FrameTrees, frameID: string): AgentFrameAccess
   }
 }
 
+/** Policy — documented for Open MAGO Kit API/type reference. */
 export type Policy = {
   readonly fileRoots?: ReadonlyArray<string>
   readonly extensions?: ReadonlyArray<string>
@@ -343,6 +353,7 @@ export type Policy = {
   readonly artifacts?: boolean
 }
 
+/** allowedDestination — documented for Open MAGO Kit API/type reference. */
 export function allowedDestination(input: string, policy?: Policy) {
   return (
     !!destinationOrigin(input) ||
@@ -351,6 +362,7 @@ export function allowedDestination(input: string, policy?: Policy) {
   )
 }
 
+/** normalizeURL — documented for Open MAGO Kit API/type reference. */
 export function normalizeURL(input: string, policy?: Policy) {
   const url = withScheme(input, policy)
   const reason = refusal(url, policy)
@@ -399,6 +411,7 @@ export function refusal(input: string, policy?: Policy) {
 }
 
 // The URL an address opens: a blank page for none, else the address with a scheme, `http` for this machine's names.
+/** localAddress — documented for Open MAGO Kit API/type reference. */
 export function localAddress(value: string) {
   return /^(?:file:|[a-z]:[\\/]|\\\\|~[\\/]|\.{1,2}[\\/]|\/(?!\/[^/\\]))/i.test(value)
 }

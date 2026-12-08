@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/pair.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { cancel, confirm, isCancel, log } from "@clack/prompts"
 import { EOL } from "os"
 import { Effect, Option, Schedule } from "effect"
@@ -70,12 +76,14 @@ export default Runtime.handler(
   }),
 )
 
+/** remoteWarning — documented for Open MAGO Kit API/type reference. */
 export const remoteWarning = [
   "This will expose your OpenCode server to the internet.",
   "Traffic is end-to-end encrypted, and access requires your server password.",
   "To pair locally instead, run `opencode pair` without the --remote flag.",
 ].join(EOL)
 
+/** RemoteConsentPrompt — documented for Open MAGO Kit API/type reference. */
 export interface RemoteConsentPrompt {
   readonly interactive: () => boolean
   readonly confirm: () => Promise<boolean | symbol>
@@ -88,6 +96,7 @@ const terminalPrompt: RemoteConsentPrompt = {
 
 // Remote access is only explained and accepted the first time it is turned on; once accepted, pairing goes straight
 // through. Returns whether remote access may be enabled.
+/** remoteConsent — documented for Open MAGO Kit API/type reference. */
 export const remoteConsent = Effect.fn("cli.pair.remote-consent")(function* (
   config: ServiceConfig.Info,
   input: { readonly yes: boolean },

@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/session-diff.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, setDefaultTimeout } from "bun:test"
 import { Agent } from "@opencode/core/agent"
 import { Bus } from "@opencode/core/bus"

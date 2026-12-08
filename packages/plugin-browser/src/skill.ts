@@ -1,9 +1,16 @@
+/**
+ * @file packages/plugin-browser/src/skill.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as BrowserSkill from "./skill.js"
 
 import { AbsolutePath } from "@opencode/schema/schema"
 import { Skill } from "@opencode/schema/skill"
 import { Browser } from "./rpc.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = Skill.ID.make("browser")
 
 /** How to use the browser tools well. Listed only while a desktop browser is attached, like the tools themselves. */

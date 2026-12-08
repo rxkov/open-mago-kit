@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/tests/websec-native.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { WebSecRecord } from "@open-mago-kit/mago-kit/websec/contract"
 import { webSecDropRequest, webSecReplayRequest, webSecViewFromRecords } from "../websec-native"

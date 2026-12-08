@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/files/tree-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileNode } from "@/runtime/server/types"
 
 /** Bounded fallback so a wedged server or network mount cannot leave a directory loading forever. */
@@ -35,6 +41,7 @@ export type FileTreeState =
     }
   | { readonly status: "disposed" }
 
+/** FileTreeEvent — documented for Open MAGO Kit API/type reference. */
 export type FileTreeEvent =
   | { readonly type: "list.requested"; readonly dir: string; readonly force: boolean }
   | { readonly type: "dir.expanded"; readonly dir: string; readonly list: boolean }
@@ -50,10 +57,12 @@ export type FileTreeEvent =
   | { readonly type: "reset" }
   | { readonly type: "disposed" }
 
+/** FileTreeEffect — documented for Open MAGO Kit API/type reference. */
 export type FileTreeEffect =
   | { readonly type: "list"; readonly dir: string; readonly attempt: number; readonly timeoutMs: number }
   | { readonly type: "notify.error"; readonly message: string }
 
+/** FileTreeTransition — documented for Open MAGO Kit API/type reference. */
 export type FileTreeTransition = { readonly state: FileTreeState; readonly effects: readonly FileTreeEffect[] }
 
 type ActiveTree = Extract<FileTreeState, { status: "active" }>
@@ -61,10 +70,12 @@ type ActiveTree = Extract<FileTreeState, { status: "active" }>
 type BusyDirectory = Extract<DirectoryState, { status: "loading" | "refreshing" }>
 
 // Not frozen: the driver reconciles states into a Solid store, which writes into the objects it already holds.
+/** createFileTreeState — documented for Open MAGO Kit API/type reference. */
 export function createFileTreeState(): FileTreeState {
   return { status: "active", epoch: 0, issued: 0, nodes: {}, dirs: { "": { status: "idle", expanded: true } } }
 }
 
+/** transitionFileTree — documented for Open MAGO Kit API/type reference. */
 export function transitionFileTree(state: FileTreeState, event: FileTreeEvent): FileTreeTransition {
   if (state.status === "disposed") return unchanged(state)
 
@@ -251,10 +262,12 @@ export function isDirectoryLoading(entry: DirectoryState | undefined) {
   return entry !== undefined && "attempt" in entry
 }
 
+/** selectDirectoryError — documented for Open MAGO Kit API/type reference. */
 export function selectDirectoryError(entry: DirectoryState | undefined) {
   return entry !== undefined && "error" in entry ? entry.error : undefined
 }
 
+/** selectDirectoryChildren — documented for Open MAGO Kit API/type reference. */
 export function selectDirectoryChildren(state: FileTreeState, dir: string) {
   if (state.status !== "active") return []
   const entry = state.dirs[dir]
@@ -268,6 +281,7 @@ export function selectDirectoryChildren(state: FileTreeState, dir: string) {
   })
 }
 
+/** selectTreeNode — documented for Open MAGO Kit API/type reference. */
 export function selectTreeNode(state: FileTreeState, path: string) {
   return state.status === "active" ? state.nodes[path] : undefined
 }

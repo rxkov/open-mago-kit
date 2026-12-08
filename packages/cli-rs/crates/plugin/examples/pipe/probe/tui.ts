@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/crates/plugin/examples/pipe/probe/tui.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Writes one JSON line per plugin call to the configured log, independent of the host's observations.
 
 import { appendFileSync, existsSync, readFileSync, writeSync } from "node:fs"

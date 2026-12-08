@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.3/narrow.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `stats --year 2020` on a 50-column terminal with a dark COLORFGBG: the calendar clips to the latest 46
 // weeks. Colors do not show in the screen text; the C.3 oracle compares the escapes.
 import { definePty } from "../../pty/run"

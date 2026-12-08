@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/src/adapters/common/models.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field

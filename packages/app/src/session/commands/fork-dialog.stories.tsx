@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/commands/fork-dialog.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { onMount } from "solid-js"
@@ -61,8 +67,11 @@ export default {
   render: (args: Args) => <ForkDialogStory {...args} />,
 }
 
+/** Default — documented for Open MAGO Kit API/type reference. */
 export const Default = {}
 
+/** NoMessages — documented for Open MAGO Kit API/type reference. */
 export const NoMessages = { args: { messageCount: 0 } }
 
+/** Forking — documented for Open MAGO Kit API/type reference. */
 export const Forking = { args: { forking: true } }

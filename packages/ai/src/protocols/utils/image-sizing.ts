@@ -1,6 +1,13 @@
+/**
+ * @file packages/ai/src/protocols/utils/image-sizing.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import type { MediaProtocol } from "../../route/media-protocol.js"
 
+/** Size — documented for Open MAGO Kit API/type reference. */
 export interface Size {
   readonly width: number
   readonly height: number
@@ -23,6 +30,7 @@ export interface Limits {
   readonly maxRatio?: number
 }
 
+/** isRequested — documented for Open MAGO Kit API/type reference. */
 export const isRequested = (shape: Shape) => shape.aspect !== undefined || shape.resolution !== undefined
 
 /** `1K` is 1, `2K` is 2, `0.5K` is 0.5; anything else is not a tier. */

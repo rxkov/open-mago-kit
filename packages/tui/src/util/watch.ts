@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/util/watch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { watch, type WatchListener } from "node:fs"
 
 /**

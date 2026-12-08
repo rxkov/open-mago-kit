@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/no.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "Alle filer",
   "tab.notFound": "Filen ble ikke funnet: {{name}}",

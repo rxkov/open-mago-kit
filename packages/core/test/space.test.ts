@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/space.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { SqliteClient } from "@effect/sql-sqlite-bun"
 import { and, asc, eq, isNull } from "drizzle-orm"

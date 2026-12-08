@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.3/json.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `stats --year 2020 --json`: the server's statistics as they came, two-space indented, with tool details.
 import { defineCli } from "../../cli/run"
 import { statsRoute, year2020 } from "./fixture"

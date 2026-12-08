@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/voice/context.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSimpleContext } from "@opencode/ui/context"
 import { useLocation, useNavigate } from "@solidjs/router"
 import { createMemo, createSignal, onCleanup, untrack } from "solid-js"
@@ -17,6 +23,7 @@ import {
   type VoiceCallEvent,
 } from "./call-machine"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { provider: VoiceProvider, use: useVoice } = createSimpleContext({
   name: "Voice",
   init: () => {

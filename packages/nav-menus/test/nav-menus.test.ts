@@ -1,3 +1,9 @@
+/**
+ * @file packages/nav-menus/test/nav-menus.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
 import { installNavMenus } from "../src/index"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.2/typing.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Typing grows the footer one row per line (Shift+Enter), up to six; Enter sends the prompt with `steer` and the
 // footer shrinks back.
 import { definePty } from "../../pty/run"

@@ -1,8 +1,15 @@
+/**
+ * @file packages/schema/src/mcp-event.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as McpEvent from "./mcp-event.js"
 
 import { Schema } from "effect"
 import { Event } from "./event.js"
 
+/** ToolsChanged — documented for Open MAGO Kit API/type reference. */
 export const ToolsChanged = Event.ephemeral({
   type: "mcp.tools.changed",
   schema: {
@@ -10,6 +17,7 @@ export const ToolsChanged = Event.ephemeral({
   },
 })
 
+/** ResourcesChanged — documented for Open MAGO Kit API/type reference. */
 export const ResourcesChanged = Event.ephemeral({
   type: "mcp.resources.changed",
   schema: {
@@ -19,6 +27,7 @@ export const ResourcesChanged = Event.ephemeral({
 
 // Emitted whenever a server's connection status settles (connected, failed, needs_auth, closed) so
 // observers can refresh status without polling.
+/** StatusChanged — documented for Open MAGO Kit API/type reference. */
 export const StatusChanged = Event.ephemeral({
   type: "mcp.status.changed",
   schema: {
@@ -54,6 +63,7 @@ export const ExperimentalSubscriptionChanged = Event.ephemeral({
   },
 })
 
+/** Definitions — documented for Open MAGO Kit API/type reference. */
 export const Definitions = Event.inventory(
   ToolsChanged,
   ResourcesChanged,

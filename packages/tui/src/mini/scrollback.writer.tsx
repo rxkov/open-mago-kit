@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/scrollback.writer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createScrollbackWriter, useRenderer } from "@opentui/solid"
 import {
   MarkdownRenderable,
@@ -19,6 +25,7 @@ import type { EntryLayout, RunEntryBody, ScrollbackOptions, StreamCommit, TurnSu
 import { todoMarker } from "../util/todo"
 import { PatchDiff } from "../component/patch-diff"
 
+/** entryGroupKey — documented for Open MAGO Kit API/type reference. */
 export function entryGroupKey(commit: StreamCommit): string | undefined {
   if (!commit.partID) {
     return undefined
@@ -32,6 +39,7 @@ export function entryGroupKey(commit: StreamCommit): string | undefined {
   return `${commit.kind}:${part}`
 }
 
+/** sameEntryGroup — documented for Open MAGO Kit API/type reference. */
 export function sameEntryGroup(left: StreamCommit | undefined, right: StreamCommit): boolean {
   if (!left) {
     return false
@@ -64,6 +72,7 @@ function entryLayout(commit: StreamCommit, body: RunEntryBody = entryBody(commit
   return "block"
 }
 
+/** separatorRows — documented for Open MAGO Kit API/type reference. */
 export function separatorRows(
   prev: StreamCommit | undefined,
   next: StreamCommit,
@@ -80,6 +89,7 @@ export function separatorRows(
   return 1
 }
 
+/** RunEntryContent — documented for Open MAGO Kit API/type reference. */
 export function RunEntryContent(props: {
   commit: StreamCommit
   body?: RunEntryBody
@@ -326,6 +336,7 @@ export function RunEntryContent(props: {
   )
 }
 
+/** entryWriter — documented for Open MAGO Kit API/type reference. */
 export function entryWriter(input: {
   commit: StreamCommit
   body?: RunEntryBody
@@ -348,6 +359,7 @@ export function entryWriter(input: {
   }, entryFlags(input.commit))
 }
 
+/** spacerWriter — documented for Open MAGO Kit API/type reference. */
 export function spacerWriter(): ScrollbackWriter {
   return (ctx: ScrollbackRenderContext) => ({
     root: new TextRenderable(ctx.renderContext, {
@@ -362,6 +374,7 @@ export function spacerWriter(): ScrollbackWriter {
   })
 }
 
+/** turnSummaryWriter — documented for Open MAGO Kit API/type reference. */
 export function turnSummaryWriter(input: TurnSummary & { theme: RunTheme; mono?: boolean }) {
   return createScrollbackWriter(
     () => (

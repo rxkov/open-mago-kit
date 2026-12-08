@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/session-legacy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionLegacy from "./session-legacy.js"
 
 /**

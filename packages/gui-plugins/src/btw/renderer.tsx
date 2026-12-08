@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/btw/renderer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, lazy, onCleanup, Show, Suspense } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
 import { Command, createKeyed, usePanel, type PanelTab, type Plugin } from "@opencode/plugin/gui"

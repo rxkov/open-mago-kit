@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/context-menus.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { extensionLabel } from "./label"
 import type { ContextMenuParams, Extension, MenuItemConstructorOptions } from "electron"
@@ -32,8 +38,10 @@ const MenuItem = Schema.Struct({
   targetUrlPatterns: Schema.optional(Schema.Array(Schema.String)),
 })
 
+/** MenuItem — documented for Open MAGO Kit API/type reference. */
 export type MenuItem = typeof MenuItem.Type
 
+/** MenuArchive — documented for Open MAGO Kit API/type reference. */
 export const MenuArchive = Schema.Struct({ version: Schema.String, items: Schema.Array(MenuItem).check(Schema.isMaxLength(256)) })
 
 /** A worker may stop between any two events. Its definitions belong to the installed version, not the worker. */

@@ -1,7 +1,14 @@
+/**
+ * @file services/site/src/lib/edge-cache.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { getRequestEvent } from "solid-js/web"
 
 // Cloudflare's cache for this Worker's location (the Workers Cache API), in production only. Dev
 // (Node) has no `caches.default`, and the Cache API does nothing on workers.dev.
+/** edgeCache — documented for Open MAGO Kit API/type reference. */
 export function edgeCache() {
   if (import.meta.env.DEV) return
   return (globalThis as { caches?: { default?: Cache } }).caches?.default

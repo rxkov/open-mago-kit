@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/context/format.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function createSessionContextFormatter(locale: string) {
   // The fields luxon's DATETIME_MED preset passed to Intl; output is identical.
   const dateTime = new Intl.DateTimeFormat(locale, {

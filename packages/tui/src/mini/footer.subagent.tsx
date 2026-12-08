@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/footer.subagent.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import type { ScrollBoxRenderable } from "@opentui/core"
 import { useKeyboard, useTerminalDimensions } from "@opentui/solid"
@@ -10,6 +16,7 @@ import type { RunFooterTheme, RunTheme } from "./theme"
 import { stringWidth } from "../util/string-width"
 import { footerMenuText } from "./footer.menu"
 
+/** SUBAGENT_INSPECTOR_ROWS — documented for Open MAGO Kit API/type reference. */
 export const SUBAGENT_INSPECTOR_ROWS = 14
 
 function statusColor(theme: RunFooterTheme, status: FooterSubagentTab["status"]) {
@@ -44,6 +51,7 @@ function statusIcon(status: FooterSubagentTab["status"], mono: boolean) {
   return mono ? "." : "◔"
 }
 
+/** RunFooterSubagentBody — documented for Open MAGO Kit API/type reference. */
 export function RunFooterSubagentBody(props: {
   active: () => boolean
   theme: () => RunTheme

@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/script/build-og-worker.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Builds the OG Worker (src/og/worker.ts) into .og-worker: the bundle, the Wasm engines, and the site's OpenMono
 // fonts as TrueType (Satori can't read WOFF2). services/data/script/build.ts runs this and deploys every file there. It is
 // outside .output because the site's own build replaces that directory. test/og.test.ts builds it too, so PR CI
@@ -10,6 +16,7 @@ const root = path.join(import.meta.dir, "..")
 
 if (import.meta.main) await buildOgWorker(path.join(root, ".og-worker"))
 
+/** buildOgWorker — documented for Open MAGO Kit API/type reference. */
 export async function buildOgWorker(out: string) {
   await rm(out, { recursive: true, force: true })
   await mkdir(out, { recursive: true })

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/commands/dialog-jump-to-message.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageUser } from "@opencode/client/promise"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { createEffect, createMemo, createSignal, onCleanup } from "solid-js"
@@ -49,6 +55,7 @@ function prompt(message: SessionMessageUser, attachment: string): JumpPrompt {
   }
 }
 
+/** DialogJumpToMessage — documented for Open MAGO Kit API/type reference. */
 export function DialogJumpToMessage(props: {
   session: SessionCommandContext["session"]
   onJump: (id: string) => void

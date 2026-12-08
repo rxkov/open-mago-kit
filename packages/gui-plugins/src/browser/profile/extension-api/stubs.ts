@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/stubs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { constant, method, none, type ApiModule, type ApiNamespace, type Wire } from "./api"
 import type { Manifests } from "./manifest"

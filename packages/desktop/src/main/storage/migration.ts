@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/storage/migration.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { DatabaseSync } from "node:sqlite"
 import { migrations } from "./migration.gen"
 

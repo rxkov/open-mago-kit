@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_ssrf_probe.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.ssrf_probe import probe_ssrf
 
 

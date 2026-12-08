@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/markdown-worker-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Block, Projection } from "./markdown-stream"
 import {
   applyMarkdownWorkerResponse,
@@ -15,6 +21,7 @@ export const HIGHLIGHT_STREAM_LIMIT = 200
 /** Cooldown after a worker's first failure; each consecutive failure doubles it, up to the maximum. */
 export const WORKER_RETRY_DELAY_MS = 2_000
 
+/** WORKER_RETRY_MAX_DELAY_MS — documented for Open MAGO Kit API/type reference. */
 export const WORKER_RETRY_MAX_DELAY_MS = 60_000
 
 /** The worker fails when the oldest request in flight makes no progress across one whole window. */
@@ -29,10 +36,12 @@ export type WorkerRequest = Exclude<MarkdownWorkerRequest, { type: "dispose" }>
 /** One key's coalescing lane: `active` is posted to the worker, `queued` is the newest snapshot waiting behind it. */
 export type WorkerLane = { readonly active: number; readonly queued?: number }
 
+/** WorkerFailure — documented for Open MAGO Kit API/type reference. */
 export type WorkerFailure =
   /** The worker could not start, or is cooling down after a failure. */
   { readonly kind: "unavailable"; readonly message: string } | { readonly kind: "error"; readonly message: string }
 
+/** WorkerRejectReason — documented for Open MAGO Kit API/type reference. */
 export type WorkerRejectReason = { readonly kind: "disposed" } | { readonly kind: "superseded" } | WorkerFailure
 
 type Counters = {
@@ -46,6 +55,7 @@ type Counters = {
   readonly generationFloor: number
 }
 
+/** MarkdownWorkerReady — documented for Open MAGO Kit API/type reference. */
 export type MarkdownWorkerReady = Counters & {
   readonly status: "ready"
   /** The oldest request in flight when the watchdog was armed; undefined while it is disarmed. */
@@ -71,6 +81,7 @@ export type MarkdownWorkerMachineState =
   | MarkdownWorkerReady
   | (Counters & { readonly status: "failed"; readonly message: string })
 
+/** MarkdownWorkerEvent — documented for Open MAGO Kit API/type reference. */
 export type MarkdownWorkerEvent =
   | { readonly type: "parse.requested"; readonly text: string }
   | { readonly type: "parse.aborted"; readonly id: number }
@@ -90,6 +101,7 @@ export type MarkdownWorkerEvent =
   | { readonly type: "watchdog.fired"; readonly attempt: number }
   | { readonly type: "retry.ready"; readonly attempt: number }
 
+/** MarkdownWorkerEffect — documented for Open MAGO Kit API/type reference. */
 export type MarkdownWorkerEffect =
   | { readonly type: "spawn-worker"; readonly attempt: number }
   | { readonly type: "close-worker"; readonly attempt: number }
@@ -101,11 +113,13 @@ export type MarkdownWorkerEffect =
   | { readonly type: "resolve-highlight"; readonly id: number; readonly value: MarkdownWorkerState }
   | { readonly type: "reject"; readonly ids: readonly number[]; readonly reason: WorkerRejectReason }
 
+/** MarkdownWorkerTransition — documented for Open MAGO Kit API/type reference. */
 export type MarkdownWorkerTransition = {
   readonly state: MarkdownWorkerMachineState
   readonly effects: readonly MarkdownWorkerEffect[]
 }
 
+/** INITIAL_MARKDOWN_WORKER_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_MARKDOWN_WORKER_STATE: MarkdownWorkerMachineState = Object.freeze({
   status: "idle",
   issued: 0,
@@ -114,6 +128,7 @@ export const INITIAL_MARKDOWN_WORKER_STATE: MarkdownWorkerMachineState = Object.
   generationFloor: 0,
 })
 
+/** EMPTY_WORKER_EFFECTS — documented for Open MAGO Kit API/type reference. */
 export const EMPTY_WORKER_EFFECTS: readonly MarkdownWorkerEffect[] = Object.freeze([])
 
 const DISPOSED: WorkerRejectReason = Object.freeze({ kind: "disposed" })
@@ -130,6 +145,7 @@ type KeyedRequest = Extract<WorkerRequest, { key: string }>
 
 type LaneField = "projectLanes" | "highlightLanes"
 
+/** transitionMarkdownWorker — documented for Open MAGO Kit API/type reference. */
 export function transitionMarkdownWorker(
   state: MarkdownWorkerMachineState,
   event: MarkdownWorkerEvent,

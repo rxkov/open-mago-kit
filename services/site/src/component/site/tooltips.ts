@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/component/site/tooltips.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * One tooltip, `tip` (tooltip.tsx renders it, hidden), for every element with a `data-tip` attribute: above
  * it after 400ms on hover, at once when another one closed less than a second ago, and on keyboard
  * focus; not on touch. It lines up with the element's left edge on the left half of the window and its

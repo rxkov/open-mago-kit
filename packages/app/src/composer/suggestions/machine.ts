@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/composer/suggestions/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ComposerHistoryEntry, ComposerPersistedState, ComposerSuggestion } from "../types"
 import { isAttachment } from "../prompt-parts"
 
+/** ComposerMode — documented for Open MAGO Kit API/type reference. */
 export type ComposerMode = "normal" | "shell"
 
 /** The draft history replaced, put back when the user browses past the newest entry or cancels a preview. */
@@ -9,6 +16,7 @@ export type ComposerSavedDraft = {
   readonly cursor: number | undefined
 }
 
+/** ComposerPopoverState — documented for Open MAGO Kit API/type reference. */
 export type ComposerPopoverState =
   | { readonly type: "closed" }
   // Plain arrows recall history entries into the draft, with no list open.
@@ -30,6 +38,7 @@ export type ComposerPopoverState =
 type OpenPopover = Exclude<ComposerPopoverState, { type: "closed" } | { type: "browsing" }>
 
 // The draft's `mode` is the only record of the composer mode; the machine reads it and asks for changes.
+/** ComposerInteractionState — documented for Open MAGO Kit API/type reference. */
 export type ComposerInteractionState = {
   readonly popover: ComposerPopoverState
   readonly drag: "idle" | "active"
@@ -37,6 +46,7 @@ export type ComposerInteractionState = {
   readonly activeContextID?: string
 }
 
+/** ComposerInteractionEvent — documented for Open MAGO Kit API/type reference. */
 export type ComposerInteractionEvent =
   | { readonly type: "input.changed"; readonly value: string; readonly persist?: boolean }
   /** The draft changed outside typing (an attachment or a comment); recalled history becomes the draft. */
@@ -80,6 +90,7 @@ export type ComposerInteractionEvent =
   | { readonly type: "focus.external" }
   | { readonly type: "context.active"; readonly id: string }
 
+/** ComposerInteractionCommand — documented for Open MAGO Kit API/type reference. */
 export type ComposerInteractionCommand =
   | { readonly type: "draft.setMode"; readonly mode: ComposerMode }
   | { readonly type: "draft.setText"; readonly value: string }
@@ -94,6 +105,7 @@ export type ComposerInteractionCommand =
   | { readonly type: "history.apply"; readonly entry: ComposerHistoryEntry; readonly cursor?: number }
   | { readonly type: "history.restore"; readonly draft: ComposerSavedDraft; readonly focus: boolean }
 
+/** ComposerEditorTransition — documented for Open MAGO Kit API/type reference. */
 export type ComposerEditorTransition = {
   readonly state: ComposerInteractionState
   readonly commands: readonly ComposerInteractionCommand[]
@@ -108,10 +120,12 @@ const SHELL: ComposerInteractionCommand = Object.freeze({ type: "draft.setMode",
 
 const NORMAL: ComposerInteractionCommand = Object.freeze({ type: "draft.setMode", mode: "normal" })
 
+/** createComposerInteractionState — documented for Open MAGO Kit API/type reference. */
 export function createComposerInteractionState(): ComposerInteractionState {
   return { popover: CLOSED, drag: "idle", focus: "external" }
 }
 
+/** selectComposerMode — documented for Open MAGO Kit API/type reference. */
 export function selectComposerMode(persisted: Pick<ComposerPersistedState, "mode">): ComposerMode {
   return persisted.mode ?? "normal"
 }
@@ -123,19 +137,23 @@ export function isComposerPopoverOpen(
   return state.popover.type !== "closed" && state.popover.type !== "browsing"
 }
 
+/** composerPopoverActiveID — documented for Open MAGO Kit API/type reference. */
 export function composerPopoverActiveID(state: ComposerInteractionState) {
   return isComposerPopoverOpen(state) ? state.popover.activeID : undefined
 }
 
+/** composerHistoryPreviewHeight — documented for Open MAGO Kit API/type reference. */
 export function composerHistoryPreviewHeight(state: ComposerInteractionState) {
   return state.popover.type === "history" ? state.popover.height : undefined
 }
 
+/** ComposerInteractionOptions — documented for Open MAGO Kit API/type reference. */
 export type ComposerInteractionOptions = {
   /** When true, shell mode shows live command suggestions as the user types. */
   readonly shellCopilot?: boolean
 }
 
+/** transitionComposer — documented for Open MAGO Kit API/type reference. */
 export function transitionComposer(
   state: ComposerInteractionState,
   event: ComposerInteractionEvent,

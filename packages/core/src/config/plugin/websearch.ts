@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/plugin/websearch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigWebSearchPlugin from "./websearch.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -5,6 +11,7 @@ import { Effect } from "effect"
 import { Config } from "../../config.js"
 import { ConfigEntryObserver } from "./entry-observer.js"
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.config.websearch",
   effect: Effect.fn(function* (ctx) {

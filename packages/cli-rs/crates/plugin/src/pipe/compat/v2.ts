@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/crates/plugin/src/pipe/compat/v2.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The V2 plugin context adapts Solid mounts, watched reads and effects to the asynchronous host pipe.
 import {
   batch,
@@ -76,6 +82,7 @@ function within(target: unknown, node: VNode | undefined): boolean {
   return false
 }
 
+/** Carrier — documented for Open MAGO Kit API/type reference. */
 export interface Carrier {
   surface(name: string, place: Json, view: (cx: Json) => Json, options?: Json): number | void
   layer?(layer: Json, handler: (event: Json) => unknown): number | void
@@ -103,6 +110,7 @@ export interface Carrier {
   claim?(target: Json, view: (part: Json) => Json): () => void
 }
 
+/** Base — documented for Open MAGO Kit API/type reference. */
 export interface Base {
   id: string
   options: Json
@@ -111,10 +119,13 @@ export interface Base {
   data: { on(type: string, handler: (event: Json) => unknown): () => void }
 }
 
+/** reported — documented for Open MAGO Kit API/type reference. */
 export const reported = new Map<string, Set<string>>()
 
+/** PluginContext — documented for Open MAGO Kit API/type reference. */
 export const PluginContext = createContext<unknown>()
 
+/** context — documented for Open MAGO Kit API/type reference. */
 export function context(base: Base, carrier: Carrier) {
   const id = base.id
   const unsupported = (feature: string, message = `${id}: ${feature} is not supported by opencode-native yet`) => {

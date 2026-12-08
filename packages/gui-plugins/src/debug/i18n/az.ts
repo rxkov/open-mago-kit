@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/az.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "Sazlama panelini göstər/gizlət",
   providerAriaLabel: "Provayder performansının diaqnostikası",

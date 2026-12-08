@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/test/solid-jsx.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { plugin } from "bun"
 
 // Bun transpiles TSX against the tsconfig `jsxImportSource`, but `solid-js/jsx-runtime` has no runtime

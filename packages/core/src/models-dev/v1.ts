@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/models-dev/v1.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Option, Schema } from "effect"
 
 // models.dev v1 catalogs (`/api.json`), still accepted from OPENCODE_MODELS_PATH and custom
@@ -97,6 +103,7 @@ export function isV1(catalog: Record<string, unknown>) {
   return Object.values(catalog).some((provider) => Option.isSome(HasNpm(provider)))
 }
 
+/** toV2 — documented for Open MAGO Kit API/type reference. */
 export function toV2(catalog: Record<string, unknown>): Record<string, unknown> {
   return Object.fromEntries(
     Object.entries(catalog).flatMap(([key, value]) => {

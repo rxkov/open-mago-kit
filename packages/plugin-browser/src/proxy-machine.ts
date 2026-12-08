@@ -1,20 +1,31 @@
+/**
+ * @file packages/plugin-browser/src/proxy-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as BrowserProxyMachine from "./proxy-machine.js"
 
 // The desktop proxy's listener and the read side of each tunnel socket it hands to Chromium.
 
+/** State — documented for Open MAGO Kit API/type reference. */
 export type State = { readonly status: "open" } | { readonly status: "closed" }
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export type Event = { readonly type: "close" }
 
 /** `shutdown` aborts pending connects and destroys every tunnel and client socket, once. */
 export type ProxyEffect = "shutdown"
 
+/** Transition — documented for Open MAGO Kit API/type reference. */
 export type Transition = { readonly state: State; readonly effects: readonly ProxyEffect[] }
 
+/** initial — documented for Open MAGO Kit API/type reference. */
 export const initial: State = { status: "open" }
 
 const CLOSED: State = { status: "closed" }
 
+/** transition — documented for Open MAGO Kit API/type reference. */
 export function transition(state: State, event: Event): Transition {
   if (state.status === "closed") return { state, effects: [] }
 

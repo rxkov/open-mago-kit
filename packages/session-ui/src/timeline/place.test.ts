@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/place.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { SessionMessageInfo } from "@opencode/client/promise"
 import { storyTool } from "../storybook/current-session-scenarios"

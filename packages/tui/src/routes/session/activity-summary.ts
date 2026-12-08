@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/activity-summary.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   SessionMessageAssistant,
   SessionMessageAssistantReasoning,

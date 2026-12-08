@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/shell-panel-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { SessionActivityItem } from "./activity-chips"
 import {

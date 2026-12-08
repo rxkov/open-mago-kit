@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/cross-spawn-spawner.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { isArrayNonEmpty } from "effect/Array"
 import { fromWritable } from "@effect/platform-node/NodeSink"
 import { fromReadable } from "@effect/platform-node/NodeStream"
@@ -139,6 +145,7 @@ const toPlatformError = (
   })
 }
 
+/** KilledBySignal — documented for Open MAGO Kit API/type reference. */
 export class KilledBySignal extends Error {
   readonly signal: NodeJS.Signals
 
@@ -689,6 +696,7 @@ const layer: Layer.Layer<ChildProcessSpawner, never, FileSystem.FileSystem | Pat
   makeCrossSpawnSpawner,
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: ChildProcessSpawner, layer, deps: [filesystem, path] })
 
 export * as CrossSpawnSpawner from "./cross-spawn-spawner.js"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/schema/errors.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { NonNegativeInt } from "@opencode/schema"
 import { Tool } from "@opencode/schema/tool"
@@ -5,15 +11,19 @@ import { ProviderID, RouteID } from "./ids.js"
 import type { LLMResponse } from "./events.js"
 import { awsErrorType, providerCodes } from "../utils/provider-codes.js"
 
+/** ProviderFailureClassification — documented for Open MAGO Kit API/type reference. */
 export const ProviderFailureClassification = Schema.Literals(["context-overflow", "payload-too-large"])
+/** ProviderFailureClassification — documented for Open MAGO Kit API/type reference. */
 export type ProviderFailureClassification = typeof ProviderFailureClassification.Type
 
+/** HttpContext — documented for Open MAGO Kit API/type reference. */
 export class HttpContext extends Schema.Class<HttpContext>("AI.HttpContext")({
   url: Schema.String,
   status: Schema.Int.check(Schema.isBetween({ minimum: 100, maximum: 599 })),
   headers: Schema.Record(Schema.String, Schema.String),
 }) {}
 
+/** HttpRateLimitDetails — documented for Open MAGO Kit API/type reference. */
 export class HttpRateLimitDetails extends Schema.Class<HttpRateLimitDetails>("AI.HttpRateLimitDetails")({
   retryAfterMs: Schema.optional(NonNegativeInt),
   limit: Schema.optional(Schema.Record(Schema.String, Schema.String)),
@@ -29,6 +39,7 @@ const ReasonFields = {
   cause: Schema.optional(Schema.Defect({ includeStack: true })),
 }
 
+/** InvalidRequestError — documented for Open MAGO Kit API/type reference. */
 export class InvalidRequestError extends Schema.TaggedError<InvalidRequestError>("AI.Error.InvalidRequest")(
   "InvalidRequest",
   {
@@ -66,17 +77,20 @@ export class ProviderConfigurationError extends Schema.TaggedError<ProviderConfi
   message: Schema.String,
 }) {}
 
+/** AuthenticationError — documented for Open MAGO Kit API/type reference. */
 export class AuthenticationError extends Schema.TaggedError<AuthenticationError>("AI.Error.Authentication")(
   "Authentication",
   ReasonFields,
 ) {}
 
+/** RateLimitError — documented for Open MAGO Kit API/type reference. */
 export class RateLimitError extends Schema.TaggedError<RateLimitError>("AI.Error.RateLimit")("RateLimit", {
   ...ReasonFields,
   retryAfterMs: Schema.optional(NonNegativeInt),
   rateLimit: Schema.optional(HttpRateLimitDetails),
 }) {}
 
+/** QuotaExceededError — documented for Open MAGO Kit API/type reference. */
 export class QuotaExceededError extends Schema.TaggedError<QuotaExceededError>("AI.Error.QuotaExceeded")(
   "QuotaExceeded",
   {
@@ -85,11 +99,13 @@ export class QuotaExceededError extends Schema.TaggedError<QuotaExceededError>("
   },
 ) {}
 
+/** ContentPolicyError — documented for Open MAGO Kit API/type reference. */
 export class ContentPolicyError extends Schema.TaggedError<ContentPolicyError>("AI.Error.ContentPolicy")(
   "ContentPolicy",
   ReasonFields,
 ) {}
 
+/** ProviderInternalError — documented for Open MAGO Kit API/type reference. */
 export class ProviderInternalError extends Schema.TaggedError<ProviderInternalError>("AI.Error.ProviderInternal")(
   "ProviderInternal",
   {
@@ -98,12 +114,17 @@ export class ProviderInternalError extends Schema.TaggedError<ProviderInternalEr
   },
 ) {}
 
+/** TransportType — documented for Open MAGO Kit API/type reference. */
 export const TransportType = Schema.Literals(["http", "websocket"])
+/** TransportType — documented for Open MAGO Kit API/type reference. */
 export type TransportType = typeof TransportType.Type
 
+/** TransportOperation — documented for Open MAGO Kit API/type reference. */
 export const TransportOperation = Schema.Literals(["request", "read", "write"])
+/** TransportOperation — documented for Open MAGO Kit API/type reference. */
 export type TransportOperation = typeof TransportOperation.Type
 
+/** TransportError — documented for Open MAGO Kit API/type reference. */
 export class TransportError extends Schema.TaggedError<TransportError>("AI.Error.Transport")("Transport", {
   ...ReasonFields,
   transport: TransportType,
@@ -119,6 +140,7 @@ export class TransportError extends Schema.TaggedError<TransportError>("AI.Error
   ),
 }) {}
 
+/** InvalidProviderOutputError — documented for Open MAGO Kit API/type reference. */
 export class InvalidProviderOutputError extends Schema.TaggedError<InvalidProviderOutputError>(
   "AI.Error.InvalidProviderOutput",
 )("InvalidProviderOutput", {
@@ -127,6 +149,7 @@ export class InvalidProviderOutputError extends Schema.TaggedError<InvalidProvid
   route: Schema.optional(Schema.String),
 }) {}
 
+/** UnknownProviderError — documented for Open MAGO Kit API/type reference. */
 export class UnknownProviderError extends Schema.TaggedError<UnknownProviderError>("AI.Error.UnknownProvider")(
   "UnknownProvider",
   ReasonFields,
@@ -138,6 +161,7 @@ export class TimeoutError extends Schema.TaggedError<TimeoutError>("AI.Error.Tim
   timeoutMs: Schema.optional(NonNegativeInt),
 }) {}
 
+/** AIErrorReason — documented for Open MAGO Kit API/type reference. */
 export const AIErrorReason = Schema.Union([
   InvalidRequestError,
   UnsupportedOperationError,
@@ -151,8 +175,10 @@ export const AIErrorReason = Schema.Union([
   UnknownProviderError,
   TimeoutError,
 ]).pipe(Schema.toTaggedUnion("_tag"))
+/** AIErrorReason — documented for Open MAGO Kit API/type reference. */
 export type AIErrorReason = Schema.Schema.Type<typeof AIErrorReason>
 
+/** AIError — documented for Open MAGO Kit API/type reference. */
 export class AIError extends Schema.TaggedError<AIError>()("AI.Error", {
   reason: AIErrorReason,
 }) {

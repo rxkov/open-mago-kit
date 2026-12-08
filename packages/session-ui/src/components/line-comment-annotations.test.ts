@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/line-comment-annotations.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { GlobalRegistrator } from "@happy-dom/global-registrator"
 import { afterAll, beforeAll, expect, test } from "bun:test"
 import type { SelectedLineRange } from "@pierre/diffs"

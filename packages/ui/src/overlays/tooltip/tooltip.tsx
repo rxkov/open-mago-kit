@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/overlays/tooltip/tooltip.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Content, Portal, Root, Trigger, useTooltipContext, type TooltipContextValue } from "@kobalte/core/tooltip"
 import { makeEventListener } from "@solid-primitives/event-listener"
 import { createComputed, createSignal, onCleanup, onMount, Show, splitProps, untrack, type JSX } from "solid-js"
@@ -29,6 +35,7 @@ import {
 } from "./machine"
 import "./tooltip.css"
 
+/** TooltipProps — documented for Open MAGO Kit API/type reference. */
 export interface TooltipProps extends ComponentProps<typeof Root> {
   value: JSX.Element
   appearance?: "standard" | "compact" | "large"
@@ -81,6 +88,7 @@ function listenForTab() {
   })
 }
 
+/** Tooltip — documented for Open MAGO Kit API/type reference. */
 export function Tooltip(props: TooltipProps) {
   return (
     <Show when={!props.inactive} fallback={props.children}>

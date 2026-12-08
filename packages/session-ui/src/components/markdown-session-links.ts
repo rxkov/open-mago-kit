@@ -1,7 +1,15 @@
+/**
+ * @file packages/session-ui/src/components/markdown-session-links.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { parseSessionMention, sessionMentions, type SessionMention } from "@opencode/util/session-mention"
 
+/** SessionTitle — documented for Open MAGO Kit API/type reference. */
 export type SessionTitle = (id: string) => string | undefined
 
+/** markSessionLinks — documented for Open MAGO Kit API/type reference. */
 export function markSessionLinks(root: HTMLElement, title: SessionTitle) {
   // Already-rendered references retain their source so renames, discovery and deletion are reactive.
   root.querySelectorAll<HTMLElement>("[data-session-reference]").forEach((element) => {
@@ -85,8 +93,10 @@ function sessionReference(mention: SessionMention, source: string, title: string
   return button
 }
 
+/** SessionReferenceMenu — documented for Open MAGO Kit API/type reference. */
 export type SessionReferenceMenu = (input: { sessionID: string; x: number; y: number }) => void
 
+/** setupSessionLinks — documented for Open MAGO Kit API/type reference. */
 export function setupSessionLinks(
   root: HTMLElement,
   open: () => ((id: string) => void) | undefined,

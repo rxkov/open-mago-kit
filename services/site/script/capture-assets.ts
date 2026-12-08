@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file services/site/script/capture-assets.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Captures the official product screenshots from the real product with demo data, in light and dark,
 // at 2x, and writes a manifest (OpenCode version, date, size and hash of each file) next to them.
 // See script/assets/README.md. Run from packages/console/app:

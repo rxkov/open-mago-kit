@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/titlebar-items.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, For, Show } from "solid-js"
 import type { TitlebarItem } from "@opencode/plugin/gui"
 import { TitlebarItems } from "./titlebar-items"
@@ -90,8 +96,11 @@ export default {
 /** The update pill in every updater locale; hover or focus a pill to expand its label. */
 export const UpdateLabels = {}
 
+/** ReadyToInstall — documented for Open MAGO Kit API/type reference. */
 export const ReadyToInstall = { args: { locale: "en", action: "install", layout: "horizontal" } }
 
+/** Installing — documented for Open MAGO Kit API/type reference. */
 export const Installing = { args: { locale: "en", action: "installing" } }
 
+/** Pressed — documented for Open MAGO Kit API/type reference. */
 export const Pressed = { args: { locale: "en", layout: "vertical", action: "toggle on", label: "Terminal" } }

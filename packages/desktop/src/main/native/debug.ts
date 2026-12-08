@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/native/debug.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { WebContents } from "electron"
 import { Schema } from "effect"
 import {
@@ -29,6 +35,7 @@ const QuerySelectorAllResult = Schema.Struct({ nodeIds: Schema.Array(Schema.Numb
 
 const drivers = new WeakMap<WebContents, (event: ForceFocusEvent) => void>()
 
+/** setForceFocus — documented for Open MAGO Kit API/type reference. */
 export function setForceFocus(contents: WebContents, enabled: boolean) {
   if (contents.isDestroyed()) return enabled ? Promise.reject(new Error("Window closed")) : Promise.resolve()
   const dispatch = drivers.get(contents) ?? createDriver(contents)

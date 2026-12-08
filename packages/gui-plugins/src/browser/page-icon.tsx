@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/page-icon.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, Show } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
 

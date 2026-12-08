@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/history/search.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { completes, frequency, matchQuality, MISS, parseQuery, recency, searchText, START, type Query } from "./match"
 import { bare, type PageVisit } from "./page"
 
@@ -15,6 +21,7 @@ export type FoundPage = {
 /** A page's address and title as they are shown, which the index does not hold. */
 type Shown = { readonly url: string; readonly title: string }
 
+/** PageIndex — documented for Open MAGO Kit API/type reference. */
 export type PageIndex = ReturnType<typeof createPageIndex>
 
 /** A page as a search reads it: its `searchText`, its host and its visits. */

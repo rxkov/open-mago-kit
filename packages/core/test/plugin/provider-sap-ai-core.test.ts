@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/provider-sap-ai-core.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { AISDK } from "@opencode/core/aisdk"
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"

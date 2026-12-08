@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade/settings.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type JSX } from "solid-js"
 import SettingsPanel from "../settings-panel"
 import {

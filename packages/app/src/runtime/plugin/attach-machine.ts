@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/runtime/plugin/attach-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Writes waiting for the app interface beyond this drop the oldest, so a long detach cannot grow without bound. */
 export const HOST_API_MAX_QUEUE = 1024
 
+/** QueuedHostWrite — documented for Open MAGO Kit API/type reference. */
 export type QueuedHostWrite<A> = {
   readonly id: number
   readonly run: (attached: A) => void
@@ -35,6 +42,7 @@ export type HostApiAttachState<A> =
   | { readonly status: "live"; readonly attempt: number; readonly writeId: number; readonly attached: A }
   | { readonly status: "disposed" }
 
+/** HostApiAttachEvent — documented for Open MAGO Kit API/type reference. */
 export type HostApiAttachEvent<A> =
   | { readonly type: "attach"; readonly attached: A }
   | { readonly type: "detach"; readonly attempt: number }
@@ -44,12 +52,14 @@ export type HostApiAttachEvent<A> =
   | { readonly type: "cancel"; readonly id: number }
   | { readonly type: "disposed" }
 
+/** HostApiAttachEffect — documented for Open MAGO Kit API/type reference. */
 export type HostApiAttachEffect<A> =
   /** After the interface's first render, so the waiting writes find its layout. */
   | { readonly type: "schedule.drain"; readonly attempt: number }
   | { readonly type: "run"; readonly attached: A; readonly run: (attached: A) => void }
   | { readonly type: "drop"; readonly items: readonly QueuedHostWrite<A>[] }
 
+/** HostApiAttachTransition — documented for Open MAGO Kit API/type reference. */
 export type HostApiAttachTransition<A> = {
   readonly state: HostApiAttachState<A>
   readonly effects: readonly HostApiAttachEffect<A>[]
@@ -57,10 +67,12 @@ export type HostApiAttachTransition<A> = {
   readonly queued?: number
 }
 
+/** createHostApiAttachState — documented for Open MAGO Kit API/type reference. */
 export function createHostApiAttachState<A>(): HostApiAttachState<A> {
   return { status: "detached", attempt: 0, writeId: 0, queue: [] }
 }
 
+/** transitionHostApiAttach — documented for Open MAGO Kit API/type reference. */
 export function transitionHostApiAttach<A>(
   state: HostApiAttachState<A>,
   event: HostApiAttachEvent<A>,
@@ -132,10 +144,12 @@ export function selectAttached<A>(state: HostApiAttachState<A>) {
   return state.status === "draining" || state.status === "live" ? state.attached : undefined
 }
 
+/** selectAttachAttempt — documented for Open MAGO Kit API/type reference. */
 export function selectAttachAttempt<A>(state: HostApiAttachState<A>) {
   return state.status === "disposed" ? 0 : state.attempt
 }
 
+/** selectDraining — documented for Open MAGO Kit API/type reference. */
 export function selectDraining<A>(state: HostApiAttachState<A>, attempt: number) {
   return state.status === "draining" && state.attempt === attempt
 }

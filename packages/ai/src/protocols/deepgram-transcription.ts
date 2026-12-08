@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/deepgram-transcription.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import type { HttpClientResponse } from "effect/http"
 import { MediaProtocol } from "../route/media-protocol.js"
@@ -9,13 +15,16 @@ import { MediaInput } from "./utils/media-input.js"
 import { SpeakerTurns } from "./utils/speaker-turns.js"
 
 const route = MediaProtocol.identity({ id: "deepgram-transcription", name: "Deepgram", provider: "deepgram" })
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.deepgram.com"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/v1/listen"
 
 // ---------------------------------------------------------------------------
 // 1. Public model input
 // ---------------------------------------------------------------------------
 
+/** DeepgramTranscriptionOptions — documented for Open MAGO Kit API/type reference. */
 export type DeepgramTranscriptionOptions = {
   readonly smart_format?: boolean
   readonly punctuate?: boolean
@@ -30,6 +39,7 @@ export type DeepgramTranscriptionOptions = {
   readonly tag?: string | ReadonlyArray<string>
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = TranscriptionRequest<TranscriptionModel<DeepgramTranscriptionOptions>>
 
 // ---------------------------------------------------------------------------
@@ -164,15 +174,18 @@ const decodeResponse = Effect.fn("DeepgramTranscription.decodeResponse")(functio
 // 7. Protocol and route
 // ---------------------------------------------------------------------------
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = MediaProtocol.inline<Request, TranscriptionResponse>(route, {
   unsupported: ["prompt", "speakers"],
   body: { from: fromRequest },
   response: { decode: decodeResponse },
 })
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = (input: MediaRoute.ModelInput) =>
   TranscriptionModel.fromRoute<DeepgramTranscriptionOptions>({ protocol, baseURL: DEFAULT_BASE_URL, path: PATH }, input)
 
+/** DeepgramTranscription — documented for Open MAGO Kit API/type reference. */
 export const DeepgramTranscription = {
   protocol,
   model,

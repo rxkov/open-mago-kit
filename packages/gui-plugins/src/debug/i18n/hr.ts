@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/hr.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "Uključi/isključi traku za otklanjanje pogrešaka",
   providerAriaLabel: "Dijagnostika performansi pružatelja usluge",

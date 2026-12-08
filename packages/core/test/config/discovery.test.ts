@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/config/discovery.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "path"
 import fs from "fs/promises"
 import { describe, expect } from "bun:test"

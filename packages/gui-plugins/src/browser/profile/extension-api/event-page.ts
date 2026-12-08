@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/event-page.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Session } from "electron"
 
 /** MV2 event pages are lazy frames, not service workers. Chromium exposes their wake to the extension's own

@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/service/shell-env.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { spawn } from "node:child_process"
 import { userInfo } from "node:os"
 import { Effect, Path } from "effect"
@@ -11,12 +17,14 @@ type Run =
   | { type: "Error"; error: Error }
   | { type: "Timeout" }
 
+/** resolveUserShell — documented for Open MAGO Kit API/type reference. */
 export function resolveUserShell(envShell: string | undefined, loginShell: string | null | undefined) {
   const resolvedLoginShell = loginShell && loginShell !== "unknown" ? loginShell : undefined
 
   return envShell || resolvedLoginShell || "/bin/sh"
 }
 
+/** getUserShell — documented for Open MAGO Kit API/type reference. */
 export function getUserShell() {
   try {
     return resolveUserShell(process.env.SHELL, userInfo().shell)
@@ -25,6 +33,7 @@ export function getUserShell() {
   }
 }
 
+/** parseShellEnv — documented for Open MAGO Kit API/type reference. */
 export function parseShellEnv(out: Buffer) {
   const env: Record<string, string> = {}
 
@@ -86,6 +95,7 @@ const probe = Effect.fn("ShellEnv.probe")(function* (shell: string, mode: "-il" 
   return { type: "Loaded", value: env } satisfies Probe
 })
 
+/** isNushell — documented for Open MAGO Kit API/type reference. */
 export const isNushell = Effect.fn("ShellEnv.isNushell")(function* (shell: string) {
   const path = yield* Path.Path
   const name = path.basename(shell).toLowerCase()
@@ -94,6 +104,7 @@ export const isNushell = Effect.fn("ShellEnv.isNushell")(function* (shell: strin
   return name === "nu" || name === "nu.exe" || raw.endsWith("\\nu.exe")
 })
 
+/** loadShellEnv — documented for Open MAGO Kit API/type reference. */
 export const loadShellEnv = Effect.fn("ShellEnv.load")(function* (shell: string) {
   if (yield* isNushell(shell)) {
     yield* Effect.logInfo(`[server] Skipping shell env probe for nushell: ${shell}`)

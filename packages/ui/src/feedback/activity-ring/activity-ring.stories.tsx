@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/feedback/activity-ring/activity-ring.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ActivityRing } from "./activity-ring"
 
 export default {
@@ -13,8 +19,11 @@ export default {
   ),
 }
 
+/** Inline — documented for Open MAGO Kit API/type reference. */
 export const Inline = {}
 
+/** Compact — documented for Open MAGO Kit API/type reference. */
 export const Compact = { args: { size: 12 } }
 
+/** Large — documented for Open MAGO Kit API/type reference. */
 export const Large = { args: { size: 24 } }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/domain/provider.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { and, asc, eq, inArray } from "drizzle-orm"
 import { Effect, Layer } from "effect"
 import * as Context from "effect/Context"
@@ -19,8 +25,11 @@ import {
   type StatPeriodScope,
 } from "./stat"
 
+/** ProviderStatRow — documented for Open MAGO Kit API/type reference. */
 export type ProviderStatRow = typeof providerStat.$inferInsert
+/** ProviderStatAggregate — documented for Open MAGO Kit API/type reference. */
 export type ProviderStatAggregate = StatBaseAggregate & { provider: string }
+/** ProviderStatMetric — documented for Open MAGO Kit API/type reference. */
 export type ProviderStatMetric = {
   periodKey: string
   updatedAt: Date
@@ -30,6 +39,7 @@ export type ProviderStatMetric = {
 }
 
 export declare namespace ProviderStatRepo {
+  /** Service — documented for Open MAGO Kit API/type reference. */
   export interface Service {
     readonly listDaily: () => Effect.Effect<ProviderStatMetric[], DatabaseError>
     readonly listByPeriod: (opts: {
@@ -45,6 +55,7 @@ export declare namespace ProviderStatRepo {
   }
 }
 
+/** ProviderStatRepo — documented for Open MAGO Kit API/type reference. */
 export class ProviderStatRepo extends Context.Service<ProviderStatRepo, ProviderStatRepo.Service>()(
   "@opencode/data/ProviderStatRepo",
 ) {
@@ -182,6 +193,7 @@ export class ProviderStatRepo extends Context.Service<ProviderStatRepo, Provider
   )
 }
 
+/** rowsFromAggregates — documented for Open MAGO Kit API/type reference. */
 export function rowsFromAggregates(aggregates: ProviderStatAggregate[]) {
   return rankRowsWithMarketShare([
     ...synthesizeAllTierRows(

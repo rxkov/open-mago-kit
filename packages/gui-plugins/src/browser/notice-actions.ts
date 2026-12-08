@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/notice-actions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { RefusalNotice } from "./ipc"
 import { externalTarget } from "./refusal-notice"
 

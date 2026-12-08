@@ -1,3 +1,9 @@
+/**
+ * @file packages/mago-kit/osint/service.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { spawn } from "node:child_process"
 import { existsSync } from "node:fs"
 import path from "node:path"

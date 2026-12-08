@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/i18n/en.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 const source = {
   "ui.preview.controls": "Preview controls",
   "ui.preview.zoomIn": "Zoom in",
@@ -420,16 +426,22 @@ const source = {
   "ui.question.custom.answerPlaceholder": "Type your own answer…",
 } satisfies Record<string, string>
 
+/** Key — documented for Open MAGO Kit API/type reference. */
 export type Key = keyof typeof source
 
+/** PluralCategory — documented for Open MAGO Kit API/type reference. */
 export type PluralCategory = "zero" | "one" | "two" | "few" | "many" | "other"
 
+/** PluralKey — documented for Open MAGO Kit API/type reference. */
 export type PluralKey = {
   [Entry in Key]: Entry extends `${infer Base}.other` ? (`${Base}.one` extends Key ? Base : never) : never
 }[Key]
 
+/** PluralLookupKey — documented for Open MAGO Kit API/type reference. */
 export type PluralLookupKey = `${PluralKey}.${PluralCategory}`
 
+/** LocaleKey — documented for Open MAGO Kit API/type reference. */
 export type LocaleKey = Key | PluralLookupKey
 
+/** dict — documented for Open MAGO Kit API/type reference. */
 export const dict: typeof source & Record<string, string> = source

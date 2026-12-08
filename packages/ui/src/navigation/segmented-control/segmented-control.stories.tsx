@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/navigation/segmented-control/segmented-control.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal } from "solid-js"
 import { SegmentedControlItem, SegmentedControl } from "./segmented-control"
 
@@ -46,12 +52,16 @@ function Segments(props: { initial?: string; disabled?: boolean }) {
   )
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = { render: () => <Segments initial="a" /> }
 
+/** Unselected — documented for Open MAGO Kit API/type reference. */
 export const Unselected = { render: () => <Segments /> }
 
+/** Disabled — documented for Open MAGO Kit API/type reference. */
 export const Disabled = { render: () => <Segments initial="a" disabled /> }
 
+/** Controlled — documented for Open MAGO Kit API/type reference. */
 export const Controlled = {
   render: () => {
     const [value, setValue] = createSignal<string | null>("b")
@@ -71,6 +81,7 @@ export const Controlled = {
   },
 }
 
+/** AllowDeselect — documented for Open MAGO Kit API/type reference. */
 export const AllowDeselect = {
   render: () => {
     const [value, setValue] = createSignal<string | null>("a")
@@ -90,6 +101,7 @@ export const AllowDeselect = {
   },
 }
 
+/** WithDisabledItem — documented for Open MAGO Kit API/type reference. */
 export const WithDisabledItem = {
   render: () => (
     <SegmentedControl defaultValue="a" aria-label="Segments with one disabled">
@@ -102,6 +114,7 @@ export const WithDisabledItem = {
   ),
 }
 
+/** FullWidth — documented for Open MAGO Kit API/type reference. */
 export const FullWidth = {
   render: () => (
     <div style={{ width: "320px" }}>

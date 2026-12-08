@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/tools/read-group.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { JsonValue, SessionMessageAssistant } from "@opencode/client/promise"
 import { createEffect, createSignal } from "solid-js"
 import { CurrentSessionProviders } from "../storybook/current-session-story"
@@ -123,6 +129,7 @@ const content = parts.flatMap<SessionMessageAssistant["content"][number]>((part)
   return []
 })
 
+/** UsedGroup — documented for Open MAGO Kit API/type reference. */
 export const UsedGroup = {
   args: { open: true },
   render: (args: { width: number; open: boolean }) => {
@@ -139,6 +146,7 @@ export const UsedGroup = {
   },
 }
 
+/** WithoutUsedGroup — documented for Open MAGO Kit API/type reference. */
 export const WithoutUsedGroup = {
   args: { preset: timelinePresets[0].id },
   argTypes: { preset: { options: timelinePresets.map((preset) => preset.id) } },

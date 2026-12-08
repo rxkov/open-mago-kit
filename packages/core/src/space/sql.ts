@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/space/sql.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { sql } from "drizzle-orm"
 import { index, integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core"
 import type { Space } from "@opencode/schema/space"

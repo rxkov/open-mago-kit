@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/tools/tool-group.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { createTwoFilesPatch } from "diff"
@@ -11,6 +17,7 @@ export default {
   component: CurrentContextToolGroup,
 }
 
+/** MixedTools — documented for Open MAGO Kit API/type reference. */
 export const MixedTools = {
   args: { open: true },
   render: (args: { open: boolean }) => {
@@ -40,6 +47,7 @@ export const MixedTools = {
   },
 }
 
+/** NoticesOnly — documented for Open MAGO Kit API/type reference. */
 export const NoticesOnly = {
   render: () => {
     const [open, setOpen] = createStore({ tools: false, notices: false })
@@ -68,6 +76,7 @@ export const NoticesOnly = {
   },
 }
 
+/** MixedReasoning — documented for Open MAGO Kit API/type reference. */
 export const MixedReasoning = {
   args: { reasoningDefaultOpen: false, appended: false },
   render: (args: { reasoningDefaultOpen: boolean; appended: boolean }) => {
@@ -112,6 +121,7 @@ export const MixedReasoning = {
   },
 }
 
+/** CountRollover — documented for Open MAGO Kit API/type reference. */
 export const CountRollover = {
   args: { count: 9, attached: true },
   argTypes: { count: { control: { type: "range", min: 1, max: 101, step: 1 } } },
@@ -212,6 +222,7 @@ const stickyParts: ContextGroupPart[] = [
   ]).flat(),
 ]
 
+/** StickyHeader — documented for Open MAGO Kit API/type reference. */
 export const StickyHeader = {
   args: { height: 720 },
   argTypes: { height: { control: { type: "range", min: 320, max: 1200, step: 20 } } },
@@ -249,6 +260,7 @@ export const StickyHeader = {
   },
 }
 
+/** PatchFollowUps — documented for Open MAGO Kit API/type reference. */
 export const PatchFollowUps = {
   args: { separator: "none", phase: "initial" },
   argTypes: {

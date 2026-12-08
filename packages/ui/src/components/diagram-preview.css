@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/ui/src/components/diagram-preview.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-component="diagram-preview"] {
   position: fixed;
   inset: 0;

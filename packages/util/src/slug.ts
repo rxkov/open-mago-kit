@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/slug.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export namespace Slug {
   const ADJECTIVES = [
     "brave",
@@ -65,6 +71,7 @@ export namespace Slug {
     "wolf",
   ] as const
 
+  /** create — documented for Open MAGO Kit API/type reference. */
   export function create() {
     return [
       ADJECTIVES[Math.floor(Math.random() * ADJECTIVES.length)],

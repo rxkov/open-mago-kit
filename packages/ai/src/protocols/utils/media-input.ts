@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/utils/media-input.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { Base64 } from "effect/encoding"
 import { Media } from "../../media.js"
@@ -26,6 +32,7 @@ export const blob = (data: Uint8Array, mediaType: string) => {
 const isScalar = (value: unknown): value is string | number | boolean =>
   typeof value === "string" || typeof value === "number" || typeof value === "boolean"
 
+/** query — documented for Open MAGO Kit API/type reference. */
 export const query = (route: string, values: Record<string, unknown>): Effect.Effect<MediaProtocol.Query, AIError> => {
   const entries = Object.entries(values).filter(([, value]) => value !== undefined)
   const invalid = entries.find(([, value]) => !isScalar(value) && !(Array.isArray(value) && value.every(isScalar)))

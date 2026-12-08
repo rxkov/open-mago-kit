@@ -1,6 +1,13 @@
+/**
+ * @file packages/gui-plugins/src/ssh/name.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ServerState } from "@opencode/plugin/gui"
 import type { SshConfig, SshItem } from "./contract"
 
+/** sshHostname — documented for Open MAGO Kit API/type reference. */
 export function sshHostname(target: string) {
   // Accepted SSH targets end with a hostname or user@hostname, never a remote
   // command. Strip shell quoting for display only; keep the saved target intact.
@@ -12,6 +19,7 @@ export function sshHostname(target: string) {
   )
 }
 
+/** sshName — documented for Open MAGO Kit API/type reference. */
 export function sshName(config: Pick<SshConfig, "name" | "target">) {
   return config.name || sshHostname(config.target)
 }

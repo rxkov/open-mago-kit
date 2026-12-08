@@ -1,5 +1,12 @@
+/**
+ * @file packages/tui/src/util/filetype.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "node:path"
 
+/** LANGUAGE_EXTENSIONS — documented for Open MAGO Kit API/type reference. */
 export const LANGUAGE_EXTENSIONS: Record<string, string> = {
   ".abap": "abap",
   ".bat": "bat",
@@ -127,6 +134,7 @@ export const LANGUAGE_EXTENSIONS: Record<string, string> = {
   ".typc": "typst",
 }
 
+/** filetype — documented for Open MAGO Kit API/type reference. */
 export function filetype(input?: string) {
   if (!input) return "none"
   const language = LANGUAGE_EXTENSIONS[path.extname(input)]

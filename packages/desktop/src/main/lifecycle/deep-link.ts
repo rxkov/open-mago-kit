@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/lifecycle/deep-link.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function consoleReturnWindow(value: string) {
   try {
     const url = new URL(value)

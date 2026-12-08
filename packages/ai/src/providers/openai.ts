@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/openai.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { AuthOptions, type ProviderAuthOption } from "../route/auth-options.js"
 import type { Route, CompactionOperations } from "../route/client.js"
 import { MediaRoute } from "../route/media.js"
@@ -20,20 +26,29 @@ import { OpenAITranscription } from "../protocols/openai-transcription.js"
 import { OpenAIDecisions, type OptionsInput as OpenAIDecisionOptionsInput } from "../protocols/openai-decisions.js"
 import { OpenAIEmbeddings, type OptionsInput as OpenAIEmbeddingOptionsInput } from "../protocols/openai-embeddings.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { OpenAIOptionsInput, OpenAIResponseIncludable, OpenAIServiceTier } from "./openai-options.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { OpenAIImageOptions } from "../protocols/openai-images.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { OpenAISpeechOptions } from "../protocols/openai-speech.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { OpenAITranscriptionOptions } from "../protocols/openai-transcription.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { OptionsInput as OpenAIDecisionOptions } from "../protocols/openai-decisions.js"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { OptionsInput as OpenAIEmbeddingOptions } from "../protocols/openai-embeddings.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("openai")
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [OpenAIResponses.route, OpenAIChat.route]
 
 // This provider facade wraps the lower-level Responses and Chat model factories
 // with OpenAI-specific conveniences: typed options, API-key sugar, env fallback,
 // and default option normalization.
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = RequestOptions &
   ProviderAuthOption<"optional"> & {
     readonly baseURL?: string
@@ -41,6 +56,7 @@ export type Config = RequestOptions &
     readonly providerOptions?: OpenAIProviderOptionsInput
   }
 
+/** ImageGenerationOptions — documented for Open MAGO Kit API/type reference. */
 export interface ImageGenerationOptions {
   readonly action?: OpenString<"auto" | "generate" | "edit">
   readonly background?: OpenString<"auto" | "opaque" | "transparent">
@@ -54,6 +70,7 @@ export interface ImageGenerationOptions {
   >
 }
 
+/** imageGeneration — documented for Open MAGO Kit API/type reference. */
 export const imageGeneration = (options: ImageGenerationOptions = {}) =>
   ToolDefinition.make({
     name: "image_generation",
@@ -74,6 +91,7 @@ export const imageGeneration = (options: ImageGenerationOptions = {}) =>
     },
   })
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = ProviderPackage.Settings &
   OpenAIProviderOptionsInput & {
     readonly apiKey?: string | false
@@ -99,6 +117,7 @@ const configuredRoute = <Body, Prepared, Compact extends CompactionOperations | 
     endpoint: { baseURL: input.baseURL, query: input.queryParams },
   })
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   const responsesRoute = configuredRoute(OpenAIResponses.route, input)
   const chatRoute = configuredRoute(OpenAIChat.route, input)
@@ -149,6 +168,7 @@ export const configure = (input: Config = {}) => {
   }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = configure()
 
 const config = ({
@@ -176,6 +196,7 @@ const config = ({
   }
 }
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<
   Settings,
   OpenAIProviderOptionsInput,
@@ -184,24 +205,35 @@ export const model: ProviderPackage.Model<
   return configure(config(settings)).responses(modelID)
 }
 
+/** chatModel — documented for Open MAGO Kit API/type reference. */
 export const chatModel: ProviderPackage.Model<Settings, OpenAIProviderOptionsInput> = (modelID, settings) =>
   configure(config(settings)).chat(modelID)
+/** imageModel — documented for Open MAGO Kit API/type reference. */
 export const imageModel = (modelID: string, settings?: Settings) => {
   const input = config(settings)
   return configure(input).image(modelID, input.providerOptions)
 }
+/** decisionModel — documented for Open MAGO Kit API/type reference. */
 export const decisionModel = (modelID: string, settings?: Settings) => {
   const input = config(settings)
   return configure(input).decision(modelID, input.providerOptions)
 }
+/** embeddingModel — documented for Open MAGO Kit API/type reference. */
 export const embeddingModel = (modelID: string, settings?: Settings) => {
   const input = config(settings)
   return configure(input).embedding(modelID, input.providerOptions)
 }
+/** responses — documented for Open MAGO Kit API/type reference. */
 export const responses = provider.responses
+/** chat — documented for Open MAGO Kit API/type reference. */
 export const chat = provider.chat
+/** image — documented for Open MAGO Kit API/type reference. */
 export const image = provider.image
+/** speech — documented for Open MAGO Kit API/type reference. */
 export const speech = provider.speech
+/** transcription — documented for Open MAGO Kit API/type reference. */
 export const transcription = provider.transcription
+/** decision — documented for Open MAGO Kit API/type reference. */
 export const decision = provider.decision
+/** embedding — documented for Open MAGO Kit API/type reference. */
 export const embedding = provider.embedding

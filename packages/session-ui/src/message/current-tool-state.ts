@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/message/current-tool-state.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant, SessionMessageAssistantTool } from "@opencode/client/promise"
 import { Option, Predicate, Schema } from "effect"
 import type { ToolProps } from "../tools/tool-renderer"
@@ -6,18 +12,21 @@ const decodeInput = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Json
 
 const empty: Schema.JsonObject = {}
 
+/** currentToolInput — documented for Open MAGO Kit API/type reference. */
 export function currentToolInput(tool: SessionMessageAssistantTool) {
   if (tool.state.status !== "streaming") return tool.state.input
 
   return Option.getOrElse(decodeInput(tool.state.input), () => empty)
 }
 
+/** currentToolMetadata — documented for Open MAGO Kit API/type reference. */
 export function currentToolMetadata(tool: SessionMessageAssistantTool) {
   if (!("metadata" in tool.state)) return empty
 
   return tool.state.metadata ?? empty
 }
 
+/** currentToolOutput — documented for Open MAGO Kit API/type reference. */
 export function currentToolOutput(tool: SessionMessageAssistantTool) {
   if (tool.state.status === "running") {
     const output = tool.state.metadata.output
@@ -46,12 +55,14 @@ export function currentToolImages(tool: SessionMessageAssistantTool) {
   )
 }
 
+/** currentToolError — documented for Open MAGO Kit API/type reference. */
 export function currentToolError(tool: SessionMessageAssistantTool) {
   if (tool.state.status !== "error") return undefined
 
   return tool.state.error.message
 }
 
+/** currentToolFailed — documented for Open MAGO Kit API/type reference. */
 export function currentToolFailed(tool: SessionMessageAssistantTool) {
   return (
     tool.state.status === "error" ||
@@ -60,6 +71,7 @@ export function currentToolFailed(tool: SessionMessageAssistantTool) {
   )
 }
 
+/** shellResultFailed — documented for Open MAGO Kit API/type reference. */
 export function shellResultFailed(metadata: Schema.JsonObject) {
   // Shell completion reports the process outcome in metadata, not the tool status.
   return metadata.timeout === true || (Predicate.isNumber(metadata.exit) && metadata.exit !== 0)
@@ -77,6 +89,7 @@ const decodeExecuteCall = Schema.decodeUnknownOption(
   }),
 )
 
+/** ExecuteToolCall — documented for Open MAGO Kit API/type reference. */
 export type ExecuteToolCall = Option.Option.Value<ReturnType<typeof decodeExecuteCall>>
 
 // Code Mode streams the tools a script calls through metadata rather than child tool parts. A script can make thousands
@@ -87,6 +100,7 @@ function executeToolCallList(metadata: ToolProps["metadata"]): readonly unknown[
   return Array.isArray(calls) ? calls : []
 }
 
+/** executeToolCallCount — documented for Open MAGO Kit API/type reference. */
 export function executeToolCallCount(metadata: ToolProps["metadata"]) {
   return executeToolCallList(metadata).length
 }
@@ -110,6 +124,7 @@ const callFailed = Schema.is(Schema.Struct({ tool: Schema.String, status: Schema
 
 const isCallArg = Schema.is(Schema.Union([Schema.String, Schema.Number, Schema.Boolean]))
 
+/** executeToolCallArgs — documented for Open MAGO Kit API/type reference. */
 export function executeToolCallArgs(call: ExecuteToolCall) {
   return Object.entries(call.input ?? {})
     .filter(([, value]) => isCallArg(value))
@@ -117,6 +132,7 @@ export function executeToolCallArgs(call: ExecuteToolCall) {
 }
 
 // Collapsed rows name the failed call, or else the latest one.
+/** executeToolSubtitle — documented for Open MAGO Kit API/type reference. */
 export function executeToolSubtitle(metadata: ToolProps["metadata"]) {
   const calls = executeToolCallList(metadata)
   const failed = calls.findIndex(callFailed)
@@ -128,6 +144,7 @@ export function executeToolSubtitle(metadata: ToolProps["metadata"]) {
   return args.length ? `${call.tool} [${args.join(", ")}]` : call.tool
 }
 
+/** currentToolHasLoadedFiles — documented for Open MAGO Kit API/type reference. */
 export function currentToolHasLoadedFiles(tool: SessionMessageAssistantTool) {
   if (tool.name !== "read" || tool.state.status !== "completed") return false
   const loaded = tool.state.metadata?.loaded
@@ -135,6 +152,7 @@ export function currentToolHasLoadedFiles(tool: SessionMessageAssistantTool) {
   return Array.isArray(loaded) && loaded.some(Predicate.isString)
 }
 
+/** readImagePath — documented for Open MAGO Kit API/type reference. */
 export function readImagePath(input: ToolProps["input"]) {
   if (!Predicate.isString(input.path) || !/\.(png|jpe?g|gif|webp|svg|avif|bmp|ico)$/i.test(input.path)) return
 
@@ -142,6 +160,7 @@ export function readImagePath(input: ToolProps["input"]) {
 }
 
 // Plain file reads render as one comma-separated row; images and loaded instructions keep their own rows.
+/** currentToolGroupedRead — documented for Open MAGO Kit API/type reference. */
 export function currentToolGroupedRead(tool: SessionMessageAssistantTool) {
   return (
     tool.name === "read" &&
@@ -151,6 +170,7 @@ export function currentToolGroupedRead(tool: SessionMessageAssistantTool) {
   )
 }
 
+/** currentContentDefaultOpen — documented for Open MAGO Kit API/type reference. */
 export function currentContentDefaultOpen(
   content: SessionMessageAssistant["content"][number],
   shellExpanded: boolean,

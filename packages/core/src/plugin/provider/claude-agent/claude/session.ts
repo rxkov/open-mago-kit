@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/claude/session.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ClaudeSession from "./session.js"
 
 import type { LanguageModelV3FunctionTool } from "@ai-sdk/provider"
@@ -13,8 +19,10 @@ interface Turn {
   finished: boolean
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export type Interface = Awaited<ReturnType<typeof start>>
 
+/** start — documented for Open MAGO Kit API/type reference. */
 export async function start(options: Options) {
   const { query } = await ClaudeSDK.load()
   let input!: ReadableStreamDefaultController<SDKUserMessage>

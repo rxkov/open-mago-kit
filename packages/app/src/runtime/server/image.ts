@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/image.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { getDirectory, getFilename } from "@opencode/util/path"
 import type { OpenCodeClient } from "@opencode/client/promise"
 
@@ -13,6 +19,7 @@ const types = new Map([
   ["ico", "image/x-icon"],
 ])
 
+/** readLocalImage — documented for Open MAGO Kit API/type reference. */
 export async function readLocalImage(
   api: Pick<OpenCodeClient, "file">,
   directory: string,

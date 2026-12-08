@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/regression/shell-panel-spacing.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test, type Page } from "@playwright/test"
 import { fixture, installStressSessionTabs, mockStressTimeline } from "../utils/session-fixture"
 import { sessionHref, draftHref } from "../utils/app"

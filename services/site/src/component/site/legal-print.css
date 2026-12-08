@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/legal-print.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The designed print styles for legal documents (legal-print.tsx), which legal.tsx links for print
    only. The cover and the colophon only print (legal.css hides them on screen). Everything is black
    on white and drawn with borders, SVG and text, never backgrounds, so it prints the same with

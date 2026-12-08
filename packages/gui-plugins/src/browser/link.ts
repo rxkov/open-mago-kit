@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/link.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { encodeFilePath } from "@opencode/util/path"
 import { workspacePrefix } from "./remote-address"
 

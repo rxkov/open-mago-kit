@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/todo-pill.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Popover } from "@kobalte/core/popover"
 import { Badge } from "@opencode/ui/badge"
 import { MenuScroll } from "@opencode/ui/menu-scroll"
@@ -11,6 +17,7 @@ import "./todo-pill.css"
 
 // The agent's plan as one capsule in the composer lane, beside the background activity capsule: the todo in hand,
 // opening a popover with the whole list.
+/** SessionTodoPill — documented for Open MAGO Kit API/type reference. */
 export function SessionTodoPill(props: { todos: readonly Todo[]; defaultOpen?: boolean }) {
   const language = useLanguage()
   const alignment = useComposerLaneAlignment()

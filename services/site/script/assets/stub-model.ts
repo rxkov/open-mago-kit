@@ -1,3 +1,9 @@
+/**
+ * @file services/site/script/assets/stub-model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A scripted, OpenAI-compatible stand-in for the model, shown in the product as "Claude Opus 5.5".
 // It replaces only the model: OpenCode still runs every tool for real (reads, the edit and its diff,
 // the shell permission prompt, `bun test`). Replies, tool calls, ids, delays and token counts are
@@ -18,6 +24,7 @@ const cartNew = [
   "}",
 ].join("\n")
 
+/** prompt — documented for Open MAGO Kit API/type reference. */
 export const prompt = "Add support for the SAVE10 discount code"
 
 // One entry per model call, in order.
@@ -50,6 +57,7 @@ const steps: Part[][] = [
 type Message = { role: string; content?: string | { type: string; text?: string }[] | null }
 type Body = { model: string; messages: Message[]; tools?: unknown[] }
 
+/** startStubModel — documented for Open MAGO Kit API/type reference. */
 export function startStubModel() {
   const encoder = new TextEncoder()
   const server = Bun.serve({

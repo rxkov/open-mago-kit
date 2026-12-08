@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/tui/group-boundary.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { completeGroupBoundary, type SessionRow } from "../../../src/routes/session/rows"
 

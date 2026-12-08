@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/native-page-menu.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { writeFile } from "node:fs/promises"
 import electron, { type BrowserWindow, type WebContents } from "electron"
 import type { Protocol } from "devtools-protocol"
@@ -9,6 +15,7 @@ import { workspaceFile } from "./workspace-file"
 import type { HandlePath } from "./disk"
 import { extensionResource } from "./profile/extension-api/resource"
 
+/** PageMenuHost — documented for Open MAGO Kit API/type reference. */
 export type PageMenuHost = {
   t: (key: string) => string
   extensions: (contents: number, params: Electron.ContextMenuParams) => Electron.MenuItemConstructorOptions[]

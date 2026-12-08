@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/gitgraph/drawing.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DiagramCanvas } from "../core/canvas.js"
 import { diagramTextWidth } from "../core/text.js"
 import type { GitGraphGrid } from "./render-grid.js"
@@ -19,6 +25,7 @@ interface Connections {
 const LANE_WIDTH = 2
 const LABEL_GAP = 2
 
+/** drawGitGraphDiagramGrid — documented for Open MAGO Kit API/type reference. */
 export function drawGitGraphDiagramGrid(
   diagram: GitGraphDiagram,
   _options: GitGraphDiagramRenderOptions = {},

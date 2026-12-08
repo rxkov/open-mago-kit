@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/overlays/dialog/dialog.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { CloseButton, Content, Description, Title } from "@kobalte/core/dialog"
 import {
   type ComponentProps,
@@ -19,6 +25,7 @@ const TEXT_FIELD = [
   '[contenteditable="true"]',
 ].join(", ")
 
+/** DialogProps — documented for Open MAGO Kit API/type reference. */
 export interface DialogProps extends ParentProps {
   /**
    * normal: 480px wide, for confirmations and small forms. tall: 480×600, for a short form that reveals a list under
@@ -36,20 +43,24 @@ export interface DialogProps extends ParentProps {
   preventBackdropDismiss?: boolean
 }
 
+/** DialogHeaderProps — documented for Open MAGO Kit API/type reference. */
 export interface DialogHeaderProps extends ParentProps {
   closeLabel?: string
   hideClose?: boolean
 }
 
+/** DialogTitleGroupProps — documented for Open MAGO Kit API/type reference. */
 export interface DialogTitleGroupProps {
   title?: JSXElement
   description?: JSXElement
 }
 
+/** DialogFooter — documented for Open MAGO Kit API/type reference. */
 export function DialogFooter(props: ParentProps) {
   return <div data-slot="dialog-footer">{props.children}</div>
 }
 
+/** DialogBody — documented for Open MAGO Kit API/type reference. */
 export function DialogBody(props: ParentProps & { class?: ComponentProps<"div">["class"] }) {
   const [local] = splitProps(props, ["class", "children"])
 
@@ -60,10 +71,12 @@ export function DialogBody(props: ParentProps & { class?: ComponentProps<"div">[
   )
 }
 
+/** DialogTitle — documented for Open MAGO Kit API/type reference. */
 export function DialogTitle(props: ParentProps) {
   return <Title data-slot="dialog-header-title">{props.children}</Title>
 }
 
+/** DialogTitleGroup — documented for Open MAGO Kit API/type reference. */
 export function DialogTitleGroup(props: DialogTitleGroupProps) {
   const title = children(() => props.title)
   const description = children(() => props.description)
@@ -76,6 +89,7 @@ export function DialogTitleGroup(props: DialogTitleGroupProps) {
   )
 }
 
+/** DialogHeader — documented for Open MAGO Kit API/type reference. */
 export function DialogHeader(props: DialogHeaderProps) {
   const i18n = useI18n()
   const [local] = splitProps(props, ["closeLabel", "hideClose", "children"])
@@ -106,6 +120,7 @@ export function DialogHeader(props: DialogHeaderProps) {
   )
 }
 
+/** Dialog — documented for Open MAGO Kit API/type reference. */
 export function Dialog(props: DialogProps) {
   const [local] = splitProps(props, [
     "size",

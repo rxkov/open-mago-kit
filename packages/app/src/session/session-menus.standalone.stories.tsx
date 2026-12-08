@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/session-menus.standalone.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 import { DragDropProvider } from "@dnd-kit/solid"
 import { createMemo, createSignal, Match, onCleanup, onMount, Show, Switch, type JSX } from "solid-js"
@@ -355,32 +361,47 @@ export default {
   ),
 }
 
+/** Tab — documented for Open MAGO Kit API/type reference. */
 export const Tab = {}
 
+/** TabWithPinItems — documented for Open MAGO Kit API/type reference. */
 export const TabWithPinItems = { args: { surface: "tab-pin-items" } }
 
+/** VerticalTab — documented for Open MAGO Kit API/type reference. */
 export const VerticalTab = { args: { surface: "tab-vertical" } }
 
+/** DraftTab — documented for Open MAGO Kit API/type reference. */
 export const DraftTab = { args: { surface: "draft-tab" } }
 
+/** PinnedTab — documented for Open MAGO Kit API/type reference. */
 export const PinnedTab = { args: { surface: "pinned-tab" } }
 
+/** RecentRow — documented for Open MAGO Kit API/type reference. */
 export const RecentRow = { args: { surface: "recent-row" } }
 
+/** RecentRowPinned — documented for Open MAGO Kit API/type reference. */
 export const RecentRowPinned = { args: { surface: "recent-row-pinned" } }
 
+/** SidebarPinnedRow — documented for Open MAGO Kit API/type reference. */
 export const SidebarPinnedRow = { args: { surface: "sidebar-pinned-row" } }
 
+/** ProjectRow — documented for Open MAGO Kit API/type reference. */
 export const ProjectRow = { args: { surface: "project-row" } }
 
+/** InboxCard — documented for Open MAGO Kit API/type reference. */
 export const InboxCard = { args: { surface: "inbox-card" } }
 
+/** InboxCardArchived — documented for Open MAGO Kit API/type reference. */
 export const InboxCardArchived = { args: { surface: "inbox-card-archived" } }
 
+/** HomeRow — documented for Open MAGO Kit API/type reference. */
 export const HomeRow = { args: { surface: "home-row" } }
 
+/** Mention — documented for Open MAGO Kit API/type reference. */
 export const Mention = { args: { surface: "mention" } }
 
+/** FallbackTitle — documented for Open MAGO Kit API/type reference. */
 export const FallbackTitle = { args: { title: "fallback" } }
 
+/** Unread — documented for Open MAGO Kit API/type reference. */
 export const Unread = { args: { state: "unread" } }

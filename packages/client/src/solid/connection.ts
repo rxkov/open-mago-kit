@@ -1,8 +1,16 @@
+/**
+ * @file packages/client/src/solid/connection.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { batch, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { OpenCodeClient, OpenCodeEvent } from "../promise"
 
+/** ClientConnectionStatus — documented for Open MAGO Kit API/type reference. */
 export type ClientConnectionStatus = "connected" | "connecting" | "reconnecting"
+/** ClientConnectionEvent — documented for Open MAGO Kit API/type reference. */
 export type ClientConnectionEvent = {
   readonly type: "client.connection"
   readonly created: number
@@ -13,6 +21,7 @@ export type ClientConnectionEvent = {
   }
 }
 
+/** ClientConnectionOptions — documented for Open MAGO Kit API/type reference. */
 export type ClientConnectionOptions = {
   readonly reconnect?: (signal: AbortSignal) => Promise<OpenCodeClient>
   readonly onEvent: (event: OpenCodeEvent) => void
@@ -32,11 +41,14 @@ export type ClientConnectionOptions = {
 const connectTimeout = 2_000
 const reconnectDelay = 1_000
 const connectionHistoryLimit = 50
+/** defaultIdleTimeout — documented for Open MAGO Kit API/type reference. */
 export const defaultIdleTimeout = 45_000
 // Longer than one server keepalive interval: a stream that is silent this long when the page
 // returns to the foreground is probably half-open after the device slept.
+/** foregroundIdleThreshold — documented for Open MAGO Kit API/type reference. */
 export const foregroundIdleThreshold = 20_000
 
+/** createClientConnection — documented for Open MAGO Kit API/type reference. */
 export function createClientConnection(initialApi: OpenCodeClient, options: ClientConnectionOptions) {
   const abort = new AbortController()
   const history: ClientConnectionEvent[] = []

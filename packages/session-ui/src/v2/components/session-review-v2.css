@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/session-ui/src/v2/components/session-review-v2.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-component="session-review-v2"] {
   position: relative;
   display: flex;

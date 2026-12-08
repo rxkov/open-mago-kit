@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/worktree/strategies.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as WorktreeStrategies from "./strategies.js"
 
 import { Context, Effect, Layer } from "effect"
@@ -12,6 +18,7 @@ import { State } from "../state.js"
 import { WorktreeGit } from "./git.js"
 import { FSUtil } from "@opencode/util/fs-util"
 
+/** Strategy — documented for Open MAGO Kit API/type reference. */
 export interface Strategy {
   readonly id: Worktree.StrategyID
   readonly create: (input: {
@@ -23,11 +30,13 @@ export interface Strategy {
   readonly list: (directory: AbsolutePath) => Effect.Effect<readonly Worktree.ListEntry[], unknown>
 }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export interface Editor {
   readonly add: (strategy: Strategy) => void
   readonly configure: (settings: { readonly directory: AbsolutePath }) => void
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   readonly directory: AbsolutePath
   readonly get: () => {
@@ -37,6 +46,7 @@ export interface Interface extends State.Transformable<Editor> {
   }
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/WorktreeStrategies") {}
 
 const layer = Layer.effect(
@@ -67,6 +77,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

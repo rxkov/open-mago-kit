@@ -1,20 +1,33 @@
+/**
+ * @file packages/schema/src/schema.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DateTime, Option, Schema, SchemaGetter } from "effect"
 
+/** PositiveInt — documented for Open MAGO Kit API/type reference. */
 export const PositiveInt = Schema.Int.check(Schema.isGreaterThan(0))
+/** NonNegativeInt — documented for Open MAGO Kit API/type reference. */
 export const NonNegativeInt = Schema.Int.check(Schema.isGreaterThanOrEqualTo(0))
 
+/** RelativePath — documented for Open MAGO Kit API/type reference. */
 export const RelativePath = Schema.String.pipe(
   Schema.brand("RelativePath"),
   Schema.annotate({ identifier: "RelativePath" }),
 )
+/** RelativePath — documented for Open MAGO Kit API/type reference. */
 export type RelativePath = typeof RelativePath.Type
 
+/** AbsolutePath — documented for Open MAGO Kit API/type reference. */
 export const AbsolutePath = Schema.String.pipe(
   Schema.brand("AbsolutePath"),
   Schema.annotate({ identifier: "AbsolutePath" }),
 )
+/** AbsolutePath — documented for Open MAGO Kit API/type reference. */
 export type AbsolutePath = typeof AbsolutePath.Type
 
+/** optional — documented for Open MAGO Kit API/type reference. */
 export const optional = <S extends Schema.Top>(schema: S) =>
   Schema.optionalKey(schema).pipe(
     Schema.decodeTo(Schema.optional(Schema.toType(schema)), {
@@ -25,14 +38,17 @@ export const optional = <S extends Schema.Top>(schema: S) =>
 
 // Effect schemas expose `make` through prototype getters, so `Object.assign` cannot override it.
 // Defining the properties replaces a constructor as long as the schema's own `make` has not been read.
+/** withStatics — documented for Open MAGO Kit API/type reference. */
 export const withStatics = <S extends object, M extends Record<string, unknown>>(schema: S, methods: M): S & M =>
   Object.defineProperties(schema, Object.getOwnPropertyDescriptors(methods)) as S & M
 
+/** statics — documented for Open MAGO Kit API/type reference. */
 export const statics =
   <S extends object, M extends Record<string, unknown>>(methods: (schema: S) => M) =>
   (schema: S): S & M =>
     withStatics(schema, methods(schema))
 
+/** DateTimeUtcFromMillis — documented for Open MAGO Kit API/type reference. */
 export const DateTimeUtcFromMillis = Schema.Finite.pipe(
   Schema.decodeTo(Schema.DateTimeUtc, {
     decode: SchemaGetter.transform((value) => DateTime.makeUnsafe(value)),

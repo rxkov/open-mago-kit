@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/wsl/row-view.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { WslOpencodeCheck, WslServersState } from "./contract"
 
 /** A configured distro's settings row, from main's state alone. A server still starting can be updated or removed. */

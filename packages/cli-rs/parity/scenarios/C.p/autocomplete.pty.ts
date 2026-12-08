@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.p/autocomplete.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Typing filters with a match count, arrows navigate (and then typing shows dim), no matches, submit.
 import { definePty } from "../../pty/run"
 import { demo, press } from "./demo"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/plugin-toast.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { Route } from "@opencode/plugin/tui/context"
 import { createPluginContext, type Registry, type usePluginHost } from "../src/plugin/api"

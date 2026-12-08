@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_ioc_match.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from pathlib import Path
 
 from intel.ioc_match import load_indicators, match_iocs

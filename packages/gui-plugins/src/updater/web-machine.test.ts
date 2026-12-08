@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/updater/web-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   AUTO_CHECK_SPACING_MS,

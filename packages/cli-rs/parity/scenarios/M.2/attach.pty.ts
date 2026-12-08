@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.2/attach.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A pasted image path becomes an atomic `[Image 1]` part; Enter sends it as a file of the prompt.
 import { definePty } from "../../pty/run"
 import { config, leave, opened, server, statusMask } from "./fixture"

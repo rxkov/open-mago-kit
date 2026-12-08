@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Model } from "@opencode/schema/model"
 import { Location } from "@opencode/schema/location"
 import { Schema } from "effect"
@@ -12,6 +18,7 @@ const ListQuery = Schema.Struct({
   }),
 })
 
+/** ModelGroup — documented for Open MAGO Kit API/type reference. */
 export const ModelGroup = HttpApiGroup.make("server.model")
   .add(
     HttpApiEndpoint.get("model.list", "/api/model", {

@@ -1,6 +1,13 @@
+/**
+ * @file packages/patchmark/src/heal.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Streaming tail healing: close inline markers that are still open at the end of the block being written,
 // and hide markers that have nothing after them yet, so a half-written `**` never renders as `****` (a rule).
 
+/** TailHeal — documented for Open MAGO Kit API/type reference. */
 export interface TailHeal {
   /** Characters to remove from the end of the (right-trimmed) text */
   strip: number
@@ -232,6 +239,7 @@ export function computeTailHeal(input: string): TailHeal {
   return compose(heal, { strip, append })
 }
 
+/** applyTailHeal — documented for Open MAGO Kit API/type reference. */
 export function applyTailHeal(text: string, heal: TailHeal): string {
   if (heal.strip === 0 && heal.append === "") return text
   const end = rtrimLength(text)

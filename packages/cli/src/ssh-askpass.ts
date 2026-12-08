@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/ssh-askpass.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeSocket } from "@effect/platform-node"
 import { Effect, Schema, Stdio, Stream } from "effect"
 import { Socket } from "effect/socket"
@@ -7,6 +13,7 @@ const Port = Schema.NumberFromString.check(Schema.isInt(), Schema.isGreaterThan(
 
 // OpenSSH invokes the executable directly, including on Windows. Run outside
 // normal CLI observability so neither prompts nor responses enter its logs.
+/** askpass — documented for Open MAGO Kit API/type reference. */
 export const askpass = Effect.gen(function* () {
   const port = yield* Schema.decodeUnknownEffect(Port)(process.env.OPENCODE_SSH_ASKPASS_PORT)
   const stdio = yield* Stdio.Stdio

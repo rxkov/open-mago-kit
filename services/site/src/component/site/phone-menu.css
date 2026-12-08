@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/phone-menu.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The small-screen menu (phone-menu.tsx): the menu button and the sheet it opens. Shared by the
    site's top bar (site.tsx) and the 404 arcade (arcade/chrome.tsx), which renders without site.css. */
 [data-site] {

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/text-field.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TextField as Kobalte } from "@kobalte/core/text-field"
 import { createSignal, onCleanup, Show, splitProps, untrack } from "solid-js"
 import type { ComponentProps } from "solid-js"
@@ -15,6 +21,7 @@ import {
   type TextFieldCopyEvent,
 } from "./text-field-machine"
 
+/** TextFieldProps — documented for Open MAGO Kit API/type reference. */
 export interface TextFieldProps
   extends ComponentProps<typeof Kobalte.Input>,
     Partial<
@@ -41,6 +48,7 @@ export interface TextFieldProps
   multiline?: boolean
 }
 
+/** TextField — documented for Open MAGO Kit API/type reference. */
 export function TextField(props: TextFieldProps) {
   const i18n = useI18n()
 

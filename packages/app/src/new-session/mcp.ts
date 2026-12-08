@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/mcp.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo } from "solid-js"
 import { type McpControls, useMcpController, useMcpPool } from "@/providers/connect/mcp"
 import { isMcpToggling } from "@/providers/connect/mcp-machine"
@@ -8,6 +14,7 @@ import { useTabs } from "@/shell/tabs/tabs"
 import { showToast } from "@/shell/notifications/toast"
 import { useWorkspaceLocation } from "@/workspaces/location"
 
+/** createDraftMcpControls — documented for Open MAGO Kit API/type reference. */
 export function createDraftMcpControls(input: { draftID: string; worktree: () => string; preparing: () => boolean }) {
   const tabs = useTabs()
   const location = useWorkspaceLocation()
@@ -129,4 +136,5 @@ export function createDraftMcpControls(input: { draftID: string; worktree: () =>
   }
 }
 
+/** DraftMcpControls — documented for Open MAGO Kit API/type reference. */
 export type DraftMcpControls = ReturnType<typeof createDraftMcpControls>

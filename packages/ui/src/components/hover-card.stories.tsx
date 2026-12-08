@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/hover-card.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal } from "solid-js"
 import { HoverCard, type HoverCardProps } from "./hover-card"
 
@@ -64,8 +70,10 @@ function Card(props: CardArgs) {
   )
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = { render: Card }
 
+/** InlineMount — documented for Open MAGO Kit API/type reference. */
 export const InlineMount = {
   render: (props: CardArgs) => {
     const [mount, setMount] = createSignal<HTMLDivElement | undefined>(undefined)

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/legacy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Locale } from "~/lib/language"
 import { desktopAssets, updateApi } from "~/lib/download"
 
@@ -10,6 +16,7 @@ import { desktopAssets, updateApi } from "~/lib/download"
 
 type Legacy = { path: string; search: string; method: string; locale: Locale | null }
 
+/** legacyRedirect — documented for Open MAGO Kit API/type reference. */
 export function legacyRedirect(request: Legacy): Response | undefined {
   const read = request.method === "GET" || request.method === "HEAD"
 

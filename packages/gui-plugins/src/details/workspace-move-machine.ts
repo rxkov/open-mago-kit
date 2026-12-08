@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/workspace-move-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { containsDirectory, sameDirectory } from "@opencode/util/path"
 import { workspaceDirectories, type WorkspaceProject } from "./paths"
 
@@ -26,6 +32,7 @@ export type WorkspaceMoveFailure =
   /** The session started running, so moving it would pull its checkout away mid-run. */
   | { readonly type: "running" }
 
+/** WorkspaceMoveTarget — documented for Open MAGO Kit API/type reference. */
 export type WorkspaceMoveTarget =
   | { readonly type: "existing"; readonly directory: string }
   | { readonly type: "create"; readonly sourceDirectory: string }
@@ -82,6 +89,7 @@ export type RecoveryDialog =
   /** The user closed it while the action kept running; a late failure toasts instead. */
   | { readonly status: "dismissed" }
 
+/** WorkspaceMoveEvent — documented for Open MAGO Kit API/type reference. */
 export type WorkspaceMoveEvent =
   /** A workspace menu mounted or unmounted. */
   | { readonly type: "mounted" }
@@ -122,6 +130,7 @@ export type WorkspaceMoveEvent =
   | { readonly type: "session.moved"; readonly directory: string }
   | { readonly type: "disposed" }
 
+/** WorkspaceMoveEffect — documented for Open MAGO Kit API/type reference. */
 export type WorkspaceMoveEffect =
   /** Starts the list's controller and timeout, then lists the project's worktrees. */
   | { readonly type: "list-worktrees"; readonly attempt: number; readonly projectID: string; readonly timeoutMs: number }
@@ -159,6 +168,7 @@ export type WorkspaceMoveEffect =
   /** Reports a failure no dialog shows: a move into an existing worktree, or one the user stopped watching. */
   | { readonly type: "toast"; readonly kind: "move" | "remove"; readonly reason: WorkspaceMoveFailure }
 
+/** WorkspaceMoveTransition — documented for Open MAGO Kit API/type reference. */
 export type WorkspaceMoveTransition = {
   readonly state: WorkspaceMoveState
   readonly effects: readonly WorkspaceMoveEffect[]
@@ -177,6 +187,7 @@ type Live = Exclude<WorkspaceMoveState, { status: "disposed" }>
 
 type Step = Exclude<WorkspaceMoveEvent, { type: "disposed" }>
 
+/** transitionWorkspaceMove — documented for Open MAGO Kit API/type reference. */
 export function transitionWorkspaceMove(state: WorkspaceMoveState, event: WorkspaceMoveEvent): WorkspaceMoveTransition {
   if (state.status === "disposed") return { state, effects: NONE }
 
@@ -210,6 +221,7 @@ export type WorkspaceMenuView = {
   readonly workspaces: readonly string[]
 }
 
+/** workspaceMenuView — documented for Open MAGO Kit API/type reference. */
 export function workspaceMenuView(
   state: WorkspaceMoveState,
   directory: string,

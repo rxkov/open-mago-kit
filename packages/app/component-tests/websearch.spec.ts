@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/websearch.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story("enables Any only after confirmation and supports resetting the preview", async ({ mount }) => {

@@ -1,11 +1,20 @@
+/**
+ * @file packages/app/src/shell/titlebar/route-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ServerConnection } from "@/runtime/server/registry"
 import type { LayoutRoute } from "@/shell/state/layout"
 import { tabKey, type SessionTab, type Tab } from "@/shell/tabs/tabs"
 
+/** RouteSession — documented for Open MAGO Kit API/type reference. */
 export type RouteSession = { readonly id: string; readonly parentID?: string }
 
+/** RouteTarget — documented for Open MAGO Kit API/type reference. */
 export type RouteTarget = { readonly server: ServerConnection.Key; readonly sessionID: string }
 
+/** RouteTabSnapshot — documented for Open MAGO Kit API/type reference. */
 export type RouteTabSnapshot = {
   readonly route: LayoutRoute
   readonly ready: boolean
@@ -24,12 +33,15 @@ export type RouteTabSnapshot = {
 
 // Where the routed session stands in the tab strip. `closed` means its tab closed while the route still showed it; it
 // is not added again until the route changes.
+/** RouteTabPresence — documented for Open MAGO Kit API/type reference. */
 export type RouteTabPresence = "shown" | "adding" | "missing" | "closed"
 
 // The lookup that refreshes the routed session and finds its root. `held` waits for the server, or for a pending
 // promotion to settle.
+/** RouteLookup — documented for Open MAGO Kit API/type reference. */
 export type RouteLookup = "held" | "resolving" | "resolved" | "failed"
 
+/** RouteTabState — documented for Open MAGO Kit API/type reference. */
 export type RouteTabState =
   | { readonly status: "idle"; readonly attempt: number }
   | {
@@ -41,6 +53,7 @@ export type RouteTabState =
     }
   | { readonly status: "disposed" }
 
+/** RouteTabEvent — documented for Open MAGO Kit API/type reference. */
 export type RouteTabEvent =
   | { readonly type: "sync"; readonly snapshot: RouteTabSnapshot }
   | {
@@ -52,6 +65,7 @@ export type RouteTabEvent =
   | { readonly type: "resolve.failed"; readonly attempt: number; readonly target: RouteTarget }
   | { readonly type: "dispose" }
 
+/** RouteTabEffect — documented for Open MAGO Kit API/type reference. */
 export type RouteTabEffect =
   | { readonly type: "session.resolve"; readonly attempt: number; readonly target: RouteTarget }
   | { readonly type: "attempt.abort"; readonly attempt: number }
@@ -59,6 +73,7 @@ export type RouteTabEffect =
   | { readonly type: "tab.route"; readonly tab: SessionTab; readonly sessionID: string; readonly parentID?: string }
   | { readonly type: "tab.remember"; readonly tab: Tab }
 
+/** RouteTabTransition — documented for Open MAGO Kit API/type reference. */
 export type RouteTabTransition = {
   readonly state: RouteTabState
   readonly effects: readonly RouteTabEffect[]
@@ -66,10 +81,12 @@ export type RouteTabTransition = {
 
 type SessionState = Extract<RouteTabState, { status: "session" }>
 
+/** INITIAL_ROUTE_TAB_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_ROUTE_TAB_STATE: RouteTabState = Object.freeze({ status: "idle", attempt: 0 })
 
 const DISPOSED_ROUTE_TAB_STATE: RouteTabState = Object.freeze({ status: "disposed" })
 
+/** transitionRouteTab — documented for Open MAGO Kit API/type reference. */
 export function transitionRouteTab(state: RouteTabState, event: RouteTabEvent): RouteTabTransition {
   if (state.status === "disposed") return unchanged(state)
 

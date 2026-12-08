@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/fs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { FileSystem } from "@opencode/schema/filesystem"
 import { Location } from "@opencode/schema/location"
 import { PositiveInt } from "@opencode/schema/schema"
@@ -32,6 +38,7 @@ const FindQuery = Schema.Struct({
   limit: Schema.NumberFromString.pipe(Schema.decodeTo(PositiveInt), Schema.optional),
 })
 
+/** FileSystemGroup — documented for Open MAGO Kit API/type reference. */
 export const FileSystemGroup = HttpApiGroup.make("server.fs")
   .add(
     HttpApiEndpoint.get("fs.read", "/api/fs/read/*", {

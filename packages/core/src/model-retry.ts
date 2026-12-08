@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/model-retry.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ModelRetry from "./model-retry.js"
 
 import { AIError, isRetryable } from "@opencode/ai/effect"
@@ -41,6 +47,7 @@ const schedule = Schedule.max([
 // exponential from 2s capped at 30s per gap, for up to an hour after the first one. A refused connection is left out:
 // something answered, so it is the server's state.
 const UNREACHABLE_CODES = new Set(["ENOTFOUND", "EAI_AGAIN", "ENETUNREACH", "EHOSTUNREACH", "ENETDOWN"])
+/** UNREACHABLE_WINDOW — documented for Open MAGO Kit API/type reference. */
 export const UNREACHABLE_WINDOW = Duration.hours(1)
 const UNREACHABLE_GAP_MAX = 30_000
 
@@ -64,6 +71,7 @@ const unreachableSchedule = Schedule.max([
 // dead provider hold a call for most of an hour. Cap those attempts well below it.
 const MAX_TIMEOUT_RETRIES = 3
 
+/** policy — documented for Open MAGO Kit API/type reference. */
 export const policy = Effect.gen(function* () {
   const step = yield* Schedule.toStep(schedule)
   const unreachable = yield* Schedule.toStep(unreachableSchedule)

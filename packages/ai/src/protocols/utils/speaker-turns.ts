@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/utils/speaker-turns.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Split an ordered token list into runs of consecutive tokens with the same speaker. */
 export const group = <Item>(items: ReadonlyArray<Item>, speaker: (item: Item) => unknown) =>
   items.reduce<Array<Array<Item>>>((turns, item) => {

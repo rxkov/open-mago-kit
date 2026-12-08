@@ -1,7 +1,14 @@
+/**
+ * @file packages/data/app/src/share/spectrum.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The levels of a soundtrack, for the share card's dot equaliser: the track's spectrum at 30 frames a second in
 // `bands` log-spaced bands from bass to treble, each scaled 0 to 1 against its own loudest moment. Decoded and
 // measured once per track in the browser, so the preview and the exported video draw the same frames.
 
+/** Spectrum — documented for Open MAGO Kit API/type reference. */
 export type Spectrum = { fps: number; bands: number; frames: Float32Array[] }
 
 const fps = 30
@@ -9,6 +16,7 @@ const bands = 48
 const size = 2048
 const cache = new Map<string, Promise<Spectrum>>()
 
+/** loadSpectrum — documented for Open MAGO Kit API/type reference. */
 export function loadSpectrum(url: string) {
   const known = cache.get(url)
   if (known) return known

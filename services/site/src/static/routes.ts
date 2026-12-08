@@ -1,4 +1,10 @@
 /**
+ * @file services/site/src/static/routes.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * The pages the Worker renders as plain HTML, without hydration (src/static/render.tsx): their own
  * small script drives them (src/client/entry.ts), and links to them load the whole page. Each is a
  * page route's path in SolidStart's form (`:tag` for a parameter). Any other address that no API

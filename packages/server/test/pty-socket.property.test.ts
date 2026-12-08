@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/pty-socket.property.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Cause, Effect, Fiber, Queue } from "effect"
 import { Socket } from "effect/socket"

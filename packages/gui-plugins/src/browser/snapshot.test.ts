@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/snapshot.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { Protocol } from "devtools-protocol"
 import { accessibilitySnapshot } from "./snapshot"

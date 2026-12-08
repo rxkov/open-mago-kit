@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/share/share.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./share.css"
 import { batch, createEffect, createMemo, createSignal, For, on, onCleanup, onMount, Show, type JSX } from "solid-js"
 import {
@@ -27,6 +33,7 @@ import { ShareCalendar, shareDayLabel, shareRangeLabel } from "./calendar"
 
 // `view` is the range the section showed, so an embed of it can show the same. `variant` makes the card again for a
 // focus, for the editor's Date and Lead rows (share/sections.ts).
+/** ShareDraft — documented for Open MAGO Kit API/type reference. */
 export type ShareDraft = Omit<ShareCard, "updatedAt" | "url"> & {
   view?: ShareView
   variant?: (focus: ShareFocus) => ShareDraft | undefined

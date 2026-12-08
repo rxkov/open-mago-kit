@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/local.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { define } from "@opencode/plugin/effect/plugin"
 import type { Entry } from "@opencode/schema/config"
 import { Duration, Effect, FiberSet, Option, Schedule, type Schema, Semaphore, Stream } from "effect"
@@ -11,6 +17,7 @@ import { foldSettings } from "./configured.js"
 import { activeCredential } from "./credential-settings.js"
 import { ProviderRefresh } from "./refresh.js"
 
+/** LocalModel — documented for Open MAGO Kit API/type reference. */
 export type LocalModel = {
   readonly id: string
   readonly name?: string
@@ -26,8 +33,10 @@ export type LocalModel = {
 // only delays when the models appear.
 const requestTimeout = "15 seconds"
 
+/** LocalDiscoveryClient — documented for Open MAGO Kit API/type reference. */
 export type LocalDiscoveryClient = ReturnType<typeof createClient>
 
+/** createLocalProviderPlugin — documented for Open MAGO Kit API/type reference. */
 export function createLocalProviderPlugin<Discovered>(input: {
   readonly id: string
   readonly providerID: string

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/claude/io.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ClaudeIO from "./io.js"
 
 import type { Options } from "@anthropic-ai/claude-agent-sdk"
@@ -8,6 +14,7 @@ import { ClaudeFork } from "./fork.js"
 import { ClaudeSDK } from "./sdk.js"
 
 // Everything that reaches outside opencode. Tests swap it for a fake `claude`.
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   // Undefined uses the SDK's own spawn
   readonly spawn?: Options["spawnClaudeCodeProcess"]
@@ -19,6 +26,7 @@ export interface Interface {
   readonly remove: (sessionID: string, configDir?: string) => Promise<void>
 }
 
+/** real — documented for Open MAGO Kit API/type reference. */
 export const real: Interface = {
   which: () => process.env.OPENCODE_CLAUDE_PATH || which("claude") || undefined,
   env: () => process.env,
@@ -52,6 +60,7 @@ export const real: Interface = {
 
 class WorkerUnavailableError extends Error {}
 
+/** helpers — documented for Open MAGO Kit API/type reference. */
 export const helpers = {
   fork: ClaudeFork.create,
   remove: async (sessionID: string) => {

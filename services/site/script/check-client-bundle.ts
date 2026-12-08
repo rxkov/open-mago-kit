@@ -1,3 +1,9 @@
+/**
+ * @file services/site/script/check-client-bundle.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Fails the build when a development tool reaches the browser bundle: Settings (settings-panel.tsx),
 // Design mode (design-mode.tsx, design-overlay.tsx) or the device preview (device-preview.tsx,
 // device-preview-panel.tsx). They load only on the development server, through loaders a production

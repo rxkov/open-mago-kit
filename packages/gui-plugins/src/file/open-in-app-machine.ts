@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/open-in-app-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { OpenApp } from "./apps"
 
 /** How long one app's installed check may run before it is dropped and retried on the next demand. */
@@ -19,6 +25,7 @@ export type OpenInAppLaunch =
   | { readonly status: "idle" }
   | { readonly status: "launching"; readonly attempt: number; readonly app: OpenApp }
 
+/** OpenInAppState — documented for Open MAGO Kit API/type reference. */
 export type OpenInAppState =
   | {
       readonly status: "active"
@@ -30,6 +37,7 @@ export type OpenInAppState =
     }
   | { readonly status: "disposed" }
 
+/** OpenInAppEvent — documented for Open MAGO Kit API/type reference. */
 export type OpenInAppEvent =
   /** A control lists the OS's apps; checks the ones not checked or being checked. */
   | { readonly type: "apps.requested"; readonly openWith: readonly string[] }
@@ -49,6 +57,7 @@ export type OpenInAppEvent =
   | { readonly type: "launch.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** OpenInAppEffect — documented for Open MAGO Kit API/type reference. */
 export type OpenInAppEffect =
   | { readonly type: "check-app"; readonly attempt: number; readonly openWith: string; readonly timeoutMs: number }
   | {
@@ -62,6 +71,7 @@ export type OpenInAppEffect =
   | { readonly type: "clear-timer"; readonly attempt: number }
   | { readonly type: "toast-failed"; readonly error: string }
 
+/** OpenInAppTransition — documented for Open MAGO Kit API/type reference. */
 export type OpenInAppTransition = {
   readonly state: OpenInAppState
   readonly effects: readonly OpenInAppEffect[]
@@ -71,10 +81,12 @@ type Active = Extract<OpenInAppState, { status: "active" }>
 
 const NONE: readonly OpenInAppEffect[] = []
 
+/** createOpenInAppState — documented for Open MAGO Kit API/type reference. */
 export function createOpenInAppState(): OpenInAppState {
   return { status: "active", issued: 0, apps: {}, launch: { status: "idle" } }
 }
 
+/** transitionOpenInApp — documented for Open MAGO Kit API/type reference. */
 export function transitionOpenInApp(state: OpenInAppState, event: OpenInAppEvent): OpenInAppTransition {
   if (state.status === "disposed") return unchanged(state)
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/storybook/fixtures.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const diff = {
   before: {
     name: "src/greet.ts",
@@ -16,12 +22,14 @@ export const diff = {
   },
 }
 
+/** code — documented for Open MAGO Kit API/type reference. */
 export const code = {
   name: "src/calc.ts",
   contents: `export function sum(values: number[]) {
   return values.reduce((total, value) => total + value, 0)
 }
 
+/** average — documented for Open MAGO Kit API/type reference. */
 export function average(values: number[]) {
   if (values.length === 0) return 0
   return sum(values) / values.length
@@ -29,6 +37,7 @@ export function average(values: number[]) {
 `,
 }
 
+/** markdown — documented for Open MAGO Kit API/type reference. */
 export const markdown = [
   "# Markdown",
   "",
@@ -45,6 +54,7 @@ export const markdown = [
   "More at https://example.com/docs",
 ].join("\n")
 
+/** changes — documented for Open MAGO Kit API/type reference. */
 export const changes = {
   additions: 18,
   deletions: 6,

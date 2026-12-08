@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/solid.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { JSX } from "solid-js"
 import { createRoot } from "solid-js"
 import { insert, render } from "solid-js/web"

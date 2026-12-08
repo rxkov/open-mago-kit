@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/openai-freeform.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { LLMEvent, ToolDefinition } from "../src/effect.js"
 import { OpenAIFreeform } from "../src/protocols/openai-freeform.js"

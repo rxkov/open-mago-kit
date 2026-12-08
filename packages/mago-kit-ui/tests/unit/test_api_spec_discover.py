@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_api_spec_discover.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.api_spec_discover import discover_api_specs
 
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/plugin/reference.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigReferencePlugin from "./reference.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -12,6 +18,7 @@ import { Global } from "@opencode/util/global"
 import { Location } from "../../location.js"
 import { ConfigEntryObserver } from "./entry-observer.js"
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.config.reference",
   effect: Effect.fn(function* (ctx) {

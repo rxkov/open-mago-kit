@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/script/verify-bundles.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "node:path"
 import { Script, SourceTextModule } from "node:vm"
 
@@ -5,6 +11,7 @@ const targets = ["main", "preload"] as const
 
 // Parses every built main and preload bundle without executing it, catching syntax and early
 // redeclaration errors even in chunks that the app loads lazily at runtime.
+/** verifyBundles — documented for Open MAGO Kit API/type reference. */
 export async function verifyBundles(outDir: string) {
   const glob = new Bun.Glob("**/*.{js,cjs,mjs}")
   const failures: string[] = []

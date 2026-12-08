@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.4/raw-text-body.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `api put /api/thing -d text -H content-type:text/plain`: the caller's content type stays, and a reply that
 // ends with a newline is printed as it is.
 import { defineCli } from "../../cli/run"

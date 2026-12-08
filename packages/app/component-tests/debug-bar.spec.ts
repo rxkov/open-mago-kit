@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/component-tests/debug-bar.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, sourceURL, story } from "../../stories/playwright/story"
 
 const modules = {

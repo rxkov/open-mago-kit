@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/page-settings.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, For, Match, onCleanup, onMount, Show, Switch } from "solid-js"
 import { Chevron } from "./icons"
 import { selectLogoLabel } from "./design-mode"

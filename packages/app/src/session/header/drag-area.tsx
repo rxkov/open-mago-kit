@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/header/drag-area.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, onCleanup, Show } from "solid-js"
 import type { Platform } from "@/runtime/platform/platform"
 

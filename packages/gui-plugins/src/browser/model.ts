@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { FileVerificationError } from "./file-verification"
 import { builtinContext } from "@opencode/plugin/gui/builtin"
 import { FileSource } from "../file/contract"
@@ -107,10 +113,12 @@ type PaneHandle = {
   focused: () => void
 }
 
+/** Model — documented for Open MAGO Kit API/type reference. */
 export type Model = ReturnType<typeof createModel>
 
 // Attachments belong to the shell session tab, not the session route: native pages and the agent's
 // browser survive visiting Settings or another tab and close when the session tab does.
+/** createModel — documented for Open MAGO Kit API/type reference. */
 export function createModel(ctx: SetupContext<typeof definition>) {
   const sessions = ctx.sessions
   const layout = ctx.layout

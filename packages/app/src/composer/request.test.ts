@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/request.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Skill } from "@opencode/schema/skill"
 import { Session } from "@opencode/schema/session"

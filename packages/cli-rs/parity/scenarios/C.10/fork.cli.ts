@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/fork.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `-s ses_old --fork --archived --format json`: the session is forked, and the fork archived.
 import { defineCli } from "../../cli/run"
 import { server, session, textStep } from "./fixture"

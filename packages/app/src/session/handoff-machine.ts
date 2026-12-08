@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/handoff-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ModelRef, SessionMessageUser } from "@opencode/client/promise"
 
 /** How long a connected stream may lag a settled send before the client syncs instead of waiting for its echo. */
@@ -11,6 +17,7 @@ export const HANDOFF_SYNC_TIMEOUT_MS = 10_000
 
 // A submitted prompt the timeline shows before the server admits it, with the agent and model it was sent with. A
 // prompt held for its Location's agents and models has no selection yet.
+/** SessionMessageHandoff — documented for Open MAGO Kit API/type reference. */
 export type SessionMessageHandoff = {
   readonly message: SessionMessageUser
   readonly selection?: { readonly agent: string; readonly model: ModelRef }
@@ -30,6 +37,7 @@ export type HeldSessionHandoff = {
   readonly handoff: SessionMessageHandoff
 }
 
+/** SessionHandoffState — documented for Open MAGO Kit API/type reference. */
 export type SessionHandoffState =
   | {
       readonly status: "active"
@@ -40,6 +48,7 @@ export type SessionHandoffState =
     }
   | { readonly status: "disposed" }
 
+/** SessionHandoffEvent — documented for Open MAGO Kit API/type reference. */
 export type SessionHandoffEvent =
   | { readonly type: "handoff.set"; readonly sessionID: string; readonly handoff: SessionMessageHandoff }
   | { readonly type: "handoff.held"; readonly sessionID: string; readonly handoff: SessionMessageHandoff }
@@ -54,8 +63,10 @@ export type SessionHandoffEvent =
   | { readonly type: "sync.timed-out"; readonly sessionID: string; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** SessionHandoffTimer — documented for Open MAGO Kit API/type reference. */
 export type SessionHandoffTimer = "sending" | "echo" | "sync"
 
+/** SessionHandoffEffect — documented for Open MAGO Kit API/type reference. */
 export type SessionHandoffEffect =
   | {
       readonly type: "timer.set"
@@ -68,16 +79,19 @@ export type SessionHandoffEffect =
   | { readonly type: "timer.cancel-all" }
   | { readonly type: "sync"; readonly sessionID: string; readonly attempt: number }
 
+/** SessionHandoffTransition — documented for Open MAGO Kit API/type reference. */
 export type SessionHandoffTransition = {
   readonly state: SessionHandoffState
   readonly effects: readonly SessionHandoffEffect[]
 }
 
 // A factory rather than a shared constant, so no two drivers ever hold the same state object.
+/** createSessionHandoffState — documented for Open MAGO Kit API/type reference. */
 export function createSessionHandoffState(connected = true): SessionHandoffState {
   return { status: "active", connected, issued: 0, entries: {} }
 }
 
+/** transitionSessionHandoff — documented for Open MAGO Kit API/type reference. */
 export function transitionSessionHandoff(
   state: SessionHandoffState,
   event: SessionHandoffEvent,
@@ -176,6 +190,7 @@ export function transitionSessionHandoff(
   return { state: { ...state, entries: without(state.entries, event.sessionID) }, effects: [] }
 }
 
+/** selectSessionHandoff — documented for Open MAGO Kit API/type reference. */
 export function selectSessionHandoff(state: SessionHandoffState, sessionID: string | undefined) {
   if (state.status !== "active" || !sessionID) return undefined
 

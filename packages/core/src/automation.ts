@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/automation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Automation from "./automation.js"
 
 import { randomUUID } from "node:crypto"
@@ -66,8 +72,10 @@ import { SessionInboxTable } from "./session/sql.js"
 import { SubagentDepth } from "./session/subagent-depth.js"
 import { ShellResult } from "./shell/result.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Action, ActionInput, CreateInput, ID, Info, Outcome, Request, Status, Target, Trigger }
 
+/** NotFoundError — documented for Open MAGO Kit API/type reference. */
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()("Automation.NotFoundError", {
   automationID: ID,
 }) {
@@ -76,6 +84,7 @@ export class NotFoundError extends Schema.TaggedError<NotFoundError>()("Automati
   }
 }
 
+/** InvalidError — documented for Open MAGO Kit API/type reference. */
 export class InvalidError extends Schema.TaggedError<InvalidError>()("Automation.InvalidError", {
   reason: Schema.String,
 }) {
@@ -84,12 +93,14 @@ export class InvalidError extends Schema.TaggedError<InvalidError>()("Automation
   }
 }
 
+/** DisabledError — documented for Open MAGO Kit API/type reference. */
 export class DisabledError extends Schema.TaggedError<DisabledError>()("Automation.DisabledError", {}) {
   override get message() {
     return "Automations are disabled. Set automations to true in config to enable them."
   }
 }
 
+/** ListInput — documented for Open MAGO Kit API/type reference. */
 export interface ListInput {
   readonly sessionID?: SessionSchema.ID
   readonly projectID?: ProjectID
@@ -97,6 +108,7 @@ export interface ListInput {
   readonly directory?: string
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly create: (
     input: CreateInput,
@@ -125,6 +137,7 @@ export interface Interface {
   readonly run: Effect.Effect<never>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Automation") {}
 
 type Row = typeof AutomationTable.$inferSelect
@@ -1277,6 +1290,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node: LayerNode.Provider<Service, never, typeof Node.tags.values.global> = makeGlobalNode({
   service: Service,
   layer,

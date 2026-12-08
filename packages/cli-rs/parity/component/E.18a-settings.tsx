@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/E.18a-settings.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixtures for the settings and experiments dialogs (packages/tui/src/component/dialog-config.tsx,
 // dialog-experiments.tsx): crates/tui/tests/all/settings.rs. The harness has no config service, so a changed value is

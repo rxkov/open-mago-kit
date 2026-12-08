@@ -1,7 +1,14 @@
+/**
+ * @file packages/cli/src/heap.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Global } from "@opencode/util/global"
 import { HeapSnapshot } from "@opencode/util/heap-snapshot"
 import { Effect, Queue } from "effect"
 
+/** listen — documented for Open MAGO Kit API/type reference. */
 export const listen = Effect.gen(function* () {
   const global = yield* Global.Service
   if (process.platform === "win32") return

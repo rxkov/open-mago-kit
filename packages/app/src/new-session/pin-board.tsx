@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/pin-board.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, onCleanup, onMount } from "solid-js"
 import { createQuads, type Quads, type Rgba } from "./pin-quads"
 import { PinSound } from "./pin-sound"
@@ -51,6 +57,7 @@ const GRID = (() => {
   )
 })()
 
+/** PinEntrance — documented for Open MAGO Kit API/type reference. */
 export type PinEntrance = "sweep" | "chain"
 
 /** Lets the brick breaker treat the pins as bricks. Coordinates are relative to the new session panel. */

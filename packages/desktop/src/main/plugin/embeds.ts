@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/plugin/embeds.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { randomUUID } from "node:crypto"
 import { BaseWindow, ImageView, screen, View, type BrowserWindow, type WebContentsView } from "electron"
 import type { Embed } from "@opencode/plugin/gui/main"

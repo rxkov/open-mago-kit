@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/google-interactions-video.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import type { HttpClientResponse } from "effect/http"
 import { Media } from "../media.js"
@@ -15,7 +21,9 @@ const route = MediaProtocol.identity({
   name: "Google Interactions Video",
   provider: "google",
 })
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = GoogleInteractions.DEFAULT_BASE_URL
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/interactions"
 
 // ---------------------------------------------------------------------------
@@ -42,6 +50,7 @@ export type GoogleVideoOptions = {
   }
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = VideoRequest<VideoModel<GoogleVideoOptions>>
 
 // ---------------------------------------------------------------------------
@@ -50,6 +59,7 @@ export type Request = VideoRequest<VideoModel<GoogleVideoOptions>>
 
 /** The provider's job ID; it is all a later status, result or cancel call needs. */
 export const Token = Schema.String
+/** Token — documented for Open MAGO Kit API/type reference. */
 export type Token = Schema.Schema.Type<typeof Token>
 
 const Content = Schema.Struct({
@@ -247,6 +257,7 @@ const decodeResult = Effect.fn("GoogleInteractionsVideo.decodeResult")(function*
 
 const interactionPath = (token: Token) => `${PATH}/${encodeURIComponent(token)}`
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = MediaProtocol.queued<Request, VideoResponse, Token>(route, {
   token: Token,
   start: { body: { from: fromRequest }, decode: decodeStart },
@@ -255,9 +266,11 @@ export const protocol = MediaProtocol.queued<Request, VideoResponse, Token>(rout
   cancel: { method: "POST", path: (token) => `${interactionPath(token)}/cancel` },
 })
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = (input: MediaRoute.ModelInput) =>
   VideoModel.fromRoute<GoogleVideoOptions>({ protocol, baseURL: DEFAULT_BASE_URL, path: PATH }, input)
 
+/** GoogleInteractionsVideo — documented for Open MAGO Kit API/type reference. */
 export const GoogleInteractionsVideo = {
   protocol,
   model,

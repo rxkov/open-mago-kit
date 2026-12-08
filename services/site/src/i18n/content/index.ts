@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/i18n/content/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo } from "solid-js"
 import { useLanguage } from "~/context/language"
 import type { Locale } from "~/lib/language"
@@ -5,7 +11,9 @@ import { contentArea } from "~/i18n"
 import type { Content } from "./source"
 import { itemIds, keyedList, structuralPaths, type Overlay } from "./paths"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { Content, ContentOverlay } from "./source"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { loadLanguage, loadSlice } from "~/i18n"
 
 // Each language's page copy loads with its dictionary (i18n/index.ts), by area (products, brand, …),

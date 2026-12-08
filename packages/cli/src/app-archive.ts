@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/app-archive.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 
 // The web UI the CLI serves, embedded as one binary file: a little-endian u32 byte length of a JSON index, the index of
@@ -8,6 +14,7 @@ const decodeIndex = Schema.decodeUnknownSync(
   Schema.fromJsonString(Schema.Record(Schema.String, Schema.Tuple([Schema.Number, Schema.Number]))),
 )
 
+/** encode — documented for Open MAGO Kit API/type reference. */
 export function encode(entries: ReadonlyArray<readonly [string, Uint8Array]>) {
   const offsets = entries.reduce<{ at: number; index: Record<string, [number, number]> }>(
     (state, [key, body]) => {

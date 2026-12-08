@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/selector.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function fakeSelectorSdk(calls: string[]) {
   const make = (method: string) => (id: string) => {
     calls.push(`${method}:${id}`)

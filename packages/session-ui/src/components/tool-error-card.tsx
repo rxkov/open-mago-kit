@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/tool-error-card.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type ComponentProps, createMemo, onMount, Show, splitProps } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Card, CardDescription } from "@opencode/ui/card"
@@ -9,6 +15,7 @@ import { useI18n } from "@opencode/ui/context/i18n"
 import { createCopyFeedback } from "./copy"
 import { createDisclosure } from "./disclosure"
 
+/** ToolErrorCardProps — documented for Open MAGO Kit API/type reference. */
 export interface ToolErrorCardProps extends Omit<ComponentProps<typeof Card>, "children" | "variant"> {
   tool: string
   error: string
@@ -21,6 +28,7 @@ export interface ToolErrorCardProps extends Omit<ComponentProps<typeof Card>, "c
   onSubtitleClick?: (event: MouseEvent) => void
 }
 
+/** ToolErrorCard — documented for Open MAGO Kit API/type reference. */
 export function ToolErrorCard(props: ToolErrorCardProps) {
   const i18n = useI18n()
 

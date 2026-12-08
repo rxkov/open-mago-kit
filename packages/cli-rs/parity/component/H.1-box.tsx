@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/H.1-box.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixture of plain OpenTUI elements with explicit colors, the cross-language check of the harness:
 // crates/parity/tests/component.rs draws the same box with opentui-rust and expects equal cells.

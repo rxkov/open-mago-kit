@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/notifications.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/plugin/tui"
 import type { AttentionSoundName } from "@opencode/plugin/tui/context"
 

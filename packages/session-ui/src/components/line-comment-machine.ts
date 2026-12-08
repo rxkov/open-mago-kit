@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/line-comment-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SelectedLineRange } from "@pierre/diffs"
 import { cloneSelectedLineRange } from "../pierre/selection-bridge"
 
@@ -9,6 +15,7 @@ export type LineCommentMode =
   | { readonly status: "viewing"; readonly id: string; readonly range: SelectedLineRange }
   | { readonly status: "editing"; readonly id: string; readonly range: SelectedLineRange; readonly text: string }
 
+/** LineCommentEvent — documented for Open MAGO Kit API/type reference. */
 export type LineCommentEvent =
   | { readonly type: "line.selected"; readonly range: SelectedLineRange | null }
   | { readonly type: "line.selection-ended"; readonly range: SelectedLineRange | null }
@@ -27,6 +34,7 @@ export type LineCommentEvent =
   | { readonly type: "passive.cleared" }
   | { readonly type: "reset" }
 
+/** LineCommentEffect — documented for Open MAGO Kit API/type reference. */
 export type LineCommentEffect =
   | { readonly type: "sync-selected"; readonly range: SelectedLineRange | null }
   | {
@@ -44,6 +52,7 @@ export type LineCommentEffect =
     }
   | { readonly type: "delete-comment"; readonly id: string }
 
+/** LineCommentTransition — documented for Open MAGO Kit API/type reference. */
 export type LineCommentTransition = {
   readonly state: LineCommentMode
   readonly effects: readonly LineCommentEffect[]
@@ -54,12 +63,15 @@ export type ReviewCommentModes = Readonly<Record<string, ActiveLineCommentMode>>
 
 type ActiveLineCommentMode = Exclude<LineCommentMode, { status: "idle" }>
 
+/** IDLE_LINE_COMMENT_MODE — documented for Open MAGO Kit API/type reference. */
 export const IDLE_LINE_COMMENT_MODE: LineCommentMode = Object.freeze({ status: "idle" })
 
+/** EMPTY_REVIEW_COMMENT_MODES — documented for Open MAGO Kit API/type reference. */
 export const EMPTY_REVIEW_COMMENT_MODES: ReviewCommentModes = Object.freeze({})
 
 const NO_EFFECTS: readonly LineCommentEffect[] = Object.freeze([])
 
+/** transitionLineComment — documented for Open MAGO Kit API/type reference. */
 export function transitionLineComment(state: LineCommentMode, event: LineCommentEvent): LineCommentTransition {
   switch (event.type) {
     case "line.selected":
@@ -190,6 +202,7 @@ export function transitionReviewCommentModes(modes: ReviewCommentModes, file: st
   }
 }
 
+/** viewLineComment — documented for Open MAGO Kit API/type reference. */
 export function viewLineComment(state: LineCommentMode) {
   return {
     selected: state.status === "idle" ? null : state.range,
@@ -199,6 +212,7 @@ export function viewLineComment(state: LineCommentMode) {
   }
 }
 
+/** viewCommentItem — documented for Open MAGO Kit API/type reference. */
 export function viewCommentItem(state: LineCommentMode, id: string) {
   const editing = state.status === "editing" && state.id === id
 
@@ -209,6 +223,7 @@ export function viewCommentItem(state: LineCommentMode, id: string) {
   }
 }
 
+/** reviewFileCommentMode — documented for Open MAGO Kit API/type reference. */
 export function reviewFileCommentMode(modes: ReviewCommentModes, file: string): LineCommentMode {
   return modes[file] ?? IDLE_LINE_COMMENT_MODE
 }

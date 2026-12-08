@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/agent-rules-button.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./agent-rules-button.css"
 import { createSignal, onCleanup } from "solid-js"
 import { designCopy } from "./design-copy"

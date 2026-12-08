@@ -1,6 +1,13 @@
+/**
+ * @file packages/server/src/middleware/authorization.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ServerAuth } from "../auth"
 import { UnauthorizedError } from "@opencode/protocol/errors"
 import { Authorization } from "@opencode/protocol/middleware/authorization"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Authorization } from "@opencode/protocol/middleware/authorization"
 import { PTY_CONNECT_PATH, PTY_CONNECT_TICKET_QUERY } from "@opencode/protocol/groups/pty"
 import { PERSISTENT_PTY_CONNECT_PATH } from "@opencode/protocol/groups/persistent-pty"
@@ -51,6 +58,7 @@ function challengeRequest(request: HttpServerRequest.HttpServerRequest) {
 }
 
 // Matches what the Authorization middleware encodes, for requests rejected before the HttpApi runs.
+/** unauthorizedResponse — documented for Open MAGO Kit API/type reference. */
 export function unauthorizedResponse(request: HttpServerRequest.HttpServerRequest) {
   return HttpServerResponse.jsonUnsafe(
     { _tag: "UnauthorizedError", message: UNAUTHORIZED_MESSAGE },
@@ -58,6 +66,7 @@ export function unauthorizedResponse(request: HttpServerRequest.HttpServerReques
   )
 }
 
+/** authorizedRequest — documented for Open MAGO Kit API/type reference. */
 export function authorizedRequest(request: HttpServerRequest.HttpServerRequest, config: ServerAuth.Info) {
   return credentialFromRequest(request).pipe(
     Effect.map((credential) => ServerAuth.authorized(credential, config) || authorizedSessionCookie(request, config)),
@@ -73,6 +82,7 @@ function authorizedSessionCookie(request: HttpServerRequest.HttpServerRequest, c
   return ServerAuth.verifySession(token, config)
 }
 
+/** authorizationLayer — documented for Open MAGO Kit API/type reference. */
 export const authorizationLayer = Layer.effect(
   Authorization,
   Effect.gen(function* () {

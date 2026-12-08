@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/util/wildcard.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Wildcard from "./wildcard.js"
 
 /** Windows always matches without case; `ignoreCase` extends that to other callers, such as file rules on macOS. */

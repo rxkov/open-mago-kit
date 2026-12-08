@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/motion-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** From this width the list and the open feature sit side by side. */
 export const MOTION_WIDE_AT = 560
 
@@ -10,6 +16,7 @@ export type MotionNav = { readonly kind: "list" } | { readonly kind: "feature"; 
 /** What a held pointer moves: the header drags the panel, the left edge resizes it. */
 export type MotionHandle = "header" | "edge"
 
+/** MotionGesture — documented for Open MAGO Kit API/type reference. */
 export type MotionGesture =
   | { readonly kind: "idle" }
   | { readonly kind: "held"; readonly handle: MotionHandle; readonly pointerId: number }
@@ -23,6 +30,7 @@ export type MotionOutline =
   | { readonly kind: "hover"; readonly target: string }
   | { readonly kind: "focus"; readonly target: string; readonly attempt: number }
 
+/** MotionState — documented for Open MAGO Kit API/type reference. */
 export type MotionState =
   | {
       readonly status: "open"
@@ -36,6 +44,7 @@ export type MotionState =
     }
   | { readonly status: "disposed" }
 
+/** MotionEvent — documented for Open MAGO Kit API/type reference. */
 export type MotionEvent =
   | { readonly type: "feature.opened"; readonly key: string }
   | { readonly type: "back" }
@@ -57,6 +66,7 @@ export type MotionEvent =
   | { readonly type: "outline.expired"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** MotionEffect — documented for Open MAGO Kit API/type reference. */
 export type MotionEffect =
   | { readonly type: "save" }
   | { readonly type: "close" }
@@ -71,12 +81,14 @@ export type MotionEffect =
   | { readonly type: "outline.focus"; readonly target: string; readonly attempt: number; readonly delay: number }
   | { readonly type: "outline.dispose" }
 
+/** MotionTransition — documented for Open MAGO Kit API/type reference. */
 export type MotionTransition = { readonly state: MotionState; readonly effects: readonly MotionEffect[] }
 
 type Open = Extract<MotionState, { status: "open" }>
 
 type OpenTransition = { readonly state: Open; readonly effects: readonly MotionEffect[] }
 
+/** createMotionState — documented for Open MAGO Kit API/type reference. */
 export function createMotionState(input: {
   readonly wide: boolean
   readonly selected: string | undefined
@@ -92,6 +104,7 @@ export function createMotionState(input: {
   }
 }
 
+/** transitionMotion — documented for Open MAGO Kit API/type reference. */
 export function transitionMotion(state: MotionState, event: MotionEvent): MotionTransition {
   if (state.status === "disposed") return { state, effects: [] }
 
@@ -174,6 +187,7 @@ export function selectMotionPushed(state: MotionState) {
   return state.status === "open" && !state.wide && state.nav.kind === "feature"
 }
 
+/** selectMotionWide — documented for Open MAGO Kit API/type reference. */
 export function selectMotionWide(state: MotionState) {
   return state.status === "open" && state.wide
 }
@@ -205,6 +219,7 @@ export function selectMotionIdle(state: MotionState) {
   return state.status === "open" && state.gesture.kind === "idle"
 }
 
+/** selectMotionSelected — documented for Open MAGO Kit API/type reference. */
 export function selectMotionSelected(state: MotionState) {
   return state.status === "open" ? state.selected : undefined
 }

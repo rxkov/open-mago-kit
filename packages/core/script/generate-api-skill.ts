@@ -1,4 +1,10 @@
 #!/usr/bin/env bun
+/**
+ * @file packages/core/script/generate-api-skill.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 
 // Writes the `opencode` skill's API reference (`skill://opencode/api.md` and `api/<group>.md`) from the protocol's
 // OpenAPI document. Protocol's `bun run generate` runs it after writing openapi.json; `bun run generate:api-skill` from
@@ -118,8 +124,10 @@ const COMPACT = 240
 // Groups larger than this split into a folder by their next literal path segment.
 const SPLIT_BYTES = 8192
 
+/** directory — documented for Open MAGO Kit API/type reference. */
 export const directory = path.join(import.meta.dir, "../src/plugin/skill/opencode")
 
+/** render — documented for Open MAGO Kit API/type reference. */
 export async function render(): Promise<Record<string, string>> {
   const document: Document = await Bun.file(path.join(import.meta.dir, "../../protocol/openapi.json")).json()
   const schemas = document.components?.schemas ?? {}

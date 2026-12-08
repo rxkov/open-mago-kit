@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_suricata_rules.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from intel.suricata_rules import parse_rules_text
 
 

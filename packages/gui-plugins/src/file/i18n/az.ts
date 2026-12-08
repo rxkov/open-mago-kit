@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/az.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "Bütün fayllar",
   "tab.notFound": "Fayl tapılmadı: {{name}}",

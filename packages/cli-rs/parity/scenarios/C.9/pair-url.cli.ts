@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.9/pair-url.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `pair --url`: the given external URL replaces the server's, and there is no SSH hint.
 import { defineCli } from "../../cli/run"
 import { env, info, only, pairRoute, register } from "../C.8/fixture"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/P.1/app-home.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The app slot (P.1) on home: the test plugin's line shows under the route, below the home footer. TS loads the
 // plugin from parity/plugins/app as a local plugin; Rust registers its twin when OPENCODE_PARITY_PLUGIN is `app`.
 import { defineApp, HOME_PLACEHOLDER } from "../../lib/app"

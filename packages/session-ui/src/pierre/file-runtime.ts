@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/pierre/file-runtime.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function getViewerHost(container: HTMLElement | undefined) {
   if (!container) return
   const host = container.querySelector("diffs-container")
@@ -7,10 +13,12 @@ export function getViewerHost(container: HTMLElement | undefined) {
   return host
 }
 
+/** getViewerRoot — documented for Open MAGO Kit API/type reference. */
 export function getViewerRoot(container: HTMLElement | undefined) {
   return getViewerHost(container)?.shadowRoot ?? undefined
 }
 
+/** applyViewerScheme — documented for Open MAGO Kit API/type reference. */
 export function applyViewerScheme(host: HTMLElement | undefined) {
   if (!host) return
 
@@ -27,6 +35,7 @@ export function applyViewerScheme(host: HTMLElement | undefined) {
   host.removeAttribute("data-color-scheme")
 }
 
+/** observeViewerScheme — documented for Open MAGO Kit API/type reference. */
 export function observeViewerScheme(getHost: () => HTMLElement | undefined) {
   if (typeof document === "undefined") return () => {}
 

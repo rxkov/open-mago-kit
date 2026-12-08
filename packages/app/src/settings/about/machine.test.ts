@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/about/machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   ABOUT_COPY_CLOSE_MS,

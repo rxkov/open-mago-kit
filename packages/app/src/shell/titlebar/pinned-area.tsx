@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/pinned-area.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, For, Match, Show, startTransition, Switch, type JSX } from "solid-js"
 import { createOverlayFocus } from "@opencode/ui/context/overlay-focus"
 import { createStore } from "solid-js/store"
@@ -505,6 +511,7 @@ export function GroupSquare(props: { color: TabGroupColor }) {
   return <span data-slot="pinned-group-rect" data-group-color={props.color} aria-hidden="true" />
 }
 
+/** PinnedSession — documented for Open MAGO Kit API/type reference. */
 export function PinnedSession(props: { pin: PinRef; orientation: Orientation; grouped?: boolean }) {
   const pins = usePins()
   const language = useLanguage()

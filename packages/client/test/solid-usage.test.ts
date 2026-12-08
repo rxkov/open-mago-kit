@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/test/solid-usage.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { SessionMessageInfo } from "../src/promise"
 import { lastAssistantWithUsage } from "../src/solid/usage"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/subagent-completion.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import type { Job } from "@opencode/core/job"
 import { SessionMessage } from "@opencode/core/session/message"

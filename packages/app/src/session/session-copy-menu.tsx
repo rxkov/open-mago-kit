@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/session-copy-menu.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, Show } from "solid-js"
 import type { SessionInfo } from "@opencode/client/promise"
 import { Menu } from "@opencode/ui/menu"
@@ -9,6 +15,7 @@ import type { ServerConnection } from "@/runtime/server/registry"
 import { useGlobal } from "@/runtime/server/runtime"
 import { showToast } from "@/shell/notifications/toast"
 
+/** SessionCopyMenu — documented for Open MAGO Kit API/type reference. */
 export function SessionCopyMenu(props: { server: ServerConnection.Key; session: SessionInfo | undefined }) {
   const language = useLanguage()
   const platform = usePlatform()

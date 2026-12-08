@@ -1,5 +1,12 @@
+/**
+ * @file packages/ui/src/context/marked-base.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Marked } from "marked"
 
+/** createMarkdownBase — documented for Open MAGO Kit API/type reference. */
 export function createMarkdownBase() {
   return new Marked({
     renderer: {
@@ -18,6 +25,7 @@ export function createMarkdownBase() {
 
 let smallParser: Marked | undefined
 
+/** parseSmallMarkdown — documented for Open MAGO Kit API/type reference. */
 export function parseSmallMarkdown(text: string) {
   // Any possible KaTeX delimiter stays on the worker, including escaped ones.
   // Dollar math needs a pair, so a lone price such as `$5` can stay on this path.

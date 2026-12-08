@@ -1,7 +1,14 @@
+/**
+ * @file packages/protocol/src/groups/media.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiSchema, OpenApi } from "effect/http-api"
 import { FileNotFoundError, InvalidRequestError } from "../errors.js"
 
+/** MediaHash — documented for Open MAGO Kit API/type reference. */
 export const MediaHash = Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/u)).annotate({
   identifier: "MediaHash",
 })

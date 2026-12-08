@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/session-frame.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   CliRenderEvents,
   RGBA,
@@ -26,6 +32,7 @@ import { useToast } from "../ui/toast"
 import { TerminalPane } from "./terminal-pane"
 import { PanelHost } from "./panel-host"
 
+/** SessionFrame — documented for Open MAGO Kit API/type reference. */
 export function SessionFrame(props: { sessionID: string; verticalTabsWidth: number }) {
   const sessions = useSessionTerminals()
   const prompt = usePromptRef()

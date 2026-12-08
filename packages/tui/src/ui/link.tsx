@@ -1,7 +1,14 @@
+/**
+ * @file packages/tui/src/ui/link.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { JSX } from "solid-js"
 import type { CliRenderer, MouseEvent, RGBA } from "@opentui/core"
 import { openUrl } from "@opencode/util/open"
 
+/** LinkProps — documented for Open MAGO Kit API/type reference. */
 export interface LinkProps {
   href: string
   children?: JSX.Element | string
@@ -44,6 +51,7 @@ export function clickedLink(renderer: CliRenderer, event: MouseEvent) {
   return renderer.getLinkAt(event.x, event.y) ?? undefined
 }
 
+/** plainClick — documented for Open MAGO Kit API/type reference. */
 export function plainClick(renderer: CliRenderer, event: MouseEvent) {
   if (!event.isDragging || event.modifiers.ctrl || event.modifiers.alt || event.modifiers.shift) return false
   const selection = renderer.getSelection()

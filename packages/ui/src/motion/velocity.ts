@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/motion/velocity.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Timestamps are performance.now()-style milliseconds. Fixed ring buffer; push allocates nothing. */
 export class VelocityTracker {
   private xs = new Float64Array(128)

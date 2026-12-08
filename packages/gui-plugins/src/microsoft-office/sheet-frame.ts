@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/sheet-frame.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { paintDisplayList, type DisplayList, type GridMeta, type WorkbookHandle } from "@betteroffice/xlsx"
 import { attempt } from "./sheet-cells"
 import { frozenSize } from "./sheet-paint"

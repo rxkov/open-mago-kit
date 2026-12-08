@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/model-request.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionModelRequest from "./model-request.js"
 
 import {
@@ -67,6 +73,7 @@ const OUTPUT_TOKEN_MIN = 1_024
 /** Tool errors, plus the user declining a permission or dismissing a question. */
 export type ExecuteError = Tool.Error | Permission.DeclinedError | QuestionTool.CancelledError
 
+/** Prepared — documented for Open MAGO Kit API/type reference. */
 export interface Prepared<Event = SessionRequest> {
   readonly event: Event
   readonly request: LLMRequest
@@ -78,6 +85,7 @@ export interface Prepared<Event = SessionRequest> {
   ) => Effect.Effect<Tool.NormalizedResult, ExecuteError>
 }
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export interface Input {
   readonly session: SessionSchema.Info
   readonly agent: Agent.ID
@@ -103,6 +111,7 @@ export const outputLimit = (limit: Model.Info["limit"], inputTokens?: Input["inp
   return Math.min(requested, Math.max(OUTPUT_TOKEN_MIN, room))
 }
 
+/** baseTranscript — documented for Open MAGO Kit API/type reference. */
 export const baseTranscript = (input: {
   readonly agent: Agent.Info
   readonly model: SessionRunnerModel.Resolved
@@ -214,12 +223,14 @@ const replaceMedia = (
 const sameParts = (next: ReadonlyArray<ContentPart>, previous: ReadonlyArray<ContentPart>) =>
   next.every((part, index) => part === previous[index])
 
+/** unsupportedParts — documented for Open MAGO Kit API/type reference. */
 export const unsupportedParts = (
   messages: LLMRequest["messages"],
   capabilities: Model.Capabilities,
   provider?: string,
 ) => replaceMedia(messages, (media) => unsupportedMedia(media.mime, media.name, capabilities, provider))
 
+/** boundImages — documented for Open MAGO Kit API/type reference. */
 export const boundImages = (messages: LLMRequest["messages"]) => {
   const isImage = (mime: string) => mime.toLowerCase().startsWith("image/")
   const sizes = messages.flatMap((message) =>
@@ -260,8 +271,10 @@ export interface Interface {
   readonly title: (input: Input) => Effect.Effect<Prepared<SessionTitle>>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/SessionModelRequest") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -467,6 +480,7 @@ export const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

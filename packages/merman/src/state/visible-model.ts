@@ -1,11 +1,20 @@
+/**
+ * @file packages/merman/src/state/visible-model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { StateDiagram, StateDiagramState, StateDiagramTransition } from "./types.js"
 
+/** StateVisibleTransition — documented for Open MAGO Kit API/type reference. */
 export type StateVisibleTransition = StateDiagramTransition
 
+/** StateVisibleDiagram — documented for Open MAGO Kit API/type reference. */
 export interface StateVisibleDiagram extends Omit<StateDiagram, "transitions"> {
   transitions: StateVisibleTransition[]
 }
 
+/** isHiddenCompositeMarker — documented for Open MAGO Kit API/type reference. */
 export function isHiddenCompositeMarker(state: StateDiagramState | undefined): boolean {
   return Boolean(state?.parentId && (state.kind === "start" || state.kind === "end"))
 }
@@ -58,6 +67,7 @@ function collapseHiddenCompositeMarkerTransitions(diagram: StateDiagram): StateV
   }
 }
 
+/** prepareVisibleStateDiagram — documented for Open MAGO Kit API/type reference. */
 export function prepareVisibleStateDiagram(diagram: StateDiagram): StateVisibleDiagram {
   const transitions = collapseHiddenCompositeMarkerTransitions(diagram)
   const referencedHiddenMarkers = new Set<string>()

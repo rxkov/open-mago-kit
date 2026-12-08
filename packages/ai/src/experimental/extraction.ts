@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/experimental/extraction.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { MediaModel, tryRequest } from "../media-model.js"
 import { RequestExecutor } from "../route/executor.js"
@@ -69,6 +75,7 @@ export const ExtractionAnswers = {
 
 type Answers = typeof ExtractionAnswers
 
+/** ExtractionAnswerFor — documented for Open MAGO Kit API/type reference. */
 export type ExtractionAnswerFor<Field extends ExtractionField> = Field["type"] extends keyof Answers
   ? Answers[Field["type"]]["Type"]
   : Readonly<Record<string, unknown>>
@@ -92,17 +99,22 @@ const ExtractionFieldSchema = Schema.StructWithRest(
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
+/** ExtractionField — documented for Open MAGO Kit API/type reference. */
 export type ExtractionField = typeof ExtractionFieldSchema.Type & { readonly type: OpenString<keyof Answers> }
+/** ExtractionFields — documented for Open MAGO Kit API/type reference. */
 export type ExtractionFields = Readonly<Record<string, ExtractionField>>
 
 // ---------------------------------------------------------------------------
 // Model
 // ---------------------------------------------------------------------------
 
+/** ExtractionOptions — documented for Open MAGO Kit API/type reference. */
 export type ExtractionOptions = MediaModel.Options
 
+/** ExtractionRoute — documented for Open MAGO Kit API/type reference. */
 export type ExtractionRoute = MediaRoute.InlineRoute<ExtractionRequest, ExtractionResponse>
 
+/** ExtractionModel — documented for Open MAGO Kit API/type reference. */
 export class ExtractionModel<Options extends ExtractionOptions = ExtractionOptions> extends MediaModel<
   ExtractionRoute,
   Options
@@ -110,6 +122,7 @@ export class ExtractionModel<Options extends ExtractionOptions = ExtractionOptio
   declare protected readonly _ExtractionModel: void
 }
 
+/** ExtractionModelOptions — documented for Open MAGO Kit API/type reference. */
 export type ExtractionModelOptions<Model> = Model extends ExtractionModel<infer Options> ? Options : never
 
 // ---------------------------------------------------------------------------
@@ -148,12 +161,14 @@ export type ExtractionRequestInput<
   readonly providerOptions?: NoInfer<ExtractionModelOptions<Model>>
 }
 
+/** ExtractionResponse — documented for Open MAGO Kit API/type reference. */
 export class ExtractionResponse extends Schema.Class<ExtractionResponse>("Extraction.Response")({
   answers: Schema.Record(Schema.String, Schema.Record(Schema.String, Schema.Unknown)),
   usage: Schema.optional(Usage),
   providerMetadata: Schema.optional(ProviderMetadata),
 }) {}
 
+/** ExtractionResponseFor — documented for Open MAGO Kit API/type reference. */
 export type ExtractionResponseFor<Fields extends ExtractionFields> = Omit<ExtractionResponse, "answers"> & {
   readonly answers: ExtractionAnswersFor<Fields>
 }
@@ -169,9 +184,11 @@ export const request = <const Model extends ExtractionModel, const Fields extend
 
 const validate = Schema.decodeUnknownSync(ExtractionRequestSchema)
 
+/** generate — documented for Open MAGO Kit API/type reference. */
 export function generate<const Model extends ExtractionModel, const Fields extends ExtractionFields>(
   input: ExtractionRequestInput<Model, Fields>,
 ): Effect.Effect<ExtractionResponseFor<Fields>, AIError, RequestExecutor.Service>
+/** generate — documented for Open MAGO Kit API/type reference. */
 export function generate(input: ExtractionRequestInput) {
   return Effect.gen(function* () {
     const executor = yield* RequestExecutor.Service
@@ -184,6 +201,7 @@ export function generate(input: ExtractionRequestInput) {
   })
 }
 
+/** Extraction — documented for Open MAGO Kit API/type reference. */
 export const Extraction = {
   request,
   generate,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/timeline/parser.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { firstMeaningfulMermaidLine, meaningfulNumberedMermaidLines, stripMermaidQuotes } from "../core/mermaid.js"
 import { MermaidSyntaxError } from "../diagnostics.js"
 import type { TimelineDiagram, TimelineDirection, TimelineEntry, TimelinePeriod, TimelineSection } from "./types.js"
@@ -7,10 +13,12 @@ const TITLE_RE = /^title(?:\s+(.+))?$/i
 const SECTION_RE = /^section(?:\s+(.+))?$/i
 const ACCESSIBILITY_RE = /^acc(?:Title|Descr)(?::|\s|$)/i
 
+/** isMermaidTimelineDiagram — documented for Open MAGO Kit API/type reference. */
 export function isMermaidTimelineDiagram(content: string): boolean {
   return HEADER_RE.test(firstMeaningfulMermaidLine(content) ?? "")
 }
 
+/** parseMermaidTimelineDiagram — documented for Open MAGO Kit API/type reference. */
 export function parseMermaidTimelineDiagram(content: string): TimelineDiagram {
   const sections: TimelineSection[] = []
   const periods: TimelinePeriod[] = []

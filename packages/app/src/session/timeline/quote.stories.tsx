@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/quote.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, onMount } from "solid-js"
 import { createStore } from "solid-js/store"
 import { TimelineQuote } from "./quote"
@@ -35,6 +41,7 @@ function measure(passage: HTMLElement, selected: HTMLElement) {
   }
 }
 
+/** Toolbar — documented for Open MAGO Kit API/type reference. */
 export const Toolbar = {
   args: base,
   render: (args: typeof base) => {

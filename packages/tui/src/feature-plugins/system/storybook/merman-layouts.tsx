@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/storybook/merman-layouts.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Plugin } from "@opencode/plugin/tui"
 import { useTerminalDimensions } from "@opentui/solid"
 import { createMemo, createSignal, Show } from "solid-js"
@@ -193,6 +199,7 @@ function MermanLayoutsStory(props: { context: Plugin.Context }) {
   )
 }
 
+/** mermanLayoutsStory — documented for Open MAGO Kit API/type reference. */
 export const mermanLayoutsStory: Story = {
   id: "merman-layouts",
   title: "Mermaid layouts",

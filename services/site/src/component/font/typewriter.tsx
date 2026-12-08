@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/font/typewriter.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, on, onCleanup, onMount } from "solid-js"
 import { fontContent, glyphs, type Letter } from "~/lib/font-content"
 import { downloadFile, downloadFont, fontAsset } from "./download"

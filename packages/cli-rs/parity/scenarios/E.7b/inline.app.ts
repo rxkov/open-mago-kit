@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.7b/inline.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The one-line tool rows (V05b, V23): webfetch, websearch, skill, question, todowrite, subagent, and execute,
 // each running and finished, in their own rows (`session.grouping: none`). Then a click on the finished execute
 // row opens its dialog (DLG36).

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/mcp/pool.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as McpPool from "./pool.js"
 
 import type { AuthProvider } from "@modelcontextprotocol/client"
@@ -14,6 +20,7 @@ import { SharedCache } from "../shared-cache.js"
 import type { McpClient } from "./client.js"
 import { McpConnection } from "./connection.js"
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export interface Input extends Omit<McpConnection.Input, "endpointLoads"> {
   /**
    * Run once per start: what tells this connection apart from every other one to the same server (see `key`),
@@ -23,11 +30,13 @@ export interface Input extends Omit<McpConnection.Input, "endpointLoads"> {
   readonly select: Effect.Effect<Selection>
 }
 
+/** Selection — documented for Open MAGO Kit API/type reference. */
 export interface Selection {
   readonly key: string
   readonly authProvider: Effect.Effect<AuthProvider | undefined>
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /**
    * A Location's connection to a server that may be shared. Each start joins the connection other
@@ -41,6 +50,7 @@ export interface Interface {
   readonly endpointLoads: KeyedMutex.KeyedMutex<string>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/McpPool") {}
 
 /**
@@ -109,6 +119,7 @@ interface Slot {
   connected: boolean
 }
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -389,4 +400,5 @@ export const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [CrossSpawnSpawner.node, httpFetch] })

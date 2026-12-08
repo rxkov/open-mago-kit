@@ -1,3 +1,9 @@
+/**
+ * @file packages/nav-menus/src/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { brandSvgs } from "./brand"
 
 /**
@@ -35,6 +41,7 @@ export const logoFiles = (["light", "dark"] as const).flatMap((tone) =>
   ),
 )
 
+/** NavMenusOptions — documented for Open MAGO Kit API/type reference. */
 export type NavMenusOptions = {
   /** A path on opencode.ai to the URL this page should link: by default the absolute https://opencode.ai URL. Hosts on
    * opencode.ai pass a same-host path (and opencode.ai its own locale route). */

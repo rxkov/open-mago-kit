@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/mcp/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Mcp from "./index.js"
 
 import { Mcp } from "@opencode/schema/mcp"
@@ -45,16 +51,23 @@ import { canonicalJson } from "../util/canonical-json.js"
 import { McpConnection } from "./connection.js"
 import { McpPool } from "./pool.js"
 
+/** ServerName — documented for Open MAGO Kit API/type reference. */
 export const ServerName = Schema.String.pipe(Schema.brand("MCP.ServerName"))
+/** ServerName — documented for Open MAGO Kit API/type reference. */
 export type ServerName = typeof ServerName.Type
+/** PromptsChanged — documented for Open MAGO Kit API/type reference. */
 export const PromptsChanged = ephemeral({ type: "mcp.prompts.changed", schema: { server: Schema.String } })
 /** Experimental: a server's MCP Skills list changed. */
 export const SkillsChanged = ephemeral({ type: "mcp.skills.changed", schema: { server: Schema.String } })
 
+/** Status — documented for Open MAGO Kit API/type reference. */
 export const Status = Mcp.Status
+/** Status — documented for Open MAGO Kit API/type reference. */
 export type Status = Mcp.Status
+/** ServerInfo — documented for Open MAGO Kit API/type reference. */
 export type ServerInfo = Mcp.Server
 
+/** ServerInstructions — documented for Open MAGO Kit API/type reference. */
 export interface ServerInstructions {
   readonly server: ServerName
   readonly instructions: string
@@ -62,9 +75,13 @@ export interface ServerInstructions {
 
 /** Checked MCP tool definition tagged with the server that owns it. */
 export type Tool = McpClient.Tool & { readonly server: ServerName; readonly codemode?: boolean }
+/** ToolResultContent — documented for Open MAGO Kit API/type reference. */
 export type ToolResultContent = McpClient.CallToolContent
+/** ToolResult — documented for Open MAGO Kit API/type reference. */
 export type ToolResult = McpClient.CallToolResult
+/** Prompt — documented for Open MAGO Kit API/type reference. */
 export type Prompt = McpClient.Prompt & { readonly server: ServerName }
+/** PromptResult — documented for Open MAGO Kit API/type reference. */
 export type PromptResult = McpClient.GetPromptResult
 /** Experimental: a skill entry a server lists through MCP Skills, a beta extension. */
 export interface Skill {
@@ -72,15 +89,24 @@ export interface Skill {
   readonly entry: McpClient.Skill
 }
 
+/** Resource — documented for Open MAGO Kit API/type reference. */
 export const Resource = Mcp.Resource
+/** Resource — documented for Open MAGO Kit API/type reference. */
 export type Resource = Mcp.Resource
+/** ResourceTemplate — documented for Open MAGO Kit API/type reference. */
 export const ResourceTemplate = Mcp.ResourceTemplate
+/** ResourceTemplate — documented for Open MAGO Kit API/type reference. */
 export type ResourceTemplate = Mcp.ResourceTemplate
+/** ResourceCatalog — documented for Open MAGO Kit API/type reference. */
 export const ResourceCatalog = Mcp.ResourceCatalog
+/** ResourceCatalog — documented for Open MAGO Kit API/type reference. */
 export type ResourceCatalog = Mcp.ResourceCatalog
+/** ResourceContent — documented for Open MAGO Kit API/type reference. */
 export const ResourceContent = Mcp.ResourceContent
+/** ResourceContent — documented for Open MAGO Kit API/type reference. */
 export type ResourceContent = Mcp.ResourceContent
 
+/** NotFoundError — documented for Open MAGO Kit API/type reference. */
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()("MCP.NotFoundError", {
   server: ServerName,
 }) {
@@ -89,6 +115,7 @@ export class NotFoundError extends Schema.TaggedError<NotFoundError>()("MCP.NotF
   }
 }
 
+/** ToolCallError — documented for Open MAGO Kit API/type reference. */
 export class ToolCallError extends Schema.TaggedError<ToolCallError>()("MCP.ToolCallError", {
   server: ServerName,
   tool: Schema.String,
@@ -163,6 +190,7 @@ type Data = {
   removed: Set<ServerName>
 }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export type Editor = {
   list: () => readonly [ServerName, Types.DeepMutable<Mcp.ServerConfig>][]
   get: (server: ServerName | string) => Types.DeepMutable<Mcp.ServerConfig> | undefined
@@ -173,6 +201,7 @@ export type Editor = {
 
 const cloneConfig = (config: Mcp.ServerConfig) => structuredClone(config) as Types.DeepMutable<Mcp.ServerConfig>
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   readonly servers: () => Effect.Effect<ServerInfo[]>
   readonly add: (server: ServerName | string, config: Mcp.ServerConfig) => Effect.Effect<void>
@@ -263,6 +292,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly subscriptions: () => Effect.Effect<ReadonlyArray<Subscription>>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/MCP") {}
 
 /**
@@ -310,6 +340,7 @@ export type EventUpdate =
   | { readonly type: "position"; readonly position: EventPosition }
   | { readonly type: "pending" }
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export const Options = Schema.Struct({
   clientInfo: Schema.optional(
     Schema.Struct({
@@ -318,6 +349,7 @@ export const Options = Schema.Struct({
     }),
   ),
 })
+/** Options — documented for Open MAGO Kit API/type reference. */
 export type Options = typeof Options.Type
 
 /**
@@ -386,6 +418,7 @@ export const followEvents = (
     }),
   )
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = (options?: Options) =>
   Layer.effect(
     Service,
@@ -1265,6 +1298,7 @@ function mergeCatalogs(catalogs: ReadonlyArray<ResourceCatalog>) {
   })
 }
 
+/** configured — documented for Open MAGO Kit API/type reference. */
 export function configured(options?: Options) {
   return makeLocationNode({
     service: Service,
@@ -1283,6 +1317,7 @@ export function configured(options?: Options) {
   })
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = configured()
 
 // Schema `optional` strips undefined-valued properties on encode, so fields can assign

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/shell-panel.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ShellOutputInput, ShellOutputOutput } from "@opencode/client/promise"
 import { createShellFollower } from "@opencode/session-ui/tools/shell-output"
 import { createEffect, createMemo, createSignal, on, onCleanup, untrack } from "solid-js"
@@ -14,6 +20,7 @@ import {
 } from "./shell-panel-machine"
 
 // Drives the background work menu: the list, one shell's panel, and where focus goes as they change.
+/** createShellPanel — documented for Open MAGO Kit API/type reference. */
 export function createShellPanel(input: {
   enabled: () => boolean
   subagents: () => readonly SessionActivityItem[]
@@ -149,6 +156,7 @@ export function createShellPanel(input: {
 
 // Follows one shell's output. When the shell ends the follower keeps a read still in flight and reads the final
 // snapshot from its cursor: a stopped shell's output is deleted, so a fresh read from the start would find nothing.
+/** createShellTail — documented for Open MAGO Kit API/type reference. */
 export function createShellTail(input: {
   id: () => string
   directory: () => string

@@ -1,8 +1,15 @@
+/**
+ * @file packages/cli/script/opencode-pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createHash } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import { createRequire } from "node:module"
 import path from "node:path"
 
+/** OpencodePtyAsset — documented for Open MAGO Kit API/type reference. */
 export type OpencodePtyAsset = {
   readonly source: string
   readonly version: string
@@ -18,6 +25,7 @@ type Target = {
 const core = createRequire(path.resolve(import.meta.dirname, "../../core/package.json"))
 const pty = createRequire(core.resolve("@opencode/pty/package.json"))
 
+/** resolveOpencodePty — documented for Open MAGO Kit API/type reference. */
 export async function resolveOpencodePty(target: Target): Promise<OpencodePtyAsset | undefined> {
   if (target.platform !== "darwin" && target.platform !== "linux" && target.platform !== "win32") return undefined
   if (target.arch !== "arm64" && target.arch !== "x64") return undefined

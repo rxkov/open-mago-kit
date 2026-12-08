@@ -1,4 +1,10 @@
 /**
+ * @file packages/plugins/figma/skills/figma-generate-library/scripts/bindVariablesToComponent.js
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * bindVariablesToComponent
  *
  * Binds design token variables to the visual properties of a component node.

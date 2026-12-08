@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/src/session/composer/recovery-story.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { CurrentSessionProviders, pendingAndQueuedDocument } from "@opencode/session-ui/storybook"
 import { SessionTimeline } from "@opencode/session-ui/timeline"
 import { createSignal, type ParentProps } from "solid-js"
 import { Composer } from "@/composer/composer"
 import { createPromptController } from "@/session/story-model"
 
+/** RecoverySession — documented for Open MAGO Kit API/type reference. */
 export function RecoverySession(props: ParentProps) {
   return (
     <div class="mx-auto flex h-[min(70dvh,550px)] w-full max-w-[760px] flex-col gap-4 p-4">
@@ -17,6 +24,7 @@ export function RecoverySession(props: ParentProps) {
   )
 }
 
+/** RestoredComposer — documented for Open MAGO Kit API/type reference. */
 export function RestoredComposer() {
   const [activity, setActivity] = createSignal("")
 

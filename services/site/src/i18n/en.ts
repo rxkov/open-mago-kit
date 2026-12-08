@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/i18n/en.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const dict = {
   "nav.github": "GitHub",
   "nav.docs": "Docs",
@@ -722,5 +728,7 @@ export const dict = {
   "enterprise.form.error.captcha": "Captcha verification failed. Please try again.",
 } as const
 
+/** Key — documented for Open MAGO Kit API/type reference. */
 export type Key = keyof typeof dict
+/** Dict — documented for Open MAGO Kit API/type reference. */
 export type Dict = Record<Key, string>

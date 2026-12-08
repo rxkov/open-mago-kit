@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/gui/core.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { OpenCodeClient } from "@opencode/client/promise"
 import type { Schema } from "effect"
 

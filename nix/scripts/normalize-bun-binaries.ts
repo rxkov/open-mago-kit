@@ -1,3 +1,9 @@
+/**
+ * @file nix/scripts/normalize-bun-binaries.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { lstat, mkdir, readdir, rm, symlink } from "fs/promises"
 import { join, relative } from "path"
 

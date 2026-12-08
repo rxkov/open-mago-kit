@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/image/notice.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ImageNotice from "./notice.js"
 
 import { BackgroundResult } from "../session/background-result.js"

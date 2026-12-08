@@ -1,9 +1,16 @@
+/**
+ * @file packages/stories/mocks/app/context/local.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createComponent, createContext, createSignal, useContext, type ParentProps } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useModels } from "@/providers/models/models"
 import { useWorkspaceLocation } from "@/workspaces/location"
 import type { ModelKey, ModelSelection } from "../../../../app/src/providers/models/selection"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { ModelKey, ModelSelection } from "../../../../app/src/providers/models/selection"
 
 const defaultModel = {
@@ -92,6 +99,7 @@ type LocalValue = ReturnType<typeof makeDefaultLocal>
 
 const LocalContext = createContext<LocalValue>()
 
+/** LocalProvider — documented for Open MAGO Kit API/type reference. */
 export function LocalProvider(props: ParentProps) {
   const models = useModels()
 
@@ -148,6 +156,7 @@ export function LocalProvider(props: ParentProps) {
   })
 }
 
+/** useLocal — documented for Open MAGO Kit API/type reference. */
 export function useLocal() {
   return useContext(LocalContext) ?? makeDefaultLocal()
 }

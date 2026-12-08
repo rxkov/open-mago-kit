@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/component-tests/file-viewer.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, sourceURL, story } from "../../stories/playwright/story"
 
 const fixture = sourceURL(new URL("./file-viewer.fixture.tsx", import.meta.url))

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/sr.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "Све датотеке",
   "tab.notFound": "Фајл није пронађен: {{name}}",

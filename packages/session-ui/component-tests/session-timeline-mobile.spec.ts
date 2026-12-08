@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/component-tests/session-timeline-mobile.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story.describe("touch timeline", () => {

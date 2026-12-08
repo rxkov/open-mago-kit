@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/attachments/destination.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Accessor } from "solid-js"
 import { useServer } from "@/runtime/server/current"
 import { useServerSDK } from "@/runtime/server/client"
@@ -7,6 +13,7 @@ import { useWorkspaceLocation } from "@/workspaces/location"
 import type { ComposerControls } from "../adapter"
 
 // Where a prompt is headed: the model that reads it and the server that runs its tools.
+/** AttachmentDestination — documented for Open MAGO Kit API/type reference. */
 export type AttachmentDestination = {
   /** Input modalities the selected model reads natively. */
   input: { image: boolean; pdf: boolean }
@@ -16,6 +23,7 @@ export type AttachmentDestination = {
   upload: (file: File, report: (loaded: number) => void, signal: AbortSignal) => Promise<string>
 }
 
+/** useAttachmentDestination — documented for Open MAGO Kit API/type reference. */
 export function useAttachmentDestination(controls: Accessor<ComposerControls>) {
   const server = useServer()
   const sdk = useServerSDK()

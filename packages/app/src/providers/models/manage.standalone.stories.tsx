@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/models/manage.standalone.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { createEffect, on, onMount } from "solid-js"
@@ -52,8 +58,11 @@ export default {
   ),
 }
 
+/** Default — documented for Open MAGO Kit API/type reference. */
 export const Default = {}
 
+/** ProviderSearch — documented for Open MAGO Kit API/type reference. */
 export const ProviderSearch = { args: { query: "anthropic" } }
 
+/** NoMatches — documented for Open MAGO Kit API/type reference. */
 export const NoMatches = { args: { query: "missing-model-xyz" } }

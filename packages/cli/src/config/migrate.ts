@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/config/migrate.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigMigration from "./migrate"
 
 import { TuiConfigV1 } from "@opencode/tui/config/v1"
@@ -14,6 +20,7 @@ const decodeInfo = Schema.decodeUnknownOption(Info)
 const decodeRecord = Schema.decodeUnknownOption(Schema.Record(Schema.String, Schema.Any))
 const LegacyKeybindTargets = new Set<string>(Object.values(TuiKeybind.CommandMap))
 
+/** run — documented for Open MAGO Kit API/type reference. */
 export const run = Effect.fn("cli.config.migrate")(function* (input: {
   readonly file: string
   readonly config: string
@@ -157,6 +164,7 @@ function findComma(text: string, start: number, end: number) {
   }
 }
 
+/** migrateV1 — documented for Open MAGO Kit API/type reference. */
 export function migrateV1(legacy: TuiConfigV1.Info | undefined, kv: Record<string, any>): Info {
   const plugins = [
     ...(legacy?.plugin?.map((plugin) =>

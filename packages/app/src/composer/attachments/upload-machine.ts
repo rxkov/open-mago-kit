@@ -1,4 +1,11 @@
+/**
+ * @file packages/app/src/composer/attachments/upload-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // An upload whose body stops advancing for this long is stuck on a dead connection; it fails instead of blocking sends.
+/** UPLOAD_STALL_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const UPLOAD_STALL_TIMEOUT_MS = 60_000
 
 /** The failure a stalled upload rejects with; it carries no message, so the toast shows the generic one. */
@@ -7,6 +14,7 @@ export const UPLOAD_TIMED_OUT = Object.freeze({ reason: "timed-out" as const })
 /** The draft an upload writes into, compared by identity; closing that draft cancels its uploads. */
 export type UploadScope = object
 
+/** UploadEntry — documented for Open MAGO Kit API/type reference. */
 export type UploadEntry = {
   readonly id: string
   readonly attempt: number
@@ -31,6 +39,7 @@ export type UploadMachineState =
   | { readonly status: "idle"; readonly issued: number }
   | { readonly status: "uploading"; readonly issued: number; readonly entries: readonly UploadEntry[] }
 
+/** UploadMachineEvent — documented for Open MAGO Kit API/type reference. */
 export type UploadMachineEvent =
   | {
       readonly type: "upload.started"
@@ -47,6 +56,7 @@ export type UploadMachineEvent =
   | { readonly type: "upload.cancelled"; readonly id: string }
   | { readonly type: "scope.cancelled"; readonly scope: UploadScope }
 
+/** UploadMachineEffect — documented for Open MAGO Kit API/type reference. */
 export type UploadMachineEffect =
   | { readonly type: "upload.run"; readonly attempt: number }
   | { readonly type: "timer.reset"; readonly attempt: number; readonly timeoutMs: number }
@@ -55,17 +65,20 @@ export type UploadMachineEffect =
   | { readonly type: "upload.resolve"; readonly attempt: number; readonly path: string | undefined }
   | { readonly type: "upload.reject"; readonly attempt: number; readonly error: unknown }
 
+/** UploadMachineTransition — documented for Open MAGO Kit API/type reference. */
 export type UploadMachineTransition = {
   readonly state: UploadMachineState
   readonly effects: readonly UploadMachineEffect[]
 }
 
+/** INITIAL_UPLOAD_MACHINE_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_UPLOAD_MACHINE_STATE: UploadMachineState = Object.freeze({ status: "idle", issued: 0 })
 
 const NO_EFFECTS: readonly UploadMachineEffect[] = Object.freeze([])
 
 const NO_ENTRIES: readonly UploadEntry[] = Object.freeze([])
 
+/** transitionUploads — documented for Open MAGO Kit API/type reference. */
 export function transitionUploads(state: UploadMachineState, event: UploadMachineEvent): UploadMachineTransition {
   if (event.type === "upload.started") {
     const entries = selectUploadEntries(state)
@@ -153,10 +166,12 @@ export function transitionUploads(state: UploadMachineState, event: UploadMachin
   }
 }
 
+/** selectUploadEntries — documented for Open MAGO Kit API/type reference. */
 export function selectUploadEntries(state: UploadMachineState) {
   return state.status === "uploading" ? state.entries : NO_ENTRIES
 }
 
+/** uploadPercent — documented for Open MAGO Kit API/type reference. */
 export function uploadPercent(item: Pick<UploadEntry, "loaded" | "size">) {
   return item.size === 0 ? 100 : Math.floor((item.loaded / item.size) * 100)
 }

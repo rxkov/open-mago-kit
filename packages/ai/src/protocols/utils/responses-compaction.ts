@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/utils/responses-compaction.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import {
   AIError,
@@ -83,6 +89,7 @@ const Response = Schema.Struct({
   usage: Schema.optional(Schema.StructWithRest(OpenResponses.OpenResponsesUsage, [JsonObject])),
 })
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = (
   adapter: OpenResponses.ProviderAdapter,
   lowerTools: (request: LLMRequest) => Effect.Effect<ReadonlyArray<Record<string, unknown>>, AIError>,

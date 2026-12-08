@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.6/add-global.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineCli } from "../../cli/run"
 
 // `mcp add --global` writes the global config, not the project's.

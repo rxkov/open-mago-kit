@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/gui/modules.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The module lists only: `gui()` reads them at build time, so this file imports nothing.
 
 /**

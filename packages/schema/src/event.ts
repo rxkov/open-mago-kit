@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/event.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Event from "./event.js"
 
 import { Schema, SchemaTransformation } from "effect"
@@ -6,11 +12,13 @@ import { ascending } from "./identifier.js"
 import { Location } from "./location.js"
 import { statics } from "./schema.js"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Schema.String.check(Schema.isStartingWith("evt_")).pipe(
   Schema.brand("Event.ID"),
   Schema.annotate({ identifier: "Event.ID" }),
   statics((schema) => ({ create: () => schema.make("evt_" + ascending()) })),
 )
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = typeof ID.Type
 
 /**
@@ -22,6 +30,7 @@ export const Seq = Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).pipe(
   Schema.brand("Event.Seq"),
   Schema.annotate({ identifier: "Event.Seq" }),
 )
+/** Seq — documented for Open MAGO Kit API/type reference. */
 export type Seq = typeof Seq.Type
 
 /** Durable schema version of one event type, from the event definition that committed it. */
@@ -29,11 +38,14 @@ export const Version = Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)).pipe(
   Schema.brand("Event.Version"),
   Schema.annotate({ identifier: "Event.Version" }),
 )
+/** Version — documented for Open MAGO Kit API/type reference. */
 export type Version = typeof Version.Type
 
 const DurableEnvelope = Schema.Struct({ aggregateID: Schema.String, seq: Seq, version: Version })
+/** DurableEnvelope — documented for Open MAGO Kit API/type reference. */
 export type DurableEnvelope = typeof DurableEnvelope.Type
 
+/** DurableDefinition — documented for Open MAGO Kit API/type reference. */
 export type DurableDefinition<
   Type extends string = string,
   DataSchema extends Schema.Codec<unknown, unknown> = Schema.Codec<unknown, unknown>,
@@ -47,6 +59,7 @@ export type DurableDefinition<
   readonly data: DataSchema
 }
 
+/** EphemeralDefinition — documented for Open MAGO Kit API/type reference. */
 export type EphemeralDefinition<
   Type extends string = string,
   DataSchema extends Schema.Codec<unknown, unknown> = Schema.Codec<unknown, unknown>,
@@ -57,11 +70,13 @@ export type EphemeralDefinition<
   readonly data: DataSchema
 }
 
+/** Definition — documented for Open MAGO Kit API/type reference. */
 export type Definition<
   Type extends string = string,
   DataSchema extends Schema.Codec<unknown, unknown> = Schema.Codec<unknown, unknown>,
 > = DurableDefinition<Type, DataSchema> | EphemeralDefinition<Type, DataSchema>
 
+/** Data — documented for Open MAGO Kit API/type reference. */
 export type Data<D extends Definition> = Schema.Schema.Type<D["data"]>
 
 type PayloadBase<D extends Definition> = {
@@ -73,6 +88,7 @@ type PayloadBase<D extends Definition> = {
   readonly metadata?: Record<string, unknown>
 }
 
+/** Payload — documented for Open MAGO Kit API/type reference. */
 export type Payload<D extends Definition = Definition> = D extends DurableDefinition
   ? PayloadBase<D> & { readonly durable: DurableEnvelope }
   : PayloadBase<D> & { readonly durable?: never }
@@ -87,6 +103,7 @@ type Input<Type extends string, Fields extends Readonly<Record<PropertyKey, Sche
   readonly schema: Fields
 }
 
+/** durable — documented for Open MAGO Kit API/type reference. */
 export function durable<
   const Type extends string,
   const Fields extends Readonly<Record<PropertyKey, Schema.Codec<unknown, unknown>>>,
@@ -125,6 +142,7 @@ export function durable<
     ) satisfies DurableDefinition<Type, typeof data>
 }
 
+/** ephemeral — documented for Open MAGO Kit API/type reference. */
 export function ephemeral<
   const Type extends string,
   const Fields extends Readonly<Record<PropertyKey, Schema.Codec<unknown, unknown>>>,
@@ -149,10 +167,12 @@ export function ephemeral<
     ) satisfies EphemeralDefinition<Type, typeof data>
 }
 
+/** inventory — documented for Open MAGO Kit API/type reference. */
 export function inventory<const Definitions extends ReadonlyArray<Definition>>(...definitions: Definitions) {
   return Object.freeze(definitions)
 }
 
+/** latest — documented for Open MAGO Kit API/type reference. */
 export function latest(definitions: ReadonlyArray<Definition>) {
   return readonlyMap(
     definitions.reduce((result, definition) => {
@@ -171,10 +191,12 @@ export function latest(definitions: ReadonlyArray<Definition>) {
   )
 }
 
+/** versionedType — documented for Open MAGO Kit API/type reference. */
 export function versionedType(type: string, version: number) {
   return `${type}.${version}`
 }
 
+/** durableMap — documented for Open MAGO Kit API/type reference. */
 export function durableMap<const Definitions extends ReadonlyArray<Definition>>(definitions: Definitions) {
   return readonlyMap(
     definitions.reduce((result, definition) => {

@@ -1,5 +1,11 @@
 #!/usr/bin/env bun
 /**
+ * @file packages/core/script/update-models-snapshot.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Refreshes the bundled models.dev catalog snapshot at src/models-dev/snapshot.txt,
  * or writes it to the path given as the first argument.
  * The snapshot is the boot-time floor for the catalog when no cache entry exists

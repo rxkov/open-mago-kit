@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/hu.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "Minden fájl",
   "tab.notFound": "A fájl nem található: {{name}}",

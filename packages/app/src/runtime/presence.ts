@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/presence.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { observeReducedMotion, prefersReducedMotion } from "@opencode/ui/motion"
 import { createEffect, createSignal, onCleanup, untrack, type Accessor } from "solid-js"
 import {
@@ -22,6 +28,7 @@ import {
 // Keeps an element mounted while its CSS exit animation or transition runs. A fallback timer from the computed
 // duration hides it when no end event comes (a detached element, a hidden ancestor), and Reduce Motion hides it at once.
 // `instant` skips the exit, for a change that should not animate.
+/** createPresence — documented for Open MAGO Kit API/type reference. */
 export function createPresence(props: {
   show: Accessor<boolean>
   element: Accessor<HTMLElement | null>

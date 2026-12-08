@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/commands/session-search.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useDialog, useDialogLayer } from "@opencode/ui/context/dialog"
 import { startTransition } from "solid-js"
 import { useGlobal } from "@/runtime/server/runtime"
@@ -10,6 +16,7 @@ import { CommandPaletteView } from "./dialog"
 
 const RECENT_LIMIT = 10
 
+/** DialogSessionSearch — documented for Open MAGO Kit API/type reference. */
 export function DialogSessionSearch() {
   const dialog = useDialog()
   const layer = useDialogLayer()

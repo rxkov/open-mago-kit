@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_tcp_ping.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 
 from net.tcp_ping import tcp_ping
 

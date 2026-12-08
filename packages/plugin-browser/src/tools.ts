@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin-browser/src/tools.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as BrowserTools from "./tools.js"
 
 import type { Context } from "@opencode/plugin/effect/plugin"
@@ -13,6 +19,7 @@ import { remotePath, workspacePrefix } from "./preview-path.js"
 import { Browser } from "./rpc.js"
 import { BrowserSkill } from "./skill.js"
 
+/** register — documented for Open MAGO Kit API/type reference. */
 export const register = Effect.fn("BrowserTools.register")(function* (
   ctx: Pick<Context, "tool" | "skill" | "location" | "permission">,
   connection: BrowserConnection.Connection,
@@ -295,6 +302,7 @@ function modelResult(output: Schema.Schema.Type<Browser.Operation["output"]>, fi
   })
 }
 
+/** normalizeAction — documented for Open MAGO Kit API/type reference. */
 export function normalizeAction(action: Exclude<Browser.Input, { readonly type: "wait" }>): Exclude<Browser.Action, { type: "wait" }> {
   if (action.type === "find") {
     const { query, ...rest } = action
@@ -367,6 +375,7 @@ function parameter<T extends string>(value: T | undefined, alternate: T | undefi
 }
 type WaitAction = Extract<Browser.Action, { readonly type: "wait" }>
 
+/** WaitPlan — documented for Open MAGO Kit API/type reference. */
 export type WaitPlan = { readonly timeoutMs: number; readonly waited: Browser.Waited["waited"] } & (
   | { readonly kind: "desktop"; readonly action: WaitAction }
   | { readonly kind: "delay" }
@@ -543,6 +552,7 @@ function evaluateAction(input: Extract<Browser.Input, { readonly type: "evaluate
 // to compile that way runs in an async function: as its returned expression when it is one (`await fetch(x)`), so its
 // value is the result, else as its body, which returns with `return`. Every script that compiles today is sent
 // unchanged.
+/** asyncBody — documented for Open MAGO Kit API/type reference. */
 export function asyncBody(script: string) {
   if (!/\b(?:return|await)\b/.test(script) || compiles(script)) return script
   const expression = `(async () => (\n${script.trim().replace(/;$/, "")}\n))()`

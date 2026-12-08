@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/arcade3d/arcade3d.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The three.js arcade 404 (arcade3d.tsx). It borrows the image version's screen, tools and status
    styles (arcade.css) by sharing its data-component, and adds the canvas and the poster. */
 

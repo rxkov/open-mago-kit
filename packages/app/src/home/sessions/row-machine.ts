@@ -1,11 +1,19 @@
+/**
+ * @file packages/app/src/home/sessions/row-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 import type { ServerConnection } from "@/runtime/server/registry"
 
+/** HOME_SESSION_LONG_PRESS_MS — documented for Open MAGO Kit API/type reference. */
 export const HOME_SESSION_LONG_PRESS_MS = 500
 
 /** How far a touch may drift before it is a scroll rather than a long press. */
 export const HOME_SESSION_LONG_PRESS_SLOP_PX = 8
 
+/** HOME_SESSION_RENAME_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const HOME_SESSION_RENAME_TIMEOUT_MS = 15_000
 
 /**
@@ -47,6 +55,7 @@ export type HomeSessionRowState =
     }
   | { readonly status: "disposed" }
 
+/** HomeSessionRowEvent — documented for Open MAGO Kit API/type reference. */
 export type HomeSessionRowEvent =
   | {
       readonly type: "touch.down"
@@ -83,6 +92,7 @@ export type HomeSessionRowEvent =
   | { readonly type: "sessions.synced"; readonly sessionIDs: ReadonlySet<string> }
   | { readonly type: "disposed" }
 
+/** HomeSessionRowEffect — documented for Open MAGO Kit API/type reference. */
 export type HomeSessionRowEffect =
   | { readonly type: "long-press.start"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "long-press.stop" }
@@ -100,6 +110,7 @@ export type HomeSessionRowEffect =
   | { readonly type: "focus.row"; readonly sessionID: string; readonly ifOwned: boolean }
   | { readonly type: "focus.editor"; readonly sessionID: string; readonly select: boolean; readonly ifOwned: boolean }
 
+/** HomeSessionRowTransition — documented for Open MAGO Kit API/type reference. */
 export type HomeSessionRowTransition = {
   readonly state: HomeSessionRowState
   readonly effects: readonly HomeSessionRowEffect[]
@@ -107,6 +118,7 @@ export type HomeSessionRowTransition = {
 
 type LiveState = Exclude<HomeSessionRowState, { status: "disposed" }>
 
+/** INITIAL_HOME_SESSION_ROW_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_HOME_SESSION_ROW_STATE: HomeSessionRowState = Object.freeze({
   status: "idle",
   issued: 0,
@@ -119,6 +131,7 @@ const NONE: readonly HomeSessionRowEffect[] = Object.freeze([])
 
 const STOP: readonly HomeSessionRowEffect[] = Object.freeze([{ type: "long-press.stop" }])
 
+/** transitionHomeSessionRow — documented for Open MAGO Kit API/type reference. */
 export function transitionHomeSessionRow(
   state: HomeSessionRowState,
   event: HomeSessionRowEvent,

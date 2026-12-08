@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/test/agent-formats.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { formatPeriodDate } from "../src/lib/format"
 import { jsonUrl, markdownUrl, prefersMarkdown } from "../src/lib/language"

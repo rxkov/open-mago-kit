@@ -1,12 +1,22 @@
+/**
+ * @file packages/merman/src/core/geometry.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type DiagramAxis = "x" | "y"
+/** DiagramDirection — documented for Open MAGO Kit API/type reference. */
 export type DiagramDirection = "up" | "down" | "left" | "right"
+/** DiagramSide — documented for Open MAGO Kit API/type reference. */
 export type DiagramSide = "left" | "right" | "top" | "bottom"
 
+/** DiagramPoint — documented for Open MAGO Kit API/type reference. */
 export interface DiagramPoint {
   x: number
   y: number
 }
 
+/** DiagramBounds — documented for Open MAGO Kit API/type reference. */
 export interface DiagramBounds {
   left: number
   top: number
@@ -16,6 +26,7 @@ export interface DiagramBounds {
   centerY: number
 }
 
+/** DiagramSegment — documented for Open MAGO Kit API/type reference. */
 export interface DiagramSegment {
   from: DiagramPoint
   to: DiagramPoint
@@ -24,11 +35,13 @@ export interface DiagramSegment {
   length: number
 }
 
+/** DiagramLane — documented for Open MAGO Kit API/type reference. */
 export interface DiagramLane {
   axis: DiagramAxis
   coordinate: number
 }
 
+/** DiagramSpan — documented for Open MAGO Kit API/type reference. */
 export interface DiagramSpan {
   start: number
   end: number
@@ -62,10 +75,12 @@ const OPPOSITE_SIDE = {
   bottom: "top",
 } as const satisfies Record<DiagramSide, DiagramSide>
 
+/** point — documented for Open MAGO Kit API/type reference. */
 export function point(x: number, y: number): DiagramPoint {
   return { x, y }
 }
 
+/** diagramBoundsFromRect — documented for Open MAGO Kit API/type reference. */
 export function diagramBoundsFromRect(left: number, top: number, width: number, height: number): DiagramBounds {
   return {
     left,
@@ -77,6 +92,7 @@ export function diagramBoundsFromRect(left: number, top: number, width: number, 
   }
 }
 
+/** translateDiagramBounds — documented for Open MAGO Kit API/type reference. */
 export function translateDiagramBounds(bounds: DiagramBounds, dx: number, dy: number): void {
   bounds.left += dx
   bounds.top += dy
@@ -84,6 +100,7 @@ export function translateDiagramBounds(bounds: DiagramBounds, dx: number, dy: nu
   bounds.centerY += dy
 }
 
+/** diagramBoundsFromBounds — documented for Open MAGO Kit API/type reference. */
 export function diagramBoundsFromBounds(bounds: readonly DiagramBounds[]): DiagramBounds | undefined {
   if (bounds.length === 0) return undefined
   const left = Math.min(...bounds.map((bound) => bound.left))
@@ -93,6 +110,7 @@ export function diagramBoundsFromBounds(bounds: readonly DiagramBounds[]): Diagr
   return diagramBoundsFromRect(left, top, right - left, bottom - top)
 }
 
+/** diagramBoundsFromPoints — documented for Open MAGO Kit API/type reference. */
 export function diagramBoundsFromPoints(points: readonly DiagramPoint[]): DiagramBounds | undefined {
   if (points.length === 0) return undefined
   const left = Math.min(...points.map((point) => point.x))
@@ -102,14 +120,17 @@ export function diagramBoundsFromPoints(points: readonly DiagramPoint[]): Diagra
   return diagramBoundsFromRect(left, top, right - left + 1, bottom - top + 1)
 }
 
+/** coordinate — documented for Open MAGO Kit API/type reference. */
 export function coordinate(point: DiagramPoint, axis: DiagramAxis): number {
   return point[axis]
 }
 
+/** withCoordinate — documented for Open MAGO Kit API/type reference. */
 export function withCoordinate(point: DiagramPoint, axis: DiagramAxis, value: number): DiagramPoint {
   return axis === "x" ? { x: value, y: point.y } : { x: point.x, y: value }
 }
 
+/** shiftPoint — documented for Open MAGO Kit API/type reference. */
 export function shiftPoint(point: DiagramPoint, direction: DiagramDirection, distance = 1): DiagramPoint {
   switch (direction) {
     case "left":
@@ -123,30 +144,37 @@ export function shiftPoint(point: DiagramPoint, direction: DiagramDirection, dis
   }
 }
 
+/** clampPoint — documented for Open MAGO Kit API/type reference. */
 export function clampPoint(point: DiagramPoint, min: DiagramPoint = { x: 0, y: 0 }): DiagramPoint {
   return { x: Math.max(min.x, point.x), y: Math.max(min.y, point.y) }
 }
 
+/** samePoint — documented for Open MAGO Kit API/type reference. */
 export function samePoint(left: DiagramPoint, right: DiagramPoint): boolean {
   return left.x === right.x && left.y === right.y
 }
 
+/** directionAxis — documented for Open MAGO Kit API/type reference. */
 export function directionAxis(direction: DiagramDirection): DiagramAxis {
   return DIRECTION_AXIS[direction]
 }
 
+/** directionSign — documented for Open MAGO Kit API/type reference. */
 export function directionSign(direction: DiagramDirection): -1 | 1 {
   return DIRECTION_SIGN[direction]
 }
 
+/** sideForDirection — documented for Open MAGO Kit API/type reference. */
 export function sideForDirection(direction: DiagramDirection): DiagramSide {
   return DIRECTION_SIDE[direction]
 }
 
+/** oppositeSide — documented for Open MAGO Kit API/type reference. */
 export function oppositeSide(side: DiagramSide): DiagramSide {
   return OPPOSITE_SIDE[side]
 }
 
+/** directionBetween — documented for Open MAGO Kit API/type reference. */
 export function directionBetween(from: DiagramPoint, to: DiagramPoint): DiagramDirection | undefined {
   if (from.y === to.y) {
     if (to.x > from.x) return "right"
@@ -159,10 +187,12 @@ export function directionBetween(from: DiagramPoint, to: DiagramPoint): DiagramD
   return undefined
 }
 
+/** boundsCenter — documented for Open MAGO Kit API/type reference. */
 export function boundsCenter(bounds: DiagramBounds): DiagramPoint {
   return point(bounds.centerX, bounds.centerY)
 }
 
+/** boundsSidePoint — documented for Open MAGO Kit API/type reference. */
 export function boundsSidePoint(
   bounds: DiagramBounds,
   side: DiagramSide,
@@ -180,14 +210,17 @@ export function boundsSidePoint(
   }
 }
 
+/** centerCoordinate — documented for Open MAGO Kit API/type reference. */
 export function centerCoordinate(bounds: DiagramBounds, axis: DiagramAxis): number {
   return axis === "x" ? bounds.centerX : bounds.centerY
 }
 
+/** snapCoordinate — documented for Open MAGO Kit API/type reference. */
 export function snapCoordinate(source: number, target: number, tolerance: number): number {
   return Math.abs(source - target) <= tolerance ? target : source
 }
 
+/** pathThrough — documented for Open MAGO Kit API/type reference. */
 export function pathThrough(points: readonly DiagramPoint[]): DiagramPoint[] {
   const path: DiagramPoint[] = []
   for (const next of points) {
@@ -196,10 +229,12 @@ export function pathThrough(points: readonly DiagramPoint[]): DiagramPoint[] {
   return path
 }
 
+/** lane — documented for Open MAGO Kit API/type reference. */
 export function lane(axis: DiagramAxis, coordinate: number): DiagramLane {
   return { axis, coordinate }
 }
 
+/** pathViaLane — documented for Open MAGO Kit API/type reference. */
 export function pathViaLane(start: DiagramPoint, routeLane: DiagramLane, end: DiagramPoint): DiagramPoint[] {
   return pathThrough([
     start,
@@ -222,6 +257,7 @@ function terminalLane(start: DiagramPoint, end: DiagramPoint, axis: DiagramAxis,
   return endCoordinate - sign * Math.min(terminalClearance, Math.max(1, Math.abs(delta) - 1))
 }
 
+/** orthogonalPath — documented for Open MAGO Kit API/type reference. */
 export function orthogonalPath(
   start: DiagramPoint,
   end: DiagramPoint,
@@ -233,6 +269,7 @@ export function orthogonalPath(
   return pathViaLane(start, lane(laneAxis, terminalLane(start, end, laneAxis, options.terminalClearance ?? 4)), end)
 }
 
+/** segmentBetween — documented for Open MAGO Kit API/type reference. */
 export function segmentBetween(from: DiagramPoint, to: DiagramPoint): DiagramSegment | undefined {
   const direction = directionBetween(from, to)
   if (!direction) return undefined
@@ -245,6 +282,7 @@ export function segmentBetween(from: DiagramPoint, to: DiagramPoint): DiagramSeg
   }
 }
 
+/** walkOrthogonalSegment — documented for Open MAGO Kit API/type reference. */
 export function walkOrthogonalSegment(
   from: DiagramPoint,
   to: DiagramPoint,
@@ -264,6 +302,7 @@ export function walkOrthogonalSegment(
   }
 }
 
+/** orthogonalPathPoints — documented for Open MAGO Kit API/type reference. */
 export function orthogonalPathPoints(points: readonly DiagramPoint[]): DiagramPoint[] {
   const path: DiagramPoint[] = []
   for (let index = 1; index < points.length; index++) {
@@ -284,38 +323,47 @@ export function orthogonalPathPoints(points: readonly DiagramPoint[]): DiagramPo
   return path
 }
 
+/** orderedSpan — documented for Open MAGO Kit API/type reference. */
 export function orderedSpan(left: number, right: number): DiagramSpan {
   return left <= right ? { start: left, end: right } : { start: right, end: left }
 }
 
+/** segmentSpan — documented for Open MAGO Kit API/type reference. */
 export function segmentSpan(segment: DiagramSegment): DiagramSpan {
   return orderedSpan(coordinate(segment.from, segment.axis), coordinate(segment.to, segment.axis))
 }
 
+/** pointOnSegment — documented for Open MAGO Kit API/type reference. */
 export function pointOnSegment(segment: DiagramSegment, coordinateValue: number): DiagramPoint {
   return withCoordinate(segment.from, segment.axis, coordinateValue)
 }
 
+/** insetSpan — documented for Open MAGO Kit API/type reference. */
 export function insetSpan(span: DiagramSpan, amount: number): DiagramSpan {
   return { start: span.start + amount, end: span.end - amount }
 }
 
+/** spanCapacity — documented for Open MAGO Kit API/type reference. */
 export function spanCapacity(span: DiagramSpan): number {
   return Math.max(0, span.end - span.start + 1)
 }
 
+/** centeredSpanStart — documented for Open MAGO Kit API/type reference. */
 export function centeredSpanStart(span: DiagramSpan, width: number): number {
   return span.start + Math.floor((spanCapacity(span) - width) / 2)
 }
 
+/** midpoint — documented for Open MAGO Kit API/type reference. */
 export function midpoint(span: DiagramSpan): number {
   return Math.round((span.start + span.end) / 2)
 }
 
+/** advanceCoordinate — documented for Open MAGO Kit API/type reference. */
 export function advanceCoordinate(origin: number, direction: DiagramDirection, distance: number): number {
   return origin + directionSign(direction) * distance
 }
 
+/** beforeNearestCoordinate — documented for Open MAGO Kit API/type reference. */
 export function beforeNearestCoordinate(
   points: readonly DiagramPoint[],
   axis: DiagramAxis,
@@ -327,6 +375,7 @@ export function beforeNearestCoordinate(
   return advanceCoordinate(nearest, direction, -clearance)
 }
 
+/** afterFarthestCoordinate — documented for Open MAGO Kit API/type reference. */
 export function afterFarthestCoordinate(
   points: readonly DiagramPoint[],
   axis: DiagramAxis,
@@ -338,10 +387,12 @@ export function afterFarthestCoordinate(
   return advanceCoordinate(farthest, direction, clearance)
 }
 
+/** keepBefore — documented for Open MAGO Kit API/type reference. */
 export function keepBefore(preferred: number, boundary: number, direction: DiagramDirection): number {
   return directionSign(direction) > 0 ? Math.min(preferred, boundary) : Math.max(preferred, boundary)
 }
 
+/** keepAfter — documented for Open MAGO Kit API/type reference. */
 export function keepAfter(preferred: number, boundary: number, direction: DiagramDirection): number {
   return directionSign(direction) > 0 ? Math.max(preferred, boundary) : Math.min(preferred, boundary)
 }

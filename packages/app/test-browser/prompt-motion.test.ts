@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/prompt-motion.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { promptMotionIssues } from "../e2e/utils/prompt-motion"
 

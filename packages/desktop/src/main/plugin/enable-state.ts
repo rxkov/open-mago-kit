@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/plugin/enable-state.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { DatabaseSync } from "node:sqlite"
 import type { EnableState } from "@opencode/plugin/gui/host"
 

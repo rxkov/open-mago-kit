@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/E.17a-integrations.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixtures for "Connect an integration" (packages/tui/src/component/dialog-integration.tsx).
 // crates/tui/tests/all/integrations.rs mounts the Rust TUI over the same responses (`INTEGRATIONS` and `ATTEMPT`

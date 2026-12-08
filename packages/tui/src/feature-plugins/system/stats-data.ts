@@ -1,6 +1,13 @@
+/**
+ * @file packages/tui/src/feature-plugins/system/stats-data.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionStatsInfo } from "@opencode/client"
 import { TokenUsage } from "@opencode/schema/token-usage"
 
+/** statsMetrics — documented for Open MAGO Kit API/type reference. */
 export function statsMetrics(stats: SessionStatsInfo) {
   return [
     {
@@ -13,6 +20,7 @@ export function statsMetrics(stats: SessionStatsInfo) {
   ]
 }
 
+/** statsNumber — documented for Open MAGO Kit API/type reference. */
 export function statsNumber(value: number) {
   return new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(value)
 }

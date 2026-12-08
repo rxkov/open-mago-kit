@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/util/form.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import type { FormField, FormValue } from "@opencode/client"
 import {

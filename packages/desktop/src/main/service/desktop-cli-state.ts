@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/service/desktop-cli-state.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as DesktopCliState from "./desktop-cli-state"
 
 import { Deferred, Effect, Exit } from "effect"

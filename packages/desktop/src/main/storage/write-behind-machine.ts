@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/storage/write-behind-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** A run of failed writes backs off up to `2 ** 6 = 64` times the base delay. */
 export const MAX_RETRY_EXPONENT = 6
 
@@ -27,6 +33,7 @@ export type WriteBehindState<T> =
     }
   | { readonly status: "closed" }
 
+/** WriteBehindEvent — documented for Open MAGO Kit API/type reference. */
 export type WriteBehindEvent<T> =
   | { readonly type: "set"; readonly key: string; readonly value: T }
   | { readonly type: "drop"; readonly predicate: (value: T) => boolean }
@@ -36,6 +43,7 @@ export type WriteBehindEvent<T> =
   | { readonly type: "write.succeeded"; readonly attempt: number }
   | { readonly type: "write.failed"; readonly attempt: number; readonly error: unknown }
 
+/** WriteBehindCommand — documented for Open MAGO Kit API/type reference. */
 export type WriteBehindCommand<T> =
   | { readonly type: "start-timer"; readonly attempt: number; readonly delayMs: number }
   | { readonly type: "cancel-timer" }
@@ -43,6 +51,7 @@ export type WriteBehindCommand<T> =
   | { readonly type: "report-error"; readonly error: unknown }
   | { readonly type: "reject-closed" }
 
+/** WriteBehindTransition — documented for Open MAGO Kit API/type reference. */
 export type WriteBehindTransition<T> = {
   readonly state: WriteBehindState<T>
   readonly commands: readonly WriteBehindCommand<T>[]
@@ -54,10 +63,12 @@ const CLOSED = Object.freeze({ status: "closed" as const })
 
 const EMPTY: ReadonlyMap<string, never> = new Map<string, never>()
 
+/** initialWriteBehindState — documented for Open MAGO Kit API/type reference. */
 export function initialWriteBehindState<T>(): WriteBehindState<T> {
   return IDLE
 }
 
+/** transitionWriteBehind — documented for Open MAGO Kit API/type reference. */
 export function transitionWriteBehind<T>(
   state: WriteBehindState<T>,
   event: WriteBehindEvent<T>,

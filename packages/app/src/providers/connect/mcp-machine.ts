@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/connect/mcp-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** How long one connect, disconnect or sign-in may run before it gives up with an error. */
 export const MCP_TOGGLE_TIMEOUT_MS = 60_000
 
@@ -50,6 +56,7 @@ export type McpState =
     }
   | { readonly status: "disposed" }
 
+/** McpEvent — documented for Open MAGO Kit API/type reference. */
 export type McpEvent =
   /** A row's switch or sign-in button, or the error view's Disable or Try again. */
   | {
@@ -100,6 +107,7 @@ export type McpEvent =
   | { readonly type: "unmounted" }
   | { readonly type: "disposed" }
 
+/** McpEffect — documented for Open MAGO Kit API/type reference. */
 export type McpEffect =
   /** Starts the attempt's controller and timeout, then runs the toggle. */
   | {
@@ -118,16 +126,19 @@ export type McpEffect =
   | { readonly type: "toast-failed"; readonly message: string }
   | { readonly type: "toast-timed-out"; readonly name: string }
 
+/** McpTransition — documented for Open MAGO Kit API/type reference. */
 export type McpTransition = { readonly state: McpState; readonly effects: readonly McpEffect[] }
 
 const NONE: readonly McpEffect[] = []
 
 type Live = Exclude<McpState, { status: "disposed" }>
 
+/** createMcpState — documented for Open MAGO Kit API/type reference. */
 export function createMcpState(): McpState {
   return { status: "active", mounts: 0, issued: 0, toggles: [], detail: { status: "closed" } }
 }
 
+/** transitionMcp — documented for Open MAGO Kit API/type reference. */
 export function transitionMcp(state: McpState, event: McpEvent): McpTransition {
   if (state.status === "disposed") return { state, effects: NONE }
 
@@ -168,6 +179,7 @@ export function mcpDetailAttempt(state: McpState) {
   return { attempt: state.detail.attempt, name: state.detail.name }
 }
 
+/** isMcpToggling — documented for Open MAGO Kit API/type reference. */
 export function isMcpToggling(state: McpState) {
   return state.status === "active" && state.toggles.length > 0
 }

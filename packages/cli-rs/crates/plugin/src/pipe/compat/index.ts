@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/crates/plugin/src/pipe/compat/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Virtual modules and JSX entry points served to plugins by the Bun host.
 import { Rpc } from "../../../../../../schema/src/rpc"
 import * as solid from "solid-js"
@@ -72,6 +78,7 @@ const plugin = {
   },
 }
 
+/** modules — documented for Open MAGO Kit API/type reference. */
 export const modules: Record<string, Record<string, unknown>> = {
   "solid-js": solid,
   "solid-js/store": store,
@@ -120,5 +127,7 @@ export const modules: Record<string, Record<string, unknown>> = {
   },
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { context, reported }
+/** export — documented for Open MAGO Kit API/type reference. */
 export { inside, real } from "./paths"

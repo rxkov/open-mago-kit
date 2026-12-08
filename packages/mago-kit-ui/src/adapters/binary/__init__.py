@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/src/adapters/binary/__init__.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from __future__ import annotations
 
 from adapters.common.base import ExternalAdapter, SimpleRegistry

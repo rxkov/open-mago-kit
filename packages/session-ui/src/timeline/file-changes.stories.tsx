@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/file-changes.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createTwoFilesPatch } from "diff"
 import { createEffect, createMemo, createSignal, untrack } from "solid-js"
 import { Dynamic } from "solid-js/web"
@@ -31,6 +37,7 @@ export default {
   },
 }
 
+/** PreparingAnEdit — documented for Open MAGO Kit API/type reference. */
 export const PreparingAnEdit = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -42,6 +49,7 @@ export const PreparingAnEdit = {
   ),
 }
 
+/** ApplyingAnEdit — documented for Open MAGO Kit API/type reference. */
 export const ApplyingAnEdit = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -53,6 +61,7 @@ export const ApplyingAnEdit = {
   ),
 }
 
+/** EditedAndVerified — documented for Open MAGO Kit API/type reference. */
 export const EditedAndVerified = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -66,6 +75,7 @@ export const EditedAndVerified = {
   ),
 }
 
+/** PatchedTwoFiles — documented for Open MAGO Kit API/type reference. */
 export const PatchedTwoFiles = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -233,6 +243,7 @@ function finishedTurnDocument(files: { file: string; before: string; after: stri
   }
 }
 
+/** TurnChangeSummary — documented for Open MAGO Kit API/type reference. */
 export const TurnChangeSummary = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -253,6 +264,7 @@ export const TurnChangeSummary = {
   ),
 }
 
+/** TurnChangeSummaryOverflow — documented for Open MAGO Kit API/type reference. */
 export const TurnChangeSummaryOverflow = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -287,6 +299,7 @@ function retryableTurnDiff(document: SessionDocument): TurnDiffSource {
   }
 }
 
+/** TurnChangeSummaryFailed — documented for Open MAGO Kit API/type reference. */
 export const TurnChangeSummaryFailed = {
   render: () => {
     const document = finishedTurnDocument([
@@ -317,6 +330,7 @@ const fileScenarios = {
   write: WrittenSource,
 }
 
+/** AppendingToolCalls — documented for Open MAGO Kit API/type reference. */
 export const AppendingToolCalls = {
   args: { calls: 0 },
   argTypes: { calls: { control: { type: "range", min: 0, max: 12, step: 1 } } },
@@ -368,6 +382,7 @@ export const AppendingToolCalls = {
   },
 }
 
+/** ChangingFiles — documented for Open MAGO Kit API/type reference. */
 export const ChangingFiles = {
   args: { scenario: "streaming" },
   argTypes: { scenario: { control: "select", options: Object.keys(fileScenarios) } },
@@ -376,6 +391,7 @@ export const ChangingFiles = {
   ),
 }
 
+/** CreatedANewFile — documented for Open MAGO Kit API/type reference. */
 export const CreatedANewFile = {
   render: () => (
     <CurrentSessionTimelineStory
@@ -388,6 +404,7 @@ export const CreatedANewFile = {
   ),
 }
 
+/** FileToolFallbacks — documented for Open MAGO Kit API/type reference. */
 export const FileToolFallbacks = {
   args: { tool: "edit", empty: false, forceOpen: false, controlled: true, completed: false },
   argTypes: {

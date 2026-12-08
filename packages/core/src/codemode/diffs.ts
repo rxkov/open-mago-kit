@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/codemode/diffs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as CodeModeDiffs from "./diffs.js"
 
 import { Context, Effect, Option, Schema } from "effect"
@@ -10,6 +16,7 @@ export const MAX_PATCH_BYTES = 200_000
 /** The most changes an execute call lists. */
 export const MAX_FILES = 50
 
+/** Status — documented for Open MAGO Kit API/type reference. */
 export type Status = "added" | "deleted" | "modified"
 
 /** One change a program made to a file, in the order it made them. Counts are absent where they aren't known. */
@@ -21,6 +28,7 @@ export type File = {
   readonly patch?: string
 }
 
+/** Collector — documented for Open MAGO Kit API/type reference. */
 export type Collector = ReturnType<typeof make>
 
 /** The changes a Code Mode program made to files. Nothing here reads a file: each change brings its own diff. */
@@ -28,6 +36,7 @@ export class Service extends Context.Service<Service, Collector>()("@opencode/Co
 
 // Each change is kept as it arrives, within the budget: past MAX_FILES it is dropped, and past the patch budget it
 // keeps only its counts.
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = (changed: Effect.Effect<unknown> = Effect.void) => {
   const entries: File[] = []
   let budget = MAX_PATCH_BYTES

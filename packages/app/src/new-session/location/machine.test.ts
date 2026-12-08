@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/location/machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { PromptProject } from "@/new-session/project/selector"
 import {

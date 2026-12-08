@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/minimax-video.recorded.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Effect, Schedule } from "effect"
 import { ai, type VideoModel, type VideoStatus } from "../../src/effect.js"

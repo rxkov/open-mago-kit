@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/fonts.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { BundledFontProvider } from "@betteroffice/docx/layout"
 import {
   loadBundledFontBytes,

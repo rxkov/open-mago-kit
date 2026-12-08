@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/component-tests/session-message-projection.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, story } from "../../stories/playwright/story"
 
 story("reveals turn speed with the response footer", async ({ mount, page }) => {

@@ -1,12 +1,20 @@
+/**
+ * @file packages/core/src/tool/model-policy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Model } from "@opencode/schema/model"
 
 const fullCodeModeHidden = ["glob", "grep", "webfetch"] as const
 
+/** ModelTools — documented for Open MAGO Kit API/type reference. */
 export interface ModelTools {
   readonly hidden: Set<string>
   readonly direct: Set<string>
 }
 
+/** modelTools — documented for Open MAGO Kit API/type reference. */
 export function modelTools(input: {
   readonly model?: Model.Info
   readonly websearch: boolean

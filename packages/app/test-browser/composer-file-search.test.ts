@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/composer-file-search.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, expect, jest, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { createStore } from "solid-js/store"

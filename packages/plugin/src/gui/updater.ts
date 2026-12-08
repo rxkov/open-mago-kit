@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/gui/updater.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { Ipc } from "./core.js"
 

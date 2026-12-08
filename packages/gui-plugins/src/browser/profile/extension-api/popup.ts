@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/popup.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import electron, { type BrowserWindow, type Rectangle } from "electron"
 import type { ExtensionTabs } from "./tabs"
 

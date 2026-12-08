@@ -1,7 +1,14 @@
+/**
+ * @file packages/core/test/lib/eventually.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 
 // Bounded by elapsed real time rather than attempts, so a busy machine still fits. Sleeps on a real timer, so it
 // also works under TestClock.
+/** eventually — documented for Open MAGO Kit API/type reference. */
 export const eventually = <A, E, R>(
   effect: Effect.Effect<A, E, R>,
   predicate: (value: A) => boolean,
@@ -16,5 +23,6 @@ export const eventually = <A, E, R>(
     }
   })
 
+/** waitUntil — documented for Open MAGO Kit API/type reference. */
 export const waitUntil = <E, R>(condition: Effect.Effect<boolean, E, R>) =>
   eventually(condition, (ready) => ready).pipe(Effect.asVoid)

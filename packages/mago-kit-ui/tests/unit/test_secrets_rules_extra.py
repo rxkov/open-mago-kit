@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_secrets_rules_extra.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from defense.secrets.scanner import scan_text
 
 

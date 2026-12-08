@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider-error.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { isContextOverflow, isContextOverflowFailure, isRetryable } from "../src/effect.js"
 import { AIError, HttpContext, RateLimitError, TransportError } from "../src/schema/index.js"

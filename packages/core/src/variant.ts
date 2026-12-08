@@ -1,9 +1,16 @@
+/**
+ * @file packages/core/src/variant.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Variant from "./variant.js"
 
 import { ConfigProvider } from "@opencode/schema/config/provider"
 import { Model } from "./model.js"
 import { Provider } from "./provider.js"
 
+/** Support — documented for Open MAGO Kit API/type reference. */
 export type Support =
   | { readonly type: "effort"; readonly values?: readonly string[] }
   | { readonly type: "toggle" }
@@ -26,6 +33,7 @@ type Overlay = Omit<Variants[number], "id">
 
 type Protocol = (model: Model.Info, support: Support, supports?: readonly Support[]) => Variants
 
+/** resolve — documented for Open MAGO Kit API/type reference. */
 export function resolve(model: Model.Info, supports: readonly Support[] = [{ type: "effort" }]): Variants {
   const protocol = model.package === undefined ? undefined : PROTOCOLS[model.package]
   if (!protocol) return []

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/timeline/header-actions-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** A rename that has not settled by then counts as failed, so the title input cannot stay disabled. */
 export const SESSION_RENAME_TIMEOUT_MS = 15_000
 
@@ -41,6 +47,7 @@ export type SessionHeaderTitleEvent =
   | { readonly type: "rename.timed-out"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** SessionHeaderTitleEffect — documented for Open MAGO Kit API/type reference. */
 export type SessionHeaderTitleEffect =
   | { readonly type: "focus.schedule"; readonly attempt: number }
   | { readonly type: "focus.cancel" }
@@ -49,6 +56,7 @@ export type SessionHeaderTitleEffect =
   | { readonly type: "timer.cancel" }
   | { readonly type: "toast.rename-failed"; readonly cause?: unknown }
 
+/** SessionHeaderTitleTransition — documented for Open MAGO Kit API/type reference. */
 export type SessionHeaderTitleTransition = {
   readonly state: SessionHeaderTitleState
   readonly effects: readonly SessionHeaderTitleEffect[]
@@ -62,10 +70,12 @@ const FOCUS_CANCEL: SessionHeaderTitleEffect = Object.freeze({ type: "focus.canc
 
 const TITLE_DISPOSED: SessionHeaderTitleState = Object.freeze({ status: "disposed" })
 
+/** createSessionHeaderTitleState — documented for Open MAGO Kit API/type reference. */
 export function createSessionHeaderTitleState(sessionKey: string): SessionHeaderTitleState {
   return { status: "idle", sessionKey, attempt: 0 }
 }
 
+/** transitionSessionHeaderTitle — documented for Open MAGO Kit API/type reference. */
 export function transitionSessionHeaderTitle(
   state: SessionHeaderTitleState,
   event: SessionHeaderTitleEvent,
@@ -167,6 +177,7 @@ export function transitionSessionHeaderTitle(
   }
 }
 
+/** selectSessionHeaderTitleView — documented for Open MAGO Kit API/type reference. */
 export function selectSessionHeaderTitleView(state: SessionHeaderTitleState) {
   const editing = state.status === "editing" || state.status === "saving"
 

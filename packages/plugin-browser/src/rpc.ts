@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin-browser/src/rpc.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Browser from "./rpc.js"
 
 import { Schema } from "effect"
@@ -49,6 +55,7 @@ export function loopbackAddress(value: string) {
 }
 
 // A glob such as **/dashboard matches the whole address; plain text matches anywhere in it.
+/** matchesURL — documented for Open MAGO Kit API/type reference. */
 export function matchesURL(url: string, pattern: string) {
   if (!pattern.includes("*")) return url.includes(pattern)
   const parts = pattern.split(/\*+/)
@@ -67,7 +74,9 @@ export function matchesURL(url: string, pattern: string) {
 /** What one element probe saw; no count while the page navigated or did not answer. */
 
 export const MAX_FILE_BYTES = 5 * 1024 * 1024
+/** TUNNEL_CHUNK_BYTES — documented for Open MAGO Kit API/type reference. */
 export const TUNNEL_CHUNK_BYTES = 64 * 1024
+/** MAX_TEXT — documented for Open MAGO Kit API/type reference. */
 export const MAX_TEXT = 100_000
 const text = Schema.String.check(Schema.isMaxLength(MAX_TEXT))
 const short = Schema.String.check(Schema.isMaxLength(2_048))
@@ -84,17 +93,23 @@ const timeoutMs = optional(Schema.Int.check(Schema.isBetween({ minimum: 1, maxim
   description: "Timeout in milliseconds, 1–30000. Default 10000.",
 })
 const waitMs = Schema.Finite.check(Schema.isGreaterThanOrEqualTo(0))
+/** TabID — documented for Open MAGO Kit API/type reference. */
 export const TabID = Schema.String.check(Schema.isPattern(/^tab_[a-f0-9-]{36}$/u))
   .pipe(Schema.brand("Browser.TabID"))
   .annotate({ identifier: "Browser.TabID" })
+/** TabID — documented for Open MAGO Kit API/type reference. */
 export type TabID = typeof TabID.Type
+/** Ref — documented for Open MAGO Kit API/type reference. */
 export const Ref = Schema.String.check(Schema.isPattern(/^@?e[1-9][0-9]*$/u))
   .pipe(Schema.brand("Browser.Ref"))
   .annotate({ identifier: "Browser.Ref" })
+/** Ref — documented for Open MAGO Kit API/type reference. */
 export type Ref = typeof Ref.Type
 const fileID = Schema.String.check(Schema.isPattern(/^file_[a-f0-9-]{36}$/u))
   .pipe(Schema.brand("Browser.FileID"))
+/** FileID — documented for Open MAGO Kit API/type reference. */
 export const FileID = fileID.annotate({ identifier: "Browser.FileID" })
+/** FileID — documented for Open MAGO Kit API/type reference. */
 export type FileID = typeof FileID.Type
 const tab = {
   tabID: TabID.annotate({
@@ -122,7 +137,9 @@ const artifact = {
   fileID: fileID.annotate({ description: "File ID returned by this tab's capture or download tools." }),
 }
 
+/** Tab — documented for Open MAGO Kit API/type reference. */
 export interface Tab extends Schema.Schema.Type<typeof Tab> {}
+/** Tab — documented for Open MAGO Kit API/type reference. */
 export const Tab = Schema.Struct({
   id: TabID,
   url: Schema.String.check(Schema.isMaxLength(16_384)),
@@ -133,11 +150,15 @@ export const Tab = Schema.Struct({
   canGoForward: Schema.Boolean,
   generation: count,
 }).annotate({ identifier: "Browser.Tab" })
+/** State — documented for Open MAGO Kit API/type reference. */
 export interface State extends Schema.Schema.Type<typeof State> {}
+/** State — documented for Open MAGO Kit API/type reference. */
 export const State = Schema.Struct({ tabs: Schema.Array(Tab), focusedTabID: Schema.NullOr(TabID) }).annotate({
   identifier: "Browser.State",
 })
+/** FileInfo — documented for Open MAGO Kit API/type reference. */
 export interface FileInfo extends Schema.Schema.Type<typeof FileInfo> {}
+/** FileInfo — documented for Open MAGO Kit API/type reference. */
 export const FileInfo = Schema.Struct({
   id: FileID,
   name: short,
@@ -145,7 +166,9 @@ export const FileInfo = Schema.Struct({
   bytes: count,
   path: Schema.String,
 }).annotate({ identifier: "Browser.FileInfo" })
+/** File — documented for Open MAGO Kit API/type reference. */
 export interface File extends Schema.Schema.Type<typeof File> {}
+/** File — documented for Open MAGO Kit API/type reference. */
 export const File = Schema.Struct({
   id: FileID,
   name: short,
@@ -156,6 +179,7 @@ const files = { files: Schema.Array(FileInfo) }
 const page = { tab: Tab }
 const saved = Schema.Struct({ ...page, ...files })
 const level = Schema.Literals(["debug", "info", "warning", "error"])
+/** ResourceType — documented for Open MAGO Kit API/type reference. */
 export const ResourceType = Schema.Literals([
   "document",
   "stylesheet",
@@ -170,8 +194,10 @@ export const ResourceType = Schema.Literals([
   "manifest",
   "other",
 ]).annotate({ identifier: "Browser.ResourceType" })
+/** ResourceType — documented for Open MAGO Kit API/type reference. */
 export type ResourceType = typeof ResourceType.Type
 const headers = Schema.Array(Schema.Struct({ name: short, value: text }))
+/** Body — documented for Open MAGO Kit API/type reference. */
 export const Body = Schema.Union([
   Schema.Struct({ state: Schema.Literals(["notRequested", "pending", "empty"]) }),
   Schema.Struct({ state: Schema.Literal("text"), text, truncated: Schema.Boolean }),
@@ -180,6 +206,7 @@ export const Body = Schema.Union([
     reason: Schema.Literals(["binary", "notCaptured", "backendUnavailable"]),
   }),
 ]).annotate({ identifier: "Browser.Body" })
+/** Body — documented for Open MAGO Kit API/type reference. */
 export type Body = typeof Body.Type
 const requestFields = {
   id: short,
@@ -189,12 +216,15 @@ const requestFields = {
   timestampMs: Schema.Finite,
   statusCode: optional(count),
 }
+/** NetworkRequest — documented for Open MAGO Kit API/type reference. */
 export const NetworkRequest = Schema.Union([
   Schema.Struct({ ...requestFields, state: Schema.Literal("pending") }),
   Schema.Struct({ ...requestFields, state: Schema.Literal("completed"), durationMs: Schema.Finite }),
   Schema.Struct({ ...requestFields, state: Schema.Literal("failed"), durationMs: Schema.Finite, failure: short }),
 ]).annotate({ identifier: "Browser.NetworkRequest" })
+/** NetworkRequest — documented for Open MAGO Kit API/type reference. */
 export type NetworkRequest = typeof NetworkRequest.Type
+/** ConsoleEntry — documented for Open MAGO Kit API/type reference. */
 export const ConsoleEntry = Schema.Struct({
   id: short,
   timestampMs: Schema.Finite,
@@ -203,6 +233,7 @@ export const ConsoleEntry = Schema.Struct({
   textTruncated: Schema.Boolean,
   source: optional(Schema.Struct({ url: text, line: count, column: count })),
 }).annotate({ identifier: "Browser.ConsoleEntry" })
+/** ConsoleEntry — documented for Open MAGO Kit API/type reference. */
 export interface ConsoleEntry extends Schema.Schema.Type<typeof ConsoleEntry> {}
 const snapshot = Schema.Struct({ ...page, content: text, truncated: Schema.Boolean })
 const snapshotOptions = {
@@ -221,6 +252,7 @@ const node = Schema.Struct({ id: Schema.Finite, name: text, type: short, selfByt
 const metrics = Schema.Array(Schema.Struct({ name: short, value: Schema.Finite, unit: short }))
 const profiled = Schema.Struct({ ...page, ...files, durationMs: Schema.Finite })
 const recording = Schema.Struct({ ...page, recording: Schema.Boolean })
+/** Waited — documented for Open MAGO Kit API/type reference. */
 export const Waited = Schema.Struct({
   ...Tab.fields,
   met: Schema.Boolean.annotate({ description: "False when the condition did not hold before the timeout." }),
@@ -231,6 +263,7 @@ export const Waited = Schema.Struct({
   elapsedMs: count,
   observed: optional(text.annotate({ description: "What the page showed when an unmet wait ended." })),
 }).annotate({ identifier: "Browser.Waited" })
+/** Waited — documented for Open MAGO Kit API/type reference. */
 export type Waited = typeof Waited.Type
 
 /**
@@ -289,6 +322,7 @@ const FileTab = Schema.Struct({
   path: optional(short.annotate({ description: "The workspace file this tab shows, when the call passed path." })),
 })
 
+/** Operations — documented for Open MAGO Kit API/type reference. */
 export const Operations = [
   operation(
     "tabs.list",
@@ -663,6 +697,7 @@ export const Operations = [
   ),
 ] as const
 
+/** Operation — documented for Open MAGO Kit API/type reference. */
 export type Operation = (typeof Operations)[number]
 // What the path forms of tabs.open and navigate send, which no tool is named after. `preview` is the action that
 // desktops and servers already exchange for a workspace file, so its name stays. A desktop from before `navigate.path`
@@ -678,9 +713,11 @@ export const Shown = Schema.Struct({
   url: optional(Tab.fields.url),
   tab: optional(Tab),
 })
+/** Action — documented for Open MAGO Kit API/type reference. */
 export const Action = Schema.Union([...Operations.map((operation) => operation.action), ...fileActions]).annotate({
   identifier: "Browser.Action",
 })
+/** Action — documented for Open MAGO Kit API/type reference. */
 export type Action = typeof Action.Type
 /** The name of an action the desktop can receive: every tool's, and the file actions'. */
 export type Method = Action["type"]
@@ -689,8 +726,11 @@ export type Input = {
   [Name in Operation["name"]]: Schema.Schema.Type<Extract<Operation, { readonly name: Name }>["input"]> & { readonly type: Name }
 }[Operation["name"]]
 // Metadata only: never page content, headers, bodies, or file bytes.
+/** Target — documented for Open MAGO Kit API/type reference. */
 export const Target = Schema.Struct({ resources: Schema.Array(text), key: text })
+/** Target — documented for Open MAGO Kit API/type reference. */
 export type Target = typeof Target.Type
+/** Command — documented for Open MAGO Kit API/type reference. */
 export const Command = Schema.Struct({
   action: Action,
   generation: optional(count),
@@ -698,38 +738,50 @@ export const Command = Schema.Struct({
   inspect: optional(Schema.Boolean),
   target: optional(Target),
 }).annotate({ identifier: "Browser.Command" })
+/** Command — documented for Open MAGO Kit API/type reference. */
 export interface Command extends Schema.Schema.Type<typeof Command> {}
+/** Result — documented for Open MAGO Kit API/type reference. */
 export const Result = Schema.Struct({ value: Schema.Json, files: Schema.Array(File) }).annotate({
   identifier: "Browser.Result",
 })
+/** Result — documented for Open MAGO Kit API/type reference. */
 export interface Result extends Schema.Schema.Type<typeof Result> {}
+/** Outcome — documented for Open MAGO Kit API/type reference. */
 export const Outcome = Schema.Union([
   Schema.Struct({ type: Schema.Literal("success"), result: Result }),
   Schema.Struct({ type: Schema.Literal("failure"), code: short, message: short }),
 ])
   .pipe(Schema.toTaggedUnion("type"))
   .annotate({ identifier: "Browser.Outcome" })
+/** Outcome — documented for Open MAGO Kit API/type reference. */
 export type Outcome = typeof Outcome.Type
 const attachment = { sessionID: Session.ID, connectionID: Schema.String }
 const request = { ...attachment, requestID: Schema.String }
+/** TunnelTarget — documented for Open MAGO Kit API/type reference. */
 export const TunnelTarget = Schema.Struct({
   host: Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(253), Schema.isPattern(/^[a-zA-Z0-9._:%-]+$/u)),
   port: Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 65_535 })),
 })
+/** TunnelTarget — documented for Open MAGO Kit API/type reference. */
 export type TunnelTarget = typeof TunnelTarget.Type
 const tunnel = { ...attachment, tunnelID: short }
 const bytes = Schema.Uint8ArrayFromBase64.check(Schema.isMaxLength(TUNNEL_CHUNK_BYTES))
+/** TunnelRead — documented for Open MAGO Kit API/type reference. */
 export const TunnelRead = Schema.Struct({ data: bytes, eof: Schema.Boolean })
+/** TunnelRead — documented for Open MAGO Kit API/type reference. */
 export type TunnelRead = typeof TunnelRead.Type
+/** TunnelTicket — documented for Open MAGO Kit API/type reference. */
 export const TunnelTicket = Schema.Struct({
   ticket: short,
   expiresIn: count,
   protocol: Schema.Literal(1),
   path: Schema.Literal("/api/experimental/browser/tunnel"),
 })
+/** TunnelTicket — documented for Open MAGO Kit API/type reference. */
 export type TunnelTicket = typeof TunnelTicket.Type
 const portNumber = Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 65_535 }))
 const errors = { unavailable: Schema.Struct({}) }
+/** Control — documented for Open MAGO Kit API/type reference. */
 export const Control = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("attached"),
@@ -746,7 +798,9 @@ export const Control = Schema.Union([
 ])
   .pipe(Schema.toTaggedUnion("type"))
   .annotate({ identifier: "Browser.Control" })
+/** Control — documented for Open MAGO Kit API/type reference. */
 export type Control = typeof Control.Type
+/** Definition — documented for Open MAGO Kit API/type reference. */
 export const Definition = Rpc.define({
   id: "experimental.browser",
   methods: {

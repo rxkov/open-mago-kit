@@ -1,4 +1,10 @@
 /**
+ * @file packages/gui-plugins/src/debug/focus-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * The debug bar's FOCUS toggle. `changing` waits for main to apply `target`; main held `!target` before that call.
  * `desired` is the user's latest click, so a click while the call is in flight flips it, and the follow-up call starts
  * once this one settles. `attempt` fences call results; `idle` keeps the last one issued.
@@ -8,24 +14,29 @@ export type FocusToggleState =
   | { readonly status: "changing"; readonly attempt: number; readonly target: boolean; readonly desired: boolean }
   | { readonly status: "disposed" }
 
+/** FocusToggleEvent — documented for Open MAGO Kit API/type reference. */
 export type FocusToggleEvent =
   | { readonly type: "toggle" }
   | { readonly type: "set.succeeded"; readonly attempt: number }
   | { readonly type: "set.failed"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** FocusToggleEffect — documented for Open MAGO Kit API/type reference. */
 export type FocusToggleEffect =
   | { readonly type: "set"; readonly attempt: number; readonly enabled: boolean }
   | { readonly type: "reset" }
   | { readonly type: "notify-failed" }
 
+/** FocusToggleTransition — documented for Open MAGO Kit API/type reference. */
 export type FocusToggleTransition = {
   readonly state: FocusToggleState
   readonly effects: readonly FocusToggleEffect[]
 }
 
+/** initialFocusToggleState — documented for Open MAGO Kit API/type reference. */
 export const initialFocusToggleState: FocusToggleState = Object.freeze({ status: "idle", attempt: 0, enabled: false })
 
+/** transitionFocusToggle — documented for Open MAGO Kit API/type reference. */
 export function transitionFocusToggle(state: FocusToggleState, event: FocusToggleEvent): FocusToggleTransition {
   if (state.status === "disposed") return unchanged(state)
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/routes/compare-radar.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, For, Show, type JSX } from "solid-js"
 import type { ModelCatalogBenchmark, ModelCatalogEntry } from "./model-catalog"
 
@@ -7,6 +13,7 @@ const codingBenchmarkPattern = /(swe|aider|code|coding|nl2repo)/
 const reasoningBenchmarkPattern = /(gpqa|humanity|last exam|reasoning|aime|hmmt|math|mmlu|mrcr|charxiv|cti realm)/
 const toolUseBenchmarkPattern = /(terminal bench|claw eval|tau ?(?:bench|2|3))/
 
+/** ComparisonRadarModel — documented for Open MAGO Kit API/type reference. */
 export type ComparisonRadarModel = {
   name: string
   labName?: string
@@ -35,6 +42,7 @@ type RadarPoint = {
   y: number
 }
 
+/** ComparisonRadar — documented for Open MAGO Kit API/type reference. */
 export function ComparisonRadar(props: ComparisonRadarProps) {
   const [activeAxis, setActiveAxis] = createSignal<number>()
   const axes = createMemo(() => buildRadarAxes(props.catalogModels))
@@ -188,6 +196,7 @@ export function ComparisonRadar(props: ComparisonRadarProps) {
   )
 }
 
+/** buildRadarAxes — documented for Open MAGO Kit API/type reference. */
 export function buildRadarAxes(catalogModels: readonly ModelCatalogEntry[]): RadarAxis[] {
   const benchmarks = benchmarkScoreGroups(catalogModels)
   const toolUseBenchmarks = benchmarkScoreGroups(catalogModels, true)
@@ -383,6 +392,7 @@ function formatRadarScore(score: RadarScore) {
   return `${Math.round(score.value)}/100${score.fallback ? ` — ${score.fallback}` : ""}`
 }
 
+/** resolveRadarScore — documented for Open MAGO Kit API/type reference. */
 export function resolveRadarScore(axis: RadarAxis, model: ModelCatalogEntry | null): RadarScore {
   const score = model ? axis.score(model) : undefined
   if (score !== undefined) return { value: score }

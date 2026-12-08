@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/windows/window-state.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { Option, Schema } from "effect"
@@ -6,6 +12,7 @@ import type { BrowserWindow, Rectangle } from "electron"
 // Remembers a window's bounds and maximized / fullscreen flags across launches in the same JSON
 // file electron-window-state wrote, so existing profiles restore where they were.
 
+/** WindowState — documented for Open MAGO Kit API/type reference. */
 export type WindowState = {
   x?: number
   y?: number
@@ -16,6 +23,7 @@ export type WindowState = {
   isFullScreen?: boolean
 }
 
+/** Displays — documented for Open MAGO Kit API/type reference. */
 export type Displays = {
   all: () => Rectangle[]
   primary: () => Rectangle
@@ -39,6 +47,7 @@ const StateFile = Schema.fromJsonString(
 // Bounds are only trusted when they still fit on one of the current displays; otherwise the window
 // falls back to the default size on the primary display. A saved maximized or fullscreen state is
 // kept in every fallback so manage() can restore it.
+/** resolveWindowState — documented for Open MAGO Kit API/type reference. */
 export function resolveWindowState(
   saved: Partial<WindowState> | undefined,
   defaults: { width: number; height: number },
@@ -94,10 +103,12 @@ export function resolveWindowState(
   }
 }
 
+/** windowStateFile — documented for Open MAGO Kit API/type reference. */
 export function windowStateFile(id: string) {
   return `window-state-${id.replace(/[^a-zA-Z0-9._-]/g, "-")}.json`
 }
 
+/** readWindowState — documented for Open MAGO Kit API/type reference. */
 export function readWindowState(file: string) {
   if (!existsSync(file)) return undefined
 
@@ -106,6 +117,7 @@ export function readWindowState(file: string) {
 
 type ManagedEvent = "resize" | "move" | "close" | "closed"
 
+/** ManagedWindow — documented for Open MAGO Kit API/type reference. */
 export type ManagedWindow = Pick<
   BrowserWindow,
   | "maximize"
@@ -123,6 +135,7 @@ export type ManagedWindow = Pick<
 
 // Tracks the window until it closes and writes the final state then. Bounds are recorded while
 // the window is in its normal state so a maximized window restores to its previous size.
+/** manageWindowState — documented for Open MAGO Kit API/type reference. */
 export function manageWindowState(win: ManagedWindow, file: string, initial: WindowState, displays: Displays) {
   const state = { ...initial }
 

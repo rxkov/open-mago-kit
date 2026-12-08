@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Pty } from "@opencode/core/pty"
 import { PtyProtocol } from "@opencode/core/pty/protocol"
 import { PtyTicket } from "@opencode/core/pty/ticket"
@@ -20,6 +26,7 @@ import { holdLocation, type Outbound, runPtySocket } from "./pty-socket"
 
 const notFound = (ptyID: Pty.ID) => new PtyNotFoundError({ ptyID, message: `PTY session not found: ${ptyID}` })
 
+/** PtyHandler — documented for Open MAGO Kit API/type reference. */
 export const PtyHandler = HttpApiBuilder.group(Api, "server.pty", (handlers) =>
   Effect.gen(function* () {
     const locations = yield* LocationServiceMap.Service

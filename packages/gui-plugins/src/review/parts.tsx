@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/parts.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Match, Show, Switch } from "solid-js"
 import { SessionReviewEmptyChangesV2 } from "@opencode/session-ui/v2/session-review-empty-changes-v2"
 import { SessionReviewEmptyNoGitV2 } from "@opencode/session-ui/v2/session-review-empty-no-git-v2"
@@ -8,6 +14,7 @@ import type Review from "./index"
 import type { ReviewDiffFailure } from "./machine"
 import type { ChangeMode, ReviewModel } from "./model"
 
+/** ReviewTitle — documented for Open MAGO Kit API/type reference. */
 export function ReviewTitle(props: { review: ReviewModel }) {
   const ctx = usePlugin()
 
@@ -44,6 +51,7 @@ export function ReviewTitle(props: { review: ReviewModel }) {
   )
 }
 
+/** ReviewEmpty — documented for Open MAGO Kit API/type reference. */
 export function ReviewEmpty(props: { review: ReviewModel; loadingClass: string }) {
   const ctx = usePlugin()
 
@@ -79,6 +87,7 @@ export function ReviewEmpty(props: { review: ReviewModel; loadingClass: string }
   )
 }
 
+/** ReviewPanelEmpty — documented for Open MAGO Kit API/type reference. */
 export function ReviewPanelEmpty(props: { review: ReviewModel }) {
   const ctx = usePlugin()
 

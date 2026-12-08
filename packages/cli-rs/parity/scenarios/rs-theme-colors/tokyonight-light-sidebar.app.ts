@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/rs-theme-colors/tokyonight-light-sidebar.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import base from "../E.14/sidebar.app"
 import { themed } from "./themed"
 

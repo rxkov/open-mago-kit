@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/providers/google-vertex-mistral.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema, Struct } from "effect"
 import type { ProviderPackage } from "../provider-package.js"
 import { MistralChat } from "../protocols/mistral-chat.js"
@@ -9,8 +15,10 @@ import { HttpTransport } from "../route/transport/index.js"
 import { ProviderID, type ModelID, type RequestOptions } from "../schema/index.js"
 import { GoogleVertexShared } from "./google-vertex-shared.js"
 
+/** id — documented for Open MAGO Kit API/type reference. */
 export const id = ProviderID.make("google-vertex")
 
+/** Config — documented for Open MAGO Kit API/type reference. */
 export type Config = RequestOptions &
   GoogleVertexShared.OAuthOptions & {
     readonly baseURL?: string
@@ -19,6 +27,7 @@ export type Config = RequestOptions &
     readonly providerOptions?: MistralChat.ProviderOptionsInput
   }
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = ProviderPackage.Settings &
   MistralChat.ProviderOptionsInput & {
     readonly accessToken?: string
@@ -50,6 +59,7 @@ const route = Route.make({
   transport: HttpTransport.sseJson.with<Body>().with({ framing: MistralChat.framing }),
 })
 
+/** routes — documented for Open MAGO Kit API/type reference. */
 export const routes = [route]
 
 const configuredRoute = (input: Config) =>
@@ -61,6 +71,7 @@ const configuredRoute = (input: Config) =>
       `https://${GoogleVertexShared.host(location)}/v1/projects/${project}/locations/${location}/publishers/mistralai/models`,
   )
 
+/** configure — documented for Open MAGO Kit API/type reference. */
 export const configure = (input: Config = {}) => {
   const route = configuredRoute(input)
   return {
@@ -70,10 +81,12 @@ export const configure = (input: Config = {}) => {
   }
 }
 
+/** provider — documented for Open MAGO Kit API/type reference. */
 export const provider = {
   id,
   configure,
 }
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model: ProviderPackage.Model<Settings, MistralChat.ProviderOptionsInput> = (modelID, settings = {}) =>
   configure(GoogleVertexShared.oauthSettings<MistralChat.ProviderOptionsInput>("Mistral", settings)).model(modelID)

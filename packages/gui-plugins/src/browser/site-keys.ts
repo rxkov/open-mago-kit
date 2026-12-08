@@ -1,4 +1,10 @@
 /**
+ * @file packages/gui-plugins/src/browser/site-keys.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Where a key moves the active row of the site list, which has `count` rows and shows `page` of them at once:
  * Up and Down by one, PageUp and PageDown by a page, Home and End to the ends. Moves stop at the ends, as a listbox's
  * do. Undefined for another key, or an empty list.

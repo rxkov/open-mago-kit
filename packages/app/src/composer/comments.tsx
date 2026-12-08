@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/comments.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { batch, createMemo, createRoot, createSignal, onCleanup, untrack } from "solid-js"
 import { createStore, reconcile, type SetStoreFunction, type Store } from "solid-js/store"
 import { createSimpleContext } from "@opencode/ui/context"
@@ -21,6 +27,7 @@ import {
 } from "./comment-focus-machine"
 import { CommentStore, type LineComment } from "./schema"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { LineComment } from "./schema"
 
 const WORKSPACE_KEY = "__workspace__"
@@ -188,6 +195,7 @@ function createCommentSessionState(store: Store<CommentStore>, setStore: SetStor
   }
 }
 
+/** createCommentSessionForTest — documented for Open MAGO Kit API/type reference. */
 export function createCommentSessionForTest(comments: Record<string, LineComment[]> = {}) {
   const [store, setStore] = createStore<CommentStore>({ comments })
 
@@ -220,6 +228,7 @@ function createCommentSession(scope: ServerScope, dir: string, id: string | unde
   }
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useComments, provider: CommentsProvider } = createSimpleContext({
   name: "Comments",
   gate: false,

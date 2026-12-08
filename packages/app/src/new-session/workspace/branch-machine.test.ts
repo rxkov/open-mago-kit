@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/workspace/branch-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   INITIAL_BRANCH_PICKER_STATE,

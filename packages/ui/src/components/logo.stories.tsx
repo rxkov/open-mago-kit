@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/logo.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Logo, Mark, Splash } from "./logo"
 
 const docs = `### Overview
@@ -36,6 +42,7 @@ export default {
   },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {
   render: () => (
     <div style={{ display: "grid", gap: "16px", "align-items": "start" }}>
@@ -55,8 +62,11 @@ export const Basic = {
   ),
 }
 
+/** CompactMark — documented for Open MAGO Kit API/type reference. */
 export const CompactMark = { render: () => <Mark /> }
 
+/** SplashMark — documented for Open MAGO Kit API/type reference. */
 export const SplashMark = { render: () => <Splash class="h-[100px] w-20" /> }
 
+/** Wordmark — documented for Open MAGO Kit API/type reference. */
 export const Wordmark = { render: () => <Logo class="w-[200px]" /> }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/vi.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "Bật/tắt thanh gỡ lỗi",
   providerAriaLabel: "Chẩn đoán hiệu suất nhà cung cấp",

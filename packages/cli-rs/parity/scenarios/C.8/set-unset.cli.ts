@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.8/set-unset.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Edits with no service running (nothing to stop), then the file both clients wrote, key order included.
 import { defineCli } from "../../cli/run"
 import { env, script, writeConfig } from "./fixture"

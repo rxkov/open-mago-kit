@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.2/import-exists.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A 409 from the import: "Session already exists" on stderr, exit 0.
 import { defineCli } from "../../cli/run"
 import { importFile, location } from "./fixture"

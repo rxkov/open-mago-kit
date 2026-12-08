@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/search-field.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, on, onMount } from "solid-js"
 import { createStore } from "solid-js/store"
 import { makeEventListener } from "@solid-primitives/event-listener"
@@ -6,6 +12,7 @@ import { Icon } from "@opencode/ui/icon"
 import { TextInput } from "@opencode/ui/text-input"
 import "@/settings/search.css"
 
+/** SettingsSearchField — documented for Open MAGO Kit API/type reference. */
 export function SettingsSearchField(props: {
   value: string
   placeholder: string

@@ -1,3 +1,9 @@
+/**
+ * @file packages/stories/mocks/app/context/server-current.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createContext, Show, useContext, type ParentProps } from "solid-js"
 import { ServerConnection } from "@/runtime/server/registry"
 import { useGlobal, type ServerCtx } from "@/runtime/server/runtime"
@@ -65,6 +71,7 @@ type ActiveServerValue = {
 
 const ServerContext = createContext<ActiveServerValue>()
 
+/** useServer — documented for Open MAGO Kit API/type reference. */
 export function useServer() {
   const active = useContext(ServerContext)
 
@@ -73,10 +80,12 @@ export function useServer() {
   return { ctx: { data: fallbackData, handoff: fallbackHandoff } }
 }
 
+/** useData — documented for Open MAGO Kit API/type reference. */
 export function useData() {
   return useServer().ctx.data
 }
 
+/** ServerProvider — documented for Open MAGO Kit API/type reference. */
 export function ServerProvider(props: ParentProps<{ conn?: ServerConnection.Any }>) {
   if (!props.conn) return props.children
   const conn = props.conn

@@ -1,6 +1,13 @@
+/**
+ * @file services/site/src/component/font/glyph.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Index, Show, type JSX } from "solid-js"
 import { glyphs, isLetter, modules, type Letter } from "~/lib/font-content"
 
+/** GlyphMode — documented for Open MAGO Kit API/type reference. */
 export type GlyphMode = "solid" | "outline" | "grid" | "shade" | "ink"
 
 /** One glyph's SVG as a string, for the hero's hand-built letters. */

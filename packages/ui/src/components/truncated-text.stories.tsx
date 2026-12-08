@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/truncated-text.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TruncatedText } from "./truncated-text"
 
 const args = { text: "Workspace tools for shared development environments", width: 216, rtl: false }
@@ -28,10 +34,14 @@ export default {
   argTypes: { width: { control: { type: "range", min: 96, max: 384, step: 8 } } },
 }
 
+/** Truncated — documented for Open MAGO Kit API/type reference. */
 export const Truncated = {}
 
+/** Fits — documented for Open MAGO Kit API/type reference. */
 export const Fits = { args: { text: "Workspace tools" } }
 
+/** Unbroken — documented for Open MAGO Kit API/type reference. */
 export const Unbroken = { args: { text: "workspace-development-environment-configuration-tools", width: 136 } }
 
+/** MixedDirection — documented for Open MAGO Kit API/type reference. */
 export const MixedDirection = { args: { rtl: true, text: "أدوات المشروع — Workspace tools v2", width: 160 } }

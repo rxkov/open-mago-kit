@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/lib/http.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Fiber, Layer, Ref } from "effect"
 import * as TestClock from "effect/testing/TestClock"
 import { HttpClient, HttpClientError, HttpClientRequest, HttpClientResponse } from "effect/http"
@@ -5,6 +11,7 @@ import { LLMClient, RequestExecutor } from "../../src/route.js"
 import type { Service as LLMClientService } from "../../src/route/client.js"
 import type { Service as RequestExecutorService } from "../../src/route/executor.js"
 
+/** HandlerInput — documented for Open MAGO Kit API/type reference. */
 export type HandlerInput = {
   readonly request: HttpClientRequest.HttpClientRequest
   readonly text: string
@@ -14,10 +21,12 @@ export type HandlerInput = {
   ) => HttpClientResponse.HttpClientResponse
 }
 
+/** Handler — documented for Open MAGO Kit API/type reference. */
 export type Handler = (
   input: HandlerInput,
 ) => Effect.Effect<HttpClientResponse.HttpClientResponse, HttpClientError.HttpClientError>
 
+/** Call — documented for Open MAGO Kit API/type reference. */
 export interface Call {
   readonly method: string
   readonly url: string
@@ -34,6 +43,7 @@ export const observe = (calls: Array<Call>, input: HandlerInput) =>
     return { call, nth: calls.filter((seen) => seen.method === call.method && seen.url === call.url).length }
   })
 
+/** json — documented for Open MAGO Kit API/type reference. */
 export const json = (input: HandlerInput, value: unknown, init?: ResponseInit) =>
   input.respond(JSON.stringify(value), { ...init, headers: { "content-type": "application/json", ...init?.headers } })
 
@@ -48,6 +58,7 @@ export const settle = <A, E, R>(program: Effect.Effect<A, E, R>, seconds: number
     return yield* Fiber.join(fiber)
   })
 
+/** handlerLayer — documented for Open MAGO Kit API/type reference. */
 export const handlerLayer = (handler: Handler): Layer.Layer<HttpClient.HttpClient> =>
   Layer.succeed(
     HttpClient.HttpClient,
@@ -64,14 +75,18 @@ export const handlerLayer = (handler: Handler): Layer.Layer<HttpClient.HttpClien
     ),
   )
 
+/** RuntimeEnv — documented for Open MAGO Kit API/type reference. */
 export type RuntimeEnv = RequestExecutorService | LLMClientService
 
+/** SystemError — documented for Open MAGO Kit API/type reference. */
 export interface SystemError extends Error {
   readonly code: string
 }
 
+/** systemError — documented for Open MAGO Kit API/type reference. */
 export const systemError = (code: string, message: string): SystemError => Object.assign(new Error(message), { code })
 
+/** runtimeLayer — documented for Open MAGO Kit API/type reference. */
 export const runtimeLayer = (layer: Layer.Layer<HttpClient.HttpClient>): Layer.Layer<RuntimeEnv> => {
   const requestExecutorLayer = RequestExecutor.layer.pipe(Layer.provide(layer))
   const llmClientLayer = LLMClient.layer.pipe(Layer.provide(requestExecutorLayer))

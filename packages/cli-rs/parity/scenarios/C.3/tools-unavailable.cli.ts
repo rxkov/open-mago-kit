@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.3/tools-unavailable.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `stats --year 2020 --tools` against a server that sent no tool details: the section says so.
 import { defineCli } from "../../cli/run"
 import { stats, statsRoute } from "./fixture"

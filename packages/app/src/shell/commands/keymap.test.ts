@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/commands/keymap.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, expect, test } from "bun:test"
 import type { CommandOption } from "./command"
 import { createAppKeymap, registerCommandLayers } from "./keymap"

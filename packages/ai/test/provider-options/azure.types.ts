@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider-options/azure.types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ai } from "../../src/effect.js"
 import { Azure } from "../../src/providers.js"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/spawn.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Layer, PlatformError } from "effect"
 import { ChildProcessSpawner } from "effect/process"
 import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/editor/actions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { batch, untrack, type Accessor } from "solid-js"
 import type { SetStoreFunction, Store } from "solid-js/store"
 import type {
@@ -15,8 +21,10 @@ type ComposerStateStore = [
   SetStoreFunction<ComposerPersistedState>,
 ]
 
+/** ComposerStateStoreInput — documented for Open MAGO Kit API/type reference. */
 export type ComposerStateStoreInput = ComposerStateStore | Accessor<ComposerStateStore>
 
+/** createComposerEditorActions — documented for Open MAGO Kit API/type reference. */
 export function createComposerEditorActions(input: ComposerStateStoreInput) {
   // oxlint-disable-next-line anti-slop/no-runtime-typeof -- this typed union explicitly accepts either a store tuple or an accessor
   const tuple = () => (typeof input === "function" ? input() : input)

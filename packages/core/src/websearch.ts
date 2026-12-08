@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/websearch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as WebSearch from "./websearch.js"
 
 import { WebSearch } from "@opencode/schema/websearch"
@@ -10,50 +16,72 @@ import { Bus } from "./bus.js"
 import { KV } from "./kv.js"
 import { State } from "./state.js"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = WebSearch.ID
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = WebSearch.ID
 
+/** Provider — documented for Open MAGO Kit API/type reference. */
 export const Provider = WebSearch.Provider
+/** Provider — documented for Open MAGO Kit API/type reference. */
 export type Provider = WebSearch.Provider
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Event } from "@opencode/schema/websearch"
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = WebSearch.Input
+/** Input — documented for Open MAGO Kit API/type reference. */
 export type Input = WebSearch.Input
+/** ProviderInput — documented for Open MAGO Kit API/type reference. */
 export type ProviderInput = WebSearch.ProviderInput
 
+/** Result — documented for Open MAGO Kit API/type reference. */
 export const Result = WebSearch.Result
+/** Result — documented for Open MAGO Kit API/type reference. */
 export type Result = WebSearch.Result
 
+/** Response — documented for Open MAGO Kit API/type reference. */
 export const Response = WebSearch.Response
+/** Response — documented for Open MAGO Kit API/type reference. */
 export type Response = WebSearch.Response
 
+/** ProviderKey — documented for Open MAGO Kit API/type reference. */
 export const ProviderKey = "websearch:provider"
+/** Selection — documented for Open MAGO Kit API/type reference. */
 export const Selection = Schema.Union([ID, Schema.Literal("random"), Schema.Literal(false)])
+/** Selection — documented for Open MAGO Kit API/type reference. */
 export type Selection = typeof Selection.Type
 
+/** ProviderImplementation — documented for Open MAGO Kit API/type reference. */
 export interface ProviderImplementation extends Provider {
   readonly execute: (input: ProviderInput) => Effect.Effect<readonly Result[], unknown>
 }
 
+/** ProviderRequiredError — documented for Open MAGO Kit API/type reference. */
 export class ProviderRequiredError extends Schema.TaggedError<ProviderRequiredError>()(
   "WebSearch.ProviderRequired",
   {},
 ) {}
 
+/** ProviderNotFoundError — documented for Open MAGO Kit API/type reference. */
 export class ProviderNotFoundError extends Schema.TaggedError<ProviderNotFoundError>()("WebSearch.ProviderNotFound", {
   providerID: ID,
 }) {}
 
+/** DisabledError — documented for Open MAGO Kit API/type reference. */
 export class DisabledError extends Schema.TaggedError<DisabledError>()("WebSearch.Disabled", {}) {}
 
+/** RequestError — documented for Open MAGO Kit API/type reference. */
 export class RequestError extends Schema.TaggedError<RequestError>()("WebSearch.Request", {
   providerID: ID,
   cause: Schema.Defect(),
 }) {}
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export type Error = ProviderRequiredError | ProviderNotFoundError | DisabledError | RequestError
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   readonly available: () => Effect.Effect<boolean>
   readonly providers: () => Effect.Effect<readonly Provider[]>
@@ -68,6 +96,7 @@ export interface Interface extends State.Transformable<Editor> {
   ) => Effect.Effect<Response, Error>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/WebSearch") {}
 
 type Data = {
@@ -75,6 +104,7 @@ type Data = {
   selection?: Selection
 }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export type Editor = {
   add: (provider: ProviderImplementation) => void
   list: () => readonly ProviderImplementation[]
@@ -232,6 +262,7 @@ function cooldownMillis(value: string | undefined, now: number) {
   return Number.isFinite(date) ? Math.max(0, date - now) : 60_000
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

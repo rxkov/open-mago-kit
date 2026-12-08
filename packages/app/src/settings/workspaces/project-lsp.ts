@@ -1,7 +1,14 @@
+/**
+ * @file packages/app/src/settings/workspaces/project-lsp.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ConfigEntry } from "@opencode/client/promise"
 
 type ConfiguredServer = { name: string; disabled: boolean; extensions: readonly string[] }
 
+/** configuredLanguageServers — documented for Open MAGO Kit API/type reference. */
 export function configuredLanguageServers(entries: readonly ConfigEntry[]) {
   const state = entries.reduce(
     (state, entry) => {

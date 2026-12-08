@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/mcp/stdio.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as McpStdio from "./stdio.js"
 
 import { deserializeMessage, serializeMessage, type JSONRPCMessage, type Transport } from "@modelcontextprotocol/client"
@@ -18,6 +24,7 @@ const MAX_FRAME_BYTES = 16 * 1024 * 1024
 const EXIT_WAIT = Duration.seconds(1)
 const STDERR_TAIL = 1_000
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export interface Options {
   /** Server name; only used to attribute logs. */
   readonly server: string

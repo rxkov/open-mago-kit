@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/context/language.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect } from "solid-js"
 import { getRequestEvent } from "solid-js/web"
 import { createStore } from "solid-js/store"
@@ -32,6 +38,7 @@ function initial() {
   return "en" satisfies Locale
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useLanguage, provider: LanguageProvider } = createSimpleContext({
   name: "StatsLanguage",
   init: () => {

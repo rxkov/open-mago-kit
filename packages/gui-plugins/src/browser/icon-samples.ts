@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/icon-samples.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { crc32, deflateSync } from "node:zlib"
 
 // Icon files as sites serve them, for the tests of the page icon (`icon-image.test.ts`, `electron-icon.fixture.ts`).

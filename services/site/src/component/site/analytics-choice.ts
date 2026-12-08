@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/analytics-choice.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./analytics-choice.css"
 
 const YEAR_SECONDS = 31_536_000

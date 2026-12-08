@@ -1,11 +1,19 @@
+/**
+ * @file packages/ai/test/recorded-runner.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { HttpRecorder } from "@opencode/http-recorder"
 import { test, type TestOptions } from "bun:test"
 import { Effect, type Layer } from "effect"
 import { testEffect } from "./lib/effect.js"
 import { cassetteName, classifiedTags, matchesSelected, missingEnv, unique } from "./recorded-utils.js"
 
+/** RecordedBody — documented for Open MAGO Kit API/type reference. */
 export type RecordedBody<A, E, R> = Effect.Effect<A, E, R> | (() => Effect.Effect<A, E, R>)
 
+/** RecordedGroupOptions — documented for Open MAGO Kit API/type reference. */
 export type RecordedGroupOptions = {
   readonly prefix: string
   readonly provider?: string
@@ -15,6 +23,7 @@ export type RecordedGroupOptions = {
   readonly metadata?: HttpRecorder.CassetteMetadata
 }
 
+/** RecordedCaseOptions — documented for Open MAGO Kit API/type reference. */
 export type RecordedCaseOptions = {
   readonly cassette?: string
   readonly id?: string
@@ -25,6 +34,7 @@ export type RecordedCaseOptions = {
   readonly metadata?: HttpRecorder.CassetteMetadata
 }
 
+/** recordedEffectGroup — documented for Open MAGO Kit API/type reference. */
 export const recordedEffectGroup = <
   R,
   E,

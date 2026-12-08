@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/machine-routes.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { isConflictError, isForbiddenError, isInvalidRequestError, OpenCode } from "@opencode/client"
 import { Identity } from "@opencode/core/machine/identity"

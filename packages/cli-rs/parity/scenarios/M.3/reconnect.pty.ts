@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.3/reconnect.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A permission waits when mini opens the session. The event stream drops while another client answers it, so
 // no `permission.replied` arrives: the reconnect lists the requests again and the composer comes back.
 import { DROP, type Logged } from "../../lib/fake-server"

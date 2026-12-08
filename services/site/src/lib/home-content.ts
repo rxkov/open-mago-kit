@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/home-content.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { docsUrl } from "~/lib/docs"
 import { config } from "~/config"
 import { logoMetrics } from "~/component/site/logo-metrics"

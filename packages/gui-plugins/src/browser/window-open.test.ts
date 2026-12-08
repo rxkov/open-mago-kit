@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/window-open.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { ACTIVATION_LIFESPAN_MS, clickDisposition, closesUnshown, windowOpening, type Press, type Unshown } from "./window-open"
 

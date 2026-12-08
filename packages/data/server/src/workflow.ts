@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/server/src/workflow.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep, type WorkflowStepConfig } from "cloudflare:workers"
 import { R2Sql } from "@opencode/data-core/r2-sql"
 import { layer } from "@opencode/data-core/runtime"
@@ -19,6 +25,7 @@ const STEP: WorkflowStepConfig = {
   retries: { limit: 2, delay: "1 minute", backoff: "exponential" },
 }
 
+/** DataSyncWorkflow — documented for Open MAGO Kit API/type reference. */
 export class DataSyncWorkflow extends WorkflowEntrypoint<unknown, DataSyncParams> {
   async run(event: WorkflowEvent<DataSyncParams | undefined>, step: WorkflowStep) {
     // A dashboard trigger can start an instance without params.

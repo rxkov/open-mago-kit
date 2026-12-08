@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider-package.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { model } from "@opencode/ai/providers/openai"
 import { ai } from "../src/effect.js"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/message/current-message.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant, SessionMessageAssistantTool, SessionMessageUser } from "@opencode/client/promise"
 import { Match, Switch, type ComponentProps } from "solid-js"
 import type { SessionUserActions, SessionUserAttachmentReference, SessionUserComment } from "../actions"
@@ -18,12 +24,16 @@ import {
 import type { UserRun } from "../timeline/user-runs"
 import type { TurnSources } from "../sources/sources"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { SessionUserActions, SessionUserAttachmentReference, SessionUserComment } from "../actions"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { SessionShellMessage } from "../tools/tool-renderer"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { currentContentDefaultOpen } from "./current-tool-state"
 
+/** SessionUserMessage — documented for Open MAGO Kit API/type reference. */
 export function SessionUserMessage(props: {
   sessionID: string
   message: SessionMessageUser
@@ -69,6 +79,7 @@ export function SessionUserMessage(props: {
   )
 }
 
+/** SessionAssistantContent — documented for Open MAGO Kit API/type reference. */
 export function SessionAssistantContent(props: {
   message: SessionMessageAssistant
   content: SessionMessageAssistant["content"][number]
@@ -139,14 +150,17 @@ export function SessionAssistantContent(props: {
   )
 }
 
+/** SessionContextToolGroup — documented for Open MAGO Kit API/type reference. */
 export function SessionContextToolGroup(props: ComponentProps<typeof CurrentContextToolGroup>) {
   return <CurrentContextToolGroup {...props} />
 }
 
+/** SessionReadToolGroup — documented for Open MAGO Kit API/type reference. */
 export function SessionReadToolGroup(props: ComponentProps<typeof CurrentReadToolGroup>) {
   return <CurrentReadToolGroup {...props} />
 }
 
+/** SessionFileToolGroup — documented for Open MAGO Kit API/type reference. */
 export function SessionFileToolGroup(props: {
   tools: SessionMessageAssistantTool[]
   fileOpen: (path: string) => boolean | undefined

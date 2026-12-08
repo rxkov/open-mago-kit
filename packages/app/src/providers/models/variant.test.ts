@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/models/variant.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   cycleModelVariant,

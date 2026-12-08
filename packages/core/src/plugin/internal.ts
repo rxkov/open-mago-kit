@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/internal.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PluginInternal from "./internal.js"
 
 import { LLMClient } from "@opencode/ai/effect"
@@ -205,8 +211,10 @@ const services = [
   WorktreeStrategies.Service,
 ] as const
 
+/** Requirements — documented for Open MAGO Kit API/type reference. */
 export type Requirements = Context.Service.Identifier<(typeof services)[number]>
 
+/** requirements — documented for Open MAGO Kit API/type reference. */
 export const requirements = LayerNode.group([
   Agent.node,
   App.node,
@@ -273,6 +281,7 @@ export const requirements = LayerNode.group([
   WorktreeStrategies.node,
 ])
 
+/** InternalPlugin — documented for Open MAGO Kit API/type reference. */
 export type InternalPlugin = Plugin<Requirements | Scope.Scope>
 
 const pre = [
@@ -353,8 +362,10 @@ const post = [
 
 // Repository config must not switch off policy enforcement or the Console connection that delivers
 // organization statements, so plugin remove operations skip these IDs.
+/** guarded — documented for Open MAGO Kit API/type reference. */
 export const guarded: ReadonlySet<string> = new Set([OpencodePlugin.id, ConfigPolicyPlugin.Plugin.id])
 
+/** list — documented for Open MAGO Kit API/type reference. */
 export const list = Effect.fn("PluginInternal.list")(function* () {
   // Capture only services; activation supplies the child Scope and batching context.
   const context = Context.pick(...services)(yield* Effect.context<Requirements>())

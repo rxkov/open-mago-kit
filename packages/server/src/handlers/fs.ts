@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/fs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Environment } from "@opencode/core/environment/index"
 import { FileSystem } from "@opencode/core/filesystem"
 import { FileWatch } from "@opencode/core/filesystem/file-watch"
@@ -13,6 +19,7 @@ import { ContentHeaders } from "../content-headers"
 import { response } from "../location"
 import { ByteRange } from "../range"
 
+/** FileSystemHandler — documented for Open MAGO Kit API/type reference. */
 export const FileSystemHandler = HttpApiBuilder.group(Api, "server.fs", (handlers) =>
   Effect.gen(function* () {
     const fileWatch = yield* FileWatch.Service

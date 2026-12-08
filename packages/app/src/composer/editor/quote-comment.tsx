@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/editor/quote-comment.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, onCleanup, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { Portal } from "solid-js/web"
@@ -22,6 +28,7 @@ const GAP = 8
 
 const WIDTH = 320
 
+/** QuoteCommentEditor — documented for Open MAGO Kit API/type reference. */
 export function QuoteCommentEditor(props: {
   anchor: HTMLElement
   source?: ComposerQuoteAnchor

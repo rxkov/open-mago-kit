@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo, SessionMessageInfo, SessionMessageUser } from "@opencode/client/promise"
 import { createMediaQuery } from "@solid-primitives/media"
 import { createMemo } from "solid-js"
@@ -19,6 +25,7 @@ const emptyUserMessages: SessionMessageUser[] = []
 
 const idle = { type: "idle" as const }
 
+/** useSessionModel — documented for Open MAGO Kit API/type reference. */
 export function useSessionModel() {
   const data = useData()
   const server = useServer()
@@ -120,6 +127,7 @@ export function useSessionModel() {
   }
 }
 
+/** SessionModel — documented for Open MAGO Kit API/type reference. */
 export type SessionModel = ReturnType<typeof useSessionModel>
 
 /**

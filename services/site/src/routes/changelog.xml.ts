@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/routes/changelog.xml.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { APIEvent } from "@solidjs/start/server"
 import { config } from "~/config"
 import type { ChangelogData } from "~/lib/changelog"

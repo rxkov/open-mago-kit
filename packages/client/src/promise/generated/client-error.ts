@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/src/promise/generated/client-error.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type ClientErrorReason =
   | "Transport"
   | "UnexpectedStatus"
@@ -5,6 +11,7 @@ export type ClientErrorReason =
   | "MalformedResponse"
   | "SseEventTooLarge"
 
+/** ClientError — documented for Open MAGO Kit API/type reference. */
 export class ClientError extends Error {
   override readonly name = "ClientError"
   constructor(

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/arrival-guard-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import {
   createArrivalGuardState,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/machine/noise.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Noise from "./noise.js"
 
 import {
@@ -64,6 +70,7 @@ export interface KeyPair {
   readonly privateKey: Uint8Array
 }
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export interface Options {
   readonly initiator: boolean
   readonly prologue: Uint8Array

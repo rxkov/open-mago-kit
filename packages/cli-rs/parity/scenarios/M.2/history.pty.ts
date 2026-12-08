@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.2/history.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Up at the start steps back through the session's prompts, Down at the end steps forward and restores the draft.
 import { definePty } from "../../pty/run"
 import { config, leave, opened, server, statusMask } from "./fixture"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/machine/wire.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { FileType } from "../environment/files.js"
 
@@ -8,14 +14,17 @@ const Bytes = Schema.Uint8ArrayFromBase64
 
 /** Names a process between the home and the worker. The home makes it when it starts the process. */
 export const ProcessID = Schema.String.pipe(Schema.brand("Machine.ProcessID"))
+/** ProcessID — documented for Open MAGO Kit API/type reference. */
 export type ProcessID = typeof ProcessID.Type
 
 /** One run of the worker program. */
 export const Instance = Schema.String.pipe(Schema.brand("Machine.Instance"))
+/** Instance — documented for Open MAGO Kit API/type reference. */
 export type Instance = typeof Instance.Type
 
 /** The signals a worker can send to a process. */
 export const Signal = Schema.Literals(["SIGTERM", "SIGKILL", "SIGINT"])
+/** Signal — documented for Open MAGO Kit API/type reference. */
 export type Signal = typeof Signal.Type
 
 const FileInfo = Schema.Struct({ type: FileType, size: Schema.Number, mtimeMs: Schema.Number })
@@ -26,6 +35,7 @@ const fs = { type: Schema.Literal("fs"), req: Schema.Number }
 
 /** A peer link between two workers, named by the home. */
 export const PeerLink = Schema.String.pipe(Schema.brand("Machine.PeerLink"))
+/** PeerLink — documented for Open MAGO Kit API/type reference. */
 export type PeerLink = typeof PeerLink.Type
 
 /**
@@ -55,6 +65,7 @@ export const Hello = Schema.Struct({
   /** The peer links that are up: they outlive the worker's connection to the home. */
   links: Schema.optionalKey(Schema.Array(PeerLink)),
 })
+/** Hello — documented for Open MAGO Kit API/type reference. */
 export type Hello = typeof Hello.Type
 
 /** The home's grant for one file or one forward on a peer link. */
@@ -62,6 +73,7 @@ const Token = Schema.String
 const Port = Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 65_535 }))
 const peer = { req: Schema.Number }
 
+/** FromWorker — documented for Open MAGO Kit API/type reference. */
 export const FromWorker = Schema.Union([
   Hello,
   Schema.Struct({ type: Schema.Literal("started"), id: ProcessID, pid: Schema.Number }),
@@ -115,6 +127,7 @@ export const FromWorker = Schema.Union([
   /** A link that was up ended, on either side. */
   Schema.Struct({ type: Schema.Literal("peer-closed"), link: PeerLink }),
 ])
+/** FromWorker — documented for Open MAGO Kit API/type reference. */
 export type FromWorker = typeof FromWorker.Type
 
 /** File calls, with the semantics of the environment's `Files`. */
@@ -129,6 +142,7 @@ export const FileCall = Schema.Union([
   Schema.Struct({ ...fs, call: Schema.Literals(["write", "append"]), path: Schema.String, bytes: Bytes }),
   Schema.Struct({ ...fs, call: Schema.Literal("move"), from: Schema.String, to: Schema.String }),
 ])
+/** FileCall — documented for Open MAGO Kit API/type reference. */
 export type FileCall = typeof FileCall.Type
 
 /**
@@ -152,8 +166,10 @@ export const PeerCall = Schema.Union([
   Schema.Struct({ type: Schema.Literal("peer-revoke"), ...peer, token: Token }),
   Schema.Struct({ type: Schema.Literal("peer-close"), ...peer, link: PeerLink }),
 ])
+/** PeerCall — documented for Open MAGO Kit API/type reference. */
 export type PeerCall = typeof PeerCall.Type
 
+/** ToWorker — documented for Open MAGO Kit API/type reference. */
 export const ToWorker = Schema.Union([
   /** Starts the process and attaches to its output from byte 0. */
   Schema.Struct({
@@ -175,6 +191,7 @@ export const ToWorker = Schema.Union([
   FileCall,
   PeerCall,
 ])
+/** ToWorker — documented for Open MAGO Kit API/type reference. */
 export type ToWorker = typeof ToWorker.Type
 
 export * as MachineWire from "./wire.js"

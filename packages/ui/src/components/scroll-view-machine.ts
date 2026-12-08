@@ -1,5 +1,12 @@
+/**
+ * @file packages/ui/src/components/scroll-view-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const SCROLL_IDLE_MS = 800
 
+/** ScrollAxis — documented for Open MAGO Kit API/type reference. */
 export type ScrollAxis = "vertical" | "horizontal"
 
 /**
@@ -27,6 +34,7 @@ export type ScrollThumbState =
     }
   | { readonly status: "disposed" }
 
+/** ScrollThumbEvent — documented for Open MAGO Kit API/type reference. */
 export type ScrollThumbEvent =
   | { readonly type: "hover.changed"; readonly hovered: boolean }
   | { readonly type: "scrolled" }
@@ -42,8 +50,10 @@ export type ScrollThumbEvent =
   | { readonly type: "drag.ended"; readonly pointerId: number }
   | { readonly type: "disposed" }
 
+/** ScrollThumbEffect — documented for Open MAGO Kit API/type reference. */
 export type ScrollThumbEffect = "reset-idle-timer" | "clear-idle-timer" | "release-capture"
 
+/** ScrollThumbTransition — documented for Open MAGO Kit API/type reference. */
 export type ScrollThumbTransition = {
   readonly state: ScrollThumbState
   readonly effects: readonly ScrollThumbEffect[]
@@ -67,16 +77,22 @@ const RESTING = (["idle", "scrolling"] as const).flatMap((status) =>
 
 const DISPOSED: ScrollThumbState = Object.freeze({ status: "disposed" })
 
+/** INITIAL_SCROLL_THUMB_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_SCROLL_THUMB_STATE: ScrollThumbState = resting("idle", false, false, false)
 
+/** SCROLLED — documented for Open MAGO Kit API/type reference. */
 export const SCROLLED: ScrollThumbEvent = Object.freeze({ type: "scrolled" })
 
+/** SCROLL_IDLE_ELAPSED — documented for Open MAGO Kit API/type reference. */
 export const SCROLL_IDLE_ELAPSED: ScrollThumbEvent = Object.freeze({ type: "idle.elapsed" })
 
+/** HOVER_ENTERED — documented for Open MAGO Kit API/type reference. */
 export const HOVER_ENTERED: ScrollThumbEvent = Object.freeze({ type: "hover.changed", hovered: true })
 
+/** HOVER_LEFT — documented for Open MAGO Kit API/type reference. */
 export const HOVER_LEFT: ScrollThumbEvent = Object.freeze({ type: "hover.changed", hovered: false })
 
+/** SCROLL_THUMB_DISPOSED — documented for Open MAGO Kit API/type reference. */
 export const SCROLL_THUMB_DISPOSED: ScrollThumbEvent = Object.freeze({ type: "disposed" })
 
 const OVERFLOW = [false, true].flatMap((vertical) =>
@@ -106,10 +122,12 @@ const RESTART = new Map<ScrollThumbState, ScrollThumbTransition>(
   RESTING.map((state) => [state, Object.freeze({ state, effects: RESET })]),
 )
 
+/** overflowChanged — documented for Open MAGO Kit API/type reference. */
 export function overflowChanged(vertical: boolean, horizontal: boolean) {
   return OVERFLOW[(vertical ? 2 : 0) + (horizontal ? 1 : 0)]
 }
 
+/** transitionScrollThumb — documented for Open MAGO Kit API/type reference. */
 export function transitionScrollThumb(state: ScrollThumbState, event: ScrollThumbEvent): ScrollThumbTransition {
   if (state.status === "disposed") return to(state, NONE)
 
@@ -121,10 +139,12 @@ export function transitionScrollThumb(state: ScrollThumbState, event: ScrollThum
   return transitionResting(state, event)
 }
 
+/** selectShowVerticalThumb — documented for Open MAGO Kit API/type reference. */
 export function selectShowVerticalThumb(state: ScrollThumbState) {
   return state.status !== "disposed" && state.verticalOverflow
 }
 
+/** selectShowHorizontalThumb — documented for Open MAGO Kit API/type reference. */
 export function selectShowHorizontalThumb(state: ScrollThumbState) {
   return state.status !== "disposed" && state.horizontalOverflow
 }
@@ -134,6 +154,7 @@ export function selectThumbScrolling(state: ScrollThumbState) {
   return state.status === "scrolling"
 }
 
+/** selectDraggingAxis — documented for Open MAGO Kit API/type reference. */
 export function selectDraggingAxis(state: ScrollThumbState) {
   return state.status === "dragging" ? state.axis : undefined
 }

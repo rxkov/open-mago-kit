@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/og/card.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The Open Graph card for model and lab pages, as a Satori element tree. Satori takes React-shaped elements; el()
 // builds them as plain objects so Solid's JSX transform never sees them.
 //
@@ -7,9 +13,12 @@
 
 import { formatTokens } from "../lib/format"
 
+/** width — documented for Open MAGO Kit API/type reference. */
 export const width = 1200
+/** height — documented for Open MAGO Kit API/type reference. */
 export const height = 630
 
+/** OgCard — documented for Open MAGO Kit API/type reference. */
 export type OgCard =
   | {
       kind: "model"
@@ -35,10 +44,13 @@ export type OgCard =
       updatedAt: string | null
     }
 
+/** OgDay — documented for Open MAGO Kit API/type reference. */
 export type OgDay = { date: string; tokens: number }
 
+/** SatoriElement — documented for Open MAGO Kit API/type reference. */
 export type SatoriElement = { type: string; props: Record<string, unknown> }
 
+/** ogCardElement — documented for Open MAGO Kit API/type reference. */
 export function ogCardElement(card: OgCard, sprite: string) {
   return card.kind === "model" ? modelCard(card, sprite) : labCard(card, sprite)
 }
@@ -183,6 +195,7 @@ function dots() {
 }
 
 // A standalone SVG for one icon of @opencode/ui's provider sprite, drawn in one colour.
+/** iconSvg — documented for Open MAGO Kit API/type reference. */
 export function iconSvg(sprite: string, id: string, color: string) {
   const match = sprite.match(new RegExp(`<symbol([^>]*)id="${id}"([^>]*)>([\\s\\S]*?)</symbol>`))
   if (!match) return ""

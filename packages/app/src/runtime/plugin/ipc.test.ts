@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/ipc.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Ipc } from "@opencode/plugin/gui"
 import { Schema } from "effect"

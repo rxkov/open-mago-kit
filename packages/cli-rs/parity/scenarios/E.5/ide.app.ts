@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.5/ide.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // IDE editor context (P08) from a fake IDE MCP server: after the MCP handshake, `selection_changed` puts the file and
 // lines in the prompt footer, highlighted until they are sent, and `at_mentioned` inserts a file mention with its
 // lines at the cursor. The recording also keeps what the TUI sent the server.

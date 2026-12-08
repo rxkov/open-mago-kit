@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/global-sync/bootstrap.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Config, Path } from "@/runtime/server/types"
 import type { LocationGetInput, LocationGetOutput, ProjectListOutput } from "@opencode/client/promise"
 import { retry } from "@opencode/util/retry"
@@ -8,6 +14,7 @@ import { QueryClient, queryOptions } from "@tanstack/solid-query"
 import type { ServerScope } from "@/runtime/server/scope"
 import { withWorktreeInventory, worktreeInventoryKey } from "@/workspaces/inventory"
 
+/** loadGlobalConfigQuery — documented for Open MAGO Kit API/type reference. */
 export const loadGlobalConfigQuery = (scope: ServerScope) =>
   queryOptions({
     queryKey: [scope, "config"],
@@ -23,6 +30,7 @@ type LocationApi = { readonly get: (input?: LocationGetInput) => Promise<Locatio
 
 // Metadata only, in the server's order (most recently active first). Worktree inventories load per project when a
 // view shows it (see workspaces/inventory).
+/** loadProjectsQuery — documented for Open MAGO Kit API/type reference. */
 export const loadProjectsQuery = (scope: ServerScope, projects: ProjectApi) =>
   queryOptions({
     queryKey: [scope, "project"],
@@ -34,6 +42,7 @@ export const loadProjectsQuery = (scope: ServerScope, projects: ProjectApi) =>
       ),
   })
 
+/** loadProjects — documented for Open MAGO Kit API/type reference. */
 export function loadProjects(input: {
   scope: ServerScope
   project: ProjectApi
@@ -50,6 +59,7 @@ export function loadProjects(input: {
   )
 }
 
+/** bootstrapGlobal — documented for Open MAGO Kit API/type reference. */
 export async function bootstrapGlobal(input: {
   serverAPI: {
     readonly location: LocationApi
@@ -73,6 +83,7 @@ export async function bootstrapGlobal(input: {
   ])
 }
 
+/** inferHomeDirectory — documented for Open MAGO Kit API/type reference. */
 export function inferHomeDirectory(path: string) {
   const normalized = path.replaceAll("\\", "/")
   const match = /^(\/Users\/[^/]+|\/home\/[^/]+|\/root|[A-Za-z]:\/Users\/[^/]+)(?=\/|$)/.exec(normalized)
@@ -82,6 +93,7 @@ export function inferHomeDirectory(path: string) {
   return path.includes("\\") ? match[1]!.replaceAll("/", "\\") : match[1]!
 }
 
+/** loadPathQuery — documented for Open MAGO Kit API/type reference. */
 export const loadPathQuery = (scope: ServerScope, directory: string | null, api: LocationApi) =>
   queryOptions<Path>({
     queryKey: [scope, directory, "path"],

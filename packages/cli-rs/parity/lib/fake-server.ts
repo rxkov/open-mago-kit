@@ -1,8 +1,15 @@
+/**
+ * @file packages/cli-rs/parity/lib/fake-server.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A fake OpenCode server for P-CLI and P-PTY: it serves a scenario's route table and logs every
 // request, so both clients can run with `--server <url>` and never touch the user's service.
 
 import { createEventStream, createFetch } from "../../../tui/test/fixture/tui-client"
 
+/** Route — documented for Open MAGO Kit API/type reference. */
 export type Route = {
   method?: string
   // An exact path, or a pattern where `:name` matches one segment (`/api/session/:id`).
@@ -32,8 +39,10 @@ export type Route = {
 }
 
 // A `then` event that closes the open `events` streams instead, so the clients reconnect.
+/** DROP — documented for Open MAGO Kit API/type reference. */
 export const DROP = Symbol("drop")
 
+/** Logged — documented for Open MAGO Kit API/type reference. */
 export type Logged = {
   method: string
   path: string
@@ -44,6 +53,7 @@ export type Logged = {
   unmatched?: true
 }
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export type Options = {
   routes?: Route[]
   // `/api/info` for a server with this version. `false` leaves `/api/info` to the routes.
@@ -53,8 +63,10 @@ export type Options = {
   fallback?: "tui"
 }
 
+/** FakeServer — documented for Open MAGO Kit API/type reference. */
 export type FakeServer = Awaited<ReturnType<typeof startFakeServer>>
 
+/** startFakeServer — documented for Open MAGO Kit API/type reference. */
 export async function startFakeServer(options: Options = {}) {
   const requests: Logged[] = []
   const routes = [...(options.routes ?? []), ...infoRoute(options.version ?? "local")]

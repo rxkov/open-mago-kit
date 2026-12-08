@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/platform/base-path-router.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   type BaseRouterProps,
   createBeforeLeave,
@@ -63,4 +69,5 @@ export function BasePathRouter(props: BaseRouterProps) {
   })(props)
 }
 
+/** baseRouter — documented for Open MAGO Kit API/type reference. */
 export const baseRouter = basePath ? BasePathRouter : undefined

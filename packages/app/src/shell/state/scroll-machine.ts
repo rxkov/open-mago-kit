@@ -1,9 +1,17 @@
+/**
+ * @file packages/app/src/shell/state/scroll-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Session scroll positions wait in a debounce before they are written to the layout store. `dirty` holds the sessions
 // with a write still waiting.
+/** ScrollPersistenceState — documented for Open MAGO Kit API/type reference. */
 export type ScrollPersistenceState =
   | { readonly status: "active"; readonly dirty: ReadonlySet<string> }
   | { readonly status: "disposed" }
 
+/** ScrollPersistenceEvent — documented for Open MAGO Kit API/type reference. */
 export type ScrollPersistenceEvent =
   | { readonly type: "edited"; readonly sessionKey: string }
   // The session's debounce ended, or something asked for its write now.
@@ -12,17 +20,20 @@ export type ScrollPersistenceEvent =
   | { readonly type: "dropped"; readonly sessionKeys: readonly string[] }
   | { readonly type: "disposed" }
 
+/** ScrollPersistenceEffect — documented for Open MAGO Kit API/type reference. */
 export type ScrollPersistenceEffect =
   | { readonly type: "timer.schedule"; readonly sessionKey: string }
   | { readonly type: "timer.clear"; readonly sessionKeys: readonly string[] }
   | { readonly type: "flush"; readonly sessionKeys: readonly string[] }
   | { readonly type: "cache.drop"; readonly sessionKeys: readonly string[] }
 
+/** ScrollPersistenceTransition — documented for Open MAGO Kit API/type reference. */
 export type ScrollPersistenceTransition = {
   readonly state: ScrollPersistenceState
   readonly effects: readonly ScrollPersistenceEffect[]
 }
 
+/** INITIAL_SCROLL_PERSISTENCE_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_SCROLL_PERSISTENCE_STATE: ScrollPersistenceState = Object.freeze({
   status: "active",
   dirty: new Set<string>(),
@@ -32,6 +43,7 @@ const DISPOSED_SCROLL_PERSISTENCE_STATE: ScrollPersistenceState = Object.freeze(
 
 const NO_EFFECTS: readonly ScrollPersistenceEffect[] = Object.freeze([])
 
+/** transitionScrollPersistence — documented for Open MAGO Kit API/type reference. */
 export function transitionScrollPersistence(
   state: ScrollPersistenceState,
   event: ScrollPersistenceEvent,
@@ -74,6 +86,7 @@ export function transitionScrollPersistence(
   }
 }
 
+/** isScrollPersistenceDisposed — documented for Open MAGO Kit API/type reference. */
 export function isScrollPersistenceDisposed(state: ScrollPersistenceState) {
   return state.status === "disposed"
 }

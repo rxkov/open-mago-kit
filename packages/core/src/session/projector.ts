@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/projector.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionProjector from "./projector.js"
 
 import { castDraft, produce, type WritableDraft } from "immer"
@@ -41,6 +47,7 @@ type MessageEvent = Exclude<
 const encodeMessage = Schema.encodeSync(SessionMessage.Info)
 const encodeStoredUser = Schema.encodeSync(SessionStored.User)
 
+/** SessionAlreadyProjected — documented for Open MAGO Kit API/type reference. */
 export class SessionAlreadyProjected extends Error {}
 
 type Usage = {
@@ -1194,4 +1201,5 @@ const layer = Layer.effectDiscard(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ name: "session-projector", layer, deps: [Bus.node, Database.node] })

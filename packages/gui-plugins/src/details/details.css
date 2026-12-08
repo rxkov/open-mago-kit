@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/gui-plugins/src/details/details.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* Only the card scrolls, so neither its shadow nor the Extensions flyout beside it is clipped. */
 .session-summary-popover .session-summary-card {
   max-height: calc(100dvh - 96px);

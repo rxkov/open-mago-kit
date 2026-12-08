@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_cmdi_probe.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.cmdi_probe import OUTPUT, probe_cmdi
 
 

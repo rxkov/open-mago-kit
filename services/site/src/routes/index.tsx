@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/routes/index.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { joinSentences, rich, sentenceGap } from "~/i18n/rich"
 import "./index.css"
 import "~/component/site/hero-title.css"
@@ -80,6 +86,7 @@ const RollingStat = import.meta.env.DEV
 // Settings rows are a development tool (component/site/settings-panel.tsx), left out of production.
 const PageSettings = import.meta.env.DEV ? lazy(() => import("~/component/site/page-settings")) : () => undefined
 
+/** Home — documented for Open MAGO Kit API/type reference. */
 export default function Home() {
   const i18n = useI18n()
   const language = useLanguage()

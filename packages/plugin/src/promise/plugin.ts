@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/promise/plugin.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { OpenCodeClient } from "@opencode/client"
 import type { CredentialApi, ExperimentalGenerateApi, PluginApi } from "@opencode/client/promise/api"
 import type { Location } from "@opencode/schema/location"
@@ -24,6 +30,7 @@ import type { VcsDomain } from "./vcs.js"
 import type { WebSearchDomain } from "./websearch.js"
 import type { WorktreeDomain } from "./worktree.js"
 
+/** Context — documented for Open MAGO Kit API/type reference. */
 export interface Context {
   readonly app: App
   readonly location: Location.Info
@@ -61,13 +68,16 @@ export interface Context {
   readonly worktree: WorktreeDomain
 }
 
+/** Cleanup — documented for Open MAGO Kit API/type reference. */
 export type Cleanup = () => Promise<void> | void
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export interface Plugin {
   readonly id: string
   readonly setup: (context: Context) => Promise<Cleanup | void> | Cleanup | void
 }
 
+/** define — documented for Open MAGO Kit API/type reference. */
 export function define(plugin: Plugin) {
   return plugin
 }

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/brand-content.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Translate } from "~/i18n"
 import { pressEmail } from "~/lib/contact"
 import { absoluteUrl, blocks, link, type MarkdownContext } from "~/lib/markdown"
@@ -372,6 +378,7 @@ export function colorFormats(hex: string) {
 
 // Badge text in Inter ("sans"), OpenTUI Mono ("mono") or uppercase OpenTUI Mono ("mono caps"); the
 // OpenTUI Mono files end in "-mono" or "-mono-caps".
+/** BadgeFont — documented for Open MAGO Kit API/type reference. */
 export type BadgeFont = "sans" | "mono" | "mono caps"
 const fontSuffix = (font: BadgeFont) => (font === "sans" ? "" : `-${font.replace(" ", "-")}`)
 

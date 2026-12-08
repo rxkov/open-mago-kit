@@ -1,8 +1,15 @@
+/**
+ * @file packages/app/src/providers/connect/console.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show } from "solid-js"
 import { Button } from "@opencode/ui/button"
 import { useLanguage } from "@/runtime/i18n/language"
 import { StepActions, WaitingButton } from "./step-actions"
 
+/** ConsoleAuthorization — documented for Open MAGO Kit API/type reference. */
 export function ConsoleAuthorization(props: {
   /** Undefined until the server returns the sign-in attempt. */
   code: string | undefined

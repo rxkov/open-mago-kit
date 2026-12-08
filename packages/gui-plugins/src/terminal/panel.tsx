@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/terminal/panel.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Match, Show, Switch, createMemo, createSignal, onCleanup, untrack } from "solid-js"
 import { Button } from "@opencode/ui/button"
 import { Tabs } from "@opencode/ui/tabs"

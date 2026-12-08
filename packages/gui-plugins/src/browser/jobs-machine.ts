@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/jobs-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ImportResult, InstallResult } from "./profile/ipc"
 
 /** One thing a surface asks main to do with the browser profile: the settings page, or the pane's import prompt. */
@@ -56,6 +62,7 @@ export type JobsState =
   | { readonly status: "running"; readonly attempt: number; readonly job: Job }
   | { readonly status: "disposed" }
 
+/** JobsEvent — documented for Open MAGO Kit API/type reference. */
 export type JobsEvent =
   | { readonly type: "started"; readonly job: Job }
   /** The person answered the question of `attempt`. Closing the question any other way is a no. */
@@ -67,6 +74,7 @@ export type JobsEvent =
   | { readonly type: "dismissed" }
   | { readonly type: "disposed" }
 
+/** JobsEffect — documented for Open MAGO Kit API/type reference. */
 export type JobsEffect =
   /** Asks the person whether `job` should run; the answer names `attempt`. */
   | { readonly type: "confirm"; readonly attempt: number; readonly job: Job }
@@ -76,6 +84,7 @@ export type JobsEffect =
   /** The job ended: tell the surface, which reads the profile again and acts on the outcome. */
   | { readonly type: "notify"; readonly finished: Finished }
 
+/** JobsTransition — documented for Open MAGO Kit API/type reference. */
 export type JobsTransition = { readonly state: JobsState; readonly effects: readonly JobsEffect[] }
 
 /**
@@ -93,8 +102,10 @@ const JOB_TIMEOUT_MS: Record<Job["type"], number> = {
   clear: 60_000,
 }
 
+/** initialJobsState — documented for Open MAGO Kit API/type reference. */
 export const initialJobsState: JobsState = { status: "idle", attempt: 0, last: undefined }
 
+/** transitionJobs — documented for Open MAGO Kit API/type reference. */
 export function transitionJobs(state: JobsState, event: JobsEvent): JobsTransition {
   if (state.status === "disposed") return { state, effects: [] }
 

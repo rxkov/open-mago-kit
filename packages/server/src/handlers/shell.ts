@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/shell.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Shell } from "@opencode/core/shell"
 import { Location } from "@opencode/core/location"
 import { Effect } from "effect"
@@ -6,6 +12,7 @@ import { ShellNotFoundError } from "@opencode/protocol/errors"
 import { Api } from "../api"
 import { response } from "../location"
 
+/** ShellHandler — documented for Open MAGO Kit API/type reference. */
 export const ShellHandler = HttpApiBuilder.group(Api, "server.shell", (handlers) =>
   Effect.gen(function* () {
     return handlers

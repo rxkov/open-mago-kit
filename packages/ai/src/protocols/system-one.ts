@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/system-one.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import {
   DecisionResponse,
@@ -16,8 +22,10 @@ import { AIError, UnsupportedOperationError, mergeJsonRecords } from "../schema/
 import { encodeJson } from "../utils/json.js"
 import { JsonObject, ProviderShared } from "./shared.js"
 
+/** DEFAULT_PATH — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_PATH = "/systemone"
 
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.typesafe.ai/v1"
 
 /** `state.messages` is Baseten's own placement (parts in a user message inside `state.messages`), set by its provider. */
@@ -49,6 +57,7 @@ const NativeUsage = Schema.StructWithRest(
   }),
   [JsonObject],
 )
+/** Response — documented for Open MAGO Kit API/type reference. */
 export const Response = Schema.Struct({
   model: Schema.String,
   answers: Schema.Record(Schema.String, Answer),
@@ -57,6 +66,7 @@ export const Response = Schema.Struct({
   provider: Schema.optional(Schema.String),
   provider_metadata: Schema.optional(Schema.Record(Schema.String, Schema.Record(Schema.String, Schema.Unknown))),
 })
+/** Response — documented for Open MAGO Kit API/type reference. */
 export type Response = Schema.Schema.Type<typeof Response>
 
 const ID = "system-one"
@@ -298,6 +308,7 @@ const toAnswer = (question: DecisionQuestion, answer: typeof Answer.Type): Decis
 
 const decodeDocument = MediaProtocol.identity({ id: ID, name: NAME, provider: "typesafe-ai" }).decodeJson(Response)
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = DecisionRoute.protocol({
   id: ID,
   name: NAME,
@@ -323,6 +334,7 @@ export const route = DecisionRoute.make({
   endpoint: Endpoint.path("/systemone", { baseURL: DEFAULT_BASE_URL }),
 })
 
+/** SystemOne — documented for Open MAGO Kit API/type reference. */
 export const SystemOne = {
   Answer,
   Response,

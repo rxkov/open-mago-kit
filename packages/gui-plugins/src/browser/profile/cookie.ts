@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/cookie.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Option, Schema } from "effect"
 
 /** The short-lived cookie the profile writes at start to learn whether cookies reach disk. No page or extension sees it. */

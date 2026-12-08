@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/machine/common.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   isConflictError,
   isForbiddenError,
@@ -17,6 +23,7 @@ import { ServiceConfig } from "../../../services/service-config"
 import { isLoopback } from "../../../services/service-urls"
 import { errorMessage } from "../../../util/error"
 
+/** ensureMachineClient — documented for Open MAGO Kit API/type reference. */
 export const ensureMachineClient = Effect.fn("cli.machine.client")(function* () {
   const standalone = yield* Effect.serviceOption(Standalone)
   if (Option.getOrElse(standalone, () => false))
@@ -33,6 +40,7 @@ export const ensureMachineClient = Effect.fn("cli.machine.client")(function* () 
   return OpenCode.make({ baseUrl: server.endpoint.url, headers: Service.headers(server.endpoint) })
 })
 
+/** machineReach — documented for Open MAGO Kit API/type reference. */
 export function machineReach(urls: ReadonlyArray<string>): Array<MachineReach> {
   const parsed = urls.map((raw) => {
     const url = new URL(MACHINE_LINK_PATH, raw)
@@ -43,6 +51,7 @@ export function machineReach(urls: ReadonlyArray<string>): Array<MachineReach> {
   return [...new Set(ordered.map((entry) => entry.href))].map((url) => ({ type: "url" as const, url }))
 }
 
+/** formatMachineAdd — documented for Open MAGO Kit API/type reference. */
 export function formatMachineAdd(input: {
   readonly name: string
   readonly join: string
@@ -74,6 +83,7 @@ export function formatMachineAdd(input: {
   )
 }
 
+/** formatMachineList — documented for Open MAGO Kit API/type reference. */
 export function formatMachineList(machines: ReadonlyArray<MachineInfo>) {
   if (machines.length === 0) return "No machines added."
   const nameWidth = Math.max(...machines.map((machine) => machine.id.length))
@@ -101,6 +111,7 @@ export function formatMachineList(machines: ReadonlyArray<MachineInfo>) {
     .join(EOL)
 }
 
+/** formatMachineError — documented for Open MAGO Kit API/type reference. */
 export function formatMachineError(error: unknown, name?: string) {
   if (isForbiddenError(error)) {
     return "Machines are experimental and disabled on this server. Turn them on with OPENCODE_FLAGS=machines or experimental.machines: true in your config."
@@ -118,6 +129,7 @@ export function formatMachineError(error: unknown, name?: string) {
   return errorMessage(error)
 }
 
+/** reportMachineError — documented for Open MAGO Kit API/type reference. */
 export function reportMachineError(error: unknown, name?: string) {
   return Effect.sync(() => {
     process.stderr.write(formatMachineError(error, name) + EOL)

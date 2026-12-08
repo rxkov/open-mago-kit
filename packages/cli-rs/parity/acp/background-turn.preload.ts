@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/acp/background-turn.preload.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Fixture timing for `background-turn` (`bun test --preload`, passed by `run.ts`).
 //
 // The suite's fast shell exits at once. Its notice then lands in the turn that started it when the server queues it

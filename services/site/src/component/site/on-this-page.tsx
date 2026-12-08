@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/on-this-page.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useI18n } from "~/context/i18n"
 import "./on-this-page.css"
 import { createEffect, createSignal, For, onCleanup, onMount, Show, type JSX } from "solid-js"

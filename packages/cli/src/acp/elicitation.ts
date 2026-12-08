@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/acp/elicitation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type {
   CreateElicitationResponse,
   ElicitationPropertySchema,
@@ -12,6 +18,7 @@ import { ACPChild } from "./child"
 import { ACPClient } from "./client"
 import type { ACPConnection } from "./connection"
 
+/** AskedForm — documented for Open MAGO Kit API/type reference. */
 export type AskedForm = Omit<Form.Info, "id"> & { readonly id: string }
 type InputField = Exclude<Form.Field, Form.ExternalField>
 type SelectField = Form.StringField | Form.MultiselectField
@@ -32,6 +39,7 @@ type Input = {
   readonly toolCallSent: boolean
 }
 
+/** UnshownQuestionMessage — documented for Open MAGO Kit API/type reference. */
 export const UnshownQuestionMessage =
   "The question couldn't be shown to the user in this client. Continue without an answer: make reasonable assumptions and state them, or ask the user in your reply if you can't proceed."
 
@@ -47,6 +55,7 @@ function cancel(client: OpenCodeClient, form: Form.Info, message?: string) {
   )
 }
 
+/** requestedSchema — documented for Open MAGO Kit API/type reference. */
 export function requestedSchema(form: AskedForm, capabilities: Capabilities): ElicitationSchema | undefined {
   if (!capabilities.formElicitation) return undefined
   if (Option.isNone(Schema.decodeUnknownOption(ElicitedKind)(form.metadata))) return undefined
@@ -66,6 +75,7 @@ export function requestedSchema(form: AskedForm, capabilities: Capabilities): El
 }
 
 // The question tool returns the message to the model, so the turn continues instead of ending as interrupted.
+/** cancelUnshown — documented for Open MAGO Kit API/type reference. */
 export function cancelUnshown(client: OpenCodeClient, form: Form.Info) {
   return cancel(client, form, form.metadata?.kind === QuestionKind ? UnshownQuestionMessage : undefined).pipe(
     Effect.uninterruptible,
@@ -84,6 +94,7 @@ function answer(form: AskedForm, response: CreateElicitationResponse): Form.Answ
   )
 }
 
+/** ask — documented for Open MAGO Kit API/type reference. */
 export const ask = Effect.fnUntraced(function* (input: Input) {
   const source = input.toolCallSent ? Schema.decodeUnknownOption(ToolSource)(input.form.metadata) : Option.none()
   const toolCallID = Option.getOrUndefined(Option.map(source, (metadata) => metadata.tool.id))
@@ -97,6 +108,7 @@ export const ask = Effect.fnUntraced(function* (input: Input) {
   return answer(input.form, response) ?? "cancel"
 })
 
+/** respond — documented for Open MAGO Kit API/type reference. */
 export function respond(input: Input, outcome: Form.Answer | "cancel") {
   if (outcome === "cancel") return cancel(input.client, input.form)
   return input.client.session.form

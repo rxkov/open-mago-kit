@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/skill/discovery.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SkillDiscovery from "./discovery.js"
 
 import path from "path"
@@ -13,6 +19,7 @@ import { Hash } from "@opencode/util/hash"
 const skillConcurrency = 4
 const fileConcurrency = 8
 
+/** isSafeSegment — documented for Open MAGO Kit API/type reference. */
 export function isSafeSegment(value: string) {
   return (
     value.length > 0 &&
@@ -24,6 +31,7 @@ export function isSafeSegment(value: string) {
   )
 }
 
+/** isSafeRelativePath — documented for Open MAGO Kit API/type reference. */
 export function isSafeRelativePath(value: string) {
   const segments = value.split("/")
   return (
@@ -55,10 +63,12 @@ class Index extends Schema.Class<Index>("SkillDiscovery.Index")({
   skills: Schema.Array(IndexSkill),
 }) {}
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly pull: (url: string) => Effect.Effect<AbsolutePath[]>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/SkillDiscovery") {}
 
 const layer = Layer.effect(
@@ -202,4 +212,5 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [httpClient, FSUtil.node, Global.node] })

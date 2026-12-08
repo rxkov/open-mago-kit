@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/app-icon.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Component, ComponentProps } from "solid-js"
 import { createSignal, onCleanup, onMount, splitProps } from "solid-js"
 import type { IconName } from "./app-icons/types"
@@ -54,10 +60,12 @@ const scheme = () => {
   return "light" as const
 }
 
+/** AppIconProps — documented for Open MAGO Kit API/type reference. */
 export type AppIconProps = Omit<ComponentProps<"img">, "src"> & {
   id: IconName
 }
 
+/** AppIcon — documented for Open MAGO Kit API/type reference. */
 export const AppIcon: Component<AppIconProps> = (props) => {
   const [local, rest] = splitProps(props, ["id", "class", "classList", "alt", "draggable"])
   const [mode, setMode] = createSignal(scheme())

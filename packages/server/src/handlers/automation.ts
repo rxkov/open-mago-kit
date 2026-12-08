@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/automation.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Automation } from "@opencode/core/automation"
 import { Permission } from "@opencode/core/permission"
 import { AutomationNotFoundError, ForbiddenError, InvalidRequestError } from "@opencode/protocol/errors"

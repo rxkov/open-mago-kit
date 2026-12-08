@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/elicitation-dock.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, describe, expect, jest, test } from "bun:test"
 import { createRoot } from "solid-js"
 import type { FormInfo } from "@opencode/client/promise"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/util/tool-display.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function canonicalToolName(name: string) {
   if (name === "bash") return "shell"
   if (name === "task") return "subagent"
@@ -5,11 +11,13 @@ export function canonicalToolName(name: string) {
   return name
 }
 
+/** finiteNumber — documented for Open MAGO Kit API/type reference. */
 export function finiteNumber(value: unknown): number | undefined {
   if (typeof value !== "number" || !Number.isFinite(value)) return
   return value
 }
 
+/** primitiveInputSummary — documented for Open MAGO Kit API/type reference. */
 export function primitiveInputSummary(input: Record<string, unknown>, omit: readonly string[] = []) {
   const entries = Object.entries(input).filter(([key, value]) => {
     if (omit.includes(key)) return false
@@ -19,8 +27,10 @@ export function primitiveInputSummary(input: Record<string, unknown>, omit: read
   return `[${entries.map(([key, value]) => `${key}=${String(value)}`).join(", ")}]`
 }
 
+/** ExecuteCall — documented for Open MAGO Kit API/type reference. */
 export type ExecuteCall = { tool: string; status: "running" | "completed" | "error"; input?: Record<string, unknown> }
 
+/** executeCalls — documented for Open MAGO Kit API/type reference. */
 export function executeCalls(value: unknown): ExecuteCall[] {
   if (!Array.isArray(value)) return []
   return value.flatMap((call) => {
@@ -32,22 +42,26 @@ export function executeCalls(value: unknown): ExecuteCall[] {
   })
 }
 
+/** executeCallSummary — documented for Open MAGO Kit API/type reference. */
 export function executeCallSummary(call: ExecuteCall) {
   const args = primitiveInputSummary(call.input ?? {}).replace(/\s+/g, " ")
   return `${call.tool}${args ? ` ${args}` : ""}`
 }
 
+/** webSearchProviderName — documented for Open MAGO Kit API/type reference. */
 export function webSearchProviderName(provider: unknown) {
   if (typeof provider !== "string" || !provider) return ""
   if (provider === "opencode") return "OpenCode"
   return `${provider[0].toUpperCase()}${provider.slice(1)}`
 }
 
+/** webSearchProviderLabel — documented for Open MAGO Kit API/type reference. */
 export function webSearchProviderLabel(provider: unknown) {
   const name = webSearchProviderName(provider)
   return name ? `Web Search via ${name}` : "Web Search"
 }
 
+/** toolDisplayMetadata — documented for Open MAGO Kit API/type reference. */
 export function toolDisplayMetadata(state: unknown): Record<string, unknown> {
   if (!state || typeof state !== "object" || Array.isArray(state)) return {}
   if (!("status" in state) || state.status === "streaming") return {}
@@ -56,11 +70,13 @@ export function toolDisplayMetadata(state: unknown): Record<string, unknown> {
   return state.metadata as Record<string, unknown>
 }
 
+/** toolDisplayContent — documented for Open MAGO Kit API/type reference. */
 export function toolDisplayContent(state: SessionMessageAssistantTool["state"]) {
   if (state.status === "streaming" || state.status === "running") return []
   return state.content ?? []
 }
 
+/** nonEmptyToolContent — documented for Open MAGO Kit API/type reference. */
 export function nonEmptyToolContent<T>(content: ReadonlyArray<T> | undefined): [T, ...T[]] | undefined {
   if (!content) return undefined
   const [first, ...rest] = content

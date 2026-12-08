@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/native/install-cli-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type InstallCliOutcome =
   | { readonly ok: true; readonly path: string }
   | { readonly ok: false; readonly error: string }
@@ -12,6 +18,7 @@ export type InstallCliState =
   | { readonly status: "presenting"; readonly attempt: number; readonly outcome: InstallCliOutcome }
   | { readonly status: "disposed" }
 
+/** InstallCliEvent — documented for Open MAGO Kit API/type reference. */
 export type InstallCliEvent =
   | { readonly type: "install.requested" }
   | { readonly type: "install.succeeded"; readonly attempt: number; readonly path: string }
@@ -20,16 +27,20 @@ export type InstallCliEvent =
   | { readonly type: "dialog.dismissed"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** InstallCliCommand — documented for Open MAGO Kit API/type reference. */
 export type InstallCliCommand =
   | { readonly type: "run-install"; readonly attempt: number }
   | { readonly type: "show-dialog"; readonly attempt: number; readonly outcome: InstallCliOutcome }
 
+/** InstallCliTransition — documented for Open MAGO Kit API/type reference. */
 export type InstallCliTransition = { readonly state: InstallCliState; readonly commands: readonly InstallCliCommand[] }
 
+/** initialInstallCliState — documented for Open MAGO Kit API/type reference. */
 export function initialInstallCliState(): InstallCliState {
   return { status: "idle", attempt: 0 }
 }
 
+/** transitionInstallCli — documented for Open MAGO Kit API/type reference. */
 export function transitionInstallCli(state: InstallCliState, event: InstallCliEvent): InstallCliTransition {
   if (state.status === "disposed") return unchanged(state)
 

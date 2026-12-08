@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/faq.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { $, $$, on, target } from "./dom"
 
 // The site's accordion rows on the static pages (faq.tsx: /product's questions, the home page's
@@ -23,6 +29,7 @@ export function setFaq(item: HTMLElement, open: boolean) {
   answer.style.setProperty("--kb-collapsible-content-height", `${answer.scrollHeight}px`)
 }
 
+/** startFaq — documented for Open MAGO Kit API/type reference. */
 export function startFaq() {
   on("click", (event) => {
     const button = target(event).closest<HTMLElement>('[data-slot="faq-question"]')

@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline-next/status-line.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TextShimmer } from "@opencode/ui/text-shimmer"
 import { Show, type JSX } from "solid-js"
 import type { TimelineGap } from "./spacing"

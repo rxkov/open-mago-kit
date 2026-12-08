@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/app/src/shell/mobile-drawer.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-slot="mobile-drawer-overlay"] {
   position: fixed;
   inset: 0;

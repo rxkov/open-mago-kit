@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/ui/dialog-confirm.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Keymap } from "../context/keymap"
 import { useTheme } from "../context/theme"
 import { useNewDesigns } from "../config"
@@ -5,6 +11,7 @@ import { DialogButtons, DialogHeader, DialogLayout, useDialog } from "./dialog"
 import { createStore } from "solid-js/store"
 import { Locale } from "../util/locale"
 
+/** DialogConfirmProps — documented for Open MAGO Kit API/type reference. */
 export type DialogConfirmProps = {
   title: string
   message: string
@@ -18,6 +25,7 @@ export type DialogConfirmProps = {
 
 const keys = ["cancel", "confirm"] as const
 
+/** DialogConfirm — documented for Open MAGO Kit API/type reference. */
 export function DialogConfirm(props: DialogConfirmProps) {
   const dialog = useDialog()
   const theme = useTheme().surface("dialog")

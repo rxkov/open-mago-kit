@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/activity-chips.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistantTool, SessionMessageInfo } from "@opencode/client/promise"
 import type { SessionDocument } from "@opencode/session-ui/document"
 import {
@@ -265,16 +271,23 @@ export default {
   },
 }
 
+/** NoActivity — documented for Open MAGO Kit API/type reference. */
 export const NoActivity = { args: { stage: 0, subagents: 0, shells: 0 } }
 
+/** OneSubagent — documented for Open MAGO Kit API/type reference. */
 export const OneSubagent = { args: { stage: 1, subagents: 1, shells: 0 } }
 
+/** TwoSubagents — documented for Open MAGO Kit API/type reference. */
 export const TwoSubagents = { args: { stage: 2, subagents: 2, shells: 0 } }
 
+/** OneShell — documented for Open MAGO Kit API/type reference. */
 export const OneShell = { args: { stage: 7, subagents: 0, shells: 1 } }
 
+/** SubagentsAndShells — documented for Open MAGO Kit API/type reference. */
 export const SubagentsAndShells = { args: { stage: 4, subagents: 2, shells: 2 } }
 
+/** ManySubagents — documented for Open MAGO Kit API/type reference. */
 export const ManySubagents = { args: { stage: 4, subagents: 12, shells: 2 } }
 
+/** Live — documented for Open MAGO Kit API/type reference. */
 export const Live = { render: (args: PreviewArgs) => <LiveActivity {...args} /> }

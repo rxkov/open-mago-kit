@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/changelog-motion.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { isRtl } from "~/lib/direction"
 
 // The changelog's motion (changelog-entry.tsx), with no Solid, so the hydrated pages and the static

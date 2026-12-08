@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/recent-text.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionRecentText from "./recent-text.js"
 
 import type { SessionMessage } from "./message.js"
@@ -69,6 +75,7 @@ export const messageToText = (message: SessionMessage.Info | SessionStored.User)
   }
 }
 
+/** truncateToolOutput — documented for Open MAGO Kit API/type reference. */
 export const truncateToolOutput = (value: string) => {
   if (value.length <= TOOL_OUTPUT_MAX_CHARS) return value
 
@@ -84,6 +91,7 @@ export const truncateToolOutput = (value: string) => {
   return `${value.slice(0, end)}\n[truncated]`
 }
 
+/** serializeToolContent — documented for Open MAGO Kit API/type reference. */
 export const serializeToolContent = (content: ReadonlyArray<SessionMessage.ToolStateCompleted["content"][number]>) =>
   content
     .map((item) => {

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/visible.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSignal, onCleanup, onMount } from "solid-js"
 
 /**

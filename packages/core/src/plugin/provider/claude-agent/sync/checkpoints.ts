@@ -1,9 +1,16 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/sync/checkpoints.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Checkpoints from "./checkpoints.js"
 
 import type { LanguageModelV3Prompt, LanguageModelV3TextPart, LanguageModelV3ToolCallPart } from "@ai-sdk/provider"
 import { Fingerprint } from "./fingerprint.js"
 import type { SessionRecord } from "./record.js"
 
+/** build — documented for Open MAGO Kit API/type reference. */
 export function build(input: {
   prompt: LanguageModelV3Prompt
   previous?: SessionRecord.Record

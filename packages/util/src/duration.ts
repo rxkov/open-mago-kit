@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/duration.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** Compact elapsed time, e.g. `850ms`, `12.4s`, `3m 5s`, `2h 10m` or `1d 4h`. */
 export function duration(input: number) {
   if (input < 1000) {

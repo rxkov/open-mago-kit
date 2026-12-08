@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/import.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Session } from "electron"
 import { cookieDetails, type CookieRead } from "./cookie"
 import type { ImportResult } from "./ipc"

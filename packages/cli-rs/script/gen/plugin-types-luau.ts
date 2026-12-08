@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/gen/plugin-types-luau.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Writes crates/plugin/src/luau/opencode/plugin.luau: the types of a Luau plugin, as a stub of the module
 // `@opencode/plugin` that luau-analyze and luau-lsp resolve through a `.luaurc` alias (a definitions file cannot type a
 // `require`). Every definition of contract 2.0's schema (crates/plugin-abi/schema/v2.json, which plugin-schema.ts
@@ -341,15 +347,18 @@ const reads = `    themeMode: (self: Read) -> "dark" | "light",
 const api = `-- The plugin's objects -------------------------------------------------------------------------------------------
 
 --- What a render or a view reads; every read of one call sees one store snapshot.
+/** Read — documented for Open MAGO Kit API/type reference. */
 export type Read = {
 ${reads}}
 
 --- The version a host serves the plugin: its major, its minor of that major, and its optional features.
+/** Abi — documented for Open MAGO Kit API/type reference. */
 export type Abi = { major: number, minor: number, features: { string } }
 
 --- What a handler acts with: the reads, and effects, which wait until the outermost call returns. A render or a view
 --- that calls an effect fails. The waiting calls (\`fetch\`, \`foreground\`, \`select\`, \`prompt\`, \`confirm\`, \`alert\`) park
 --- the task that calls them and return its answer.
+/** Host — documented for Open MAGO Kit API/type reference. */
 export type Host = {
 ${reads}    storageSet: (self: Host, key: string, value: { [any]: any }) -> (),
     storageMerge: (self: Host, key: string, fields: { [string]: any }) -> (),
@@ -397,18 +406,23 @@ ${reads}    storageSet: (self: Host, key: string, value: { [any]: any }) -> (),
 }
 
 --- A select as \`host:select\` shows it: the contract's \`Select\` without its \`action\`.
+/** SelectSpec — documented for Open MAGO Kit API/type reference. */
 export type SelectSpec = ${shape(schema.$defs.Select, ["action"])}
 
 --- A prompt as \`host:prompt\` shows it.
+/** PromptSpec — documented for Open MAGO Kit API/type reference. */
 export type PromptSpec = ${shape(schema.$defs.Dialog, ["type", "action"], "prompt")}
 
 --- A confirm as \`host:confirm\` shows it: the contract's \`Confirm\` without its \`action\`.
+/** ConfirmSpec — documented for Open MAGO Kit API/type reference. */
 export type ConfirmSpec = ${shape(schema.$defs.Confirm, ["action"])}
 
 --- An alert as \`host:alert\` shows it.
+/** AlertSpec — documented for Open MAGO Kit API/type reference. */
 export type AlertSpec = ${shape(schema.$defs.Alert, ["action"])}
 
 --- A surface's view: what it reads, its input, and a memo that keeps a subtree while its value stays.
+/** View — documented for Open MAGO Kit API/type reference. */
 export type View = {
     read: Read,
     input: SurfaceInput,
@@ -416,18 +430,22 @@ export type View = {
 }
 
 --- Where a slot claim goes; \`kind\` is \`append\` when left out.
+/** At — documented for Open MAGO Kit API/type reference. */
 export type At = { path: string, kind: SlotKind? }
 
 --- A command; only \`name\` is needed, the rest are the contract's defaults.
+/** CommandSpec — documented for Open MAGO Kit API/type reference. */
 export type CommandSpec = { name: string, title: string?, palette: boolean?, group: string?, slash: string?, keybind: string?, description: string?, arguments: boolean?, scope: Scope?, enabled: boolean? }
 
 --- A surface as \`setup:surface\` takes it.
+/** SurfaceSpec — documented for Open MAGO Kit API/type reference. */
 export type SurfaceSpec = { name: string, place: SurfacePlace, layers: { Layer }?, mounts: boolean?, palette: boolean? }
 
 --- What setup registers on; each method holds only while setup runs. A handler given a \`host\` (a command's, an
 --- event's, a mount's, a layer's or a surface's) runs as a task, so it may wait; a key handler that waits has taken its
 --- key. A command that returns \`"pass"\` declines the key that ran it, which goes on to whatever else takes it.
 --- Renders, views, code blocks and \`onDispose\` read only and cannot wait.
+/** Setup — documented for Open MAGO Kit API/type reference. */
 export type Setup = {
     id: string,
     --- The \`options\` of the plugin's \`plugins\` entry, decoded.
@@ -450,20 +468,25 @@ export type Setup = {
 }
 
 --- The style \`plugin.span\` adds to a span's text.
+/** SpanStyle — documented for Open MAGO Kit API/type reference. */
 export type SpanStyle = ${props(schema.$defs.Span, ["text"])}
 
 --- The fields \`plugin.text\` adds to a text node.
+/** TextProps — documented for Open MAGO Kit API/type reference. */
 export type TextProps = ${props(schema.$defs.Node, ["type", "spans"], "text")}
 
 --- The fields \`plugin.column\` and \`plugin.row\` add to a box.
+/** BoxProps — documented for Open MAGO Kit API/type reference. */
 export type BoxProps = ${props(schema.$defs.Node, ["type", "row", "children"], "box")}
 
 --- The API's operations, by the generated client's names: \`plugin.client.session.inbox.list({ sessionID = id })\` waits,
 --- as \`host:fetch\` does, and returns the operation's output (the reply's \`data\` where it answers in \`data\`) or \`nil\`
 --- and the error. Only a task can call one.
+/** Client — documented for Open MAGO Kit API/type reference. */
 export type Client = ${client("")}
 
 --- \`require("@opencode/plugin")\`.
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export type Plugin = {
     contract: string,
     client: Client,
@@ -502,6 +525,7 @@ export type Plugin = {
 
 --- \`plugin.json\`. A table is a JSON array when its keys are \`1..n\` (an empty table is one), an object otherwise, and a
 --- table with the object marker is an object whatever its keys; a table the host builds from JSON carries its marker.
+/** Json — documented for Open MAGO Kit API/type reference. */
 export type Json = {
     --- JSON's \`null\` where a table must hold it: what \`decode\` gives with \`{ null = true }\`.
     null: any,

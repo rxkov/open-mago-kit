@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/integration.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigIntegration from "./integration.js"
 
 import { Option, Schema, SchemaGetter } from "effect"
@@ -10,6 +16,7 @@ import { IntegrationID } from "@opencode/schema/integration-id"
 
 // Drop statements whose action or effect is a value this version does not know, so a newer remote source can
 // extend either enum. Malformed statements still fail validation.
+/** Policies — documented for Open MAGO Kit API/type reference. */
 export const Policies = Schema.Array(Schema.Unknown).pipe(
   Schema.decodeTo(Schema.Unknown, {
     decode: SchemaGetter.transform((policies) =>
@@ -35,6 +42,7 @@ export const Remote = Schema.Struct({
   policies: Policies.pipe(Schema.optional),
   websearch: Config.Info.fields.websearch,
 })
+/** Remote — documented for Open MAGO Kit API/type reference. */
 export type Remote = typeof Remote.Type
 
 /**

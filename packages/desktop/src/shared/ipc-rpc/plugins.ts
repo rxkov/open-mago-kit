@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/shared/ipc-rpc/plugins.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { Rpc, RpcGroup } from "effect/rpc"
 import { Transferable } from "effect/workers"
@@ -9,8 +15,10 @@ const id = text(256)
 // Ipc payloads are already encoded by the plugin's own schemas and cross by structured
 // clone, so the JSON codec passes them through untouched, bytes included. Encoded values must be
 // JSON values or Uint8Arrays: the renderer drops undefined keys the way JSON would.
+/** PluginPayload — documented for Open MAGO Kit API/type reference. */
 export const PluginPayload = Schema.declare((_: unknown): _ is unknown => true, { toCodecJson: () => undefined })
 
+/** PluginErrorCode — documented for Open MAGO Kit API/type reference. */
 export const PluginErrorCode = Schema.Literals([
   // Calls into a main plugin's Ipc.
   "unavailable",
@@ -24,10 +32,13 @@ export const PluginErrorCode = Schema.Literals([
   "builtin",
 ])
 
+/** PluginErrorCode — documented for Open MAGO Kit API/type reference. */
 export type PluginErrorCode = typeof PluginErrorCode.Type
 
+/** PluginFailure — documented for Open MAGO Kit API/type reference. */
 export const PluginFailure = Schema.Struct({ code: PluginErrorCode, message: Schema.optionalKey(Schema.String) })
 
+/** PluginFailure — documented for Open MAGO Kit API/type reference. */
 export type PluginFailure = typeof PluginFailure.Type
 
 // Window DIPs from the renderer, zoom applied. Background is RGBA with every channel 0-255; corners
@@ -38,6 +49,7 @@ const rgba = Schema.Tuple([channel, channel, channel, channel])
 
 const bounds = Schema.Struct({ x: Schema.Finite, y: Schema.Finite, width: Schema.Finite, height: Schema.Finite })
 
+/** PluginLayout — documented for Open MAGO Kit API/type reference. */
 export const PluginLayout = Schema.Struct({
   visible: Schema.Boolean,
   bounds: Schema.optionalKey(bounds),
@@ -51,14 +63,17 @@ export const PluginLayout = Schema.Struct({
   ),
 })
 
+/** PluginEndpoint — documented for Open MAGO Kit API/type reference. */
 export const PluginEndpoint = Schema.Struct({
   id: text(16_384),
   url: text(16_384),
   password: Schema.optionalKey(Schema.String.check(Schema.isMaxLength(4_096))),
 })
 
+/** PluginEndpoint — documented for Open MAGO Kit API/type reference. */
 export type PluginEndpoint = typeof PluginEndpoint.Type
 
+/** PluginInstalled — documented for Open MAGO Kit API/type reference. */
 export const PluginInstalled = Schema.Struct({
   id: Schema.String,
   builtin: Schema.Boolean,
@@ -69,8 +84,10 @@ export const PluginInstalled = Schema.Struct({
   unsupported: Schema.optionalKey(Schema.Boolean),
 })
 
+/** PluginInstalled — documented for Open MAGO Kit API/type reference. */
 export type PluginInstalled = typeof PluginInstalled.Type
 
+/** PluginGuis — documented for Open MAGO Kit API/type reference. */
 export const PluginGuis = Schema.Struct({
   plugins: Schema.Array(
     Schema.Struct({
@@ -83,8 +100,10 @@ export const PluginGuis = Schema.Struct({
   reserved: Schema.Array(id),
 })
 
+/** PluginGuis — documented for Open MAGO Kit API/type reference. */
 export type PluginGuis = typeof PluginGuis.Type
 
+/** PluginMenubarItem — documented for Open MAGO Kit API/type reference. */
 export const PluginMenubarItem = Schema.Struct({
   menu: Schema.String,
   id: Schema.String,
@@ -93,8 +112,10 @@ export const PluginMenubarItem = Schema.Struct({
   enabled: Schema.Boolean,
 })
 
+/** PluginMenubarItem — documented for Open MAGO Kit API/type reference. */
 export type PluginMenubarItem = typeof PluginMenubarItem.Type
 
+/** PluginRpcs — documented for Open MAGO Kit API/type reference. */
 export const PluginRpcs = RpcGroup.make(
   Rpc.make("PluginCall", {
     payload: { ipc: id, method: id, input: Schema.optionalKey(PluginPayload) },

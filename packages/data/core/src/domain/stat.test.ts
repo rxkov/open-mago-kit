@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/domain/stat.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { withUniqueUsersFallback } from "./stat"
 

@@ -1,5 +1,12 @@
+/**
+ * @file packages/app/e2e/utils/notifications.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Page } from "@playwright/test"
 
+/** recordNotifications — documented for Open MAGO Kit API/type reference. */
 export async function recordNotifications(page: Page) {
   const notifications: { title: string; body?: string }[] = []
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/framework/runtime.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, FileSystem, Scope } from "effect"
 import { Command } from "effect/cli"
 import { PrintLogs } from "../commands/commands"
@@ -7,6 +13,7 @@ import { Updater } from "../services/updater"
 import { Config } from "../config"
 import { Npm } from "@opencode/util/npm"
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export type Input<Value> =
   Value extends Spec.Node<infer _Name, infer Command, infer _Commands>
     ? Input<Command>
@@ -38,6 +45,7 @@ type ProvidedCommand = Command.Command<
   FileSystem.FileSystem | Global.Service | Npm.Service | Updater.Service | Config.Service | Scope.Scope
 >
 
+/** Handlers — documented for Open MAGO Kit API/type reference. */
 export type Handlers<Node extends Spec.Any> = keyof Node["commands"] extends never
   ? Loader<Node>
   : { readonly $?: Loader<Node> } & { readonly [Key in keyof Node["commands"]]: Handlers<Node["commands"][Key]> }
@@ -54,6 +62,7 @@ type RuntimeHandlers =
       readonly [key: string]: RuntimeHandlers | (() => Promise<{ default: RuntimeHandler }>) | undefined
     }
 
+/** handler — documented for Open MAGO Kit API/type reference. */
 export function handler<const Node extends Spec.Any, Error, Requirements>(
   _node: Node,
   run: (input: Input<Node>) => Effect.Effect<void, Error, Requirements>,
@@ -61,6 +70,7 @@ export function handler<const Node extends Spec.Any, Error, Requirements>(
   return run
 }
 
+/** handlers — documented for Open MAGO Kit API/type reference. */
 export function handlers<const Root extends Spec.Any>(root: Root, handlers: Handlers<Root>) {
   const result: LazyHandler[] = []
 
@@ -81,6 +91,7 @@ export function handlers<const Root extends Spec.Any>(root: Root, handlers: Hand
   return result
 }
 
+/** run — documented for Open MAGO Kit API/type reference. */
 export function run(commands: Spec.Any, handlers: ReadonlyArray<LazyHandler>, options: { readonly version: string }) {
   return Command.run(provide(commands, handlers).pipe(Command.withGlobalFlags([PrintLogs])), options) as Effect.Effect<
     void,

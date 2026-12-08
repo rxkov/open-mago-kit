@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/native/spellcheck.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { app, session, type MenuItemConstructorOptions } from "electron"
 import { SPELLCHECK_ENABLED_KEY, SPELLCHECK_LANGUAGES_KEY } from "../storage/keys"
 import { getStore } from "../storage/store"
@@ -8,6 +14,7 @@ import { nativeLanguageOptions, nativeT } from "./translations"
 // ignores dictionary choices there.
 const choosesLanguages = process.platform !== "darwin"
 
+/** applySpellcheck — documented for Open MAGO Kit API/type reference. */
 export function applySpellcheck() {
   // Setting languages also turns the spellchecker on, so the stored on/off state goes last.
   if (choosesLanguages) session.defaultSession.setSpellCheckerLanguages(spellcheckLanguages())
@@ -15,10 +22,12 @@ export function applySpellcheck() {
   session.defaultSession.setSpellCheckerEnabled(getSpellcheckEnabled())
 }
 
+/** getSpellcheckEnabled — documented for Open MAGO Kit API/type reference. */
 export function getSpellcheckEnabled() {
   return getStore().get(SPELLCHECK_ENABLED_KEY) !== false
 }
 
+/** setSpellcheckEnabled — documented for Open MAGO Kit API/type reference. */
 export function setSpellcheckEnabled(enabled: boolean) {
   getStore().set(SPELLCHECK_ENABLED_KEY, enabled)
   session.defaultSession.setSpellCheckerEnabled(enabled)
@@ -26,6 +35,7 @@ export function setSpellcheckEnabled(enabled: boolean) {
 
 // Mirrors the Spellcheck menu in chat apps: a checkbox, and a dictionary picker where Electron owns
 // the dictionaries.
+/** spellcheckMenuItems — documented for Open MAGO Kit API/type reference. */
 export function spellcheckMenuItems(): MenuItemConstructorOptions[] {
   const enabled = getSpellcheckEnabled()
   const current = session.defaultSession.getSpellCheckerLanguages()

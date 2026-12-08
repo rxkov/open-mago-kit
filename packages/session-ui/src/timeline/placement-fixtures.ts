@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/timeline/placement-fixtures.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { JsonValue, SessionMessageAssistant, SessionMessageInfo } from "@opencode/client/promise"
 import { storyTool } from "../storybook/current-session-scenarios"
 import { timelinePresets, type TimelineDetail } from "./detail"
@@ -34,6 +40,7 @@ const stopped = (
 const notice = (id: string, created: number, description: string, metadata: Record<string, JsonValue>) =>
   ({ id, type: "synthetic", text: description, description, metadata, time: { created } }) satisfies SessionMessageInfo
 
+/** placementMessages — documented for Open MAGO Kit API/type reference. */
 export const placementMessages: SessionMessageInfo[] = [
   { id: "msg_u1", type: "user", text: "explore and edit", time: { created: 1 } },
   assistant("msg_a1", 2, [
@@ -338,6 +345,7 @@ export const placementMessages: SessionMessageInfo[] = [
 
 const preset = (id: string): TimelineDetail => timelinePresets.find((item) => item.id === id)!.value
 
+/** placementDetails — documented for Open MAGO Kit API/type reference. */
 export const placementDetails = {
   ...Object.fromEntries(timelinePresets.map((item): [string, TimelineDetail] => [item.id, item.value])),
   "edits grouped and collapsed": { ...preset("detailed"), edit: { placement: "grouped", details: "collapsed" } },

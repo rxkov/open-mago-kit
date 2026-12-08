@@ -1,7 +1,14 @@
+/**
+ * @file packages/tui/src/component/startup-loading.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, onCleanup, Show } from "solid-js"
 import { useTheme } from "../context/theme"
 import { Spinner } from "./spinner"
 
+/** StartupLoading — documented for Open MAGO Kit API/type reference. */
 export function StartupLoading(props: { ready: () => boolean }) {
   const theme = useTheme()
   const [show, setShow] = createSignal(false)

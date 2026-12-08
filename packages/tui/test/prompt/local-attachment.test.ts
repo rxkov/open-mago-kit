@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/prompt/local-attachment.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import path from "node:path"
 import { pathToFileURL } from "node:url"

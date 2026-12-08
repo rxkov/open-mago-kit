@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/artifact.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Artifact } from "@opencode/schema/artifact"
 import { Location } from "@opencode/schema/location"
 import { Session } from "@opencode/schema/session"

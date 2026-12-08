@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/instruction-discovery.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as InstructionDiscovery from "./instruction-discovery.js"
 
 import { Context, Effect, Layer, Schema, Types } from "effect"
@@ -8,6 +14,7 @@ import { Bus } from "./bus.js"
 import { Instructions } from "./instructions/index.js"
 import { State } from "./state.js"
 
+/** File — documented for Open MAGO Kit API/type reference. */
 export class File extends Schema.Class<File>("InstructionDiscovery.File")({
   // An absolute file path, or the URL of a configured remote instruction.
   path: Schema.String,
@@ -17,15 +24,18 @@ export class File extends Schema.Class<File>("InstructionDiscovery.File")({
 const Files = Schema.Array(File)
 const key = Instructions.Key.make("core/instructions")
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export const Event = {
   Updated: Bus.ephemeral({ type: "instruction-discovery.updated", schema: {} }),
 }
 
+/** Data — documented for Open MAGO Kit API/type reference. */
 export type Data = {
   files: Map<string, Types.DeepMutable<File>>
   available: boolean
 }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export type Editor = {
   list: () => readonly Types.DeepMutable<File>[]
   // Map insertion order is render order: config adds global then nearest-to-farthest project files;
@@ -36,6 +46,7 @@ export type Editor = {
   unavailable: () => void
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   // Discovery policy lives here because internal plugins have no per-composition options channel.
   // Move it into plugin config once plugins can consume their own options.
@@ -47,15 +58,19 @@ export interface Interface extends State.Transformable<Editor> {
   readonly load: () => Effect.Effect<Instructions.List>
 }
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export const Options = Schema.Struct({
   project: Schema.optional(Schema.Boolean),
   global: Schema.optional(Schema.Boolean),
   claude: Schema.optional(Schema.Boolean),
 })
+/** Options — documented for Open MAGO Kit API/type reference. */
 export type Options = typeof Options.Type
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/InstructionDiscovery") {}
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = (options?: Options) =>
   Layer.effect(
     Service,
@@ -115,6 +130,7 @@ export const layer = (options?: Options) =>
     }),
   )
 
+/** configured — documented for Open MAGO Kit API/type reference. */
 export function configured(options?: Options) {
   return makeLocationNode({
     service: Service,
@@ -123,9 +139,11 @@ export function configured(options?: Options) {
   })
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = configured()
 
 // CLAUDE.md stands in for AGENTS.md in a directory that has none.
+/** filenames — documented for Open MAGO Kit API/type reference. */
 export function filenames(discovery: Pick<Interface, "claude">) {
   return discovery.claude ? ["AGENTS.md", "CLAUDE.md"] : ["AGENTS.md"]
 }

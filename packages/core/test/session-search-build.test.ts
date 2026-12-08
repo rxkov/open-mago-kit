@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/session-search-build.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "path"
 import { describe, expect } from "bun:test"
 import { sql } from "drizzle-orm"

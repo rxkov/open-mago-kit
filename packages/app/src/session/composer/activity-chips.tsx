@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/activity-chips.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Icon } from "@opencode/ui/icon"
 import { IconButton } from "@opencode/ui/icon-button"
 import { Loader } from "@opencode/ui/loader"
@@ -16,6 +22,7 @@ import { createShellPanel, createShellTail } from "./shell-panel"
 import type { ShellEnd } from "./shell-panel-machine"
 import "./activity-chips.css"
 
+/** SessionActivityItem — documented for Open MAGO Kit API/type reference. */
 export type SessionActivityItem = {
   key: string
   label?: string
@@ -89,6 +96,7 @@ type DurationKey =
   | "ui.message.duration.hoursMinutes"
 
 // 12s, 1m 05s, 1h 02m: the trailing unit is padded so ticking keeps the same digit count.
+/** formatElapsed — documented for Open MAGO Kit API/type reference. */
 export function formatElapsed(ms: number, t: (key: DurationKey, params: Record<string, string>) => string) {
   const total = Math.max(0, Math.floor(ms / 1000))
   const pad = (value: number) => String(value).padStart(2, "0")
@@ -108,6 +116,7 @@ export function formatElapsed(ms: number, t: (key: DurationKey, params: Record<s
 }
 
 // Live work above the composer, one capsule like the iOS app's background-work summary, in the composer lane.
+/** SessionActivityChips — documented for Open MAGO Kit API/type reference. */
 export function SessionActivityChips(props: {
   subagents: readonly SessionActivityItem[]
   shells: readonly SessionActivityItem[]

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/config/plugin/entry-observer.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ConfigEntryObserver from "./entry-observer.js"
 
 import type { EventDomain } from "@opencode/plugin/effect/event"
@@ -7,6 +13,7 @@ import { Effect, PubSub, Stream } from "effect"
 import path from "path"
 import { Config } from "../../config.js"
 
+/** observe — documented for Open MAGO Kit API/type reference. */
 export const observe = Effect.fnUntraced(function* (
   config: Config.Interface,
   event: EventDomain,
@@ -72,6 +79,7 @@ export const observeSources = Effect.fnUntraced(function* <A>(input: {
 
 // Matches anything at or under <root>/<name> for a config directory. No file-suffix
 // check: directory-level events such as renames carry no per-file paths.
+/** isDirectorySource — documented for Open MAGO Kit API/type reference. */
 export function isDirectorySource(entries: readonly Entry[], file: string, names: readonly string[]) {
   return entries.some(
     (entry) => entry.type === "directory" && names.some((name) => FSUtil.contains(path.join(entry.path, name), file)),

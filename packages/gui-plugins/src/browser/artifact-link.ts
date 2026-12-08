@@ -1,7 +1,14 @@
+/**
+ * @file packages/gui-plugins/src/browser/artifact-link.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { remotePath } from "./remote-address"
 
 const route = "/api/experimental/artifacts/"
 
+/** artifactViewPath — documented for Open MAGO Kit API/type reference. */
 export function artifactViewPath(item: { id: string; path: string }) {
   return `${route}${item.id}/view/${item.path}`
 }
@@ -42,6 +49,7 @@ export function artifactLink(href: string, server: string) {
   return item ? `artifact://${item.id}/${item.path}` : undefined
 }
 
+/** artifactAddress — documented for Open MAGO Kit API/type reference. */
 export function artifactAddress(address: string) {
   return address.startsWith("artifact://") ? parts(address.slice(11)) : undefined
 }

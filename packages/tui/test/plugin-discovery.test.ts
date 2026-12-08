@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/plugin-discovery.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { mergePluginTargets } from "../src/plugin/discovery"
 

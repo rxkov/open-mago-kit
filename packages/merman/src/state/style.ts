@@ -1,3 +1,9 @@
+/**
+ * @file packages/merman/src/state/style.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA } from "@opentui/core"
 import { createColorRampTheme, numberedStyleKeys, rgba, type DiagramRgb } from "../core/color/style.js"
 import type { BaseStateCellStyle, NoteConnectorRampStyle, StateCellStyle, StateDepartureRampStyle } from "./types.js"
@@ -17,16 +23,20 @@ const DEFAULT_THEME_RGB = {
   choice: [134, 225, 200],
 } as const satisfies Record<BaseStateCellStyle, DiagramRgb>
 const STATE_RAMP_STEPS = [1, 2, 3] as const
+/** NOTE_CONNECTOR_RAMP_STYLES — documented for Open MAGO Kit API/type reference. */
 export const NOTE_CONNECTOR_RAMP_STYLES = numberedStyleKeys(
   "noteConnectorRamp",
   STATE_RAMP_STEPS,
 ) satisfies readonly NoteConnectorRampStyle[]
+/** STATE_DEPARTURE_RAMP_STYLES — documented for Open MAGO Kit API/type reference. */
 export const STATE_DEPARTURE_RAMP_STYLES = numberedStyleKeys(
   "stateDepartureRamp",
   STATE_RAMP_STEPS,
 ) satisfies readonly StateDepartureRampStyle[]
+/** StateStyleColors — documented for Open MAGO Kit API/type reference. */
 export type StateStyleColors = Required<Record<StateCellStyle, RGBA>>
 
+/** resolveStateStyleColors — documented for Open MAGO Kit API/type reference. */
 export function resolveStateStyleColors(
   colors: Partial<Record<BaseStateCellStyle, RGBA | undefined>> = {},
 ): StateStyleColors {

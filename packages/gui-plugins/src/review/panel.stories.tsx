@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/panel.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { lazy, Show, Suspense } from "solid-js"
 import type { ChangesScenario, CommentDelivery } from "../../../stories/mocks/gui-plugins/workspace-panel"
 
@@ -29,12 +35,16 @@ export default {
   ),
 }
 
+/** ChangesAndComments — documented for Open MAGO Kit API/type reference. */
 export const ChangesAndComments = {}
 
+/** Empty — documented for Open MAGO Kit API/type reference. */
 export const Empty = { args: { scenario: "Clean" } }
 
+/** ReadError — documented for Open MAGO Kit API/type reference. */
 export const ReadError = { args: { scenario: "Read error" } }
 
+/** Offline — documented for Open MAGO Kit API/type reference. */
 export const Offline = { args: { scenario: "Offline" } }
 
 /** The session is idle: a diff comment's Mod+Enter reads "Send comment". */

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/i18n/fo.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tab.title": "Ummæli",
   "tab.count.one": "{{count}} fílan er broytt",

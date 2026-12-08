@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/html-markdown.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Parser } from "htmlparser2"
 
 const omitted = new Set(["script", "style", "noscript", "iframe", "object", "embed", "meta", "link", "template"])
@@ -47,9 +53,11 @@ type Frame = {
 
 type Chunk = string | { raw: string }
 
+/** MAX_MARKDOWN_BYTES — documented for Open MAGO Kit API/type reference. */
 export const MAX_MARKDOWN_BYTES = 5 * 1024 * 1024
 const CONTENT_BYTES = MAX_MARKDOWN_BYTES - 64 * 1024
 
+/** convertHTMLToMarkdown — documented for Open MAGO Kit API/type reference. */
 export function convertHTMLToMarkdown(html: string) {
   const output: Chunk[] = []
   const stack: Frame[] = []

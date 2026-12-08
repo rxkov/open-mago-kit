@@ -1,9 +1,16 @@
+/**
+ * @file packages/app/src/runtime/platform/pwa.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useLocation } from "@solidjs/router"
 import { createEffect } from "solid-js"
 import { stripBasePath, withBasePath } from "./base-path"
 
 const LAST_ROUTE_KEY = "opencode.pwa.last-route"
 
+/** isStandalone — documented for Open MAGO Kit API/type reference. */
 export function isStandalone() {
   return (
     window.matchMedia("(display-mode: standalone)").matches ||
@@ -11,6 +18,7 @@ export function isStandalone() {
   )
 }
 
+/** restorePwaRoute — documented for Open MAGO Kit API/type reference. */
 export function restorePwaRoute() {
   if (stripBasePath(location.pathname) !== "/" || location.search || location.hash) return
 
@@ -34,6 +42,7 @@ export function restorePwaRoute() {
   }
 }
 
+/** PwaRoutePersistence — documented for Open MAGO Kit API/type reference. */
 export function PwaRoutePersistence() {
   const location = useLocation()
   createEffect(() => {

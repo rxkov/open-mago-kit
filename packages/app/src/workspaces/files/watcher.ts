@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/files/watcher.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileNode } from "@/runtime/server/types"
 import type { OpenCodeEvent } from "@opencode/client/promise"
 
@@ -13,6 +19,7 @@ type WatcherOps = {
   refreshDir: (path: string) => void
 }
 
+/** invalidateFromWatcher — documented for Open MAGO Kit API/type reference. */
 export function invalidateFromWatcher(event: WatcherEvent, ops: WatcherOps) {
   const path = ops.normalize(event.data.file)
 

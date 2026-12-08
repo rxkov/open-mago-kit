@@ -1,5 +1,12 @@
+/**
+ * @file packages/ui/src/components/logo.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type ComponentProps } from "solid-js"
 
+/** Mark — documented for Open MAGO Kit API/type reference. */
 export const Mark = (props: { class?: string }) => {
   return (
     <svg
@@ -15,6 +22,7 @@ export const Mark = (props: { class?: string }) => {
   )
 }
 
+/** Splash — documented for Open MAGO Kit API/type reference. */
 export const Splash = (props: Pick<ComponentProps<"svg">, "ref" | "class">) => {
   return (
     <svg
@@ -31,6 +39,7 @@ export const Splash = (props: Pick<ComponentProps<"svg">, "ref" | "class">) => {
   )
 }
 
+/** Logo — documented for Open MAGO Kit API/type reference. */
 export const Logo = (props: { class?: string }) => {
   return (
     <svg

@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/test/space.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import path from "node:path"
 import { expect } from "bun:test"
 import { OpenCode } from "@opencode/client"

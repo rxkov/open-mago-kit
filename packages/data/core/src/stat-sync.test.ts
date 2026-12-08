@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/stat-sync.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { Effect, Layer } from "effect"
 import { catalogIdentity, type CatalogSnapshot } from "./domain/catalog-identity"

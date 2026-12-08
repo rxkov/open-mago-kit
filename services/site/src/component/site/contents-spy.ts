@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/contents-spy.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { holdOpenMenu } from "./menu-hold"
 
 // "Contents" as the reader scrolls (on-this-page.tsx), with no Solid, so the hydrated pages, the

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/nav-order.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./nav-order.css"
 import { createSignal, onCleanup } from "solid-js"
 import { designMode } from "./design-copy"
@@ -22,7 +28,9 @@ import {
 
 import { navFlags } from "./nav-config"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { navConfigRules, navFlags, navSequence } from "./nav-config"
+/** export — documented for Open MAGO Kit API/type reference. */
 export { navDefaults, normalizeNavConfig }
 
 // While an item is being dragged, the draft order drives the nav instead of the saved one.
@@ -42,14 +50,17 @@ export const navSorting = () => draft() !== undefined
 /** The item whose label is being renamed in Design mode. */
 export const [navEditing, setNavEditing] = createSignal<string>()
 
+/** navConfigChanged — documented for Open MAGO Kit API/type reference. */
 export function navConfigChanged() {
   return JSON.stringify(siteSettings.navConfig) !== JSON.stringify(defaultNavConfig())
 }
 
+/** resetNav — documented for Open MAGO Kit API/type reference. */
 export function resetNav() {
   setSiteSetting("navConfig", defaultNavConfig())
 }
 
+/** setNavVisible — documented for Open MAGO Kit API/type reference. */
 export function setNavVisible(id: string, visible: boolean) {
   setSiteSetting(
     "navConfig",

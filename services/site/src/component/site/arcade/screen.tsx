@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade/screen.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useI18n } from "~/context/i18n"
 import "./crt.css"
 import { createEffect, createSignal, For, on, onCleanup, onMount, Show } from "solid-js"
@@ -11,6 +17,7 @@ import { loadPixelLogo, PixelLogo, pixelLogo } from "./pixel-logo"
 import { PixelText } from "./pixel-text"
 import { play } from "./sound"
 
+/** ScreenState — documented for Open MAGO Kit API/type reference. */
 export type ScreenState = "404" | "glitch" | "boot" | "start" | "select" | "play" | "mobile"
 
 /** What the screen says on a phone, where the games do not run (Design mode › Arcade phone message). */

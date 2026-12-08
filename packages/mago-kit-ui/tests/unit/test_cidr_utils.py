@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_cidr_utils.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from recon.cidr_utils import expand_cidr, parse_cidr
 
 

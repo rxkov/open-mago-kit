@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/wsl/sidecar.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { spawn, type ChildProcess } from "node:child_process"
 import { randomUUID } from "node:crypto"
 import { createServer } from "node:net"
@@ -5,6 +11,7 @@ import { Predicate } from "effect"
 import type { MainContext } from "@opencode/plugin/gui/main"
 import { type WslCommandLine, type WslRuntime, shellEscape, wslArgs } from "./runtime"
 
+/** WslSidecar — documented for Open MAGO Kit API/type reference. */
 export type WslSidecar = {
   stop: () => Promise<void>
   onExit: (cb: (code: number | null, signal: NodeJS.Signals | null) => void) => void
@@ -12,6 +19,7 @@ export type WslSidecar = {
   password: string
 }
 
+/** spawnWslSidecar — documented for Open MAGO Kit API/type reference. */
 export async function spawnWslSidecar(
   distro: string,
   opts: {

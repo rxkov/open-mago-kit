@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/app/src/composer/editor/editor.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-component="composer-editor"]:empty::before {
   content: "\200B";
 }

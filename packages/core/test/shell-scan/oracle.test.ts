@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/shell-scan/oracle.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterAll, describe, expect, test } from "bun:test"
 import { Effect, Exit } from "effect"
 import fs from "fs"

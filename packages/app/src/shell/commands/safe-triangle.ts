@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/commands/safe-triangle.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { onCleanup } from "solid-js"
 
 type Point = { x: number; y: number }

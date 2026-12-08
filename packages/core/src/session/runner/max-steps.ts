@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/runner/max-steps.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const MAX_STEPS_PROMPT = `CRITICAL - MAXIMUM STEPS REACHED
 
 The maximum number of steps allowed for this task has been reached. Tools are disabled until next user input. Respond with text only.

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/commands/handlers/api.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { EOL } from "node:os"
 import { Effect, Option } from "effect"
 import { Commands } from "../commands"
@@ -49,6 +55,7 @@ export default Runtime.handler(
   }),
 )
 
+/** resolveOperation — documented for Open MAGO Kit API/type reference. */
 export function resolveOperation(spec: OpenApi, operationID: string, params: Record<string, string>) {
   for (const [path, operations] of Object.entries(spec.paths ?? {})) {
     for (const [method, operation] of Object.entries(operations)) {
@@ -59,6 +66,7 @@ export function resolveOperation(spec: OpenApi, operationID: string, params: Rec
   throw new Error(`Operation not found: ${operationID}`)
 }
 
+/** rawRequest — documented for Open MAGO Kit API/type reference. */
 export function rawRequest(input: readonly string[]) {
   if (input.length !== 2 || !methods.has(input[0].toLowerCase()) || !input[1].startsWith("/")) return
   return { method: input[0].toUpperCase(), path: input[1] }

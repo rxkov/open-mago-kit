@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/env.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Config } from "effect"
 
 // Every environment variable the CLI reads, in one place. Consumers yield
@@ -7,11 +13,13 @@ import { Config } from "effect"
 // The opencode server password: sent by clients connecting to an explicit
 // --server, and adopted by a manually run or standalone server. The legacy
 // name is still honored.
+/** password — documented for Open MAGO Kit API/type reference. */
 export const password = Config.Redacted("OPENCODE_PASSWORD").pipe(
   Config.orElse(() => Config.Redacted("OPENCODE_SERVER_PASSWORD")),
   Config.withDefault(undefined),
 )
 
+/** session — documented for Open MAGO Kit API/type reference. */
 export function session() {
   return Object.fromEntries(
     Object.entries(process.env).filter(

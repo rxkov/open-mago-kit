@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/webfetch.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as WebFetchTool from "./webfetch.js"
 
 import type { Context } from "@opencode/plugin/effect/plugin"
@@ -10,17 +16,23 @@ import { Permission } from "../../permission.js"
 import { convertHTMLToMarkdown, MAX_MARKDOWN_BYTES } from "../html-markdown.js"
 import { collectBoundedResponseBody } from "../http-body.js"
 
+/** name — documented for Open MAGO Kit API/type reference. */
 export const name = "webfetch"
+/** MAX_RESPONSE_BYTES — documented for Open MAGO Kit API/type reference. */
 export const MAX_RESPONSE_BYTES = MAX_MARKDOWN_BYTES
+/** DEFAULT_TIMEOUT_SECONDS — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_TIMEOUT_SECONDS = 30
+/** MAX_TIMEOUT_SECONDS — documented for Open MAGO Kit API/type reference. */
 export const MAX_TIMEOUT_SECONDS = 120
 
+/** description — documented for Open MAGO Kit API/type reference. */
 export const description = `Fetch content from an HTTP or HTTPS URL and return it as text, markdown, or HTML. Markdown is the default.
 
 Use a more targeted tool when one is available. This tool is read-only. Large text results may be replaced with a preview while the complete output is retained in managed storage.`
 
 const Timeout = Schema.Finite.check(Schema.isGreaterThan(0), Schema.isLessThanOrEqualTo(MAX_TIMEOUT_SECONDS))
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = Schema.Struct({
   url: Schema.String.annotate({ description: "The HTTP or HTTPS URL to fetch content from" }),
   format: Schema.Literals(["text", "markdown", "html"])
@@ -72,6 +84,7 @@ const assertHttpUrl = (url: URL) => {
   if (url.username || url.password) throw new Error("URL must not include credentials")
 }
 
+/** MAX_REDIRECTS — documented for Open MAGO Kit API/type reference. */
 export const MAX_REDIRECTS = 10
 const redirectStatuses = new Set([301, 302, 303, 307, 308])
 
@@ -123,6 +136,7 @@ const convert = (content: string, contentType: string, format: Format) => {
   return content
 }
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.webfetch",
   effect: Effect.fn("WebFetchTool.Plugin")(function* (ctx: Context) {
@@ -192,6 +206,7 @@ export const Plugin = {
   }),
 }
 
+/** extractTextFromHTML — documented for Open MAGO Kit API/type reference. */
 export function extractTextFromHTML(html: string) {
   let text = ""
   let skipDepth = 0
@@ -211,4 +226,5 @@ export function extractTextFromHTML(html: string) {
   return text.trim()
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { convertHTMLToMarkdown }

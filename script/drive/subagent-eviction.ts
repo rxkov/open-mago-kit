@@ -1,3 +1,9 @@
+/**
+ * @file script/drive/subagent-eviction.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Deferred, Effect, Stream } from "effect"
 import { Llm, OpenCodeDriver } from "opencode-drive"
 import { AbsolutePath } from "../../packages/schema/src/schema"

@@ -1,6 +1,13 @@
+/**
+ * @file packages/core/src/plugin/provider/nvidia.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import { define } from "@opencode/plugin/effect/plugin"
 
+/** NvidiaPlugin — documented for Open MAGO Kit API/type reference. */
 export const NvidiaPlugin = define({
   id: "opencode.provider.nvidia",
   effect: Effect.fn(function* (ctx) {

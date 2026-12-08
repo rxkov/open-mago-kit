@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/storybook/scaffold.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ErrorBoundary, type ValidComponent } from "solid-js"
 import { Dynamic } from "solid-js/web"
 
@@ -30,6 +36,7 @@ function pick(mod: Record<string, unknown>, name?: string) {
   }
 }
 
+/** create — documented for Open MAGO Kit API/type reference. */
 export function create(input: {
   title: string
   mod: Record<string, unknown>

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/regression/mobile-timeline-scroll.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { devices, expect, test, type Page } from "@playwright/test"
 import {
   assistantMessage,

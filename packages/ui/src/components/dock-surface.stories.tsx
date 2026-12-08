@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/dock-surface.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { DockShell, DockTray, type DockTrayProps } from "./dock-surface"
 
 type Args = { attach: NonNullable<DockTrayProps["attach"]>; message: string }
@@ -21,6 +27,8 @@ export default {
   ),
 }
 
+/** Attached — documented for Open MAGO Kit API/type reference. */
 export const Attached = {}
 
+/** Detached — documented for Open MAGO Kit API/type reference. */
 export const Detached = { args: { attach: "none" } }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/plugin/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { PluginError } from "./error"
 import type { ErrorLog } from "./lifecycle"
 
@@ -28,6 +34,7 @@ export type State<Host> =
   | { readonly status: "stopped"; readonly attempt: number; readonly started: boolean }
   | { readonly status: "disposed" }
 
+/** Event — documented for Open MAGO Kit API/type reference. */
 export type Event<Host> =
   | { readonly type: "host.requested"; readonly reply: Reply<Host> }
   /** A window subscribed to an Ipc and waits on the plugin that provides it. */
@@ -40,11 +47,13 @@ export type Event<Host> =
   | { readonly type: "resume.requested"; readonly reply: Reply<void> }
   | { readonly type: "disposed" }
 
+/** RejectReason — documented for Open MAGO Kit API/type reference. */
 export type RejectReason =
   | { readonly kind: "failed"; readonly error: unknown }
   | { readonly kind: "timed-out" }
   | { readonly kind: "unavailable" }
 
+/** Command — documented for Open MAGO Kit API/type reference. */
 export type Command<Host> =
   | { readonly type: "load"; readonly attempt: number }
   | { readonly type: "start"; readonly host: Host; readonly replies: readonly Reply<void>[] }
@@ -61,12 +70,15 @@ export type Command<Host> =
       readonly reason: RejectReason
     }
 
+/** Transition — documented for Open MAGO Kit API/type reference. */
 export type Transition<Host> = { readonly state: State<Host>; readonly commands: readonly Command<Host>[] }
 
+/** initialState — documented for Open MAGO Kit API/type reference. */
 export function initialState<Host>(): State<Host> {
   return { status: "idle", attempt: 0, started: false }
 }
 
+/** transition — documented for Open MAGO Kit API/type reference. */
 export function transition<Host>(state: State<Host>, event: Event<Host>): Transition<Host> {
   if (state.status === "disposed") return disposed(state, event)
 

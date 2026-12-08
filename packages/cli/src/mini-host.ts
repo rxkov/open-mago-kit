@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/mini-host.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { MiniFrontendInput } from "@opencode/tui/mini"
 import { createModelPreferenceRepository } from "@opencode/tui/model-preference"
 import fs from "node:fs"
@@ -6,8 +12,10 @@ import path from "node:path"
 import { ReadStream } from "node:tty"
 import { OPENCODE_VERSION } from "./version"
 
+/** INTERACTIVE_INPUT_ERROR — documented for Open MAGO Kit API/type reference. */
 export const INTERACTIVE_INPUT_ERROR = "opencode mini requires a controlling terminal for input"
 
+/** InteractiveStdin — documented for Open MAGO Kit API/type reference. */
 export type InteractiveStdin = {
   stdin: NodeJS.ReadStream
   cleanup(): void
@@ -89,6 +97,7 @@ function openTerminalStdin(target: string): NodeJS.ReadStream {
   return new ReadStream(fs.openSync(target, "r"))
 }
 
+/** resolveInteractiveStdin — documented for Open MAGO Kit API/type reference. */
 export function resolveInteractiveStdin(
   stdin: NodeJS.ReadStream = process.stdin,
   open: (target: string) => NodeJS.ReadStream = openTerminalStdin,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/session-target.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { LocationGetOutput, ModelRef, OpenCodeClient, SessionInfo } from "@opencode/client/promise"
 import { Model } from "@opencode/schema/model"
 import path from "node:path"
@@ -5,6 +11,7 @@ import { errorMessage } from "./util/error"
 
 const SESSION_PAGE_LIMIT = 50
 
+/** SessionTarget — documented for Open MAGO Kit API/type reference. */
 export type SessionTarget = {
   session: SessionInfo
   location: LocationGetOutput
@@ -13,6 +20,7 @@ export type SessionTarget = {
   resume: boolean
 }
 
+/** SessionTargetPreparation — documented for Open MAGO Kit API/type reference. */
 export type SessionTargetPreparation = (input: {
   client: OpenCodeClient
   location: LocationGetOutput
@@ -22,6 +30,7 @@ export type SessionTargetPreparation = (input: {
   signal?: AbortSignal
 }) => Promise<{ model: ModelRef | undefined; agent: string | undefined }>
 
+/** SessionTargetMutationError — documented for Open MAGO Kit API/type reference. */
 export class SessionTargetMutationError extends Error {
   override readonly name = "SessionTargetMutationError"
 
@@ -30,6 +39,7 @@ export class SessionTargetMutationError extends Error {
   }
 }
 
+/** resolveSessionTarget — documented for Open MAGO Kit API/type reference. */
 export async function resolveSessionTarget(input: {
   client: OpenCodeClient
   location?: { directory?: string; workspace?: string }
@@ -89,6 +99,7 @@ export async function resolveSessionTarget(input: {
   }
 }
 
+/** parseSessionTargetModel — documented for Open MAGO Kit API/type reference. */
 export function parseSessionTargetModel(value?: string): ModelRef | undefined {
   if (!value) return
   const model = Model.Ref.parse(value)
@@ -158,6 +169,7 @@ export async function createWorktreeLocation(input: {
   )
 }
 
+/** findSession — documented for Open MAGO Kit API/type reference. */
 export function findSession(client: OpenCodeClient, sessionID: string, signal?: AbortSignal) {
   return client.session.get({ sessionID }, ...requestOptions(signal)).catch((error) => {
     if (error && typeof error === "object" && "_tag" in error && error._tag === "SessionNotFoundError") return undefined

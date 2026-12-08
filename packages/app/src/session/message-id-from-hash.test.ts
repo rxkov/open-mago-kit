@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/message-id-from-hash.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { messageIdFromHash } from "./message-id-from-hash"
 

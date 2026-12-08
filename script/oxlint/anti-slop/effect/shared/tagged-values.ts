@@ -1,13 +1,21 @@
+/**
+ * @file script/oxlint/anti-slop/effect/shared/tagged-values.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ESTree } from "@oxlint/plugins";
 
 const equalityOperators = new Set(["==", "===", "!=", "!=="]);
 const broadEffectCatchMethods = new Set(["catch", "catchAll", "catchIf"]);
 
+/** isStringLiteral — documented for Open MAGO Kit API/type reference. */
 export const isStringLiteral = (
 	node: ESTree.Node | null | undefined,
 ): node is ESTree.StringLiteral =>
 	node?.type === "Literal" && typeof node.value === "string";
 
+/** isTagMember — documented for Open MAGO Kit API/type reference. */
 export const isTagMember = (
 	node: ESTree.Node | null | undefined,
 ): node is ESTree.MemberExpression =>
@@ -19,6 +27,7 @@ export const isTagMember = (
 			isStringLiteral(node.property) &&
 			node.property.value === "_tag"));
 
+/** tagMemberFromComparison — documented for Open MAGO Kit API/type reference. */
 export const tagMemberFromComparison = (
 	node: ESTree.BinaryExpression,
 ): ESTree.MemberExpression | undefined => {
@@ -39,6 +48,7 @@ const isBroadEffectCatchCall = (
 	node.callee.property.type === "Identifier" &&
 	broadEffectCatchMethods.has(node.callee.property.name);
 
+/** isInsideBroadEffectHandler — documented for Open MAGO Kit API/type reference. */
 export const isInsideBroadEffectHandler = (node: ESTree.Node): boolean => {
 	let current: ESTree.Node | null | undefined = node.parent;
 	while (current !== null && current !== undefined) {
@@ -56,6 +66,7 @@ export const isInsideBroadEffectHandler = (node: ESTree.Node): boolean => {
 	return false;
 };
 
+/** isReasonTagMember — documented for Open MAGO Kit API/type reference. */
 export const isReasonTagMember = (node: ESTree.MemberExpression): boolean =>
 	node.object.type === "MemberExpression" &&
 	((!node.object.computed &&
@@ -65,6 +76,7 @@ export const isReasonTagMember = (node: ESTree.MemberExpression): boolean =>
 			isStringLiteral(node.object.property) &&
 			node.object.property.value === "reason"));
 
+/** propertyName — documented for Open MAGO Kit API/type reference. */
 export const propertyName = (
 	property: ESTree.ObjectProperty,
 ): string | undefined => {
@@ -80,6 +92,7 @@ export const propertyName = (
 	return undefined;
 };
 
+/** isMatchPatternObject — documented for Open MAGO Kit API/type reference. */
 export const isMatchPatternObject = (node: ESTree.ObjectExpression): boolean => {
 	const call = node.parent;
 	if (call?.type !== "CallExpression" || !call.arguments.includes(node)) {

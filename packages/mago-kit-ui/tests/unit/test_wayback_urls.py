@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_wayback_urls.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from recon.wayback_urls import harvest_wayback
 
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/shell/titlebar/tab-groups-ui.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createMemo, createSignal, For, on, onCleanup, Show, untrack, type JSX } from "solid-js"
 import { createStore, produce } from "solid-js/store"
 import { createSimpleContext } from "@opencode/ui/context"
@@ -88,6 +94,7 @@ function samePlans(a: SectionPlan[] | undefined, b: SectionPlan[] | undefined) {
   })
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useTabGroups, provider: TabGroupsProvider } = createSimpleContext({
   name: "TabGroups",
   gate: false,
@@ -926,6 +933,7 @@ export const { use: useTabGroups, provider: TabGroupsProvider } = createSimpleCo
   },
 })
 
+/** createVerticalTabGroupSections — documented for Open MAGO Kit API/type reference. */
 export function createVerticalTabGroupSections() {
   const tabGroups = useTabGroups()
 
@@ -1018,6 +1026,7 @@ function TabGroupHeaderLookup(props: { groupKey: string }) {
   return <Show when={tabGroups.groupOfKey(props.groupKey)}>{(group) => <TabGroupHeader group={group()} />}</Show>
 }
 
+/** TabGroupHeader — documented for Open MAGO Kit API/type reference. */
 export function TabGroupHeader(props: { group: ComputedTabGroup }) {
   const tabGroups = useTabGroups()
   const language = useLanguage()
@@ -1087,6 +1096,7 @@ export function TabGroupHeader(props: { group: ComputedTabGroup }) {
   )
 }
 
+/** TabAddToGroupMenuItems — documented for Open MAGO Kit API/type reference. */
 export function TabAddToGroupMenuItems(props: { tab: Tab }) {
   const tabGroups = useTabGroups()
   const language = useLanguage()
@@ -1139,6 +1149,7 @@ export function TabAddToGroupMenuItems(props: { tab: Tab }) {
   )
 }
 
+/** TabGroupingMenu — documented for Open MAGO Kit API/type reference. */
 export function TabGroupingMenu() {
   const tabGroups = useTabGroups()
   const language = useLanguage()
@@ -1190,6 +1201,7 @@ export function TabGroupingMenu() {
   )
 }
 
+/** TabFilterInput — documented for Open MAGO Kit API/type reference. */
 export function TabFilterInput(props: { trailing?: JSX.Element }) {
   const tabGroups = useTabGroups()
   const language = useLanguage()
@@ -1237,6 +1249,7 @@ export function TabFilterInput(props: { trailing?: JSX.Element }) {
   )
 }
 
+/** VerticalTabGroupsControls — documented for Open MAGO Kit API/type reference. */
 export function VerticalTabGroupsControls() {
   return (
     <div class="my-2.5 flex w-full shrink-0 items-center">

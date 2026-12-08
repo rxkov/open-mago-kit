@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/blob.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { BlobStore } from "@opencode/core/blob-store"
 import { BlobNotFoundError } from "@opencode/protocol/errors"
 import { FSUtil } from "@opencode/util/fs-util"

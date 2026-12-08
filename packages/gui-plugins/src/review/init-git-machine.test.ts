@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/init-git-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   REVIEW_INIT_GIT_TIMEOUT_MS,

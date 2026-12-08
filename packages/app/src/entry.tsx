@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/entry.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // @refresh reload
 
 import "@/runtime/polyfills"

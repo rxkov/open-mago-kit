@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/site-frame.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The frame around every page (Site, site.tsx), with no Solid, so the hydrated pages, the static
 // pages (src/client/footer.ts) and the docs (src/docs/client.ts) share it. Each returns the function
 // that stops it.

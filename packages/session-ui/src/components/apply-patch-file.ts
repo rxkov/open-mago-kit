@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/apply-patch-file.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /* oxlint-disable anti-slop/no-runtime-typeof, anti-slop/no-unknown-parameters, anti-slop-effect/prefer-effect-match --
    this file parses tool metadata as it did before the New timeline, which only added the optional `context`; the
    parsing is shared with the current timeline and keeps its shape until it is rewritten on its own. */
@@ -6,6 +12,7 @@ import { completePatchContents, normalize, type ViewDiff } from "./session-diff"
 
 type Kind = "add" | "update" | "delete"
 
+/** ApplyPatchFile — documented for Open MAGO Kit API/type reference. */
 export type ApplyPatchFile = {
   path: string
   type: Kind
@@ -15,8 +22,10 @@ export type ApplyPatchFile = {
   contents?: { before: string; after: string }
 }
 
+/** ApplyPatchFileGroup — documented for Open MAGO Kit API/type reference. */
 export type ApplyPatchFileGroup = Omit<ApplyPatchFile, "view" | "contents"> & { views: ViewDiff[] }
 
+/** changedFileDiff — documented for Open MAGO Kit API/type reference. */
 export function changedFileDiff(value: unknown): value is FileDiffInfo {
   if (!value || typeof value !== "object") return false
 
@@ -52,12 +61,14 @@ export function patchFile(value: unknown, context?: number): ApplyPatchFile | un
   }
 }
 
+/** patchFiles — documented for Open MAGO Kit API/type reference. */
 export function patchFiles(value: unknown, context?: number) {
   if (!Array.isArray(value)) return []
 
   return value.map((file) => patchFile(file, context)).filter((file): file is ApplyPatchFile => !!file)
 }
 
+/** patchFileGroups — documented for Open MAGO Kit API/type reference. */
 export function patchFileGroups(value: unknown, context?: number): ApplyPatchFileGroup[] {
   const groups = patchFiles(value, context).reduce((result, file) => {
     const files = result.get(file.path)

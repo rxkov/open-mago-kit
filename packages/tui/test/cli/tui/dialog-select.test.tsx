@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/tui/dialog-select.test.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 import { InputRenderable, ScrollBoxRenderable, type Renderable, type RGBA } from "@opentui/core"
 import { testRender } from "@opentui/solid"

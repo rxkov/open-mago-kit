@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/session-guard.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { app, type WebContents } from "electron"
 import { Option, Schema } from "effect"
 import { Browser } from "@opencode/plugin-browser/rpc"

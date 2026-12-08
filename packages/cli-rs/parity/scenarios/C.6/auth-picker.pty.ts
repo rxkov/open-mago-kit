@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.6/auth-picker.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `mcp auth` on a terminal: the MCP server picker with status hints, then OAuth with the browser sink.
 import { definePty } from "../../pty/run"
 import { credentialWrites, integrationRoutes, oauthRoutes, sink } from "../C.5/fixture"

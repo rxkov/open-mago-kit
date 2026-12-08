@@ -1,3 +1,9 @@
+/**
+ * @file packages/http-recorder/src/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Layer } from "effect"
 import { HttpClient } from "effect/http"
 import { Socket } from "effect/socket"

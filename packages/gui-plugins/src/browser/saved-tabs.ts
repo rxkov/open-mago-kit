@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/saved-tabs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 
 /** A browser tab's page as the desktop last reported it. */
@@ -10,6 +16,7 @@ const SavedTab = Schema.Struct({
   icon: Schema.optionalKey(Schema.String),
 })
 
+/** SavedTab — documented for Open MAGO Kit API/type reference. */
 export type SavedTab = typeof SavedTab.Type
 
 /** One saved tab while it is built; its title and icon are written only when known. */
@@ -23,6 +30,7 @@ export const SavedTabs = Schema.Struct({
   sessions: Schema.Array(Schema.Struct({ session: Schema.String, tabs: Schema.Array(SavedTab) })),
 })
 
+/** SavedTabs — documented for Open MAGO Kit API/type reference. */
 export type SavedTabs = typeof SavedTabs.Type
 
 /** Sessions kept. The strip of an older one draws its browser tabs once the desktop reports them, as before. */
@@ -34,6 +42,7 @@ const MAX_SAVED_ICON = 6_000
 /** A tab as the desktop reports it, or as it was saved while the desktop has not reported it. */
 type Reported = { readonly url: string; readonly title?: string; readonly loading?: boolean }
 
+/** savedTab — documented for Open MAGO Kit API/type reference. */
 export function savedTab(saved: SavedTabs, session: string, id: string) {
   return saved.sessions.find((item) => item.session === session)?.tabs.find((tab) => tab.id === id)
 }

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/dialog-workspace-file-changes.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useKeyboard, useTerminalDimensions } from "@opentui/solid"
 import type { VcsFileStatus } from "@opencode/client"
 import { createMemo, For } from "solid-js"
@@ -18,8 +24,10 @@ import { getScrollAcceleration } from "../util/scroll"
 
 const options = ["no", "yes"] as const
 
+/** WorkspaceFileChangesChoice — documented for Open MAGO Kit API/type reference. */
 export type WorkspaceFileChangesChoice = (typeof options)[number]
 
+/** statusLabel — documented for Open MAGO Kit API/type reference. */
 export function statusLabel(status: VcsFileStatus["status"]) {
   if (status === "added") return "A"
   if (status === "deleted") return "D"
@@ -31,6 +39,7 @@ function changeCountWidth(file: VcsFileStatus) {
   return `${file.additions ? `+${file.additions}` : ""}${file.deletions ? ` -${file.deletions}` : ""}`.length + 2
 }
 
+/** DialogWorkspaceFileChanges — documented for Open MAGO Kit API/type reference. */
 export function DialogWorkspaceFileChanges(props: {
   files: VcsFileStatus[]
   onSelect: (choice: WorkspaceFileChangesChoice) => void

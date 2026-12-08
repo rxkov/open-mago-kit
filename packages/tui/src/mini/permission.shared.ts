@@ -1,11 +1,20 @@
+/**
+ * @file packages/tui/src/mini/permission.shared.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { MiniPermissionRequest, PermissionReply } from "./types"
 import { permissionAlwaysLines, permissionOptionLabel, permissionPresentation } from "../util/permission"
 import { toolPath } from "./tool"
 import { monoPrefix } from "./mono"
 
+/** PermissionStage — documented for Open MAGO Kit API/type reference. */
 export type PermissionStage = "permission" | "always" | "reject"
+/** PermissionOption — documented for Open MAGO Kit API/type reference. */
 export type PermissionOption = "once" | "always" | "reject" | "confirm" | "cancel"
 
+/** PermissionBodyState — documented for Open MAGO Kit API/type reference. */
 export type PermissionBodyState = {
   requestID: string
   sessionID: string
@@ -15,11 +24,13 @@ export type PermissionBodyState = {
   submitting: boolean
 }
 
+/** PermissionStep — documented for Open MAGO Kit API/type reference. */
 export type PermissionStep = {
   state: PermissionBodyState
   reply?: PermissionReply
 }
 
+/** createPermissionBodyState — documented for Open MAGO Kit API/type reference. */
 export function createPermissionBodyState(
   request: Pick<MiniPermissionRequest, "id" | "sessionID">,
 ): PermissionBodyState {
@@ -33,6 +44,7 @@ export function createPermissionBodyState(
   }
 }
 
+/** permissionOptions — documented for Open MAGO Kit API/type reference. */
 export function permissionOptions(stage: PermissionStage): PermissionOption[] {
   if (stage === "permission") {
     return ["once", "always", "reject"]
@@ -45,6 +57,7 @@ export function permissionOptions(stage: PermissionStage): PermissionOption[] {
   return []
 }
 
+/** permissionInfo — documented for Open MAGO Kit API/type reference. */
 export function permissionInfo(request: MiniPermissionRequest, directory?: string, mono = false) {
   const state = request.tool?.state
   const info = permissionPresentation(
@@ -70,10 +83,12 @@ export function permissionInfo(request: MiniPermissionRequest, directory?: strin
   }
 }
 
+/** permissionLabel — documented for Open MAGO Kit API/type reference. */
 export function permissionLabel(option: PermissionOption): string {
   return permissionOptionLabel(option)
 }
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { permissionAlwaysLines }
 
 function permissionReply(
@@ -90,6 +105,7 @@ function permissionReply(
   }
 }
 
+/** permissionShift — documented for Open MAGO Kit API/type reference. */
 export function permissionShift(
   state: PermissionBodyState,
   dir: -1 | 1,
@@ -107,6 +123,7 @@ export function permissionShift(
   }
 }
 
+/** permissionHover — documented for Open MAGO Kit API/type reference. */
 export function permissionHover(state: PermissionBodyState, option: PermissionOption): PermissionBodyState {
   return {
     ...state,
@@ -114,6 +131,7 @@ export function permissionHover(state: PermissionBodyState, option: PermissionOp
   }
 }
 
+/** permissionRun — documented for Open MAGO Kit API/type reference. */
 export function permissionRun(state: PermissionBodyState, requestID: string, option: PermissionOption): PermissionStep {
   if (state.submitting) {
     return { state }
@@ -166,6 +184,7 @@ export function permissionRun(state: PermissionBodyState, requestID: string, opt
   }
 }
 
+/** permissionReject — documented for Open MAGO Kit API/type reference. */
 export function permissionReject(state: PermissionBodyState, requestID: string): PermissionReply | undefined {
   if (state.submitting) {
     return undefined
@@ -174,6 +193,7 @@ export function permissionReject(state: PermissionBodyState, requestID: string):
   return permissionReply(state.sessionID, requestID, "reject", state.message)
 }
 
+/** permissionCancel — documented for Open MAGO Kit API/type reference. */
 export function permissionCancel(state: PermissionBodyState): PermissionBodyState {
   return {
     ...state,
@@ -182,6 +202,7 @@ export function permissionCancel(state: PermissionBodyState): PermissionBodyStat
   }
 }
 
+/** permissionEscape — documented for Open MAGO Kit API/type reference. */
 export function permissionEscape(state: PermissionBodyState): PermissionBodyState {
   if (state.stage === "always") {
     return {

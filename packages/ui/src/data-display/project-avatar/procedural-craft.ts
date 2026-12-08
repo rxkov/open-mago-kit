@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/data-display/project-avatar/procedural-craft.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Project icon styles from craft: textiles, printmaking and twentieth-century art. See procedural.ts for the contract.
 
 import { mulberry32 } from "./generated"
@@ -1084,4 +1090,5 @@ const ART: Definition[] = [
   },
 ]
 
+/** CRAFT — documented for Open MAGO Kit API/type reference. */
 export const CRAFT: Definition[] = [...TEXTILES, ...PRINT, ...ART]

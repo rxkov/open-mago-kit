@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/llms.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { extensionPages } from "~/component/site/extension-data"
 import { installs, productPages } from "~/component/site/product-data"
 import { config } from "~/config"

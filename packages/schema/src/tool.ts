@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/tool.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Tool from "./tool.js"
 
 import { Effect, JsonSchema, Schema } from "effect"
@@ -7,6 +13,7 @@ import type { Automation } from "./automation.js"
 import type { Session } from "./session.js"
 import type { SessionMessage } from "./session-message.js"
 
+/** Metadata — documented for Open MAGO Kit API/type reference. */
 export type Metadata = Readonly<Record<string, any>>
 
 const field = Schema.optionalKey(Schema.String)
@@ -22,15 +29,20 @@ export const Freeform = Schema.Union([
   Schema.Struct({ type: Schema.Literal("regex"), pattern: Schema.String, field }),
   Schema.Struct({ type: Schema.Literal("lark"), grammar: Schema.String, field }),
 ]).annotate({ identifier: "Tool.Freeform" })
+/** Freeform — documented for Open MAGO Kit API/type reference. */
 export type Freeform = typeof Freeform.Type
 
+/** FreeformFormat — documented for Open MAGO Kit API/type reference. */
 export const FreeformFormat = Schema.Literals(Freeform.members.map((member) => member.fields.type.literal)).annotate({
   identifier: "Tool.FreeformFormat",
 })
 
+/** CallID — documented for Open MAGO Kit API/type reference. */
 export const CallID = Schema.String.pipe(Schema.brand("Tool.CallID"))
+/** CallID — documented for Open MAGO Kit API/type reference. */
 export type CallID = typeof CallID.Type
 
+/** Context — documented for Open MAGO Kit API/type reference. */
 export interface Context {
   readonly sessionID: Session.ID
   readonly agent: Agent.ID
@@ -51,11 +63,13 @@ export interface Context {
   readonly automation?: { readonly id: Automation.ID }
 }
 
+/** Namespace — documented for Open MAGO Kit API/type reference. */
 export interface Namespace {
   readonly name: string
   readonly description: string
 }
 
+/** Options — documented for Open MAGO Kit API/type reference. */
 export interface Options<
   CMInput extends ValueSchema<any> = ValueSchema<any>,
   CMOutput extends ValueSchema<any> | undefined = ValueSchema<any> | undefined,
@@ -74,6 +88,7 @@ export interface Options<
   readonly pinned?: boolean
 }
 
+/** ValueSchema — documented for Open MAGO Kit API/type reference. */
 export type ValueSchema<A = unknown> = Schema.Codec<A, any> | StandardSchemaV1<any, A> | JsonSchema.JsonSchema
 
 type InputValue<S> = 0 extends 1 & S
@@ -93,19 +108,24 @@ type OutputValue<S> = 0 extends 1 & S
         ? A
         : any
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export class Error extends Schema.TaggedError<Error>()("Tool.Error", {
   message: Schema.String,
   error: Schema.optional(Schema.Defect()),
   metadata: Schema.optional(Schema.Record(Schema.String, Schema.Unknown)),
 }) {}
 
+/** TextContent — documented for Open MAGO Kit API/type reference. */
 export interface TextContent extends Schema.Schema.Type<typeof TextContent> {}
+/** TextContent — documented for Open MAGO Kit API/type reference. */
 export const TextContent = Schema.Struct({
   type: Schema.Literal("text"),
   text: Schema.String,
 }).annotate({ identifier: "Tool.TextContent" })
 
+/** FileContent — documented for Open MAGO Kit API/type reference. */
 export interface FileContent extends Schema.Schema.Type<typeof FileContent> {}
+/** FileContent — documented for Open MAGO Kit API/type reference. */
 export const FileContent = Schema.Struct({
   type: Schema.Literal("file"),
   uri: Schema.String,
@@ -113,17 +133,21 @@ export const FileContent = Schema.Struct({
   name: Schema.optional(Schema.String),
 }).annotate({ identifier: "Tool.FileContent" })
 
+/** Content — documented for Open MAGO Kit API/type reference. */
 export const Content = Schema.Union([TextContent, FileContent])
   .pipe(Schema.toTaggedUnion("type"))
   .annotate({ identifier: "Tool.Content" })
+/** Content — documented for Open MAGO Kit API/type reference. */
 export type Content = Schema.Schema.Type<typeof Content>
 
+/** Result — documented for Open MAGO Kit API/type reference. */
 export interface Result<Output extends ValueSchema<any> | undefined = ValueSchema<any> | undefined> {
   readonly output?: OutputValue<Output>
   readonly content?: string | ReadonlyArray<Content>
   readonly metadata?: Metadata
 }
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info<
   Input extends ValueSchema<any> = ValueSchema<any>,
   Output extends ValueSchema<any> | undefined = ValueSchema<any> | undefined,

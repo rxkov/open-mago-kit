@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/test/service-decision.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { decide, type LocalService } from "../src/service-probe"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/extension-api/tabs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import type { BrowserWindow, Extension, WebContents } from "electron"
 import { method, none, optional, type ApiModule, type Emit, type ExtensionContext, type Wire } from "./api"
@@ -45,6 +51,7 @@ const TabQuery = Schema.Struct({
   muted: optional(Schema.Boolean),
 })
 
+/** TabQuery — documented for Open MAGO Kit API/type reference. */
 export type TabQuery = typeof TabQuery.Type
 
 const TabChange = Schema.Struct({
@@ -146,6 +153,7 @@ export function answerQuery(
   })
 }
 
+/** ExtensionTabs — documented for Open MAGO Kit API/type reference. */
 export type ExtensionTabs = ReturnType<typeof createExtensionTabs>
 
 /** The window that has focus now, if any, and the one that had it last. */

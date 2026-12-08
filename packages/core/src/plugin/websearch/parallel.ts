@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/websearch/parallel.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as WebSearchParallel from "./parallel.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -7,6 +13,7 @@ import { App } from "../../app.js"
 import { WebSearchMcp } from "./mcp.js"
 import { WebSearchProvider } from "./provider.js"
 
+/** endpoint — documented for Open MAGO Kit API/type reference. */
 export const endpoint = "https://search.parallel.ai/mcp"
 
 const McpInput = Schema.Struct({
@@ -49,6 +56,7 @@ const McpOutput = Schema.Struct({
   structuredContent: SearchResponse,
 })
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define<HttpClient.HttpClient | Scope.Scope>({
   id: "opencode.websearch.parallel",
   effect: Effect.fn("WebSearchParallel.Plugin")(function* (ctx) {

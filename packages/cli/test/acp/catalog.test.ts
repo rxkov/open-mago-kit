@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/acp/catalog.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { currentValue } from "./select-options"
 import { durableEvent, rpcError, secondModel, startSession, startWire } from "./wire-fixture"

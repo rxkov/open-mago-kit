@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/providers/connect/go-upsell-hero-art.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The Go upsell hero: the OpenCode GO letters on a dot grid. Lightspeed brings GO in from far away, and the
 // warp's brake settles into a ring that the Ripple loop then continues. Every frame is a pure function of art
 // time `t` (ms since the dialog opened), so the reduced-motion still is just one chosen frame.

@@ -1,6 +1,13 @@
+/**
+ * @file packages/ui/src/data-display/diff-changes/diff-changes.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, Show } from "solid-js"
 import "./diff-changes.css"
 
+/** DiffChanges — documented for Open MAGO Kit API/type reference. */
 export function DiffChanges(props: {
   class?: string
   appearance?: "standard" | "compact"

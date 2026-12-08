@@ -1,7 +1,14 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.4/fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // M.2's `ses_mini` server with tool calls: a history whose assistant messages call tools, and the events of a live
 // turn that runs a shell command and edits a file.
 import { assistant, event, server as base, user } from "../M.2/fixture"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { config, event, leave } from "../M.2/fixture"
 
 const tool = (id: string, name: string, state: Record<string, unknown>) => ({
@@ -19,9 +26,11 @@ const done = (input: Record<string, unknown>, text = "", metadata: Record<string
   metadata,
 })
 
+/** patch — documented for Open MAGO Kit API/type reference. */
 export const patch = "@@ -1,2 +1,2 @@\n-const a = 1\n+const a = 2\n const b = 3\n"
 
 // Read, glob, a todo list, and a failed command, then the answer.
+/** history — documented for Open MAGO Kit API/type reference. */
 export const history = [
   user("msg_u1", "look around", 10),
   assistant(
@@ -53,6 +62,7 @@ export const history = [
 ]
 
 // A live turn: a shell call with output, an edit with a diff, then the answer.
+/** turn — documented for Open MAGO Kit API/type reference. */
 export const turn = (id: string) => {
   const call = (type: string, callID: string, data: Record<string, unknown>, created = 101) =>
     event(type, { assistantMessageID: "msg_a2", id: callID, ...data }, created)
@@ -91,6 +101,7 @@ export const turn = (id: string) => {
   ]
 }
 
+/** server — documented for Open MAGO Kit API/type reference. */
 export const server = () =>
   base({
     messages: history,
@@ -118,6 +129,7 @@ const model = (providerID: string, id: string, name: string, extra: Record<strin
 const free = [{ input: 0, output: 0, cache: { read: 0, write: 0 } }]
 
 // Two providers: the session's `demo/model` and another model with variants, and opencode's free model.
+/** catalog — documented for Open MAGO Kit API/type reference. */
 export const catalog = [
   {
     path: "/api/provider",

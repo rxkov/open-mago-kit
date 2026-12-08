@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/dialog-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A page's JavaScript dialogs and the commands running against it. A dialog blocks the renderer, so it interrupts
 // every running command but a dialog command, and refuses new ones until it is handled. Commands register here before
 // their first await, so a dialog or a cancellation that arrives while one still inspects its target interrupts it too.
@@ -6,8 +12,10 @@
 // first to start answering a revision does, and the other finds it closed.
 import type { Browser } from "@opencode/plugin-browser/rpc"
 
+/** DialogInfo — documented for Open MAGO Kit API/type reference. */
 export type DialogInfo = { readonly type: string; readonly message: string; readonly defaultValue: string }
 
+/** ModalDialog — documented for Open MAGO Kit API/type reference. */
 export type ModalDialog =
   | { readonly open: false; readonly revision: number }
   | {
@@ -36,6 +44,7 @@ const scripted = ["alert", "confirm", "prompt"]
  */
 export type RunStopReason = "dialog-open" | "dialog-interrupted" | "cancelled" | "closed"
 
+/** DialogGateState — documented for Open MAGO Kit API/type reference. */
 export type DialogGateState =
   | {
       readonly status: "active"
@@ -51,6 +60,7 @@ export type DialogGateState =
     }
   | { readonly status: "disposed" }
 
+/** DialogGateEvent — documented for Open MAGO Kit API/type reference. */
 export type DialogGateEvent =
   | {
       readonly type: "dialog.opened"
@@ -76,6 +86,7 @@ export type DialogGateEvent =
   | { readonly type: "run.finished"; readonly runID: number }
   | { readonly type: "disposed" }
 
+/** DialogGateEffect — documented for Open MAGO Kit API/type reference. */
 export type DialogGateEffect =
   | { readonly type: "publish" }
   /** Ends the run's wait with `reason`; `abort` also stops its remaining steps. */
@@ -93,6 +104,7 @@ export type RunReply =
   | { readonly status: "accepted"; readonly runID: number }
   | { readonly status: "refused"; readonly reason: RunStopReason }
 
+/** DialogGateTransition — documented for Open MAGO Kit API/type reference. */
 export type DialogGateTransition = {
   readonly state: DialogGateState
   readonly effects: readonly DialogGateEffect[]
@@ -104,6 +116,7 @@ export type DialogGateTransition = {
 
 const PUBLISH: DialogGateEffect = { type: "publish" }
 
+/** createDialogGateState — documented for Open MAGO Kit API/type reference. */
 export const createDialogGateState = (): DialogGateState => ({
   status: "active",
   issued: 0,
@@ -111,6 +124,7 @@ export const createDialogGateState = (): DialogGateState => ({
   runs: new Map(),
 })
 
+/** transitionDialogGate — documented for Open MAGO Kit API/type reference. */
 export function transitionDialogGate(state: DialogGateState, event: DialogGateEvent): DialogGateTransition {
   if (state.status === "disposed") {
     if (event.type !== "run.started") return { state, effects: [] }

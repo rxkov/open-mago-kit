@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_scan_parse.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 import json
 
 from net.scan_parse import parse_scan_file

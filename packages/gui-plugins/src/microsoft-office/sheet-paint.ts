@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/sheet-paint.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { rangeRect, type CellRange, type GridMeta } from "@betteroffice/xlsx/headless"
 import { columnName } from "./sheet-cells"
 import type { SheetFrame, SheetFrameRequest } from "./sheet-protocol"

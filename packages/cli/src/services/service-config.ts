@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/src/services/service-config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Global } from "@opencode/util/global"
 import { OPENCODE_CHANNEL, OPENCODE_VERSION } from "../version"
 import { Hash } from "@opencode/util/hash"
@@ -12,6 +18,7 @@ import { RemoteTunnel } from "./remote-tunnel"
 // points the client package's service operations at this CLI: which
 // registration file (by channel), which version, and how to spawn opencode.
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Schema.Struct({
   disabled: Schema.optional(Schema.Boolean),
   // Present when remote access is on. The route is generated, never user-set: the secret subdomain the service is
@@ -26,6 +33,7 @@ export const Info = Schema.Struct({
   cors: Schema.optional(Schema.Array(Schema.String)),
   env: Schema.optional(Schema.Record(Schema.String, Schema.String)),
 })
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = typeof Info.Type
 
 const keys = ["disabled", "remote", "hostname", "port", "password", "cors", "env"] as const
@@ -38,11 +46,13 @@ const decodeLegacy = Schema.decodeUnknownOption(
 )
 const decodeRegistration = Schema.decodeUnknownEffect(Schema.fromJsonString(Service.Info))
 
+/** filename — documented for Open MAGO Kit API/type reference. */
 export function filename(channel = OPENCODE_CHANNEL) {
   if (channel === "latest" || channel === "dev" || channel === "beta" || channel === "next") return "service.json"
   return `service-${channel.replace(/[^a-zA-Z0-9._-]/g, "-")}.json`
 }
 
+/** defaultPort — documented for Open MAGO Kit API/type reference. */
 export function defaultPort(channel = OPENCODE_CHANNEL, platform = process.platform) {
   const port = channelPort(channel)
   // Windows hands out 0xC000-0xFFFF for outgoing connections, Hyper-V and WinNAT reserve blocks of that range at boot,
@@ -59,11 +69,13 @@ function channelPort(channel: string) {
   return 10_000 + (Number.parseInt(Hash.fast(channel).slice(0, 8), 16) % 50_000)
 }
 
+/** legacyFilename — documented for Open MAGO Kit API/type reference. */
 export function legacyFilename(channel = OPENCODE_CHANNEL) {
   if (channel === "latest" || channel === "local") return
   return `service-${Hash.fast(channel)}.json`
 }
 
+/** versionBelongsToChannel — documented for Open MAGO Kit API/type reference. */
 export function versionBelongsToChannel(
   version: string | undefined,
   channel = OPENCODE_CHANNEL,
@@ -76,6 +88,7 @@ export function versionBelongsToChannel(
   return /^\d+(?:\.\d+)?$/.test(version.slice(prefix.length))
 }
 
+/** migrateRegistration — documented for Open MAGO Kit API/type reference. */
 export const migrateRegistration = Effect.fnUntraced(function* (
   legacy: string,
   file: string,
@@ -91,6 +104,7 @@ export const migrateRegistration = Effect.fnUntraced(function* (
   yield* fs.writeFileString(file, text.value, { flag: "wx", mode: 0o600 }).pipe(Effect.ignore)
 })
 
+/** migrateConfig — documented for Open MAGO Kit API/type reference. */
 export const migrateConfig = Effect.fnUntraced(function* (legacy: string, file: string) {
   const fs = yield* FileSystem.FileSystem
   const text = yield* fs.readFileString(legacy).pipe(Effect.option)
@@ -134,12 +148,14 @@ const paths = Effect.gen(function* () {
 // Clients find the service at its registration under XDG_STATE_HOME. A saved value would move the
 // registration away from them, and children of the service (tool shells, a relaunched Desktop) would
 // look for it in the wrong place, so the service keeps the state directory it was launched with.
+/** processEnv — documented for Open MAGO Kit API/type reference. */
 export function processEnv(env: Info["env"]) {
   if (env === undefined) return undefined
   const { XDG_STATE_HOME: _state, ...rest } = env
   return rest
 }
 
+/** options — documented for Open MAGO Kit API/type reference. */
 export const options = Effect.fnUntraced(function* (input: { readonly checkVersion?: boolean } = {}) {
   const { file, legacyRegistrationFiles } = yield* paths
   yield* Effect.forEach(legacyRegistrationFiles, (legacy) => migrateRegistration(legacy, file))
@@ -151,6 +167,7 @@ export const options = Effect.fnUntraced(function* (input: { readonly checkVersi
   }
 })
 
+/** read — documented for Open MAGO Kit API/type reference. */
 export const read = Effect.fn("cli.service-config.read")(function* () {
   const { fs, configFile, legacyConfigFile } = yield* paths
   if (legacyConfigFile) yield* migrateConfig(legacyConfigFile, configFile)
@@ -180,6 +197,7 @@ const write = Effect.fn("cli.service-config.write")(function* (value: Info) {
   yield* fs.rename(temp, configFile).pipe(Effect.retry({ times: 20, schedule: Schedule.spaced("10 millis") }))
 })
 
+/** password — documented for Open MAGO Kit API/type reference. */
 export const password = Effect.fn("cli.service-config.password")(function* (value?: string) {
   const existing = yield* read()
   if (value === undefined && existing.password) return existing.password
@@ -191,6 +209,7 @@ export const password = Effect.fn("cli.service-config.password")(function* (valu
   return next
 })
 
+/** acceptRemote — documented for Open MAGO Kit API/type reference. */
 export const acceptRemote = Effect.fn("cli.service-config.accept-remote")(function* () {
   yield* write({ ...(yield* read()), remoteAccepted: true })
 })
@@ -203,6 +222,7 @@ const disableRemote = Effect.fnUntraced(function* () {
 })
 
 // Turns remote access on and returns its route, created once and kept so the remote URL survives restarts.
+/** remote — documented for Open MAGO Kit API/type reference. */
 export const remote = Effect.fn("cli.service-config.remote")(function* () {
   const existing = yield* read()
   if (existing.remote) return existing.remote.route
@@ -211,6 +231,7 @@ export const remote = Effect.fn("cli.service-config.remote")(function* () {
   return next
 })
 
+/** get — documented for Open MAGO Kit API/type reference. */
 export const get = Effect.fn("cli.service-config.get")(function* (key?: string, name?: string) {
   if (key === undefined) {
     const { password: _password, ...safe } = yield* read()
@@ -247,6 +268,7 @@ export const get = Effect.fn("cli.service-config.get")(function* (key?: string, 
   throw new Error(`Unknown service config key: ${key}`)
 })
 
+/** set — documented for Open MAGO Kit API/type reference. */
 export const set = Effect.fn("cli.service-config.set")(function* (key: string, value: string, nestedValue?: string) {
   const selected = configKey(key)
   if (selected !== "env" && nestedValue !== undefined)
@@ -310,6 +332,7 @@ export const set = Effect.fn("cli.service-config.set")(function* (key: string, v
   }
 })
 
+/** unset — documented for Open MAGO Kit API/type reference. */
 export const unset = Effect.fn("cli.service-config.unset")(function* (key: string, name?: string) {
   const selected = configKey(key)
   if (selected !== "env" && name !== undefined) throw new Error(`Usage: opencode service unset ${selected}`)

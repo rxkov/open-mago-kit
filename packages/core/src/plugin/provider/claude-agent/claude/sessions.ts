@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/provider/claude-agent/claude/sessions.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ClaudeSessions from "./sessions.js"
 
 import type { Options, SDKMessage } from "@anthropic-ai/claude-agent-sdk"
@@ -22,9 +28,12 @@ import { PendingTools } from "../tools/pending.js"
 import { ToolNames } from "../tools/names.js"
 import { ToolResult } from "../tools/result.js"
 
+/** HANDOVER_MS — documented for Open MAGO Kit API/type reference. */
 export const HANDOVER_MS = 10_000
+/** IDLE_MS — documented for Open MAGO Kit API/type reference. */
 export const IDLE_MS = 5 * 60_000
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export interface Request {
   // Only primary calls have one. Side calls run in a throwaway process.
   readonly sessionID?: string
@@ -64,6 +73,7 @@ interface Entry {
   active?: Fiber.Fiber<unknown, unknown>
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly run: (request: Request) => Effect.Effect<void, Error>
   // OpenCode stopped running the session, so a turn still waiting for tool results will not get them.
@@ -79,6 +89,7 @@ const toError = (error: unknown) => (error instanceof Error ? error : new Error(
 const attempt = <A>(run: () => Promise<A>) => Effect.tryPromise({ try: run, catch: toError })
 const attemptSync = <A>(run: () => A) => Effect.try({ try: run, catch: toError })
 
+/** registry — documented for Open MAGO Kit API/type reference. */
 export function registry() {
   const entries = new Map<string, Entry>()
   // Side calls share startup/draining with chat, but are tracked only until their request ends.

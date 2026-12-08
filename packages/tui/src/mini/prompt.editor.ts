@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/mini/prompt.editor.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { WidthMethod } from "@opentui/core"
 import type { RunPromptPart } from "./types"
 import { realignPromptMentions } from "../prompt/mention"
@@ -5,6 +11,7 @@ import { parseSlashHead } from "../prompt/parse"
 
 type Mention = Extract<RunPromptPart, { type: "file" | "agent" | "skill" }>
 
+/** resolveEditorSlashValue — documented for Open MAGO Kit API/type reference. */
 export function resolveEditorSlashValue(text: string) {
   const head = parseSlashHead(text)
   if (!head || head.name.toLowerCase() !== "editor") {
@@ -14,6 +21,7 @@ export function resolveEditorSlashValue(text: string) {
   return head.arguments
 }
 
+/** realignEditorPromptParts — documented for Open MAGO Kit API/type reference. */
 export function realignEditorPromptParts(
   content: string,
   parts: RunPromptPart[],

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/migration/20260622202450_simplify_session_input.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect } from "effect"
 import type { DatabaseMigration } from "../migration.js"
 

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/navigation/tab-state-indicator.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { TabStateIndicator } from "./tab-state-indicator"
 
 export default {
@@ -9,10 +15,12 @@ export default {
   tags: ["autodocs"],
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {
   render: (props: { size: number }) => <TabStateIndicator width={props.size} height={props.size} />,
 }
 
+/** Sizes — documented for Open MAGO Kit API/type reference. */
 export const Sizes = {
   render: (props: { size: number }) => (
     <div style={{ display: "flex", gap: "12px", "align-items": "center" }}>

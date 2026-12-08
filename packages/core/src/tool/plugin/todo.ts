@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/tool/plugin/todo.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as TodoTool from "./todo.js"
 
 import { ToolFailure } from "@opencode/ai/effect"
@@ -9,25 +15,32 @@ import { Flag } from "../../flag.js"
 import { Permission } from "../../permission.js"
 import DESCRIPTION from "../todowrite.txt"
 
+/** name — documented for Open MAGO Kit API/type reference. */
 export const name = "todowrite"
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Schema.Struct({
   content: Schema.String.annotate({ description: "Brief description of the task" }),
   status: Schema.Literals(["pending", "in_progress", "completed", "cancelled"]).annotate({
     description: "Current status of the task: pending, in_progress, completed, cancelled",
   }),
 })
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = typeof Info.Type
 
+/** Input — documented for Open MAGO Kit API/type reference. */
 export const Input = Schema.Struct({
   todos: Schema.Array(Info).annotate({ description: "The updated todo list" }),
 })
 
+/** Output — documented for Open MAGO Kit API/type reference. */
 export const Output = Schema.Struct({
   todos: Schema.Array(Info),
 })
+/** Output — documented for Open MAGO Kit API/type reference. */
 export type Output = typeof Output.Type
 
+/** summarize — documented for Open MAGO Kit API/type reference. */
 export const summarize = (todos: ReadonlyArray<Info>) => {
   if (todos.length === 0) return "Todos cleared"
   const count = (status: Info["status"]) => todos.filter((todo) => todo.status === status).length
@@ -41,6 +54,7 @@ export const summarize = (todos: ReadonlyArray<Info>) => {
   return `Todos updated: ${counts}${active.length ? `. In progress: ${active.join(", ")}` : ""}`
 }
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = {
   id: "opencode.tool.todo",
   effect: Effect.fn("TodoTool.Plugin")(function* (ctx: Context) {

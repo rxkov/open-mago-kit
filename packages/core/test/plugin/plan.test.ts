@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/plan.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { ToolFailure } from "@opencode/ai/effect"
 import { Effect, Option, Types } from "effect"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/history.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export function createHistoryPrepend(input: {
   sessionID: () => string
   more: (sessionID: string) => boolean

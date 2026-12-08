@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/artifact-preview.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ServerEndpoint } from "@opencode/plugin/gui/main"
 import { artifactAddress, artifactResource, artifactViewPath } from "./artifact-link"
 import type { createPreviews } from "./profile/previews"

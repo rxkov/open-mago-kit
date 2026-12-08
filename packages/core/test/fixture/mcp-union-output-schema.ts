@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/mcp-union-output-schema.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createInterface } from "node:readline"
 
 // Speaks JSON-RPC directly: the server SDK would wrap a non-object outputSchema before a legacy client sees it.

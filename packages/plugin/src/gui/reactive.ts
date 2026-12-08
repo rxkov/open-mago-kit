@@ -1,3 +1,9 @@
+/**
+ * @file packages/plugin/src/gui/reactive.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   createMemo,
   createRenderEffect,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/compaction-background.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionCompactionBackground from "./compaction-background.js"
 
 import { Effect, Option, Schema } from "effect"

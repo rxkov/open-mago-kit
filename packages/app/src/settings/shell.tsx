@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/shell.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { useDialog } from "@opencode/ui/context/dialog"
 import { createEffect, createMemo, For, on, onCleanup, onMount, Show, Switch, Match, type Accessor } from "solid-js"
 import { createStore } from "solid-js/store"
@@ -71,6 +77,7 @@ const nestedProjectTabs = [
   { value: "extensions", icon: pageIcons.extensions, label: "settings.tab.extensions" },
 ] as const
 
+/** SettingsScreen — documented for Open MAGO Kit API/type reference. */
 export function SettingsScreen() {
   const surface = useSettingsSurface()
   const dialog = useDialog()

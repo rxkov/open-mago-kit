@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/client/islands.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { $$ } from "./dom"
 
 /**
@@ -57,6 +63,7 @@ const islands: {
   { selector: '[data-component="arcade-404"]', when: "idle", load: () => import("./islands/arcade") },
 ]
 
+/** startIslands — documented for Open MAGO Kit API/type reference. */
 export function startIslands() {
   const idle = window.requestIdleCallback ?? ((run: () => void) => setTimeout(run, 200))
   islands.forEach((island) =>

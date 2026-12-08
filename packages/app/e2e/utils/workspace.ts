@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/utils/workspace.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, type Page } from "@playwright/test"
 import type { Schema } from "effect"
 import {
@@ -16,6 +22,7 @@ import {
 import { mockOpenCodeServer, type MockServerConfig } from "./mock-server"
 import { APP_READY_TIMEOUT, expectSessionTitle } from "./waits"
 
+/** WorkspaceInput — documented for Open MAGO Kit API/type reference. */
 export type WorkspaceInput = Partial<Omit<MockServerConfig, "directory" | "project" | "sessions" | "server">> & {
   // Names the directory `C:/OpenCode/<name>`, project `proj_<slug>`, and default session `ses_<slug>`.
   name: string
@@ -29,6 +36,7 @@ export type WorkspaceInput = Partial<Omit<MockServerConfig, "directory" | "proje
 }
 
 // One project with sessions on the default mock server, plus the storage a returning user would have.
+/** mockWorkspace — documented for Open MAGO Kit API/type reference. */
 export async function mockWorkspace(page: Page, input: WorkspaceInput) {
   const slug = input.name.toLowerCase().replace(/[^a-z0-9]+/g, "_")
   const directory = input.directory ?? `C:/OpenCode/${input.name}`
@@ -57,6 +65,7 @@ export async function mockWorkspace(page: Page, input: WorkspaceInput) {
 }
 
 // Opens a session (default: the first) and waits until its composer accepts input.
+/** openSession — documented for Open MAGO Kit API/type reference. */
 export async function openSession(page: Page, input: WorkspaceInput & { sessionID?: string }) {
   const workspace = await mockWorkspace(page, input)
   const target = workspace.sessions.find((item) => item.id === (input.sessionID ?? workspace.sessions[0]?.id))
@@ -71,6 +80,7 @@ export async function openSession(page: Page, input: WorkspaceInput & { sessionI
 }
 
 // Opens a new-session draft (no sessions by default) and waits until its composer accepts input.
+/** openDraft — documented for Open MAGO Kit API/type reference. */
 export async function openDraft(
   page: Page,
   input: WorkspaceInput & { draftID?: string; beforeOpen?: () => Promise<void> },
@@ -89,15 +99,18 @@ export async function openDraft(
 }
 
 // The new-session trigger that shows the draft's project and opens the location dialog on its projects.
+/** newSessionLocation — documented for Open MAGO Kit API/type reference. */
 export function newSessionLocation(page: Page) {
   return page.locator('[data-component="new-session"] [data-action="prompt-project"]')
 }
 
 // The selected checkout's branch opens the project's worktree step.
+/** newSessionWorktree — documented for Open MAGO Kit API/type reference. */
 export function newSessionWorktree(page: Page) {
   return page.locator('[data-component="new-session"] [data-action="prompt-worktree"]')
 }
 
+/** newSessionBaseBranch — documented for Open MAGO Kit API/type reference. */
 export function newSessionBaseBranch(page: Page) {
   return page.locator('[data-component="new-session"] button[aria-description="Choose base branch"]')
 }
@@ -105,6 +118,7 @@ export function newSessionBaseBranch(page: Page) {
 // Opens a draft on the local project with "New worktree" selected. Worktree creation stays pending until the test
 // resolves `worktree`; POST order (`worktree`, `session`, `prompt`), worktree requests, session creates and prompts are
 // recorded. The draft tab comes first, then a tab per session.
+/** openWorktreeDraft — documented for Open MAGO Kit API/type reference. */
 export async function openWorktreeDraft(page: Page, input: WorkspaceInput & { draftID?: string }) {
   const worktree = Promise.withResolvers<{ status: number; json: unknown }>()
   const calls: string[] = []
@@ -163,6 +177,7 @@ export async function openWorktreeDraft(page: Page, input: WorkspaceInput & { dr
 
 // A second single-project server (default `REMOTE_SERVER`) listed in the server picker; seeds merge with
 // `openSettings`, `openSession`, and `mockWorkspace`.
+/** mockRemoteServer — documented for Open MAGO Kit API/type reference. */
 export async function mockRemoteServer(
   page: Page,
   input: Partial<Omit<MockServerConfig, "server">> & { server?: string; name?: string } = {},
@@ -186,6 +201,7 @@ export async function mockRemoteServer(
 }
 
 // Opens Settings from Home (through the Tabs drawer below 800px) and waits until it has focus.
+/** openSettings — documented for Open MAGO Kit API/type reference. */
 export async function openSettings(page: Page, input: WorkspaceInput) {
   const workspace = await mockWorkspace(page, { sessions: [], ...input })
   await page.goto("/")
@@ -198,11 +214,13 @@ export async function openSettings(page: Page, input: WorkspaceInput) {
   return { ...workspace, settings }
 }
 
+/** fileNode — documented for Open MAGO Kit API/type reference. */
 export function fileNode(directory: string, path: string, type: "file" | "directory" = "file") {
   return { name: path.split("/").at(-1) ?? path, path, absolute: `${directory}/${path}`, type, ignored: false }
 }
 
 // A one-line change; `loaded: false` returns only the patch header, as for a diff whose body is still loading.
+/** fileDiff — documented for Open MAGO Kit API/type reference. */
 export function fileDiff(
   file: string,
   options: { additions?: number; deletions?: number; status?: "added" | "modified" | "deleted"; loaded?: boolean } = {},

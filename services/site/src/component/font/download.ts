@@ -1,9 +1,17 @@
+/**
+ * @file services/site/src/component/font/download.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { mapCharacter } from "./mapping"
 
 // The font builder, the GIF worker and the confetti are plain modules in public/font, fetched
 // only when needed.
+/** fontAsset — documented for Open MAGO Kit API/type reference. */
 export const fontAsset = (path: string) => new URL(`/font/${path}`, window.location.origin).href
 
+/** downloadFile — documented for Open MAGO Kit API/type reference. */
 export function downloadFile(file: Blob, filename: string) {
   const url = URL.createObjectURL(file)
   const link = document.createElement("a")

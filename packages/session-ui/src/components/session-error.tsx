@@ -1,8 +1,15 @@
+/**
+ * @file packages/session-ui/src/components/session-error.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, Show } from "solid-js"
 import { Card } from "@opencode/ui/card"
 import { Icon } from "@opencode/ui/icon"
 import { LinkedText } from "./linked-text"
 
+/** SessionErrorMessage — documented for Open MAGO Kit API/type reference. */
 export function SessionErrorMessage(props: { message: string; links?: boolean }) {
   const content = createMemo(() => {
     // Only a colon before the first URL ends a title, so a scheme or port never splits a URL.
@@ -27,6 +34,7 @@ export function SessionErrorMessage(props: { message: string; links?: boolean })
   )
 }
 
+/** SessionError — documented for Open MAGO Kit API/type reference. */
 export function SessionError(props: { message: string }) {
   return (
     <Card variant="error" class="error-card" data-kind="session-error-card">

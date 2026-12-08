@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/tools/file-runs.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { storyTool } from "../storybook/current-session-scenarios"
 import type { FileFact } from "../timeline/facts"

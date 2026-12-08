@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/component/prompt/metadata.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { RGBA, TextAttributes, type BoxRenderable } from "@opentui/core"
 import { useTerminalDimensions } from "@opentui/solid"
 import { createMemo, createSignal, Show } from "solid-js"
@@ -5,6 +11,7 @@ import { useTheme } from "../../context/theme"
 import { Locale } from "../../util/locale"
 import { stringWidth } from "../../util/string-width"
 
+/** PromptMetadataRow — documented for Open MAGO Kit API/type reference. */
 export function PromptMetadataRow(props: {
   mode: "normal" | "shell"
   agent?: string

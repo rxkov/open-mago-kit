@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/service/registration-file.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, test } from "bun:test"
 import path from "node:path"
 import { registrationFile } from "./registration-file"

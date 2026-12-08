@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/compaction-subagents.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionCompactionSubagents from "./compaction-subagents.js"
 
 import { Automation } from "@opencode/schema/automation"

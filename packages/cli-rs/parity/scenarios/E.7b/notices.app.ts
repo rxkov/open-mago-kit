@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.7b/notices.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The completion notices of background work: a shell, a subagent, and Code Mode scripts (#64741) drawn like
 // background shells, "↳ Script finished · <job id>", with "failed" and "cancelled" in their feedback colors.
 import { defineApp, session } from "../../lib/app"

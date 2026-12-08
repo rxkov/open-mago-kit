@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/codemode/tool.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as CodeModeTool from "./tool.js"
 
 import { ToolFailure, type ToolDefinition } from "@opencode/ai/effect"
@@ -95,6 +101,7 @@ export const services = Effect.map(
 /** What `opencode://` fetch acts through: this process's OpenCode API and the session's Location. */
 export type Api = CodeModeApi.Service | Location.Service
 
+/** Inventory — documented for Open MAGO Kit API/type reference. */
 export type Inventory = {
   readonly tools: ReadonlyMap<string, Info>
   readonly namespaces?: ReadonlyMap<string, ToolNamespace>
@@ -155,6 +162,7 @@ const description = (full: boolean) =>
   ].join("\n")
 
 // Mirrors the shell tool's `timeout` and `background`; only with `full_codemode`, where every script runs as a job.
+/** FullInput — documented for Open MAGO Kit API/type reference. */
 export const FullInput = Schema.Struct({
   ...CodeMode.Input.fields,
   timeout: Schema.optionalKey(PositiveInt).annotate({
@@ -166,6 +174,7 @@ export const FullInput = Schema.Struct({
   }),
 })
 
+/** create — documented for Open MAGO Kit API/type reference. */
 export const create = (
   inventory: Inventory,
   executeTool: (name: string, tool: Info, input: unknown, context: ToolContext) => Effect.Effect<Result, Error>,
@@ -346,6 +355,7 @@ const isPinned = (registration: Info) => {
   return (pinned ?? registration.options?.pinned) === true
 }
 
+/** catalog — documented for Open MAGO Kit API/type reference. */
 export const catalog = (inventory: Inventory) => {
   const pinned = new Set(Array.from(inventory.tools.values()).filter(isPinned).map(qualifiedName))
   const root: CatalogNode = { children: new Map() }
@@ -543,6 +553,7 @@ export const find = (inventory: Inventory, name: string) => {
   return entry && { id: entry[0], registration: entry[1] }
 }
 
+/** qualifiedName — documented for Open MAGO Kit API/type reference. */
 export function qualifiedName(registration: Info) {
   const normalized = normalizedName(registration)
   if (registration.options?.namespace === undefined) return normalized

@@ -1,14 +1,22 @@
+/**
+ * @file packages/cli/src/acp/content.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ContentBlock, ContentChunk, ResourceLink } from "@agentclientprotocol/sdk"
 import path from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { Result } from "effect"
 
+/** PromptPart — documented for Open MAGO Kit API/type reference. */
 export type PromptPart =
   | { readonly type: "text"; readonly text: string; readonly synthetic?: boolean; readonly ignored?: boolean }
   | { readonly type: "file"; readonly url: string; readonly filename?: string; readonly mime: string }
 
 type ReplayPart = PromptPart | { readonly type: "reasoning"; readonly text: string }
 
+/** promptContentToParts — documented for Open MAGO Kit API/type reference. */
 export function promptContentToParts(content: readonly ContentBlock[]): PromptPart[] {
   return content.flatMap(contentBlockToParts)
 }
@@ -69,6 +77,7 @@ function contentBlockToParts(block: ContentBlock): PromptPart[] {
   }
 }
 
+/** partsToContentChunks — documented for Open MAGO Kit API/type reference. */
 export function partsToContentChunks(parts: readonly ReplayPart[]): ContentChunk[] {
   return parts.flatMap((part): ContentChunk[] => {
     if (part.type === "text") {
@@ -162,6 +171,7 @@ function resourceLinkToPart(link: ResourceLink): PromptPart {
   return linkReference(link.name, link.uri)
 }
 
+/** linkReference — documented for Open MAGO Kit API/type reference. */
 export function linkReference(name: string | undefined, uri: string): PromptPart {
   return { type: "text", text: name ? `[${name}](${uri})` : uri }
 }

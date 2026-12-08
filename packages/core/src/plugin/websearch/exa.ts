@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/websearch/exa.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as WebSearchExa from "./exa.js"
 
 import { define } from "@opencode/plugin/effect/plugin"
@@ -6,6 +12,7 @@ import { HttpClient } from "effect/http"
 import { WebSearchMcp } from "./mcp.js"
 import { WebSearchProvider } from "./provider.js"
 
+/** endpoint — documented for Open MAGO Kit API/type reference. */
 export const endpoint = "https://mcp.exa.ai/mcp"
 
 const McpInput = Schema.Struct({
@@ -23,6 +30,7 @@ const McpOutput = Schema.Struct({
   ),
 })
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define<HttpClient.HttpClient | Scope.Scope>({
   id: "opencode.websearch.exa",
   effect: Effect.fn("WebSearchExa.Plugin")(function* (ctx) {

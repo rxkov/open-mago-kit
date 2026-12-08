@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/made-up-firefox.fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { mkdir, mkdtemp, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"

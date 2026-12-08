@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Pty } from "@opencode/schema/pty"
 import { PtyTicket } from "@opencode/schema/pty-ticket"
 import { Location } from "@opencode/schema/location"
@@ -6,17 +12,23 @@ import { HttpApiEndpoint, HttpApiGroup, HttpApiMiddleware, HttpApiSchema, OpenAp
 import { ForbiddenError, LocationNotFoundError, PtyNotFoundError } from "../errors.js"
 import { LocationQuery, locationQueryOpenApi } from "./location.js"
 
+/** PTY_CONNECT_TICKET_QUERY — documented for Open MAGO Kit API/type reference. */
 export const PTY_CONNECT_TICKET_QUERY = "ticket"
+/** PTY_CONNECT_TOKEN_HEADER — documented for Open MAGO Kit API/type reference. */
 export const PTY_CONNECT_TOKEN_HEADER = "x-opencode-ticket"
+/** PTY_CONNECT_TOKEN_HEADER_VALUE — documented for Open MAGO Kit API/type reference. */
 export const PTY_CONNECT_TOKEN_HEADER_VALUE = "1"
+/** PTY_CONNECT_PATH — documented for Open MAGO Kit API/type reference. */
 export const PTY_CONNECT_PATH = "/api/pty/:ptyID/connect"
 
 const PTY_CONNECT_URL = /^\/api\/pty\/[^/]+\/connect$/
 
+/** hasPtyConnectTicketURL — documented for Open MAGO Kit API/type reference. */
 export function hasPtyConnectTicketURL(url: URL) {
   return PTY_CONNECT_URL.test(url.pathname) && !!url.searchParams.get(PTY_CONNECT_TICKET_QUERY)
 }
 
+/** makePtyGroup — documented for Open MAGO Kit API/type reference. */
 export const makePtyGroup = <LocationId extends HttpApiMiddleware.AnyId, LocationService>(
   locationMiddleware: Context.Key<LocationId, LocationService>,
 ) =>

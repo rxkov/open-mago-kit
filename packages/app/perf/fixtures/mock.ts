@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/perf/fixtures/mock.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Page, Route } from "@playwright/test"
 import type { MockRequest, MockResponse, PrepareContext } from "@hona/strobe"
 

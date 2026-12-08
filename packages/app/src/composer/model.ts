@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/composer/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ImagePreview } from "@opencode/ui/image-preview"
 import { useDialog } from "@opencode/ui/context/dialog"
 import type { ReferenceInfo } from "@opencode/client/promise"
@@ -39,6 +45,7 @@ import { isComposerPopoverOpen } from "./suggestions/machine"
 import { useAttachmentDestination } from "./attachments/destination"
 import { parseClientSlashCommand } from "./client-slash-command"
 
+/** ComposerModel — documented for Open MAGO Kit API/type reference. */
 export type ComposerModel = ComposerEditorModel & {
   readonly model: ComposerControls["model"]
 }
@@ -49,6 +56,7 @@ const sendFailedTitle = {
   prompt: "prompt.toast.promptSendFailed.title",
 } as const
 
+/** createComposerModel — documented for Open MAGO Kit API/type reference. */
 export function createComposerModel(adapter: ComposerAdapter, options?: { queue?: ComposerQueue }): ComposerModel {
   const sdk = useWorkspaceLocation()
   const data = useData()

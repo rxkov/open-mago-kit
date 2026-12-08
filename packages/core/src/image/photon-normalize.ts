@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/image/photon-normalize.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PhotonNormalize from "./photon-normalize.js"
 
 import photonWasm from "#photon-wasm"
@@ -9,8 +15,11 @@ import type { Limits } from "../image.js"
 // Plain data on purpose: this module runs on the server thread and inside the
 // photon worker, and its results cross postMessage.
 
+/** Photon — documented for Open MAGO Kit API/type reference. */
 export type Photon = typeof import("@silvia-odwyer/photon-node")
+/** Content — documented for Open MAGO Kit API/type reference. */
 export type Content = FileSystem.Content & { readonly encoding: "base64" }
+/** Size — documented for Open MAGO Kit API/type reference. */
 export type Size = {
   readonly width: number
   readonly height: number
@@ -20,6 +29,7 @@ export type Size = {
   readonly maxBytes: number
 }
 // Unchanged lets the worker skip copying the caller's base64 back.
+/** Result — documented for Open MAGO Kit API/type reference. */
 export type Result =
   | { readonly _tag: "Unchanged" }
   | { readonly _tag: "Content"; readonly content: Content }
@@ -32,8 +42,10 @@ const JPEG_QUALITIES = [80, 70, 55, 40]
 
 // A runtime without a photon wasm artifact (#photon-wasm resolves to the empty
 // string on workerd) has no resizer, by declaration.
+/** available — documented for Open MAGO Kit API/type reference. */
 export const available = photonWasm !== ""
 
+/** load — documented for Open MAGO Kit API/type reference. */
 export async function load(): Promise<Photon> {
   if (!available) throw new Error("photon wasm is unavailable")
   ;(globalThis as typeof globalThis & { __OPENCODE_PHOTON_WASM_PATH?: string }).__OPENCODE_PHOTON_WASM_PATH =
@@ -59,6 +71,7 @@ function hasTransparency(pixels: Uint8Array, width: number, height: number) {
   return transparent / (columns * rows) > 0.05
 }
 
+/** normalize — documented for Open MAGO Kit API/type reference. */
 export function normalize(photon: Photon, content: Content, limits: Readonly<Limits>): Result {
   let decoded: InstanceType<Photon["PhotonImage"]>
   try {

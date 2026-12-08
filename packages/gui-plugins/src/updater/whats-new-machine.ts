@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/updater/whats-new-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Highlight } from "./whats-new"
 
 /** Bounds the dialog's chunk and the changelog request, so a stalled connection never opens a dialog mid-session. */
@@ -6,6 +12,7 @@ export const WHATS_NEW_TIMEOUT_MS = 15_000
 /** What the dialog shows: the changelog's highlights. */
 export type WhatsNewContent = { readonly highlights: readonly Highlight[] }
 
+/** WhatsNewInit — documented for Open MAGO Kit API/type reference. */
 export type WhatsNewInit = {
   readonly version: string | undefined
   readonly previousVersion: string | undefined
@@ -20,6 +27,7 @@ export type WhatsNewState =
   /** Nothing more happens this start: the dialog opened, there was nothing to show, or the load failed or ended. */
   | { readonly status: "done" }
 
+/** WhatsNewEvent — documented for Open MAGO Kit API/type reference. */
 export type WhatsNewEvent =
   /** `content` is undefined, or has no highlights, when nothing since the version seen is worth showing. */
   | { readonly type: "loaded"; readonly content: WhatsNewContent | undefined }
@@ -29,6 +37,7 @@ export type WhatsNewEvent =
   | { readonly type: "disabled" }
   | { readonly type: "disposed" }
 
+/** WhatsNewEffect — documented for Open MAGO Kit API/type reference. */
 export type WhatsNewEffect =
   | {
       readonly type: "load"
@@ -42,6 +51,7 @@ export type WhatsNewEffect =
   | { readonly type: "mark-seen"; readonly version: string }
   | { readonly type: "open"; readonly content: WhatsNewContent }
 
+/** WhatsNewTransition — documented for Open MAGO Kit API/type reference. */
 export type WhatsNewTransition = { readonly state: WhatsNewState; readonly effects: readonly WhatsNewEffect[] }
 
 const DONE: WhatsNewState = { status: "done" }
@@ -72,6 +82,7 @@ export function initWhatsNew(input: WhatsNewInit): WhatsNewTransition {
   }
 }
 
+/** transitionWhatsNew — documented for Open MAGO Kit API/type reference. */
 export function transitionWhatsNew(state: WhatsNewState, event: WhatsNewEvent): WhatsNewTransition {
   if (state.status === "done") return { state, effects: NONE }
 

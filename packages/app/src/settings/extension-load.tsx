@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/extension-load.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { createEffect, createMemo, createSignal, on, onCleanup, untrack } from "solid-js"
 import { useServerSDK } from "@/runtime/server/client"

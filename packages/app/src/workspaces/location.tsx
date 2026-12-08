@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/workspaces/location.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSimpleContext } from "@opencode/ui/context"
 import { isLocationNotFoundError, type LocationGetOutput, type LocationRef } from "@opencode/client/promise"
 import { type Accessor, createEffect, createMemo, createSignal, onCleanup, untrack } from "solid-js"
@@ -12,6 +18,7 @@ import {
   type LocationSyncEvent,
 } from "./location-machine"
 
+/** WorkspaceLocation — documented for Open MAGO Kit API/type reference. */
 export type WorkspaceLocation = LocationContext & {
   readonly ref: LocationRef
   readonly current: LocationGetOutput | undefined
@@ -103,8 +110,10 @@ const context = createSimpleContext({
   },
 })
 
+/** useWorkspaceLocation — documented for Open MAGO Kit API/type reference. */
 export const useWorkspaceLocation: () => Accessor<WorkspaceLocation> = context.use
 
+/** LocationProvider — documented for Open MAGO Kit API/type reference. */
 export const LocationProvider = context.provider
 
 /** Provides a resolved Location without syncing it, e.g. the one a detached view keeps while another is selected. */

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/machine/machines.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Machines from "./machines.js"
 
 import { makeGlobalNode } from "@opencode/util/effect/app-node"
@@ -22,6 +28,7 @@ export const Name = Schema.String.check(
   Schema.makeFilter((name) => name !== Environment.localID, { expected: "a name other than local" }),
 )
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export class Info extends Schema.Class<Info>("Machines.Info")({
   id: Environment.ID,
   online: Schema.Boolean,
@@ -33,6 +40,7 @@ export class Info extends Schema.Class<Info>("Machines.Info")({
   connection: Schema.optionalKey(Machine.ConnectionInfo),
 }) {}
 
+/** NotFound — documented for Open MAGO Kit API/type reference. */
 export class NotFound extends Schema.TaggedError<NotFound>()("Machines.NotFound", {
   machine: Environment.ID,
 }) {
@@ -41,6 +49,7 @@ export class NotFound extends Schema.TaggedError<NotFound>()("Machines.NotFound"
   }
 }
 
+/** InvalidName — documented for Open MAGO Kit API/type reference. */
 export class InvalidName extends Schema.TaggedError<InvalidName>()("Machines.InvalidName", {
   name: Schema.String,
 }) {
@@ -49,6 +58,7 @@ export class InvalidName extends Schema.TaggedError<InvalidName>()("Machines.Inv
   }
 }
 
+/** AlreadyExists — documented for Open MAGO Kit API/type reference. */
 export class AlreadyExists extends Schema.TaggedError<AlreadyExists>()("Machines.AlreadyExists", {
   machine: Environment.ID,
 }) {
@@ -57,6 +67,7 @@ export class AlreadyExists extends Schema.TaggedError<AlreadyExists>()("Machines
   }
 }
 
+/** AlreadyPaired — documented for Open MAGO Kit API/type reference. */
 export class AlreadyPaired extends Schema.TaggedError<AlreadyPaired>()("Machines.AlreadyPaired", {
   machine: Environment.ID,
 }) {
@@ -72,12 +83,14 @@ export class InvalidJoin extends Schema.TaggedError<InvalidJoin>()("Machines.Inv
   }
 }
 
+/** UnknownKey — documented for Open MAGO Kit API/type reference. */
 export class UnknownKey extends Schema.TaggedError<UnknownKey>()("Machines.UnknownKey", {}) {
   override get message() {
     return "No machine has that key."
   }
 }
 
+/** InviteOptions — documented for Open MAGO Kit API/type reference. */
 export interface InviteOptions {
   readonly reach: ReadonlyArray<Join.Reach>
   /** Pairs the machine again, replacing the key its current worker holds. */
@@ -96,8 +109,10 @@ export interface Port {
   readonly port: number
 }
 
+/** PeerError — documented for Open MAGO Kit API/type reference. */
 export type PeerError = NotFound | Machine.PeerFailed | Machine.NotSent | Machine.Unknown
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   /** Makes the machine known for good, returning its validated ID. Its live state is whatever its next connection reports. */
   readonly add: (name: string) => Effect.Effect<Environment.ID, InvalidName | AlreadyExists>
@@ -139,6 +154,7 @@ export interface Interface {
   readonly unforward: (id: string) => Effect.Effect<boolean>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Machines") {}
 
 const SECRET_BYTES = 32
@@ -397,4 +413,5 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({ service: Service, layer, deps: [Database.node, Identity.node] })

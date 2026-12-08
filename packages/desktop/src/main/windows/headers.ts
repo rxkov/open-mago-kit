@@ -1,5 +1,12 @@
+/**
+ * @file packages/desktop/src/main/windows/headers.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const documentPolicyHeader = "Document-Policy"
 
+/** jsCallStacksDocumentPolicy — documented for Open MAGO Kit API/type reference. */
 export const jsCallStacksDocumentPolicy = "include-js-call-stacks-in-crash-reports"
 
 // The renderer lives at oc://renderer, so every server it talks to is cross-origin. Servers that
@@ -8,6 +15,7 @@ export const jsCallStacksDocumentPolicy = "include-js-call-stacks-in-crash-repor
 // A server's own `Access-Control-Allow-Headers` is kept as-is. Chromium reuses a cached preflight
 // only when that header names `authorization` explicitly (`*` never covers it), so overwriting the
 // server's exact list with `*` forced a fresh OPTIONS round trip in front of every API call.
+/** addRendererHeaders — documented for Open MAGO Kit API/type reference. */
 export function addRendererHeaders(headers: Record<string, string | string[]>, options: { document: boolean }) {
   upsertHeader(headers, "Access-Control-Allow-Origin", ["*"])
 
@@ -23,10 +31,12 @@ export function addRendererHeaders(headers: Record<string, string | string[]>, o
   if (options.document) upsertHeader(headers, documentPolicyHeader, [jsCallStacksDocumentPolicy])
 }
 
+/** hasHeader — documented for Open MAGO Kit API/type reference. */
 export function hasHeader(headers: Record<string, string | string[]>, key: string) {
   return Object.keys(headers).some((header) => header.toLowerCase() === key.toLowerCase())
 }
 
+/** upsertHeader — documented for Open MAGO Kit API/type reference. */
 export function upsertHeader(headers: Record<string, string | string[]>, key: string, value: string | string[]) {
   const current = Object.keys(headers).find((header) => header.toLowerCase() === key.toLowerCase())
   headers[current ?? key] = value

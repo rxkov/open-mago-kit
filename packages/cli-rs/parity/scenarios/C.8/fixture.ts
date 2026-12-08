@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.8/fixture.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // What the C.8 (`service`) and C.9 (`pair`) scenarios share. Both clients run in the sandbox as channel
 // `local`, the channel of the TS CLI from source: config and registration are `service-local.json` under the
 // sandbox's XDG roots. A registered service is the fake server, under this runner's pid, so discovery accepts
@@ -8,15 +14,19 @@ import path from "node:path"
 import { command, type Side } from "../../cli/client"
 import type { Route } from "../../lib/fake-server"
 
+/** env — documented for Open MAGO Kit API/type reference. */
 export const env = { OPENCODE_CHANNEL: "local", OPENCODE_TS_BIN: "/nonexistent/opencode-ts" }
 
+/** configFile — documented for Open MAGO Kit API/type reference. */
 export const configFile = "home/.config/opencode/service-local.json"
 
+/** writeConfig — documented for Open MAGO Kit API/type reference. */
 export async function writeConfig(root: string, config: unknown) {
   await mkdir(path.join(root, "home/.config/opencode"), { recursive: true })
   await writeFile(path.join(root, configFile), JSON.stringify(config, null, 2) + "\n", { mode: 0o600 })
 }
 
+/** register — documented for Open MAGO Kit API/type reference. */
 export async function register(root: string, server: string | undefined, password: string | undefined) {
   if (server === undefined || password === undefined) throw new Error("register needs the fake server")
   await mkdir(path.join(root, "home/.local/state/opencode"), { recursive: true })
@@ -28,6 +38,7 @@ export async function register(root: string, server: string | undefined, passwor
 }
 
 // `/api/info` of the registered fake service: the runner's pid, as in the registration.
+/** info — documented for Open MAGO Kit API/type reference. */
 export function info(urls: string[]): Route {
   return {
     path: "/api/info",
@@ -35,10 +46,12 @@ export function info(urls: string[]): Route {
   }
 }
 
+/** pairRoute — documented for Open MAGO Kit API/type reference. */
 export const pairRoute: Route = { method: "POST", path: "/api/pair", json: { code: "PAIRCODE42", expires_in: 600 } }
 
 // Several commands in one shell, each followed by its exit code, then the config file, so a case compares what the
 // edits wrote.
+/** script — documented for Open MAGO Kit API/type reference. */
 export function script(steps: string[][], options: { cat?: boolean } = {}) {
   return (side: Side) => {
     // TS from source prints a stack trace under an error; it names TS internals, so it is dropped.
@@ -51,17 +64,20 @@ export function script(steps: string[][], options: { cat?: boolean } = {}) {
   }
 }
 
+/** quote — documented for Open MAGO Kit API/type reference. */
 export function quote(arg: string) {
   return `'${arg.replaceAll("'", `'\\''`)}'`
 }
 
 // One command, without the `--server` flag P-CLI otherwise appends: these commands find the service themselves.
+/** only — documented for Open MAGO Kit API/type reference. */
 export function only(args: string[]) {
   return (side: Side) => command(side, args)
 }
 
 // `only`, with the port numbers on stderr masked: `pair`'s SSH hint names the fake server's port, which differs
 // between the sides.
+/** masked — documented for Open MAGO Kit API/type reference. */
 export function masked(args: string[]) {
   return (side: Side) => [
     "sh",
@@ -71,6 +87,7 @@ export function masked(args: string[]) {
 }
 
 // An OpenTunnel identity in the sandbox's XDG data directory, as the SDK stores it once the certificate is ready.
+/** tunnel — documented for Open MAGO Kit API/type reference. */
 export async function tunnel(root: string, hostname: string) {
   const dir = path.join(root, "home/.local/share/opentunnel/default")
   await mkdir(dir, { recursive: true })

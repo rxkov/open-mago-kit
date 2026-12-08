@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/provider.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Provider from "./provider.js"
 
 import { Context, Effect, Layer, Option, Schema, Stream, Struct } from "effect"
@@ -17,11 +23,15 @@ import { Location } from "./location.js"
 import { freeze } from "immer"
 import { AISDKNative } from "./aisdk-native.js"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { AISDK_PREFIX, aisdk, isAISDK, mergeHeaders, mergeOverlay, packageName } from "./aisdk-native.js"
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Provider.ID
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = typeof ID.Type
 
+/** LoadError — documented for Open MAGO Kit API/type reference. */
 export class LoadError extends Schema.TaggedError<LoadError>()("Provider.LoadError", {
   package: Schema.String,
   cause: Schema.Defect(),
@@ -196,6 +206,7 @@ const builtins = new Map<string, () => Promise<unknown>>([
 /** Native `@opencode/ai/providers/*` entrypoints bundled with Core and loadable by name from config. */
 export const builtinPackages: ReadonlySet<string> = new Set(builtins.keys())
 
+/** loadPackage — documented for Open MAGO Kit API/type reference. */
 export const loadPackage = Effect.fn("Provider.loadPackage")(function* (input: string, npm?: Npm.Interface) {
   const specifier = AISDKNative.packageName(input)
   const builtin = builtins.get(specifier)
@@ -279,26 +290,40 @@ export function tls(settings: Readonly<Record<string, unknown>>) {
   return value?.cert && value.key ? value : undefined
 }
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export const Request = Provider.Request
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = Provider.Request
 
+/** Compaction — documented for Open MAGO Kit API/type reference. */
 export const Compaction = Provider.Compaction
+/** Compaction — documented for Open MAGO Kit API/type reference. */
 export type Compaction = Provider.Compaction
 
+/** Cache — documented for Open MAGO Kit API/type reference. */
 export const Cache = Provider.Cache
+/** Cache — documented for Open MAGO Kit API/type reference. */
 export type Cache = Provider.Cache
 
+/** Transport — documented for Open MAGO Kit API/type reference. */
 export const Transport = Provider.Transport
+/** Transport — documented for Open MAGO Kit API/type reference. */
 export type Transport = Provider.Transport
 
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export const Settings = Provider.Settings
+/** Settings — documented for Open MAGO Kit API/type reference. */
 export type Settings = Provider.Settings
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Provider.Info
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = Provider.Info
 
+/** MutableInfo — documented for Open MAGO Kit API/type reference. */
 export type MutableInfo = DeepMutable<Info>
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Event } from "@opencode/schema/provider"
 
 /** Provider metadata owns its drafts; model definitions remain immutable inputs. */
@@ -308,6 +333,7 @@ export type Definition = {
   readonly sourceConnection?: IntegrationConnection.Info
 }
 
+/** Editor — documented for Open MAGO Kit API/type reference. */
 export interface Editor {
   readonly list: () => readonly Definition[]
   readonly get: (providerID: ID) => Definition | undefined
@@ -325,12 +351,14 @@ export interface Editor {
   }
 }
 
+/** Snapshot — documented for Open MAGO Kit API/type reference. */
 export interface Snapshot {
   readonly records: ReadonlyMap<ID, Definition>
   readonly available: readonly Definition[]
   readonly providers: readonly Info[]
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface extends State.Transformable<Editor> {
   readonly get: (providerID: ID) => Effect.Effect<Info | undefined>
   readonly all: () => Effect.Effect<readonly Info[]>
@@ -339,6 +367,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly snapshot: () => Effect.Effect<Snapshot>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Provider") {}
 
 // Every location references the same index for a shared immutable definition array.
@@ -526,6 +555,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({ service: Service, layer, deps: [Bus.node, Integration.node, Location.node] })
 
 const importPackage = Effect.fn("Provider.importPackage")(function* (

@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/tui/mount-budget.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { groupID } from "../../../src/routes/session/anchors"
 import type { GroupKind, SessionEntry, SessionRow } from "../../../src/routes/session/grouping/session"

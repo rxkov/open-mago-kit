@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.12/tab-strip.app.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The horizontal tab strip (W01, W02, W08): a session opens as a tab, a second joins it, `<leader>1` selects the
 // first and leaves the unread second one glowing, `<leader>w` closes a tab and goes back in the history (which
 // acknowledges the unread session, `session.view`), `ctrl+shift+t` reopens it, and `<leader>n` shows the

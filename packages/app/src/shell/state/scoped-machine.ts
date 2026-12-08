@@ -1,4 +1,10 @@
 /**
+ * @file packages/app/src/shell/state/scoped-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * Startup order of session-scoped stores: names tracked before the stored layout loads merge into the stored list
  * before the first prune, so pruning a session also drops the stores of plugins that mounted early.
  */
@@ -8,25 +14,30 @@ export type ScopedSessionState =
   | { readonly status: "pruned"; readonly active: string }
   | { readonly status: "disposed" }
 
+/** ScopedSessionEvent — documented for Open MAGO Kit API/type reference. */
 export type ScopedSessionEvent =
   | { readonly type: "track"; readonly name: string }
   | { readonly type: "touch"; readonly sessionKey: string }
   | { readonly type: "hydrated" }
   | { readonly type: "disposed" }
 
+/** ScopedSessionEffect — documented for Open MAGO Kit API/type reference. */
 export type ScopedSessionEffect =
   | { readonly type: "scoped.merge"; readonly names: readonly string[] }
   | { readonly type: "session.prune"; readonly keep: string }
 
+/** ScopedSessionTransition — documented for Open MAGO Kit API/type reference. */
 export type ScopedSessionTransition = {
   readonly state: ScopedSessionState
   readonly effects: readonly ScopedSessionEffect[]
 }
 
+/** INITIAL_SCOPED_SESSION_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_SCOPED_SESSION_STATE: ScopedSessionState = { status: "hydrating", active: undefined, tracked: [] }
 
 const NO_EFFECTS: readonly ScopedSessionEffect[] = []
 
+/** transitionScopedSession — documented for Open MAGO Kit API/type reference. */
 export function transitionScopedSession(state: ScopedSessionState, event: ScopedSessionEvent): ScopedSessionTransition {
   if (state.status === "disposed") return { state, effects: NO_EFFECTS }
 

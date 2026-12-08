@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/copy-feedback.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Copy with feedback in place (DESIGN.md), with no Solid, for the pages that never hydrate: the static
 // pages and their islands (src/client/copy.ts) and the docs (src/docs/client.ts). The components
 // render the same from signals (CopyButton in code-frame.tsx, HeadingLink in on-this-page.tsx).

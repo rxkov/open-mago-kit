@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.p/multiselect.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Space toggles, A toggles all; a required list without a selection shows the error; an optional one
 // submits "none".
 import { definePty } from "../../pty/run"

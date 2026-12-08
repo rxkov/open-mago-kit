@@ -1,7 +1,14 @@
+/**
+ * @file packages/app/src/workspaces/files/types.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileContent } from "@opencode/plugin/gui"
 import { Schema } from "effect"
 import { Persistence } from "@/runtime/persistence/schema"
 
+/** FileSelection — documented for Open MAGO Kit API/type reference. */
 export const FileSelection = Persistence.struct({
   startLine: Schema.Number,
   startChar: Schema.Number,
@@ -9,8 +16,10 @@ export const FileSelection = Persistence.struct({
   endChar: Schema.Number,
 })
 
+/** FileSelection — documented for Open MAGO Kit API/type reference. */
 export type FileSelection = typeof FileSelection.Type
 
+/** SelectedLineRange — documented for Open MAGO Kit API/type reference. */
 export const SelectedLineRange = Persistence.struct({
   start: Schema.Number,
   end: Schema.Number,
@@ -18,8 +27,10 @@ export const SelectedLineRange = Persistence.struct({
   endSide: Persistence.optional(Schema.Literals(["additions", "deletions"])),
 })
 
+/** SelectedLineRange — documented for Open MAGO Kit API/type reference. */
 export type SelectedLineRange = typeof SelectedLineRange.Type
 
+/** FileViewState — documented for Open MAGO Kit API/type reference. */
 export type FileViewState = {
   scrollTop?: number
   scrollLeft?: number
@@ -30,6 +41,7 @@ type FileStateBase = { readonly path: string; readonly name: string }
 
 // The view `selectFileState` projects from the content machine. Each status fixes the plugin SDK's flags, so loaded
 // content never comes with an error and a missing file never shows as loading.
+/** FileState — documented for Open MAGO Kit API/type reference. */
 export type FileState =
   | (FileStateBase & {
       readonly status: "loading"
@@ -72,6 +84,7 @@ export type FileState =
       readonly error: string
     })
 
+/** selectionFromLines — documented for Open MAGO Kit API/type reference. */
 export function selectionFromLines(range: SelectedLineRange): FileSelection {
   const startLine = Math.min(range.start, range.end)
   const endLine = Math.max(range.start, range.end)

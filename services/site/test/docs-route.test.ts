@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/docs-route.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { latestDocs, v1Docs } from "../src/docs/config"
 import { docsHostRedirect, docsRoute } from "../src/docs/route"

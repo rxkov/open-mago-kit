@@ -1,8 +1,15 @@
+/**
+ * @file packages/desktop/src/main/native/force-focus-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export type ForceFocusReply = {
   readonly resolve: () => void
   readonly reject: (error: Error) => void
 }
 
+/** ForceFocusRequest — documented for Open MAGO Kit API/type reference. */
 export type ForceFocusRequest = {
   readonly enabled: boolean
   readonly reply: ForceFocusReply
@@ -29,6 +36,7 @@ export type ForceFocusState =
   | (Busy & { readonly status: "disabling" })
   | { readonly status: "disposed" }
 
+/** ForceFocusEvent — documented for Open MAGO Kit API/type reference. */
 export type ForceFocusEvent =
   | { readonly type: "request"; readonly request: ForceFocusRequest }
   | { readonly type: "debugger.attached"; readonly attempt: number }
@@ -39,6 +47,7 @@ export type ForceFocusEvent =
   | { readonly type: "debugger.detached" }
   | { readonly type: "destroyed" }
 
+/** ForceFocusCommand — documented for Open MAGO Kit API/type reference. */
 export type ForceFocusCommand =
   | { readonly type: "enable"; readonly attempt: number }
   | { readonly type: "disable"; readonly attempt: number; readonly owned: boolean; readonly nodeIds: readonly number[] }
@@ -46,13 +55,16 @@ export type ForceFocusCommand =
   | { readonly type: "cancel-timer" }
   | { readonly type: "settle"; readonly replies: readonly ForceFocusReply[]; readonly error?: Error }
 
+/** ForceFocusTransition — documented for Open MAGO Kit API/type reference. */
 export type ForceFocusTransition = {
   readonly state: ForceFocusState
   readonly commands: readonly ForceFocusCommand[]
 }
 
+/** initialForceFocusState — documented for Open MAGO Kit API/type reference. */
 export const initialForceFocusState: ForceFocusState = Object.freeze({ status: "off", attempt: 0 })
 
+/** transitionForceFocus — documented for Open MAGO Kit API/type reference. */
 export function transitionForceFocus(state: ForceFocusState, event: ForceFocusEvent): ForceFocusTransition {
   if (state.status === "disposed") {
     if (event.type !== "request") return unchanged(state)

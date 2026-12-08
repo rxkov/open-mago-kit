@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/review/model.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { FileDiffInfo } from "@opencode/client/promise"
 import type { SessionReviewLineComment } from "@opencode/session-ui/session-review"
 import { previewSelectedLines } from "@opencode/session-ui/pierre/selection-bridge"
@@ -80,10 +86,12 @@ import {
 } from "./machine"
 import type { ReviewDetailStage, ReviewDetailTarget } from "./detail-machine"
 
+/** ChangeMode — documented for Open MAGO Kit API/type reference. */
 export type ChangeMode = "git" | "branch" | "turn"
 
 type FileSelection = { startLine: number; endLine: number; startChar: number; endChar: number }
 
+/** Demand — documented for Open MAGO Kit API/type reference. */
 export type Demand = { tree: number; files: number; panel: number; details: number }
 
 /** The narrow review's list and the animation frame that restores its scroll or scrolls it to a focused file. */
@@ -108,6 +116,7 @@ const selectionFromLines = (range: LineRange): FileSelection => ({
  */
 const sendLabels = { send: "comment.send", steer: "comment.steer", queue: "comment.queue" } as const
 
+/** createReviewModel — documented for Open MAGO Kit API/type reference. */
 export function createReviewModel(input: {
   ctx: SetupContext<typeof Review>
   screen: SessionScreen
@@ -1092,6 +1101,7 @@ export function createReviewModel(input: {
   }
 }
 
+/** ReviewModel — documented for Open MAGO Kit API/type reference. */
 export type ReviewModel = ReturnType<typeof createReviewModel>
 
 function sameDiffContext(previous: ReviewDiffContext, next: ReviewDiffContext) {

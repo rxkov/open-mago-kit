@@ -1,3 +1,9 @@
+/**
+ * @file packages/stories/mocks/gui-plugins/workspace.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { OpenCode } from "@opencode/client/promise"
 import { createData } from "@opencode/client/solid"
 import { reviewDiffs } from "@opencode/session-ui/storybook"
@@ -17,6 +23,7 @@ import type {
   SessionScreen,
 } from "../../../plugin/src/gui"
 
+/** ChangesScenario — documented for Open MAGO Kit API/type reference. */
 export type ChangesScenario = "Changes" | "Clean" | "Read error" | "Offline"
 
 const root = "/workspace/status-checks"

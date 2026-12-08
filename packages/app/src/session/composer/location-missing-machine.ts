@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/src/session/composer/location-missing-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** A move the server accepted waits this long for the session's new Location to unmount the notice. */
 export const LOCATION_MOVE_SETTLE_TIMEOUT_MS = 5_000
 
+/** LocationMissingSource — documented for Open MAGO Kit API/type reference. */
 export type LocationMissingSource = "worktree" | "directory"
 
 /**
@@ -19,6 +26,7 @@ export type LocationMissingState =
     }
   | { readonly status: "disposed" }
 
+/** LocationMissingEvent — documented for Open MAGO Kit API/type reference. */
 export type LocationMissingEvent =
   | { readonly type: "choose.requested" }
   | {
@@ -35,6 +43,7 @@ export type LocationMissingEvent =
   | { readonly type: "dialog.changed"; readonly open: boolean }
   | { readonly type: "disposed" }
 
+/** LocationMissingEffect — documented for Open MAGO Kit API/type reference. */
 export type LocationMissingEffect =
   | { readonly type: "picker.open"; readonly attempt: number }
   /** Without `directory`, the move first creates a worktree from the project's checkout. */
@@ -44,6 +53,7 @@ export type LocationMissingEffect =
   | { readonly type: "focus.choose" }
   | { readonly type: "toast.move-failed"; readonly error: unknown }
 
+/** LocationMissingTransition — documented for Open MAGO Kit API/type reference. */
 export type LocationMissingTransition = {
   readonly state: LocationMissingState
   readonly effects: readonly LocationMissingEffect[]
@@ -51,10 +61,12 @@ export type LocationMissingTransition = {
 
 const TIMER_CANCEL: LocationMissingEffect = { type: "timer.cancel" }
 
+/** createLocationMissingState — documented for Open MAGO Kit API/type reference. */
 export function createLocationMissingState(): LocationMissingState {
   return { status: "idle", issued: 0, restoreFocus: false }
 }
 
+/** transitionLocationMissing — documented for Open MAGO Kit API/type reference. */
 export function transitionLocationMissing(
   state: LocationMissingState,
   event: LocationMissingEvent,
@@ -108,6 +120,7 @@ export function transitionLocationMissing(
   return changed({ ...state, restoreFocus: false }, [{ type: "focus.choose" }])
 }
 
+/** selectLocationMissingView — documented for Open MAGO Kit API/type reference. */
 export function selectLocationMissingView(state: LocationMissingState) {
   const pending = state.status === "moving" || state.status === "moved" ? state.source : undefined
 

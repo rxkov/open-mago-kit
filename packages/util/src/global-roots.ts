@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/global-roots.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import os from "os"
 import path from "path"
 

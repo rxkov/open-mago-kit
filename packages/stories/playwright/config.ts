@@ -1,8 +1,15 @@
+/**
+ * @file packages/stories/playwright/config.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineConfig, devices } from "@playwright/test"
 
 const port = Number(process.env.PLAYWRIGHT_STORIES_PORT ?? 6006)
 const baseURL = process.env.PLAYWRIGHT_STORIES_URL ?? `http://127.0.0.1:${port}`
 
+/** componentConfig — documented for Open MAGO Kit API/type reference. */
 export function componentConfig(directory: string) {
   return defineConfig({
     testDir: `${directory}/component-tests`,

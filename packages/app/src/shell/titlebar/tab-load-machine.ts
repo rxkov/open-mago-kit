@@ -1,7 +1,14 @@
+/**
+ * @file packages/app/src/shell/titlebar/tab-load-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionInfo } from "@opencode/client/promise"
 import type { ServerConnection } from "@/runtime/server/registry"
 import type { PendingSession, TabInfo } from "@/shell/tabs/tabs"
 
+/** SESSION_TAB_LOAD_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const SESSION_TAB_LOAD_TIMEOUT_MS = 15_000
 
 /** What the tab strip knows about one session tab, read in one synchronous pass. */
@@ -27,6 +34,7 @@ export type SessionTabLoad =
   | { readonly phase: "loading"; readonly attempt: number }
   | { readonly phase: "unavailable"; readonly connected: boolean }
 
+/** SessionTabLoadsState — documented for Open MAGO Kit API/type reference. */
 export type SessionTabLoadsState =
   | {
       readonly status: "active"
@@ -35,6 +43,7 @@ export type SessionTabLoadsState =
     }
   | { readonly status: "disposed" }
 
+/** SessionTabLoadsEvent — documented for Open MAGO Kit API/type reference. */
 export type SessionTabLoadsEvent =
   | { readonly type: "sync"; readonly tabs: readonly SessionTabSnapshot[] }
   | {
@@ -48,6 +57,7 @@ export type SessionTabLoadsEvent =
   | { readonly type: "load.timed-out"; readonly key: string; readonly attempt: number; readonly connected: boolean }
   | { readonly type: "disposed" }
 
+/** SessionTabLoadsEffect — documented for Open MAGO Kit API/type reference. */
 export type SessionTabLoadsEffect =
   | {
       readonly type: "load.start"
@@ -59,11 +69,13 @@ export type SessionTabLoadsEffect =
     }
   | { readonly type: "load.clear"; readonly attempt: number }
 
+/** SessionTabLoadsTransition — documented for Open MAGO Kit API/type reference. */
 export type SessionTabLoadsTransition = {
   readonly state: SessionTabLoadsState
   readonly effects: readonly SessionTabLoadsEffect[]
 }
 
+/** SessionTabViewInput — documented for Open MAGO Kit API/type reference. */
 export type SessionTabViewInput = {
   readonly active: boolean
   readonly pending: PendingSession | undefined
@@ -73,6 +85,7 @@ export type SessionTabViewInput = {
   readonly serverReady: boolean
 }
 
+/** SessionTabView — documented for Open MAGO Kit API/type reference. */
 export type SessionTabView = {
   readonly phase: "preparing" | "loaded" | "missing" | "deferred" | "waiting-server" | "unavailable" | "loading"
   readonly visible: boolean
@@ -84,6 +97,7 @@ export type SessionTabView = {
 
 const EMPTY_ENTRIES: Readonly<Record<string, SessionTabLoad>> = Object.freeze({})
 
+/** INITIAL_SESSION_TAB_LOADS_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_SESSION_TAB_LOADS_STATE: SessionTabLoadsState = Object.freeze({
   status: "active",
   issued: 0,
@@ -92,6 +106,7 @@ export const INITIAL_SESSION_TAB_LOADS_STATE: SessionTabLoadsState = Object.free
 
 const DISPOSED: SessionTabLoadsState = Object.freeze({ status: "disposed" })
 
+/** transitionSessionTabLoads — documented for Open MAGO Kit API/type reference. */
 export function transitionSessionTabLoads(
   state: SessionTabLoadsState,
   event: SessionTabLoadsEvent,

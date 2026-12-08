@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/routes.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Database } from "@opencode/core/database/database"
 import { V1Migration } from "@opencode/core/database/v1-migration"
 import { App } from "@opencode/core/app"
@@ -121,6 +127,7 @@ const applicationServiceNodes = [
 ] as const
 const applicationServices = LayerNode.group(applicationServiceNodes)
 
+/** createRoutes — documented for Open MAGO Kit API/type reference. */
 export function createRoutes(
   options: ServerOptions = {},
   serviceURLs: () => ReadonlyArray<string> = () => [],
@@ -133,6 +140,7 @@ type InstanceNode = (
   replacements: () => LayerNode.Replacements,
 ) => LayerNode.Provider<Instance.Service, never, typeof Node.tags.values.global>
 
+/** createEmbeddedRoutes — documented for Open MAGO Kit API/type reference. */
 export function createEmbeddedRoutes(
   options: ServerOptions = {},
   overrides: LayerNode.Replacements = [],

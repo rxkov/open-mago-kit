@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/instance-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { Schema } from "effect"
 import { Store } from "@opencode/plugin/gui"

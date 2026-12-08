@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as AppConfig from "./config"
 export * as Database from "./database"
 export * as GeoStat from "./domain/geo"

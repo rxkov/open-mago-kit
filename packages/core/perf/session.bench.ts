@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/perf/session.bench.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { bench, script } from "@hona/strobe"
 
 // A scripted agent session through the real SessionStep.attempt, each model response 400 ms after

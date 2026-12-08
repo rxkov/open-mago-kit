@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/module.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as PluginModule from "./module.js"
 
 import type { Plugin } from "@opencode/plugin/effect/plugin"
@@ -17,6 +23,7 @@ import { Config } from "../config.js"
 import { ManagedPolicy } from "../managed-policy.js"
 import { Watcher } from "../filesystem/watcher.js"
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = Effect.fn("PluginModule.make")(function* () {
   const config = yield* Config.Service
   const watcher = yield* Watcher.Service
@@ -59,6 +66,7 @@ export const make = Effect.fn("PluginModule.make")(function* () {
 })
 
 // A local plugin's directory (or legacy standalone file), where clients resolve its other parts.
+/** source — documented for Open MAGO Kit API/type reference. */
 export function source(target: string, version?: string): Source {
   if (path.isAbsolute(target)) return { type: "local", path: target }
   return { type: "package", target, ...(version ? { version } : {}) }
@@ -93,6 +101,7 @@ const Module = Schema.Struct({
   ]),
 })
 
+/** LoadError — documented for Open MAGO Kit API/type reference. */
 export class LoadError extends Schema.TaggedError<LoadError>()("PluginModule.LoadError", {
   message: Schema.String,
   cause: Schema.optional(Schema.Defect()),

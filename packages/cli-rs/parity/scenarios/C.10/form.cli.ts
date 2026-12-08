@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/form.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Any other form is cancelled and ends the run with exit code 1; the server says it is already settled.
 import { defineCli } from "../../cli/run"
 import { event, server, textStep } from "./fixture"

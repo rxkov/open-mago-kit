@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/dialog-fork.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, createSignal, onMount, Show } from "solid-js"
 import { useData } from "../../context/data"
 import { useRoute } from "../../context/route"
@@ -10,6 +16,7 @@ import { errorMessage } from "../../util/error"
 import { Locale } from "../../util/locale"
 import { usePromptRestore } from "../../prompt/restore"
 
+/** DialogFork — documented for Open MAGO Kit API/type reference. */
 export function DialogFork(props: { sessionID: string; messageID?: string; onMove?: (messageID?: string) => void }) {
   const data = useData()
   const dialog = useDialog()

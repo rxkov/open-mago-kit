@@ -1,3 +1,9 @@
+/**
+ * @file packages/protocol/src/groups/skill.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Skill } from "@opencode/schema/skill"
 import { Location } from "@opencode/schema/location"
 import { Schema } from "effect"
@@ -5,6 +11,7 @@ import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/ht
 import { FileNotFoundError, SkillLoadError, SkillNotFoundError } from "../errors.js"
 import { LocationQuery, locationQueryOpenApi } from "./location.js"
 
+/** SkillGroup — documented for Open MAGO Kit API/type reference. */
 export const SkillGroup = HttpApiGroup.make("server.skill")
   .add(
     HttpApiEndpoint.get("skill.list", "/api/skill", {

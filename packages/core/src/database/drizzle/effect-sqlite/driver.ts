@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/database/drizzle/effect-sqlite/driver.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /* oxlint-disable */
 import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
@@ -12,6 +18,7 @@ import type { DrizzleConfig } from "drizzle-orm/utils"
 import { jitCompatCheck } from "../internal/drizzle-utils.js"
 import { type EffectSQLiteQueryEffectHKT, type EffectSQLiteRunResult, EffectSQLiteSession } from "./session.js"
 
+/** EffectSQLiteDatabase — documented for Open MAGO Kit API/type reference. */
 export class EffectSQLiteDatabase<TRelations extends AnyRelations = EmptyRelations> extends SQLiteEffectDatabase<
   EffectSQLiteQueryEffectHKT,
   EffectSQLiteRunResult,
@@ -20,11 +27,13 @@ export class EffectSQLiteDatabase<TRelations extends AnyRelations = EmptyRelatio
   static override readonly [entityKind]: string = "EffectSQLiteDatabase"
 }
 
+/** EffectDrizzleSQLiteConfig — documented for Open MAGO Kit API/type reference. */
 export type EffectDrizzleSQLiteConfig<TRelations extends AnyRelations = EmptyRelations> = Omit<
   DrizzleConfig<Record<string, never>, TRelations>,
   "cache" | "logger" | "schema"
 >
 
+/** DefaultServices — documented for Open MAGO Kit API/type reference. */
 export const DefaultServices = Layer.merge(EffectCache.Default, EffectLogger.Default)
 
 /**

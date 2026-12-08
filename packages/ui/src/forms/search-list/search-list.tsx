@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/forms/search-list/search-list.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   createContext,
   createEffect,
@@ -42,6 +48,7 @@ export type SearchListField = {
   onKeyDown: (event: KeyboardEvent) => void
 }
 
+/** SearchListHandle — documented for Open MAGO Kit API/type reference. */
 export type SearchListHandle<T> = {
   active: () => T | undefined
   /** `pointer` marks a highlight the pointer took through a row handler of the page's own, as the row's own does. */

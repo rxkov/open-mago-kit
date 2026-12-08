@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/theme/v2/select.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { selectTheme, selectThemeMode, supportsThemeMode, themeModes } from "@opencode/theme/tui"
 import { getOpenCodeClassicTheme } from "../../../src/theme"

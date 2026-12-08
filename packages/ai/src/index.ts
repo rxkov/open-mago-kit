@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Layer, ManagedRuntime, Schema, Stream } from "effect"
 import { AIClient } from "./ai-client.js"
 import { Decision, type DecisionModel, type DecisionQuestions, type DecisionRequestInput } from "./decision.js"
@@ -54,6 +60,7 @@ export interface Options {
   readonly layer?: Layer.Layer<RequestExecutor.Service>
 }
 
+/** RunOptions — documented for Open MAGO Kit API/type reference. */
 export interface RunOptions {
   readonly signal?: AbortSignal
   /**
@@ -66,6 +73,7 @@ export interface RunOptions {
 /** Options for reading or writing an asset. Downloads use the asset's own `middleware`, never a caller's `http`. */
 export type AssetRunOptions = Omit<RunOptions, "http">
 
+/** Services — documented for Open MAGO Kit API/type reference. */
 export type Services = AIClient.Services
 
 /**
@@ -100,6 +108,7 @@ const abortEffect = (signal: AbortSignal | undefined) =>
         return Effect.sync(() => signal.removeEventListener("abort", onAbort))
       })
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = (options: Options = {}) => {
   const runtime = ManagedRuntime.make(AIClient.layerWith(options.layer ?? RequestExecutor.fetchLayer))
 
@@ -322,6 +331,7 @@ export const make = (options: Options = {}) => {
   }
 }
 
+/** Client — documented for Open MAGO Kit API/type reference. */
 export type Client = ReturnType<typeof make>
 
 const scoped = <Self extends Effect.Effect<unknown, unknown, unknown> | Stream.Stream<unknown, unknown, unknown>>(

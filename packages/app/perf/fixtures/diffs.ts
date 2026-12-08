@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/perf/fixtures/diffs.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistantTool } from "@opencode/client/promise"
 import { createPatch, createTwoFilesPatch, diffLines } from "diff"
 
@@ -46,6 +52,7 @@ export function scalingDiffs(count: number) {
   })
 }
 
+/** scalingFile — documented for Open MAGO Kit API/type reference. */
 export function scalingFile(index: number) {
   return `src/review/d${String(Math.floor(index / 100)).padStart(5, "0")}/file-${String(index).padStart(5, "0")}.ts`
 }

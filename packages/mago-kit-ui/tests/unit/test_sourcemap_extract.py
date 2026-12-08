@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_sourcemap_extract.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 import json
 
 from web.sourcemap_extract import extract_sourcemaps

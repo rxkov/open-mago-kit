@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/form.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Form from "./form.js"
 
 import { Form } from "@opencode/schema/form"
@@ -7,33 +13,52 @@ import { Bus } from "./bus.js"
 
 const RETENTION = Duration.minutes(10)
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Form.ID
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = typeof ID.Type
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Form.Info
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = typeof Info.Type
 
+/** Field — documented for Open MAGO Kit API/type reference. */
 export const Field = Form.Field
+/** Field — documented for Open MAGO Kit API/type reference. */
 export type Field = Form.Field
 
+/** Fields — documented for Open MAGO Kit API/type reference. */
 export const Fields = Form.Fields
+/** Fields — documented for Open MAGO Kit API/type reference. */
 export type Fields = Form.Fields
 
+/** When — documented for Open MAGO Kit API/type reference. */
 export const When = Form.When
+/** When — documented for Open MAGO Kit API/type reference. */
 export type When = Form.When
 
+/** State — documented for Open MAGO Kit API/type reference. */
 export const State = Form.State
+/** State — documented for Open MAGO Kit API/type reference. */
 export type State = typeof State.Type
+/** TerminalState — documented for Open MAGO Kit API/type reference. */
 export type TerminalState = Exclude<State, { readonly status: "pending" }>
 
+/** Answer — documented for Open MAGO Kit API/type reference. */
 export const Answer = Form.Answer
+/** Answer — documented for Open MAGO Kit API/type reference. */
 export type Answer = typeof Answer.Type
 
+/** Reply — documented for Open MAGO Kit API/type reference. */
 export const Reply = Form.Reply
+/** Reply — documented for Open MAGO Kit API/type reference. */
 export type Reply = typeof Reply.Type
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Event } from "@opencode/schema/form"
 
+/** NotFoundError — documented for Open MAGO Kit API/type reference. */
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()("Form.NotFoundError", {
   id: ID,
 }) {
@@ -42,6 +67,7 @@ export class NotFoundError extends Schema.TaggedError<NotFoundError>()("Form.Not
   }
 }
 
+/** AlreadySettledError — documented for Open MAGO Kit API/type reference. */
 export class AlreadySettledError extends Schema.TaggedError<AlreadySettledError>()("Form.AlreadySettledError", {
   id: ID,
 }) {
@@ -50,6 +76,7 @@ export class AlreadySettledError extends Schema.TaggedError<AlreadySettledError>
   }
 }
 
+/** AlreadyExistsError — documented for Open MAGO Kit API/type reference. */
 export class AlreadyExistsError extends Schema.TaggedError<AlreadyExistsError>()("Form.AlreadyExistsError", {
   id: ID,
 }) {
@@ -58,30 +85,37 @@ export class AlreadyExistsError extends Schema.TaggedError<AlreadyExistsError>()
   }
 }
 
+/** InvalidAnswerError — documented for Open MAGO Kit API/type reference. */
 export class InvalidAnswerError extends Schema.TaggedError<InvalidAnswerError>()("Form.InvalidAnswerError", {
   id: ID,
   message: Schema.String,
 }) {}
 
+/** InvalidFormError — documented for Open MAGO Kit API/type reference. */
 export class InvalidFormError extends Schema.TaggedError<InvalidFormError>()("Form.InvalidFormError", {
   message: Schema.String,
 }) {}
 
+/** CreateInput — documented for Open MAGO Kit API/type reference. */
 export type CreateInput = Omit<Form.Info, "id"> & { readonly id?: ID }
 
+/** ReplyInput — documented for Open MAGO Kit API/type reference. */
 export interface ReplyInput {
   readonly id: ID
   readonly answer: Answer
 }
 
+/** CancelOptions — documented for Open MAGO Kit API/type reference. */
 export interface CancelOptions {
   readonly message?: string
 }
 
+/** ListInput — documented for Open MAGO Kit API/type reference. */
 export interface ListInput {
   readonly sessionID?: Form.Info["sessionID"]
 }
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly close: Effect.Effect<void>
   readonly create: (input: CreateInput) => Effect.Effect<Info, AlreadyExistsError | InvalidFormError>
@@ -93,6 +127,7 @@ export interface Interface {
   readonly cancel: (id: ID, options?: CancelOptions) => Effect.Effect<void, AlreadySettledError | NotFoundError>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Form") {}
 
 interface Entry {
@@ -101,6 +136,7 @@ interface Entry {
   readonly deferred: Deferred.Deferred<TerminalState>
 }
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -230,8 +266,10 @@ export const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({ service: Service, layer, deps: [Bus.node] })
 
+/** validateAnswer — documented for Open MAGO Kit API/type reference. */
 export function validateAnswer(form: ReadonlyArray<Form.Field>, answer: Answer) {
   const fields = new Map(form.map((field) => [field.key, field] as const))
   for (const key of Object.keys(answer)) {
@@ -273,6 +311,7 @@ function matches(when: Form.When, value: Form.Value | undefined) {
 // carry a value matching that field's type, and use a declared option when the field's options
 // are closed. Rejecting these at creation surfaces authoring mistakes to the caller instead of
 // silently never matching.
+/** validateFields — documented for Open MAGO Kit API/type reference. */
 export function validateFields(fields: ReadonlyArray<Form.Field>) {
   if (fields.length === 0) return "Form must have at least one field"
   const earlier = new Map<string, InputField>()

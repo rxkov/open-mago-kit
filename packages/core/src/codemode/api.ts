@@ -1,8 +1,15 @@
+/**
+ * @file packages/core/src/codemode/api.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as CodeModeApi from "./api.js"
 
 import { makeGlobalNode } from "@opencode/util/effect/app-node"
 import { Context, Effect, Layer } from "effect"
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly fetch: (request: Request) => Effect.Effect<Response, Error>
 }
@@ -12,12 +19,15 @@ export class Service extends Context.Service<Service, Interface>()("@opencode/Co
 
 const failing = (message: string): Interface => ({ fetch: () => Effect.fail(new Error(message)) })
 
+/** unavailable — documented for Open MAGO Kit API/type reference. */
 export const unavailable = failing("opencode:// URLs are unavailable in this environment.")
 
+/** disabled — documented for Open MAGO Kit API/type reference. */
 export const disabled = failing(
   'opencode:// URLs are off. In a local or dev build, enable them with OPENCODE_FLAGS=opencode_api or "experimental": { "opencode_api": true }.',
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeGlobalNode({
   service: Service,
   layer: Layer.succeed(Service, unavailable),

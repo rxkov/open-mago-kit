@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/agent-rules-button.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* A neutral site button; the two labels share one grid cell so the width never changes. */
 [data-site] [data-slot="agent-rules"] {
   [data-slot="labels"] {

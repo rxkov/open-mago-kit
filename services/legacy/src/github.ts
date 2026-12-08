@@ -1,5 +1,12 @@
+/**
+ * @file services/legacy/src/github.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { JWTPayload } from "jose"
 
+/** parseRepositoryClaim — documented for Open MAGO Kit API/type reference. */
 export function parseRepositoryClaim(payload: JWTPayload) {
   const claim = payload.repository
   if (typeof claim !== "string") throw new Error("Repository claim is missing")

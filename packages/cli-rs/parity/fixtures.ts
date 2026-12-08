@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/fixtures.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Regenerates the committed parity fixtures after a TypeScript change: runs every P-ORACLE script in
 // parity/oracle, every P-COMP script in parity/component, and every P-APP scenario in parity/app, in name
 // order. Each writes its own parity/fixtures/<step>/.

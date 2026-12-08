@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/components/resize-handle.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, createSignal, on } from "solid-js"
 import { ResizeHandle, type ResizeHandleProps } from "./resize-handle"
 
@@ -72,10 +78,14 @@ export default {
   },
 }
 
+/** Basic — documented for Open MAGO Kit API/type reference. */
 export const Basic = {}
 
+/** Vertical — documented for Open MAGO Kit API/type reference. */
 export const Vertical = { args: { direction: "vertical", edge: "start", size: 180, max: 320 } }
 
+/** Collapse — documented for Open MAGO Kit API/type reference. */
 export const Collapse = { args: { size: 200, min: 80, max: 360, collapseThreshold: 100 } }
 
+/** EdgeStart — documented for Open MAGO Kit API/type reference. */
 export const EdgeStart = { args: { edge: "start" } }

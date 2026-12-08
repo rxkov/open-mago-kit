@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/tool.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, JsonSchema, Schema } from "effect"
 import type { Content } from "@opencode/schema/tool"
 import type {
@@ -28,23 +34,27 @@ export type ToolInput = ToolSchema<any> | JsonSchema.JsonSchema
 /** The value `execute` receives for a tool `input`. */
 export type ToolInputType<Input extends ToolInput> = Input extends ToolSchema<infer T> ? T : unknown
 
+/** ToolExecuteContext — documented for Open MAGO Kit API/type reference. */
 export interface ToolExecuteContext {
   readonly id: ToolCallPart["id"]
   readonly name: ToolCallPart["name"]
   readonly namespace?: ToolCallPart["namespace"]
 }
 
+/** ToolExecute — documented for Open MAGO Kit API/type reference. */
 export type ToolExecute<Input extends ToolInput, Success extends ToolSchema<any>> = (
   input: ToolInputType<Input>,
   context?: ToolExecuteContext,
 ) => Effect.Effect<Schema.Schema.Type<Success>, ToolFailure>
 
+/** ToolModelOutputInput — documented for Open MAGO Kit API/type reference. */
 export interface ToolModelOutputInput<Input, Output> {
   readonly id: ToolCallPart["id"]
   readonly input: Input
   readonly output: Output
 }
 
+/** ToolToModelOutput — documented for Open MAGO Kit API/type reference. */
 export type ToolToModelOutput<Input extends ToolInput, Success extends ToolSchema<any>> = (
   result: ToolModelOutputInput<ToolInputType<Input>, Success["Encoded"]>,
 ) => ReadonlyArray<Content>
@@ -178,6 +188,7 @@ export function build<Input extends ToolInput, Success extends ToolSchema<any>, 
   : [Result, NoExecute] extends [NoExecute, Result]
     ? Tool<Input, Success>
     : ExecutableTool<Input, Success>
+/** build — documented for Open MAGO Kit API/type reference. */
 export function build(
   config: Omit<ToolOptions<ToolInput, ToolSchema<any>, unknown>, "success" | "outputSchema"> & {
     readonly success?: ToolSchema<any>
@@ -278,4 +289,5 @@ const project = (
     toModelOutput?.({ id, input, output }) ?? (typeof output === "string" ? [{ type: "text", text: output }] : []),
   )
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { ToolFailure }

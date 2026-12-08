@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/sq.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "Shfaq ose fshih shiritin e diagnostikimit",
   providerAriaLabel: "Diagnostikimi i performancës së ofruesit",

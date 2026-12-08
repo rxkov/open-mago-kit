@@ -1,3 +1,8 @@
+/*
+ * Styles: services/site/src/component/site/arcade3d/not-found-page.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* The not-found page has no site frame, so in production it links this stylesheet alone, not the
    shell's (src/static/render.tsx). It carries its own copy of the shell's stylesheets it renders, in
    the shell's order: the fonts, the tokens and resets, its tools' (search, tooltips, the phone menu)

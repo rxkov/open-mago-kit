@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli/test/fixture/config-concurrency.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { NodeFileSystem } from "@effect/platform-node"
 import { Global } from "@opencode/util/global"
 import { Effect, FileSystem } from "effect"

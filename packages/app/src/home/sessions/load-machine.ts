@@ -1,17 +1,28 @@
+/**
+ * @file packages/app/src/home/sessions/load-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { ServerConnection } from "@/runtime/server/registry"
 
 /** Matches `staleTime` in `queries.ts`: a cached list younger than this shows without a refetch. */
 export const HOME_SESSIONS_STALE_MS = 30_000
 
+/** HOME_SESSIONS_FETCH_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const HOME_SESSIONS_FETCH_TIMEOUT_MS = 30_000
 
+/** HOME_SESSIONS_CONNECT_TIMEOUT_MS — documented for Open MAGO Kit API/type reference. */
 export const HOME_SESSIONS_CONNECT_TIMEOUT_MS = 15_000
 
+/** HOME_SESSIONS_PLACEHOLDER_DELAY_MS — documented for Open MAGO Kit API/type reference. */
 export const HOME_SESSIONS_PLACEHOLDER_DELAY_MS = 250
 
 // Matches the list's reveal animation in view.css.
+/** HOME_SESSIONS_REVEAL_MS — documented for Open MAGO Kit API/type reference. */
 export const HOME_SESSIONS_REVEAL_MS = 200
 
+/** HomeSessionsUnavailableReason — documented for Open MAGO Kit API/type reference. */
 export type HomeSessionsUnavailableReason = "offline" | "auth" | "incompatible"
 
 /**
@@ -25,6 +36,7 @@ export type HomeSessionsTarget = {
   readonly stale: boolean
 }
 
+/** HomeSessionsFailure — documented for Open MAGO Kit API/type reference. */
 export type HomeSessionsFailure = { readonly type: "rejected"; readonly message: string } | { readonly type: "timeout" }
 
 /**
@@ -81,14 +93,17 @@ export type HomeSessionsLoadState =
     }
   | { readonly status: "disposed" }
 
+/** HomeSessionsTimer — documented for Open MAGO Kit API/type reference. */
 export type HomeSessionsTimer = "placeholder" | "deadline" | "reveal"
 
+/** HomeSessionsTimerEvent — documented for Open MAGO Kit API/type reference. */
 export type HomeSessionsTimerEvent =
   | { readonly type: "placeholder.due"; readonly since: number }
   | { readonly type: "connect.timed-out"; readonly attempt: number }
   | { readonly type: "fetch.timed-out"; readonly attempt: number }
   | { readonly type: "reveal.completed"; readonly attempt: number }
 
+/** HomeSessionsLoadEvent — documented for Open MAGO Kit API/type reference. */
 export type HomeSessionsLoadEvent =
   | HomeSessionsTimerEvent
   | { readonly type: "context.changed"; readonly target: HomeSessionsTarget | undefined }
@@ -99,6 +114,7 @@ export type HomeSessionsLoadEvent =
   | { readonly type: "retry" }
   | { readonly type: "disposed" }
 
+/** HomeSessionsLoadEffect — documented for Open MAGO Kit API/type reference. */
 export type HomeSessionsLoadEffect =
   | { readonly type: "fetch.start"; readonly server: ServerConnection.Key; readonly attempt: number }
   | { readonly type: "fetch.cancel"; readonly server: ServerConnection.Key }
@@ -111,11 +127,13 @@ export type HomeSessionsLoadEffect =
     }
   | { readonly type: "timer.stop"; readonly timer: HomeSessionsTimer }
 
+/** HomeSessionsLoadTransition — documented for Open MAGO Kit API/type reference. */
 export type HomeSessionsLoadTransition = {
   readonly state: HomeSessionsLoadState
   readonly effects: readonly HomeSessionsLoadEffect[]
 }
 
+/** HomeSessionsListView — documented for Open MAGO Kit API/type reference. */
 export type HomeSessionsListView =
   | { readonly status: "loading"; readonly skeleton: boolean }
   | { readonly status: "ready"; readonly revealing: boolean }
@@ -124,6 +142,7 @@ export type HomeSessionsListView =
 
 type LiveState = Exclude<HomeSessionsLoadState, { status: "disposed" }>
 
+/** INITIAL_HOME_SESSIONS_LOAD_STATE — documented for Open MAGO Kit API/type reference. */
 export const INITIAL_HOME_SESSIONS_LOAD_STATE: HomeSessionsLoadState = Object.freeze({ status: "idle", issued: 0 })
 
 const DISPOSED: HomeSessionsLoadState = Object.freeze({ status: "disposed" })
@@ -132,6 +151,7 @@ const NONE: readonly HomeSessionsLoadEffect[] = Object.freeze([])
 
 const PROBE: HomeSessionsLoadEffect = Object.freeze({ type: "probe.servers" })
 
+/** transitionHomeSessionsLoad — documented for Open MAGO Kit API/type reference. */
 export function transitionHomeSessionsLoad(
   state: HomeSessionsLoadState,
   event: HomeSessionsLoadEvent,

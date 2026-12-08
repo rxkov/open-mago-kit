@@ -1,4 +1,11 @@
+/**
+ * @file packages/plugin/src/promise/tool.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export { CallID, Error } from "@opencode/schema/tool"
+/** export — documented for Open MAGO Kit API/type reference. */
 export type { Metadata, Options, Result } from "@opencode/schema/tool"
 
 import { Tool } from "@opencode/schema/tool"
@@ -8,6 +15,7 @@ import type { SessionMessage } from "@opencode/schema/session-message"
 import type { Types } from "effect"
 import type { Hooks, Transform } from "./registration.js"
 
+/** ToolContext — documented for Open MAGO Kit API/type reference. */
 export interface ToolContext extends Omit<Tool.Context, "progress" | "cancel"> {
   /**
    * Aborted when the call is interrupted, and when the user stops the call if the tool has read this property.
@@ -19,6 +27,7 @@ export interface ToolContext extends Omit<Tool.Context, "progress" | "cancel"> {
   readonly progress: (update: Tool.Metadata) => Promise<void>
 }
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info<
   Input extends Tool.ValueSchema<any> = Tool.ValueSchema<any>,
   Output extends Tool.ValueSchema<any> | undefined = Tool.ValueSchema<any> | undefined,
@@ -31,6 +40,7 @@ export type Info<
   ) => Promise<Tool.Result<Output | CMOutput>>
 }
 
+/** ToolEditor — documented for Open MAGO Kit API/type reference. */
 export interface ToolEditor {
   list(): readonly (Info & { readonly id: string })[]
   get(id: string): (Info & { readonly id: string }) | undefined
@@ -48,6 +58,7 @@ export interface ToolEditor {
   remove(id: string): void
 }
 
+/** ToolHooks — documented for Open MAGO Kit API/type reference. */
 export interface ToolHooks {
   readonly "execute.before": {
     tool: string
@@ -80,6 +91,7 @@ export interface ToolHooks {
   )
 }
 
+/** ToolDomain — documented for Open MAGO Kit API/type reference. */
 export interface ToolDomain {
   readonly transform: Transform<ToolEditor>
   readonly reload: () => Promise<void>

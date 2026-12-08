@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/test-browser/timeline-projection.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { SessionMessageAssistant, SessionMessageInfo, SessionStatus } from "@opencode/client/promise"
 import { createComputed, createRoot } from "solid-js"

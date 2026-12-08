@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/servers/connect/screen.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { lazy, Show, Suspense, type Component, type ComponentProps } from "solid-js"
 import { Button } from "@opencode/ui/button"
 import { TextInput } from "@opencode/ui/text-input"
@@ -9,6 +15,7 @@ import "./screen.css"
 
 const PairingScanner = lazy(() => import("./scanner").then((module) => ({ default: module.PairingScanner })))
 
+/** ConnectServerScreen — documented for Open MAGO Kit API/type reference. */
 export function ConnectServerScreen(props: { url?: string } = {}) {
   // Read once: the screen leaves when the server it signs in to answers, so its address does not change while it shows.
   const form = createServerConnectController({ surface: "screen", target: { kind: "connect", url: props.url } })
@@ -16,6 +23,7 @@ export function ConnectServerScreen(props: { url?: string } = {}) {
   return <ConnectServerForm form={form} scanner={PairingScanner} />
 }
 
+/** ConnectServerForm — documented for Open MAGO Kit API/type reference. */
 export function ConnectServerForm(props: {
   form: ReturnType<typeof createServerConnectController>
   scanner: Component<ComponentProps<typeof PairingScanner>>

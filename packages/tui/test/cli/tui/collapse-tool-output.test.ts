@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/cli/tui/collapse-tool-output.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { collapseToolOutput } from "../../../src/util/collapse-tool-output"
 

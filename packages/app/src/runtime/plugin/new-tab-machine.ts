@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/plugin/new-tab-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { SESSION_PANES, type SessionPane } from "@/shell/state/session-tabs"
 
 /** A pane's drawn tabs and the tab it selects. */
@@ -40,6 +46,7 @@ export type NewTabsState = {
   readonly snapshot: RegionTabSnapshot | undefined
 }
 
+/** NewTabsEvent — documented for Open MAGO Kit API/type reference. */
 export type NewTabsEvent =
   | { readonly type: "sync"; readonly snapshot: RegionTabSnapshot }
   | { readonly type: "open"; readonly pane: SessionPane }
@@ -57,15 +64,18 @@ export type NewTabsEvent =
 /** The last New tab of a strip with no tabs closed: the region closes, as closing its last tab does. */
 export type NewTabsEffect = { readonly type: "emptied" }
 
+/** NewTabsTransition — documented for Open MAGO Kit API/type reference. */
 export type NewTabsTransition = {
   readonly state: NewTabsState
   readonly effects: readonly NewTabsEffect[]
 }
 
+/** createNewTabsState — documented for Open MAGO Kit API/type reference. */
 export function createNewTabsState(): NewTabsState {
   return { serial: 0, session: "", openedEmpty: false, panes: emptyPanes(), snapshot: undefined }
 }
 
+/** transitionNewTabs — documented for Open MAGO Kit API/type reference. */
 export function transitionNewTabs(state: NewTabsState, event: NewTabsEvent): NewTabsTransition {
   if (event.type === "sync") return { state: sync(state, event.snapshot), effects: [] }
 
@@ -122,6 +132,7 @@ export function selectShownNewTab(state: NewTabsState, pane: SessionPane, paneAc
   return shown(state.panes[pane], paneActive)
 }
 
+/** selectHasNewTabs — documented for Open MAGO Kit API/type reference. */
 export function selectHasNewTabs(state: NewTabsState) {
   return SESSION_PANES.some((pane) => state.panes[pane].ids.length > 0)
 }

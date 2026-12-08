@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/line-comment-styles.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const lineCommentStyles = `
 [data-annotation-slot] {
   padding: 12px;
@@ -272,6 +278,7 @@ export const lineCommentStyles = `
 
 let installed = false
 
+/** installLineCommentStyles — documented for Open MAGO Kit API/type reference. */
 export function installLineCommentStyles() {
   if (installed) return
 

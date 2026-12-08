@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/model-resolver.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as ModelResolver from "./model-resolver.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -23,6 +29,7 @@ import type { RuntimeInfo } from "./model.js"
 import { Npm } from "@opencode/util/npm"
 import { Provider } from "./provider.js"
 
+/** VariantUnavailableError — documented for Open MAGO Kit API/type reference. */
 export class VariantUnavailableError extends Schema.TaggedError<VariantUnavailableError>()(
   "SessionRunnerModel.VariantUnavailableError",
   {
@@ -36,6 +43,7 @@ export class VariantUnavailableError extends Schema.TaggedError<VariantUnavailab
   }
 }
 
+/** UnsupportedPackageError — documented for Open MAGO Kit API/type reference. */
 export class UnsupportedPackageError extends Schema.TaggedError<UnsupportedPackageError>()(
   "SessionRunnerModel.UnsupportedPackageError",
   {
@@ -49,7 +57,9 @@ export class UnsupportedPackageError extends Schema.TaggedError<UnsupportedPacka
   }
 }
 
+/** InitializationPhase — documented for Open MAGO Kit API/type reference. */
 export const InitializationPhase = Schema.Literals(["load", "init", "construct"])
+/** InitializationPhase — documented for Open MAGO Kit API/type reference. */
 export type InitializationPhase = typeof InitializationPhase.Type
 
 /** Provider settings are missing, conflicting, or unsupported; the provider's own message tells the user what to fix. */
@@ -83,6 +93,7 @@ export class ModelInitializationError extends Schema.TaggedError<ModelInitializa
   }
 }
 
+/** UnresolvedProviderVariablesError — documented for Open MAGO Kit API/type reference. */
 export class UnresolvedProviderVariablesError extends Schema.TaggedError<UnresolvedProviderVariablesError>()(
   "SessionRunnerModel.UnresolvedProviderVariablesError",
   {
@@ -96,6 +107,7 @@ export class UnresolvedProviderVariablesError extends Schema.TaggedError<Unresol
   }
 }
 
+/** UnsupportedCompactionError — documented for Open MAGO Kit API/type reference. */
 export class UnsupportedCompactionError extends Schema.TaggedError<UnsupportedCompactionError>()(
   "SessionRunnerModel.UnsupportedCompactionError",
   {
@@ -109,6 +121,7 @@ export class UnsupportedCompactionError extends Schema.TaggedError<UnsupportedCo
   }
 }
 
+/** Error — documented for Open MAGO Kit API/type reference. */
 export type Error =
   | VariantUnavailableError
   | UnsupportedPackageError
@@ -118,6 +131,7 @@ export type Error =
   | UnsupportedCompactionError
   | Integration.AuthorizationError
 
+/** Resolved — documented for Open MAGO Kit API/type reference. */
 export interface Resolved {
   /** Route-level model for provider requests; its id is the provider API model id, which may differ from the catalog id. */
   readonly model: LanguageModel
@@ -139,6 +153,7 @@ export interface Resolved {
   readonly chunkTimeout?: number | false
 }
 
+/** MediaError — documented for Open MAGO Kit API/type reference. */
 export type MediaError =
   | VariantUnavailableError
   | UnsupportedPackageError
@@ -147,6 +162,7 @@ export type MediaError =
   | UnresolvedProviderVariablesError
   | Integration.AuthorizationError
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly resolve: (requested?: Ref) => Effect.Effect<Resolved | undefined, Error>
   /** The model used when nothing is selected: the configured default, or the first available text model. */
@@ -160,9 +176,11 @@ export interface Interface {
   readonly resolveDecision: (ref: Ref) => Effect.Effect<DecisionModel | undefined, MediaError>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/ModelResolver") {}
 
 // Variant resolution adds request-local overlays without changing the committed model snapshot.
+/** withVariant — documented for Open MAGO Kit API/type reference. */
 export const withVariant = (
   model: Info,
   variantID: VariantID | undefined,
@@ -193,11 +211,13 @@ export const withVariant = (
   )
 }
 
+/** Dependencies — documented for Open MAGO Kit API/type reference. */
 export interface Dependencies {
   readonly loadPackage?: (specifier: string) => Effect.Effect<ProviderPackage.Definition, Provider.LoadError>
   readonly loadAISDK?: (model: RuntimeInfo) => Effect.Effect<LanguageModel, AISDK.InitError>
 }
 
+/** fromCatalogModel — documented for Open MAGO Kit API/type reference. */
 export const fromCatalogModel = (
   model: RuntimeInfo,
   credential?: Credential.Value,
@@ -465,6 +485,7 @@ const causeMessage = (cause: unknown): string | undefined => {
   return causeMessage(cause.cause)
 }
 
+/** resolveModel — documented for Open MAGO Kit API/type reference. */
 export const resolveModel = (
   model: Info,
   variant: VariantID | undefined,
@@ -472,6 +493,7 @@ export const resolveModel = (
   dependencies?: Dependencies,
 ) => withVariant(model, variant).pipe(Effect.flatMap((model) => fromCatalogModel(model, credential, dependencies)))
 
+/** hasPackage — documented for Open MAGO Kit API/type reference. */
 export const hasPackage = (model: Info) => Boolean(model.package)
 
 /** Resolves catalog selections into runtime models for the current Location. */
@@ -632,6 +654,7 @@ function usesAPIKeyAuth(packageName: string | undefined) {
   )
 }
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

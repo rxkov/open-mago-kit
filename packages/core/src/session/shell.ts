@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/session/shell.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SessionShell from "./shell.js"
 
 import type { Session } from "@opencode/schema/session"
@@ -8,6 +14,7 @@ import { Shell } from "../shell.js"
 import { ShellResult } from "../shell/result.js"
 import { SessionCwd } from "./cwd.js"
 
+/** start — documented for Open MAGO Kit API/type reference. */
 export const start = Effect.fn("SessionShell.start")(function* (input: { session: Session.Info; command: string }) {
   const instances = yield* Instance.Service
   const context = yield* Effect.gen(function* () {

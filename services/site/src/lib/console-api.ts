@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/console-api.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { config } from "~/config"
 import { androidSoon, installs, mobileStores, sdkDocs } from "~/component/site/product-data"
 import { docsConfigure, docsPages, docsProducts } from "~/lib/docs-content"
@@ -50,6 +56,7 @@ const buildIds: Record<string, string> = {
 }
 const docsTopics = [...docsPages, ...docsConfigure, ...docsProducts.filter((item) => item.label !== "V1")]
 
+/** install — documented for Open MAGO Kit API/type reference. */
 export function install() {
   const colors = matchMedia("(prefers-color-scheme: dark)").matches ? brand.dark : brand.light
   const say = (...parts: [string, string?][]) =>

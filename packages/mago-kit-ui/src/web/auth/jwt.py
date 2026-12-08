@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/src/web/auth/jwt.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from __future__ import annotations
 
 import base64

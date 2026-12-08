@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/windows/attention.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, test } from "bun:test"
 import { flashInfo, requestAttention } from "./attention"
 

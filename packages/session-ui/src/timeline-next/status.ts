@@ -1,9 +1,16 @@
+/**
+ * @file packages/session-ui/src/timeline-next/status.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { SessionMessageAssistant } from "@opencode/client/promise"
 import type { TimelineDetail } from "../timeline/detail"
 import { liveThinkingShows, toolRule } from "./rules"
 
 type Content = SessionMessageAssistant["content"][number]
 
+/** TimelineStatus — documented for Open MAGO Kit API/type reference. */
 export type TimelineStatus = "waitingApproval" | "waitingAnswer" | "waitingShell" | "working"
 
 /**

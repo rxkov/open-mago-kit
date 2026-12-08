@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/message/user-message-quotes.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { For, Show, type JSX } from "solid-js"
 import type { PromptAttachment, SessionMessageUser } from "@opencode/client/promise"
 import type { SessionUserActions, SessionUserComment } from "../actions"
@@ -545,6 +551,7 @@ type Args = {
   touch: boolean
 }
 
+/** AllCases — documented for Open MAGO Kit API/type reference. */
 export const AllCases = {
   render: (args: Args) => (
     <Page args={args}>
@@ -553,15 +560,19 @@ export const AllCases = {
   ),
 }
 
+/** AllCasesLight — documented for Open MAGO Kit API/type reference. */
 export const AllCasesLight = { ...AllCases, args: { scheme: "light" } }
 
+/** AllCasesDark — documented for Open MAGO Kit API/type reference. */
 export const AllCasesDark = { ...AllCases, args: { scheme: "dark" } }
 
+/** AllCasesNarrow — documented for Open MAGO Kit API/type reference. */
 export const AllCasesNarrow = { ...AllCases, args: { width: 360 } }
 
 /** A phone: 320px and no hover, so the actions chevron always shows and keeps room on the first line. */
 export const AllCasesPhone = { ...AllCases, args: { width: 320, touch: true } }
 
+/** AllCasesRtl — documented for Open MAGO Kit API/type reference. */
 export const AllCasesRtl = {
   args: { direction: "rtl" },
   render: (args: Args) => (
@@ -571,6 +582,7 @@ export const AllCasesRtl = {
   ),
 }
 
+/** AllCasesCollapsed — documented for Open MAGO Kit API/type reference. */
 export const AllCasesCollapsed = { ...AllCases, args: { fold: true } }
 
 const single = (item: Case) => ({
@@ -581,72 +593,106 @@ const single = (item: Case) => ({
   ),
 })
 
+/** OneCommented — documented for Open MAGO Kit API/type reference. */
 export const OneCommented = single(cases.oneCommented)
 
+/** SeveralCommented — documented for Open MAGO Kit API/type reference. */
 export const SeveralCommented = single(cases.severalCommented)
 
+/** ShortAndLong — documented for Open MAGO Kit API/type reference. */
 export const ShortAndLong = single(cases.shortAndLong)
 
+/** QuoteOnly — documented for Open MAGO Kit API/type reference. */
 export const QuoteOnly = single(cases.quoteOnly)
 
+/** QuotesOnly — documented for Open MAGO Kit API/type reference. */
 export const QuotesOnly = single(cases.quotesOnly)
 
+/** BareQuoteWithText — documented for Open MAGO Kit API/type reference. */
 export const BareQuoteWithText = single(cases.bareQuoteWithText)
 
+/** BareQuotesWithText — documented for Open MAGO Kit API/type reference. */
 export const BareQuotesWithText = single(cases.bareQuotesWithText)
 
+/** Mixed — documented for Open MAGO Kit API/type reference. */
 export const Mixed = single(cases.mixed)
 
+/** LongText — documented for Open MAGO Kit API/type reference. */
 export const LongText = single(cases.longText)
 
+/** Multiline — documented for Open MAGO Kit API/type reference. */
 export const Multiline = single(cases.multiline)
 
+/** Unbroken — documented for Open MAGO Kit API/type reference. */
 export const Unbroken = single(cases.unbroken)
 
+/** Source — documented for Open MAGO Kit API/type reference. */
 export const Source = single(cases.source)
 
+/** Overflow — documented for Open MAGO Kit API/type reference. */
 export const Overflow = { ...single(cases.overflow), args: { fold: true } }
 
+/** WithCards — documented for Open MAGO Kit API/type reference. */
 export const WithCards = single(cases.withCards)
 
+/** References — documented for Open MAGO Kit API/type reference. */
 export const References = single(cases.references)
 
+/** Mentions — documented for Open MAGO Kit API/type reference. */
 export const Mentions = single(cases.mentions)
 
+/** Chevron — documented for Open MAGO Kit API/type reference. */
 export const Chevron = single(cases.chevron)
 
+/** Attachments — documented for Open MAGO Kit API/type reference. */
 export const Attachments = single(cases.attachments)
 
+/** Run — documented for Open MAGO Kit API/type reference. */
 export const Run = single(cases.run)
 
+/** Voice — documented for Open MAGO Kit API/type reference. */
 export const Voice = single(cases.voice)
 
+/** VoiceQuoteFirst — documented for Open MAGO Kit API/type reference. */
 export const VoiceQuoteFirst = single(cases.voiceQuoteFirst)
 
+/** Steering — documented for Open MAGO Kit API/type reference. */
 export const Steering = single(cases.pending)
 
+/** Sending — documented for Open MAGO Kit API/type reference. */
 export const Sending = single(cases.sending)
 
+/** Starting — documented for Open MAGO Kit API/type reference. */
 export const Starting = single(cases.starting)
 
+/** Queued — documented for Open MAGO Kit API/type reference. */
 export const Queued = single(cases.queued)
 
+/** Stranded — documented for Open MAGO Kit API/type reference. */
 export const Stranded = single(cases.stranded)
 
+/** FoldAndExpand — documented for Open MAGO Kit API/type reference. */
 export const FoldAndExpand = single(cases.foldAndExpand)
 
+/** Nested — documented for Open MAGO Kit API/type reference. */
 export const Nested = single(cases.nested)
 
+/** Whitespace — documented for Open MAGO Kit API/type reference. */
 export const Whitespace = single(cases.whitespace)
 
+/** Markdown — documented for Open MAGO Kit API/type reference. */
 export const Markdown = single(cases.markdown)
 
+/** LegacyNotes — documented for Open MAGO Kit API/type reference. */
 export const LegacyNotes = single(cases.legacyNotes)
 
+/** OddFiles — documented for Open MAGO Kit API/type reference. */
 export const OddFiles = single(cases.oddFiles)
 
+/** Rtl — documented for Open MAGO Kit API/type reference. */
 export const Rtl = { ...single(cases.rtl), args: { direction: "rtl" } }
 
+/** Touch — documented for Open MAGO Kit API/type reference. */
 export const Touch = { ...single(cases.chevron), args: { width: 320, touch: true } }
 
 function Page(props: { args: Args; children: JSX.Element }) {

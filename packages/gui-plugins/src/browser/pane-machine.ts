@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/pane-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Browser } from "@opencode/plugin-browser/rpc"
 import { Option, Predicate, Schema } from "effect"
 import type { PaneCloseReason, PaneEvent } from "./ipc"
@@ -61,6 +67,7 @@ export type BindingState =
     })
   | { readonly status: "closed"; readonly binding: string; readonly reason: PaneCloseReason }
 
+/** ActiveBinding — documented for Open MAGO Kit API/type reference. */
 export type ActiveBinding = Exclude<BindingState, { readonly status: "closed" }>
 
 type AttachedBinding = Extract<BindingState, { readonly status: "attached" }>
@@ -84,11 +91,13 @@ export type ControlFrame =
   /** Any other event this desktop cannot decode, such as a control type a newer server added. */
   | { readonly kind: "unrecognized"; readonly controlType: string | undefined }
 
+/** StoredRestore — documented for Open MAGO Kit API/type reference. */
 export type StoredRestore = {
   readonly tabs: readonly { readonly id: Browser.TabID; readonly url: string }[]
   readonly focusedTabID: Browser.TabID | null
 }
 
+/** BindingEvent — documented for Open MAGO Kit API/type reference. */
 export type BindingEvent =
   | { readonly type: "server.attached"; readonly fileRoots: readonly string[] }
   | { readonly type: "handshake.unsupported" }
@@ -142,6 +151,7 @@ export type BindingEvent =
   /** `opener`: the tab that opened it, which takes the pane back when the closed tab was in front. */
   | { readonly type: "tab.closed"; readonly tabID: Browser.TabID; readonly opener?: Browser.TabID }
 
+/** PaneMachineEvent — documented for Open MAGO Kit API/type reference. */
 export type PaneMachineEvent =
   | {
       readonly type: "registered"
@@ -160,6 +170,7 @@ export type PaneMachineEvent =
 
 type StateEvent = Extract<PaneEvent, { readonly type: "state" }>
 
+/** PaneEffect — documented for Open MAGO Kit API/type reference. */
 export type PaneEffect =
   | { readonly type: "start-timer"; readonly binding: string; readonly ms: number }
   | { readonly type: "resolve-register"; readonly binding: string }
@@ -180,18 +191,23 @@ export type PaneEffect =
   | { readonly type: "teardown"; readonly binding: string }
   | { readonly type: "warn"; readonly message: string; readonly detail: string | undefined }
 
+/** BindingTransition — documented for Open MAGO Kit API/type reference. */
 export type BindingTransition = { readonly state: BindingState; readonly effects: readonly PaneEffect[] }
 
+/** PaneTransition — documented for Open MAGO Kit API/type reference. */
 export type PaneTransition = { readonly state: PaneState; readonly effects: readonly PaneEffect[] }
 
 type AttachedTransition = { readonly state: AttachedBinding; readonly effects: readonly PaneEffect[] }
 
 const ControlHeader = Schema.Struct({ connectionID: Schema.String, type: Schema.optional(Schema.String) })
 
+/** decodeControlHeader — documented for Open MAGO Kit API/type reference. */
 export const decodeControlHeader = Schema.decodeUnknownOption(ControlHeader)
 
+/** decodeControl — documented for Open MAGO Kit API/type reference. */
 export const decodeControl = Schema.decodeUnknownOption(Browser.Control)
 
+/** createPaneState — documented for Open MAGO Kit API/type reference. */
 export function createPaneState(): PaneState {
   return { status: "active", bindings: new Map() }
 }
@@ -214,6 +230,7 @@ export function resolveControlFrame(
   return { kind: control.value.type, requestID: control.value.requestID }
 }
 
+/** attachmentFailure — documented for Open MAGO Kit API/type reference. */
 export function attachmentFailure(cause: unknown): AttachmentOutcome {
   if (Predicate.isTagged(cause, "SessionNotFoundError")) return "missing"
   const type = Predicate.hasProperty(cause, "type") ? cause.type : undefined
@@ -225,6 +242,7 @@ export function attachmentFailure(cause: unknown): AttachmentOutcome {
   return "closed"
 }
 
+/** transitionPane — documented for Open MAGO Kit API/type reference. */
 export function transitionPane(state: PaneState, event: PaneMachineEvent): PaneTransition {
   if (state.status === "disposed") return { state, effects: [] }
 
@@ -269,6 +287,7 @@ export function transitionPane(state: PaneState, event: PaneMachineEvent): PaneT
   return { state: { status: "active", bindings }, effects: next.effects }
 }
 
+/** transitionBinding — documented for Open MAGO Kit API/type reference. */
 export function transitionBinding(state: BindingState, event: BindingEvent): BindingTransition {
   if (state.status === "closed") return { state, effects: [] }
   const reason = closeReason(state, event)
@@ -617,10 +636,12 @@ function createConnecting(event: Extract<PaneMachineEvent, { readonly type: "reg
   }
 }
 
+/** isPaneDisposed — documented for Open MAGO Kit API/type reference. */
 export function isPaneDisposed(state: PaneState) {
   return state.status === "disposed"
 }
 
+/** selectBinding — documented for Open MAGO Kit API/type reference. */
 export function selectBinding(state: PaneState, binding: string) {
   return state.status === "active" ? state.bindings.get(binding) : undefined
 }
@@ -632,16 +653,19 @@ export function selectOwnedBinding(state: PaneState, window: number, binding: st
   return entry?.window === window ? entry : undefined
 }
 
+/** selectFileRoots — documented for Open MAGO Kit API/type reference. */
 export function selectFileRoots(state: PaneState, binding: string): readonly string[] {
   const entry = selectBinding(state, binding)
 
   return entry?.status === "attached" ? entry.fileRoots : []
 }
 
+/** selectInventory — documented for Open MAGO Kit API/type reference. */
 export function selectInventory(entry: ActiveBinding, audience: "window" | "agent" = "window"): Browser.State {
   return { tabs: Array.from(entry.tabs.values(), (slot) => slot.tab), focusedTabID: audience === "agent" ? entry.agentTabID ?? entry.focusedTabID : entry.focusedTabID }
 }
 
+/** selectTabSlot — documented for Open MAGO Kit API/type reference. */
 export function selectTabSlot(state: PaneState, binding: string, tabID: Browser.TabID) {
   const entry = selectBinding(state, binding)
 
@@ -655,10 +679,12 @@ export function selectPageAttempt(state: PaneState, binding: string, tabID: Brow
   return slot?.status === "live" ? slot.attempt : undefined
 }
 
+/** isCurrentPage — documented for Open MAGO Kit API/type reference. */
 export function isCurrentPage(state: PaneState, binding: string, tabID: Browser.TabID, attempt: number) {
   return selectPageAttempt(state, binding, tabID) === attempt
 }
 
+/** isFocusedPage — documented for Open MAGO Kit API/type reference. */
 export function isFocusedPage(state: PaneState, binding: string, tabID: Browser.TabID, attempt: number) {
   return isCurrentPage(state, binding, tabID, attempt) && selectBinding(state, binding)?.focusedTabID === tabID
 }

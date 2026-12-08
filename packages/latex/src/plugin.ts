@@ -1,3 +1,9 @@
+/**
+ * @file packages/latex/src/plugin.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/plugin/tui"
 import { createLatexCodeBlockRenderer } from "./markdown"
 

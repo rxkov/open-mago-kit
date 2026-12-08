@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Pty from "./pty.js"
 
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -34,22 +40,32 @@ type Active = {
   listeners: Disp[]
 }
 
+/** ID — documented for Open MAGO Kit API/type reference. */
 export const ID = Pty.ID
+/** ID — documented for Open MAGO Kit API/type reference. */
 export type ID = Pty.ID
 
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Pty.Info
+/** Info — documented for Open MAGO Kit API/type reference. */
 export type Info = Types.DeepMutable<typeof Info.Type>
 
+/** CreateInput — documented for Open MAGO Kit API/type reference. */
 export const CreateInput = Pty.CreateInput
 
+/** CreateInput — documented for Open MAGO Kit API/type reference. */
 export type CreateInput = typeof CreateInput.Type
 
+/** UpdateInput — documented for Open MAGO Kit API/type reference. */
 export const UpdateInput = Pty.UpdateInput
 
+/** UpdateInput — documented for Open MAGO Kit API/type reference. */
 export type UpdateInput = typeof UpdateInput.Type
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { Event } from "@opencode/schema/pty"
 
+/** AttachInput — documented for Open MAGO Kit API/type reference. */
 export type AttachInput = {
   // Absolute output cursor to replay from. -1 tails from the current end; omitted replays the full retained buffer.
   readonly cursor?: number
@@ -59,6 +75,7 @@ export type AttachInput = {
   readonly onEnd: (event: { exitCode?: number }) => void
 }
 
+/** Attachment — documented for Open MAGO Kit API/type reference. */
 export type Attachment = {
   // Retained output from the requested cursor to the current end.
   readonly replay: string
@@ -70,14 +87,17 @@ export type Attachment = {
   readonly detach: () => void
 }
 
+/** NotFoundError — documented for Open MAGO Kit API/type reference. */
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()("Pty.NotFoundError", {
   ptyID: ID,
 }) {}
 
+/** ExitedError — documented for Open MAGO Kit API/type reference. */
 export class ExitedError extends Schema.TaggedError<ExitedError>()("Pty.ExitedError", {
   ptyID: ID,
 }) {}
 
+/** Interface — documented for Open MAGO Kit API/type reference. */
 export interface Interface {
   readonly list: () => Effect.Effect<Info[]>
   readonly get: (id: ID) => Effect.Effect<Info, NotFoundError>
@@ -88,6 +108,7 @@ export interface Interface {
   readonly attach: (id: ID, input: AttachInput) => Effect.Effect<Attachment, NotFoundError | ExitedError>
 }
 
+/** Service — documented for Open MAGO Kit API/type reference. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/Pty") {}
 
 const layer = Layer.effect(
@@ -304,6 +325,7 @@ const layer = Layer.effect(
   }),
 )
 
+/** node — documented for Open MAGO Kit API/type reference. */
 export const node = makeLocationNode({
   service: Service,
   layer,

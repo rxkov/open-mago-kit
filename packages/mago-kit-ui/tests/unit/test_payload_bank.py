@@ -1,3 +1,9 @@
+"""
+Module: packages/mago-kit-ui/tests/unit/test_payload_bank.py
+
+Repository documentation for the Open MAGO Kit codebase.
+"""
+
 from web.payload_bank import get_payloads
 
 

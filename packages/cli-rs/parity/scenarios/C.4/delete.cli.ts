@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.4/delete.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `api session.remove --param sessionID=...`: a DELETE answered with 204 prints nothing, exit 0.
 import { defineCli } from "../../cli/run"
 import { openapi } from "./fixture"

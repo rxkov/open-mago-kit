@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/main/plugin/machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, describe, expect, jest, test } from "bun:test"
 import { PluginError } from "./error"
 import { createDriver, initialState, LOAD_TIMEOUT_MS, loadedHost, transition, type Event, type State } from "./machine"

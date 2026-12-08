@@ -1,3 +1,9 @@
+/**
+ * @file packages/util/src/qr.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // QR Code encoder (ISO/IEC 18004) for byte-mode text at error correction level L, following the structure of
 // Project Nayuki's QR Code generator (MIT): https://www.nayuki.io/page/qr-code-generator-library
 

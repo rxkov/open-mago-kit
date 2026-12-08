@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/crates/plugin/examples/pipe/printer/tui.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Writes from import, setup and a command to check stdout attribution, including dependency output.
 
 import { appendFileSync } from "node:fs"

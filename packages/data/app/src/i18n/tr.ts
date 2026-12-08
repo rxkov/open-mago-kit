@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/app/src/i18n/tr.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const dict = {
   "app.title": "Yapay Zeka Model Kullanım Sıralamaları | OpenCode Data",
   "app.description":

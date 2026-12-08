@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/navigation-deadline.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, jest, test } from "bun:test"
 import { NAVIGATION_DEADLINE_MS, navigationDeadline, navigationProgressDeadline } from "./navigation-deadline"
 

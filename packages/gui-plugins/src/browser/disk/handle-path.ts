@@ -1,6 +1,13 @@
+/**
+ * @file packages/gui-plugins/src/browser/disk/handle-path.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { readlink } from "node:fs/promises"
 import { FileVerificationError } from "../file-verification"
 
+/** HandlePath — documented for Open MAGO Kit API/type reference. */
 export type HandlePath = ReturnType<typeof createHandlePath>
 
 /**

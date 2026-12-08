@@ -1,3 +1,9 @@
+/**
+ * @file packages/stories/src/providers.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createEffect, onCleanup, onMount, type ParentProps } from "solid-js"
 import { MetaProvider } from "@solidjs/meta"
 import { DialogProvider } from "@opencode/ui/context/dialog"
@@ -6,6 +12,7 @@ import { ThemeProvider, useTheme, type ColorScheme } from "@opencode/ui/theme"
 import { LanguageProvider, UiI18nBridge, useLanguage } from "@/runtime/i18n/language"
 import { SettingsProvider } from "@/settings/model"
 
+/** StoryProviders — documented for Open MAGO Kit API/type reference. */
 export function StoryProviders(props: ParentProps<{ scheme?: ColorScheme; direction?: string; locale?: string }>) {
   return (
     <MetaProvider>

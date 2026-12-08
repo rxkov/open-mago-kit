@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.3/year.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `stats --year 2020`: a past calendar year, so the range is fixed (TZ=UTC). Not a terminal: no color and
 // the 80-column default. The summary asks for tool totals only.
 import { defineCli } from "../../cli/run"

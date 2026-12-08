@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/component-tests/tool-status-title.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, sourceURL, story } from "../../stories/playwright/story"
 
 const fixture = sourceURL(new URL("./tool-status-title.fixture.tsx", import.meta.url))

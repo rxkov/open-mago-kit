@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/M.2/failed.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A turn that fails before its first step (`session.execution.failed` with no step error) prints the error once
 // the session settles, above the turn summary; so does an interruption the user did not ask for.
 import { definePty } from "../../pty/run"

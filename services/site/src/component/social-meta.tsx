@@ -1,7 +1,14 @@
+/**
+ * @file services/site/src/component/social-meta.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Meta } from "@solidjs/meta"
 import { config } from "~/config"
 import { useLanguage } from "~/context/language"
 
+/** SocialMeta — documented for Open MAGO Kit API/type reference. */
 export function SocialMeta(props: { title: string; description: string; path: string; image?: string }) {
   const language = useLanguage()
   const image = () => `${config.baseUrl}${props.image ?? "/social-share.png"}`

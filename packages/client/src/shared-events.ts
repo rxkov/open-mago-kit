@@ -1,3 +1,9 @@
+/**
+ * @file packages/client/src/shared-events.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as SharedEvents from "./shared-events.js"
 
 /** The members of event union `A` whose type matches one of `Type`, including `rpc.*` events. */
@@ -7,6 +13,7 @@ export type SelectedEvent<A extends { readonly type: string }, Type extends stri
     : A
   : never
 
+/** SubscribeOptions — documented for Open MAGO Kit API/type reference. */
 export type SubscribeOptions<Type extends string = string> = {
   readonly types?: ReadonlyArray<Type>
   readonly signal?: AbortSignal
@@ -14,6 +21,7 @@ export type SubscribeOptions<Type extends string = string> = {
   readonly onActivity?: () => void
 }
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export function make<A extends { readonly type: string }>(
   connect: (signal: AbortSignal, onActivity: () => void) => AsyncIterable<A>,
 ) {

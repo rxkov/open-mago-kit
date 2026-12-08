@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/OT/table-align.sim.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // A reply with a packing list whose `Qty` column is right-aligned (`---:`) and whose `Weight` and `Packed` columns are
 // centred (`:---:`): each column aligns as the delimiter row says (OpenTUI #2112, on both sides since 0.9.4).
 import { defineSim } from "../../sim/scenario"

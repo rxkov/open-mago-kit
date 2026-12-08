@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/render-context.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createContext, useContext } from "solid-js"
 import type { Renderable } from "@opentui/core"
 import type { ModelInfo } from "@opencode/client"
@@ -7,8 +13,10 @@ import type { ThinkingMode } from "../../context/thinking"
 import type { createTimelineAnchors } from "./anchors"
 import type { GroupKind } from "./grouping/session"
 
+/** PendingAction — documented for Open MAGO Kit API/type reference. */
 export type PendingAction = "steer" | "queue" | "cancel"
 
+/** context — documented for Open MAGO Kit API/type reference. */
 export const context = createContext<{
   /** Content width: terminal width minus vertical tabs, sidebar, and padding. */
   width: number
@@ -37,6 +45,7 @@ export const context = createContext<{
   pendingDelivery: (inboxID: string) => SessionInbox.Delivery | undefined
 }>()
 
+/** use — documented for Open MAGO Kit API/type reference. */
 export function use() {
   const ctx = useContext(context)
   if (!ctx) throw new Error("useContext must be used within a Session component")

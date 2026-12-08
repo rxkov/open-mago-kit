@@ -1,6 +1,13 @@
+/**
+ * @file packages/app/e2e/utils/direction.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, type Page } from "@playwright/test"
 import { SERVER } from "./app"
 
+/** openWithDirection — documented for Open MAGO Kit API/type reference. */
 export async function openWithDirection(page: Page, route: string, direction: "ltr" | "rtl") {
   await page.goto(`/e2e/utils/app-direction.html?${new URLSearchParams({ server: SERVER, route, direction })}`)
 }

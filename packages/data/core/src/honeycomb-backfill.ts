@@ -1,3 +1,9 @@
+/**
+ * @file packages/data/core/src/honeycomb-backfill.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Client } from "@planetscale/database"
 import { readdir } from "node:fs/promises"
 import path from "node:path"

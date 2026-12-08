@@ -1,33 +1,47 @@
+/**
+ * @file packages/core/src/environment/files.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 
+/** FileType — documented for Open MAGO Kit API/type reference. */
 export const FileType = Schema.Literals(["file", "directory", "symlink", "other"])
+/** FileType — documented for Open MAGO Kit API/type reference. */
 export type FileType = typeof FileType.Type
 
+/** FileInfo — documented for Open MAGO Kit API/type reference. */
 export interface FileInfo {
   readonly type: FileType
   readonly size: number
   readonly mtimeMs: number
 }
 
+/** DirEntry — documented for Open MAGO Kit API/type reference. */
 export interface DirEntry {
   readonly name: string
   readonly type: FileType
 }
 
+/** NotFound — documented for Open MAGO Kit API/type reference. */
 export class NotFound extends Schema.TaggedError<NotFound>()("Environment.NotFound", {
   path: Schema.String,
 }) {}
 
+/** WrongKind — documented for Open MAGO Kit API/type reference. */
 export class WrongKind extends Schema.TaggedError<WrongKind>()("Environment.WrongKind", {
   path: Schema.String,
   actual: FileType,
 }) {}
 
+/** Failed — documented for Open MAGO Kit API/type reference. */
 export class Failed extends Schema.TaggedError<Failed>()("Environment.Failed", {
   path: Schema.String,
   cause: Schema.Defect(),
 }) {}
 
+/** FilesImpl — documented for Open MAGO Kit API/type reference. */
 export interface FilesImpl {
   /**
    * Content operations (`read`, `list`) follow final symlinks; metadata operations (`stat` and entry
@@ -51,6 +65,7 @@ export interface FilesImpl {
   readonly append: (path: string, bytes: Uint8Array) => Effect.Effect<void, Failed>
 }
 
+/** Files — documented for Open MAGO Kit API/type reference. */
 export interface Files extends FilesImpl {}
 
 /**

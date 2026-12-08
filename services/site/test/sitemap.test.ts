@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/sitemap.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { fileURLToPath } from "node:url"
 // SolidStart's own file router, which builds the route manifest the app serves /sitemap-pages.xml from.

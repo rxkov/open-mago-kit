@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/push-sender.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { beforeEach, describe, expect } from "bun:test"
 import { createDecipheriv, createECDH, hkdfSync } from "node:crypto"
 import { Effect } from "effect"

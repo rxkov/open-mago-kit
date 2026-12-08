@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/ui/src/forms/radio/radio.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 [data-component="radio-v2"] {
   display: flex;
   flex-direction: column;

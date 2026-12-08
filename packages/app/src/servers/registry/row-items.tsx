@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/servers/registry/row-items.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Menu } from "@opencode/ui/menu"
 import { For } from "solid-js"
 import { useServerRowItems } from "@/runtime/plugin/servers"

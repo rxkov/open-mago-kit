@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/panel.fixture.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Browser } from "@opencode/plugin-browser/rpc"
 import { uuid } from "@opencode/util/uuid"
 import { Schema } from "effect"
@@ -138,6 +144,7 @@ type PaneFixtureState = {
   selection: string
 }
 
+/** BrowserScenario — documented for Open MAGO Kit API/type reference. */
 export type BrowserScenario = "Page" | "Empty" | "Recent" | "History" | "Loading" | "Failed" | "Suspended"
 
 type ElementRect = Pick<DOMRect, "x" | "y" | "width" | "height">
@@ -231,6 +238,7 @@ function importedPages(now: number): PageVisit[] {
 
 // Component-test fixture: the real pane on the real host embeds, with the desktop faked at its two
 // boundaries: the model's main-process pane (tab state, picker events) and the host bridge that shows native views.
+/** mountBrowserPane — documented for Open MAGO Kit API/type reference. */
 export function mountBrowserPane(input: PaneHost) {
   const host = document.createElement("main")
   host.dataset.testid = "browser-pane-fixture"
@@ -253,6 +261,7 @@ export function mountBrowserPane(input: PaneHost) {
 
 // Both hosts exercise the real model and pane. The lab draws an in-memory document where the component tests
 // measure native embed layouts and captures.
+/** browserPaneFixture — documented for Open MAGO Kit API/type reference. */
 export function browserPaneFixture(input: PaneHost | StoryHost) {
   return function Fixture() {
     const language = input.useLanguage()
@@ -1357,6 +1366,7 @@ type RegionFixtureState = {
 // Component-test fixture: the real side region over the real browser and file plugins, with the host's
 // session, layout, and storage HostApis and the pane's main-process Ipc faked at their boundaries. Alpha was
 // left on a file tab; Beta on a browser tab whose page the desktop reports only with its first inventory.
+/** mountBrowserRegion — documented for Open MAGO Kit API/type reference. */
 export function mountBrowserRegion(input: RegionHost) {
   const host = document.createElement("main")
   host.dataset.testid = "browser-region-fixture"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/session/composer/free-limit-panel.standalone.stories.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Show } from "solid-js"
 import { DialogStoryRuntime } from "@/components-lab/dialog-story-runtime"
 import { SessionFreeLimitPanel } from "./free-limit-panel"
@@ -36,10 +42,14 @@ export default {
   ),
 }
 
+/** LimitReached — documented for Open MAGO Kit API/type reference. */
 export const LimitReached = {}
 
+/** NextDayReset — documented for Open MAGO Kit API/type reference. */
 export const NextDayReset = { args: { reset: "tomorrow" } }
 
+/** UnknownReset — documented for Open MAGO Kit API/type reference. */
 export const UnknownReset = { args: { reset: "unknown" } }
 
+/** PaidProviderConnected — documented for Open MAGO Kit API/type reference. */
 export const PaidProviderConnected = { args: { paid: true } }

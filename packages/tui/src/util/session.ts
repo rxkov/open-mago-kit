@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/util/session.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { JobInfo, ModelInfo, SessionMessageInfo } from "@opencode/client"
 import { lastAssistantWithUsage } from "@opencode/client/solid"
 import { Locale } from "./locale"
@@ -7,6 +13,7 @@ type SessionNode = {
   parentID?: string | null
 }
 
+/** sessionFamily — documented for Open MAGO Kit API/type reference. */
 export function sessionFamily<T extends SessionNode>(sessions: readonly T[], sessionID: string) {
   const byID = new Map(sessions.map((session) => [session.id, session]))
   const current = byID.get(sessionID)
@@ -43,6 +50,7 @@ export function sessionFamily<T extends SessionNode>(sessions: readonly T[], ses
   return walk(root(current).id, [])
 }
 
+/** contextUsage — documented for Open MAGO Kit API/type reference. */
 export function contextUsage(
   messages: ReadonlyArray<SessionMessageInfo>,
   models: ReadonlyArray<ModelInfo> | undefined,
@@ -60,12 +68,14 @@ export function contextUsage(
   }
 }
 
+/** formatContextUsage — documented for Open MAGO Kit API/type reference. */
 export function formatContextUsage(tokens: number, percent?: number) {
   const value = Locale.number(tokens)
   return percent === undefined ? value : `${value} (${percent}%)`
 }
 
 // Running jobs in a session's tree. A subagent job belongs to the child it runs.
+/** ownedJobs — documented for Open MAGO Kit API/type reference. */
 export function ownedJobs(jobs: readonly JobInfo[], sessionID: string, parentID: (id: string) => string | undefined) {
   return jobs.filter((job) => {
     const seen = new Set<string>()
@@ -82,6 +92,7 @@ export function ownedJobs(jobs: readonly JobInfo[], sessionID: string, parentID:
 }
 
 // A script moved to the background ends its execute call with the job's id; its first line of code names it.
+/** scriptLabel — documented for Open MAGO Kit API/type reference. */
 export function scriptLabel(messages: readonly SessionMessageInfo[], job: JobInfo) {
   const code = messages
     .flatMap((message) => (message.type === "assistant" ? message.content : []))

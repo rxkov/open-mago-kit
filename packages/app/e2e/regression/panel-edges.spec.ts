@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/e2e/regression/panel-edges.spec.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test, type Locator, type Page } from "@playwright/test"
 import { seed, sessionHref } from "../utils/app"
 import { fixture, installStressSessionTabs, mockStressTimeline } from "../utils/session-fixture"

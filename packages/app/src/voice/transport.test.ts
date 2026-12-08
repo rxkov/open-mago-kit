@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/voice/transport.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, beforeEach, expect, jest, test } from "bun:test"
 import type { OpenCodeClient } from "@opencode/client/promise"
 import { CLOSE_TIMEOUT, DISCONNECT_GRACE, JOIN_TIMEOUT } from "./transport-machine"

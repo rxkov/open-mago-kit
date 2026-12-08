@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/plugin/goal.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as GoalPlugin from "./goal.js"
 
 import { isContextOverflowFailure, Message } from "@opencode/ai/effect"
@@ -12,8 +18,11 @@ import JUDGE from "./goal/judge.txt"
 import KICKOFF from "./goal/kickoff.txt"
 import REMINDER from "./goal/reminder.txt"
 
+/** MAX_OBJECTIVE — documented for Open MAGO Kit API/type reference. */
 export const MAX_OBJECTIVE = 4_000
+/** MAX_ROUNDS — documented for Open MAGO Kit API/type reference. */
 export const MAX_ROUNDS = 50
+/** MAX_STALLS — documented for Open MAGO Kit API/type reference. */
 export const MAX_STALLS = 3
 /** How long an active goal may sit idle, waiting on background work that never reports, before it pauses. */
 export const WAIT_LIMIT = Duration.minutes(30)
@@ -37,6 +46,7 @@ const decodeVerdict = Schema.decodeUnknownOption(Schema.fromJsonString(Verdict))
 
 const USAGE = "Usage: /goal <objective> | pause | resume | clear"
 
+/** Plugin — documented for Open MAGO Kit API/type reference. */
 export const Plugin = define({
   id: "opencode.goal",
   effect: Effect.fn(function* (ctx) {

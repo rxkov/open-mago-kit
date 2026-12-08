@@ -1,3 +1,9 @@
+/**
+ * @file services/site/test/legal-drafts.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import path from "node:path"
 import { Glob } from "bun"

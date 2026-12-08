@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/image-client.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Context, Effect, Layer, Schema, Stream } from "effect"
 import type { AwaitOptions } from "./generation.js"
 import { MediaClient } from "./media-client.js"
@@ -14,8 +20,11 @@ export interface Interface
   readonly cancel: (model: ImageModel, id: string) => Effect.Effect<void, AIError>
 }
 
+/** ImageClientService — documented for Open MAGO Kit API/type reference. */
 export class ImageClientService extends Context.Service<ImageClientService, Interface>()("@opencode/ImageClient") {}
+/** Service — documented for Open MAGO Kit API/type reference. */
 export const Service = ImageClientService
+/** Service — documented for Open MAGO Kit API/type reference. */
 export type Service = ImageClientService
 
 const responseEvents = (response: ImageResponse) => [
@@ -26,6 +35,7 @@ const responseEvents = (response: ImageResponse) => [
 // A queued image route whose token isn't a string is a programmer defect, not a provider error.
 const decodeID = (token: unknown) => Schema.decodeUnknownEffect(Schema.String)(token).pipe(Effect.orDie)
 
+/** layer — documented for Open MAGO Kit API/type reference. */
 export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
@@ -74,6 +84,7 @@ export const layer = Layer.effect(
   }),
 )
 
+/** ImageClient — documented for Open MAGO Kit API/type reference. */
 export const ImageClient = {
   Service,
   layer,

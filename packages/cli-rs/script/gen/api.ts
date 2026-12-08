@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/gen/api.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Generates Rust API types and endpoints from ClientApi.
 import { compile, type Endpoint } from "@opencode/httpapi-codegen"
 import { ClientApi, clientNamespace, groupNames, promiseOmitEndpoints } from "@opencode/protocol/client"

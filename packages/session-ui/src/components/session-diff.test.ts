@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/components/session-diff.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { parseDiffFromFile } from "@pierre/diffs"
 import { createTwoFilesPatch } from "diff"

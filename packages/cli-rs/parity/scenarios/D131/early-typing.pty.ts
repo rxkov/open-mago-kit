@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/D131/early-typing.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // D131: keys typed at once on start, while the model list is still loading (the server answers it after 4 s), reach
 // the prompt without waiting for it. The Windows run saw typing stall for 20 s and 28 s before the model showed.
 import { definePty } from "../../pty/run"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/ssh/bootstrap.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Option, Schema } from "effect"
 import { HttpClient } from "effect/http"
 import { parseTarget, quote, runSsh, sshArgs, SshFailure } from "./command"
@@ -16,11 +22,13 @@ for file in "\${XDG_STATE_HOME:-$HOME/.local/state}"/opencode/service*.json; do
 done
 `
 
+/** discoverScript — documented for Open MAGO Kit API/type reference. */
 export const discoverScript = `set -eu
 ${RemoteCli.discoverScript({ fromPath: true, cache: { directory: ".opencode/desktop-ssh", prefix: "0.0.0-beta-" } })}
 if [ -z "$cli" ]; then exit 0; fi
 ${registrationScript}`
 
+/** startScript — documented for Open MAGO Kit API/type reference. */
 export function startScript(version: string, replace = false) {
   return `set -eu
 cli="${binaryPath(version)}"
@@ -37,6 +45,7 @@ const Registration = Schema.fromJsonString(
   }),
 )
 
+/** parseRegistration — documented for Open MAGO Kit API/type reference. */
 export function parseRegistration(output: string) {
   const status = output
     .split(/\r?\n/)
@@ -56,6 +65,7 @@ export function parseRegistration(output: string) {
   return undefined
 }
 
+/** binaryPath — documented for Open MAGO Kit API/type reference. */
 export function binaryPath(version: string) {
   return `$HOME/.opencode/desktop-ssh/${RemoteCli.requireVersion(version)}/opencode`
 }
@@ -73,6 +83,7 @@ function connectionAddress(address: string, password: string) {
   }
 }
 
+/** bootstrap — documented for Open MAGO Kit API/type reference. */
 export const bootstrap = Effect.fn("Ssh.bootstrap")(function* (input: {
   target: ReturnType<typeof parseTarget>
   version: string

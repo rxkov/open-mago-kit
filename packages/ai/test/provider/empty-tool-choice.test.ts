@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/test/provider/empty-tool-choice.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect } from "bun:test"
 import { Effect } from "effect"
 import { ai, Message, ToolCallPart } from "../../src/effect.js"

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/lib/legal-documents.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { absoluteUrl, blocks, type MarkdownContext } from "~/lib/markdown"
 import { legalDate, legalDatesLine, legalHeadings, legalVersions, type LegalDocumentContent } from "~/lib/legal"
 import { privacyPolicy } from "~/lib/legal/privacy-policy"

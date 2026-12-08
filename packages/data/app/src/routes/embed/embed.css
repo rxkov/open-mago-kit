@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/data/app/src/routes/embed/embed.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* An embed (routes/embed): the card alone, filling the iframe, letterboxed if the host frames it at another shape. */
 html:has([data-page="embed"]),
 html:has([data-page="embed"]) body {

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade3d/stage.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   ACESFilmicToneMapping,
   AdditiveBlending,
@@ -55,11 +61,16 @@ import { hsv as hsvChannels, tuning } from "./tuning"
 
 const hsv = (hue: number, saturation: number) => new Color().setRGB(...hsvChannels(hue, saturation), SRGBColorSpace)
 
+/** Quality — documented for Open MAGO Kit API/type reference. */
 export type Quality = "high" | "lite"
+/** ViewName — documented for Open MAGO Kit API/type reference. */
 export type ViewName = "wide" | "door" | "low" | "climb" | "screen" | "play"
+/** ScreenLook — documented for Open MAGO Kit API/type reference. */
 export type ScreenLook = CanvasScreenState | "play" | "off"
+/** Rect — documented for Open MAGO Kit API/type reference. */
 export type Rect = { x: number; y: number; w: number; h: number }
 
+/** StageEvents — documented for Open MAGO Kit API/type reference. */
 export type StageEvents = {
   ready: () => void
   pickup: () => void
@@ -73,6 +84,7 @@ export type StageEvents = {
   slow: () => void
 }
 
+/** StageOptions — documented for Open MAGO Kit API/type reference. */
 export type StageOptions = {
   canvas: HTMLCanvasElement
   /** The DOM screen (ArcadeScreen), mapped onto the glass with a matrix3d every frame. */
@@ -98,6 +110,7 @@ const dark = [0.012, 0.02, 0.045] as const
 type Pose = { position: Vector3; target: Vector3; up: Vector3 }
 type CoinMode = "rest" | "held" | "anim" | "gone"
 
+/** createStage — documented for Open MAGO Kit API/type reference. */
 export async function createStage(options: StageOptions) {
   const { canvas, events } = options
   let quality = options.quality
@@ -1200,6 +1213,7 @@ export async function createStage(options: StageOptions) {
   }
 }
 
+/** Stage — documented for Open MAGO Kit API/type reference. */
 export type Stage = Awaited<ReturnType<typeof createStage>>
 
 function smoothstep(edge0: number, edge1: number, value: number) {

@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/phone-features.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import "./phone-features.css"
 import { createSignal, createUniqueId, For, Show } from "solid-js"
 import { Faq } from "~/component/faq"

@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/plugin/tool-input-repair.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect } from "bun:test"
 import { Agent } from "@opencode/core/agent"
 import { ToolInputRepairPlugin } from "@opencode/core/plugin/tool-input-repair"

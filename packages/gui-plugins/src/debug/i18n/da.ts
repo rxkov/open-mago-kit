@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/debug/i18n/da.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "command.toggle": "Slå fejlfindingslinjen til eller fra",
   providerAriaLabel: "Diagnosticering af udbyderens ydeevne",

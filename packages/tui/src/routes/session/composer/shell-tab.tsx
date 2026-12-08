@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/src/routes/session/composer/shell-tab.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createMemo, For, Show, createEffect, onMount, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
 import { TextAttributes, ScrollBoxRenderable } from "@opentui/core"
@@ -9,6 +15,7 @@ import { useComposerTab } from "./context"
 import { useDialog } from "../../../ui/dialog"
 import { DialogShellOutput } from "../../../component/dialog-shell-output"
 
+/** ShellTab — documented for Open MAGO Kit API/type reference. */
 export function ShellTab(props: { sessionID: string }) {
   const data = useData()
   const client = useClient()

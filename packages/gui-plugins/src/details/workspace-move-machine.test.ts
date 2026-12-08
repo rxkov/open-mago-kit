@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/details/workspace-move-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   WORKSPACE_CREATE_TIMEOUT_MS,

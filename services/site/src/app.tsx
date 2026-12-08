@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/app.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Link, Title, Meta } from "@solidjs/meta"
 import { Router, useCurrentMatches, useLocation } from "@solidjs/router"
 import { FileRoutes } from "@solidjs/start/router"
@@ -79,6 +85,7 @@ if (!isServer) {
   })
 }
 
+/** App — documented for Open MAGO Kit API/type reference. */
 export default function App() {
   return (
     <Router

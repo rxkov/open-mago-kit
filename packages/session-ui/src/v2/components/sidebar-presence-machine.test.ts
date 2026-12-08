@@ -1,3 +1,9 @@
+/**
+ * @file packages/session-ui/src/v2/components/sidebar-presence-machine.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import {
   createSidebarPresenceState,

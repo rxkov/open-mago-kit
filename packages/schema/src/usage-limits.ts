@@ -1,3 +1,9 @@
+/**
+ * @file packages/schema/src/usage-limits.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as UsageLimits from "./usage-limits.js"
 
 import { Schema } from "effect"
@@ -11,6 +17,7 @@ const Instant = Schema.Finite.annotate({ description: "Milliseconds since the Un
 
 /** One window of the OpenCode Go allowance. */
 export interface Meter extends Schema.Schema.Type<typeof Meter> {}
+/** Meter — documented for Open MAGO Kit API/type reference. */
 export const Meter = Schema.Struct({
   /** How much of the window's allowance is used. */
   percent: Percent,
@@ -21,6 +28,7 @@ export const Meter = Schema.Struct({
 
 /** The OpenCode Go allowance of a workspace the member subscribes to Go in. */
 export interface Go extends Schema.Schema.Type<typeof Go> {}
+/** Go — documented for Open MAGO Kit API/type reference. */
 export const Go = Schema.Struct({
   rolling: Meter,
   weekly: Meter,
@@ -29,6 +37,7 @@ export const Go = Schema.Struct({
 
 /** A model a budget covers, by the IDs OpenCode knows it by. */
 export interface BudgetModel extends Schema.Schema.Type<typeof BudgetModel> {}
+/** BudgetModel — documented for Open MAGO Kit API/type reference. */
 export const BudgetModel = Schema.Struct({
   providerID: Provider.ID,
   modelID: Model.ID,
@@ -39,6 +48,7 @@ export const BudgetModel = Schema.Struct({
 
 /** A monthly spend limit the OpenCode Console workspace sets on the member. */
 export interface Budget extends Schema.Schema.Type<typeof Budget> {}
+/** Budget — documented for Open MAGO Kit API/type reference. */
 export const Budget = Schema.Struct({
   id: Schema.String,
   limit: Money.USD,
@@ -64,6 +74,7 @@ export const Budget = Schema.Struct({
 
 /** The usage limits of the OpenCode Console workspace a location is signed in to. */
 export interface Info extends Schema.Schema.Type<typeof Info> {}
+/** Info — documented for Open MAGO Kit API/type reference. */
 export const Info = Schema.Struct({
   workspace: Schema.Struct({
     id: Schema.String,

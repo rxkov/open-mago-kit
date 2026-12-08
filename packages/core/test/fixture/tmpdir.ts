@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/fixture/tmpdir.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import fs from "fs/promises"
 import os from "os"
 import path from "path"
@@ -5,6 +11,7 @@ import { Effect } from "effect"
 
 type TempDir = { readonly path: string }
 
+/** tmpdir — documented for Open MAGO Kit API/type reference. */
 export const tmpdir = async (prefix = "opencode-core-test-") => {
   const dir = await make(prefix)
   return {
@@ -15,12 +22,14 @@ export const tmpdir = async (prefix = "opencode-core-test-") => {
   }
 }
 
+/** tmpdirScoped — documented for Open MAGO Kit API/type reference. */
 export const tmpdirScoped = (prefix = "opencode-core-test-") =>
   Effect.acquireRelease(
     Effect.tryPromise(() => make(prefix)),
     (dir) => Effect.tryPromise(() => remove(dir)).pipe(Effect.orDie),
   ).pipe(Effect.map((path) => ({ path })))
 
+/** withTempDir — documented for Open MAGO Kit API/type reference. */
 export const withTempDir = <A, E, R>(body: (tmp: TempDir) => Effect.Effect<A, E, R>) =>
   Effect.acquireUseRelease(
     Effect.tryPromise(() => make("opencode-core-test-")),

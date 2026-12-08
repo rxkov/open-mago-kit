@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/file/i18n/fo.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export default {
   "tree.all": "Allar fílur",
   "tab.notFound": "Fíla ikki funnin: {{name}}",

@@ -1,17 +1,27 @@
+/**
+ * @file packages/app/src/shell/titlebar/session-events.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { ServerConnection } from "@/runtime/server/registry"
 
+/** SESSION_TABS_REMOVED_EVENT — documented for Open MAGO Kit API/type reference. */
 export const SESSION_TABS_REMOVED_EVENT = "opencode:session-tabs-removed"
 
+/** SessionTabsRemovedDetail — documented for Open MAGO Kit API/type reference. */
 export type SessionTabsRemovedDetail = {
   server: ServerConnection.Key
   directory: string
   sessionIDs: string[]
 }
 
+/** notifySessionTabsRemoved — documented for Open MAGO Kit API/type reference. */
 export function notifySessionTabsRemoved(input: SessionTabsRemovedDetail) {
   window.dispatchEvent(new CustomEvent(SESSION_TABS_REMOVED_EVENT, { detail: input }))
 }
 
+/** readSessionTabsRemovedDetail — documented for Open MAGO Kit API/type reference. */
 export function readSessionTabsRemovedDetail(event: Event): SessionTabsRemovedDetail | undefined {
   if (!(event instanceof CustomEvent)) return undefined
 

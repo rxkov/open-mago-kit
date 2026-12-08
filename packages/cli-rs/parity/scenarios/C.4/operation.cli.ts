@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.4/operation.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // `api session.get --param ...`: the operation from `/openapi.json`, the path parameter encoded with
 // `encodeURIComponent`, the other parameters as the query in the record's key order (integer-like keys
 // first, a repeated key keeps its first place and its last value).

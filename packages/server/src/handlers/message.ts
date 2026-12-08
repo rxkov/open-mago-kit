@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/message.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { SessionMessage } from "@opencode/core/session/message"
 import { Session } from "@opencode/core/session"
 import { Effect, Option, Schema } from "effect"
@@ -28,6 +34,7 @@ const cursor = {
   },
 }
 
+/** MessageHandler — documented for Open MAGO Kit API/type reference. */
 export const MessageHandler = HttpApiBuilder.group(Api, "server.message", (handlers) =>
   Effect.gen(function* () {
     const session = yield* Session.Service

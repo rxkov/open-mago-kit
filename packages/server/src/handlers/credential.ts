@@ -1,3 +1,9 @@
+/**
+ * @file packages/server/src/handlers/credential.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Credential } from "@opencode/core/credential"
 import { FileSystem } from "@opencode/core/filesystem"
 import { Integration } from "@opencode/core/integration"
@@ -11,6 +17,7 @@ import { HttpApiBuilder, HttpApiSchema } from "effect/http-api"
 import { Api } from "../api"
 import { requireConnectable } from "./integration"
 
+/** CredentialHandler — documented for Open MAGO Kit API/type reference. */
 export const CredentialHandler = HttpApiBuilder.group(Api, "server.credential", (handlers) =>
   Effect.gen(function* () {
     const global = yield* Global.Service

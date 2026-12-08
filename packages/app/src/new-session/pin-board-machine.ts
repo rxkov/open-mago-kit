@@ -1,7 +1,15 @@
+/**
+ * @file packages/app/src/new-session/pin-board-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Where a pin is: in its socket, flying, piled on the composer or floor, flying home, or knocked off the panel by the
 // brick breaker ball (its socket stays empty until the game ends).
+/** PinPhase — documented for Open MAGO Kit API/type reference. */
 export type PinPhase = "home" | "air" | "rest" | "return" | "out"
 
+/** Pin — documented for Open MAGO Kit API/type reference. */
 export type Pin = {
   c: number
   r: number
@@ -34,6 +42,7 @@ export type Pin = {
 }
 
 // What the board does with input. Held in a plain variable and replaced whole, never in a Solid store.
+/** PinBoardState — documented for Open MAGO Kit API/type reference. */
 export type PinBoardState =
   | {
       readonly status: "interactive"
@@ -47,6 +56,7 @@ export type PinBoardState =
   | { readonly status: "closing"; readonly closedAt: number }
   | { readonly status: "disposed" }
 
+/** PinBoardEvent — documented for Open MAGO Kit API/type reference. */
 export type PinBoardEvent =
   | { readonly type: "pointer.down"; readonly x: number; readonly y: number }
   | { readonly type: "pointer.dragged"; readonly x: number; readonly y: number }
@@ -59,6 +69,7 @@ export type PinBoardEvent =
 
 const DISPOSED: PinBoardState = Object.freeze({ status: "disposed" })
 
+/** createPinBoardState — documented for Open MAGO Kit API/type reference. */
 export function createPinBoardState(): PinBoardState {
   return { status: "interactive", dragging: false, dragX: 0, dragY: 0, knockedAt: -99 }
 }
@@ -98,10 +109,12 @@ export function acceptsPointer(state: PinBoardState) {
   return state.status === "interactive"
 }
 
+/** acceptsGameInput — documented for Open MAGO Kit API/type reference. */
 export function acceptsGameInput(state: PinBoardState) {
   return state.status === "game"
 }
 
+/** isBoardDragging — documented for Open MAGO Kit API/type reference. */
 export function isBoardDragging(state: PinBoardState) {
   return state.status === "interactive" && state.dragging
 }
@@ -119,6 +132,7 @@ export function shouldReassemble(state: PinBoardState, air: number, loose: numbe
   return (air === 0 && idle > 2) || idle > 6
 }
 
+/** boardCloseAge — documented for Open MAGO Kit API/type reference. */
 export function boardCloseAge(state: PinBoardState, now: number) {
   return state.status === "closing" ? now - state.closedAt : -1
 }
@@ -146,6 +160,7 @@ export function relayoutPins(pins: Pin[], x0: number, y0: number, pitch: number)
   }
 }
 
+/** countHomePins — documented for Open MAGO Kit API/type reference. */
 export function countHomePins(pins: readonly Pin[]) {
   let n = 0
 
@@ -154,6 +169,7 @@ export function countHomePins(pins: readonly Pin[]) {
   return n
 }
 
+/** createPin — documented for Open MAGO Kit API/type reference. */
 export function createPin(c: number, r: number, lv: number): Pin {
   return {
     c,

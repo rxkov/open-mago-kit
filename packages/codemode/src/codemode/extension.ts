@@ -1,3 +1,9 @@
+/**
+ * @file packages/codemode/src/codemode/extension.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export * as Extension from "./extension.js"
 
 import type { Effect } from "effect"
@@ -51,6 +57,7 @@ type GlobalServices<Global> = Global extends (...args: never) => unknown
 
 type Requirements<F> = F extends (...args: never) => infer Result ? Effect.Services<Result> : never
 
+/** make — documented for Open MAGO Kit API/type reference. */
 export const make = <const Globals extends Readonly<Record<string, unknown>>>(
   options: Extension<Globals>,
 ): Extension<Globals> => {
@@ -69,6 +76,7 @@ export const make = <const Globals extends Readonly<Record<string, unknown>>>(
 
 const asyncGlobals = new WeakSet<Function>()
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export { StreamingResponse } from "psychoscript/effect"
 const AsyncFunction = (async () => {}).constructor
 
@@ -78,6 +86,7 @@ export const async = <F extends Function>(global: F): F => {
   return global
 }
 
+/** isAsync — documented for Open MAGO Kit API/type reference. */
 export const isAsync = (global: Function) => global instanceof AsyncFunction || asyncGlobals.has(global)
 
 const constructibleGlobals = new WeakSet<Function>()
@@ -91,4 +100,5 @@ export const constructible = <F extends Function>(global: F): F => {
   return global
 }
 
+/** isConstructible — documented for Open MAGO Kit API/type reference. */
 export const isConstructible = (global: Function) => constructibleGlobals.has(global)

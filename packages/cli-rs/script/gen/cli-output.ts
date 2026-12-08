@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/script/gen/cli-output.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Records what the TypeScript CLI prints for help and usage errors, with colors (FORCE_COLOR=1),
 // into crates/cli/tests/fixtures/cli. Each usage error records the environment it ran in. The Rust tests in
 // crates/cli/src/tests/output.rs compare their own output with these files byte for byte, and with the colors

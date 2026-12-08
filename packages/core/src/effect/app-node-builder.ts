@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/src/effect/app-node-builder.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { buildLocationServiceMap } from "../location-services.js"
 import { LocationServiceMap } from "../location-service-map.js"
 import { LayerNode } from "@opencode/util/effect/layer-node"
@@ -20,6 +26,7 @@ const instances = makeGlobalNode({
   deps: [LocationServiceMap.node],
 })
 
+/** build — documented for Open MAGO Kit API/type reference. */
 export function build<A, E>(root: LayerNode.Graph<A, E>, replacements: LayerNode.Replacements = []) {
   const bindings = [Instance.node.replace(instances), ...replacements]
   return LayerNode.compile(root, {

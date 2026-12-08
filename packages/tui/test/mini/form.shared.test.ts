@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/mini/form.shared.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { FormField, FormInfo } from "@opencode/client/promise"
 import {

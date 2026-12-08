@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/E.15a/ctrl-c.pty.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // Ctrl+C in the diff viewer (F15, big-boi's review of P6c): TS binds `app.exit` to close the viewer, so the chord in
 // the full-screen route goes back home and the app keeps running; a second one on home, with an empty prompt, exits.
 // Rust's host takes the reserved chord, which no plugin sees, to leave a plugin's route.

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/general/behavior.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { onCleanup } from "solid-js"
 import {
   createSoundPreviewState,
@@ -19,6 +25,7 @@ type ShellSelectOption = {
   terminalOnly: boolean
 }
 
+/** createShellOptions — documented for Open MAGO Kit API/type reference. */
 export function createShellOptions(input: { shells: ShellOption[]; current: string | undefined }) {
   const counts = input.shells.reduce((result, shell) => {
     result.set(shell.name, (result.get(shell.name) ?? 0) + 1)
@@ -48,6 +55,7 @@ export function createShellOptions(input: { shells: ShellOption[]; current: stri
   return options
 }
 
+/** createSoundPreviewController — documented for Open MAGO Kit API/type reference. */
 export function createSoundPreviewController(player: (id: string | undefined) => Promise<(() => void) | undefined>) {
   let state = createSoundPreviewState()
   let timer: ReturnType<typeof setTimeout> | undefined

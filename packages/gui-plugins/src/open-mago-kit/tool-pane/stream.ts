@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/tool-pane/stream.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type ToolPaneEvent, TOOL_PANE_REDACTION_RULES, TOOL_PANE_REDACTION_STATES } from "./contract"
 
 type RedactionRule = (typeof TOOL_PANE_REDACTION_RULES)[number]
@@ -9,17 +15,20 @@ type RedactionApplication = {
   applied: boolean
 }
 
+/** ToolPaneRedactedLog — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneRedactedLog = {
   message: string
   rules: readonly RedactionRule[]
   secret_scan: RedactionState
 }
 
+/** ToolPaneDedupeLink — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneDedupeLink = {
   event_id: string
   dedupe_key: string
 }
 
+/** ToolPaneDedupeResult — documented for Open MAGO Kit API/type reference. */
 export type ToolPaneDedupeResult = {
   retained: readonly ToolPaneEvent[]
   links: readonly ToolPaneDedupeLink[]
@@ -35,6 +44,7 @@ function toolPaneLogKey(message: string): string {
   return `dup_${Bun.CryptoHasher.hash("sha256", message).toString("hex")}`
 }
 
+/** redactToolPaneLog — documented for Open MAGO Kit API/type reference. */
 export function redactToolPaneLog(message: string): ToolPaneRedactedLog {
   const rules: RedactionRule[] = []
   let current = message
@@ -78,6 +88,7 @@ export function redactToolPaneLog(message: string): ToolPaneRedactedLog {
   }
 }
 
+/** dedupeToolPaneLogs — documented for Open MAGO Kit API/type reference. */
 export function dedupeToolPaneLogs(events: readonly ToolPaneEvent[]): ToolPaneDedupeResult {
   const retained: ToolPaneEvent[] = []
   const links: ToolPaneDedupeLink[] = []

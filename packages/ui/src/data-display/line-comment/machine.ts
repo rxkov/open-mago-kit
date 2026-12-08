@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/src/data-display/line-comment/machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 export const MENTION_LIMIT = 10
 
 /** A file search that never answers stops holding Enter and Tab after this long. */
@@ -53,6 +59,7 @@ export type LineCommentEditorState =
   | { readonly status: "submitting"; readonly attempt: number; readonly alternate: boolean }
   | { readonly status: "disposed" }
 
+/** LineCommentEditorKey — documented for Open MAGO Kit API/type reference. */
 export type LineCommentEditorKey = {
   readonly key: string
   readonly ctrl: boolean
@@ -62,6 +69,7 @@ export type LineCommentEditorKey = {
   readonly repeat: boolean
 }
 
+/** LineCommentEditorEvent — documented for Open MAGO Kit API/type reference. */
 export type LineCommentEditorEvent =
   /** Props changed, or the owner replaced the value; `token` is read from the textarea after the change. */
   | { readonly type: "props.synced"; readonly config: LineCommentEditorConfig; readonly token: MentionToken | null }
@@ -87,12 +95,14 @@ export type LineCommentEditorEvent =
   | { readonly type: "cancel.requested" }
   | { readonly type: "disposed" }
 
+/** LineCommentEditorEffect — documented for Open MAGO Kit API/type reference. */
 export type LineCommentEditorEffect =
   | { readonly type: "mention.load"; readonly attempt: number; readonly query: string }
   | { readonly type: "mention.insert"; readonly path: string; readonly token: MentionToken }
   | { readonly type: "submit"; readonly mode: "primary" | "alternate"; readonly value: string }
   | { readonly type: "cancel"; readonly blur: boolean }
 
+/** LineCommentEditorTransition — documented for Open MAGO Kit API/type reference. */
 export type LineCommentEditorTransition = {
   readonly state: LineCommentEditorState
   readonly effects: readonly LineCommentEditorEffect[]
@@ -104,6 +114,7 @@ type Live = Exclude<LineCommentEditorState, { status: "disposed" | "submitting" 
 
 const NO_EFFECTS: readonly LineCommentEditorEffect[] = Object.freeze([])
 
+/** createLineCommentEditorState — documented for Open MAGO Kit API/type reference. */
 export function createLineCommentEditorState(): LineCommentEditorState {
   return { status: "editing", attempt: 0, alternate: false, dismissed: null }
 }
@@ -122,6 +133,7 @@ export function parseMentionToken(
   return { query: match[1], start: selectionStart - match[0].length, end: selectionStart }
 }
 
+/** transitionLineCommentEditor — documented for Open MAGO Kit API/type reference. */
 export function transitionLineCommentEditor(
   state: LineCommentEditorState,
   event: LineCommentEditorEvent,
@@ -192,6 +204,7 @@ export function transitionLineCommentEditor(
   return textareaKey(state, event, event.config)
 }
 
+/** viewLineCommentEditor — documented for Open MAGO Kit API/type reference. */
 export function viewLineCommentEditor(state: LineCommentEditorState, config: LineCommentEditorConfig) {
   const submitting = state.status === "submitting"
   const submittable = canSubmit(config)

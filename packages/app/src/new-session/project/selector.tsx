@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/new-session/project/selector.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { type Accessor, createMemo } from "solid-js"
 import { Icon } from "@opencode/ui/icon"
 import { useLanguage } from "@/runtime/i18n/language"
@@ -14,6 +20,7 @@ export type PromptServer = {
   label?: string
 }
 
+/** PromptProject — documented for Open MAGO Kit API/type reference. */
 export type PromptProject = {
   name?: string
   id?: string
@@ -28,6 +35,7 @@ export type PromptProject = {
   server?: PromptServer
 }
 
+/** PromptProjectControls — documented for Open MAGO Kit API/type reference. */
 export type PromptProjectControls = {
   available: PromptProject[]
   /** The ready servers a project can be added to, when more than one server is listed. */
@@ -40,6 +48,7 @@ export type PromptProjectControls = {
   add: (title: string, server?: string) => void
 }
 
+/** createPromptProjectController — documented for Open MAGO Kit API/type reference. */
 export function createPromptProjectController(input: { controls: Accessor<PromptProjectControls> }) {
   const language = useLanguage()
 
@@ -90,8 +99,10 @@ export function createPromptProjectController(input: { controls: Accessor<Prompt
   }
 }
 
+/** PromptProjectController — documented for Open MAGO Kit API/type reference. */
 export type PromptProjectController = ReturnType<typeof createPromptProjectController>
 
+/** PromptProjectAddButton — documented for Open MAGO Kit API/type reference. */
 export function PromptProjectAddButton(props: { controller: PromptProjectController }) {
   return (
     <button

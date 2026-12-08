@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/component/P.2-latex.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixtures of the LaTeX plugin (packages/latex/src/plugin.ts) in `TextPart`'s <markdown>
 // (routes/session/message-parts.tsx): fences from packages/latex/src/markdown.test.ts, rendered, wide, and

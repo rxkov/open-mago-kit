@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/mini/session.shared.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { afterEach, describe, expect, mock, spyOn, test } from "bun:test"
 import { OpenCode, type SessionMessageUser } from "@opencode/client/promise"
 import {

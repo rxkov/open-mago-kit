@@ -1,7 +1,14 @@
+/**
+ * @file packages/app/e2e/utils/visual-stability/invariant.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { VisualRegionDefinition } from "./regions"
 
 type RegionSet<RegionName extends string> = readonly RegionName[] | "all"
 
+/** VisualInvariant — documented for Open MAGO Kit API/type reference. */
 export type VisualInvariant<RegionName extends string = string> =
   | { type: "required"; regions: readonly RegionName[] }
   | { type: "continuous-any"; regions: readonly RegionName[] }
@@ -22,6 +29,7 @@ export type VisualInvariant<RegionName extends string = string> =
   | { type: "preserve-bottom-anchor" }
   | { type: "acquire-bottom-anchor" }
 
+/** VisualPlan — documented for Open MAGO Kit API/type reference. */
 export type VisualPlan<RegionName extends string = string> = {
   regionNames?: readonly RegionName[]
   invariants: readonly VisualInvariant<RegionName>[]
@@ -30,6 +38,7 @@ export type VisualPlan<RegionName extends string = string> = {
   aggregateMotion?: boolean
 }
 
+/** VisualStabilityOptions — documented for Open MAGO Kit API/type reference. */
 export type VisualStabilityOptions<RegionName extends string = string> = {
   flow?: RegionName[]
   motionTolerance?: number
@@ -50,6 +59,7 @@ export type VisualStabilityOptions<RegionName extends string = string> = {
   inferRequired?: boolean
 }
 
+/** visualPlan — documented for Open MAGO Kit API/type reference. */
 export function visualPlan<const Regions extends Record<string, VisualRegionDefinition>>(
   regions: Regions,
   invariants: readonly VisualInvariant<Extract<keyof Regions, string>>[],
@@ -58,6 +68,7 @@ export function visualPlan<const Regions extends Record<string, VisualRegionDefi
   return { ...options, regionNames: Object.keys(regions) as Extract<keyof Regions, string>[], invariants }
 }
 
+/** stabilityPlan — documented for Open MAGO Kit API/type reference. */
 export function stabilityPlan<RegionName extends string>(
   options: VisualStabilityOptions<RegionName> = {},
 ): VisualPlan<RegionName> {

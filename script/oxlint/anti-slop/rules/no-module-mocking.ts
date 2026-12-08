@@ -1,3 +1,9 @@
+/**
+ * @file script/oxlint/anti-slop/rules/no-module-mocking.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { defineRule } from "@oxlint/plugins";
 
 import { resolveVariable } from "../shared/scope.ts";

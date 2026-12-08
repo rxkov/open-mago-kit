@@ -1,3 +1,9 @@
+/**
+ * @file packages/cli-rs/parity/scenarios/C.10/pre-promotion-error.cli.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The execution fails before the prompt is promoted: that error is reported instead.
 import { defineCli } from "../../cli/run"
 import { event, nowMask, server } from "./fixture"

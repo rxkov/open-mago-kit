@@ -1,3 +1,9 @@
+/**
+ * @file packages/core/test/filesystem/search.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, spyOn } from "bun:test"
 import fuzzysort from "fuzzysort"
 import { mkdir } from "node:fs/promises"

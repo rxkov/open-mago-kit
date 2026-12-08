@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/arcade/homography.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { Point } from "./geometry"
 
 /**

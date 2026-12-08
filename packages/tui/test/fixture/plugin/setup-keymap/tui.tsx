@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/fixture/plugin/setup-keymap/tui.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/plugin/tui"
 import { batch, createSignal } from "solid-js"
 

@@ -1,7 +1,15 @@
+/**
+ * @file packages/data/app/src/lib/data-path.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // How src/middleware.ts reads a /data path: which page it names and whether it asks for an alternate format
 // (Markdown, JSON, llms.txt) or the page's Open Graph image.
 
+/** TextFormat — documented for Open MAGO Kit API/type reference. */
 export type TextFormat = "markdown" | "json" | "text"
+/** Target — documented for Open MAGO Kit API/type reference. */
 export type Target =
   | { kind: "home" }
   | { kind: "llms" }
@@ -23,6 +31,7 @@ const reservedSegments = new Set([
 const extensionFormats = { ".md": "markdown", ".json": "json" } as const satisfies Record<string, TextFormat>
 const ogSegment = "og.png"
 
+/** parsePath — documented for Open MAGO Kit API/type reference. */
 export function parsePath(path: string) {
   const segments = path.split("/").filter(Boolean).slice(1)
   if (segments.some((segment) => !/^[\w.-]+$/.test(segment))) return undefined

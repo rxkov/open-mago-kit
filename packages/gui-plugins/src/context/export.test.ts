@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/context/export.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import type { OpenCodeClient } from "@opencode/client/promise"
 import { fetchSessionExport, sessionExportFilename } from "./export"

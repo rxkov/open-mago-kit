@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/browser/profile/electron-import.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { expect, test } from "bun:test"
 import { rm } from "node:fs/promises"
 import path from "node:path"

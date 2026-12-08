@@ -1,4 +1,10 @@
 /**
+ * @file packages/ui/src/navigation/menu/submenu-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
+/**
  * A menu opens at most one submenu at a time. A submenu stays open while focus crosses the other items of its menu, so
  * the next submenu replaces it in the same frame, and the pointer can still reach it, instead of every move closing it
  * and leaving the menu without one until the next opens.
@@ -10,6 +16,7 @@ export type SubmenuState =
   | { readonly status: "leaving"; readonly sub: string }
   | { readonly status: "disposed" }
 
+/** SubmenuEvent — documented for Open MAGO Kit API/type reference. */
 export type SubmenuEvent =
   /** Kobalte asked to open or close one submenu: a hover, click or key opened it, or Escape, ArrowLeft or a pick closed it. */
   | { readonly type: "requested"; readonly sub: string; readonly open: boolean }
@@ -21,24 +28,31 @@ export type SubmenuEvent =
   | { readonly type: "leave.elapsed"; readonly state: SubmenuState }
   | { readonly type: "disposed" }
 
+/** SUBMENU_CLOSED — documented for Open MAGO Kit API/type reference. */
 export const SUBMENU_CLOSED: SubmenuState = Object.freeze({ status: "closed" })
 
 const DISPOSED: SubmenuState = Object.freeze({ status: "disposed" })
 
+/** SUBMENU_FOCUS_LEFT — documented for Open MAGO Kit API/type reference. */
 export const SUBMENU_FOCUS_LEFT: SubmenuEvent = Object.freeze({ type: "focus.left" })
 
+/** SUBMENU_FOCUS_RETURNED — documented for Open MAGO Kit API/type reference. */
 export const SUBMENU_FOCUS_RETURNED: SubmenuEvent = Object.freeze({ type: "focus.returned" })
 
+/** SUBMENU_DISPOSED — documented for Open MAGO Kit API/type reference. */
 export const SUBMENU_DISPOSED: SubmenuEvent = Object.freeze({ type: "disposed" })
 
+/** submenuRequested — documented for Open MAGO Kit API/type reference. */
 export function submenuRequested(sub: string, open: boolean): SubmenuEvent {
   return Object.freeze({ type: "requested", sub, open })
 }
 
+/** submenuLeaveElapsed — documented for Open MAGO Kit API/type reference. */
 export function submenuLeaveElapsed(state: SubmenuState): SubmenuEvent {
   return Object.freeze({ type: "leave.elapsed", state })
 }
 
+/** transitionSubmenu — documented for Open MAGO Kit API/type reference. */
 export function transitionSubmenu(state: SubmenuState, event: SubmenuEvent): SubmenuState {
   if (state.status === "disposed") return state
 
@@ -60,6 +74,7 @@ export function transitionSubmenu(state: SubmenuState, event: SubmenuEvent): Sub
   return event.state === state ? SUBMENU_CLOSED : state
 }
 
+/** selectSubmenuOpen — documented for Open MAGO Kit API/type reference. */
 export function selectSubmenuOpen(state: SubmenuState, sub: string) {
   return (state.status === "open" || state.status === "leaving") && state.sub === sub
 }

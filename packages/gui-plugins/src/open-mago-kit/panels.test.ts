@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/open-mago-kit/panels.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { magoPanelIds, magoTabs } from "./panels"
 
 const { describe, expect, test } = await import("bun:test")

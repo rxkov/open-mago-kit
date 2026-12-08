@@ -1,3 +1,9 @@
+/**
+ * @file packages/desktop/src/renderer/platform/storage.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import {
   createDraftStore,
   createNamespaceStorage,
@@ -18,6 +24,7 @@ import {
   type StorageItems,
 } from "./storage-machine"
 
+/** createDesktopStorage — documented for Open MAGO Kit API/type reference. */
 export function createDesktopStorage(api: ElectronAPI) {
   let state = createDesktopStorageState<NamespaceStorage>()
 

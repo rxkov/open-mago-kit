@@ -1,3 +1,9 @@
+/**
+ * @file packages/gui-plugins/src/microsoft-office/word-layout-machine.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import type { WordPageSize } from "./word-protocol"
 
 /** How long one worker step may hold back a paint that waits behind it, in milliseconds. */
@@ -30,6 +36,7 @@ export type WordLayoutState =
   | { readonly status: "failed"; readonly pages: readonly WordPageSize[]; readonly attempt: number }
   | { readonly status: "disposed" }
 
+/** WordLayoutEvent — documented for Open MAGO Kit API/type reference. */
 export type WordLayoutEvent =
   /** A page asked the worker for its paint. */
   | { readonly type: "paint.queued" }
@@ -48,6 +55,7 @@ export type WordLayoutEvent =
   | { readonly type: "step.failed"; readonly attempt: number }
   | { readonly type: "disposed" }
 
+/** WordLayoutEffect — documented for Open MAGO Kit API/type reference. */
 export type WordLayoutEffect =
   /**
    * Asks the worker for one step. `defer` waits a microtask, so every paint the first pages ask for in the same task
@@ -60,10 +68,12 @@ export type WordLayoutEffect =
   /** Answers the bookmarks waiting for the layout: `completed` when the whole document is laid out. */
   | { readonly type: "resolve-waiters"; readonly completed: boolean }
 
+/** WordLayoutTransition — documented for Open MAGO Kit API/type reference. */
 export type WordLayoutTransition = { readonly state: WordLayoutState; readonly effects: readonly WordLayoutEffect[] }
 
 const NONE: readonly WordLayoutEffect[] = []
 
+/** createWordLayoutState — documented for Open MAGO Kit API/type reference. */
 export function createWordLayoutState(first: {
   readonly pages: readonly WordPageSize[]
   readonly loading: boolean
@@ -71,6 +81,7 @@ export function createWordLayoutState(first: {
   return first.loading ? { status: "prefix", pages: first.pages } : { status: "complete", pages: first.pages }
 }
 
+/** transitionWordLayout — documented for Open MAGO Kit API/type reference. */
 export function transitionWordLayout(state: WordLayoutState, event: WordLayoutEvent): WordLayoutTransition {
   if (state.status === "disposed") return { state, effects: NONE }
 
@@ -184,16 +195,19 @@ export type WorkerLayoutState =
   | { readonly status: "stepping"; readonly cost: number }
   | { readonly status: "complete" }
 
+/** WorkerLayoutEvent — documented for Open MAGO Kit API/type reference. */
 export type WorkerLayoutEvent =
   /** A step laid out `blocks` body blocks in `elapsedMs`; the step that begins the layout reports no blocks. */
   | { readonly type: "step.progressed"; readonly elapsedMs: number; readonly blocks: number }
   | { readonly type: "step.completed" }
   | { readonly type: "step.failed" }
 
+/** createWorkerLayoutState — documented for Open MAGO Kit API/type reference. */
 export function createWorkerLayoutState(provisional: boolean): WorkerLayoutState {
   return provisional ? { status: "prefix" } : { status: "complete" }
 }
 
+/** transitionWorkerLayout — documented for Open MAGO Kit API/type reference. */
 export function transitionWorkerLayout(state: WorkerLayoutState, event: WorkerLayoutEvent): WorkerLayoutState {
   if (state.status === "complete") return state
 

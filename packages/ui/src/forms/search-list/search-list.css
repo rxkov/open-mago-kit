@@ -1,3 +1,8 @@
+/*
+ * Styles: packages/ui/src/forms/search-list/search-list.css
+ * Repository documentation for the Open MAGO Kit codebase.
+ */
+
 /* Updated on viewport scroll; non-inherited so changing the bottom fade does not restyle every row inside it. */
 @property --search-list-fade-bottom {
   syntax: "<number>";

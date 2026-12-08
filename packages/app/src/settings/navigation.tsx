@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/settings/navigation.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Button } from "@opencode/ui/button"
 import { Icon } from "@opencode/ui/icon"
 import { Menu } from "@opencode/ui/menu"
@@ -29,6 +35,7 @@ type SettingsNavItem = {
   onPrefetch?: () => void
 }
 
+/** SettingsNavGroup — documented for Open MAGO Kit API/type reference. */
 export type SettingsNavGroup = {
   label?: string
   action?: JSX.Element
@@ -36,6 +43,7 @@ export type SettingsNavGroup = {
 }
 
 // Tabs make a panel with nothing to Tab to a Tab stop of its own, which rings the whole page and does nothing.
+/** SettingsPanel — documented for Open MAGO Kit API/type reference. */
 export function SettingsPanel(props: ParentProps<{ value: string; class?: string }>) {
   return (
     <Tabs.Content
@@ -48,6 +56,7 @@ export function SettingsPanel(props: ParentProps<{ value: string; class?: string
   )
 }
 
+/** SettingsNavigation — documented for Open MAGO Kit API/type reference. */
 export function SettingsNavigation(props: {
   value: string
   groups: readonly SettingsNavGroup[]

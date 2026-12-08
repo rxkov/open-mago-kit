@@ -1,3 +1,9 @@
+/**
+ * @file packages/tui/test/feature-plugins/home-footer.test.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { describe, expect, test } from "bun:test"
 import { homeFooterVisibility } from "../../src/feature-plugins/home/footer"
 

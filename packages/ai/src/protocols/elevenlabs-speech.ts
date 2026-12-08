@@ -1,3 +1,9 @@
+/**
+ * @file packages/ai/src/protocols/elevenlabs-speech.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Effect, Schema } from "effect"
 import { Framing } from "../route/framing.js"
 import { MediaProtocol } from "../route/media-protocol.js"
@@ -8,13 +14,16 @@ import { ProviderShared, optionalNull } from "./shared.js"
 import { SpeechStream } from "./utils/speech-stream.js"
 
 const route = MediaProtocol.identity({ id: "elevenlabs-speech", name: "ElevenLabs", provider: "elevenlabs" })
+/** DEFAULT_BASE_URL — documented for Open MAGO Kit API/type reference. */
 export const DEFAULT_BASE_URL = "https://api.elevenlabs.io"
+/** PATH — documented for Open MAGO Kit API/type reference. */
 export const PATH = "/v1/text-to-speech"
 
 // ---------------------------------------------------------------------------
 // 1. Public model input
 // ---------------------------------------------------------------------------
 
+/** ElevenLabsOutputFormat — documented for Open MAGO Kit API/type reference. */
 export type ElevenLabsOutputFormat = OpenString<
   | "mp3_22050_32"
   | "mp3_24000_48"
@@ -46,6 +55,7 @@ export type ElevenLabsOutputFormat = OpenString<
   | "opus_48000_192"
 >
 
+/** ElevenLabsSpeechOptions — documented for Open MAGO Kit API/type reference. */
 export type ElevenLabsSpeechOptions = {
   readonly outputFormat?: ElevenLabsOutputFormat
   readonly voice_settings?: {
@@ -58,6 +68,7 @@ export type ElevenLabsSpeechOptions = {
   readonly apply_text_normalization?: OpenString<"auto" | "on" | "off">
 } & Record<string, unknown>
 
+/** Request — documented for Open MAGO Kit API/type reference. */
 export type Request = SpeechRequest<SpeechModel<ElevenLabsSpeechOptions>>
 
 // ---------------------------------------------------------------------------
@@ -183,6 +194,7 @@ const finish = Effect.fnUntraced(function* (state: State, context: MediaProtocol
 // 7. Protocol and route
 // ---------------------------------------------------------------------------
 
+/** protocol — documented for Open MAGO Kit API/type reference. */
 export const protocol = MediaProtocol.stream<Request, SpeechEvent, string | Uint8Array, State>(route, {
   unsupported: ["instructions"],
   body: { from: fromRequest },
@@ -195,12 +207,14 @@ export const protocol = MediaProtocol.stream<Request, SpeechEvent, string | Uint
   finish,
 })
 
+/** model — documented for Open MAGO Kit API/type reference. */
 export const model = (input: MediaRoute.ModelInput) =>
   SpeechModel.fromRoute<ElevenLabsSpeechOptions, string | Uint8Array, State>(
     { protocol, baseURL: DEFAULT_BASE_URL, path: ({ request }) => path(request) },
     input,
   )
 
+/** ElevenLabsSpeech — documented for Open MAGO Kit API/type reference. */
 export const ElevenLabsSpeech = {
   protocol,
   model,

@@ -1,3 +1,9 @@
+/**
+ * @file packages/app/src/runtime/server/runtime.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { createSimpleContext } from "@opencode/ui/context"
 import {
   Accessor,
@@ -48,6 +54,7 @@ import { projectForSession } from "@/shell/layout/helpers"
 import { isProjectDirectory } from "@/workspaces/paths"
 import type { Project } from "@/runtime/server/types"
 
+/** export — documented for Open MAGO Kit API/type reference. */
 export const { use: useGlobal, provider: GlobalProvider } = createSimpleContext({
   name: "Global",
   init: () => {
@@ -393,4 +400,5 @@ export function useServerCtx(server: Accessor<ServerConnection.Any | undefined>)
   }
 }
 
+/** ServerCtx — documented for Open MAGO Kit API/type reference. */
 export type ServerCtx = ReturnType<typeof createServerController>

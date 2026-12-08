@@ -1,3 +1,9 @@
+/**
+ * @file services/site/src/component/site/console-dots.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // The Console landing backdrop (dev.opencode.ai/console, preset "vertical" with dots): 2px dots
 // where columns cross rows. Gaps are 24px at the centre and tighten to 8px at the edges
 // ("diverge", curve exponent 0.8), across and down. Every fourth column is an accent. The dots are

@@ -1,3 +1,9 @@
+/**
+ * @file packages/ui/perf/motion.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 // 1,000 springs, retargeted every frame so they never settle into their resting fast path. strobe's
 // script host loads this module once per block and calls `frames` (perf/motion.bench.ts).
 import { Spring } from "../src/motion/spring"
