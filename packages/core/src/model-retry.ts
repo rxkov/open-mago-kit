@@ -126,9 +126,6 @@ export const retry = <A, R>(effect: Effect.Effect<A, AIError, R>) =>
     }
   })
 
-// One-shot generations (stateless text, images, decisions) can be billed per attempt, so they retry only failures
-// the provider never ran, a few times, with the same backoff and retry-after handling.
-const ONE_SHOT_RETRIES = 3
 // Only codes that fail before a connection exists: a dropped interface or route can also fail a response already being read.
 const NOT_SENT_CODES = new Set(["ECONNREFUSED", "ENOTFOUND", "EAI_AGAIN"])
 

@@ -14,6 +14,27 @@ import { Timestamps } from "../database/schema.sql.js"
 import type { SessionMessage } from "../session/message.js"
 import type { SessionSchema } from "../session/schema.js"
 
+/** TaskStatus — documented for Open MAGO Kit API/type reference. */
+export type TaskStatus = "pending" | "running" | "done" | "failed" | "paused"
+
+/** TaskPriority — documented for Open MAGO Kit API/type reference. */
+export type TaskPriority = "low" | "medium" | "high" | "critical"
+
+/** TaskDef — documented for Open MAGO Kit API/type reference. */
+export type TaskDef = Readonly<{
+  id: string
+  type: "shell" | "code" | "prompt" | "admin"
+  payload: unknown
+  status: TaskStatus
+  retries: number
+  maxRetries: number
+  dueAt: number | null
+  expiresAt: number | null
+  priority: TaskPriority
+  stepCount: number
+  maxSteps: number | null
+}>
+
 /** AutomationTable — documented for Open MAGO Kit API/type reference. */
 export const AutomationTable = sqliteTable(
   "automation",
@@ -53,5 +74,39 @@ export const AutomationTable = sqliteTable(
     index("automation_session_idx").on(table.session_id),
     // Active watches have no due time; both they and timers belong in the scheduler's index.
     index("automation_active_idx").on(table.next_due_at).where(sql`${table.status} = 'active'`),
+  ],
+)
+
+/** TasksTable — documented for Open MAGO Kit API/type reference. */
+export const TasksTable = sqliteTable(
+  "tasks",
+  {
+    id: text().primaryKey(),
+    board_id: text().notNull(),
+    /** Task definition (type, payload, priority, budget). */
+    def: text({ mode: "json" }).$type<TaskDef>().notNull(),
+    /** Current status across lifecycle. */
+    status: text().$type<TaskStatus>().notNull().default("pending"),
+    /** How many times this task has been retried. */
+    retries: integer().notNull().default(0),
+    /** Maximum retry attempts before giving up. */
+    max_retries: integer().notNull().default(3),
+    /** When the task is due to run (epoch millis; null = run ASAP). */
+    due_at: integer(),
+    /** After this time the task is considered expired (epoch millis; null = never). */
+    expires_at: integer(),
+    /** Steps executed so far (for maxSteps budget). */
+    step_count: integer().notNull().default(0),
+    /** Maximum steps before auto-completion or pause. */
+    max_steps: integer(),
+    /** Execution priority. */
+    priority: text().$type<TaskPriority>().notNull().default("medium"),
+    /** Board or project this task belongs to. */
+    ...Timestamps,
+  },
+  (table) => [
+    index("tasks_board_idx").on(table.board_id),
+    index("tasks_due_idx").on(table.due_at).where(sql`${table.status} = 'pending'`),
+    index("tasks_status_idx").on(table.status),
   ],
 )
