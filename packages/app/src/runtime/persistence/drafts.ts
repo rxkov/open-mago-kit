@@ -553,28 +553,42 @@ export function createBrowserDraftStore(): DraftStore {
   })
 
   const db = new Promise<IDBDatabase>((resolve, reject) => {
-    request.addEventListener("success", () => {
-      const database = request.result
-      const transaction = database.transaction(["documents", "blobs"], "readwrite")
-      const documents = transaction.objectStore("documents").getAll()
-      documents.addEventListener("success", () => {
-        const used = referenced(`[${documents.result.join(",")}]`)
-        const store = transaction.objectStore("blobs")
-        const blobs = store.openKeyCursor()
-        blobs.addEventListener("success", () => {
-          const cursor = blobs.result
-
-          if (!cursor) return
-
-          if (!used.has(String(cursor.key))) store.delete(cursor.key)
-          cursor.continue()
-        })
-      })
-      transaction.addEventListener("complete", () => resolve(database))
-      transaction.addEventListener("abort", () => resolve(database))
-    })
+    request.addEventListener("success", () => resolve(request.result))
     request.addEventListener("error", () => reject(request.error))
   })
+
+  // Cleanup orphan blobs off the startup critical path. Blocking here froze first paint/hydration.
+  void db
+    .then((database) => {
+      const run = () => {
+        try {
+          const transaction = database.transaction(["documents", "blobs"], "readwrite")
+          const documents = transaction.objectStore("documents").getAll()
+          documents.addEventListener("success", () => {
+            const used = new Set<string>()
+            for (const item of documents.result as unknown[]) {
+              if (typeof item !== "string") continue
+              for (const id of referenced(item)) used.add(id)
+            }
+            const store = transaction.objectStore("blobs")
+            const blobs = store.openKeyCursor()
+            blobs.addEventListener("success", () => {
+              const cursor = blobs.result
+              if (!cursor) return
+              if (!used.has(String(cursor.key))) store.delete(cursor.key)
+              cursor.continue()
+            })
+          })
+        } catch {
+          return
+        }
+      }
+
+      const ric = (globalThis as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback
+      if (typeof ric === "function") ric(() => run(), { timeout: 5000 })
+      else setTimeout(run, 1000)
+    })
+    .catch(() => undefined)
 
   const get = async (store: string, key: string) => {
     const result = (await db).transaction(store).objectStore(store).get(key)

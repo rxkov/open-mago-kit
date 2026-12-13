@@ -354,6 +354,16 @@ export function createSidebarPeek(input: {
     hasPointer = true
     pointerX = event.clientX
     pointerY = event.clientY
+
+    const current = untrack(peekState)
+    if (!enabled() || !input.available()) {
+      if (current.status !== "idle") dispatch(PEEK_DISABLED_EVENT)
+      return
+    }
+
+    // Idle pointer moves matter only near the start edge; avoid layout work on every mouse move.
+    if (current.status === "idle" && !atEdge()) return
+
     sample(event.target)
   }
 
@@ -399,9 +409,16 @@ export function createSidebarPeek(input: {
     },
     { passive: true },
   )
+  const onScroll = () => {
+    const current = untrack(peekState)
+    if (!enabled() || !input.available()) return
+    if (current.status === "idle") return
+    sample()
+  }
+
   makeEventListener(document, "pointermove", track, { passive: true, capture: true })
   makeEventListener(document, "wheel", track, { passive: true, capture: true })
-  makeEventListener(document, "scroll", () => sample(), { passive: true, capture: true })
+  makeEventListener(document, "scroll", onScroll, { passive: true, capture: true })
   makeEventListener(
     document,
     "pointerdown",
