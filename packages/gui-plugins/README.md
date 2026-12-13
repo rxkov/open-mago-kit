@@ -274,6 +274,12 @@ The goal plugin declares the glyphs of its composer pill, one for each goal stat
 <!-- source: src/goal/index.ts -->
 
 ```ts
+/**
+ * @file packages/gui-plugins/src/goal/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/plugin/gui"
 import en from "./i18n/en"
 import active from "./icons/active.svg?raw"
@@ -563,6 +569,12 @@ Pairing connects another device to this machine's server from anywhere, and keep
 <!-- source: src/pairing/contract.ts -->
 
 ```ts
+/**
+ * @file packages/gui-plugins/src/pairing/contract.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Schema } from "effect"
 import { Ipc } from "@opencode/plugin/gui"
 
@@ -594,6 +606,12 @@ export const Pairing = Ipc.define({
 <!-- source: src/pairing/index.ts -->
 
 ```ts
+/**
+ * @file packages/gui-plugins/src/pairing/index.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { Plugin } from "@opencode/plugin/gui"
 import en from "./i18n/en"
 import pair from "./icons/pair.svg?raw"
@@ -606,6 +624,12 @@ export default Plugin.define({ icons: { pair }, i18n: { en } })
 <!-- source: src/pairing/main.ts -->
 
 ```ts
+/**
+ * @file packages/gui-plugins/src/pairing/main.ts
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { execFile } from "node:child_process"
 import { powerSaveBlocker } from "electron"
 import { Schema } from "effect"
@@ -743,6 +767,12 @@ export default setup
 <!-- source: src/pairing/renderer.tsx -->
 
 ```tsx
+/**
+ * @file packages/gui-plugins/src/pairing/renderer.tsx
+ *
+ * Repository documentation module for the Open MAGO Kit codebase.
+ */
+
 import { lazy, onCleanup, Suspense } from "solid-js"
 import { Command, SettingsPage, type Plugin } from "@opencode/plugin/gui"
 import { onIdle } from "@opencode/plugin/gui/builtin"
