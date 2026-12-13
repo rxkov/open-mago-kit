@@ -6,7 +6,6 @@ steps: 50
 permission:
   edit:
     "packages/mago-kit-ui/.opencode/runs/**": allow
-    "/Users/rx/lab/open-mago-kit/packages/mago-kit-ui/.opencode/runs/**": allow
   bash:
     "*": deny
     "uv run --project packages/mago-kit-ui mago-kit *": allow
@@ -15,8 +14,6 @@ permission:
   websearch: deny
   external_directory:
     "*": ask
-    "/Users/rx/lab/mago-kit/**": allow
-    "/Users/rx/bounty/**": allow
 ---
 
 # Hunt — confirmação bounded

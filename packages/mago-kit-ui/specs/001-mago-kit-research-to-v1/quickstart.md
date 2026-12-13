@@ -3,13 +3,13 @@
 ## Prerequisites
 
 - Python >=3.11
-- Repo at `/Users/rx/lab/mago-kit`
+- Repo at a sibling `mago-kit` checkout
 - Virtualenv recommended
 
 ## Setup
 
 ```bash
-cd /Users/rx/lab/mago-kit
+cd ../mago-kit
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip

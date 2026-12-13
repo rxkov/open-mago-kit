@@ -2,9 +2,15 @@
 <p align="center">Open MAGO Kit — a local Mac GUI shell with phosphor theming, typed sidecar contracts and explicit authorization gates. CLI/TUI is secondary.</p>
 <p align="center">Provenance, license and compatibility pins live in <code>NOTICE</code>, <code>LICENSE</code>, <code>CHANGELOG.md</code> and the local sidecar configuration.</p>
 
-## Local checkout
+## Checkout
 
-This is a local-only fork checked out beside `mago-kit`. It has no git remote and uses the single `open-mago-kit` branch.
+Public repository: <https://github.com/rxkov/open-mago-kit>, branch `open-mago-kit`.
+
+```bash
+git clone https://github.com/rxkov/open-mago-kit.git
+```
+
+It can also be checked out beside a local `mago-kit` checkout:
 
 ```bash
 OPEN_MAGO_KIT_DIR=../open-mago-kit ../mago-kit/scripts/bootstrap-fork.sh
@@ -68,7 +74,7 @@ Run package tests from their package directories; the repository root intentiona
 ## Desktop Build (Mac)
 
 ```bash
-export PATH="/Users/rx/.nvm/versions/node/v24.22.3/bin:$PATH"
+export PATH="$HOME/.nvm/versions/node/v24.22.3/bin:$PATH"
 OPENCODE_CHANNEL=dev OPENCODE_VERSION=1.18.0 bun run script/install-desktop.ts
 ```
 

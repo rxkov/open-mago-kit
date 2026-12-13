@@ -2,7 +2,7 @@
 
 ## Baseline
 
-- **Repository:** `/Users/rx/lab/mago-kit`
+- **Repository:** sibling `mago-kit` checkout
 - **Commit:** `16e830c` — `refactor(toolkit): package layout, tool logging, tests and lint cleanup`
 - **Date:** 2026-12-03
 - **Package:** `mago-kit==0.1.0`, `requires-python>=3.11`, `license=Proprietary`
