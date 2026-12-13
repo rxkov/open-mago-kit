@@ -101,6 +101,7 @@ describe("settings schema", () => {
     expect(decode({})).toEqual({
       general: {
         timelineDetail: timelinePresets[2].value,
+        shellCopilot: true,
         showCustomAgents: true,
         showTurnDiffs: false,
         backgroundActivity: "left",

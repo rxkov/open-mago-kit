@@ -7,7 +7,6 @@
 import { useWorkspaceLocation } from "@/workspaces/location"
 import { Persist, persisted } from "@/runtime/persistence/storage"
 import type { SessionStepFailed } from "@opencode/client/promise"
-import { onCleanup } from "solid-js"
 import { Schema } from "effect"
 import { Persistence } from "@/runtime/persistence/schema"
 import { useSessionLayout } from "./session-layout"
@@ -145,7 +144,6 @@ export function useUsageExceededDialogs(input?: {
   void showFreeLimitDialog
   void goUpsellReady
   void goUpsellInit
-  void whenGoUpsellReady
   void chatgptUsageLimit
   void CHATGPT_USAGE_LIMIT_WINDOW
   void setChatGPTUsageLimit

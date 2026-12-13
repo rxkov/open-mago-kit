@@ -18,16 +18,11 @@ import { Icon } from "@opencode/ui/icon"
 import { errorDescriptionKey, errorStatus } from "./description"
 import {
   INITIAL_ERROR_PAGE_STATE,
-  isUpdaterBusy,
   selectActionError,
   selectCanReport,
-  selectCheckingUpdates,
-  selectCheckUpdatesDisabled,
   selectExportDisabled,
-  selectInstallUpdateDisabled,
   selectReportDisabled,
   selectReported,
-  selectUpdateVersion,
   transitionErrorPage,
   type ErrorPageEffect,
   type ErrorPageEvent,

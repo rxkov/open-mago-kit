@@ -41,7 +41,6 @@ import type { SettingsView } from "@/settings/surface"
 import { ConsoleName, ConsoleReplaced, createConsoleSources } from "./console-link"
 import {
   createPluginUpdateState,
-  pluginUpdateChecking,
   pluginUpdateView,
   transitionPluginUpdate,
   type PluginUpdateEffect,
@@ -177,7 +176,6 @@ export const SettingsExtensions: Component<{
     ),
   )
 
-  const hasPackages = () => pluginList()?.some((plugin) => plugin.source.type === "package") ?? false
   onCleanup(() => dispatchUpdate({ type: "disposed" }))
 
   const pluginUpdates = {
