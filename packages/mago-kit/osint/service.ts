@@ -7,6 +7,9 @@
 import { spawn } from "node:child_process"
 import { existsSync } from "node:fs"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 import type { OsintCaptureRequest, OsintDecision, OsintDropRequest, OsintRecord, OsintRecordRequest } from "./contract"
 
 const MAX_RECORDS = 500
