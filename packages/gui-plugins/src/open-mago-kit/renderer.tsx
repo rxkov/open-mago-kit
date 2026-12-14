@@ -651,6 +651,7 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
   const discovery: Partial<Record<MagoPanelId, Pick<CommandDefinition, "bind" | "featured" | "suggested">>> = {
     websec: { bind: "mod+shift+w", featured: true, suggested: true },
     osint: { bind: "mod+shift+o", featured: true, suggested: true },
+    loop: { bind: "mod+shift+k", featured: true, suggested: true },
   }
 
   for (const id of magoPanelIds) {
@@ -683,7 +684,7 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
       },
       opened: ctx.layout.state(key, session) !== "closed",
       icon: "shield",
-      keybind: "websec",
+      keybind: `${ctx.id}.websec`,
       order: 30,
       run: () => open("websec"),
     }
@@ -704,9 +705,30 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
       },
       opened: ctx.layout.state(key, session) !== "closed",
       icon: "magnifying-glass",
-      keybind: "osint",
+      keybind: `${ctx.id}.osint`,
       order: 31,
       run: () => open("osint"),
+    }
+  })
+
+  ctx.add(MenuItem, (): MenuItemDefinition | undefined => {
+    const session = ctx.sessions.current()
+
+    if (!session) return undefined
+
+    const key = `${ctx.id}:loop`
+
+    return {
+      menu: "session.panel",
+      id: "mago-loop",
+      get title() {
+        return ctx.t("panel.loop")
+      },
+      opened: ctx.layout.state(key, session) !== "closed",
+      icon: "checklist",
+      keybind: `${ctx.id}.loop`,
+      order: 32,
+      run: () => open("loop"),
     }
   })
 
