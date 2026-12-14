@@ -7,7 +7,7 @@
 import type { PanelTab } from "@opencode/plugin/gui"
 
 /** magoPanelIds — documented for Open MAGO Kit API/type reference. */
-export const magoPanelIds = ["interfaces", "tools", "traffic", "websec", "osint", "activity"] as const
+export const magoPanelIds = ["interfaces", "tools", "traffic", "websec", "osint", "loop", "activity"] as const
 
 /** MagoPanelId — documented for Open MAGO Kit API/type reference. */
 export type MagoPanelId = (typeof magoPanelIds)[number]
@@ -19,7 +19,7 @@ export function magoTabs(title: (id: MagoPanelId) => string): readonly PanelTab[
     get title() {
       return title(id)
     },
-    closable: id === "websec" || id === "osint" ? "compact" : false,
+    closable: id === "websec" || id === "osint" || id === "loop" ? "compact" : false,
     pinned: false,
     fallback: id === "websec",
   }))
