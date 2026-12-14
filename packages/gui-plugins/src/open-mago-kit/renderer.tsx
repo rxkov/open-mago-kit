@@ -5,7 +5,7 @@
  */
 
 import { For, Match, onCleanup, Switch } from "solid-js"
-import { createStore } from "solid-js/store"
+import { createStore, reconcile } from "solid-js/store"
 import { Button } from "@opencode/ui/button"
 import { showToast } from "@opencode/ui/toast"
 import {
@@ -21,11 +21,14 @@ import {
 } from "@opencode/plugin/gui"
 import { WebSec } from "@opencode/schema/websec"
 import { Osint } from "@opencode/schema/osint"
+import { Loop } from "@opencode/schema/loop"
 import styles from "./styles.css?inline"
 import webSecStyles from "./websec.css?inline"
+import loopStyles from "./loop/loop.css?inline"
 import { WebSecWorkbench, type WebSecRequest } from "./websec"
 import { webSecDropRequest, webSecReplayRequest, webSecViewFromRecords } from "./websec-native"
 import { OsintWorkbench } from "./osint/osint"
+import { LoopBoard } from "./loop/board"
 import osintStyles from "./osint/osint.css?inline"
 import { osintModules as osintFixtureModules } from "./osint/fixtures"
 import type { OsintContextNote } from "./osint/types"
@@ -124,6 +127,55 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
     intercept: false,
     pending: 0,
   })
+
+  const [loopBoard, setLoopBoard] = createStore<Loop.BoardState>(Loop.emptyBoard())
+
+  const loopClient = () => {
+    const refs = ctx.servers.list().map((id) => ctx.servers.get(id))
+
+    return (refs.find((server) => server?.builtin || server?.local) ?? refs[0])?.client
+  }
+
+  const loopFailed = (cause: unknown) =>
+    showToast({
+      variant: "error",
+      title: ctx.t("loop.action.failed"),
+      description: cause instanceof Error ? cause.message : String(cause),
+    })
+
+  let loopRequest = 0
+
+  const requestLoop = (call: (client: NonNullable<ReturnType<typeof loopClient>>) => Promise<Loop.BoardState>) => {
+    const client = loopClient()
+
+    if (!client) {
+      showToast({ variant: "error", title: ctx.t("loop.action.failed"), description: ctx.t("loop.unavailable") })
+
+      return
+    }
+
+    // Replies can resolve out of order; only the newest request may write the store.
+    const request = ++loopRequest
+
+    void call(client).then((board) => {
+      if (request === loopRequest) setLoopBoard(reconcile(board))
+    }, loopFailed)
+  }
+
+  const addLoopTask = (input: Loop.AddInput) =>
+    requestLoop((client) => client.rpc(Loop.Definition).add(input, { signal: ctx.signal }))
+
+  const moveLoopTask = (id: string, to: Loop.Column) =>
+    requestLoop((client) => client.rpc(Loop.Definition).move({ id, to }, { signal: ctx.signal }))
+
+  const removeLoopTask = (id: string) =>
+    requestLoop((client) => client.rpc(Loop.Definition).remove({ id }, { signal: ctx.signal }))
+
+  const startLoop = () => requestLoop((client) => client.rpc(Loop.Definition).start({}, { signal: ctx.signal }))
+
+  const pauseLoop = () => requestLoop((client) => client.rpc(Loop.Definition).pause({}, { signal: ctx.signal }))
+
+  const stepLoop = () => requestLoop((client) => client.rpc(Loop.Definition).step({}, { signal: ctx.signal }))
 
   const [osintNotes, setOsintNotes] = createStore<OsintContextNote[]>([])
   const [osintTarget, setOsintTarget] = createStore({ value: "example.com" })
@@ -258,6 +310,33 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
     },
   )
 
+  createKeyed(
+    () => ctx.servers.list().map((id) => ({ id, client: ctx.servers.get(id)?.client })),
+    (servers) => {
+      for (const server of servers) {
+        if (!server.client) continue
+        const client = server.client
+
+        void client
+          .rpc(Loop.Definition)
+          .state({}, { signal: ctx.signal })
+          .then((board) => setLoopBoard(reconcile(board)))
+          .catch(() => undefined)
+
+        const off = client
+          .rpc(Loop.Definition)
+          .events.on("changed", (event) => setLoopBoard(reconcile(event.data)))
+
+        onCleanup(off)
+      }
+    },
+    {
+      equals: (previous, next) =>
+        previous.length === next.length &&
+        previous.every((server, index) => server.id === next[index]?.id && server.client === next[index]?.client),
+    },
+  )
+
   const replayWebSec = (request: WebSecRequest) => {
     const input = webSecReplayRequest(request)
     const live = websec()
@@ -351,6 +430,7 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
     traffic: () => ctx.t("panel.traffic"),
     websec: () => ctx.t("panel.websec"),
     osint: () => ctx.t("panel.osint"),
+    loop: () => ctx.t("panel.loop"),
     activity: () => ctx.t("panel.activity"),
   }
 
@@ -368,6 +448,7 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
   ctx.add(Style, styles)
   ctx.add(Style, webSecStyles)
   ctx.add(Style, osintStyles)
+  ctx.add(Style, loopStyles)
 
   ctx.add(ToolPane, {
     id: "workbench",
@@ -524,6 +605,18 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
             }}
           />
         </Match>
+        <Match when={props.tab.id === "loop"}>
+          <LoopBoard
+            t={(key, vars) => ctx.t(key, vars)}
+            state={loopBoard}
+            onAdd={addLoopTask}
+            onMove={moveLoopTask}
+            onRemove={removeLoopTask}
+            onStart={startLoop}
+            onPause={pauseLoop}
+            onStep={stepLoop}
+          />
+        </Match>
         <Match when={props.tab.id === "activity"}>
           <section data-component="open-mago-kit-panel">
             <h2 data-component="open-mago-kit-title">{ctx.t("activity.title")}</h2>
@@ -551,6 +644,7 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
     traffic: () => ctx.t("command.traffic"),
     websec: () => ctx.t("command.websec"),
     osint: () => ctx.t("command.osint"),
+    loop: () => ctx.t("command.loop"),
     activity: () => ctx.t("command.activity"),
   }
 
